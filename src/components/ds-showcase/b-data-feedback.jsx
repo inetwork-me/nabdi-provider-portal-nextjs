@@ -1,6 +1,6 @@
 'use client'
 
-// Owned by builder agent B: Tabs, chips, feedback, data display, Supply widgets.
+// Owned by builder agent B: Tabs, chips, feedback, data display.
 import {
   TabsSection,
   FilterChipSection,

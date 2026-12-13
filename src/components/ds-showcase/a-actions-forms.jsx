@@ -4,7 +4,6 @@
 import { useState } from 'react'
 import { cn } from '@/lib/utils'
 import { FIXTURE_TODAY, addDays } from '@/lib/dates'
-import { sar } from '@/lib/money'
 import { Icon } from '@/components/icons'
 import { Section, Demo, useL } from '@/components/ds-showcase/kit'
 import { Button } from '@/components/ui/button'
@@ -27,13 +26,11 @@ import {
 import { Checkbox } from '@/components/ui/checkbox'
 import { RadioGroup, RadioGroupItem } from '@/components/ui/radio-group'
 import { Switch } from '@/components/ui/switch'
-import { PriceTag } from '@/components/nabdi/price-tag'
 import { RadioCard } from '@/components/nabdi/radio-card'
 import { ChoiceRow } from '@/components/nabdi/choice-row'
 import { SearchInput } from '@/components/nabdi/search-input'
 import { CurrencyInput } from '@/components/nabdi/currency-input'
 import { PhoneInput } from '@/components/nabdi/phone-input'
-import { CouponInput } from '@/components/nabdi/coupon-input'
 import { PasswordInput } from '@/components/nabdi/password-input'
 import { Calendar } from '@/components/nabdi/calendar'
 import { CalendarSwitch } from '@/components/nabdi/calendar-switch'
@@ -41,10 +38,10 @@ import { DatePickerPanel } from '@/components/nabdi/date-picker'
 import { DateField } from '@/components/nabdi/date-field'
 import { ResponsiveSelect } from '@/components/nabdi/responsive-select'
 
-const BUTTON_VARIANTS = ['default', 'gradient', 'secondary', 'outline', 'ghost', 'destructive', 'link', 'offer']
+const BUTTON_VARIANTS = ['default', 'gradient', 'secondary', 'outline', 'ghost', 'destructive', 'link']
 const BUTTON_SIZES = ['sm', 'default', 'lg', 'xl']
 const ICON_SIZES = ['icon-sm', 'icon', 'icon-lg', 'icon-xl']
-const BADGE_VARIANTS = ['primary', 'secondary', 'outline', 'success', 'warning', 'info', 'destructive', 'offer', 'sale']
+const BADGE_VARIANTS = ['primary', 'secondary', 'outline', 'success', 'warning', 'info', 'destructive']
 
 const C = {
   bookNow: { ar: 'احجز الحين', en: 'Book now' },
@@ -63,12 +60,12 @@ const C = {
   remindDesc: { ar: 'برسالة نصية وواتساب.', en: 'By SMS and WhatsApp.' },
   payClinic: { ar: 'الدفع في العيادة', en: 'Pay at the clinic' },
   payClinicDesc: { ar: 'كاش أو مدى أو بطاقة عند الوصول.', en: 'Cash, mada or card on arrival.' },
-  offers: { ar: 'تنبيهات العروض', en: 'Offer notifications' },
-  offersDesc: { ar: 'وصلك العروض الذهبية أول بأول.', en: 'Get gold deals first.' },
+  bookingAlerts: { ar: 'تنبيهات الحجوزات', en: 'Booking notifications' },
+  bookingAlertsDesc: { ar: 'يوصلك كل حجز جديد أول بأول.', en: 'Get every new booking as it comes in.' },
   homeVisit: { ar: 'زيارة منزلية', en: 'Home visit' },
   homeVisitDesc: { ar: 'الطبيب يجيك البيت · من 199 ر.س', en: 'A doctor comes to you · from SAR 199' },
-  deliveryDate: { ar: 'تاريخ التوصيل', en: 'Delivery date' },
-  expiry: { ar: 'تاريخ انتهاء التشغيلة', en: 'Batch expiry date' },
+  deliveryDate: { ar: 'تاريخ الزيارة', en: 'Visit date' },
+  expiry: { ar: 'تاريخ انتهاء الإقامة', en: 'Iqama expiry date' },
 }
 const CLINICS = [
   { value: 'general', ar: 'الطب العام', en: 'General medicine' },
@@ -134,7 +131,7 @@ function ButtonSection() {
 
 function IconButtonSection() {
   const l = useL()
-  const variants = ['default', 'gradient', 'secondary', 'outline', 'ghost', 'destructive', 'offer']
+  const variants = ['default', 'gradient', 'secondary', 'outline', 'ghost', 'destructive']
   return (
     <Section id="icon-button" title="Icon Button" figma="6:2723" code="ui/button.jsx (size icon-*)">
       {variants.map((v) => (
@@ -194,20 +191,6 @@ function BadgeSection() {
           {l(C.confirmed)}
         </Badge>
       </Demo>
-    </Section>
-  )
-}
-
-function PriceTagSection() {
-  return (
-    <Section id="price-tag" title="Price Tag" figma="8:187" code="nabdi/price-tag.jsx">
-      {['sm', 'lg'].map((size) => (
-        <Demo key={size} label={`size="${size}" · price · sale · from`} className="gap-8">
-          <PriceTag size={size} type="price" amount={sar(249)} />
-          <PriceTag size={size} type="sale" amount={sar(199)} oldAmount={sar(249)} percent={20} />
-          <PriceTag size={size} type="from" amount={sar(249)} />
-        </Demo>
-      ))}
     </Section>
   )
 }
@@ -325,12 +308,11 @@ function InputGroupSection() {
   return (
     <Section id="input-group" title="Input Group" figma="10:84" code="ui/input-group.jsx + nabdi/*-input.jsx">
       {['default', 'xl'].map((size) => (
-        <Demo key={size} label={`size="${size}" · Phone · Search · Currency · Password · Coupon`} className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-5">
+        <Demo key={size} label={`size="${size}" · Phone · Search · Currency · Password`} className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
           <PhoneInput size={size} />
           <SearchInput size={size} shortcut={size === 'default'} value={q} onChange={(e) => setQ(e.target.value)} />
           <CurrencyInput size={size} value={amount} onChange={(e) => setAmount(e.target.value)} />
           <PasswordInput size={size} defaultValue="nabdi2026" aria-label={l({ ar: 'كلمة المرور', en: 'Password' })} />
-          <CouponInput size={size} />
         </Demo>
       ))}
       <Demo label="filled · invalid · disabled" className="grid grid-cols-1 gap-3 sm:grid-cols-3">
@@ -512,7 +494,7 @@ function RadioCardSection() {
           <RadioCard value="home" icon="home-2" title={l(C.homeVisit)} description={l(C.homeVisitDesc)} />
         </RadioGroup>
       </Demo>
-      <Demo label="interactive · text-only (as Supply uses it)" className="grid grid-cols-1 gap-3 md:grid-cols-2">
+      <Demo label="interactive · text-only" className="grid grid-cols-1 gap-3 md:grid-cols-2">
         <RadioGroup value={v} onValueChange={setV} className="contents" aria-label={l(C.payClinic)}>
           <RadioCard value="home" title={l(C.homeVisit)} description={l(C.homeVisitDesc)} />
           <RadioCard value="clinic" title={l(C.payClinic)} description={l(C.payClinicDesc)} />
@@ -557,8 +539,8 @@ function ChoiceRowSection() {
         <RadioGroup value={pay} onValueChange={setPay} aria-label={l(C.payClinic)}>
           <ChoiceRow control="radio" value="clinic" label={l(C.payClinic)} description={l(C.payClinicDesc)} />
         </RadioGroup>
-        <ChoiceRow control="switch" label={l(C.offers)} description={l(C.offersDesc)} checked={false} />
-        <ChoiceRow control="switch" label={l(C.offers)} description={l(C.offersDesc)} checked={offers} onCheckedChange={setOffers} />
+        <ChoiceRow control="switch" label={l(C.bookingAlerts)} description={l(C.bookingAlertsDesc)} checked={false} />
+        <ChoiceRow control="switch" label={l(C.bookingAlerts)} description={l(C.bookingAlertsDesc)} checked={offers} onCheckedChange={setOffers} />
         <ChoiceRow control="checkbox" label={l(C.remind)} description={l(C.remindDesc)} checked disabled />
       </div>
     </Section>
@@ -571,7 +553,6 @@ export function ShowcaseA() {
       <ButtonSection />
       <IconButtonSection />
       <BadgeSection />
-      <PriceTagSection />
       <KbdSection />
       <LabelSection />
       <FieldSection />

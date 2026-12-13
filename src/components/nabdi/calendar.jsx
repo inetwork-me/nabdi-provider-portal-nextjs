@@ -279,19 +279,21 @@ export function Calendar({
                     className={cn(
                       'relative flex h-11 w-full max-w-11 flex-col items-center justify-center rounded-md outline-none transition-colors tabular-nums',
                       'focus-visible:ring-[3px] focus-visible:ring-ring/50',
-                      'text-foreground hover:bg-accent',
-                      c.outside && 'text-muted-foreground/70',
+                      // Calendar Day 30:151: hover = accent + accent-foreground number; outside = 55% muted.
+                      'text-foreground hover:bg-accent hover:text-accent-foreground',
+                      c.outside && 'text-muted-foreground opacity-55',
                       isToday && !isSel && 'bg-accent text-primary inset-ring inset-ring-primary',
-                      inRange && 'rounded-none text-primary hover:bg-primary-soft',
-                      isSel && 'bg-primary text-primary-foreground hover:bg-primary/90',
-                      dis && 'cursor-not-allowed line-through opacity-40 hover:bg-transparent',
+                      inRange && 'rounded-none text-primary hover:bg-primary-soft hover:text-primary',
+                      isSel && 'bg-primary text-primary-foreground hover:bg-primary/90 hover:text-primary-foreground',
+                      dis && 'cursor-not-allowed text-muted-foreground line-through opacity-40 hover:bg-transparent hover:text-muted-foreground',
                     )}
                   >
-                    <span className="text-sm/5 font-medium">{c.day}</span>
+                    {/* Regular weight except Today / Selected / range ends (Label sm, medium). */}
+                    <span className={cn('text-sm/5', (isSel || (isToday && !inRange)) && !dis ? 'font-medium' : 'font-normal')}>{c.day}</span>
                     <span
                       className={cn(
                         'text-xs/4',
-                        isSel ? 'text-primary-foreground/80' : inRange || isToday ? 'text-primary/80' : 'text-muted-foreground',
+                        isSel ? 'text-primary-foreground/80' : c.outside || dis ? 'text-current' : 'text-muted-foreground',
                       )}
                     >
                       {c.altDay}

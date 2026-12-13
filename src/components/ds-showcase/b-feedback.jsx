@@ -23,16 +23,16 @@ import { Collapsible, CollapsibleTrigger, CollapsibleContent } from '@/component
 export function TabsSection() {
   const L = useL()
   const tabs = [
-    { v: 'products', l: L({ ar: 'المنتجات', en: 'Products' }) },
-    { v: 'batches', l: L({ ar: 'التشغيلات', en: 'Batches' }) },
-    { v: 'expiry', l: L({ ar: 'قرب الانتهاء', en: 'Near expiry' }) },
-    { v: 'moves', l: L({ ar: 'الحركات', en: 'Movements' }) },
+    { v: 'products', l: L({ ar: 'الطلبات', en: 'Requests' }) },
+    { v: 'batches', l: L({ ar: 'اليوم', en: 'Today' }) },
+    { v: 'expiry', l: L({ ar: 'التقويم', en: 'Calendar' }) },
+    { v: 'moves', l: L({ ar: 'الحالات', en: 'Cases' }) },
   ]
   const pills = [
     { v: 'all', l: L({ ar: 'الكل', en: 'All' }), c: 18 },
-    { v: 'list', l: L({ ar: 'إدراج', en: 'List' }), c: 6 },
-    { v: 'reorder', l: L({ ar: 'إعادة طلب', en: 'Reorder' }), c: 4 },
-    { v: 'expiry', l: L({ ar: 'قرب الانتهاء', en: 'Near expiry' }), c: 8 },
+    { v: 'list', l: L({ ar: 'مؤكد', en: 'Confirmed' }), c: 6 },
+    { v: 'reorder', l: L({ ar: 'بانتظار الرد', en: 'Awaiting reply' }), c: 4 },
+    { v: 'expiry', l: L({ ar: 'ملغي', en: 'Cancelled' }), c: 8 },
   ]
   return (
     <Section id="tabs" title={L({ ar: 'التبويبات', en: 'Tabs' })} figma="12:237 · 12:110" code="ui/tabs.jsx">
@@ -47,7 +47,7 @@ export function TabsSection() {
               ))}
             </TabsList>
             <TabsContent value="products" className="type-body-sm text-muted-foreground">
-              {L({ ar: '128 منتج في 3 فروع', en: '128 products across 3 branches' })}
+              {L({ ar: '4 طلبات حجز جديدة في 3 فروع', en: '4 new booking requests across 3 branches' })}
             </TabsContent>
           </Tabs>
         </div>
@@ -57,10 +57,10 @@ export function TabsSection() {
           <Tabs defaultValue="mine">
             <TabsList size="lg">
               <TabsTrigger value="mine" icon="clipboard-text" count={9}>
-                {L({ ar: 'طلباتي', en: 'My RFQs' })}
+                {L({ ar: 'حجوزات نبضي', en: 'Nabdi bookings' })}
               </TabsTrigger>
               <TabsTrigger value="in" icon="direct-send" count={12}>
-                {L({ ar: 'الطلبات الواردة', en: 'Incoming' })}
+                {L({ ar: 'الحضوري', en: 'Walk-ins' })}
               </TabsTrigger>
               <TabsTrigger value="old" disabled>
                 {L({ ar: 'المؤرشفة', en: 'Archived' })}
@@ -100,15 +100,15 @@ export function FilterChipSection() {
   const [a, setA] = useState(false)
   const [b, setB] = useState(true)
   const [applied, setApplied] = useState(['stock', 'branch'])
-  const labels = { stock: L({ ar: 'متوفر', en: 'In stock' }), branch: L({ ar: 'فرع النخيل', en: 'Al Nakheel' }) }
+  const labels = { stock: L({ ar: 'مؤكد', en: 'Confirmed' }), branch: L({ ar: 'فرع العزيزية', en: 'Al Aziziyah' }) }
   return (
     <Section id="filter-chip" title={L({ ar: 'شريحة الفلتر', en: 'Filter Chip' })} figma="12:318" code="nabdi/filter-chip.jsx">
       <Demo label="Selected = No / Yes (toggle)">
         <FilterChip selected={a} onSelectedChange={setA}>
-          {L({ ar: 'قفازات', en: 'Gloves' })}
+          {L({ ar: 'العظام', en: 'Orthopaedics' })}
         </FilterChip>
         <FilterChip selected={b} onSelectedChange={setB}>
-          {L({ ar: 'شاش', en: 'Gauze' })}
+          {L({ ar: 'الجلدية', en: 'Dermatology' })}
         </FilterChip>
       </Demo>
       <Demo label="Selected + remove (Filter Bar active row)">
@@ -135,12 +135,11 @@ export function FilterChipSection() {
 export function AlertSection() {
   const L = useL()
   const items = [
-    { v: 'default', t: { ar: 'تنبيه', en: 'Heads up' }, d: { ar: 'تقدر تعدّل الكمية قبل ما يقبل المزوّد الطلب.', en: 'You can change the quantity until the provider accepts the order.' } },
-    { v: 'info', t: { ar: 'اختيار المساعد', en: "Assistant's pick" }, d: { ar: 'أقل إجمالي مع الضريبة، وأقل من آخر شراء بـ 792 ر.س.', en: 'Lowest total with VAT, SAR 792 under the last purchase.' } },
-    { v: 'success', t: { ar: 'انشحن الطلب', en: 'Order shipped' }, d: { ar: 'المشتري بيوصله رقم الشحنة برسالة وواتساب وإيميل.', en: 'The buyer gets the shipment number by SMS, WhatsApp and email.' } },
-    { v: 'warning', t: { ar: 'المنتجات تتقفل بعد الإرسال', en: 'Products are locked after sending' }, d: { ar: 'راجع الكميات قبل ما ترسل الطلب.', en: 'Check the quantities before you send the RFQ.' } },
-    { v: 'destructive', t: { ar: 'ما قدرنا نحمّل المخزون', en: "We couldn't load your stock" }, d: { ar: 'تأكد من الاتصال وجرّب مرة ثانية.', en: 'Check your connection and try again.' }, a: true },
-    { v: 'offer', t: { ar: 'عرض قرب الانتهاء', en: 'Near-expiry deal' }, d: { ar: 'خصم 20% على الشاش المعقم لين نهاية الشهر.', en: '20% off sterile gauze until the end of the month.' } },
+    { v: 'default', t: { ar: 'تنبيه', en: 'Heads up' }, d: { ar: 'تقدر تعدّل الخطة قبل ما يوافق عليها المريض.', en: 'You can change the plan until the patient approves it.' } },
+    { v: 'info', t: { ar: 'التسوية الأسبوعية', en: 'Weekly settlement' }, d: { ar: 'المبلغ يوصل حسابك كل أحد بعد خصم عمولة نبضي.', en: 'The amount reaches your account every Sunday after the Nabdi commission.' } },
+    { v: 'success', t: { ar: 'انرسلت الخطة', en: 'Plan sent' }, d: { ar: 'المريض بيوصله رابط الخطة برسالة وواتساب وإيميل.', en: 'The patient gets the plan link by SMS, WhatsApp and email.' } },
+    { v: 'warning', t: { ar: 'الخطة تتقفل بعد الإرسال', en: 'The plan is locked after sending' }, d: { ar: 'راجع الأسعار قبل ما ترسل الخطة.', en: 'Check the prices before you send the plan.' } },
+    { v: 'destructive', t: { ar: 'ما قدرنا نحمّل الحجوزات', en: "We couldn't load your bookings" }, d: { ar: 'تأكد من الاتصال وجرّب مرة ثانية.', en: 'Check your connection and try again.' }, a: true },
   ]
   return (
     <Section id="alert" title={L({ ar: 'التنبيه', en: 'Alert' })} figma="13:74" code="ui/alert.jsx">
@@ -169,10 +168,10 @@ export function AlertSection() {
 export function ToastSection() {
   const L = useL()
   const toasts = {
-    success: { t: { ar: 'انعرضت 380 علبة في السوق', en: '380 boxes are now listed' }, d: { ar: 'مناديل كحول بسعر 17.50 ر.س للعلبة.', en: 'Alcohol swabs at SAR 17.50 a box.' }, a: { ar: 'شوف العرض', en: 'View listing' } },
-    info: { t: { ar: 'وصلك عرض جديد', en: 'New offer received' }, d: { ar: 'مستودع الخليج الطبي قدّم عرض على طلبك.', en: 'Gulf Medical Depot sent an offer on your RFQ.' }, a: { ar: 'قارن', en: 'Compare' } },
-    warning: { t: { ar: 'الطلب فوق حد الاعتماد', en: 'Order is over the approval limit' }, d: { ar: 'يحتاج موافقة المدير المالي.', en: "It needs the finance manager's approval." }, a: { ar: 'عرض', en: 'View' } },
-    error: { t: { ar: 'ما قدرنا نرسل الطلب', en: "We couldn't send the RFQ" }, d: { ar: 'تأكد من الاتصال وجرّب مرة ثانية.', en: 'Check your connection and try again.' }, a: { ar: 'جرّب', en: 'Retry' } },
+    success: { t: { ar: 'انقبل الحجز', en: 'Booking accepted' }, d: { ar: 'المريض بيوصله تأكيد برسالة وواتساب.', en: 'The patient gets a confirmation by SMS and WhatsApp.' }, a: { ar: 'افتح الحجز', en: 'Open booking' } },
+    info: { t: { ar: 'وصلك حجز جديد', en: 'New booking received' }, d: { ar: 'محمد القحطاني حجز متابعة عظام مع د. خالد.', en: 'Mohammed Al-Qahtani booked an orthopaedic follow-up with Dr. Khalid.' }, a: { ar: 'ردّ', en: 'Reply' } },
+    warning: { t: { ar: 'المهلة قربت تخلص', en: 'The reply window is closing' }, d: { ar: 'ردّ على الطلب قبل ما تخلص المهلة.', en: 'Reply to the request before the window closes.' }, a: { ar: 'عرض', en: 'View' } },
+    error: { t: { ar: 'ما قدرنا نرسل الخطة', en: "We couldn't send the plan" }, d: { ar: 'تأكد من الاتصال وجرّب مرة ثانية.', en: 'Check your connection and try again.' }, a: { ar: 'جرّب', en: 'Retry' } },
   }
   const fire = (tone) => {
     const x = toasts[tone]
@@ -211,18 +210,18 @@ export function EmptySection() {
       <div className="grid gap-4 md:grid-cols-2">
         <div className="rounded-xl border border-border bg-card">
           <Empty
-            icon="bag-2"
-            title={L({ ar: 'ما وصلك طلب جديد', en: 'No new orders yet' })}
-            description={L({ ar: 'أول ما يطلب منك أحد بيوصلك إشعار هنا.', en: "You'll get a notification here as soon as someone orders." })}
-            action={<Button>{L({ ar: 'شوف عروضي', en: 'See my listings' })}</Button>}
+            icon="calendar-2"
+            title={L({ ar: 'ما وصلك طلب حجز جديد', en: 'No new booking requests yet' })}
+            description={L({ ar: 'أول ما يحجز عندك أحد بيوصلك إشعار هنا.', en: "You'll get a notification here as soon as someone books." })}
+            action={<Button>{L({ ar: 'شوف التقويم', en: 'See the calendar' })}</Button>}
           />
         </div>
         <div className="rounded-xl border border-border bg-card">
           <Empty
             icon="search-normal-1"
-            title={L({ ar: 'ما لقينا «قفازات لاتكس XL»', en: 'No results for “Latex gloves XL”' })}
-            description={L({ ar: 'اطلب أسعار من المزوّدين ونرسلك العروض.', en: 'Ask providers for prices and we’ll send you the offers.' })}
-            action={<Button variant="outline">{L({ ar: 'اطلب أسعار', en: 'Request prices' })}</Button>}
+            title={L({ ar: 'ما لقينا «NB-99999»', en: 'No results for “NB-99999”' })}
+            description={L({ ar: 'تأكد من رقم الحجز أو دوّر باسم المريض.', en: 'Check the booking number or search by patient name.' })}
+            action={<Button variant="outline">{L({ ar: 'امسح البحث', en: 'Clear search' })}</Button>}
           />
         </div>
       </div>
@@ -275,28 +274,28 @@ export function CardSection() {
       <div className="grid items-stretch gap-4 md:grid-cols-2">
         <Card className="gap-4">
           <CardHeader>
-            <CardTitle>{L({ ar: 'المزوّد', en: 'Provider' })}</CardTitle>
-            <CardDescription>{L({ ar: 'شركة الواحة للتوريدات', en: 'Al Waha Supplies Co.' })}</CardDescription>
+            <CardTitle>{L({ ar: 'الطبيب', en: 'Doctor' })}</CardTitle>
+            <CardDescription>{L({ ar: 'د. خالد · استشاري عظام', en: 'Dr. Khalid · Consultant orthopaedic surgeon' })}</CardDescription>
             <CardAction>
               <Button variant="outline" size="sm">
-                {L({ ar: 'راسل المزوّد', en: 'Message' })}
+                {L({ ar: 'الجدول', en: 'Schedule' })}
               </Button>
             </CardAction>
           </CardHeader>
           <CardContent className="type-body-sm text-muted-foreground">
-            {L({ ar: '★ 4.7 · 312 طلب مكتمل · يوصل خلال يومين', en: '★ 4.7 · 312 orders fulfilled · delivers in 2 days' })}
+            {L({ ar: '4.8 · 312 تقييم · 14 حجز اليوم', en: '4.8 · 312 reviews · 14 bookings today' })}
           </CardContent>
           <CardFooter>
             <ActionGroup>
               <Button variant="outline">{L({ ar: 'اطبع', en: 'Print' })}</Button>
-              <Button>{L({ ar: 'استلم الشحنة', en: 'Receive shipment' })}</Button>
+              <Button>{L({ ar: 'احجز موعد', en: 'Book appointment' })}</Button>
             </ActionGroup>
           </CardFooter>
         </Card>
         <Card className="gap-4">
           <CardHeader>
-            <CardTitle>{L({ ar: 'التوصيل والدفع', en: 'Delivery & payment' })}</CardTitle>
-            <CardDescription>{L({ ar: 'فرع النخيل · آجل 30 يوم', en: 'Al Nakheel branch · 30-day terms' })}</CardDescription>
+            <CardTitle>{L({ ar: 'التسوية والدفع', en: 'Settlement & payment' })}</CardTitle>
+            <CardDescription>{L({ ar: 'فرع العزيزية · تسوية أسبوعية', en: 'Al Aziziyah branch · weekly settlement' })}</CardDescription>
           </CardHeader>
           <CardContent className="type-body-sm text-muted-foreground">
             {L({ ar: 'الفوتر يبقى تحت حتى لو المحتوى أقصر — البطاقات في الصف نفس الطول.', en: 'The footer stays at the bottom even when content is shorter — cards in a row are the same height.' })}
@@ -375,9 +374,9 @@ export function TooltipSection() {
 export function AccordionSection() {
   const L = useL()
   const qa = [
-    { q: { ar: 'كيف أطلب تسعير من أكثر من مزوّد؟', en: 'How do I ask several providers for prices?' }, a: { ar: 'من «طلبات التسعير» اضغط «طلب جديد»، أضف المنتجات واختر السوق كله أو مزوّدين معيّنين.', en: 'In RFQ, tap “New RFQ”, add the products and choose the whole market or chosen providers.' } },
-    { q: { ar: 'وش يعني «تنباع أول»؟', en: 'What does “Sell first” mean?' }, a: { ar: 'التشغيلة اللي تنتهي أول تنباع أول (FEFO) عشان ما تخسر بضاعة.', en: 'The batch that expires first is sold first (FEFO), so you lose less stock.' } },
-    { q: { ar: 'متى ينحسب حد الاعتماد؟', en: 'When does the approval limit apply?' }, a: { ar: 'أي أمر شراء فوق 20,000 ر.س يحتاج موافقة المدير المالي.', en: 'Any purchase order over SAR 20,000 needs the finance manager’s approval.' } },
+    { q: { ar: 'متى توصلني فلوس الحجوزات؟', en: 'When do I get paid for bookings?' }, a: { ar: 'كل أحد تنحوّل التسوية الأسبوعية لحسابك بعد خصم عمولة نبضي 10% ورسوم الدفع 2.5%.', en: 'Every Sunday the weekly settlement is paid to your account after the 10% Nabdi commission and the 2.5% payment fee.' } },
+    { q: { ar: 'وش يصير لو ما رديت على الطلب؟', en: "What happens if I don't reply to a request?" }, a: { ar: 'إذا خلصت المهلة ينلغي الطلب تلقائي ويوصل المريض إشعار.', en: 'When the window closes the request is cancelled automatically and the patient is told.' } },
+    { q: { ar: 'كيف أوقف الحجوزات لفرع معيّن؟', en: 'How do I pause bookings for one branch?' }, a: { ar: 'من «بيانات المنشأة» › «الفروع» وقّف الحجوزات للفرع اللي تبيه.', en: 'In Facility settings › Branches, pause bookings for the branch you want.' } },
   ]
   return (
     <Section id="accordion" title={L({ ar: 'الأكورديون', en: 'Accordion' })} figma="22:195 · 22:148" code="ui/accordion.jsx">
@@ -400,14 +399,14 @@ function CollRow({ children }) {
 export function CollapsibleSection() {
   const L = useL()
   const items = [
-    { qty: 120, exp: '03/1449', id: 'B-2609-0233' },
-    { qty: 60, exp: '05/1449', id: 'B-2609-0251' },
-    { qty: 380, exp: '11/1449', id: 'B-2611-0457' },
+    { n: 5, time: '10:30', id: 'NB-48213' },
+    { n: 6, time: '11:00', id: 'NB-48217' },
+    { n: 7, time: '12:30', id: 'NB-48220' },
   ]
   const line = (x) => (
     <>
-      {L({ ar: `${x.qty} علبة · تنتهي `, en: `${x.qty} boxes · exp. ` })}
-      <bdi dir="ltr">{x.exp}</bdi> · <bdi dir="ltr">{x.id}</bdi>
+      {L({ ar: `الجلسة ${x.n} · `, en: `Session ${x.n} · ` })}
+      <bdi dir="ltr">{x.time}</bdi> · <bdi dir="ltr">{x.id}</bdi>
     </>
   )
   return (
@@ -416,7 +415,7 @@ export function CollapsibleSection() {
         {[false, true].map((open) => (
           <Collapsible key={String(open)} defaultOpen={open}>
             <div className="flex items-center justify-between gap-4">
-              <span className="type-label-sm text-foreground">{L({ ar: 'تشغيلات المنتج · 3', en: 'Product batches · 3' })}</span>
+              <span className="type-label-sm text-foreground">{L({ ar: 'جلسات الخطة · 3', en: 'Plan sessions · 3' })}</span>
               <CollapsibleTrigger asChild>
                 <Button variant="outline" size="icon-sm" aria-label={L({ ar: 'اعرض الكل', en: 'Show all' })}>
                   <Icon name="arrow-swap-vertical" size={16} />
