@@ -2,6 +2,9 @@ import { setRequestLocale, getTranslations } from 'next-intl/server'
 import { ShowcaseA } from '@/components/ds-showcase/a-actions-forms'
 import { ShowcaseB } from '@/components/ds-showcase/b-data-feedback'
 import { ShowcaseC } from '@/components/ds-showcase/c-overlays-shell'
+import { ShowcaseD } from '@/components/ds-showcase/d-booking'
+import { ShowcaseE } from '@/components/ds-showcase/e-portal-shell'
+import { ShowcaseF } from '@/components/ds-showcase/f-compositions'
 
 export async function generateMetadata({ params }) {
   const { locale } = await params
@@ -22,6 +25,9 @@ export default async function DsPage({ params }) {
       <ShowcaseA />
       <ShowcaseB />
       <ShowcaseC />
+      <ShowcaseD />
+      <ShowcaseE />
+      <ShowcaseF />
     </main>
   )
 }
