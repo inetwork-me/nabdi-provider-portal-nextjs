@@ -51,6 +51,57 @@ const D = {
   allBranches: { ar: 'كل الفروع', en: 'All branches' },
 }
 
+/**
+ * Live shell (Shell 9:54 expanded · 9:2808 collapsed · 9:3815 tablet rail · 9:4225 tablet overlay; EN twins 13:7524…).
+ * Desktop: the sidebar's collapse button swaps to the rail, the rail's expand button swaps back.
+ * Tablet: rail by default; expand opens the sidebar as an overlay over the scrim (scrim / Esc / collapse closes it).
+ * Wave 1 moves this into the real (app) layout and remembers the choice per user.
+ */
+function ShellDemo({ tablet = false, crumbs }) {
+  const L = useL()
+  const [collapsed, setCollapsed] = React.useState(false)
+  const [overlay, setOverlay] = React.useState(false)
+  const [status, setStatus] = React.useState('accepting')
+  const [branch, setBranch] = React.useState(DEMO_BRANCHES[0].id)
+  const { resume } = useBookingsStatusActions(setStatus)
+  React.useEffect(() => {
+    if (!overlay) return
+    const onKey = (e) => e.key === 'Escape' && setOverlay(false)
+    window.addEventListener('keydown', onKey)
+    return () => window.removeEventListener('keydown', onKey)
+  }, [overlay])
+  const showRail = tablet || collapsed
+  return (
+    <div data-shell-demo={tablet ? 'tablet' : 'desktop'} className="relative flex h-[760px] min-w-0">
+      {showRail ? (
+        <PortalRail counts={DEMO_COUNTS} activeHref="/bookings" branch={branch} onBranchChange={setBranch} onExpand={() => (tablet ? setOverlay(true) : setCollapsed(false))} />
+      ) : (
+        <PortalSidebar counts={DEMO_COUNTS} activeHref="/bookings" branch={branch} onBranchChange={setBranch} onCollapse={() => setCollapsed(true)} />
+      )}
+      <div className="flex min-w-0 flex-1 flex-col">
+        <PortalHeader sticky={false} crumbs={crumbs} status={status} onStatusChange={setStatus} />
+        <div className="flex flex-1 flex-col gap-4 p-6">
+          {status === 'paused' && <PausedBanner onResume={resume} />}
+          <div className="flex-1 rounded-xl border border-dashed border-border" />
+        </div>
+      </div>
+      {tablet && overlay && (
+        <>
+          <button
+            type="button"
+            aria-label={L({ ar: 'سكّر القائمة', en: 'Close menu' })}
+            className="absolute inset-0 z-40 bg-overlay"
+            onClick={() => setOverlay(false)}
+          />
+          <div className="absolute inset-y-0 start-0 z-50 shadow-lg">
+            <PortalSidebar counts={DEMO_COUNTS} activeHref="/bookings" branch={branch} onBranchChange={setBranch} onCollapse={() => setOverlay(false)} />
+          </div>
+        </>
+      )}
+    </div>
+  )
+}
+
 export function ShowcaseE() {
   const L = useL()
   const locale = useLocale()
@@ -72,6 +123,15 @@ export function ShowcaseE() {
 
   return (
     <>
+      <Section id="shell-states" title="Shell states (live)" figma="Shell 9:54 · 9:2808 · 9:3815 · 9:4225 (EN 13:7524 · 13:8212 · 13:9421 · 13:9948)" code="portal-sidebar + portal-rail + portal-header · collapse / expand · tablet overlay">
+        <Frame label={L({ ar: 'سطح المكتب · اضغط زر التصغير والتكبير، وطفّ الاستقبال من الهيدر', en: 'Desktop · use collapse / expand, and switch bookings off in the header' })} className="w-full">
+          <ShellDemo crumbs={crumbs} />
+        </Frame>
+        <Frame label={L({ ar: 'تابلت 768 · الشريط، وزر التكبير يفتح القائمة فوق الصفحة', en: 'Tablet 768 · rail; expand opens the sidebar over the page' })} className="w-[768px] max-w-full">
+          <ShellDemo tablet crumbs={crumbs} />
+        </Frame>
+      </Section>
+
       <Section id="portal-sidebar" title="Portal Sidebar" figma="7:5419 (RTL 7:3779 · LTR 7:4916)" code="portal/portal-sidebar.jsx · counts · hiddenModules · branch switcher · user menu">
         <div className="flex flex-wrap items-start gap-6">
           <Frame label={L({ ar: 'موسّعة 256 · الحجوزات نشطة (العدد صلب)', en: 'Expanded 256 · Bookings active (solid count)' })} className="h-[760px]">

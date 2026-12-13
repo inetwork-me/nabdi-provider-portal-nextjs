@@ -38,7 +38,7 @@ import { DatePickerPanel } from '@/components/nabdi/date-picker'
 import { DateField } from '@/components/nabdi/date-field'
 import { ResponsiveSelect } from '@/components/nabdi/responsive-select'
 
-const BUTTON_VARIANTS = ['default', 'gradient', 'secondary', 'outline', 'ghost', 'destructive', 'link']
+const BUTTON_VARIANTS = ['default', 'gradient', 'secondary', 'outline', 'destructive', 'link']
 const BUTTON_SIZES = ['sm', 'default', 'lg', 'xl']
 const ICON_SIZES = ['icon-sm', 'icon', 'icon-lg', 'icon-xl']
 const BADGE_VARIANTS = ['primary', 'secondary', 'outline', 'success', 'warning', 'info', 'destructive']

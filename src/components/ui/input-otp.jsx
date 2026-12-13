@@ -17,7 +17,14 @@ import { cn } from '@/lib/utils'
 const noop = () => () => {}
 const useMounted = () => React.useSyncExternalStore(noop, () => true, () => false)
 
-function InputOTP({ className, containerClassName, pattern = REGEXP_ONLY_DIGITS, ...props }) {
+/** Arabic-Indic (٠–٩) and Persian (۰–۹) digits → Latin, so a code typed on an Arabic keyboard isn't lost. */
+export const toLatinDigits = (v) =>
+  String(v ?? '')
+    .replace(/[٠-٩]/g, (d) => String(d.charCodeAt(0) - 0x0660))
+    .replace(/[۰-۹]/g, (d) => String(d.charCodeAt(0) - 0x06f0))
+const DIGITS_ANY = '^[0-9\\u0660-\\u0669\\u06F0-\\u06F9]+$'
+
+function InputOTP({ className, containerClassName, pattern = DIGITS_ANY, onChange, ...props }) {
   const invalid = props['aria-invalid'] === true || props['aria-invalid'] === 'true'
   const mounted = useMounted()
   const container = cn(
@@ -45,13 +52,16 @@ function InputOTP({ className, containerClassName, pattern = REGEXP_ONLY_DIGITS,
       pattern={pattern}
       containerClassName={container}
       className={cn('disabled:cursor-not-allowed', className)}
+      pasteTransformer={toLatinDigits}
       {...props}
+      onChange={(v) => onChange?.(toLatinDigits(v))}
     />
   )
 }
 
 function InputOTPGroup({ className, ...props }) {
-  return <div data-slot="input-otp-group" className={cn('flex items-center gap-2', className)} {...props} />
+  // dir="ltr" on the row itself: OTPInput's dir lands on its hidden input, so without this the boxes reverse in Arabic.
+  return <div data-slot="input-otp-group" dir="ltr" className={cn('flex items-center gap-2', className)} {...props} />
 }
 
 function InputOTPSlot({ index, className, ...props }) {

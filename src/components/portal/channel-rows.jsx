@@ -21,7 +21,7 @@ export const CHANNELS = [
 ]
 
 /**
- * value: { whatsapp: true, email: true }. onChange(next). details: { whatsapp: '0551234567', email: 'a@b.sa' }
+ * value: { whatsapp: true, email: true }. onChange(next). details: { whatsapp: '+966 5• ••• 4321' } (always masked: the provider never sees a patient's contact)
  * (shown LTR). disabled: { email: «ما عندنا بريده» } → that row stays visible, disabled, with its reason (never hidden).
  * (shown LTR). legend: question above the rows (e.g. «وين ترسلها؟»). channels: override/limit the list.
  */

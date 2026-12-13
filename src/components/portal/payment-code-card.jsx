@@ -6,8 +6,9 @@
 // no raw hex); amount (H2, formatMoney); «رقم الدفع» Caption muted + code Label (LTR); waiting pill bg-muted
 // rounded-full + Spinner + Caption muted; methods Caption muted (text only, no logos); actions Outline sm
 // «رمز جديد» (`refresh-2`) · «اطبع الرمز» (`printer`), Arabic order right → left.
-// Expired (10-min validity over): QR faded with «انتهى الرمز», chip destructive, no waiting pill,
-// «رمز جديد» becomes the Default (primary) button.
+// Expired (Figma 38:20845 / EN 41:24928): chip «انتهى الرمز» destructive, QR faded (no label over it), sub unchanged,
+// the waiting pill shows «انتهت صلاحية الرمز بعد 10 دقائق…» (no spinner), «رمز جديد» becomes the primary, Print stays enabled.
+// EN Figma draws New code first; the portal rule (EN primary last) wins — listed in the Wave 0 report.
 import * as React from 'react'
 import { useLocale } from 'next-intl'
 import { QRCodeSVG } from 'qrcode.react'
@@ -25,10 +26,9 @@ const T = {
     ar: 'خلّ المريض يمسح الرمز بكاميرا جواله، ويدفع من صفحة نبضي الآمنة.',
     en: "Have the patient scan it with their phone camera and pay on Nabdi's secure page.",
   },
-  // Inferred (expired state not opened in Figma).
-  subExpired: {
-    ar: 'انتهى وقت الرمز. اطلع رمز جديد عشان يكمّل المريض الدفع.',
-    en: 'This code has expired. Make a new code so the patient can finish paying.',
+  expiredNote: {
+    ar: 'انتهت صلاحية الرمز بعد 10 دقائق. سوّ رمز جديد للمريض.',
+    en: 'The code expired after 10 minutes. Make a new one for the patient.',
   },
   expiredChip: { ar: 'انتهى الرمز', en: 'Code expired' },
   paymentNo: { ar: 'رقم الدفع', en: 'Payment no.' },
@@ -59,7 +59,7 @@ export function PaymentCodeCard({ code, url, amount, expiresAt, now, expired: fo
     </Button>
   )
   const print = (
-    <Button key="print" variant="outline" size="sm" onClick={onPrint} disabled={expired}>
+    <Button key="print" variant="outline" size="sm" onClick={onPrint}>
       <Icon name="printer" />
       {T.print[locale]}
     </Button>
@@ -82,7 +82,7 @@ export function PaymentCodeCard({ code, url, amount, expiresAt, now, expired: fo
       </div>
 
       <div className="flex flex-col items-center gap-4 text-center">
-        <p className="type-body-sm text-muted-foreground">{expired ? T.subExpired[locale] : T.sub[locale]}</p>
+        <p className="type-body-sm text-muted-foreground">{T.sub[locale]}</p>
 
         <div className="relative rounded-xl border border-border bg-card p-4 text-foreground">
           <QRCodeSVG
@@ -93,13 +93,8 @@ export function PaymentCodeCard({ code, url, amount, expiresAt, now, expired: fo
             fgColor="currentColor"
             role="img"
             aria-label={T.qr[locale](code)}
-            className={cn('block size-[200px] transition-opacity', expired && 'opacity-10')}
+            className={cn('block size-[200px] transition-opacity', expired && 'opacity-20')}
           />
-          {expired && (
-            <span className="absolute inset-0 flex items-center justify-center">
-              <span className="rounded-full bg-card px-3 py-1 type-label-sm text-destructive shadow-xs">{T.expiredChip[locale]}</span>
-            </span>
-          )}
         </div>
 
         <div className="type-h2 tabular-nums text-foreground">
@@ -112,12 +107,10 @@ export function PaymentCodeCard({ code, url, amount, expiresAt, now, expired: fo
           </bdi>
         </div>
 
-        {!expired && (
-          <div className="flex items-center gap-2 rounded-full bg-muted px-4 py-2 type-caption text-muted-foreground" aria-live="polite">
-            <Spinner size="sm" decorative />
-            {T.waiting[locale]}
-          </div>
-        )}
+        <div className="flex items-center gap-2 rounded-full bg-muted px-4 py-2 type-caption text-muted-foreground" aria-live="polite">
+          {!expired && <Spinner size="sm" decorative />}
+          {expired ? T.expiredNote[locale] : T.waiting[locale]}
+        </div>
         <p className="type-caption text-muted-foreground">{methods ?? T.methods[locale]}</p>
 
         <div className="flex flex-wrap items-center justify-center gap-2">{actions}</div>
