@@ -113,13 +113,6 @@
     },
     {
       "figma": "10:84",
-      "set": "Input Group · Coupon",
-      "code": [
-        "src/components/nabdi/coupon-input.jsx"
-      ]
-    },
-    {
-      "figma": "10:84",
       "set": "Input Group · Password",
       "code": [
         "src/components/nabdi/password-input.jsx"
@@ -502,34 +495,240 @@
       ]
     },
     {
-      "figma": "36:235",
-      "set": "Offer Card",
-      "code": [
-        "src/components/nabdi/offer-card.jsx"
-      ]
-    },
-    {
-      "figma": "36:299",
-      "set": "Service Card (product card)",
-      "code": [
-        "src/components/nabdi/product-card.jsx"
-      ]
-    },
-    {
-      "figma": "37:356",
-      "set": "Cart Item",
-      "code": [
-        "src/components/nabdi/cart-item.jsx"
-      ]
-    },
-    {
       "figma": "37:445",
       "set": "Order Summary",
       "code": [
         "src/components/nabdi/order-summary.jsx"
       ]
+    },
+    {
+      "figma": "10:219",
+      "set": "Input OTP",
+      "code": [
+        "src/components/ui/input-otp.jsx",
+        "src/components/nabdi/otp-field.jsx"
+      ]
+    },
+    {
+      "figma": "38:263",
+      "set": "Doctor Card",
+      "code": [
+        "src/components/nabdi/doctor-card.jsx"
+      ]
+    },
+    {
+      "figma": "38:403",
+      "set": "Clinic Card",
+      "code": [
+        "src/components/nabdi/clinic-card.jsx"
+      ]
+    },
+    {
+      "figma": "38:734",
+      "set": "Appointment Card",
+      "code": [
+        "src/components/nabdi/appointment-card.jsx"
+      ]
+    },
+    {
+      "figma": "39:282",
+      "set": "Time Slot",
+      "code": [
+        "src/components/nabdi/time-slot.jsx"
+      ]
+    },
+    {
+      "figma": "39:307",
+      "set": "Day Chip",
+      "code": [
+        "src/components/nabdi/day-chip.jsx"
+      ]
+    },
+    {
+      "figma": "39:508",
+      "set": "Time-slot Picker",
+      "code": [
+        "src/components/nabdi/time-slot-picker.jsx"
+      ]
+    },
+    {
+      "figma": "39:585",
+      "set": "Booking Stepper",
+      "code": [
+        "src/components/nabdi/stepper.jsx"
+      ]
+    },
+    {
+      "figma": "40:863",
+      "set": "QR Check-in Card",
+      "code": [
+        "src/components/nabdi/qr-checkin-card.jsx"
+      ]
     }
   ],
-  "local": [],
+  "local": [
+    {
+      "file": "A WZGuyPZFRyksd2LHFG5gAY",
+      "figma": "7:5419",
+      "set": "Portal Sidebar",
+      "code": [
+        "src/components/portal/portal-sidebar.jsx",
+        "src/components/portal/nav-config.js"
+      ]
+    },
+    {
+      "file": "A WZGuyPZFRyksd2LHFG5gAY",
+      "figma": "7:5420",
+      "set": "Portal Rail",
+      "code": [
+        "src/components/portal/portal-rail.jsx"
+      ]
+    },
+    {
+      "file": "A WZGuyPZFRyksd2LHFG5gAY",
+      "figma": "8:1267",
+      "set": "Portal Header",
+      "code": [
+        "src/components/portal/portal-header.jsx",
+        "src/components/portal/bookings-status.jsx",
+        "src/components/nabdi/dashboard-header.jsx"
+      ]
+    },
+    {
+      "file": "A WZGuyPZFRyksd2LHFG5gAY",
+      "figma": "11:2781",
+      "set": "Pause dialog (Shell)",
+      "code": [
+        "src/components/portal/pause-dialog.jsx"
+      ]
+    },
+    {
+      "file": "A WZGuyPZFRyksd2LHFG5gAY",
+      "figma": "11:2092",
+      "set": "Paused banner (Shell)",
+      "code": [
+        "src/components/portal/paused-banner.jsx"
+      ]
+    },
+    {
+      "file": "A WZGuyPZFRyksd2LHFG5gAY",
+      "figma": "12:2528",
+      "set": "Branch switcher (Shell)",
+      "code": [
+        "src/components/portal/branch-switcher.jsx"
+      ]
+    },
+    {
+      "file": "A WZGuyPZFRyksd2LHFG5gAY",
+      "figma": "12:2529",
+      "set": "User menu (Shell)",
+      "code": [
+        "src/components/portal/user-menu.jsx"
+      ]
+    },
+    {
+      "file": "A WZGuyPZFRyksd2LHFG5gAY",
+      "figma": "17:5726 · 56:5028",
+      "set": "Compact page top: Tabs row / Actions row / Greeting row",
+      "code": [
+        "src/components/portal/page-top.jsx"
+      ]
+    },
+    {
+      "file": "A WZGuyPZFRyksd2LHFG5gAY",
+      "figma": "17:6255",
+      "set": "Countdown chip (composition)",
+      "code": [
+        "src/components/portal/countdown-chip.jsx"
+      ]
+    },
+    {
+      "file": "A WZGuyPZFRyksd2LHFG5gAY",
+      "figma": "56:5028",
+      "set": "Stacked channel bar chart (composition)",
+      "code": [
+        "src/components/portal/channel-bar-chart.jsx"
+      ]
+    },
+    {
+      "file": "A WZGuyPZFRyksd2LHFG5gAY",
+      "figma": "21:6651 · 21:7769 · 22:7741",
+      "set": "Booking calendar day/week/month (composition)",
+      "code": [
+        "src/components/portal/booking-calendar/"
+      ]
+    },
+    {
+      "file": "B 3jPeXmDynM5uXdatzI7m7Y",
+      "figma": "2007:1075",
+      "set": "Staff week grid + shift chip (composition)",
+      "code": [
+        "src/components/portal/staff-week-grid.jsx",
+        "src/components/portal/shift-chip.jsx"
+      ]
+    },
+    {
+      "file": "C WgW8TmYfbGcn6XhGnMy2Ux",
+      "figma": "2023:3663",
+      "set": "Permissions matrix (composition)",
+      "code": [
+        "src/components/portal/permissions-matrix.jsx"
+      ]
+    },
+    {
+      "file": "B 3jPeXmDynM5uXdatzI7m7Y",
+      "figma": "2027:2910",
+      "set": "Visit timeline + map placeholder (composition)",
+      "code": [
+        "src/components/portal/visit-timeline.jsx",
+        "src/components/portal/map-placeholder.jsx"
+      ]
+    },
+    {
+      "file": "C WgW8TmYfbGcn6XhGnMy2Ux",
+      "figma": "2012:54",
+      "set": "Rating breakdown (composition)",
+      "code": [
+        "src/components/portal/rating-breakdown.jsx"
+      ]
+    },
+    {
+      "file": "B 3jPeXmDynM5uXdatzI7m7Y",
+      "figma": "2025:54",
+      "set": "Load bar (composition)",
+      "code": [
+        "src/components/portal/load-bar.jsx"
+      ]
+    },
+    {
+      "file": "A WZGuyPZFRyksd2LHFG5gAY",
+      "figma": "37:20988",
+      "set": "Payment-code QR card (composition)",
+      "code": [
+        "src/components/portal/payment-code-card.jsx"
+      ]
+    },
+    {
+      "file": "A WZGuyPZFRyksd2LHFG5gAY",
+      "figma": "27:9003 · C 2008:3537",
+      "set": "Send-to-patient block (composition)",
+      "code": [
+        "src/components/portal/send-to-patient.jsx"
+      ]
+    },
+    {
+      "file": "A WZGuyPZFRyksd2LHFG5gAY",
+      "figma": "—",
+      "set": "Portal patterns from Supply (action row, rating, section nav, summary box, channel rows, list row)",
+      "code": [
+        "src/components/portal/action-row.jsx",
+        "src/components/portal/rating.jsx",
+        "src/components/portal/section-nav.jsx",
+        "src/components/portal/summary-box.jsx",
+        "src/components/portal/channel-rows.jsx",
+        "src/components/portal/list-row.jsx"
+      ]
+    }
+  ],
   "frames": []
 }
