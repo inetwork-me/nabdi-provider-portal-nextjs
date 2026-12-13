@@ -22,16 +22,19 @@ export const CHANNELS = [
 
 /**
  * value: { whatsapp: true, email: true }. onChange(next). details: { whatsapp: '0551234567', email: 'a@b.sa' }
+ * (shown LTR). disabled: { email: «ما عندنا بريده» } → that row stays visible, disabled, with its reason (never hidden).
  * (shown LTR). legend: question above the rows (e.g. «وين ترسلها؟»). channels: override/limit the list.
  */
-export function ChannelRows({ value = {}, onChange, details = {}, legend, channels = CHANNELS, className }) {
+export function ChannelRows({ value = {}, onChange, details = {}, disabled = {}, legend, channels = CHANNELS, className }) {
   const locale = useLocale()
   const id = React.useId()
   return (
     <fieldset data-slot="channel-rows" className={cn('flex flex-col gap-3', className)}>
       {legend && <legend className="mb-3 type-label-sm text-foreground">{legend}</legend>}
       {channels.map((c) => {
-        const checked = !!value[c.key]
+        const reason = disabled[c.key]
+        const off = reason != null
+        const checked = !off && !!value[c.key]
         const detail = details[c.key] ?? c.detail?.[locale]
         const isContact = !!details[c.key]
         const cid = `${id}-${c.key}`
@@ -40,19 +43,21 @@ export function ChannelRows({ value = {}, onChange, details = {}, legend, channe
             key={c.key}
             htmlFor={cid}
             className={cn(
-              'flex min-h-11 cursor-pointer items-center gap-3 rounded-lg border bg-card p-3 transition-colors hover:bg-accent/40',
+              'flex min-h-11 items-center gap-3 rounded-lg border bg-card p-3 transition-colors',
+              off ? 'cursor-not-allowed opacity-60' : 'cursor-pointer hover:bg-accent/40',
               checked ? 'border-primary' : 'border-border',
             )}
           >
             <span className="flex min-w-0 flex-1 flex-col gap-0.5">
               <span className="type-label-sm text-foreground">{c.label[locale]}</span>
-              {detail && (
+              {off && <span className="type-caption text-muted-foreground">{reason}</span>}
+              {!off && detail && (
                 <span className="truncate type-caption text-muted-foreground">
                   {isContact ? <bdi dir="ltr">{detail}</bdi> : detail}
                 </span>
               )}
             </span>
-            <Checkbox id={cid} checked={checked} onCheckedChange={(v) => onChange?.({ ...value, [c.key]: v === true })} />
+            <Checkbox id={cid} checked={checked} disabled={off} onCheckedChange={(v) => onChange?.({ ...value, [c.key]: v === true })} />
           </label>
         )
       })}

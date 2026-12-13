@@ -109,6 +109,7 @@ function SlotGroup({ id, icon, label, slots, value, onChange, locale, rtl }) {
  * footer sticks to the bottom of the scroll container. Weeks move by 7 days; Previous stops at `minDate`.
  *
  * Props: start (ISO first day shown), minDate (ISO, optional), date / onDateChange (ISO), time / onTimeChange ("16:30"),
+ * showContinue=false hides Continue when a dialog footer owns the action (Reschedule 31:10635).
  * getSlots(iso) → { morning: [{ time, booked }], evening: [...] }, isDayDisabled(iso), onContinue({ date, time }),
  * onMoreDates (optional: shows a "More dates" link that opens the shared Date Picker — not drawn in Figma), title.
  */
@@ -122,6 +123,7 @@ export function TimeSlotPicker({
   getSlots,
   isDayDisabled,
   onContinue,
+  showContinue = true,
   onMoreDates,
   title,
   className,
@@ -219,9 +221,11 @@ export function TimeSlotPicker({
         <span className="min-w-0 flex-1 type-label-sm text-foreground" aria-live="polite">
           {summary}
         </span>
-        <Button type="button" disabled={!date || !time} onClick={() => onContinue?.({ date, time })}>
-          {t.cont}
-        </Button>
+        {showContinue && (
+          <Button type="button" disabled={!date || !time} onClick={() => onContinue?.({ date, time })}>
+            {t.cont}
+          </Button>
+        )}
       </div>
     </div>
   )

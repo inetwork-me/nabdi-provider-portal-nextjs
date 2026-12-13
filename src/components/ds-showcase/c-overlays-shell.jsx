@@ -223,6 +223,7 @@ function RescheduleBody() {
         </p>
         <TimeSlotPicker
           className="max-w-none"
+          showContinue={false}
           title={L({ ar: 'د. ريم الشهري', en: 'Dr. Reem Al-Shehri' })}
           start={DEMO_TODAY}
           minDate={DEMO_TODAY}
@@ -818,7 +819,9 @@ export function ShowcaseC() {
               { key: 'nabdi', label: { ar: 'تطبيق نبضي', en: 'Nabdi app' }, detail: { ar: 'يوافق ويدفع من التطبيق', en: 'Approves and pays in the app' } },
               { key: 'sms', label: { ar: 'رسالة نصية', en: 'SMS' }, detail: { ar: 'فيه رقم جوال في ملفه', en: 'Mobile number on file' } },
               { key: 'whatsapp', label: { ar: 'واتساب', en: 'WhatsApp' }, detail: { ar: 'فيه رقم جوال في ملفه', en: 'Mobile number on file' } },
+              { key: 'email', label: { ar: 'الإيميل', en: 'Email' } },
             ]}
+            disabled={{ email: L({ ar: 'ما عندنا بريده', en: 'No email on file' }) }}
           />
         </Demo>
 
