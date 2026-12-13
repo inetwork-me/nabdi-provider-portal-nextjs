@@ -1,0 +1,535 @@
+{
+  "$comment": "Figma → code map. sets: Nabdi DS file (DS components, copied from Supply). local: portal-local components + compositions (file A Components · local 5:4). frames: portal frames → routes (filled per wave). Keep in step with docs/DS_CHANGES.md.",
+  "dsSource": {
+    "repo": "D:/INetwork/Nabdi/Nabdi Supply/nabdi-supply-web",
+    "commit": "fa801cb",
+    "note": "Brief named b262d31; Supply HEAD at copy time was fa801cb (2026-12-13). Copied: src/components/ui, src/components/nabdi, globals.css, fonts, i18n, notify, store/http helpers."
+  },
+  "figmaFiles": {
+    "ds": "dzx4lpdiQ1hhQP6wON2mLX",
+    "portalA": "WZGuyPZFRyksd2LHFG5gAY",
+    "portalB": "3jPeXmDynM5uXdatzI7m7Y",
+    "portalC": "WgW8TmYfbGcn6XhGnMy2Ux"
+  },
+  "tokens": {
+    "figma": "Theme / Primitives / Radius / Spacing / Language collections",
+    "code": "src/app/globals.css"
+  },
+  "icons": {
+    "figma": "Icons page 3:8 (Icon/<iconsax-name>)",
+    "code": "src/components/icons.jsx"
+  },
+  "sets": [
+    {
+      "figma": "6:2050",
+      "set": "Button",
+      "code": [
+        "src/components/ui/button.jsx"
+      ]
+    },
+    {
+      "figma": "6:2723",
+      "set": "Icon Button",
+      "code": [
+        "src/components/ui/button.jsx"
+      ]
+    },
+    {
+      "figma": "8:146",
+      "set": "Badge",
+      "code": [
+        "src/components/ui/badge.jsx"
+      ]
+    },
+    {
+      "figma": "8:187",
+      "set": "Price Tag",
+      "code": [
+        "src/components/nabdi/price-tag.jsx"
+      ]
+    },
+    {
+      "figma": "8:197",
+      "set": "Kbd",
+      "code": [
+        "src/components/ui/kbd.jsx"
+      ]
+    },
+    {
+      "figma": "9:158",
+      "set": "Label",
+      "code": [
+        "src/components/ui/label.jsx"
+      ]
+    },
+    {
+      "figma": "9:213",
+      "set": "Field",
+      "code": [
+        "src/components/ui/field.jsx"
+      ]
+    },
+    {
+      "figma": "9:126",
+      "set": "Input",
+      "code": [
+        "src/components/ui/input.jsx"
+      ]
+    },
+    {
+      "figma": "9:147",
+      "set": "Textarea",
+      "code": [
+        "src/components/ui/textarea.jsx"
+      ]
+    },
+    {
+      "figma": "10:84",
+      "set": "Input Group",
+      "code": [
+        "src/components/ui/input-group.jsx"
+      ]
+    },
+    {
+      "figma": "10:84",
+      "set": "Input Group · Search",
+      "code": [
+        "src/components/nabdi/search-input.jsx"
+      ]
+    },
+    {
+      "figma": "10:84",
+      "set": "Input Group · Currency",
+      "code": [
+        "src/components/nabdi/currency-input.jsx"
+      ]
+    },
+    {
+      "figma": "10:84",
+      "set": "Input Group · Phone",
+      "code": [
+        "src/components/nabdi/phone-input.jsx"
+      ]
+    },
+    {
+      "figma": "10:84",
+      "set": "Input Group · Coupon",
+      "code": [
+        "src/components/nabdi/coupon-input.jsx"
+      ]
+    },
+    {
+      "figma": "10:84",
+      "set": "Input Group · Password",
+      "code": [
+        "src/components/nabdi/password-input.jsx"
+      ]
+    },
+    {
+      "figma": "10:125",
+      "set": "Select",
+      "code": [
+        "src/components/ui/select.jsx",
+        "src/components/nabdi/responsive-select.jsx"
+      ]
+    },
+    {
+      "figma": "17:446",
+      "set": "Select Content",
+      "code": [
+        "src/components/ui/select.jsx"
+      ]
+    },
+    {
+      "figma": "17:232",
+      "set": "Menu Item (select item)",
+      "code": [
+        "src/components/ui/select.jsx"
+      ]
+    },
+    {
+      "figma": "10:174",
+      "set": "Date Field",
+      "code": [
+        "src/components/nabdi/date-field.jsx"
+      ]
+    },
+    {
+      "figma": "31:1388",
+      "set": "Date Picker",
+      "code": [
+        "src/components/nabdi/date-picker.jsx"
+      ]
+    },
+    {
+      "figma": "30:1290",
+      "set": "Calendar",
+      "code": [
+        "src/components/nabdi/calendar.jsx"
+      ]
+    },
+    {
+      "figma": "30:151",
+      "set": "Calendar Day",
+      "code": [
+        "src/components/nabdi/calendar.jsx"
+      ]
+    },
+    {
+      "figma": "31:737",
+      "set": "Calendar Switch",
+      "code": [
+        "src/components/nabdi/calendar-switch.jsx"
+      ]
+    },
+    {
+      "figma": "11:30",
+      "set": "Checkbox",
+      "code": [
+        "src/components/ui/checkbox.jsx"
+      ]
+    },
+    {
+      "figma": "11:43",
+      "set": "Radio",
+      "code": [
+        "src/components/ui/radio-group.jsx"
+      ]
+    },
+    {
+      "figma": "11:183",
+      "set": "Radio Card",
+      "code": [
+        "src/components/nabdi/radio-card.jsx"
+      ]
+    },
+    {
+      "figma": "11:68",
+      "set": "Switch",
+      "code": [
+        "src/components/ui/switch.jsx"
+      ]
+    },
+    {
+      "figma": "11:148",
+      "set": "Choice Row",
+      "code": [
+        "src/components/nabdi/choice-row.jsx"
+      ]
+    },
+    {
+      "figma": "13:243",
+      "set": "Spinner",
+      "code": [
+        "src/components/ui/spinner.jsx"
+      ]
+    },
+    {
+      "figma": "21:657",
+      "set": "Bottom Sheet",
+      "code": [
+        "src/components/ui/drawer.jsx"
+      ]
+    },
+    {
+      "figma": "12:237",
+      "set": "Tabs",
+      "code": [
+        "src/components/ui/tabs.jsx"
+      ]
+    },
+    {
+      "figma": "12:110",
+      "set": "Tab Trigger",
+      "code": [
+        "src/components/ui/tabs.jsx"
+      ]
+    },
+    {
+      "figma": "12:318",
+      "set": "Filter Chip",
+      "code": [
+        "src/components/nabdi/filter-chip.jsx"
+      ]
+    },
+    {
+      "figma": "13:74",
+      "set": "Alert",
+      "code": [
+        "src/components/ui/alert.jsx"
+      ]
+    },
+    {
+      "figma": "13:209",
+      "set": "Toast",
+      "code": [
+        "src/components/ui/sonner.jsx",
+        "src/components/nabdi/notify.js"
+      ]
+    },
+    {
+      "figma": "13:291",
+      "set": "Empty",
+      "code": [
+        "src/components/ui/empty.jsx"
+      ]
+    },
+    {
+      "figma": "13:230",
+      "set": "Progress",
+      "code": [
+        "src/components/ui/progress.jsx"
+      ]
+    },
+    {
+      "figma": "13:256",
+      "set": "Skeleton",
+      "code": [
+        "src/components/ui/skeleton.jsx"
+      ]
+    },
+    {
+      "figma": "14:146",
+      "set": "Card",
+      "code": [
+        "src/components/ui/card.jsx"
+      ]
+    },
+    {
+      "figma": "14:42",
+      "set": "Avatar",
+      "code": [
+        "src/components/ui/avatar.jsx"
+      ]
+    },
+    {
+      "figma": "14:149",
+      "set": "Separator",
+      "code": [
+        "src/components/ui/separator.jsx"
+      ]
+    },
+    {
+      "figma": "14:158",
+      "set": "Tooltip",
+      "code": [
+        "src/components/ui/tooltip.jsx"
+      ]
+    },
+    {
+      "figma": "14:1064",
+      "set": "Table",
+      "code": [
+        "src/components/ui/table.jsx",
+        "src/components/nabdi/data-table.jsx"
+      ]
+    },
+    {
+      "figma": "14:877",
+      "set": "Table Row",
+      "code": [
+        "src/components/ui/table.jsx",
+        "src/components/nabdi/data-table.jsx"
+      ]
+    },
+    {
+      "figma": "24:321",
+      "set": "Pagination",
+      "code": [
+        "src/components/ui/pagination.jsx",
+        "src/components/nabdi/pager.jsx"
+      ]
+    },
+    {
+      "figma": "22:195",
+      "set": "Accordion",
+      "code": [
+        "src/components/ui/accordion.jsx"
+      ]
+    },
+    {
+      "figma": "22:148",
+      "set": "Accordion Item",
+      "code": [
+        "src/components/ui/accordion.jsx"
+      ]
+    },
+    {
+      "figma": "22:250",
+      "set": "Collapsible",
+      "code": [
+        "src/components/ui/collapsible.jsx"
+      ]
+    },
+    {
+      "figma": "42:387",
+      "set": "Stat Card",
+      "code": [
+        "src/components/nabdi/stat-card.jsx"
+      ]
+    },
+    {
+      "figma": "32:401",
+      "set": "Chart Card",
+      "code": [
+        "src/components/nabdi/chart-card.jsx"
+      ]
+    },
+    {
+      "figma": "32:422",
+      "set": "Chart Tooltip",
+      "code": [
+        "src/components/ui/chart.jsx"
+      ]
+    },
+    {
+      "figma": "39:585",
+      "set": "Booking Stepper (generic status Stepper)",
+      "code": [
+        "src/components/nabdi/stepper.jsx"
+      ]
+    },
+    {
+      "figma": "42:240",
+      "set": "Page Header",
+      "code": [
+        "src/components/nabdi/page-header.jsx"
+      ]
+    },
+    {
+      "figma": "20:436",
+      "set": "Dialog",
+      "code": [
+        "src/components/ui/dialog.jsx"
+      ]
+    },
+    {
+      "figma": "20:537",
+      "set": "Alert Dialog",
+      "code": [
+        "src/components/ui/alert-dialog.jsx"
+      ]
+    },
+    {
+      "figma": "21:482",
+      "set": "Sheet",
+      "code": [
+        "src/components/ui/sheet.jsx"
+      ]
+    },
+    {
+      "figma": "21:657",
+      "set": "Bottom Sheet (responsive wrapper)",
+      "code": [
+        "src/components/nabdi/responsive-dialog.jsx"
+      ]
+    },
+    {
+      "figma": "17:351",
+      "set": "Dropdown Menu",
+      "code": [
+        "src/components/ui/dropdown-menu.jsx"
+      ]
+    },
+    {
+      "figma": "17:232",
+      "set": "Menu Item",
+      "code": [
+        "src/components/ui/dropdown-menu.jsx"
+      ]
+    },
+    {
+      "figma": "18:396",
+      "set": "Command",
+      "code": [
+        "src/components/ui/command.jsx"
+      ]
+    },
+    {
+      "figma": "24:218",
+      "set": "Breadcrumb",
+      "code": [
+        "src/components/ui/breadcrumb.jsx"
+      ]
+    },
+    {
+      "figma": "34:468",
+      "set": "Scroll Area",
+      "code": [
+        "src/components/ui/scroll-area.jsx"
+      ]
+    },
+    {
+      "figma": "28:796",
+      "set": "Language Switch",
+      "code": [
+        "src/components/nabdi/language-switch.jsx"
+      ]
+    },
+    {
+      "figma": "27:225",
+      "set": "Sidebar Item",
+      "code": [
+        "src/components/nabdi/sidebar-item.jsx"
+      ]
+    },
+    {
+      "figma": "27:235",
+      "set": "Rail Item",
+      "code": [
+        "src/components/nabdi/rail-item.jsx"
+      ]
+    },
+    {
+      "figma": "28:889",
+      "set": "Dashboard Header",
+      "code": [
+        "src/components/nabdi/dashboard-header.jsx"
+      ]
+    },
+    {
+      "figma": "42:695",
+      "set": "Filter Bar",
+      "code": [
+        "src/components/nabdi/filter-bar.jsx"
+      ]
+    },
+    {
+      "figma": "100:2256",
+      "set": "Help Bar",
+      "code": [
+        "src/components/nabdi/help-bar.jsx"
+      ]
+    },
+    {
+      "figma": "36:235",
+      "set": "Offer Card",
+      "code": [
+        "src/components/nabdi/offer-card.jsx"
+      ]
+    },
+    {
+      "figma": "36:299",
+      "set": "Service Card (product card)",
+      "code": [
+        "src/components/nabdi/product-card.jsx"
+      ]
+    },
+    {
+      "figma": "37:356",
+      "set": "Cart Item",
+      "code": [
+        "src/components/nabdi/cart-item.jsx"
+      ]
+    },
+    {
+      "figma": "37:445",
+      "set": "Order Summary",
+      "code": [
+        "src/components/nabdi/order-summary.jsx"
+      ]
+    }
+  ],
+  "local": [],
+  "frames": []
+}
