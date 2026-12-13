@@ -1,0 +1,10 @@
+{
+  "app": {
+    "name": "Nabdi Provider Portal",
+    "tagline": "Hospitals, clinics and home-care providers run their work through Nabdi"
+  },
+  "ds": {
+    "title": "Nabdi Design System",
+    "description": "Every design system component the Provider Portal pages use, in Arabic and English."
+  }
+}

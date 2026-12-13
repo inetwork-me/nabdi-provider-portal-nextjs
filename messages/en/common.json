@@ -1,0 +1,11 @@
+{
+  "errors": {
+    "network": "We couldn't reach the server. Check your connection and try again.",
+    "server": "Something went wrong on our side. Try again.",
+    "invalidBody": "The data sent was incomplete or invalid.",
+    "notFound": "We couldn't find that record.",
+    "branchNotFound": "We couldn't find that branch.",
+    "storeBusy": "The system is busy. Try again in a few seconds."
+  },
+  "comingSoon": "This step arrives in a later wave."
+}
