@@ -1,1 +1,59 @@
-{}
+{
+  "nav": {
+    "main": "Main navigation",
+    "collapse": "Collapse sidebar",
+    "expand": "Expand sidebar",
+    "nabdi": "Nabdi",
+    "countDetail": {
+      "bookings": "{count} awaiting your reply",
+      "home-care": "{count} awaiting assignment",
+      "reviews": "{count} awaiting your reply",
+      "notifications": "{count} new"
+    }
+  },
+  "branch": {
+    "label": "Your branches",
+    "all": "All branches",
+    "manage": "Manage branches",
+    "switch": "Switch branch"
+  },
+  "user": {
+    "menu": "Account menu",
+    "profile": "My profile",
+    "password": "Change password",
+    "notificationPrefs": "Notification preferences",
+    "help": "Help",
+    "logout": "Log out"
+  },
+  "header": {
+    "search": "Search patients or bookings"
+  },
+  "status": {
+    "label": "Bookings status",
+    "accepting": "Accepting bookings",
+    "paused": "Bookings paused"
+  },
+  "pause": {
+    "title": "Pause bookings?",
+    "description": "We stop showing your slots to patients on Nabdi. Requests that already arrived still wait for your reply.",
+    "untilResume": "Until I resume it",
+    "untilResumeDesc": "Only from the same switch",
+    "hour": "For 1 hour",
+    "hourDesc": "Resumes at <t>{time}</t>",
+    "endOfDay": "Until end of day",
+    "endOfDayDesc": "Resumes tomorrow at <t>{time}</t>",
+    "cancel": "Cancel",
+    "confirm": "Pause bookings"
+  },
+  "paused": {
+    "title": "Bookings are paused",
+    "description": "Patients can't see your slots on Nabdi until you resume. Confirmed bookings stay as they are.",
+    "resume": "Resume bookings"
+  },
+  "toast": {
+    "paused": "Bookings paused",
+    "pausedDesc": "Resume it from the same switch anytime",
+    "resumed": "Bookings resumed",
+    "resumedDesc": "Your slots are visible to patients on Nabdi now"
+  }
+}

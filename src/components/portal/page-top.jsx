@@ -1,0 +1,136 @@
+'use client'
+
+// Compact page top (brief §5b, WAVE0 map B6). No page title block: the page name is the last breadcrumb crumb.
+// TabsRow (Bookings › New requests 17:6129 / EN 33:11387): flex justify-between, first child of the content.
+//   Tabs = DS Tabs Segmented (glass) at the logical start; tabs are routes (onValueChange or the tab's href).
+//   Page actions at the logical end, gap 2, Buttons default (36): LEFT → RIGHT in both languages export · secondary ·
+//   primary (= primary rightmost; DOM in reading order via primaryRightmost). No tabs → actions-only row at the end.
+//   No actions and no tabs → renders nothing.
+//   Below 1024 (768 frame 17:6451): only the primary, as a round Icon Button (aria-label + tooltip = its label).
+// GreetingRow (Dashboard only, 64:26474 / EN 61:6721): ~52 high; greeting (Title) + date line (Caption muted) at the
+//   start, page actions at the end (same rules).
+import * as React from 'react'
+import { useLocale } from 'next-intl'
+import { cn } from '@/lib/utils'
+import { Icon } from '@/components/icons'
+import { Link, useRouter } from '@/i18n/navigation'
+import { primaryRightmost } from '@/lib/reading-order'
+import { Button } from '@/components/ui/button'
+import { SimpleTooltip } from '@/components/ui/tooltip'
+import { Tabs, TabsList, TabsTrigger } from '@/components/ui/tabs'
+
+/** One action: { label, icon, onClick, href, disabled, loading }. */
+function ActionButton({ action, variant }) {
+  const { label, icon, onClick, href, disabled, loading } = action
+  const content = (
+    <>
+      {icon && <Icon name={icon} size={16} />}
+      {label}
+    </>
+  )
+  if (href) {
+    return (
+      <Button variant={variant} asChild>
+        <Link href={href}>{content}</Link>
+      </Button>
+    )
+  }
+  return (
+    <Button variant={variant} onClick={onClick} disabled={disabled} loading={loading}>
+      {content}
+    </Button>
+  )
+}
+
+/** Round primary Icon Button for < 1024 (FIGMA 768: `add` 36 round). */
+function CompactPrimary({ action }) {
+  const { label, icon = 'add', onClick, href, disabled } = action
+  const btn = href ? (
+    <Button size="icon" shape="round" aria-label={label} asChild>
+      <Link href={href}>
+        <Icon name={icon} size={16} />
+      </Link>
+    </Button>
+  ) : (
+    <Button size="icon" shape="round" aria-label={label} onClick={onClick} disabled={disabled}>
+      <Icon name={icon} size={16} />
+    </Button>
+  )
+  return <SimpleTooltip label={label}>{btn}</SimpleTooltip>
+}
+
+/**
+ * actions = { export, secondary, primary } (any can be missing). Export defaults to the `export` icon.
+ * Full row ≥ 1024; below it only the primary (round) — or, without a primary, the other buttons as they are.
+ */
+export function PageActions({ actions, className }) {
+  const locale = useLocale()
+  if (!actions) return null
+  const { export: exp, secondary, primary } = actions
+  if (!exp && !secondary && !primary) return null
+  const full = [
+    exp && <ActionButton key="export" variant="outline" action={{ icon: 'export', ...exp }} />,
+    secondary && <ActionButton key="secondary" variant="outline" action={secondary} />,
+    primary && <ActionButton key="primary" variant="default" action={primary} />,
+  ].filter(Boolean)
+  return (
+    <div data-slot="page-actions" className={cn('flex shrink-0 items-center gap-2', className)}>
+      <div className={cn('flex items-center gap-2', primary && 'max-lg:hidden')}>{primaryRightmost(full, locale)}</div>
+      {primary && (
+        <div className="lg:hidden">
+          <CompactPrimary action={primary} />
+        </div>
+      )}
+    </div>
+  )
+}
+
+/**
+ * tabs = [{ value, label, href, icon, count }]. value: current tab. onValueChange(value) — defaults to router.push(tab.href).
+ * label: aria-label of the tab list. actions: see PageActions.
+ */
+export function TabsRow({ tabs, value, onValueChange, label, actions, className }) {
+  const router = useRouter()
+  const hasTabs = tabs?.length > 0
+  const hasActions = actions && (actions.export || actions.secondary || actions.primary)
+  if (!hasTabs && !hasActions) return null
+  const change = (v) => {
+    if (onValueChange) return onValueChange(v)
+    const tab = tabs.find((x) => x.value === v)
+    if (tab?.href) router.push(tab.href)
+  }
+  return (
+    <div data-slot="tabs-row" className={cn('flex min-w-0 items-center gap-4', hasTabs ? 'justify-between' : 'justify-end', className)}>
+      {hasTabs && (
+        <Tabs value={value} onValueChange={change} className="min-w-0">
+          <TabsList aria-label={label}>
+            {tabs.map((tab) => (
+              <TabsTrigger key={tab.value} value={tab.value} icon={tab.icon} count={tab.count}>
+                {tab.label}
+              </TabsTrigger>
+            ))}
+          </TabsList>
+        </Tabs>
+      )}
+      <PageActions actions={actions} />
+    </div>
+  )
+}
+
+/** Pages without tabs: the actions-only row at the logical end. */
+export function ActionsRow({ actions, className }) {
+  return <TabsRow actions={actions} className={className} />
+}
+
+/** Dashboard only. title: «صباح الخير يا سارة»; caption: the date line (Hijri · Gregorian · branch). */
+export function GreetingRow({ title, caption, actions, className }) {
+  return (
+    <div data-slot="greeting-row" className={cn('flex min-h-13 items-center justify-between gap-4', className)}>
+      <div className="flex min-w-0 flex-col gap-0.5">
+        <h1 className="type-title text-foreground">{title}</h1>
+        {caption && <p className="type-caption text-muted-foreground">{caption}</p>}
+      </div>
+      <PageActions actions={actions} />
+    </div>
+  )
+}

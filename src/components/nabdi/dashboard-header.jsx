@@ -5,8 +5,10 @@
 //   Breadcrumb · spacer · Search (Input Group Search, w-280, ⌘K → CommandDialog; hidden below 1024 like the
 //   Supply 768 frames; ⌘K still opens the command search) · Language Switch · Notifications (Ghost Icon Button + unread dot at the
 //   top-right of the bell in both languages, as in Figma) · Avatar sm (account menu).
-// The DS sidebar toggle is removed in Supply (the sidebar has its own collapse button). The orphan 1×20 divider
-// still drawn in the Supply frames is OMITTED here (design question, map §6.14).
+// The DS sidebar toggle is removed (the sidebar has its own collapse button). No 1×20 divider (the Portal Header 8:1267
+// has none). Portal additions (all optional, backwards-compatible): `statusSlot` (Bookings status pill, between the
+// breadcrumb spacer and the search), `accountMenu` (replaces the default avatar menu, e.g. the portal User menu),
+// `searchPlaceholder`.
 import * as React from 'react'
 import { useLocale } from 'next-intl'
 import { cn } from '@/lib/utils'
@@ -24,9 +26,9 @@ import { DEMO_USER, NAV_GROUPS, findNavItem, SUB_CRUMBS } from '@/components/por
 
 const T = {
   home: { ar: 'الرئيسية', en: 'Home' },
-  search: { ar: 'دوّر على منتج، تشغيلة أو طلب', en: 'Search products, batches or orders' },
+  search: { ar: 'دوّر على مريض، حجز أو فاتورة', en: 'Search patients or bookings' },
   searchTitle: { ar: 'البحث', en: 'Search' },
-  searchDesc: { ar: 'دوّر على منتج، تشغيلة أو طلب، أو روح لأي صفحة', en: 'Search products, batches or orders, or jump to a page' },
+  searchDesc: { ar: 'دوّر على مريض، حجز أو فاتورة، أو روح لأي صفحة', en: 'Search patients or bookings, or jump to a page' },
   goTo: { ar: 'روح إلى', en: 'Go to' },
   empty: { ar: 'ما لقينا شي يطابق بحثك', en: 'Nothing matches your search' },
   notifications: { ar: 'الإشعارات', en: 'Notifications' },
@@ -43,15 +45,26 @@ function useDefaultCrumbs(locale) {
   const item = findNavItem(pathname)
   if (!item) return [{ label: T.home[locale] }]
   const sub = SUB_CRUMBS[pathname]
-  if (sub) return [{ label: T.home[locale], href: '/dashboard' }, { label: item.label[locale], href: item.href }, { label: sub[locale] }]
-  return [{ label: T.home[locale], href: '/dashboard' }, { label: item.label[locale] }]
+  if (item.href === '/') return [{ label: item.label[locale] }]
+  if (sub) return [{ label: T.home[locale], href: '/' }, { label: item.label[locale], href: item.href }, { label: sub[locale] }]
+  return [{ label: T.home[locale], href: '/' }, { label: item.label[locale] }]
 }
 
 /**
  * crumbs: [{ label, href }] (last = current page). unread: show the dot. user: { initials, name } (bilingual pairs ok).
  * onSignOut: account menu action. searchSlot: replace the search (rare).
  */
-export function DashboardHeader({ crumbs, unread = true, user = DEMO_USER, onSignOut, className, sticky = true }) {
+export function DashboardHeader({
+  crumbs,
+  unread = true,
+  user = DEMO_USER,
+  onSignOut,
+  className,
+  sticky = true,
+  statusSlot,
+  accountMenu,
+  searchPlaceholder,
+}) {
   const locale = useLocale()
   const t = (k) => T[k][locale]
   const pick = (v) => (v && typeof v === 'object' ? v[locale] : v)
@@ -96,9 +109,11 @@ export function DashboardHeader({ crumbs, unread = true, user = DEMO_USER, onSig
       {/* below md the breadcrumb is hidden; keep the end controls pushed to the end */}
       <div className="flex-1 md:hidden" aria-hidden="true" />
 
+      {statusSlot}
+
       <div className="w-[280px] shrink-0 max-lg:hidden">
         <SearchInput
-          placeholder={t('search')}
+          placeholder={searchPlaceholder ?? t('search')}
           value={query}
           shortcut
           onShortcut={openCommand}
@@ -120,6 +135,7 @@ export function DashboardHeader({ crumbs, unread = true, user = DEMO_USER, onSig
         </Button>
       </SimpleTooltip>
 
+      {accountMenu ?? (
       <ResponsiveMenu
         title={pick(user.name)}
         showLabel
@@ -141,9 +157,10 @@ export function DashboardHeader({ crumbs, unread = true, user = DEMO_USER, onSig
           { key: 'out', label: t('signOut'), icon: 'logout', variant: 'destructive', separatorBefore: true, onSelect: onSignOut },
         ]}
       />
+      )}
 
       <CommandDialog open={open} onOpenChange={setOpen} title={t('searchTitle')} description={t('searchDesc')}>
-        <CommandInput placeholder={t('search')} value={query} onValueChange={setQuery} />
+        <CommandInput placeholder={searchPlaceholder ?? t('search')} value={query} onValueChange={setQuery} />
         <CommandList>
           <CommandEmpty>{t('empty')}</CommandEmpty>
           <CommandGroup heading={t('goTo')}>

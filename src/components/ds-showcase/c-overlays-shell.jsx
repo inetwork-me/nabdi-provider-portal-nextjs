@@ -677,7 +677,7 @@ export function ShowcaseC() {
         <Frame label="1184">
           <DashboardHeader
             sticky={false}
-            crumbs={[{ label: L({ ar: 'الرئيسية', en: 'Home' }), href: '/dashboard' }, { label: L({ ar: 'السوق', en: 'Marketplace' }), href: '/marketplace' }, { label: L({ ar: 'السلة', en: 'Cart' }) }]}
+            crumbs={[{ label: L({ ar: 'الرئيسية', en: 'Home' }), href: '/' }, { label: L({ ar: 'الحجوزات', en: 'Bookings' }) }]}
           />
         </Frame>
       </Section>

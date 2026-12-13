@@ -1,7 +1,9 @@
 // Provider Portal navigation (Portal Sidebar 7:5419 / Rail 7:5420, file A; DESIGN_LOG "Sidebar groups + icons").
 // The Sidebar and the Rail are built ONLY from this list. Each item has a `module` key so a branch or role can hide it
 // (hiddenModules): a hidden module simply isn't rendered and an empty group disappears with it. No flow breaks.
-// Labels word for word from Figma (AR frames 7:3779, EN 7:4916). Logout lives in the user menu, not here.
+// Labels word for word from Figma: AR 7:3779, EN = the shell frames (13:7524 «Home», «Services & finance», «Settings»;
+// the EN master 7:4916 still says "Dashboard"). Branch menu EN says "Al Aziziyah branch", the sidebar line "Aziziyah branch"
+// (both as drawn). Logout lives in the user menu, not here.
 
 export const NAV_GROUPS = [
   {
@@ -16,7 +18,7 @@ export const NAV_GROUPS = [
   },
   {
     key: 'services-money',
-    label: { ar: 'الخدمات والمال', en: 'Services & money' },
+    label: { ar: 'الخدمات والمال', en: 'Services & finance' },
     items: [
       { module: 'services', href: '/services', icon: 'tag', label: { ar: 'الخدمات والأسعار', en: 'Services & prices' } },
       { module: 'finance', href: '/finance', icon: 'wallet-money', label: { ar: 'المالية والتسويات', en: 'Finance & settlements' } },
@@ -28,7 +30,7 @@ export const NAV_GROUPS = [
     label: { ar: 'النظام', en: 'System' },
     items: [
       { module: 'notifications', href: '/notifications', icon: 'notification', label: { ar: 'الإشعارات', en: 'Notifications' } },
-      { module: 'settings', href: '/settings', icon: 'setting-2', label: { ar: 'بيانات المنشأة', en: 'Facility details' } },
+      { module: 'settings', href: '/settings', icon: 'setting-2', label: { ar: 'بيانات المنشأة', en: 'Settings' } },
       { module: 'help', href: '/help', icon: 'message-question', label: { ar: 'المساعدة', en: 'Help' } },
     ],
   },
@@ -47,7 +49,8 @@ export const DEMO_PROVIDER = {
   branch: { ar: 'فرع العزيزية', en: 'Aziziyah branch' },
 }
 export const DEMO_BRANCHES = [
-  { id: 'aziziyah', name: { ar: 'فرع العزيزية', en: 'Aziziyah branch' }, main: true },
+  // short = the sidebar line under the provider name (Figma: "Aziziyah branch"; the branch menu says "Al Aziziyah branch").
+  { id: 'aziziyah', name: { ar: 'فرع العزيزية', en: 'Al Aziziyah branch' }, short: { ar: 'فرع العزيزية', en: 'Aziziyah branch' }, main: true },
   { id: 'naseem', name: { ar: 'فرع النسيم', en: 'Al Naseem branch' } },
   { id: 'sharaie', name: { ar: 'فرع الشرائع', en: 'Al Sharaie branch' }, paused: true },
 ]
