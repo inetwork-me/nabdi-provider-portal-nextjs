@@ -1,1 +1,277 @@
-{}
+{
+  "units": {
+    "minutes": "{n, plural, one {{m} min} other {{m} min}}",
+    "services": "{n, plural, one {{m} service} other {{m} services}}",
+    "and": " and "
+  },
+  "catalog": {
+    "stats": {
+      "total": "All services",
+      "totalSub": "{n, plural, =0 {No categories} one {Across {m} category} other {Across {m} categories}}",
+      "visible": "Visible to patients",
+      "visibleSub": "{m} hidden",
+      "waiting": "Waiting for Nabdi",
+      "waitingSub": "Reply within 2 working days",
+      "declined": "Declined",
+      "declinedSub": "Edit and resend"
+    },
+    "filters": {
+      "search": "Search services",
+      "categoryLabel": "Category",
+      "categoryAll": "All categories",
+      "visitLabel": "Visit type",
+      "visitAll": "Clinic and home",
+      "reset": "Reset filters"
+    },
+    "cols": {
+      "service": "Service",
+      "visitType": "Visit type",
+      "duration": "Duration",
+      "price": "Price incl. VAT",
+      "status": "Status",
+      "visible": "Visible",
+      "actions": "Actions"
+    },
+    "caption": "Your services and prices",
+    "visibleLabel": "{name} visible to patients",
+    "visibleLocked": "You can show it once Nabdi approves it",
+    "rowMenu": "Options for {name}",
+    "showing": "Showing {shown} of {total}",
+    "note": "Price changes up to 15% go live at once; bigger changes go to Nabdi review. Booked appointments keep their price.",
+    "noResults": {
+      "title": "No services match these filters",
+      "body": "Change the search or reset the filters to see all your services.",
+      "action": "Reset filters"
+    }
+  },
+  "menu": {
+    "open": "Open details",
+    "editPrice": "Edit price",
+    "hide": "Hide service",
+    "show": "Show to patients",
+    "log": "View log"
+  },
+  "pending": {
+    "note": "New services and price changes above 15% are reviewed by Nabdi within 2 working days. We notify you.",
+    "sentBy": {
+      "new": "Sent by {name} · {date}",
+      "price": "Sent by {name} · {date}"
+    },
+    "rows": {
+      "category": "Category",
+      "visitType": "Visit type",
+      "duration": "Duration",
+      "price": "Price incl. VAT",
+      "allowed": "Allowed without review",
+      "allowedValue": "Up to 15%",
+      "reason": "Reason",
+      "booked": "Booked appointments",
+      "bookedValue": "{n, plural, =0 {None booked} other {{m} stay at {price}}}"
+    },
+    "priceChange": "From {from} to {to}",
+    "timelineLabel": "Request steps",
+    "timeline": {
+      "sentNew": "Sent",
+      "sentPrice": "Sent",
+      "reviewNew": "Nabdi reviewing",
+      "reviewPrice": "Nabdi reviewing",
+      "replyBy": "Reply by {date}",
+      "liveNew": "Goes live",
+      "liveNewSub": "After approval",
+      "livePrice": "New price applies",
+      "livePriceSub": "New bookings only",
+      "declined": "Declined by Nabdi"
+    },
+    "actions": {
+      "withdraw": "Withdraw",
+      "editRequest": "Edit request",
+      "delete": "Delete",
+      "resend": "Edit and resend"
+    },
+    "empty": {
+      "title": "Nothing waiting for Nabdi",
+      "body": "When you add a service or change a price by more than 15%, your request shows here until Nabdi replies."
+    }
+  },
+  "log": {
+    "search": "Search services",
+    "resultLabel": "Result",
+    "resultAll": "All changes",
+    "periodLabel": "Period",
+    "period": {
+      "7": "Last 7 days",
+      "30": "Last 30 days",
+      "90": "Last 90 days",
+      "all": "Whole log"
+    },
+    "cols": {
+      "when": "When",
+      "service": "Service",
+      "change": "Change",
+      "by": "By",
+      "result": "Result"
+    },
+    "caption": "Services change log",
+    "change": {
+      "price": "Price {from} → {to}",
+      "new": "New service at {to}",
+      "hidden": "Service hidden from patients",
+      "shown": "Service shown to patients again",
+      "duration": "Duration {from} → {to}",
+      "edited": "Description edited",
+      "deleted": "Service removed from the list"
+    },
+    "nabdi": "Nabdi",
+    "empty": {
+      "title": "No changes in this period",
+      "body": "Try a longer period or reset the filters."
+    }
+  },
+  "detail": {
+    "stats": {
+      "bookings": "Bookings this month",
+      "bookingsSub": "{delta} vs last month",
+      "revenue": "Revenue this month",
+      "revenueSub": "SAR incl. VAT",
+      "rating": "Rating",
+      "ratingSub": "From {m} reviews",
+      "ratingNone": "No reviews yet",
+      "visibleOn": "Visible on",
+      "hiddenSub": "Hidden from patients; front desk only",
+      "channel": {
+        "nabdi": "Nabdi",
+        "online": "Website",
+        "walkin": "Front desk"
+      }
+    },
+    "details": {
+      "title": "Service details",
+      "category": "Category",
+      "specialty": "Nabdi specialty",
+      "visitType": "Visit type",
+      "duration": "Duration",
+      "branches": "Branches"
+    },
+    "availability": {
+      "title": "When it can be booked",
+      "range": "{from} to {to}",
+      "none": "No shifts this week",
+      "noDoctors": "No doctors linked to this service",
+      "channel": {
+        "nabdi": "Book through Nabdi",
+        "online": "Online",
+        "walkin": "Walk-in"
+      }
+    },
+    "pricing": {
+      "title": "Price and what you earn",
+      "beforeVat": "Price before VAT",
+      "vat": "VAT 15%",
+      "patient": "Patient pays",
+      "commission": "Nabdi commission 10%",
+      "fee": "Payment fee 2.5%",
+      "earn": "You earn per booking",
+      "range": "You can change the price without review between {min} and {max}"
+    },
+    "recent": {
+      "title": "Recent changes",
+      "full": "Full log",
+      "empty": "No changes to this service yet"
+    }
+  },
+  "dialogs": {
+    "add": {
+      "title": "Add service",
+      "editTitle": "Edit request",
+      "resendTitle": "Edit and resend",
+      "description": "Patients see it once Nabdi approves it",
+      "name": "Service name",
+      "category": "Category",
+      "specialty": "Nabdi specialty",
+      "specialtyNone": "Choose a specialty",
+      "visitType": "Visit type",
+      "duration": "Duration",
+      "price": "Price incl. VAT (SAR)",
+      "branches": "Branches",
+      "branchesPlaceholder": "Choose branches",
+      "branchesSearch": "Search branches",
+      "branchesEmpty": "No branch with that name",
+      "note": "Nabdi reviews it within 2 working days and notifies you.",
+      "cancel": "Cancel",
+      "submit": "Send for review",
+      "nursing": {
+        "ar": "التمريض",
+        "en": "Nursing"
+      },
+      "errors": {
+        "name": "Enter the service name.",
+        "price": "Enter a valid price, like 220.00.",
+        "branches": "Choose at least one branch."
+      }
+    },
+    "price": {
+      "title": "Edit price",
+      "description": "{name} · current price {price}",
+      "label": "New price incl. VAT (SAR)",
+      "helper": "Allowed without review: {min} to {max}",
+      "change": "Change",
+      "earn": "You earn per booking",
+      "ok": "Within the limit: applies at once to new bookings. Booked appointments keep their price.",
+      "review": "Above 15%, so it goes to Nabdi review. The current price stays until approved.",
+      "reason": "Reason",
+      "invalid": "Enter a valid price, like 260.00.",
+      "cancel": "Cancel",
+      "save": "Save price",
+      "send": "Send for review"
+    },
+    "hide": {
+      "title": "Hide {name}?",
+      "body": "Patients won’t see it on Nabdi or your website. Booked appointments stay; you can show it again any time.",
+      "cancel": "Back",
+      "confirm": "Hide"
+    },
+    "withdraw": {
+      "title": "Withdraw the {name} request?",
+      "body": "Review stops and the service isn’t added. You can send it again later.",
+      "bodyPrice": "Review stops and the current price stays as it is.",
+      "cancel": "Back",
+      "confirm": "Withdraw"
+    },
+    "delete": {
+      "title": "Delete {name}?",
+      "body": "It’s removed from your list for good; it stays in the change log.",
+      "cancel": "Back",
+      "confirm": "Delete"
+    }
+  },
+  "toasts": {
+    "sent": {
+      "title": "Sent for review",
+      "body": "{name} · reply within 2 working days"
+    },
+    "price": {
+      "title": "Price saved",
+      "body": "{name} is now {price}"
+    },
+    "review": {
+      "title": "Price change sent for review",
+      "body": "Current price stays until Nabdi approves"
+    },
+    "hidden": {
+      "title": "Service hidden",
+      "body": "{name} is hidden from patients"
+    },
+    "shown": {
+      "title": "Service visible again",
+      "body": "{name}"
+    },
+    "withdrawn": {
+      "title": "Request withdrawn",
+      "body": "{name}"
+    },
+    "deleted": {
+      "title": "Service deleted",
+      "body": "{name}"
+    }
+  }
+}
