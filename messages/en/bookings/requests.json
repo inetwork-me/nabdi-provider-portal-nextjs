@@ -1,1 +1,264 @@
-{}
+{
+  "requests": {
+    "units": {
+      "minutes": "{n, plural, one {{m} min} other {{m} min}}",
+      "minShort": "{m} min",
+      "years": "{n, plural, one {{m} yr} other {{m} yrs}}",
+      "bookings": "{n, plural, one {{m} booking} other {{m} bookings}}",
+      "today": "Today, {day}",
+      "tomorrow": "Tomorrow, {day}",
+      "and": " and ",
+      "by": "by {list}"
+    },
+    "sendNames": {
+      "sms": "SMS",
+      "whatsapp": "WhatsApp",
+      "email": "email",
+      "app": "the Nabdi app"
+    },
+    "sendShort": {
+      "sms": "SMS",
+      "whatsapp": "WhatsApp",
+      "email": "email",
+      "app": "Nabdi"
+    },
+    "sla": {
+      "title": "Reply within 15 minutes",
+      "body": "A request you don't answer in time goes to another provider, so the patient isn't left waiting."
+    },
+    "kpi": {
+      "awaiting": "Awaiting reply",
+      "awaitingSub": "Next one expires in {time}",
+      "awaitingNone": "Nothing waiting",
+      "acceptance": "Acceptance rate",
+      "acceptanceSub": "Avg. reply {time}",
+      "acceptedToday": "Accepted today",
+      "acceptedTodaySub": "Of {n} requests today",
+      "declinedWeek": "Declined this week",
+      "declinedWeekSub": "{n} fewer than last week",
+      "declinedWeekSame": "Same as last week"
+    },
+    "listLabel": "Requests awaiting your reply",
+    "guardian": "with guardian",
+    "accept": "Accept",
+    "decline": "Decline",
+    "acceptLabel": "Accept {name}'s request",
+    "declineLabel": "Decline {name}'s request"
+  },
+  "list": {
+    "search": "Search patient or booking no.",
+    "clinicAll": "All clinics",
+    "clinicLabel": "Clinic",
+    "range": {
+      "label": "Period",
+      "today": "Today · {d}",
+      "week": "This week · {d}",
+      "nextWeek": "Next week · {d}",
+      "all": "All dates"
+    },
+    "statusAll": "All statuses",
+    "statusLabel": "Status",
+    "cols": {
+      "patient": "Patient",
+      "doctor": "Doctor",
+      "time": "Time",
+      "status": "Status",
+      "amount": "Amount",
+      "actions": "Actions"
+    },
+    "showing": "Showing {shown} of {total}",
+    "caption": "Bookings list",
+    "rowMenu": "Options for booking {id}",
+    "menu": {
+      "open": "Open booking",
+      "reschedule": "Reschedule",
+      "cancel": "Cancel booking"
+    },
+    "empty": {
+      "title": "No bookings match these filters",
+      "body": "Try another period or status, or reset the filters.",
+      "action": "Reset filters"
+    }
+  },
+  "checkIns": {
+    "kpi": {
+      "expected": "Expected today",
+      "expectedSub": "{n} via Nabdi",
+      "checkedIn": "Checked in",
+      "checkedInSub": "{pct} of today",
+      "avgWait": "Avg. wait",
+      "avgWaitLess": "{time} less than yesterday",
+      "avgWaitMore": "{time} more than yesterday",
+      "avgWaitSame": "Same as yesterday",
+      "noShows": "No-shows",
+      "noShowsSub": "Patient can dispute"
+    },
+    "hint": "15 min after the slot you can mark a no-show; the patient is notified and can dispute it.",
+    "checkInCode": "Check in with patient code",
+    "openCase": "Open case",
+    "columns": {
+      "expected": {
+        "title": "Expected",
+        "sub": "Booked today, not here yet"
+      },
+      "waiting": {
+        "title": "Waiting",
+        "sub": "Here, waiting for the doctor"
+      },
+      "inSession": {
+        "title": "In session",
+        "sub": "With the doctor now"
+      }
+    },
+    "emptyColumn": "No one here",
+    "booked": "Booked {time}",
+    "walkIn": "Walk-in",
+    "room": "Room {room}",
+    "late": "{time} late",
+    "soon": "In {time}",
+    "waitingFor": "Waiting {time}",
+    "inFor": "{time} in",
+    "checkIn": "Check in",
+    "noShow": "No-show",
+    "sendIn": "Send in",
+    "case": "Case",
+    "finish": "Finish session"
+  },
+  "detail": {
+    "details": {
+      "title": "Booking details",
+      "service": "Service",
+      "doctor": "Doctor",
+      "time": "Time",
+      "clinic": "Clinic",
+      "bookedThrough": "Booked through",
+      "requested": "Requested",
+      "patientNote": "Patient note",
+      "cancel": "Cancel booking",
+      "print": "Print"
+    },
+    "activity": {
+      "title": "Booking activity",
+      "requested": {
+        "nabdi": "Patient requested via the Nabdi app",
+        "online": "Patient booked online",
+        "walkin": "Booked at reception"
+      },
+      "created": "{name} created the booking",
+      "accepted": "{name} accepted the booking",
+      "confirmationSent": "Confirmation sent {channels}",
+      "reminderSent": "Reminder sent one day before",
+      "rescheduled": "Moved to {when}",
+      "cancelled": "Booking cancelled",
+      "checkedIn": "Patient checked in",
+      "sentIn": "Sent in to the doctor",
+      "finished": "Session finished",
+      "noShow": "Marked as no-show",
+      "detailsSent": "Details sent {channels}",
+      "someone": "The team"
+    },
+    "patient": {
+      "title": "Patient",
+      "meta": "{age} · {sex} · File {file}",
+      "male": "Male",
+      "female": "Female",
+      "phone": "Mobile",
+      "email": "Email",
+      "noEmail": "No email on file",
+      "visitsLabel": "Visits",
+      "visits": "{n, plural, =0 {First visit} one {{m} past visit} other {{m} past visits}}",
+      "lastVisit": "last {date}",
+      "openFile": "Open patient file",
+      "openFileSoon": "The patient file is coming soon.",
+      "hasEmail": "Email on file"
+    },
+    "payment": {
+      "title": "Payment",
+      "clinic": "Pay at clinic",
+      "online": "Paid via Nabdi",
+      "price": "Service price",
+      "insurance": "Insurance · {name} (covers {pct})",
+      "patientPays": "Patient pays"
+    },
+    "send": {
+      "title": "Send to patient",
+      "sub": "Only channels with contact details in their file",
+      "button": "Send details",
+      "print": "Print",
+      "noEmail": "No email in their file",
+      "noPhone": "No mobile in their file",
+      "noApp": "Not on the Nabdi app",
+      "app": "Gets an in-app notification"
+    }
+  },
+  "dialogs": {
+    "decline": {
+      "title": "Decline {name}'s request?",
+      "description": "{sex, select, f {We'll tell her why and suggest other open times.} other {We'll tell him why and suggest other open times.}}",
+      "reason": "What's the reason?",
+      "reasons": {
+        "no-slot": "No free time with the doctor",
+        "doctor-leave": "Doctor on leave",
+        "not-offered": "Service not offered at this branch",
+        "other": "Another reason"
+      },
+      "note": "Note to patient",
+      "placeholder": "{sex, select, f {Add a note for her (optional)} other {Add a note for him (optional)}}",
+      "cancel": "Go back",
+      "confirm": "Decline request"
+    },
+    "reschedule": {
+      "title": "Reschedule {name}",
+      "description": "{sex, select, f {Pick a new day and time; we'll send it through the contacts in her file.} other {Pick a new day and time; we'll send it through the contacts in his file.}}",
+      "current": "Current: {when}",
+      "notify": "Tell the patient about the new time",
+      "noEmail": "{list} (no email on file)",
+      "loading": "Loading open times…",
+      "cancel": "Go back",
+      "confirm": "Save new time"
+    },
+    "cancel": {
+      "title": "Cancel {name}'s booking?",
+      "description": "{sex, select, f {Her slot is {when}. We'll tell her and free the slot.} other {His slot is {when}. We'll tell him and free the slot.}}",
+      "keep": "No, keep it",
+      "confirm": "Yes, cancel it"
+    },
+    "checkIn": {
+      "title": "Check in a patient",
+      "description": "Scan the booking code on the patient's phone or type it.",
+      "cancel": "Go back",
+      "confirm": "Check in"
+    },
+    "noShow": {
+      "title": "Mark {name} as a no-show?",
+      "description": "{sex, select, f {{time} have passed since her slot. She's notified and can dispute within 48 hours.} other {{time} have passed since his slot. He's notified and can dispute within 48 hours.}}",
+      "keep": "No, wait",
+      "confirm": "Yes, mark no-show"
+    },
+    "sendDetails": {
+      "none": "Pick at least one channel"
+    }
+  },
+  "toasts": {
+    "bookings": {
+      "accepted": "Booking accepted",
+      "acceptedBody": "We sent the confirmation to the patient.",
+      "declined": "Request declined",
+      "declinedBody": "{sex, select, f {We told her why and suggested other times.} other {We told him why and suggested other times.}}",
+      "rescheduled": "Booking rescheduled",
+      "rescheduledBody": "New time: {when}.",
+      "cancelled": "Booking cancelled",
+      "cancelledBody": "We told the patient and freed the slot.",
+      "checkedIn": "{name} checked in",
+      "checkedInBody": "{sex, select, f {She's} other {He's}} now waiting for {doctor}.",
+      "noShow": "Marked as no-show",
+      "noShowBody": "{sex, select, f {She} other {He}} can dispute within 48 hours.",
+      "sentIn": "{name} sent in",
+      "sentInBody": "{sex, select, f {She's} other {He's}} now in session with {doctor}.",
+      "finished": "Session finished",
+      "finishedBody": "{name}'s visit closed and sent to billing.",
+      "detailsSent": "Details sent",
+      "detailsSentBody": "Sent to {name} {channels}."
+    }
+  }
+}

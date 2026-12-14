@@ -1,6 +1,41 @@
-import { ModulePage } from '@/components/portal/pages/module-page'
+import { Suspense } from 'react'
+import { connection } from 'next/server'
+import { notFound } from 'next/navigation'
+import { getSession } from '@/lib/server/session'
+import { bookingById, nowOf } from '@/lib/server/bookings'
+import { readCollection } from '@/lib/server/store'
+import { PageStack } from '@/components/portal/pages/module-page'
+import { RouteTop } from '@/components/portal/pages/route-top'
+import { BookingDetailView } from '@/components/portal/bookings/detail/detail-view'
+import { BookingsSkeleton } from '@/components/portal/bookings/requests/page-states'
 
-// /bookings/:id — Booking detail (27:9003), actions-only row
-export default function Page() {
-  return <ModulePage />
+// /bookings/:id — Booking detail (27:9003 / EN 35:19692). Crumb = the booking id (as drawn). Reads inside Suspense;
+// the fallback keeps the Wave 1 top (crumbs + actions row) while the booking loads.
+export default function Page({ params }) {
+  return (
+    <PageStack>
+      <Suspense
+        fallback={
+          <>
+            <RouteTop />
+            <BookingsSkeleton kind="detail" />
+          </>
+        }
+      >
+        <Detail params={params} />
+      </Suspense>
+    </PageStack>
+  )
+}
+
+async function Detail({ params }) {
+  await connection()
+  const { id } = await params
+  const s = await getSession()
+  const booking = await bookingById(s, decodeURIComponent(id))
+  if (!booking) notFound()
+  const users = await readCollection('users')
+  // Only what the activity log needs (actor name + title for the «قبلت» / «قبل» form).
+  const actors = Object.fromEntries(users.map((u) => [u.id, { name: u.name, title: u.title ?? null }]))
+  return <BookingDetailView booking={booking} users={actors} serverNow={nowOf(s)} />
 }

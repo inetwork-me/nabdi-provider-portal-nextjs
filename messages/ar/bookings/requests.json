@@ -1,1 +1,264 @@
-{}
+{
+  "requests": {
+    "units": {
+      "minutes": "{n, plural, zero {أقل من دقيقة} one {دقيقة} two {دقيقتين} few {{m} دقائق} other {{m} دقيقة}}",
+      "minShort": "{m} د",
+      "years": "{n, plural, zero {أقل من سنة} one {سنة} two {سنتين} few {{m} سنوات} other {{m} سنة}}",
+      "bookings": "{n, plural, zero {ما فيه حجوزات} one {حجز واحد} two {حجزين} few {{m} حجوزات} other {{m} حجز}}",
+      "today": "اليوم، {day}",
+      "tomorrow": "بكرة، {day}",
+      "and": " و",
+      "by": "ب{list}"
+    },
+    "sendNames": {
+      "sms": "رسالة نصية",
+      "whatsapp": "واتساب",
+      "email": "البريد",
+      "app": "تطبيق نبضي"
+    },
+    "sendShort": {
+      "sms": "رسالة نصية",
+      "whatsapp": "واتساب",
+      "email": "البريد",
+      "app": "نبضي"
+    },
+    "sla": {
+      "title": "ردّ خلال 15 دقيقة",
+      "body": "الطلب اللي ما ترد عليه في وقته نعرضه على مزوّد ثاني، عشان ما يبقى المريض معلّق."
+    },
+    "kpi": {
+      "awaiting": "بانتظار ردك",
+      "awaitingSub": "أقربها يخلص بعد {time}",
+      "awaitingNone": "ما فيه طلبات معلّقة",
+      "acceptance": "نسبة القبول",
+      "acceptanceSub": "متوسط الرد {time}",
+      "acceptedToday": "قبلتها اليوم",
+      "acceptedTodaySub": "من {n} طلب وصل اليوم",
+      "declinedWeek": "اعتذرت هالأسبوع",
+      "declinedWeekSub": "أقل من الأسبوع الماضي بـ {n}",
+      "declinedWeekSame": "مثل الأسبوع الماضي"
+    },
+    "listLabel": "الطلبات اللي تنتظر ردك",
+    "guardian": "مع ولي الأمر",
+    "accept": "قبول",
+    "decline": "اعتذار",
+    "acceptLabel": "اقبل طلب {name}",
+    "declineLabel": "اعتذر عن طلب {name}"
+  },
+  "list": {
+    "search": "دوّر على مريض أو رقم حجز",
+    "clinicAll": "كل العيادات",
+    "clinicLabel": "العيادة",
+    "range": {
+      "label": "الفترة",
+      "today": "اليوم · {d}",
+      "week": "هالأسبوع · {d}",
+      "nextWeek": "الأسبوع الجاي · {d}",
+      "all": "كل التواريخ"
+    },
+    "statusAll": "كل الحالات",
+    "statusLabel": "الحالة",
+    "cols": {
+      "patient": "المريض",
+      "doctor": "الطبيب",
+      "time": "الموعد",
+      "status": "الحالة",
+      "amount": "المبلغ",
+      "actions": "إجراءات"
+    },
+    "showing": "عرض {shown} من {total}",
+    "caption": "قائمة الحجوزات",
+    "rowMenu": "خيارات الحجز {id}",
+    "menu": {
+      "open": "افتح الحجز",
+      "reschedule": "غيّر الموعد",
+      "cancel": "ألغِ الحجز"
+    },
+    "empty": {
+      "title": "ما فيه حجوزات بهالفلاتر",
+      "body": "جرّب تغيّر الفترة أو الحالة، أو امسح الفلاتر.",
+      "action": "مسح الفلاتر"
+    }
+  },
+  "checkIns": {
+    "kpi": {
+      "expected": "متوقع اليوم",
+      "expectedSub": "منهم {n} من نبضي",
+      "checkedIn": "حضروا",
+      "checkedInSub": "{pct} من حجوزات اليوم",
+      "avgWait": "متوسط الانتظار",
+      "avgWaitLess": "أقل من أمس بـ {time}",
+      "avgWaitMore": "أكثر من أمس بـ {time}",
+      "avgWaitSame": "مثل أمس",
+      "noShows": "لم يحضروا",
+      "noShowsSub": "المريض يقدر يعترض"
+    },
+    "hint": "بعد 15 دقيقة من الموعد تقدر تسجّل المريض «لم يحضر»، ويوصله إشعار يقدر يعترض منه",
+    "checkInCode": "سجّل حضور برمز المريض",
+    "openCase": "افتح حالة",
+    "columns": {
+      "expected": {
+        "title": "متوقع يوصلون",
+        "sub": "اللي موعدهم اليوم وما وصلوا"
+      },
+      "waiting": {
+        "title": "بالانتظار",
+        "sub": "وصلوا وينتظرون الطبيب"
+      },
+      "inSession": {
+        "title": "عند الطبيب",
+        "sub": "داخل العيادة الحين"
+      }
+    },
+    "emptyColumn": "ما فيه أحد",
+    "booked": "{sex, select, f {موعدها} other {موعده}} {time}",
+    "walkIn": "حضور مباشر",
+    "room": "غرفة {room}",
+    "late": "متأخر {time}",
+    "soon": "بعد {time}",
+    "waitingFor": "{sex, select, f {تنتظر} other {ينتظر}} من {time}",
+    "inFor": "من {time}",
+    "checkIn": "{sex, select, f {سجّل حضورها} other {سجّل حضوره}}",
+    "noShow": "لم يحضر",
+    "sendIn": "{sex, select, f {دخّلها للطبيب} other {دخّله للطبيب}}",
+    "case": "الحالة",
+    "finish": "خلصت الجلسة"
+  },
+  "detail": {
+    "details": {
+      "title": "تفاصيل الحجز",
+      "service": "الخدمة",
+      "doctor": "الطبيب",
+      "time": "الموعد",
+      "clinic": "العيادة",
+      "bookedThrough": "طريقة الحجز",
+      "requested": "وقت الطلب",
+      "patientNote": "ملاحظة المريض",
+      "cancel": "ألغِ الحجز",
+      "print": "اطبع"
+    },
+    "activity": {
+      "title": "سجل الحجز",
+      "requested": {
+        "nabdi": "طلب المريض الحجز من تطبيق نبضي",
+        "online": "طلب المريض الحجز أونلاين",
+        "walkin": "انحجز الموعد في الاستقبال"
+      },
+      "created": "{fem, select, yes {سوّت} other {سوّى}} {name} الحجز",
+      "accepted": "{fem, select, yes {قبلت} other {قبل}} {name} الحجز",
+      "confirmationSent": "انرسل التأكيد {channels}",
+      "reminderSent": "انرسل تذكير قبل الموعد بيوم",
+      "rescheduled": "تغيّر الموعد إلى {when}",
+      "cancelled": "انلغى الحجز",
+      "checkedIn": "سجّلنا حضور المريض",
+      "sentIn": "دخل المريض عند الطبيب",
+      "finished": "خلصت الجلسة",
+      "noShow": "سجّلنا المريض «لم يحضر»",
+      "detailsSent": "انرسلت التفاصيل {channels}",
+      "someone": "الفريق"
+    },
+    "patient": {
+      "title": "المريض",
+      "meta": "{age} · {sex} · رقم الملف {file}",
+      "male": "ذكر",
+      "female": "أنثى",
+      "phone": "الجوال",
+      "email": "البريد",
+      "noEmail": "ما فيه بريد مسجّل",
+      "visitsLabel": "الزيارات",
+      "visits": "{n, plural, zero {أول زيارة} one {زيارة وحدة قبل} two {زيارتين قبل} few {{m} زيارات قبل} other {{m} زيارة قبل}}",
+      "lastVisit": "آخرها {date}",
+      "openFile": "افتح ملف المريض",
+      "openFileSoon": "ملف المريض يجهز قريب.",
+      "hasEmail": "فيه بريد مسجّل"
+    },
+    "payment": {
+      "title": "الدفع",
+      "clinic": "يدفع في العيادة",
+      "online": "مدفوع عبر نبضي",
+      "price": "سعر الخدمة",
+      "insurance": "التأمين · {name} (يتحمّل {pct})",
+      "patientPays": "على المريض"
+    },
+    "send": {
+      "title": "أرسل للمريض",
+      "sub": "نعرض الطرق اللي عندنا بياناتها في ملفه",
+      "button": "أرسل التفاصيل",
+      "print": "اطبعها",
+      "noEmail": "ما عندنا بريده في الملف",
+      "noPhone": "ما عندنا جواله في الملف",
+      "noApp": "ما عنده تطبيق نبضي",
+      "app": "يوصله إشعار في التطبيق"
+    }
+  },
+  "dialogs": {
+    "decline": {
+      "title": "ترفض طلب {name}؟",
+      "description": "{sex, select, f {نبلّغها بالسبب ونقترح عليها أوقات ثانية متاحة.} other {نبلّغه بالسبب ونقترح عليه أوقات ثانية متاحة.}}",
+      "reason": "وش السبب؟",
+      "reasons": {
+        "no-slot": "ما فيه وقت متاح عند الطبيب",
+        "doctor-leave": "الطبيب في إجازة",
+        "not-offered": "الخدمة ما تتوفر في هالفرع",
+        "other": "سبب ثاني"
+      },
+      "note": "{sex, select, f {ملاحظة للمريضة} other {ملاحظة للمريض}}",
+      "placeholder": "{sex, select, f {اكتب لها كلمة (اختياري)} other {اكتب له كلمة (اختياري)}}",
+      "cancel": "تراجع",
+      "confirm": "ارفض الطلب"
+    },
+    "reschedule": {
+      "title": "غيّر موعد {name}",
+      "description": "{sex, select, f {اختر يوم ووقت جديد، ونرسل لها الموعد بالطرق المتوفرة في ملفها.} other {اختر يوم ووقت جديد، ونرسل له الموعد بالطرق المتوفرة في ملفه.}}",
+      "current": "الموعد الحالي: {when}",
+      "notify": "بلّغ المريض بالموعد الجديد",
+      "noEmail": "{list} ({sex, select, f {ما عندها بريد} other {ما عنده بريد}})",
+      "loading": "نجيب الأوقات المتاحة…",
+      "cancel": "تراجع",
+      "confirm": "احفظ الموعد الجديد"
+    },
+    "cancel": {
+      "title": "تلغي حجز {name}؟",
+      "description": "{sex, select, f {موعدها {when}. نبلّغها بالإلغاء وينفتح الوقت لغيرها.} other {موعده {when}. نبلّغه بالإلغاء وينفتح الوقت لغيره.}}",
+      "keep": "لا، خلّه",
+      "confirm": "إيه، ألغِ الحجز"
+    },
+    "checkIn": {
+      "title": "سجّل حضور المريض",
+      "description": "امسح رمز الحجز من جوال المريض أو اكتبه.",
+      "cancel": "تراجع",
+      "confirm": "سجّل الحضور"
+    },
+    "noShow": {
+      "title": "تسجّل {name} «لم يحضر»؟",
+      "description": "{sex, select, f {مرّت {time} على موعدها. يوصلها إشعار وتقدر تعترض خلال 48 ساعة.} other {مرّت {time} على موعده. يوصله إشعار ويقدر يعترض خلال 48 ساعة.}}",
+      "keep": "{sex, select, f {لا، ننتظرها} other {لا، ننتظره}}",
+      "confirm": "{sex, select, f {إيه، سجّلها لم يحضر} other {إيه، سجّله لم يحضر}}"
+    },
+    "sendDetails": {
+      "none": "اختر طريقة وحدة على الأقل"
+    }
+  },
+  "toasts": {
+    "bookings": {
+      "accepted": "قبلت الحجز",
+      "acceptedBody": "أرسلنا التأكيد للمريض.",
+      "declined": "رفضت الطلب",
+      "declinedBody": "{sex, select, f {بلّغنا المريضة بالسبب واقترحنا أوقات ثانية.} other {بلّغنا المريض بالسبب واقترحنا أوقات ثانية.}}",
+      "rescheduled": "تغيّر الموعد",
+      "rescheduledBody": "الموعد الجديد {when}.",
+      "cancelled": "انلغى الحجز",
+      "cancelledBody": "بلّغنا المريض وانفتح الوقت.",
+      "checkedIn": "سجّلنا حضور {name}",
+      "checkedInBody": "{sex, select, f {صارت} other {صار}} في قائمة الانتظار عند {doctor}.",
+      "noShow": "{sex, select, f {سجّلناها لم يحضر} other {سجّلناه لم يحضر}}",
+      "noShowBody": "{sex, select, f {تقدر تعترض} other {يقدر يعترض}} خلال 48 ساعة.",
+      "sentIn": "{sex, select, f {دخلت} other {دخل}} {name} عند الطبيب",
+      "sentInBody": "{sex, select, f {صارت} other {صار}} في «عند الطبيب» مع {doctor}.",
+      "finished": "خلصت الجلسة",
+      "finishedBody": "انقفل موعد {name} وراح للفوترة.",
+      "detailsSent": "أرسلنا التفاصيل",
+      "detailsSentBody": "وصلت ل{name} {channels}."
+    }
+  }
+}
