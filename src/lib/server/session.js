@@ -52,7 +52,8 @@ export async function getSession() {
   await expireStaleRequests(now)
   // Home care badge (awaiting today): dispatching roles only (N10), branches with Home care on (S5).
   const homeCare = { show: Boolean(role) && (can(role, 'dispatch') || access(role, 'track-visit') === 'full'), branchIds: mine.filter((b) => !(b.modulesOff ?? []).includes('home-care')).map((b) => b.id) }
-  const counts = await shellCounts({ readCollection, hiddenModules, branchId: allBranches ? null : branch?.id, today: now.slice(0, 10), fallback: settings.demoCounts, homeCare })
+  const reviewsOwnUserId = role && access(role, 'reply-review') === 'own' ? user?.id ?? null : null
+  const counts = await shellCounts({ readCollection, hiddenModules, branchId: allBranches ? null : branch?.id, today: now.slice(0, 10), fallback: settings.demoCounts, homeCare, reviewsOwnUserId })
   return {
     org,
     branches: mine,

@@ -141,7 +141,10 @@ describe('Wave 4 review (S3, S6, S7)', () => {
     }
     const done = visits.filter((v) => v.status === 'done')
     const hc = payments.filter((x) => x.source === 'home-care')
-    expect(hc).toHaveLength(done.length)
+    // Wave 5 (D1): a row is written when the money is TAKEN → done visits + every prepaid open / refunded visit.
+    const taken = visits.filter((v) => v.status === 'done' || (v.paid && v.payment !== 'clinic'))
+    expect(hc).toHaveLength(taken.length)
+    expect(new Set(hc.map((x) => x.visitId)).size).toBe(hc.length)
     expect(payments[0].id).toBe('NB-P-5531')
     for (const v of done) {
       const row = hc.find((x) => x.visitId === v.id)

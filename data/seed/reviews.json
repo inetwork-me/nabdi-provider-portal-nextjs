@@ -1,0 +1,340 @@
+[
+  {
+    "id": "RV-1048",
+    "branchId": "aziziyah",
+    "patientId": "p-215007",
+    "verified": true,
+    "source": {
+      "kind": "visit",
+      "id": "NB-HV-4803"
+    },
+    "doctorId": null,
+    "practitionerId": "pr-mona",
+    "serviceId": "svc-hhc-wound",
+    "serviceLabel": null,
+    "unitLabel": null,
+    "rating": 5,
+    "aspects": {
+      "manner": 5,
+      "cleanliness": 5,
+      "punctuality": 5,
+      "priceClarity": 5
+    },
+    "text": {
+      "ar": "منى جات بوقتها وكانت مرتبة ومحترمة، وشرحت لي كل شي عن الجرح. الله يعطيكم العافية.",
+      "en": "Mona came on time, was neat and respectful, and explained everything about the wound. Thank you."
+    },
+    "createdAt": "2026-12-13T05:40:00+03:00",
+    "replyDueAt": "2026-12-15T05:40:00+03:00",
+    "status": "awaiting-reply",
+    "hidden": false,
+    "reply": null,
+    "report": null,
+    "linkedRefundId": null,
+    "partialMask": false
+  },
+  {
+    "id": "RV-1047",
+    "branchId": "aziziyah",
+    "patientId": "p-215013",
+    "verified": true,
+    "source": {
+      "kind": "payment",
+      "id": "NB-P-6436"
+    },
+    "doctorId": "u-nouf",
+    "practitionerId": null,
+    "serviceId": "svc-dent-clean",
+    "serviceLabel": null,
+    "unitLabel": null,
+    "rating": 2,
+    "aspects": {
+      "manner": 3,
+      "cleanliness": 4,
+      "punctuality": 1,
+      "priceClarity": 3
+    },
+    "text": {
+      "ar": "الانتظار طويل، جلست 40 دقيقة بعد موعدي، والتلميع ما انعمل.",
+      "en": "A long wait, 40 minutes after my time, and the polishing wasn’t done."
+    },
+    "createdAt": "2026-12-12T14:40:00+03:00",
+    "replyDueAt": "2026-12-14T14:40:00+03:00",
+    "status": "awaiting-reply",
+    "hidden": false,
+    "reply": null,
+    "report": null,
+    "linkedRefundId": "RF-0007",
+    "partialMask": false
+  },
+  {
+    "id": "RV-1046",
+    "branchId": "aziziyah",
+    "patientId": "p-211507",
+    "verified": true,
+    "source": {
+      "kind": "case",
+      "id": "NB-C-2207"
+    },
+    "doctorId": "u-khalid",
+    "practitionerId": null,
+    "serviceId": null,
+    "serviceLabel": {
+      "ar": "خطة علاج الركبة",
+      "en": "Knee treatment plan"
+    },
+    "unitLabel": null,
+    "rating": 5,
+    "aspects": {
+      "manner": 5,
+      "cleanliness": 5,
+      "punctuality": 5,
+      "priceClarity": 5
+    },
+    "text": {
+      "ar": "د. خالد شرح الخطة بوضوح، والأسعار كانت واضحة من البداية في التطبيق.",
+      "en": "Dr. Khalid explained the plan clearly and prices were clear from the start in the app."
+    },
+    "createdAt": "2026-12-12T13:00:00+03:00",
+    "replyDueAt": "2026-12-14T13:00:00+03:00",
+    "status": "replied",
+    "hidden": false,
+    "reply": {
+      "text": {
+        "ar": "نورتنا يا محمد، ونتمنى لك شفاء عاجل. الجلسات ماشية على الخطة إن شاء الله.",
+        "en": "Thank you, Mohammed. We wish you a speedy recovery; your sessions are on track."
+      },
+      "by": "u-sarah",
+      "at": "2026-12-12T17:00:00+03:00",
+      "editedAt": null,
+      "notify": true
+    },
+    "report": null,
+    "linkedRefundId": null,
+    "partialMask": false
+  },
+  {
+    "id": "RV-1045",
+    "branchId": "aziziyah",
+    "patientId": "p-215017",
+    "verified": true,
+    "source": {
+      "kind": "payment",
+      "id": "NB-P-6412"
+    },
+    "doctorId": "u-faisal-o",
+    "practitionerId": null,
+    "serviceId": "svc-peds-visit",
+    "serviceLabel": null,
+    "unitLabel": null,
+    "rating": 3,
+    "aspects": {
+      "manner": 4,
+      "cleanliness": 4,
+      "punctuality": 1,
+      "priceClarity": 4
+    },
+    "text": {
+      "ar": "انلغى الموعد من عندهم، بس رجعوا لي المبلغ بسرعة.",
+      "en": "They cancelled the appointment, but refunded me quickly."
+    },
+    "createdAt": "2026-12-12T11:00:00+03:00",
+    "replyDueAt": "2026-12-14T11:00:00+03:00",
+    "status": "replied",
+    "hidden": false,
+    "reply": {
+      "text": {
+        "ar": "نعتذر منك يا ريم، الدكتور اعتذر لظرف طارئ. حجزنا لك أولوية بالموعد الجاي.",
+        "en": "We’re sorry, Reem; the doctor had an emergency. You have priority for the next slot."
+      },
+      "by": "u-sarah",
+      "at": "2026-12-12T12:30:00+03:00",
+      "editedAt": null,
+      "notify": true
+    },
+    "report": null,
+    "linkedRefundId": null,
+    "partialMask": false
+  },
+  {
+    "id": "RV-1044",
+    "branchId": "aziziyah",
+    "patientId": "p-215019",
+    "verified": true,
+    "source": null,
+    "doctorId": "u-majed",
+    "practitionerId": null,
+    "serviceId": "svc-int-visit",
+    "serviceLabel": null,
+    "unitLabel": null,
+    "rating": 1,
+    "aspects": {
+      "manner": 1,
+      "cleanliness": 3,
+      "punctuality": 2,
+      "priceClarity": 3
+    },
+    "text": {
+      "ar": "... الدكتور ما يفهم شي.",
+      "en": "... the doctor knows nothing."
+    },
+    "createdAt": "2026-12-11T20:15:00+03:00",
+    "replyDueAt": "2026-12-13T20:15:00+03:00",
+    "status": "reported",
+    "hidden": false,
+    "reply": null,
+    "report": {
+      "reason": "offensive",
+      "details": {
+        "ar": "فيه شتيمة مباشرة للدكتور",
+        "en": "Direct insult to the doctor"
+      },
+      "by": "u-sarah",
+      "at": "2026-12-12T09:30:00+03:00",
+      "dueAt": "2026-12-14T09:30:00+03:00",
+      "status": "under-review",
+      "decidedAt": null,
+      "note": null
+    },
+    "linkedRefundId": null,
+    "partialMask": true
+  },
+  {
+    "id": "RV-1043",
+    "branchId": "aziziyah",
+    "patientId": "p-215016",
+    "verified": true,
+    "source": {
+      "kind": "payment",
+      "id": "NB-P-6396"
+    },
+    "doctorId": null,
+    "practitionerId": null,
+    "serviceId": "svc-rad-knee-mri",
+    "serviceLabel": null,
+    "unitLabel": null,
+    "rating": 4,
+    "aspects": {
+      "manner": 5,
+      "cleanliness": 5,
+      "punctuality": 3,
+      "priceClarity": 4
+    },
+    "text": {
+      "ar": "المكان نظيف والفني محترف، بس الاستقبال كان زحمة.",
+      "en": "Clean place and a professional technician, but reception was crowded."
+    },
+    "createdAt": "2026-12-11T16:00:00+03:00",
+    "replyDueAt": "2026-12-13T16:00:00+03:00",
+    "status": "replied",
+    "hidden": false,
+    "reply": {
+      "text": {
+        "ar": "شكرًا يا ليلى، وصلت ملاحظتك عن الاستقبال وزدنا موظف وقت الذروة.",
+        "en": "Thanks, Layla. We’ve added a receptionist at peak times."
+      },
+      "by": "u-sarah",
+      "at": "2026-12-11T18:00:00+03:00",
+      "editedAt": null,
+      "notify": true
+    },
+    "report": null,
+    "linkedRefundId": null,
+    "partialMask": false
+  },
+  {
+    "id": "RV-1042",
+    "branchId": "aziziyah",
+    "patientId": null,
+    "verified": false,
+    "source": null,
+    "doctorId": null,
+    "practitionerId": null,
+    "serviceId": null,
+    "serviceLabel": null,
+    "unitLabel": null,
+    "rating": 1,
+    "aspects": {
+      "manner": 1,
+      "cleanliness": 1,
+      "punctuality": 1,
+      "priceClarity": 1
+    },
+    "text": {
+      "ar": "أسوأ مستشفى، لا أحد يروح له.",
+      "en": "Worst hospital, nobody should go there."
+    },
+    "createdAt": "2026-12-05T09:10:00+03:00",
+    "replyDueAt": "2026-12-07T09:10:00+03:00",
+    "status": "reported",
+    "hidden": true,
+    "reply": null,
+    "report": {
+      "reason": "not-real",
+      "details": null,
+      "by": "u-sarah",
+      "at": "2026-12-05T12:00:00+03:00",
+      "dueAt": "2026-12-08T12:00:00+03:00",
+      "status": "removed",
+      "decidedAt": "2026-12-06T10:00:00+03:00",
+      "note": {
+        "ar": "تأكدنا إن ما فيه أي حجز أو زيارة لهالحساب عندكم، وشلنا التقييم.",
+        "en": "We confirmed this account had no booking or visit with you, and removed the review."
+      }
+    },
+    "linkedRefundId": null,
+    "partialMask": false
+  },
+  {
+    "id": "RV-1041",
+    "branchId": "aziziyah",
+    "patientId": "p-215020",
+    "verified": true,
+    "source": null,
+    "doctorId": null,
+    "practitionerId": null,
+    "serviceId": "svc-lab-cbc",
+    "serviceLabel": {
+      "ar": "تحاليل دم",
+      "en": "Blood tests"
+    },
+    "unitLabel": {
+      "ar": "المختبر",
+      "en": "Lab"
+    },
+    "rating": 2,
+    "aspects": {
+      "manner": 3,
+      "cleanliness": 4,
+      "punctuality": 1,
+      "priceClarity": 3
+    },
+    "text": {
+      "ar": "النتائج تأخرت يومين عن الموعد اللي قالوه، واضطريت أتصل أكثر من مرة.",
+      "en": "Results came two days later than promised, and I had to call more than once."
+    },
+    "createdAt": "2026-11-30T15:20:00+03:00",
+    "replyDueAt": "2026-12-02T15:20:00+03:00",
+    "status": "reported",
+    "hidden": false,
+    "reply": null,
+    "report": {
+      "reason": "other",
+      "details": {
+        "ar": "معلومات غير صحيحة",
+        "en": "incorrect information"
+      },
+      "by": "u-sarah",
+      "at": "2026-12-01T10:00:00+03:00",
+      "dueAt": "2026-12-03T10:00:00+03:00",
+      "status": "declined",
+      "decidedAt": "2026-12-02T11:00:00+03:00",
+      "note": {
+        "ar": "التقييم يوصف تجربة المريضة ومافيه مخالفة لسياسة نبضي. تقدرون تردّون عليه وتوضحون.",
+        "en": "The review describes the patient’s own experience and breaks no Nabdi policy. You can reply to clarify."
+      }
+    },
+    "linkedRefundId": null,
+    "partialMask": false
+  }
+]

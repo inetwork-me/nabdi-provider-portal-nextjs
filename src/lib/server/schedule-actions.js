@@ -1,6 +1,7 @@
 import 'server-only'
 import { readCollection, updateCollection } from './store'
 import { check } from './booking-actions'
+import { refundBookingPayment } from './money'
 import { activity, allowedChannels } from '@/lib/domain/bookings'
 import { affectedBookings, isHHMM, shiftsOverlap, toMin } from '@/lib/domain/availability'
 import { nextSeqId } from '@/lib/domain/services'
@@ -123,7 +124,7 @@ export async function askToPick(ids, { now, by, reason, ref = null }) {
 /**
  * Cancel bookings with an automatic provider-caused refund (leave «نلغيها ونرجّع المبلغ»): status 'cancelled',
  * cancelReason 'doctor-leave', refund { auto, reason: 'provider-caused', amountHalalas = stored price, status 'done' }
- * (brief §6b; Finance Wave 5 reads it) when it was paid online. Awaiting requests are declined with reason 'doctor-leave'. → [{ id, channels }]
+ * (brief §6b) when it was paid online; Wave 5 also writes the refund row on the payment (money.refundBookingPayment). Awaiting requests are declined with reason 'doctor-leave'. → [{ id, channels }]
  */
 export async function cancelWithRefund(ids, { now, by, leaveId = null }) {
   if (!ids.length) return []
@@ -144,6 +145,8 @@ export async function cancelWithRefund(ids, { now, by, leaveId = null }) {
       }
     }),
   )
+  // Wave 5 (D1): the prepaid row gets its refund + credit note (RF-####, auto, provider-caused).
+  for (const m of [...done]) await refundBookingPayment(m.id, { now })
   await updateCollection('requests', (rows) =>
     rows.map((r) => {
       if (!want.has(r.id) || r.status !== 'awaiting-reply') return r

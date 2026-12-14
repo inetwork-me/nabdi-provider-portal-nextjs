@@ -4,6 +4,7 @@ import { readCollection } from './store'
 import { ActionError } from './http'
 import { check, findScoped, insertRow, patchRow, isCode6, assertNotLocked, recordWrongCode, clearWrongCodes } from './booking-actions'
 import { outbox } from './schedule-actions'
+import { confirmPayment, insertPayment, issueInvoice, refundVisitPayment } from './money'
 import { addWorkingDays } from '@/lib/domain/availability'
 import { addDays } from '@/lib/dates'
 import { nextPaymentNo } from '@/lib/domain/ids'
@@ -142,16 +143,27 @@ export function substituteEta(prac, visit, districts, now, busyWith = null, visi
 
 // ── Money (S6) ───────────────────────────────────────────────────────────────────────────────────────────────────
 /**
- * Write the `payments` row of a done visit (visitPayment, one row per visit, idempotent) and point `visit.money` at it
- * (money.paymentId). → the payment row.
+ * The `payments` row of a done visit (Wave 5 D1: a prepaid visit's row was written when the money was TAKEN and is
+ * only confirmed here). Existing row → confirmedAt / settleWeek / weekStart = the visit's confirmation (due that week);
+ * none (paid at the door, or a plan visit created after the plan was paid) → a new row (visitPayment shape + D1 fields)
+ * with its gateway ref and its invoice. Idempotent. `visit.money.paymentId` points at it. → the payment row.
  */
 export async function recordVisitPayment(visit, now) {
   const [payments, plans] = await Promise.all([readCollection('payments'), readCollection('carePlans')])
   const had = payments.find((p) => p.visitId === visit.id && p.status !== 'void')
-  if (had) return had
-  const plan = visit.planId ? plans.find((p) => p.id === visit.planId) : null
-  const row = visitPayment(visit, { id: nextPaymentNo(payments), now, plan })
-  await insertRow('payments', row)
+  const at = visit.confirmedAt ?? now
+  let row
+  if (had) {
+    row = had.status === 'paid' ? await confirmPayment(had, at) : had
+  } else {
+    const plan = visit.planId ? plans.find((p) => p.id === visit.planId) : null
+    const base = visitPayment(visit, { id: nextPaymentNo(payments), now, plan })
+    row = await insertPayment({
+      ...base, source: 'home-care', practitionerId: visit.practitionerId ?? null, serviceId: visit.serviceId ?? null,
+      confirmedAt: base.status === 'paid' ? at : null,
+    })
+    if (row.status === 'paid') await issueInvoice(row, now)
+  }
   await patchRow('visits', visit.id, (x) => ({ ...x, money: { ...(x.money ?? {}), paymentId: row.id } }))
   return row
 }
@@ -249,6 +261,7 @@ export async function syncPlanVisits(planId, { now, by, cancelReason = 'plan-edi
   }
   for (const v of pool) {
     const refund = refundFor(v, cancelReason, now)
+    if (refund) await refundVisitPayment(v.id, { now, reason: 'cancelled-by-us' })
     await patchRow('visits', v.id, (x) => ({
       ...x, status: 'cancelled', cancelledAt: now, cancelledBy: by, cancelReason, refund, money: moneyClosed(x), substitution: withdrawSub(x, now),
       activity: [...(x.activity ?? []), act('cancelled', now, by, { reason: cancelReason, refundHalalas: refund?.amountHalalas ?? 0 })],
@@ -361,6 +374,7 @@ export async function fieldEvent(v, body, { now, by, userId, districts, practiti
       refund: refundFor(x, 'patient-not-home', now), money: moneyClosed(x), substitution: withdrawSub(x, now),
       activity: [...(x.activity ?? []), act('not-home', now, by, { timeLoggedMin })],
     }))
+    if (row.refund) await refundVisitPayment(v.id, { now, reason: 'patient-not-home', causedBy: 'patient' })
     await patchPlanSession(row, (sx) => ({ ...sx, status: 'missed', visitId: row.id }))
     await tellWithdrawn(v, row, { now, patients })
     return row

@@ -1,0 +1,17 @@
+[
+  {
+    "id": "NB-INV-1448-06",
+    "month": {
+      "y": 1448,
+      "m": 6
+    },
+    "from": "2026-11-11",
+    "to": "2026-12-09",
+    "amountHalalas": 126500,
+    "paymentsCount": 58,
+    "issuedAt": "2026-12-13T06:00:00+03:00",
+    "deductWeek": "2026-12-13",
+    "payday": "2026-12-20",
+    "status": "open"
+  }
+]

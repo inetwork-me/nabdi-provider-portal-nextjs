@@ -2,6 +2,7 @@ import { actionRoute } from '@/lib/server/actions'
 import { check, patchRow, shortText } from '@/lib/server/booking-actions'
 import { act, clientVisit, findVisit, notifyPatient, patchPlanSession, readCtx, withdrawSub } from '@/lib/server/homecare-actions'
 import { moneyClosed, refundFor } from '@/lib/domain/homecare'
+import { refundVisitPayment } from '@/lib/server/money'
 
 /**
  * POST { id, note? (≤ 200) } (flow dispatch) — Alert «ألغِ الزيارة» (map §7.4, lead rule). Awaiting / assigned /
@@ -22,6 +23,8 @@ export const POST = actionRoute('dispatch', async ({ body, s, now, branchIds, us
     substitution: withdrawSub(x, now),
     activity: [...(x.activity ?? []), act('cancelled', now, user.id, { refundHalalas: refund?.amountHalalas ?? 0 })],
   }))
+  // Wave 5 (D1): the visit's payment row gets its refund + credit note (RF-####, auto).
+  if (refund) await refundVisitPayment(v.id, { now, reason: 'cancelled-by-us' })
   await patchPlanSession(visit, (sx) => ({ ...sx, status: 'cancelled' }))
   const channels = await notifyPatient('visit-cancelled', patient ?? { id: v.patientId }, { at: now, ref: v.id, refundHalalas: refund?.amountHalalas ?? 0 })
   return { visit: clientVisit(visit), refund, channels }

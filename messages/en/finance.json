@@ -24,5 +24,144 @@
   "error": {
     "title": "We couldn't load your settlements",
     "body": "A connection problem; your transfers aren't affected. Try again, and if it keeps happening, contact support."
+  },
+  "weekStatus": {
+    "collecting": "Collecting",
+    "closed": "Closed",
+    "paying-today": "Paying today",
+    "paid": "Paid"
+  },
+  "transferStatus": {
+    "transferring": "Transferring",
+    "reached": "In your account"
+  },
+  "lineStatus": {
+    "held": "Held",
+    "confirmed": "Code confirmed",
+    "partly-refunded": "Partly refunded",
+    "refunded": "Refunded"
+  },
+  "invoiceStatus": {
+    "paid": "Paid",
+    "partly-refunded": "Partly refunded",
+    "refunded": "Refunded"
+  },
+  "txnStatus": {
+    "success": "Successful",
+    "recorded": "Recorded",
+    "refund": "Refund",
+    "failed": "Failed"
+  },
+  "requestStatus": {
+    "awaiting": "Awaiting you",
+    "refunding": "Refunding",
+    "refunded": "Refunded",
+    "declined": "Declined",
+    "with-nabdi": "With Nabdi"
+  },
+  "methods": {
+    "mada": "mada",
+    "card": "Card",
+    "applePay": "Apple Pay",
+    "tamara": "Tamara",
+    "cash": "Cash"
+  },
+  "gateways": {
+    "myfatoorah": "MyFatoorah",
+    "tamara": "Tamara",
+    "clinic": "At clinic"
+  },
+  "channels": {
+    "nabdi": "Nabdi",
+    "online": "Online booking",
+    "walkin": "Walk-in"
+  },
+  "refundReasons": {
+    "not-done": "Session not done",
+    "cancelled-by-us": "Cancelled by us",
+    "partly-delivered": "Service not fully delivered",
+    "other": "Other",
+    "patient-not-home": "Patient not home",
+    "patient-cancelled": "Patient cancelled"
+  },
+  "declineReasons": {
+    "fully-delivered": "Service fully delivered",
+    "after-deadline": "Request came after the deadline",
+    "other": "Other"
+  },
+  "issueTypes": {
+    "missing-session": "Missing session",
+    "wrong-amount": "Wrong amount",
+    "refund": "Refund not deducted right",
+    "other": "Something else"
+  },
+  "statementTypes": {
+    "weekly": "Weekly settlement statement",
+    "monthly": "Monthly account statement",
+    "nabdi-invoice": "Monthly Nabdi invoice",
+    "vat": "VAT report",
+    "annual": "Annual statement",
+    "refunds": "Refunds report"
+  },
+  "formats": {
+    "pdf": "PDF",
+    "excel": "Excel"
+  },
+  "revenueGroups": {
+    "physio": "Physiotherapy",
+    "homeNursing": "Home nursing",
+    "clinic": "Clinic visits",
+    "lab": "Lab tests",
+    "imaging": "Imaging"
+  },
+  "toasts": {
+    "statement": {
+      "title": "Preparing your statement",
+      "body": "It downloads in seconds; a copy goes to notifications"
+    },
+    "pdf": {
+      "title": "File downloaded",
+      "body": "{format} · {label}"
+    },
+    "issue": {
+      "title": "Issue received",
+      "body": "We’ll reply within 1 working day"
+    },
+    "sent": {
+      "title": "Invoice sent",
+      "body": "{channels}"
+    },
+    "refunded": {
+      "title": "Refund sent",
+      "body": "{amount} to {name} via {gateway}"
+    },
+    "approved": {
+      "title": "Refund approved",
+      "body": "{name} · {amount} · they’ve been told"
+    },
+    "declined": {
+      "title": "Request declined",
+      "body": "{name} has been told why"
+    }
+  },
+  "errors": {
+    "weekOpen": "This settlement is still collecting; you can report once it closes on Saturday.",
+    "detailsRequired": "Add the details so we can review it.",
+    "nothingSelected": "Pick at least one way to send it.",
+    "noChannel": "The patient doesn’t have this channel on their profile.",
+    "appOnly": "The Nabdi app alone isn’t enough; add SMS, WhatsApp or email.",
+    "amountRange": "The amount must be more than zero and no more than {max}.",
+    "reasonRequired": "Pick a reason.",
+    "noteRequired": "Write the reason in your own words.",
+    "messageRequired": "Write the patient a message explaining why.",
+    "fullyRefunded": "This invoice is already fully refunded.",
+    "paymentFailed": "The payment didn’t go through, so there’s nothing to refund.",
+    "wrongStatus": "This request has changed; refresh the page.",
+    "notDisputed": "This request isn’t with Nabdi.",
+    "rangeRequired": "Pick a start and an end date.",
+    "invalidRange": "The start date must be before the end date.",
+    "futureRange": "Statements can’t cover future dates.",
+    "tooLong": "A statement covers one year at most.",
+    "formatNotOffered": "This format isn’t available for this statement."
   }
 }

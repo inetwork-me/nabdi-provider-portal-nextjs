@@ -13,5 +13,58 @@
   "error": {
     "title": "We couldn't load your reviews",
     "body": "A connection problem; reviews and replies are safe. Try again, and if it keeps happening, contact support."
+  },
+  "reportStatus": {
+    "under-review": "Under review",
+    "removed": "Removed",
+    "declined": "Report declined · review stays"
+  },
+  "reportReasons": {
+    "offensive": "Offensive or hurtful",
+    "not-real": "Not from a real visit",
+    "personal": "Shares personal or medical details",
+    "spam": "Ad or repeated text",
+    "other": "Other"
+  },
+  "anonymous": "Nabdi user",
+  "window": {
+    "hoursLeft": "{hours, plural, one {# hour left to reply} other {# hours left to reply}}",
+    "overdue": "Reply window passed"
+  },
+  "toasts": {
+    "reply": {
+      "title": "Reply posted",
+      "body": "The patient was notified in the Nabdi app",
+      "bodyNoNotify": "The patient wasn’t notified"
+    },
+    "report": {
+      "title": "Report received",
+      "body": "We’ll review it within 2 working days"
+    },
+    "deleted": {
+      "title": "Reply deleted",
+      "body": "The review is back in Awaiting reply"
+    },
+    "link": {
+      "title": "Link copied",
+      "body": "Link to the review on Nabdi"
+    },
+    "withdrawn": {
+      "title": "Report withdrawn",
+      "body": "The review stays as it is"
+    }
+  },
+  "errors": {
+    "textRequired": "Write your reply first.",
+    "tooLong": "The reply is longer than 1,000 characters.",
+    "personalData": "The reply has a mobile number, email or ID; remove it before posting.",
+    "alreadyReplied": "This review already has a reply; you can edit it.",
+    "noReply": "This review has no reply.",
+    "hidden": "Nabdi removed this review.",
+    "notOwn": "You can only reply to your own reviews.",
+    "alreadyReported": "You’ve already reported this review.",
+    "notUnderReview": "The report isn’t under review.",
+    "reasonRequired": "Pick a reason for the report.",
+    "detailsRequired": "Add the details."
   }
 }

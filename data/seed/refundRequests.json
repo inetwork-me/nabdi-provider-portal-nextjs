@@ -1,0 +1,65 @@
+[
+  {
+    "id": "RQ-0001",
+    "paymentId": "NB-P-5444",
+    "invoiceId": "INV-1448-02402",
+    "patientId": "p-215003",
+    "branchId": "aziziyah",
+    "amountHalalas": 15000,
+    "reasonText": {
+      "ar": "تأخرت الزيارة ساعتين وألغيتها",
+      "en": "The visit was 2 hours late so I cancelled"
+    },
+    "requestedAt": "2026-12-13T08:40:00+03:00",
+    "dueAt": "2026-12-15T08:40:00+03:00",
+    "status": "awaiting",
+    "decidedAt": null,
+    "decidedBy": null,
+    "declineReason": null,
+    "declineMessage": null,
+    "refundId": null,
+    "dispute": null
+  },
+  {
+    "id": "RQ-0002",
+    "paymentId": "NB-P-6436",
+    "invoiceId": "INV-1448-02413",
+    "patientId": "p-215013",
+    "branchId": "aziziyah",
+    "amountHalalas": 10000,
+    "reasonText": {
+      "ar": "ما سوّينا التلميع المتفق عليه",
+      "en": "Polishing wasn’t done as agreed"
+    },
+    "requestedAt": "2026-12-12T14:20:00+03:00",
+    "dueAt": "2026-12-14T14:20:00+03:00",
+    "status": "approved",
+    "decidedAt": "2026-12-12T15:05:00+03:00",
+    "decidedBy": "u-sarah",
+    "declineReason": null,
+    "declineMessage": null,
+    "refundId": "RF-0007",
+    "dispute": null
+  },
+  {
+    "id": "RQ-0003",
+    "paymentId": "NB-P-6412",
+    "invoiceId": "INV-1448-02412",
+    "patientId": "p-215017",
+    "branchId": "aziziyah",
+    "amountHalalas": 20000,
+    "reasonText": {
+      "ar": "الطبيب اعتذر عن الموعد",
+      "en": "The doctor cancelled the appointment"
+    },
+    "requestedAt": "2026-12-12T09:10:00+03:00",
+    "dueAt": "2026-12-14T09:10:00+03:00",
+    "status": "auto",
+    "decidedAt": "2026-12-12T09:10:00+03:00",
+    "decidedBy": "auto",
+    "declineReason": null,
+    "declineMessage": null,
+    "refundId": "RF-0005",
+    "dispute": null
+  }
+]

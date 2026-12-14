@@ -16,6 +16,8 @@ export const COLLECTIONS = [
   'schedules', 'specialHours', 'shifts', 'bookingRules', 'leaves', 'holidays', 'serviceRequests', 'serviceLog',
   // Wave 4: Home care (scripts/seed/homecare.mjs). Visit confirmation codes are secret (below).
   'visits', 'carePlans', 'practitioners', 'districts',
+  // Wave 5: Finance & settlements (scripts/seed/finance.mjs) + Reviews (scripts/seed/reviews.mjs).
+  'invoices', 'creditNotes', 'refunds', 'refundRequests', 'transfers', 'nabdiInvoices', 'settlementIssues', 'reviews', 'reviewStats',
 ]
 const ALLOWED = new Set(COLLECTIONS)
 

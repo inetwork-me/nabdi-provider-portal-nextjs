@@ -74,11 +74,13 @@ export const MODULES = {
     ns: 'finance',
     href: '/finance',
     icon: 'wallet-money',
+    // Tab visibility (Wave 5 map §9): admin / accountant all · receptionist Invoices only. The routes of hidden tabs
+    // redirect to the first allowed tab (requireFinanceTab in src/lib/server/finance.js).
     tabs: [
-      { value: 'settlements', label: 'tabs.settlements', href: '/finance' },
-      { value: 'invoices', label: 'tabs.invoices', href: '/finance/invoices' },
-      { value: 'payments', label: 'tabs.payments', href: '/finance/payments' },
-      { value: 'statements', label: 'tabs.statements', href: '/finance/statements' },
+      { value: 'settlements', label: 'tabs.settlements', href: '/finance', flow: 'settlement' },
+      { value: 'invoices', label: 'tabs.invoices', href: '/finance/invoices', flow: 'invoices' },
+      { value: 'payments', label: 'tabs.payments', href: '/finance/payments', flow: 'refund' },
+      { value: 'statements', label: 'tabs.statements', href: '/finance/statements', flow: 'reports' },
     ],
     empty: { icon: 'wallet-money', href: '/finance/invoices' },
     skeleton: 'finance',
@@ -88,10 +90,11 @@ export const MODULES = {
     href: '/reviews',
     icon: 'star-1',
     query: true,
+    // Wave 5 map §9: admin all three · doctor (reply-review 'own') All + Awaiting on their own reviews; no Reported.
     tabs: [
-      { value: 'all', label: 'tabs.all', href: '/reviews' },
-      { value: 'awaiting', label: 'tabs.awaiting', href: '/reviews?tab=awaiting' },
-      { value: 'reported', label: 'tabs.reported', href: '/reviews?tab=reported' },
+      { value: 'all', label: 'tabs.all', href: '/reviews', flow: 'reply-review', need: 'any' },
+      { value: 'awaiting', label: 'tabs.awaiting', href: '/reviews?tab=awaiting', flow: 'reply-review', need: 'any', count: 'reviews' },
+      { value: 'reported', label: 'tabs.reported', href: '/reviews?tab=reported', flow: 'report-review' },
     ],
     // Brief §5d: Reviews empty → Settings › Facility (the Nabdi profile preview).
     empty: { icon: 'star-1', href: '/settings' },
@@ -250,7 +253,7 @@ export const ROUTES = [
     crumbs: [{ param: 'id' }],
     actions: {
       secondary: { label: 'actions.reportIssue', icon: 'message-question', flow: 'settlement' },
-      primary: { label: 'actions.downloadPdf', compactIcon: 'document-download', flow: 'settlement' },
+      primary: { label: 'actions.downloadPdf', icon: 'document-download', compactIcon: 'document-download', flow: 'settlement' },
     },
   },
   {

@@ -18,11 +18,150 @@
   },
   "empty": {
     "title": "لسا ما عندك تسويات",
-    "body": "أول ما يأكد مريض جلسته برمزه، مبلغها يدخل تسوية الأسبوع وينصرف لحسابك يوم الأحد.",
+    "body": "أول ما يؤكّد مريض جلسته برمزه، مبلغها يدخل تسوية الأسبوع وينصرف لحسابك يوم الأحد.",
     "action": "شوف الفواتير"
   },
   "error": {
     "title": "ما قدرنا نجيب تسوياتك",
     "body": "صار خلل بالاتصال، وتحويلاتك ما تتأثر. جرّب مرة ثانية، وإذا تكرر كلّم الدعم."
+  },
+  "weekStatus": {
+    "collecting": "قيد التجميع",
+    "closed": "انقفلت",
+    "paying-today": "تنصرف اليوم",
+    "paid": "انصرفت"
+  },
+  "transferStatus": {
+    "transferring": "قيد التحويل",
+    "reached": "وصلت حسابك"
+  },
+  "lineStatus": {
+    "held": "محجوزة",
+    "confirmed": "مؤكدة بالرمز",
+    "partly-refunded": "استرداد جزئي",
+    "refunded": "مستردة"
+  },
+  "invoiceStatus": {
+    "paid": "مدفوعة",
+    "partly-refunded": "مستردة جزئيًا",
+    "refunded": "مستردة"
+  },
+  "txnStatus": {
+    "success": "ناجحة",
+    "recorded": "مسجّلة",
+    "refund": "استرداد",
+    "failed": "ما تمت"
+  },
+  "requestStatus": {
+    "awaiting": "تنتظر ردك",
+    "refunding": "قيد الإرجاع",
+    "refunded": "رجعت",
+    "declined": "رفضتها",
+    "with-nabdi": "عند نبضي"
+  },
+  "methods": {
+    "mada": "مدى",
+    "card": "بطاقة",
+    "applePay": "Apple Pay",
+    "tamara": "تمارا",
+    "cash": "نقدي"
+  },
+  "gateways": {
+    "myfatoorah": "ماي فاتورة",
+    "tamara": "تمارا",
+    "clinic": "بالعيادة"
+  },
+  "channels": {
+    "nabdi": "نبضي",
+    "online": "حجز أونلاين",
+    "walkin": "حضور مباشر"
+  },
+  "refundReasons": {
+    "not-done": "الجلسة ما تمت",
+    "cancelled-by-us": "انلغت من عندنا",
+    "partly-delivered": "الخدمة ما اكتملت",
+    "other": "سبب ثاني",
+    "patient-not-home": "المريض ما كان موجود",
+    "patient-cancelled": "المريض لغى"
+  },
+  "declineReasons": {
+    "fully-delivered": "الخدمة انقدمت كاملة",
+    "after-deadline": "الطلب جا بعد المهلة",
+    "other": "سبب ثاني"
+  },
+  "issueTypes": {
+    "missing-session": "جلسة ناقصة",
+    "wrong-amount": "مبلغ غلط",
+    "refund": "استرداد ما انخصم صح",
+    "other": "شي ثاني"
+  },
+  "statementTypes": {
+    "weekly": "كشف التسوية الأسبوعية",
+    "monthly": "كشف الحساب الشهري",
+    "nabdi-invoice": "فاتورة نبضي الشهرية",
+    "vat": "تقرير ضريبة القيمة المضافة",
+    "annual": "الكشف السنوي",
+    "refunds": "تقرير المرتجعات"
+  },
+  "formats": {
+    "pdf": "PDF",
+    "excel": "Excel"
+  },
+  "revenueGroups": {
+    "physio": "علاج طبيعي",
+    "homeNursing": "تمريض منزلي",
+    "clinic": "زيارات العيادات",
+    "lab": "تحاليل",
+    "imaging": "أشعة"
+  },
+  "toasts": {
+    "statement": {
+      "title": "نجهّز الكشف",
+      "body": "ينزل خلال ثواني، ونرسل لك نسخة بالإشعارات"
+    },
+    "pdf": {
+      "title": "نزل الملف",
+      "body": "{format} · {label}"
+    },
+    "issue": {
+      "title": "وصلت ملاحظتك",
+      "body": "نرد خلال يوم عمل"
+    },
+    "sent": {
+      "title": "انرسلت الفاتورة",
+      "body": "{channels}"
+    },
+    "refunded": {
+      "title": "انرسل الاسترداد",
+      "body": "{amount} لـ{name} عن طريق {gateway}"
+    },
+    "approved": {
+      "title": "وافقت على الاسترداد",
+      "body": "{name} · {amount} · بلّغناه"
+    },
+    "declined": {
+      "title": "انرفض الطلب",
+      "body": "بلّغنا {name} بالسبب"
+    }
+  },
+  "errors": {
+    "weekOpen": "التسوية هذي لسا تتجمع، تقدر تبلّغ بعد ما تنقفل السبت.",
+    "detailsRequired": "اكتب التفاصيل عشان نقدر نراجعها.",
+    "nothingSelected": "اختر طريقة وحدة على الأقل.",
+    "noChannel": "المريض ما عنده هالطريقة في ملفه.",
+    "appOnly": "تطبيق نبضي لحاله ما يكفي، اختر معه رسالة نصية أو واتساب أو إيميل.",
+    "amountRange": "المبلغ لازم يكون أكثر من صفر وما يزيد عن {max}.",
+    "reasonRequired": "اختر السبب.",
+    "noteRequired": "اكتب السبب بكلماتك.",
+    "messageRequired": "اكتب رسالة للمريض توضّح السبب.",
+    "fullyRefunded": "الفاتورة هذي مستردة كاملة.",
+    "paymentFailed": "الدفع ما تم، فما فيه مبلغ يرجع.",
+    "wrongStatus": "حالة الطلب تغيّرت، حدّث الصفحة.",
+    "notDisputed": "الطلب هذا مو عند نبضي.",
+    "rangeRequired": "اختر تاريخ البداية والنهاية.",
+    "invalidRange": "تاريخ البداية لازم يكون قبل النهاية.",
+    "futureRange": "ما نقدر نطلع كشف لتواريخ جاية.",
+    "tooLong": "أطول فترة للكشف سنة وحدة.",
+    "formatNotOffered": "الصيغة هذي مو متوفرة لهالكشف."
   }
 }

@@ -1,0 +1,81 @@
+{
+  "count": 1284,
+  "dist": {
+    "1": 30,
+    "2": 32,
+    "3": 52,
+    "4": 210,
+    "5": 960
+  },
+  "aspects": {
+    "manner": 4.8,
+    "cleanliness": 4.7,
+    "punctuality": 4.2,
+    "priceClarity": 4.5
+  },
+  "replyRatePct": 92,
+  "avgReplyHours": 5,
+  "asOf": "2026-12-13T06:00:00+03:00",
+  "byPractitioner": [
+    {
+      "kind": "user",
+      "id": "u-khalid",
+      "specialty": {
+        "ar": "عظام",
+        "en": "Ortho"
+      },
+      "avg": 4.9,
+      "count": 214
+    },
+    {
+      "kind": "practitioner",
+      "id": "pr-mona",
+      "specialty": {
+        "ar": "تمريض",
+        "en": "Nursing"
+      },
+      "avg": 4.9,
+      "count": 126
+    },
+    {
+      "kind": "user",
+      "id": "u-sultan",
+      "specialty": {
+        "ar": "جلدية",
+        "en": "Derm"
+      },
+      "avg": 4.7,
+      "count": 188
+    },
+    {
+      "kind": "practitioner",
+      "id": "pr-majed",
+      "specialty": {
+        "ar": "علاج طبيعي",
+        "en": "Physio"
+      },
+      "avg": 4.6,
+      "count": 97
+    },
+    {
+      "kind": "user",
+      "id": "u-faisal-o",
+      "specialty": {
+        "ar": "أطفال",
+        "en": "Paeds"
+      },
+      "avg": 4.4,
+      "count": 161
+    },
+    {
+      "kind": "user",
+      "id": "u-nouf",
+      "specialty": {
+        "ar": "أسنان",
+        "en": "Dental"
+      },
+      "avg": 4.1,
+      "count": 143
+    }
+  ]
+}

@@ -6,7 +6,7 @@
 const LRI = '⁦' // left-to-right isolate
 const PDI = '⁩' // pop directional isolate
 
-export const DOC_PREFIXES = ['PO', 'SO', 'RFQ', 'INV', 'GRN', 'RET', 'PAY', 'OFR', 'WO', 'MAN']
+export const DOC_PREFIXES = ['PO', 'SO', 'RFQ', 'INV', 'GRN', 'RET', 'PAY', 'OFR', 'WO', 'MAN', 'CN']
 
 const WIDE = ['INV', 'PAY', 'OFR']
 
@@ -74,3 +74,17 @@ function nextNabdiNo(kind, rows = []) {
 export const nextBookingNo = (rows) => nextNabdiNo('B', rows)
 export const nextCaseNo = (rows) => nextNabdiNo('C', rows)
 export const nextPaymentNo = (rows) => nextNabdiNo('P', rows)
+
+/**
+ * Wave 5 sequences without a Hijri year: RF-#### refunds, RQ-#### refund requests, RV-#### reviews.
+ * nextSeqNo(refunds, 'RF') → 'RF-0008'.
+ */
+export function nextSeqNo(rows = [], prefix, width = 4) {
+  const re = new RegExp(`^${esc(prefix)}-(\\d+)$`)
+  let max = 0
+  for (const r of rows ?? []) {
+    const m = re.exec(String(typeof r === 'string' ? r : r?.id))
+    if (m) max = Math.max(max, Number(m[1]))
+  }
+  return `${prefix}-${String(max + 1).padStart(width, '0')}`
+}

@@ -52,6 +52,11 @@ export const STATUS = {
   // Wave 4 (home care actions)
   unavailable: 409, pendingApproval: 409, codeRequired: 409, nothingToAssign: 409, duplicateLicence: 409, moduleOff: 409,
   appOnly: 422, invalidCode: 422, doneLocked: 422, invalidLicence: 422, invalidMobile: 422, licenceLocked: 422,
+  // Wave 5 (finance + reviews actions)
+  weekOpen: 409, fullyRefunded: 409, paymentFailed: 409, notDisputed: 409, alreadyReplied: 409, hidden: 409, noReply: 409,
+  alreadyReported: 409, notUnderReview: 409, notOwn: 403,
+  detailsRequired: 422, nothingSelected: 422, amountRange: 422, messageRequired: 422, noteRequired: 422, textRequired: 422,
+  tooLong: 422, personalData: 422,
 }
 
 /** The row `id` of `collection`, in the session's branches; throws notFound (also for another branch's row). */
