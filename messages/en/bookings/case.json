@@ -1,1 +1,18 @@
-{}
+{
+  "dialogs": {
+    "openCase": {
+      "title": "Open a case",
+      "description": "Scan the patient's Nabdi code to start the case. The consultation is prepaid.",
+      "scan": "Point the camera at the patient's code",
+      "codeLabel": "Patient code (6 digits)",
+      "cancel": "Go back",
+      "confirm": "Open case"
+    }
+  },
+  "toasts": {
+    "case": {
+      "opened": "Case opened",
+      "openedBody": "Start {name}'s treatment plan."
+    }
+  }
+}
