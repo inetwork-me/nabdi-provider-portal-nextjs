@@ -1,7 +1,7 @@
 import { actionRoute } from '@/lib/server/actions'
 import { check, shortText } from '@/lib/server/booking-actions'
 import { assertRefundable, findInvoice, isRefundReason, refundAndTell } from '@/lib/server/finance-actions'
-import { RATES } from '@/lib/domain/commission'
+import { contractRates } from '@/lib/server/contract'
 import { etaKeyOf, gatewayOf, refundPlan } from '@/lib/domain/finance'
 
 /**
@@ -18,10 +18,11 @@ export const POST = actionRoute('refund', async ({ body, now, branchIds, user })
   const { payment } = await findInvoice(body.invoiceId, branchIds)
   const rest = assertRefundable(payment)
   if (body.check === true) {
+    const rates = await contractRates()
     return {
-      refundable: rest, gross: payment.amountHalalas, commission: payment.breakdown?.commission ?? 0, feeRate: payment.payment === 'online' ? RATES.paymentFee : 0,
+      refundable: rest, gross: payment.amountHalalas, commission: payment.breakdown?.commission ?? 0, feeRate: payment.payment === 'online' ? rates.paymentFee : 0,
       gateway: payment.gateway ?? gatewayOf(payment.method, payment.payment), etaKey: etaKeyOf(payment.method), method: payment.method,
-      preview: refundPlan(payment, rest),
+      preview: refundPlan(payment, rest, rates),
     }
   }
   check(['full', 'partial'].includes(body.kind))

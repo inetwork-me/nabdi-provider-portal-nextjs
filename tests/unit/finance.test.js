@@ -71,7 +71,7 @@ describe('held / due / refunded lines', () => {
     expect(refundPlan(p, 18000)).toMatchObject({ heldPart: 18000, settledPart: 0, providerCost: 0, commissionReturned: 0 })
     const r = refundPlan(p, 27000)
     expect(r).toMatchObject({ heldPart: 18000, settledPart: 9000, commissionReturned: 900, providerCost: 8100 })
-    expect(r.feeKept).toBe(675)
+    expect(r.feeKept).toBe(225) // review B1: the fee is kept on the settled part only (held money never paid a fee)
     expect(() => refundPlan(p, 36001)).toThrow()
     expect(refundPlan({ ...p, payment: 'clinic', lines: null, confirmedAt: null }, 1000)).toMatchObject({ settles: false, providerCost: 1000 })
   })
@@ -119,14 +119,18 @@ describe('seeded weeks (D2) and the monthly Nabdi invoice (D5)', () => {
 })
 
 describe('invoices, credit notes, ids', () => {
-  it('the drawn ten keep their numbers; 02415 is free for the case (D9); one invoice per paid row', () => {
+  it('review S2: one sequential counter in issue order (no gaps, never back-dated); the case gets 02418 (D9)', () => {
+    const sorted = [...invoices].sort((a, b) => a.id.localeCompare(b.id))
+    for (let i = 1; i < sorted.length; i++) {
+      expect(Number(sorted[i].id.slice(-5))).toBe(Number(sorted[i - 1].id.slice(-5)) + 1)
+      expect(Date.parse(sorted[i].issuedAt)).toBeGreaterThanOrEqual(Date.parse(sorted[i - 1].issuedAt))
+    }
     const ids = invoices.map((i) => i.id)
-    expect(ids).toContain('INV-1448-02417')
-    expect(ids).not.toContain('INV-1448-02415')
+    expect(sorted.at(-1).id).toBe('INV-1448-02417')
     expect(invoices).toHaveLength(payments.filter((p) => p.status === 'paid').length)
     expect(nextDocNo(ids, 'INV', 1448, 5)).toBe('INV-1448-02418')
-    expect(invoices.find((i) => i.id === 'INV-1448-02413')).toMatchObject({ status: 'partly-refunded', refundedHalalas: 10000 })
-    expect(invoices.find((i) => i.id === 'INV-1448-02402').totalHalalas).toBe(15000)
+    expect(invoices.find((i) => i.id === 'INV-1448-02367')).toMatchObject({ status: 'partly-refunded', refundedHalalas: 10000 }) // Fahd
+    expect(invoices.find((i) => i.id === 'INV-1448-02348').totalHalalas).toBe(15000) // Munira (RQ-0001)
   })
   it('CN and RF ids', () => {
     expect(isDocNo('CN-1448-00007', 'CN')).toBe(true)

@@ -58,3 +58,10 @@ export async function refundAndTell(payment, amount, o) {
   return { ...out, channels }
 }
 export const profileOnly = (list) => list.filter((k) => PROFILE.includes(k))
+
+/** Review N13: ?locale wins; without it, the locale of the page the link came from (Referer /en/…), else Arabic. */
+export function localeOf(request, given) {
+  if (given === 'en' || given === 'ar') return given
+  const ref = request.headers.get('referer') ?? ''
+  try { return new URL(ref).pathname.split('/')[1] === 'en' ? 'en' : 'ar' } catch { return 'ar' }
+}

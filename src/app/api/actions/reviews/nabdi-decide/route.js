@@ -1,3 +1,4 @@
+import { reviewById } from '@/lib/server/reviews'
 import { actionRoute, devOnly } from '@/lib/server/actions'
 import { check, findScoped, patchRow, shortText } from '@/lib/server/booking-actions'
 import { openReport, statusOf } from '@/lib/domain/reviews'
@@ -12,7 +13,7 @@ const NOTE = {
  * decision on an open report (409 notUnderReview). removed → the review is hidden (dimmed in Reported, gone from All
  * and the counts); declined → it stays, with Nabdi's note, and can be replied to. → { review }
  */
-export const POST = actionRoute('report-review', async ({ body, now, branchIds }) => {
+export const POST = actionRoute('report-review', async ({ body, s, now, branchIds }) => {
   devOnly()
   check(['removed', 'declined'].includes(body.outcome) && shortText(typeof body.note === 'string' ? body.note : null, 500))
   const r = await findScoped('reviews', body.id, branchIds)
@@ -22,5 +23,5 @@ export const POST = actionRoute('report-review', async ({ body, now, branchIds }
     const next = { ...x, hidden: body.outcome === 'removed', report: { ...x.report, status: body.outcome, decidedAt: now, note } }
     return { ...next, status: statusOf(next) }
   })
-  return { review }
+  return { review: await reviewById(s, review.id) }
 }, { module: 'reviews' })

@@ -1,5 +1,5 @@
 import { readCollection } from '@/lib/server/store'
-import { bookingRoute, check, insertRow, bookingRow, clientRow, newCode, isIsoDateTime, shortText } from '@/lib/server/booking-actions'
+import { bookingRoute, check, insertRow, patchRow, bookingRow, clientRow, newCode, isIsoDateTime, shortText } from '@/lib/server/booking-actions'
 import { closedReason, offeredSlot } from '@/lib/server/bookings'
 import { ctxFor, readScheduleSets } from '@/lib/server/schedule'
 import { activity, dayOf, slotTaken } from '@/lib/domain/bookings'
@@ -8,7 +8,7 @@ import { CHANNELS } from '@/lib/domain/commission'
 import { nextBookingNo } from '@/lib/domain/ids'
 
 /**
- * POST { patientId, serviceId, doctorId, startsAt, channel = 'walkin', payment?, note? } → a new booking made at the
+ * POST { patientId, serviceId, doctorId, startsAt, channel = 'walkin', payment?, note?, caseId? } → a new booking made at the
  * front desk (flow new-booking; New booking step 5 «أكّد الحجز»). Price = the service's approved price; the number is
  * nextBookingNo over requests + bookings. Refuses a past slot (slotPast), a closed day (closedDay, with `reason`:
  * 'closed' | 'holiday' | 'leave') or a taken slot (slotTaken). payment defaults to 'clinic' for walk-in, 'online' otherwise.
@@ -48,6 +48,14 @@ export const POST = bookingRoute('new-booking', async ({ body, s, now, branchIds
   check(slot, 'slotUnavailable')
   check(!slotTaken([...bookings, ...requests], { doctorId: doctor.id, startsAt: body.startsAt, durationMin: service.durationMin }), 'slotTaken')
   check(!slot.disabled, 'slotUnavailable')
+  // Review S1: a session of a paid case plan (optional `caseId`: the patient's paid case in scope) — checking it in
+  // confirms that case session's held money (money.confirmCaseSession).
+  let caseId = null
+  if (body.caseId != null) {
+    const c = (await readCollection('cases')).find((x) => x.id === body.caseId && x.patientId === patient.id && branchIds.includes(x.branchId))
+    check(c && c.status === 'paid', 'notFound')
+    caseId = c.id
+  }
   const booking = await insertRow('bookings', bookingRow({
     id: nextBookingNo([...requests, ...bookings]),
     branchId,
@@ -58,5 +66,6 @@ export const POST = bookingRoute('new-booking', async ({ body, s, now, branchIds
     createdAt: now,
     activity: [activity('created', now, user.id)],
   }))
-  return { booking: clientRow(booking) }
+  const row = caseId ? await patchRow('bookings', booking.id, (x) => ({ ...x, caseId })) : booking
+  return { booking: clientRow(row) }
 })

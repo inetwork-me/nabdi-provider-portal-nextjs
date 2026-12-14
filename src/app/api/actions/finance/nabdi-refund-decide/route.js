@@ -1,7 +1,7 @@
 import { actionRoute, devOnly } from '@/lib/server/actions'
 import { check, findScoped, patchRow } from '@/lib/server/booking-actions'
 import { readCollection } from '@/lib/server/store'
-import { assertRefundable, refundAndTell } from '@/lib/server/finance-actions'
+import { assertRefundable, isRefundReason, refundAndTell } from '@/lib/server/finance-actions'
 import { requestOverdue } from '@/lib/domain/finance'
 
 /**
@@ -24,7 +24,7 @@ export const POST = actionRoute('refund', async ({ body, now, branchIds }) => {
   const payment = (await readCollection('payments')).find((p) => p.id === rq.paymentId)
   check(payment, 'notFound')
   const rest = assertRefundable(payment)
-  const out = await refundAndTell(payment, Math.min(rq.amountHalalas, rest), { now, reason: 'not-done', by: 'nabdi', requestId: rq.id, causedBy: 'patient' })
+  const out = await refundAndTell(payment, Math.min(rq.amountHalalas, rest), { now, reason: isRefundReason(rq.reason) ? rq.reason : 'not-done', by: 'nabdi', requestId: rq.id, causedBy: 'patient' })
   const request = await patchRow('refundRequests', rq.id, (x) => ({ ...x, status: 'approved', refundId: out.refund.id, dispute: { ...(x.dispute ?? {}), decidedAt: now, outcome: 'approve' } }))
   return { request, refund: out.refund }
 }, { module: 'finance' })

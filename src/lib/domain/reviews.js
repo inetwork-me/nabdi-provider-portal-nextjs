@@ -51,6 +51,27 @@ export function statusOf(r) {
 export const replyHoursLeft = (r, now) => (awaitingReply(r) ? reviewReplyHoursLeft(r.createdAt, now) : null)
 /** Reply window passed (still allowed: chip «فاتت مهلة الرد»). */
 export const replyOverdue = (r, now) => awaitingReply(r) && ms(now) >= ms(r.createdAt) + REPLY_WINDOW_HOURS * 3600000
+/** Review Q3: a reply written after the 48 h window is allowed and marked late. */
+export const replyIsLate = (r, at) => ms(at) > (r.replyDueAt ? ms(r.replyDueAt) : ms(r.createdAt) + REPLY_WINDOW_HOURS * 3600000)
+
+/**
+ * Live reply stats of review rows (hidden ones left out): replyRatePct = replied ÷ (replied + still awaiting) — late
+ * replies count as replied (Q3); avgReplyHours = mean hours from the review to its reply (1 decimal); late = late replies.
+ * → { replied, awaiting, late, replyRatePct, avgReplyHours } (null rate / hours when there is nothing to count)
+ */
+export function replyStats(rows) {
+  const live = rows.filter((r) => !r.hidden)
+  const replied = live.filter((r) => r.reply)
+  const awaiting = live.filter(awaitingReply).length
+  const hours = replied.map((r) => (ms(r.reply.at) - ms(r.createdAt)) / 3600000).filter((h) => h >= 0)
+  const total = replied.length + awaiting
+  return {
+    replied: replied.length, awaiting, late: replied.filter((r) => r.reply.late ?? replyIsLate(r, r.reply.at)).length,
+    replyRatePct: total ? Math.round((replied.length * 100) / total) : null,
+    avgReplyHours: hours.length ? Math.round((hours.reduce((a, b) => a + b, 0) / hours.length) * 10) / 10 : null,
+  }
+}
+
 /** 'normal' | 'urgent' (< 6 h) | 'overdue' | null */
 export function replyWindowTone(r, now) {
   if (!awaitingReply(r)) return null
@@ -135,15 +156,29 @@ export const ratingShares = (dist = {}) => {
   return [5, 4, 3, 2, 1].map((stars) => ({ stars, count: Number(dist[stars] ?? 0), pct: count ? Math.round((Number(dist[stars] ?? 0) * 100) / count) : 0 }))
 }
 
+/** Arabic-Indic (٠–٩) and Persian / Extended Arabic-Indic (۰–۹) digits → 0–9. */
+export const latinDigits = (text) =>
+  String(text ?? '').replace(/[\u0660-\u0669]/g, (d) => String(d.charCodeAt(0) - 0x0660)).replace(/[\u06F0-\u06F9]/g, (d) => String(d.charCodeAt(0) - 0x06f0))
+
+const AT = String.raw`(?:@|\s*[\[(]\s*(?:at|ات)\s*[\])]\s*|\s+(?:at|ات)\s+)`
+const DOT = String.raw`(?:\.|\s*[\[(]\s*(?:dot|دوت)\s*[\])]\s*|\s+(?:dot|دوت)\s+)`
+const EMAIL = new RegExp(String.raw`[\w.+-]+${AT}[\w-]+(?:${DOT}[\w-]+)*${DOT}[a-z]{2,}`, 'i')
+/** Saudi mobile with or without the leading 0 / +966 / 00966 / 966 (05XXXXXXXX · 5XXXXXXXX · 9665XXXXXXXX), spaces or dashes allowed. */
+const MOBILE = /(?<!\d)(?:(?:\+|00)?966[\s-]?|0)?5\d(?:[\s-]?\d){7}(?!\d)/
+/** Landline 01X XXX XXXX (Riyadh 011 …). */
+const LANDLINE = /(?<!\d)(?:(?:\+|00)?966[\s-]?|0)1\d(?:[\s-]?\d){7}(?!\d)/
+
 /**
- * Obvious personal data in a reply (map §7.6): a Saudi mobile / phone number, an email, a 10-digit national id / iqama.
- * Diagnosis words can't be detected: the guide covers them. → the matched kind or null.
+ * Obvious personal data in a reply (map §7.6; review S12): a Saudi mobile / phone number (Arabic-Indic or Persian
+ * digits too, with or without the leading 0 / +966), an email (also spelled «at / dot», «ات / دوت», [at] (dot)),
+ * a 10-digit national id / iqama (starts with 1 or 2). Diagnosis words can't be detected: the guide covers them.
+ * → the matched kind ('email' | 'phone' | 'nationalId') or null.
  */
 export function personalDataIn(text) {
-  const s = String(text ?? '').replace(/[٠-٩]/g, (d) => String('٠١٢٣٤٥٦٧٨٩'.indexOf(d)))
-  if (/[\w.+-]+@[\w-]+\.[\w.]+/.test(s)) return 'email'
-  if (/(?:\+?966|0)\s?5\d(?:[\s-]?\d){7}/.test(s)) return 'phone'
-  if (/(?<!\d)[12]\d{9}(?!\d)/.test(s)) return 'nationalId'
+  const s = latinDigits(text)
+  if (EMAIL.test(s)) return 'email'
+  if (/(?<!\d)[12]\d{9}(?!\d)/.test(s.replace(/(?<=\d)[\s-](?=\d)/g, ''))) return 'nationalId'
+  if (MOBILE.test(s) || LANDLINE.test(s)) return 'phone'
   return null
 }
 

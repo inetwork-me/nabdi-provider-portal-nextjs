@@ -2,7 +2,7 @@
   {
     "id": "RF-0001",
     "paymentId": "NB-P-5532",
-    "invoiceId": "INV-1448-01416",
+    "invoiceId": "INV-1448-01417",
     "creditNoteId": "CN-1448-00001",
     "branchId": "aziziyah",
     "patientId": "p-212010",
@@ -36,7 +36,7 @@
   {
     "id": "RF-0002",
     "paymentId": "NB-P-5533",
-    "invoiceId": "INV-1448-01417",
+    "invoiceId": "INV-1448-01418",
     "creditNoteId": "CN-1448-00002",
     "branchId": "aziziyah",
     "patientId": "p-212014",
@@ -70,7 +70,7 @@
   {
     "id": "RF-0003",
     "paymentId": "NB-P-5534",
-    "invoiceId": "INV-1448-01418",
+    "invoiceId": "INV-1448-01419",
     "creditNoteId": "CN-1448-00003",
     "branchId": "aziziyah",
     "patientId": "p-212021",
@@ -104,7 +104,7 @@
   {
     "id": "RF-0004",
     "paymentId": "NB-P-6393",
-    "invoiceId": "INV-1448-02410",
+    "invoiceId": "INV-1448-02321",
     "creditNoteId": "CN-1448-00004",
     "branchId": "aziziyah",
     "patientId": "p-215010",
@@ -121,7 +121,7 @@
       "heldPart": 15000,
       "settledPart": 0,
       "commissionReturned": 0,
-      "feeKept": 375,
+      "feeKept": 0,
       "providerCost": 0,
       "settles": true
     },
@@ -137,7 +137,7 @@
   {
     "id": "RF-0005",
     "paymentId": "NB-P-6412",
-    "invoiceId": "INV-1448-02412",
+    "invoiceId": "INV-1448-02339",
     "creditNoteId": "CN-1448-00005",
     "branchId": "aziziyah",
     "patientId": "p-215017",
@@ -154,7 +154,7 @@
       "heldPart": 20000,
       "settledPart": 0,
       "commissionReturned": 0,
-      "feeKept": 500,
+      "feeKept": 0,
       "providerCost": 0,
       "settles": true
     },
@@ -171,7 +171,7 @@
   {
     "id": "RF-0006",
     "paymentId": "NB-P-6420",
-    "invoiceId": "INV-1448-02345",
+    "invoiceId": "INV-1448-02351",
     "creditNoteId": "CN-1448-00006",
     "branchId": "aziziyah",
     "patientId": "p-215009",
@@ -188,7 +188,7 @@
       "heldPart": 30000,
       "settledPart": 0,
       "commissionReturned": 0,
-      "feeKept": 750,
+      "feeKept": 0,
       "providerCost": 0,
       "settles": true
     },
@@ -204,7 +204,7 @@
   {
     "id": "RF-0007",
     "paymentId": "NB-P-6436",
-    "invoiceId": "INV-1448-02413",
+    "invoiceId": "INV-1448-02367",
     "creditNoteId": "CN-1448-00007",
     "branchId": "aziziyah",
     "patientId": "p-215013",

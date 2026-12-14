@@ -57,6 +57,8 @@ export const STATUS = {
   alreadyReported: 409, notUnderReview: 409, notOwn: 403,
   detailsRequired: 422, nothingSelected: 422, amountRange: 422, messageRequired: 422, noteRequired: 422, textRequired: 422,
   tooLong: 422, personalData: 422,
+  // Wave 5 review (server fixes)
+  nothingLeft: 409,
 }
 
 /** The row `id` of `collection`, in the session's branches; throws notFound (also for another branch's row). */

@@ -3,6 +3,7 @@ import { getSession } from '@/lib/server/session'
 import { fail } from '@/lib/server/http'
 import { nowFor } from '@/lib/server/clock'
 import { canReadFinance, statementData } from '@/lib/server/finance'
+import { localeOf } from '@/lib/server/finance-actions'
 import { can } from '@/lib/domain/roles'
 import { STATEMENT_TYPE, rangeError, statementRange } from '@/lib/domain/finance'
 import { csvDocument, csvResponse } from '@/lib/csv'
@@ -29,7 +30,8 @@ const REASON = {
   ar: { 'not-done': 'الجلسة ما تمت', 'cancelled-by-us': 'انلغت من عندنا', 'partly-delivered': 'الخدمة ما اكتملت', other: 'سبب ثاني', 'patient-not-home': 'المريض ما كان موجود', 'patient-cancelled': 'المريض لغى' },
   en: { 'not-done': 'Session not done', 'cancelled-by-us': 'Cancelled by us', 'partly-delivered': 'Service not fully delivered', other: 'Other', 'patient-not-home': 'Patient not home', 'patient-cancelled': 'Patient cancelled' },
 }
-const sar = (h) => (h / 100).toFixed(2)
+// Review S4: money cells are NUMBERS (csvCell writes them raw), so Excel sums them; negatives stay values, not text.
+const sar = (h) => Number((h / 100).toFixed(2))
 const YES = { ar: ['نعم', 'لا'], en: ['Yes', 'No'] }
 
 export async function GET(request) {
@@ -38,12 +40,15 @@ export async function GET(request) {
   if (!canReadFinance(s) || !can(s.role, 'reports')) return fail('forbidden', 403)
   const u = new URL(request.url)
   const q = (k) => u.searchParams.get(k)
-  const locale = q('locale') === 'en' ? 'en' : 'ar'
+  const locale = localeOf(request, q('locale'))
   const type = q('type')
   const spec = STATEMENT_TYPE[type]
   if (!spec) return fail('invalidBody', 400)
   const format = q('format') === 'pdf' ? 'pdf' : 'csv'
-  if (!spec.formats.includes(format === 'csv' ? 'excel' : 'pdf')) return fail('formatNotOffered', 400)
+  // The settlement detail's «Excel» (settlement-export, via=settlement) is the weekly CSV, though the Statements card
+  // offers the weekly statement as PDF only.
+  const viaSettlement = type === 'weekly' && format === 'csv' && q('via') === 'settlement'
+  if (!viaSettlement && !spec.formats.includes(format === 'csv' ? 'excel' : 'pdf')) return fail('formatNotOffered', 400)
   const today = nowFor(s.settings).slice(0, 10)
   const def = statementRange(type, today)
   const from = q('from') ?? def.from

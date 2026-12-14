@@ -4,13 +4,13 @@ import { nowFor } from './clock'
 import { refuseTo, refuseToDashboard, scopeIds } from './bookings'
 import { access, can } from '@/lib/domain/roles'
 import { addDays } from '@/lib/dates'
-import { RATES } from '@/lib/domain/commission'
+import { DEFAULT_RATES, commissionRate, ratesOf } from '@/lib/domain/commission'
 import { settlementWeek, weekStart, riyadhDate } from '@/lib/domain/settlement'
 import {
   ALL_WEEKS_PER_PAGE, INVOICES_PER_PAGE, LIST_RANGES, PAYMENTS_PER_PAGE, RANGE_DAYS, SETTLEMENT_LINES_PER_PAGE, STATEMENT_TYPES,
-  WEEKS_SHOWN, etaKeyOf, heldTotal, inDates, invoiceStatus, isPaid, lineState, nabdiInvoiceSchedule, previousHijriMonth,
-  refundWeek, refundable, requestDisplay, requestOverdue, revenueFor, settlementLines, statementRange, transferSteps,
-  weekLines, weekStatus, weekTotals, weeksBack,
+  WEEKS_SHOWN, etaKeyOf, heldTotal, inDates, invoiceStatus, isPaid, lineState, nabdiInvoiceSchedule, nabdiInvoicesFor, periodTotals,
+  previousHijriMonth, refundWeek, refundable, requestDisplay, requestOverdue, revenueFor, settlementLines, statementRange,
+  transferSteps, weekLines, weekStatus, weekTotals, weeksBack,
 } from '@/lib/domain/finance'
 
 /**
@@ -19,9 +19,12 @@ import {
  * hidden → Dashboard; tab refused for the role → the role's first tab (receptionist → Invoices).
  * financeSummary(s) (Dashboard, Wave 7) never redirects: null when the role has no settlement flow.
  *
- * Scope (lead): settlements are ORG-WIDE (one transfer a week): week totals / KPIs count every branch; the lines of a
- * settlement are listed for the user's branches in scope (branch filter). Invoices, payments, refunds and requests are
- * filtered by the session scope (scopeIds). Money is halalas; every number is computed (D2–D7), never stored.
+ * Scope (lead, review S6 / Q4): settlements are one transfer a week for the whole hospital. Full admins (every branch)
+ * and accountants see the whole-hospital money, the transfer amount and the bank (`orgView`); a branch-scoped admin sees
+ * only their branches' lines, refunds and totals (week rows computed for those branches, `scope: 'branches'`), never the
+ * whole-hospital transfer amount or the bank. Invoices, payments, refunds and requests are filtered by the session scope
+ * (scopeIds). Money is halalas; every number is computed (D2–D7), never stored; rates = the org contract (review S8).
+ * Monthly Nabdi invoices are generated on read for every completed month (review Q5, nabdiInvoicesFor).
  * Privacy (brief §7.10): patients carry id, name, initials, file no and channel AVAILABILITY (true/false) only —
  * never a phone, e-mail or address.
  */
@@ -51,10 +54,25 @@ export const financeRights = (s) => ({
 
 // ── Store + joins ─────────────────────────────────────────────────────────────────────────────────────────────────
 const COLL = ['payments', 'invoices', 'creditNotes', 'refunds', 'refundRequests', 'transfers', 'nabdiInvoices', 'settlementIssues', 'patients', 'services', 'users', 'practitioners', 'branches', 'org']
-export async function readFinance() {
+/**
+ * The finance collections + `rates` (the org contract, review S8) + `nabdiInvoices` = every monthly Nabdi invoice issued
+ * by `now` (stored rows kept, the rest generated, review Q5). Pass `now` (nowFor(s.settings)).
+ */
+export async function readFinance(now = null) {
   const rows = await Promise.all(COLL.map((c) => readCollection(c)))
-  return Object.fromEntries(COLL.map((c, i) => [c, rows[i]]))
+  const d = Object.fromEntries(COLL.map((c, i) => [c, rows[i]]))
+  d.rates = ratesOf(d.org?.commission)
+  if (now) d.nabdiInvoices = nabdiInvoicesFor({ payments: d.payments, refunds: d.refunds, stored: d.nabdiInvoices, now, rates: d.rates })
+  return d
 }
+/**
+ * Review S6 / Q4: who sees the whole-hospital money (transfer amount, bank, org totals): accountants and admins on every
+ * branch. Everyone else with the settlement flow sees their branches' share only.
+ */
+export const orgView = (s) => Boolean(s?.user) && s.user.branchIds === 'all' && ['admin', 'accountant'].includes(s.role)
+/** Branch ids the money is limited to: null = the whole hospital (orgView), else the user's branches. */
+const moneyBranches = (s) => (orgView(s) ? null : (s.branches ?? []).map((b) => b.id))
+const inScope = (ids, branchId) => !ids || ids.includes(branchId)
 const SEND = ['sms', 'whatsapp', 'email', 'app']
 /** Patient without contacts: channel availability only (+ print always). */
 export const patientPub = (p) =>
@@ -75,13 +93,19 @@ export const bankOf = (org) => (org?.bank ? { name: org.bank.name, holder: org.b
 export const sellerOf = (org) => ({ name: org.name, holder: org.bank?.holder ?? org.name, vat: org.vat, cr: org.cr, address: org.address })
 
 // ── Weeks ─────────────────────────────────────────────────────────────────────────────────────────────────────────
-function weekRow(week, d, lines, now) {
+/**
+ * WeekRow. `branchIds` null → whole hospital; else those branches' money only (S6). The Nabdi invoice deducted this week
+ * is its own column (`nabdiInvoice`, review S7): gross − commission − paymentFee − refunds − nabdiInvoice = net.
+ * `deductions` lists the same four amounts for the table cells. Transfer bank only on the whole-hospital view.
+ */
+function weekRow(week, d, lines, now, branchIds = null) {
   const transfer = d.transfers.find((t) => t.weekStart === week) ?? null
-  const totals = weekTotals({ lines, refunds: d.refunds, nabdiInvoices: d.nabdiInvoices, payments: d.payments, week })
+  const totals = weekTotals({ lines, refunds: d.refunds, nabdiInvoices: d.nabdiInvoices, payments: d.payments, week, rates: d.rates, branchIds })
   const { closesAt, payday } = settlementWeek(week)
   return {
-    ...totals, payday, closesAt, status: weekStatus(week, transfer, now),
-    transfer: transfer ? { ref: transfer.ref, closedAt: transfer.closedAt, checkedAt: transfer.checkedAt, sentAt: transfer.sentAt, reachedAt: transfer.reachedAt, bank: transfer.bank } : null,
+    ...totals, payday, closesAt, status: weekStatus(week, transfer, now), scope: branchIds ? 'branches' : 'org',
+    deductions: { commission: totals.commission, paymentFee: totals.paymentFee, refunds: totals.refunds, nabdiInvoice: totals.nabdiInvoice },
+    transfer: transfer ? { ref: transfer.ref, closedAt: transfer.closedAt, checkedAt: transfer.checkedAt, sentAt: transfer.sentAt, reachedAt: transfer.reachedAt, bank: branchIds ? null : transfer.bank } : null,
   }
 }
 
@@ -92,45 +116,50 @@ function weekRow(week, d, lines, now) {
  *           collecting: weekRow (this week, status collecting; net after the monthly Nabdi invoice when it falls here),
  *           held: { amount, count } (paid online, not confirmed yet, D7),
  *           refunds30: { amount (Σ providerCost of refunds sent in the last 30 days, D4), count, awaitingRequests } },
- *   bank, commission: org.commission rates, weeks: [weekRow] (WEEKS_SHOWN, newest first), allWeeks: { rows, page, pages, total },
- *   orgWide: true, scopedUser: bool (user limited to some branches: builder note «تسوية كل المستشفى»)
+ *   bank (null for a branch-scoped user, S6), commission: org.commission rates, weeks: [weekRow] (WEEKS_SHOWN, newest first),
+ *   allWeeks: { rows, page, pages, total },
+ *   orgWide: bool (whole-hospital money: full admin / accountant), scopedUser: bool (= !orgWide: every number is the
+ *   user's branches' share; UI note «أرقام فروعك فقط»)
  * }
  */
 export async function settlementsTab(s, { page = 1 } = {}) {
   await requireFinanceTab(s, 'settlements')
   const now = nowFor(s.settings)
   const today = riyadhDate(now)
-  const d = await readFinance()
-  const lines = settlementLines(d.payments)
+  const d = await readFinance(now)
+  const ids = moneyBranches(s)
+  const lines = settlementLines(d.payments, d.rates)
   const current = weekStart(today)
   const first = d.transfers.map((t) => t.weekStart).sort()[0] ?? current
   const all = []
   for (let w = current; w >= first; w = addDays(w, -7)) all.push(w)
-  const rows = all.map((w) => weekRow(w, d, lines, now))
+  const rows = all.map((w) => weekRow(w, d, lines, now, ids))
   const payingToday = rows.find((r) => r.status === 'paying-today') ?? null
   const collecting = rows[0]
   const from30 = addDays(today, -30)
-  const recent = d.refunds.filter((r) => refundWeek(r) && inDates(r.sentAt, from30, today))
+  const recent = d.refunds.filter((r) => refundWeek(r) && inDates(r.sentAt, from30, today) && inScope(ids, r.branchId))
   const scope = scopeIds(s)
   const awaiting = d.refundRequests.filter((rq) => scope.includes(rq.branchId) && rq.status === 'awaiting' && !requestOverdue(rq, now)).length
   const pages = Math.max(1, Math.ceil(rows.length / ALL_WEEKS_PER_PAGE))
   const p = Math.min(Math.max(1, Number(page) || 1), pages)
   return {
     now, today,
-    kpis: { payingToday, collecting, held: heldTotal(lines), refunds30: { amount: recent.reduce((n, r) => n + r.effect.providerCost, 0), count: recent.length, awaitingRequests: awaiting } },
-    bank: bankOf(d.org), commission: d.org.commission ?? null,
+    kpis: { payingToday, collecting, held: heldTotal(lines.filter((l) => inScope(ids, l.payment.branchId))), refunds30: { amount: recent.reduce((n, r) => n + r.effect.providerCost, 0), count: recent.length, awaitingRequests: awaiting } },
+    bank: ids ? null : bankOf(d.org), commission: d.org.commission ?? null,
     weeks: rows.slice(0, WEEKS_SHOWN),
     allWeeks: { rows: rows.slice((p - 1) * ALL_WEEKS_PER_PAGE, p * ALL_WEEKS_PER_PAGE), page: p, pages, total: rows.length },
-    orgWide: true, scopedUser: s.user?.branchIds !== 'all',
+    orgWide: !ids, scopedUser: Boolean(ids),
   }
 }
 
 /**
  * settlementDetail(s, week, { page = 1, branch = 'all' }) → null (unknown week → page notFound) | {
  *   week: weekRow (+ status), steps: transferSteps (closed → checked → sent (ref) → reached),
- *   lines: { rows: [{ paymentId, no, patient, service, worker, confirmedAt, amountHalalas, commission, paymentFee, earn,
- *            state (held|confirmed|partly-refunded|refunded), method, invoiceId, branchId }], page, pages, total, perPage },
- *   refunds: [{ id, patient, amountHalalas, providerCost, sentAt, invoiceId }] (sent this week),
+ *   lines: { rows: [{ paymentId, no, patient, service, worker, confirmedAt, amountHalalas (what the line settles on =
+ *            paidHalalas − heldRefundedHalalas, review B1), paidHalalas, heldRefundedHalalas, refundedHalalas, commission,
+ *            paymentFee, earn (all on amountHalalas), state (held|confirmed|partly-refunded|refunded), method, invoiceId,
+ *            branchId }], page, pages, total, perPage },
+ *   refunds: [{ id, patient, amountHalalas, providerCost, sentAt, invoiceId }] (sent this week, the user's branches, S6),
  *   nabdiInvoice: { id, amountHalalas, month } | null (D5: deducted this week) · cashCommission (billed monthly note),
  *   issues: settlementIssues of the week, bank, branches: [{ id, name }] (line filter), branch
  * }
@@ -140,12 +169,13 @@ export async function settlementDetail(s, week, { page = 1, branch = 'all' } = {
   await requireFinanceTab(s, 'settlements')
   if (!/^\d{4}-\d{2}-\d{2}$/.test(String(week)) || weekStart(week) !== week) return null
   const now = nowFor(s.settings)
-  const d = await readFinance()
+  const d = await readFinance(now)
   const j = joins(d)
-  const lines = settlementLines(d.payments)
+  const lines = settlementLines(d.payments, d.rates)
   const first = d.transfers.map((t) => t.weekStart).sort()[0]
   if (!first || week < first || week > weekStart(riyadhDate(now))) return null
-  const row = weekRow(week, d, lines, now)
+  const ids = moneyBranches(s)
+  const row = weekRow(week, d, lines, now, ids)
   const mine = (s.branches ?? []).map((b) => b.id)
   const want = branch !== 'all' && mine.includes(branch) ? [branch] : mine
   const due = weekLines(lines, week).filter((l) => want.includes(l.payment.branchId))
@@ -159,19 +189,20 @@ export async function settlementDetail(s, week, { page = 1, branch = 'all' } = {
     lines: {
       rows: slice.map((l) => ({
         paymentId: l.paymentId, no: l.no, patient: patientPub(j.patients.get(l.payment.patientId)), service: labelOf(j, l.serviceId, l.label), worker: workerOf(j, l.payment),
-        confirmedAt: l.confirmedAt, amountHalalas: l.amountHalalas, refundedHalalas: l.refundedHalalas, commission: l.breakdown.commission, paymentFee: l.breakdown.paymentFee,
+        confirmedAt: l.confirmedAt, amountHalalas: l.amountHalalas, paidHalalas: l.paidHalalas, heldRefundedHalalas: l.heldRefundedHalalas, refundedHalalas: l.refundedHalalas,
+        commission: l.breakdown.commission, paymentFee: l.breakdown.paymentFee,
         earn: l.breakdown.earn, state: lineState(l), method: l.payment.method, channel: l.payment.channel, invoiceId: l.payment.invoiceId, branchId: l.payment.branchId,
         sessionNo: l.payment.lines?.length ? l.no : (l.payment.sessionNo ?? null), sessions: l.payment.lines?.length ?? null,
       })),
       page: p, pages, total: due.length, perPage: SETTLEMENT_LINES_PER_PAGE,
     },
-    refunds: d.refunds.filter((r) => refundWeek(r) === week).map((r) => ({
+    refunds: d.refunds.filter((r) => refundWeek(r) === week && want.includes(r.branchId)).map((r) => ({
       id: r.id, patient: patientPub(j.patients.get(r.patientId)), amountHalalas: r.amountHalalas, providerCost: r.effect.providerCost, commissionReturned: r.effect.commissionReturned, sentAt: r.sentAt, invoiceId: r.invoiceId,
     })),
-    nabdiInvoice: inv ? { id: inv.id, amountHalalas: inv.amountHalalas, month: inv.month, issuedAt: inv.issuedAt } : null,
+    nabdiInvoice: inv && row.nabdiInvoice > 0 ? { id: inv.id, amountHalalas: row.nabdiInvoice, month: inv.month, issuedAt: inv.issuedAt, payday: inv.payday, status: inv.status } : null,
     cashCommission: row.cashCommission,
     issues: d.settlementIssues.filter((x) => x.week === week),
-    bank: bankOf(d.org),
+    bank: ids ? null : bankOf(d.org), orgWide: !ids,
     branches: (s.branches ?? []).map((b) => ({ id: b.id, name: b.name })), branch: want.length === 1 && branch !== 'all' ? branch : 'all',
   }
 }
@@ -249,6 +280,8 @@ export async function invoiceDetail(s, id) {
     payment: p ? {
       id: p.id, method: p.method, instalments: p.instalments ?? null, gateway: p.gateway, gatewayRef: p.gatewayRef, paidAt: p.paidAt, channel: p.channel, payment: p.payment,
       breakdown: p.breakdown, refundable: rest, etaKey: etaKeyOf(p.method), caseId: p.caseId ?? null, bookingId: p.bookingId ?? null, visitId: p.visitId ?? null,
+      // Review S8: the contract rates for the labels («رسوم نبضي 10%», «رسوم الدفع 2.5%»), never a hard-coded copy.
+      rates: { commission: commissionRate(p.channel ?? 'nabdi', p.payment === 'clinic' ? 'clinic' : 'online', d.rates), paymentFee: p.payment === 'clinic' ? 0 : d.rates.paymentFee },
       receivedBy: personOf(j.users.get(p.receivedBy)) ?? personOf(j.practitioners.get(p.receivedBy)),
     } : null,
     refunds: d.refunds.filter((r) => r.paymentId === i.paymentId).map((r) => ({
@@ -331,13 +364,13 @@ export async function statementsTab(s, { from = null, to = null } = {}) {
   await requireFinanceTab(s, 'statements')
   const now = nowFor(s.settings)
   const today = riyadhDate(now)
-  const d = await readFinance()
+  const d = await readFinance(now)
   const scope = scopeIds(s)
   const pm = previousHijriMonth(today)
   const inv = d.nabdiInvoices.find((n) => n.month?.y === pm.y && n.month?.m === pm.m) ?? null
   const types = STATEMENT_TYPES.map((t) => ({
     ...t, range: statementRange(t.key, today),
-    ...(t.key === 'nabdi-invoice' ? { nabdiInvoice: inv ? { id: inv.id, amountHalalas: inv.amountHalalas, payday: inv.payday ?? nabdiInvoiceSchedule(pm).payday } : null } : {}),
+    ...(t.key === 'nabdi-invoice' ? { nabdiInvoice: inv ? { id: inv.id, amountHalalas: inv.amountHalalas, payday: inv.payday ?? nabdiInvoiceSchedule(pm).payday, status: inv.status } : null } : {}),
   }))
   const def = statementRange('monthly', today)
   const range = { from: from ?? def.from, to: to ?? def.to }
@@ -347,59 +380,79 @@ export async function statementsTab(s, { from = null, to = null } = {}) {
 
 // ── Dashboard (Wave 7) ────────────────────────────────────────────────────────────────────────────────────────────
 /**
- * financeSummary(s) → null (no settlement flow / module hidden) | { payingToday: { week, net, ref, sentAt } | null,
- * collecting: { week, net, payday }, held: { amount, count }, awaitingRequests, nabdiInvoice: { id, amountHalalas, deductWeek } | null }.
- * Never redirects.
+ * financeSummary(s) → null (no settlement flow / module hidden) | {
+ *   scope 'org'|'branches' (S6: a branch-scoped admin gets their branches' share; no transfer ref / bank),
+ *   payingToday: { week, net, ref, sentAt } | null, collecting: { week, net, payday }, held: { amount, count },
+ *   refunds30: { amount, count } (Σ provider cost of refunds sent in the last 30 days, D4), awaitingRequests (= open refund
+ *   requests still with the provider), nabdiInvoice: { id, amountHalalas, deductWeek, payday, status due|paid } | null
+ *   (the latest issued monthly invoice; 'due' until the settlement it comes off is paid, review S9)
+ * }. Never redirects. (Wave 7 Dashboard Money card.)
  */
 export async function financeSummary(s) {
   if (!canReadFinance(s) || access(s.role, 'settlement') !== 'full') return null
   const now = nowFor(s.settings)
   const today = riyadhDate(now)
-  const d = await readFinance()
-  const lines = settlementLines(d.payments)
-  const weeks = weeksBack(today, 2).map((w) => weekRow(w, d, lines, now))
+  const d = await readFinance(now)
+  const ids = moneyBranches(s)
+  const lines = settlementLines(d.payments, d.rates)
+  const weeks = weeksBack(today, 2).map((w) => weekRow(w, d, lines, now, ids))
   const paying = weeks.find((w) => w.status === 'paying-today') ?? null
   const scope = scopeIds(s)
-  const inv = d.nabdiInvoices.find((n) => n.status === 'open') ?? null
+  const from30 = addDays(today, -30)
+  const recent = d.refunds.filter((r) => refundWeek(r) && inDates(r.sentAt, from30, today) && inScope(ids, r.branchId))
+  const inv = [...d.nabdiInvoices].sort((a, b) => b.issuedAt.localeCompare(a.issuedAt))[0] ?? null
+  const invAmount = inv ? (ids ? ids.reduce((n, b) => n + (inv.byBranch?.[b] ?? 0), 0) : inv.amountHalalas) : 0
   return {
-    payingToday: paying ? { week: paying.week, net: paying.net, ref: paying.transfer?.ref ?? null, sentAt: paying.transfer?.sentAt ?? null } : null,
+    scope: ids ? 'branches' : 'org',
+    payingToday: paying ? { week: paying.week, net: paying.net, ref: ids ? null : (paying.transfer?.ref ?? null), sentAt: paying.transfer?.sentAt ?? null } : null,
     collecting: { week: weeks[0].week, net: weeks[0].net, payday: weeks[0].payday },
-    held: heldTotal(lines),
+    held: heldTotal(lines.filter((l) => inScope(ids, l.payment.branchId))),
+    refunds30: { amount: recent.reduce((n, r) => n + r.effect.providerCost, 0), count: recent.length },
     awaitingRequests: d.refundRequests.filter((rq) => scope.includes(rq.branchId) && rq.status === 'awaiting' && !requestOverdue(rq, now)).length,
-    nabdiInvoice: inv ? { id: inv.id, amountHalalas: inv.amountHalalas, deductWeek: inv.deductWeek } : null,
+    nabdiInvoice: inv && invAmount > 0 ? { id: inv.id, amountHalalas: invAmount, deductWeek: inv.deductWeek, payday: inv.payday, status: inv.status } : null,
   }
 }
 
-/** The Nabdi pay-at-clinic commission rate (for the settlement detail note). */
-export const NABDI_CLINIC_RATE = RATES.commission.nabdi
+/** The Nabdi pay-at-clinic commission rate of the org contract (settlement detail note; review S8). */
+export async function nabdiClinicRate() {
+  const org = await readCollection('org')
+  return commissionRate('nabdi', 'clinic', ratesOf(org?.commission))
+}
+/** @deprecated the contract rate is read with nabdiClinicRate(); kept for old imports. */
+export const NABDI_CLINIC_RATE = DEFAULT_RATES.nabdiPayAtClinic
 
 // ── Statement files (CSV route + print views, D16) ────────────────────────────────────────────────────────────────
 /**
  * statementData(s, { type, from, to, branch = 'all' }) → { type, from, to, branch, seller, bank, ...content } or null
  * (no reports flow). No redirect (routes answer 403 themselves). Content per type:
- *   weekly        { weeks: [weekRow] } (every settlement week starting in [from, to]) + lines of those weeks (scoped)
- *   monthly       { weeks: [weekRow], invoices: [invoiceRow] }
- *   nabdi-invoice { nabdiInvoices: [{ id, month, from, to, amountHalalas, paymentsCount, issuedAt, deductWeek, payday }] }
- *   vat           { invoices: [invoiceRow], creditNotes: [{ id, invoiceId, amountHalalas, vatHalalas, issuedAt }], totals: { sales, vat, credit, creditVat } }
- *   annual        { months: [{ month 'YYYY-MM', gross, commission, paymentFee, refunds, net }] }
+ *   weekly        { weeks: [weekRow] } (every settlement week starting in [from, to], whole weeks) + lines of those weeks
+ *   monthly       { weeks: [weekRow clipped to [from, to]: a cross-month week counts only its lines / refunds dated in the
+ *                   month, `clipped: true`, review S11], totals, invoices: [invoiceRow] }
+ *   nabdi-invoice { nabdiInvoices: [{ id, month, from, to, amountHalalas, paymentsCount, issuedAt, deductWeek, payday, status }] }
+ *   vat           { invoices: [invoiceRow], creditNotes: [{ id, invoiceId, amountHalalas, vatHalalas, issuedAt }] (by the
+ *                   credit note's OWN issue date in [from, to], review S10), totals: { sales, vat, credit, creditVat } }
+ *   annual        { months: [{ month 'YYYY-MM', gross, commission, paymentFee, refunds, nabdiInvoice, net }] (money dated in
+ *                   each Gregorian month, review S11) }
  *   refunds       { refunds: [{ id, at, patient, invoiceId, amountHalalas, reason, auto, status, providerCost }] }
- * The money in weekly / monthly / annual is org-wide (settlements are one transfer, lead decision); the lists are scoped
- * to `branch` (one of the user's branches) or the user's branches.
+ * Money scope (S6): the whole hospital for a full admin / accountant with «كل الفروع»; `branch` (or a branch-scoped
+ * user's branches) limits the money to those branches. Lists are always scoped to `branch` / the user's branches.
  */
 export async function statementData(s, { type, from, to, branch = 'all' }) {
   if (!canReadFinance(s) || !can(s.role, 'reports')) return null
   const now = nowFor(s.settings)
-  const d = await readFinance()
+  const d = await readFinance(now)
   const j = joins(d)
   const mine = (s.branches ?? []).map((b) => b.id)
   const want = branch !== 'all' && mine.includes(branch) ? [branch] : mine
-  const lines = settlementLines(d.payments)
-  const base = { type, from, to, branch: want.length === 1 && branch !== 'all' ? branch : 'all', seller: sellerOf(d.org), bank: bankOf(d.org), generatedAt: now }
+  const ids = orgView(s) && !(branch !== 'all' && mine.includes(branch)) ? null : want
+  const lines = settlementLines(d.payments, d.rates)
+  const base = { type, from, to, branch: want.length === 1 && branch !== 'all' ? branch : 'all', seller: sellerOf(d.org), bank: ids ? null : bankOf(d.org), orgWide: !ids, generatedAt: now }
   const weeksIn = () => {
     const out = []
-    for (let w = weekStart(from); w <= to; w = addDays(w, 7)) out.push(weekRow(w, d, lines, now))
+    for (let w = weekStart(from); w <= to; w = addDays(w, 7)) out.push(weekRow(w, d, lines, now, ids))
     return out
   }
+  const period = (a, b) => periodTotals({ lines, refunds: d.refunds, nabdiInvoices: d.nabdiInvoices, payments: d.payments, from: a, to: b, rates: d.rates, branchIds: ids })
   const invoicesIn = () => d.invoices.filter((i) => want.includes(i.branchId) && inDates(i.issuedAt, from, to)).sort((a, b) => a.id.localeCompare(b.id)).map((i) => invoiceRow(i, j))
   if (type === 'weekly') {
     const weeks = weeksIn()
@@ -409,25 +462,37 @@ export async function statementData(s, { type, from, to, branch = 'all' }) {
       lines: due.map((l) => ({ paymentId: l.paymentId, no: l.no, week: l.settleWeek, confirmedAt: l.confirmedAt, patient: patientPub(j.patients.get(l.payment.patientId)), service: labelOf(j, l.serviceId, l.label), amountHalalas: l.amountHalalas, commission: l.breakdown.commission, paymentFee: l.breakdown.paymentFee, earn: l.breakdown.earn, state: lineState(l), invoiceId: l.payment.invoiceId })),
     }
   }
-  if (type === 'monthly') return { ...base, weeks: weeksIn(), invoices: invoicesIn() }
-  if (type === 'nabdi-invoice') return { ...base, nabdiInvoices: d.nabdiInvoices.filter((n) => n.from <= to && n.to >= from) }
+  if (type === 'monthly') {
+    const p = period(from, to)
+    const weeks = p.weeks.map((w) => {
+      const r = weekRow(w.week, d, lines, now, ids)
+      return { ...r, ...w, deductions: { commission: w.commission, paymentFee: w.paymentFee, refunds: w.refunds, nabdiInvoice: w.nabdiInvoice } }
+    })
+    return { ...base, weeks, totals: p.totals, invoices: invoicesIn() }
+  }
+  if (type === 'nabdi-invoice') {
+    const share = (n) => (ids ? ids.reduce((a, b) => a + (n.byBranch?.[b] ?? 0), 0) : n.amountHalalas)
+    return { ...base, nabdiInvoices: d.nabdiInvoices.filter((n) => n.from <= to && n.to >= from).map((n) => ({ ...n, amountHalalas: share(n) })) }
+  }
   if (type === 'vat') {
     const invoices = invoicesIn()
-    const ids = new Set(invoices.map((i) => i.id))
-    const creditNotes = d.creditNotes.filter((c) => ids.has(c.invoiceId) || (inDates(c.issuedAt, from, to) && want.includes(j.invoices.get(c.invoiceId)?.branchId)))
+    const creditNotes = d.creditNotes.filter((c) => inDates(c.issuedAt, from, to) && want.includes(j.invoices.get(c.invoiceId)?.branchId ?? j.payments.get(c.paymentId)?.branchId))
+      .sort((a, b) => a.id.localeCompare(b.id))
       .map(({ id, invoiceId, amountHalalas, vatHalalas, issuedAt }) => ({ id, invoiceId, amountHalalas, vatHalalas, issuedAt }))
     const sum = (rows, k) => rows.reduce((n, r) => n + r[k], 0)
     return { ...base, invoices, creditNotes, totals: { sales: sum(invoices, 'totalHalalas'), vat: sum(invoices, 'vatHalalas'), credit: sum(creditNotes, 'amountHalalas'), creditVat: sum(creditNotes, 'vatHalalas') } }
   }
   if (type === 'annual') {
-    const months = new Map()
-    for (const w of weeksIn()) {
-      const m = w.week.slice(0, 7)
-      const row = months.get(m) ?? { month: m, gross: 0, commission: 0, paymentFee: 0, refunds: 0, net: 0 }
-      for (const k of ['gross', 'commission', 'paymentFee', 'refunds', 'net']) row[k] += w[k]
-      months.set(m, row)
+    const months = []
+    for (let m = from.slice(0, 7); m <= to.slice(0, 7); ) {
+      const a = `${m}-01` < from ? from : `${m}-01`
+      const [y, mo] = m.split('-').map(Number)
+      const last = new Date(Date.UTC(y, mo, 0)).toISOString().slice(0, 10)
+      const t = period(a, last > to ? to : last).totals
+      months.push({ month: m, sessions: t.sessions, gross: t.gross, commission: t.commission, paymentFee: t.paymentFee, refunds: t.refunds, nabdiInvoice: t.nabdiInvoice, net: t.net })
+      m = mo === 12 ? `${y + 1}-01` : `${y}-${String(mo + 1).padStart(2, '0')}`
     }
-    return { ...base, months: [...months.values()] }
+    return { ...base, months: months.filter((x) => x.sessions || x.gross || x.refunds || x.nabdiInvoice) }
   }
   if (type === 'refunds') {
     return {

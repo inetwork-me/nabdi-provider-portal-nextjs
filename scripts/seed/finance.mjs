@@ -91,7 +91,7 @@ const row = (o) => {
     patientId: o.patientId, doctorId: o.doctorId ?? null, practitionerId: o.practitionerId ?? null, serviceId: o.serviceId ?? null, label: o.label ?? null,
     channel, payment, method, instalments: method === 'tamara' ? 4 : null, gateway: o.status === 'pending' ? null : gatewayOf(method, payment), gatewayRef: o.gatewayRef ?? null,
     amountHalalas: o.amountHalalas, status: o.status ?? 'paid', code: null, paidAt: o.status === 'failed' ? null : (o.paidAt ?? null), failedAt: o.failedAt ?? null,
-    receivedBy: o.receivedBy ?? null, lines: null, confirmedAt, settleWeek, refundedHalalas: 0, refunds: [],
+    receivedBy: o.receivedBy ?? null, lines: null, confirmedAt, settleWeek, refundedHalalas: 0, heldRefundedHalalas: 0, refunds: [],
     breakdown: o.status === 'failed' ? null : breakdown(o.amountHalalas, channel, payment), invoiceId: null,
     createdAt: o.createdAt ?? o.paidAt ?? o.failedAt, filled: Boolean(o.filled),
     // Wave 4 aliases kept (weekStart = settleWeek; via = where the money goes).
@@ -101,7 +101,7 @@ const row = (o) => {
 
 const wave = read('payments')
 const casePay = wave.find((p) => p.id === 'NB-P-5531')
-const payments = [{ ...casePay, source: 'case', bookingId: 'NB-B-4790', visitId: null, planId: null, sessionNo: null, doctorId: 'u-khalid', practitionerId: null, serviceId: null, label: null, instalments: null, gateway: null, gatewayRef: null, failedAt: null, lines: null, confirmedAt: null, settleWeek: null, refundedHalalas: 0, refunds: [], filled: false, weekStart: null, via: 'settlement', prepaidByPlan: false }]
+const payments = [{ ...casePay, source: 'case', bookingId: 'NB-B-4790', visitId: null, planId: null, sessionNo: null, doctorId: 'u-khalid', practitionerId: null, serviceId: null, label: null, instalments: null, gateway: null, gatewayRef: null, failedAt: null, lines: null, confirmedAt: null, settleWeek: null, refundedHalalas: 0, heldRefundedHalalas: 0, refunds: [], filled: false, weekStart: null, via: 'settlement', prepaidByPlan: false }]
 
 // 1a. Home care (Wave 4 done rows keep their ids; every other prepaid visit gets its row at payment time).
 const DRAWN_VISIT_PAY = {
@@ -300,7 +300,8 @@ function effectOf(p, amount) {
   const held = !lineOf(p).confirmed
   const settledPart = held ? 0 : amount
   const commissionReturned = settledPart ? Math.round((b.commission * settledPart) / b.gross) : 0
-  return { amount, heldPart: held ? amount : 0, settledPart, commissionReturned, feeKept: Math.round((b.paymentFee * amount) / b.gross), providerCost: settledPart - commissionReturned, settles: true }
+  // Review B1: the fee is only ever taken on what settles; a held refund keeps no fee from the provider.
+  return { amount, heldPart: held ? amount : 0, settledPart, commissionReturned, feeKept: Math.round((b.paymentFee * settledPart) / b.gross), providerCost: settledPart - commissionReturned, settles: true }
 }
 const visitPay = (id) => payments.find((p) => p.visitId === id)
 const REFUNDS = [
@@ -327,39 +328,33 @@ REFUNDS.sort((a, b) => ms(a.createdAt) - ms(b.createdAt)).forEach((r, i) => {
     etaKey: r.p.method === 'tamara' ? 'tamara' : r.p.method === 'cash' ? 'cash' : 'card', filled: r.p.filled || undefined,
   })
   r.p.refundedHalalas += r.amount
+  r.p.heldRefundedHalalas += effect.heldPart // review B1: settles on the remainder if ever confirmed
   r.p.refunds.push(id)
   const net = netFromGross(r.amount)
   creditNotes.push({ id: cn, invoiceId: null, refundId: id, paymentId: r.p.id, amountHalalas: r.amount, vatHalalas: r.amount - net, issuedAt: r.createdAt })
 })
 const refundRequests = [
   { id: 'RQ-0001', paymentId: visitPay('NB-HV-4804').id, invoiceId: null, patientId: 'p-215003', branchId: 'aziziyah', amountHalalas: 15000,
-    reasonText: t('تأخرت الزيارة ساعتين وألغيتها', 'The visit was 2 hours late so I cancelled'), requestedAt: at(R(4), '08:40'), dueAt: at(R(6), '08:40'),
+    reason: 'not-done', reasonText: t('تأخرت الزيارة ساعتين وألغيتها', 'The visit was 2 hours late so I cancelled'), requestedAt: at(R(4), '08:40'), dueAt: at(R(6), '08:40'),
     status: 'awaiting', decidedAt: null, decidedBy: null, declineReason: null, declineMessage: null, refundId: null, dispute: null },
   { id: 'RQ-0002', paymentId: fahd.id, invoiceId: null, patientId: FAHD, branchId: 'aziziyah', amountHalalas: 10000,
-    reasonText: t('ما سوّينا التلميع المتفق عليه', 'Polishing wasn’t done as agreed'), requestedAt: at(R(3), '14:20'), dueAt: at(R(5), '14:20'),
+    reason: 'partly-delivered', reasonText: t('ما سوّينا التلميع المتفق عليه', 'Polishing wasn’t done as agreed'), requestedAt: at(R(3), '14:20'), dueAt: at(R(5), '14:20'),
     status: 'approved', decidedAt: at(R(3), '15:05'), decidedBy: 'u-sarah', declineReason: null, declineMessage: null, refundId: refunds.find((r) => r.requestId === 'RQ-0002').id, dispute: null },
   { id: 'RQ-0003', paymentId: reem.id, invoiceId: null, patientId: REEM, branchId: 'aziziyah', amountHalalas: 20000,
-    reasonText: t('الطبيب اعتذر عن الموعد', 'The doctor cancelled the appointment'), requestedAt: at(R(3), '09:10'), dueAt: at(R(5), '09:10'),
+    reason: 'cancelled-by-us', reasonText: t('الطبيب اعتذر عن الموعد', 'The doctor cancelled the appointment'), requestedAt: at(R(3), '09:10'), dueAt: at(R(5), '09:10'),
     status: 'auto', decidedAt: at(R(3), '09:10'), decidedBy: 'auto', declineReason: null, declineMessage: null, refundId: refunds.find((r) => r.requestId === 'RQ-0003').id, dispute: null },
 ]
 
-// ── 5. Invoices (ZATCA simplified, one per successful payment, D10). The drawn ten keep their numbers (02408–02417;
-// 02415 = case NB-C-2207 is issued by the Wave 2 payment flow, D9); every other payment is numbered in issue-time order
-// below 02408, and Munira's blood sample is INV-1448-02402 (her refund request).
-const DRAWN_INV = new Map([
-  [visitPay('NB-HV-4807').id, 2408], [visitPay('NB-HV-4801').id, 2409], [visitPay('NB-HV-4806').id, 2410], [layla.id, 2411], [reem.id, 2412],
-  [fahd.id, 2413], [sarah.id, 2414], [visitPay('NB-HV-4820').id, 2416], [visitPay('NB-HV-4821').id, 2417],
+// ── 5. Invoices (ZATCA simplified, one per successful payment, D10). Review S2: ONE sequential counter in issue order
+// (issue time = the moment the money is taken = paidAt), no gaps; the newest seeded invoice is INV-1448-02417 (Noura,
+// 4 Rajab 10:02) so the case NB-C-2207 paid at runtime still gets INV-1448-02418 (D9). The drawn rows keep their sends.
+const DRAWN_SENDS = new Map([
+  [visitPay('NB-HV-4807').id, ['sms', 'whatsapp']], [visitPay('NB-HV-4801').id, ['app']], [visitPay('NB-HV-4806').id, ['sms']], [layla.id, ['app', 'email']],
+  [reem.id, ['whatsapp']], [fahd.id, ['sms']], [sarah.id, []], [visitPay('NB-HV-4820').id, ['app']], [visitPay('NB-HV-4821').id, ['sms', 'whatsapp']],
 ])
-const SENDS = {
-  2408: ['sms', 'whatsapp'], 2409: ['app'], 2410: ['sms'], 2411: ['app', 'email'], 2412: ['whatsapp'], 2413: ['sms'], 2414: [], 2416: ['app'], 2417: ['sms', 'whatsapp'],
-}
+const LAST_INVOICE = 2417
 const paid = byTime.filter((p) => p.status === 'paid')
-const others = paid.filter((p) => !DRAWN_INV.has(p.id))
-const no = new Map(DRAWN_INV)
-others.forEach((p, i) => no.set(p.id, 2408 - (others.length - i)))
-const munira = visitPay('NB-HV-4804')
-const swapWith = [...no.entries()].find(([, n]) => n === 2402)?.[0]
-if (swapWith && swapWith !== munira.id) { const m = no.get(munira.id); no.set(swapWith, m); no.set(munira.id, 2402) }
+const no = new Map(paid.map((p, i) => [p.id, LAST_INVOICE - (paid.length - 1 - i)]))
 if (Math.min(...no.values()) < 1) throw new Error('invoice numbers below 1')
 const invId = (n) => `INV-1448-${String(n).padStart(5, '0')}`
 const invoices = paid.map((p) => {
@@ -367,7 +362,7 @@ const invoices = paid.map((p) => {
   const s = SVC[p.serviceId]
   const total = p.amountHalalas
   const refunded = p.refundedHalalas
-  const sendList = SENDS[n] ?? (p.payment === 'clinic' ? [] : ['app'])
+  const sendList = DRAWN_SENDS.get(p.id) ?? (p.payment === 'clinic' ? [] : ['app'])
   p.invoiceId = invId(n)
   return {
     id: invId(n), type: 'simplified', branchId: p.branchId, paymentId: p.id, patientId: p.patientId, caseId: p.caseId, bookingId: p.bookingId, visitId: p.visitId,
@@ -385,7 +380,10 @@ for (const r of refunds) {
   invoices.find((i) => i.id === p.invoiceId).creditNoteIds.push(cn.id)
 }
 for (const rq of refundRequests) rq.invoiceId = payments.find((p) => p.id === rq.paymentId).invoiceId
-if (munira.invoiceId !== 'INV-1448-02402') throw new Error(`Munira invoice ${munira.invoiceId}`)
+if (visitPay('NB-HV-4821').invoiceId !== 'INV-1448-02417') throw new Error(`newest invoice ${visitPay('NB-HV-4821').invoiceId}`)
+for (let i = 1; i < invoices.length; i++) {
+  if (Number(invoices[i].id.slice(-5)) !== Number(invoices[i - 1].id.slice(-5)) + 1 || ms(invoices[i].issuedAt) < ms(invoices[i - 1].issuedAt)) throw new Error(`invoice order ${invoices[i].id}`)
+}
 
 // ── 6. Transfers (one per closed week; sent Sunday 8:05 AM, the single source the Dashboard reads; TRF-1448-0704-7731).
 const BANK = { name: t('مصرف الراجحي', 'Al Rajhi Bank'), last4: '4417' }
@@ -411,7 +409,7 @@ const jiiNabdiClinic = payments.filter((p) => p.status === 'paid' && p.payment =
 const nabdiAmount = jiiNabdiClinic.reduce((s, p) => s + Math.round(p.amountHalalas * 0.1), 0)
 if (nabdiAmount !== 126500) throw new Error(`Nabdi invoice ${nabdiAmount}`)
 const nabdiInvoices = [{ id: 'NB-INV-1448-06', month: { y: 1448, m: 6 }, from: JII.from, to: JII.to, amountHalalas: nabdiAmount, paymentsCount: jiiNabdiClinic.length,
-  issuedAt: at(R(4), '06:00'), deductWeek: R(4), payday: R(11), status: 'open' }]
+  issuedAt: at(R(4), '06:00'), deductWeek: R(4), payday: R(11), status: 'due' }] // status by date (due until payday), review S9
 
 // ── Write.
 payments.sort((a, b) => (a.id === 'NB-P-5531' ? -1 : b.id === 'NB-P-5531' ? 1 : a.id.localeCompare(b.id)))

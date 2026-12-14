@@ -6,17 +6,24 @@ import { vatFromGross } from '@/lib/money'
 import { breakdown } from '@/lib/domain/commission'
 import { weekStart } from '@/lib/domain/settlement'
 import { nextDocNo, nextPaymentNo, nextSeqNo } from '@/lib/domain/ids'
-import { etaKeyOf, gatewayOf, invoiceStatus, normalizeMethod, refundPlan } from '@/lib/domain/finance'
+import { etaKeyOf, gatewayOf, invoiceStatus, nextConfirmableLine, normalizeMethod, refundPlan, rowConfirmable } from '@/lib/domain/finance'
+import { contractRates } from './contract'
 
 /**
  * Money writes shared by every module (Wave 5, D1 / D9 / D4). Call inside an action handler (under the store lock).
  *
  *   paymentRow(o)                        → a full D1 payments row (same shape as scripts/seed/finance.mjs)
  *   nextGatewayRef(payments, gateway)    → 'MF-…' / 'TM-…' / 'CASH-####' after the highest one stored
- *   issueInvoice(payment, now)           → the ZATCA simplified invoice INV-<Hijri year>-##### of a paid row
- *                                          (idempotent: a row with invoiceId keeps it); payment.invoiceId set
- *   confirmPayment(payment, at)          → the line becomes due in the week of `at` (confirmedAt, settleWeek, weekStart)
+ *   issueInvoice(payment, now)           → the ZATCA simplified invoice INV-<Hijri year>-##### of a paid row, issued NOW
+ *                                          (review S2: one sequential counter in issue order; issue time = the moment
+ *                                          the money is taken); idempotent: a row with invoiceId keeps it
+ *   confirmPayment(payment, at)          → the line becomes due in the week of `at` (confirmedAt, settleWeek, weekStart);
+ *                                          a line refunded in full is never confirmed (review B1)
  *   confirmBookingPayment(bookingId, at) → confirmPayment on the booking's paid row (check-in / no-show); null if none
+ *   confirmCaseSession(booking, at)      → check-in of a case session booking confirms that session's held case line
+ *                                          (review S1 / Q2); null when the booking is not a paid case session
+ *   refundCaseRest(caseId, o)            → cancel the rest of a case plan: every unconfirmed session refunded (RF + CN)
+ *   takeVisitPayment(visit, now)         → a prepaid visit's held row + invoice, written when the money is taken (S3)
  *   refundPayment(payment, amount, o)    → refund RF-#### + credit note CN-<y>-##### + payment / invoice patched
  *   refundBookingPayment(bookingId, o)   → full automatic refund of a paid online booking row (provider cancel)
  *   refundVisitPayment(visitId, o)       → full automatic refund of a prepaid visit row (cancel-visit / not-home / pause)
@@ -27,6 +34,7 @@ const CN_WIDTH = 5
 
 /** A complete payments row (D1). `confirmedAt` set → due in that week (online only). */
 export function paymentRow(o) {
+  const rates = o.rates
   const channel = o.channel ?? 'nabdi'
   const payment = o.payment === 'clinic' ? 'clinic' : 'online'
   const method = normalizeMethod(o.method ?? (payment === 'clinic' ? 'cash' : 'mada'))
@@ -39,8 +47,8 @@ export function paymentRow(o) {
     patientId: o.patientId, doctorId: o.doctorId ?? null, practitionerId: o.practitionerId ?? null, serviceId: o.serviceId ?? null, label: o.label ?? null,
     channel, payment, method, instalments: method === 'tamara' ? 4 : null, gateway: status === 'pending' ? null : gatewayOf(method, payment), gatewayRef: o.gatewayRef ?? null,
     amountHalalas: o.amountHalalas, status, code: null, paidAt: status === 'paid' ? (o.paidAt ?? null) : null, failedAt: o.failedAt ?? null,
-    receivedBy: o.receivedBy ?? null, lines: o.lines ?? null, confirmedAt, settleWeek, refundedHalalas: 0, refunds: [],
-    breakdown: status === 'failed' ? null : breakdown(o.amountHalalas, { channel, payment }), invoiceId: null,
+    receivedBy: o.receivedBy ?? null, lines: o.lines ?? null, confirmedAt, settleWeek, refundedHalalas: 0, heldRefundedHalalas: 0, refunds: [],
+    breakdown: status === 'failed' ? null : breakdown(o.amountHalalas, { channel, payment, rates }), invoiceId: null,
     createdAt: o.createdAt ?? o.paidAt ?? o.failedAt ?? null, filled: false,
     weekStart: settleWeek, via: payment === 'clinic' ? 'monthly-invoice' : 'settlement', prepaidByPlan: Boolean(o.prepaidByPlan),
   }
@@ -64,8 +72,8 @@ export function nextGatewayRef(rows, gateway) {
 
 /** Insert a payment row (id NB-P-#### next, gateway ref when paid). → the row */
 export async function insertPayment(o) {
-  const [payments, refunds] = await Promise.all([readCollection('payments'), readCollection('refunds')])
-  const row = paymentRow({ ...o, id: o.id ?? nextPaymentNo(payments) })
+  const [payments, refunds, rates] = await Promise.all([readCollection('payments'), readCollection('refunds'), contractRates()])
+  const row = paymentRow({ ...o, rates, id: o.id ?? nextPaymentNo(payments) })
   if (row.status !== 'pending' && !row.gatewayRef) row.gatewayRef = nextGatewayRef([...payments, ...refunds], row.gateway)
   await insertRow('payments', row)
   return row
@@ -73,7 +81,8 @@ export async function insertPayment(o) {
 
 /**
  * Issue the simplified tax invoice of a PAID row (D9: the next number at payment time, e.g. INV-1448-02418; failed rows
- * never get one). Lines: the case plan lines (qty × unit) or the row's service / label. → the invoice
+ * never get one). Review S2: issued NOW (call it when the money is taken), so numbers follow issue order and are never
+ * back-dated. Lines: the case plan lines (qty × unit) or the row's service / label. → the invoice
  */
 export async function issueInvoice(payment, now, { lines = null } = {}) {
   if (payment.status !== 'paid') return null
@@ -87,7 +96,7 @@ export async function issueInvoice(payment, now, { lines = null } = {}) {
   const total = payment.amountHalalas
   const invoice = {
     id, type: 'simplified', branchId: payment.branchId, paymentId: payment.id, patientId: payment.patientId, caseId: payment.caseId ?? null,
-    bookingId: payment.bookingId ?? null, visitId: payment.visitId ?? null, issuedAt: payment.paidAt ?? now, lines: invLines,
+    bookingId: payment.bookingId ?? null, visitId: payment.visitId ?? null, issuedAt: now, lines: invLines,
     totalHalalas: total, vatHalalas: vatFromGross(total), refundedHalalas: payment.refundedHalalas ?? 0,
     status: invoiceStatus(total, payment.refundedHalalas ?? 0), sends: [], creditNoteIds: [], qrPlaceholder: true,
   }
@@ -96,15 +105,19 @@ export async function issueInvoice(payment, now, { lines = null } = {}) {
   return invoice
 }
 
-/** The line(s) of a paid online row become due in the week of `at`. Multi-line rows: the next unconfirmed line. */
+/**
+ * The line(s) of a paid online row become due in the week of `at`. Multi-line rows: line `no`, else the next line not
+ * confirmed and not refunded in full. A row / line refunded in full is never confirmed (review B1). → the row
+ */
 export async function confirmPayment(payment, at, { no = null } = {}) {
   if (!payment || payment.status !== 'paid') return payment
   return patchRow('payments', payment.id, (p) => {
     if (Array.isArray(p.lines) && p.lines.length) {
-      const target = no ?? p.lines.find((l) => !l.confirmedAt)?.no
-      return { ...p, lines: p.lines.map((l) => (l.no === target && !l.confirmedAt ? { ...l, confirmedAt: at, settleWeek: p.payment === 'online' ? weekStart(at) : null } : l)) }
+      const target = nextConfirmableLine(p, no)?.no
+      if (target == null) return p
+      return { ...p, lines: p.lines.map((l) => (l.no === target ? { ...l, confirmedAt: at, settleWeek: p.payment === 'online' ? weekStart(at) : null } : l)) }
     }
-    if (p.confirmedAt) return p
+    if (!rowConfirmable(p)) return p
     const settleWeek = p.payment === 'online' ? weekStart(at) : null
     return { ...p, confirmedAt: at, settleWeek, weekStart: settleWeek }
   })
@@ -125,8 +138,9 @@ export async function confirmBookingPayment(bookingId, at) {
  */
 export async function refundPayment(payment, amount, o) {
   const { now } = o
-  const plan = refundPlan(payment, amount)
-  const [refunds, creditNotes, payments] = await Promise.all([readCollection('refunds'), readCollection('creditNotes'), readCollection('payments')])
+  const rates = await contractRates()
+  const plan = refundPlan(payment, amount, rates)
+  const [refunds, creditNotes, payments, invoices] = await Promise.all([readCollection('refunds'), readCollection('creditNotes'), readCollection('payments'), readCollection('invoices')])
   const id = nextSeqNo(refunds, 'RF')
   const year = toHijri(now.slice(0, 10)).year
   const cnId = nextDocNo(creditNotes.map((c) => c.id), 'CN', year, CN_WIDTH)
@@ -140,14 +154,24 @@ export async function refundPayment(payment, amount, o) {
     effect, status: done ? 'done' : 'refunding', createdAt: now, sentAt: now, doneAt: done ? now : null,
     method: payment.method, gateway, gatewayRef: gateway === 'clinic' ? null : nextGatewayRef([...payments, ...refunds], gateway), etaKey: etaKeyOf(payment.method),
   }
-  const creditNote = { id: cnId, invoiceId: payment.invoiceId ?? null, refundId: id, paymentId: payment.id, amountHalalas: amount, vatHalalas: vatFromGross(amount), issuedAt: now }
+  // Review N8: the credit note that refunds the rest of an invoice takes the rest of its VAT (no 1-halala drift).
+  const inv = payment.invoiceId ? invoices.find((i) => i.id === payment.invoiceId) : null
+  const priorCn = inv ? creditNotes.filter((c) => c.invoiceId === inv.id) : []
+  const closes = inv && (inv.refundedHalalas ?? 0) + amount >= inv.totalHalalas
+  const vat = closes ? Math.max(0, inv.vatHalalas - priorCn.reduce((n, c) => n + (c.vatHalalas ?? 0), 0)) : vatFromGross(amount)
+  const creditNote = { id: cnId, invoiceId: payment.invoiceId ?? null, refundId: id, paymentId: payment.id, amountHalalas: amount, vatHalalas: vat, issuedAt: now }
   await insertRow('refunds', refund)
   await insertRow('creditNotes', creditNote)
-  const byNo = new Map(plan.lines.map((l) => [l.no, l.refundedHalalas]))
-  const nextPayment = await patchRow('payments', payment.id, (p) => ({
-    ...p, refundedHalalas: (p.refundedHalalas ?? 0) + amount, refunds: [...(p.refunds ?? []), id],
-    lines: Array.isArray(p.lines) && p.lines.length ? p.lines.map((l) => ({ ...l, refundedHalalas: byNo.get(l.no) ?? l.refundedHalalas ?? 0 })) : p.lines,
-  }))
+  const byNo = new Map(plan.lines.map((l) => [l.no, l]))
+  const nextPayment = await patchRow('payments', payment.id, (p) => {
+    const multi = Array.isArray(p.lines) && p.lines.length
+    return {
+      ...p, refundedHalalas: (p.refundedHalalas ?? 0) + amount, refunds: [...(p.refunds ?? []), id],
+      // Review B1: the part refunded while HELD is kept per line; the line settles on the remainder only.
+      ...(multi ? {} : { heldRefundedHalalas: (p.heldRefundedHalalas ?? 0) + plan.heldPart }),
+      lines: multi ? p.lines.map((l) => ({ ...l, refundedHalalas: byNo.get(l.no)?.refundedHalalas ?? l.refundedHalalas ?? 0, heldRefundedHalalas: byNo.get(l.no)?.heldRefundedHalalas ?? l.heldRefundedHalalas ?? 0 })) : p.lines,
+    }
+  })
   let invoice = null
   if (payment.invoiceId) {
     invoice = await patchRow('invoices', payment.invoiceId, (i) => {
@@ -181,10 +205,64 @@ export function caseLines(c) {
   const out = []
   for (const l of c.lines ?? []) {
     for (let i = 0; i < (Number(l.qty) || 0); i++) {
-      out.push({ no: out.length + 1, lineId: l.id, serviceId: l.serviceId ?? null, label: l.name ?? null, amountHalalas: l.priceHalalas, confirmedAt: null, settleWeek: null, refundedHalalas: 0 })
+      out.push({ no: out.length + 1, lineId: l.id, serviceId: l.serviceId ?? null, label: l.name ?? null, amountHalalas: l.priceHalalas, confirmedAt: null, settleWeek: null, refundedHalalas: 0, heldRefundedHalalas: 0 })
     }
   }
   return out
+}
+
+/**
+ * Review S1 / Q2: a case-plan session becomes due when the patient checks in for it (same rule as bookings: check-in
+ * confirms). The session booking is the case's (booking.caseId) or, without a case id, an online booking of the patient
+ * with no paid row of its own for a service of their paid case. The first held, not fully refunded line of that service
+ * is confirmed. Sessions never attended stay held (no-show confirms nothing). → the payment row or null.
+ */
+export async function confirmCaseSession(booking, at) {
+  const [payments, cases] = await Promise.all([readCollection('payments'), readCollection('cases')])
+  const own = payments.find((x) => x.bookingId === booking.id && x.status === 'paid' && !x.caseId)
+  if (own) return null
+  const isCaseBooking = (c) => booking.caseId ? booking.caseId === c.id : c.patientId === booking.patientId
+  const paid = payments.filter((p) => p.caseId && p.status === 'paid' && Array.isArray(p.lines) && p.lines.length)
+  for (const p of paid) {
+    const c = cases.find((x) => x.id === p.caseId)
+    if (!c || !isCaseBooking(c) || c.bookingId === booking.id) continue
+    const line = paymentLinesOf(p).find((l) => l.serviceId === booking.serviceId && nextConfirmableLine(p, l.no))
+    if (line) return confirmPayment(p, at, { no: line.no })
+  }
+  return null
+}
+const paymentLinesOf = (p) => (p.lines ?? []).map((l) => ({ no: l.no, serviceId: l.serviceId ?? null }))
+
+/**
+ * Cancel the rest of a case plan (review S1): every session not confirmed yet is refunded in full (held money → costs
+ * the provider 0; RF + credit note on the plan's invoice). → refundPayment result or null when nothing is left.
+ */
+export async function refundCaseRest(caseId, { now, by, reason = 'cancelled-by-us', causedBy = 'provider', note = null }) {
+  const payments = await readCollection('payments')
+  const p = payments.find((x) => x.caseId === caseId && x.status === 'paid' && Array.isArray(x.lines) && x.lines.length)
+  if (!p) return null
+  const rest = p.lines.filter((l) => !l.confirmedAt).reduce((n, l) => n + l.amountHalalas - (l.refundedHalalas ?? 0), 0)
+  if (rest <= 0) return null
+  return refundPayment(p, rest, { now, reason, note, by, causedBy, kind: rest === p.amountHalalas - (p.refundedHalalas ?? 0) ? 'full' : 'partial' })
+}
+
+/**
+ * Review S3: a prepaid visit (online, `paid`) gets its D1 row the moment the money is taken: held (not confirmed), its
+ * invoice issued now. Done confirms it (recordVisitPayment); a cancel before refunds it (refundVisitPayment → RF + CN).
+ * Idempotent: a visit with a row keeps it. → the row or null (not prepaid online).
+ */
+export async function takeVisitPayment(visit, now, { paidAt = now } = {}) {
+  if (!visit?.paid || visit.payment === 'clinic') return null
+  const payments = await readCollection('payments')
+  const had = payments.find((p) => p.visitId === visit.id && p.status !== 'void')
+  if (had) return had
+  const row = await insertPayment({
+    source: 'home-care', branchId: visit.branchId, visitId: visit.id, planId: visit.planId ?? null, sessionNo: visit.sessionNo ?? null,
+    patientId: visit.patientId, practitionerId: visit.practitionerId ?? null, serviceId: visit.serviceId ?? null, channel: visit.channel ?? 'nabdi',
+    payment: 'online', method: 'mada', amountHalalas: visit.priceHalalas, paidAt, createdAt: now, prepaidByPlan: Boolean(visit.planId),
+  })
+  await issueInvoice(row, now)
+  return (await readCollection('payments')).find((p) => p.id === row.id) ?? row
 }
 /** Invoice lines of a case plan: one per plan line (qty × unit). */
 export const caseInvoiceLines = (c) =>

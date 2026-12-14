@@ -25,8 +25,16 @@ export const POST = actionRoute('care-plans', async ({ body, s, now, branchIds, 
   const f = planFields(body, { practitioners: ctx.practitioners.filter((x) => ids.includes(x.branchId)), today, edit: p })
   const min = lockedSessions(p).length
   if (f.sessionsTotal < min) throw new ActionError('doneLocked', 422, { min })
-  const sessions = rebuildSessions(p, { ...f, practitionerId: f.practitioner.id, today })
+  const rebuilt = rebuildSessions(p, { ...f, practitionerId: f.practitioner.id, today })
     .map((x) => (p.status === 'paused' && x.status === 'scheduled' && !x.visitId ? { ...x, status: 'on-hold' } : x))
+  // Wave 5 review S3: sessions ADDED to a paid plan are not paid yet (their money is only requested): paid: false, so
+  // their visits get no held payment row / invoice until the patient pays.
+  const liveOf = (list) => list.filter((x) => x.status !== 'cancelled').length
+  let added = p.payment?.paid ? Math.max(0, liveOf(rebuilt) - liveOf(p.sessions ?? [])) : 0
+  const sessions = [...rebuilt].reverse().map((x) => {
+    if (added > 0 && !x.visitId && ['scheduled', 'on-hold'].includes(x.status)) { added--; return { ...x, paid: false } }
+    return x
+  }).reverse()
   const goals = body.goals != null ? goalsOf(body.goals, p.goals ?? []) : p.goals
   const before = planTotal(p)
   const next = { ...p, type: f.type, serviceId: f.serviceId, frequency: f.frequency, sessionsTotal: f.sessionsTotal, priceHalalas: f.priceHalalas, startDate: f.startDate, time: f.time, practitionerId: f.practitioner.id, goals, sessions, updatedAt: now }

@@ -391,7 +391,7 @@ export function visitPayment(v, { id, now, plan = null }) {
   return {
     id, branchId: v.branchId, caseId: null, patientId: v.patientId, amountHalalas: v.priceHalalas, channel: v.channel ?? 'nabdi',
     payment: clinic ? 'clinic' : 'online', method: clinic ? 'cash' : paid ? 'mada' : null, code: null, status: paid ? 'paid' : 'pending',
-    receivedBy: clinic ? v.practitionerId : null, paidAt: paid ? (clinic ? (v.doneAt ?? now) : (v.createdAt ?? now)) : null,
+    receivedBy: clinic ? v.practitionerId : null, paidAt: paid ? (clinic ? (v.doneAt ?? now) : now) : null, // review S2: never back-dated
     invoiceId: null, breakdown: visitBreakdown(v), createdAt: now,
     source: 'home-care', visitId: v.id, planId: v.planId ?? null, sessionNo: v.sessionNo ?? null,
     weekStart: weekStart(v.confirmedAt ?? now), via: moneyVia(v), prepaidByPlan: Boolean(v.planId && v.paid && plan?.payment?.paid),

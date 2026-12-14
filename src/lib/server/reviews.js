@@ -5,8 +5,8 @@ import { refuseTo, refuseToDashboard, scopeIds } from './bookings'
 import { access } from '@/lib/domain/roles'
 import {
   RATING_FILTERS, REVIEWS_PAGE_SIZE, SORTS, awaitingReply, canReply, hasReport, inTab, isOwnReview, matchesQuery, openReport,
-  ratingAverage, ratingShares, replyHoursLeft, replyOverdue, replyWindowTone, reviewCounts, reviewLink, reviewerInitials, reviewerName,
-  sortReviews,
+  ratingAverage, ratingShares, replyHoursLeft, replyIsLate, replyOverdue, replyStats, replyWindowTone, reviewCounts, reviewLink,
+  reviewerInitials, reviewerName, sortReviews,
 } from '@/lib/domain/reviews'
 
 /**
@@ -58,7 +58,7 @@ function clientReview(r, d, s, now) {
     service: r.serviceLabel ?? svc?.name ?? null, unit: r.unitLabel ?? null,
     rating: r.rating, aspects: r.aspects ?? null, text: r.text, createdAt: r.createdAt, replyDueAt: r.replyDueAt,
     status: r.status, hidden: Boolean(r.hidden), partialMask: Boolean(r.partialMask), linkedRefundId: r.linkedRefundId ?? null,
-    reply: r.reply ? { text: r.reply.text, at: r.reply.at, editedAt: r.reply.editedAt ?? null, notify: r.reply.notify !== false, by: replier ? { id: replier.id, name: replier.name } : null } : null,
+    reply: r.reply ? { text: r.reply.text, at: r.reply.at, editedAt: r.reply.editedAt ?? null, notify: r.reply.notify !== false, late: r.reply.late ?? replyIsLate(r, r.reply.at), by: replier ? { id: replier.id, name: replier.name } : null } : null,
     report: r.report ? { reason: r.report.reason, details: r.report.details ?? null, at: r.report.at, dueAt: r.report.dueAt ?? null, status: r.report.status, decidedAt: r.report.decidedAt ?? null, note: r.report.note ?? null } : null,
     awaiting: awaitingReply(r), hoursLeft: replyHoursLeft(r, now), overdue: replyOverdue(r, now), windowTone: replyWindowTone(r, now),
     can: {
@@ -122,7 +122,11 @@ export async function reviewById(s, id) {
   return r ? clientReview(r, d, s, nowFor(s.settings)) : null
 }
 
-/** Dashboard (Wave 7): { avg, count, awaiting, underReview, newest: clientReview|null } or null. Never redirects. */
+/**
+ * Dashboard (Wave 7): { avg, count, awaiting, underReview, replyRatePct, avgReplyHours (reviewStats: the whole history,
+ * as drawn 92 %), live: { replied, awaiting, late, replyRatePct, avgReplyHours } (the visible reviews; late replies count
+ * as replied, Q3), newest: clientReview|null } or null. Never redirects. (Review S9.)
+ */
 export async function reviewSummary(s) {
   if (!canReadReviews(s)) return null
   const now = nowFor(s.settings)
@@ -131,5 +135,10 @@ export async function reviewSummary(s) {
   const avg = ratingAverage(d.reviewStats.dist)
   const c = reviewCounts(mine)
   const newest = sortReviews(mine.filter((r) => !r.hidden), 'newest')[0] ?? null
-  return { avg: avg.avg, count: avg.count, awaiting: c.awaiting, underReview: c.underReview, newest: newest ? clientReview(newest, d, s, now) : null }
+  const st = d.reviewStats
+  return {
+    avg: avg.avg, count: avg.count, awaiting: c.awaiting, underReview: c.underReview,
+    replyRatePct: st.replyRatePct ?? null, avgReplyHours: st.avgReplyHours ?? null, live: replyStats(mine),
+    newest: newest ? clientReview(newest, d, s, now) : null,
+  }
 }

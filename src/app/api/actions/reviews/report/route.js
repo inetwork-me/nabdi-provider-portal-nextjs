@@ -1,3 +1,4 @@
+import { reviewById } from '@/lib/server/reviews'
 import { actionRoute } from '@/lib/server/actions'
 import { check, findScoped, patchRow, shortText } from '@/lib/server/booking-actions'
 import { outbox } from '@/lib/server/schedule-actions'
@@ -10,7 +11,7 @@ import { REPORT_DETAILS_MAX, REPORT_REASONS, hasReport, statusOf } from '@/lib/d
  * (409 alreadyReported); a hidden review can't be reported (409 hidden). The review stays visible while under review;
  * Nabdi decides within 2 working days (dueAt). Outbox review-report (to Nabdi). → { review }
  */
-export const POST = actionRoute('report-review', async ({ body, now, branchIds, user }) => {
+export const POST = actionRoute('report-review', async ({ body, s, now, branchIds, user }) => {
   const r = await findScoped('reviews', body.id, branchIds)
   check(REPORT_REASONS.includes(body.reason), 'reasonRequired')
   check(shortText(body.details, REPORT_DETAILS_MAX))
@@ -26,5 +27,5 @@ export const POST = actionRoute('report-review', async ({ body, now, branchIds, 
     return { ...next, status: statusOf(next) }
   })
   await outbox([{ at: now, kind: 'review-report', ref: r.id, to: { nabdi: true }, reason: body.reason }])
-  return { review }
+  return { review: await reviewById(s, review.id) }
 }, { module: 'reviews' })

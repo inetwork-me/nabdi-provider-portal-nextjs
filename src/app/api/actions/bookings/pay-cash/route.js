@@ -1,4 +1,5 @@
 import { readCollection } from '@/lib/server/store'
+import { contractRates } from '@/lib/server/contract'
 import { bookingRoute, check, findScoped, patchRow, insertRow } from '@/lib/server/booking-actions'
 import { planTotals } from '@/lib/domain/bookings'
 import { breakdown } from '@/lib/domain/commission'
@@ -23,13 +24,13 @@ export const POST = bookingRoute('pay-at-clinic', async ({ body, now, branchIds,
   check(c.lines.length > 0, 'planEmpty')
   const gross = planTotals(c.lines).gross
   check(body.amountHalalas === gross, 'amountMismatch')
-  const [users, bookings, payments, refunds] = await Promise.all([readCollection('users'), readCollection('bookings'), readCollection('payments'), readCollection('refunds')])
+  const [users, bookings, payments, refunds, rates] = await Promise.all([readCollection('users'), readCollection('bookings'), readCollection('payments'), readCollection('refunds'), contractRates()])
   const receiver = users.find((u) => u.id === body.receivedBy && u.status === 'active' && can(u.role, 'pay-at-clinic'))
   check(receiver && (receiver.branchIds === 'all' || receiver.branchIds.includes(c.branchId)), 'invalidBody')
   const channel = bookings.find((b) => b.id === c.bookingId)?.channel ?? 'nabdi'
   const paid = {
     amountHalalas: gross, channel, payment: 'clinic', method: 'cash', code: null, status: 'paid', receivedBy: receiver.id, recordedBy: user.id,
-    paidAt: now, breakdown: breakdown(gross, { channel, payment: 'clinic' }),
+    paidAt: now, breakdown: breakdown(gross, { channel, payment: 'clinic', rates }), heldRefundedHalalas: 0,
     gateway: 'clinic', gatewayRef: nextGatewayRef([...payments, ...refunds], 'clinic'), instalments: null, lines: caseLines(c),
     confirmedAt: null, settleWeek: null, weekStart: null, via: 'monthly-invoice',
   }

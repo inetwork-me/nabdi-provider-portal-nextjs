@@ -4,7 +4,7 @@ import { readCollection } from './store'
 import { ActionError } from './http'
 import { check, findScoped, insertRow, patchRow, isCode6, assertNotLocked, recordWrongCode, clearWrongCodes } from './booking-actions'
 import { outbox } from './schedule-actions'
-import { confirmPayment, insertPayment, issueInvoice, refundVisitPayment } from './money'
+import { confirmPayment, insertPayment, issueInvoice, refundVisitPayment, takeVisitPayment } from './money'
 import { addWorkingDays } from '@/lib/domain/availability'
 import { addDays } from '@/lib/dates'
 import { nextPaymentNo } from '@/lib/domain/ids'
@@ -143,10 +143,11 @@ export function substituteEta(prac, visit, districts, now, busyWith = null, visi
 
 // ── Money (S6) ───────────────────────────────────────────────────────────────────────────────────────────────────
 /**
- * The `payments` row of a done visit (Wave 5 D1: a prepaid visit's row was written when the money was TAKEN and is
- * only confirmed here). Existing row → confirmedAt / settleWeek / weekStart = the visit's confirmation (due that week);
- * none (paid at the door, or a plan visit created after the plan was paid) → a new row (visitPayment shape + D1 fields)
- * with its gateway ref and its invoice. Idempotent. `visit.money.paymentId` points at it. → the payment row.
+ * The `payments` row of a done visit (Wave 5 D1: a prepaid visit's row was written when the money was TAKEN — review S3:
+ * takeVisitPayment when the visit is created — and is only confirmed here). Existing row → confirmedAt / settleWeek /
+ * weekStart = the visit's confirmation (due that week); none (paid at the door: the money is taken now) → a new row
+ * (visitPayment shape + D1 fields) with its gateway ref and its invoice issued now. Idempotent.
+ * `visit.money.paymentId` points at it. → the payment row.
  */
 export async function recordVisitPayment(visit, now) {
   const [payments, plans] = await Promise.all([readCollection('payments'), readCollection('carePlans')])
@@ -256,6 +257,9 @@ export async function syncPlanVisits(planId, { now, by, cancelReason = 'plan-edi
     }
     work.push(row)
     await insertRow('visits', row)
+    // Review S3: a session of a paid plan is prepaid: its held row + invoice exist from the moment the visit does.
+    const pay = await takeVisitPayment(row, now)
+    if (pay) await patchRow('visits', row.id, (x) => ({ ...x, money: { ...(x.money ?? {}), paymentId: pay.id } }))
     links.set(s.no, row.id)
     created.push(row.id)
   }

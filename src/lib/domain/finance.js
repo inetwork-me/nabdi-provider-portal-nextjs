@@ -1,6 +1,6 @@
 import { addDays, fromHijri, hijriMonthLength, toHijri } from '@/lib/dates'
 import { vatFromGross } from '@/lib/money'
-import { breakdown, RATES } from './commission'
+import { DEFAULT_RATES, breakdown, commissionRate } from './commission'
 import { riyadhDate, settlementNet, settlementWeek, weekStart } from './settlement'
 
 /**
@@ -120,42 +120,51 @@ export const isPaid = (p) => p?.status === 'paid'
 /** Through the weekly settlement (online, paid). Clinic-paid money never touches it. */
 export const settles = (p) => isPaid(p) && p.payment !== 'clinic'
 
+const payOpts = (p, rates) => ({ channel: p.channel ?? 'nabdi', payment: p.payment === 'clinic' ? 'clinic' : 'online', rates })
 /**
- * The session lines of a payment: [{ paymentId, no, amountHalalas, confirmedAt, settleWeek, refundedHalalas, label?,
- * serviceId, breakdown }]. Single-session rows give one line from the row itself.
+ * The session lines of a payment: [{ paymentId, no, amountHalalas (what the line SETTLES on), paidHalalas (the line as
+ * paid), heldRefundedHalalas, refundedHalalas, confirmedAt, settleWeek, label?, serviceId, breakdown }]. Single-session
+ * rows give one line from the row itself.
+ * Review B1: money refunded while the line was still HELD never reaches the provider: the line settles on
+ * paid − heldRefunded only, and commission / fee / earn are recomputed on that remainder (§6b, contract `rates`).
  */
-export function paymentLines(p) {
-  const opts = { channel: p.channel ?? 'nabdi', payment: p.payment === 'clinic' ? 'clinic' : 'online' }
-  if (Array.isArray(p.lines) && p.lines.length) {
-    return p.lines.map((l) => ({
-      paymentId: p.id, no: l.no, amountHalalas: l.amountHalalas, confirmedAt: l.confirmedAt ?? null, settleWeek: l.settleWeek ?? (l.confirmedAt ? weekStart(l.confirmedAt) : null),
-      refundedHalalas: l.refundedHalalas ?? 0, label: l.label ?? null, serviceId: l.serviceId ?? p.serviceId ?? null, breakdown: breakdown(l.amountHalalas, opts),
-    }))
+export function paymentLines(p, rates = DEFAULT_RATES) {
+  const opts = payOpts(p, rates)
+  const one = (l, no, serviceId) => {
+    const paid = l.amountHalalas
+    const heldRefunded = Math.min(paid, l.heldRefundedHalalas ?? 0)
+    const settle = paid - heldRefunded
+    return {
+      paymentId: p.id, no, amountHalalas: settle, paidHalalas: paid, heldRefundedHalalas: heldRefunded, confirmedAt: l.confirmedAt ?? null,
+      settleWeek: l.settleWeek ?? (l.confirmedAt ? weekStart(l.confirmedAt) : null), refundedHalalas: l.refundedHalalas ?? 0, label: l.label ?? null,
+      serviceId, breakdown: breakdown(settle, opts),
+    }
   }
-  return [{
-    paymentId: p.id, no: 1, amountHalalas: p.amountHalalas, confirmedAt: p.confirmedAt ?? null, settleWeek: p.settleWeek ?? (p.confirmedAt ? weekStart(p.confirmedAt) : null),
-    refundedHalalas: p.refundedHalalas ?? 0, label: p.label ?? null, serviceId: p.serviceId ?? null, breakdown: p.breakdown ?? breakdown(p.amountHalalas, opts),
-  }]
+  if (Array.isArray(p.lines) && p.lines.length) return p.lines.map((l) => one(l, l.no, l.serviceId ?? p.serviceId ?? null))
+  return [one(p, 1, p.serviceId ?? null)]
 }
+
+/** A line refunded in full (held or after confirmation) never settles and can't be confirmed. */
+export const lineFullyRefunded = (l) => (l.refundedHalalas ?? 0) >= (l.paidHalalas ?? l.amountHalalas)
 
 /** held | confirmed | partly-refunded | refunded. A held line refunded in full is 'refunded' (it never settles). */
 export function lineState(line) {
   const refunded = line.refundedHalalas ?? 0
-  if (refunded >= line.amountHalalas) return 'refunded'
+  if (refunded >= (line.paidHalalas ?? line.amountHalalas)) return 'refunded'
   if (!line.confirmedAt) return 'held'
   return refunded > 0 ? 'partly-refunded' : 'confirmed'
 }
 
 /** Every settlement line of the payments (online, paid), flattened, with the payment fields the reads need. */
-export function settlementLines(payments) {
+export function settlementLines(payments, rates = DEFAULT_RATES) {
   const out = []
-  for (const p of payments) if (settles(p)) for (const l of paymentLines(p)) out.push({ ...l, payment: p, state: lineState(l) })
+  for (const p of payments) if (settles(p)) for (const l of paymentLines(p, rates)) out.push({ ...l, payment: p, state: lineState(l) })
   return out
 }
 
-/** Lines due in the week starting `week` (Sunday ISO): confirmed in that week, newest first. */
+/** Lines due in the week starting `week` (Sunday ISO): confirmed in that week with something left to settle, newest first. */
 export const weekLines = (lines, week) =>
-  lines.filter((l) => l.confirmedAt && l.settleWeek === week).sort((a, b) => ms(b.confirmedAt) - ms(a.confirmedAt))
+  lines.filter((l) => l.confirmedAt && l.settleWeek === week && l.amountHalalas > 0).sort((a, b) => ms(b.confirmedAt) - ms(a.confirmedAt))
 
 /** Held money = Σ unconfirmed, not-refunded part of paid online lines (D7). → { amount, count } */
 export function heldTotal(lines) {
@@ -163,7 +172,7 @@ export function heldTotal(lines) {
   let count = 0
   for (const l of lines) {
     if (l.confirmedAt) continue
-    const rest = l.amountHalalas - (l.refundedHalalas ?? 0)
+    const rest = (l.paidHalalas ?? l.amountHalalas) - (l.refundedHalalas ?? 0)
     if (rest > 0) { amount += rest; count++ }
   }
   return { amount, count }
@@ -176,43 +185,62 @@ export const refundable = (p) => (isPaid(p) ? Math.max(0, p.amountHalalas - (p.r
 /**
  * How a refund of `amount` out of payment `p` is applied and what it costs the provider (D4 + lead):
  *   - money still HELD (lines not confirmed yet) is taken first, from the last line back: it was never paid out, so it
- *     costs the provider nothing (Nabdi takes no commission on it; it simply leaves the held pool);
+ *     costs the provider nothing (Nabdi takes no commission on it; it simply leaves the held pool). It is recorded per
+ *     line as `heldRefundedHalalas`: when the line is confirmed later it settles only on the remainder (review B1), and
+ *     the payment fee is then taken on the remainder only (feeKept counts the settled part);
  *   - the rest comes out of CONFIRMED lines (settled or due): the Nabdi commission on that part is returned pro rata,
  *     the payment fee is not (brief §6b) → providerCost = settled part − commission returned. It comes off the
  *     settlement of the week the refund is sent (`sentAt`), D4.
  *   - clinic-paid money: handed back at the clinic; no settlement effect (a Nabdi booking's commission adjustment goes on
  *     the monthly Nabdi invoice, not built) → providerCost = amount (the clinic hands back the cash it holds), settles: false.
- * → { amount, heldPart, settledPart, commissionReturned, feeKept, providerCost, settles, lines: [{ no, refundedHalalas }] }
+ * → { amount, heldPart, settledPart, commissionReturned, feeKept, providerCost, settles,
+ *     lines: [{ no, refundedHalalas, heldRefundedHalalas }] }
  */
-export function refundPlan(p, amount) {
+export function refundPlan(p, amount, rates = DEFAULT_RATES) {
   if (!(amount > 0) || amount > refundable(p)) throw new Error('refund out of range')
-  const lines = paymentLines(p).map((l) => ({ ...l }))
-  const b = breakdown(p.amountHalalas, { channel: p.channel ?? 'nabdi', payment: p.payment === 'clinic' ? 'clinic' : 'online' })
+  const lines = paymentLines(p, rates).map((l) => ({ ...l }))
+  const out = () => lines.map(({ no, refundedHalalas, heldRefundedHalalas }) => ({ no, refundedHalalas, heldRefundedHalalas }))
+  const left0 = (l) => l.paidHalalas - l.refundedHalalas
   if (p.payment === 'clinic') {
     let left = amount
-    for (const l of [...lines].reverse()) { const t = Math.min(left, l.amountHalalas - l.refundedHalalas); l.refundedHalalas += t; left -= t }
-    return { amount, heldPart: 0, settledPart: amount, commissionReturned: 0, feeKept: 0, providerCost: amount, settles: false, lines: lines.map(({ no, refundedHalalas }) => ({ no, refundedHalalas })) }
+    for (const l of [...lines].reverse()) { const t = Math.min(left, left0(l)); l.refundedHalalas += t; left -= t }
+    return { amount, heldPart: 0, settledPart: amount, commissionReturned: 0, feeKept: 0, providerCost: amount, settles: false, lines: out() }
   }
   let left = amount
   let heldPart = 0
   for (const l of [...lines].reverse()) {
     if (l.confirmedAt || left <= 0) continue
-    const t = Math.min(left, l.amountHalalas - l.refundedHalalas)
-    l.refundedHalalas += t; left -= t; heldPart += t
+    const t = Math.min(left, left0(l))
+    l.refundedHalalas += t; l.heldRefundedHalalas += t; left -= t; heldPart += t
   }
   let settledPart = 0
+  let commissionReturned = 0
+  let feeKept = 0
   for (const l of [...lines].reverse()) {
     if (!l.confirmedAt || left <= 0) continue
-    const t = Math.min(left, l.amountHalalas - l.refundedHalalas)
+    const t = Math.min(left, left0(l))
+    if (t <= 0) continue
+    // Pro rata of what the line settled on (its remainder after held refunds): commission back, fee kept.
+    const b = l.breakdown
+    commissionReturned += b.gross ? Math.round((b.commission * t) / b.gross) : 0
+    feeKept += b.gross ? Math.round((b.paymentFee * t) / b.gross) : 0
     l.refundedHalalas += t; left -= t; settledPart += t
   }
-  const commissionReturned = settledPart ? Math.round((b.commission * settledPart) / b.gross) : 0
-  const feeKept = Math.round((b.paymentFee * amount) / b.gross)
-  return {
-    amount, heldPart, settledPart, commissionReturned, feeKept, providerCost: settledPart - commissionReturned, settles: true,
-    lines: lines.map(({ no, refundedHalalas }) => ({ no, refundedHalalas })),
-  }
+  return { amount, heldPart, settledPart, commissionReturned, feeKept, providerCost: settledPart - commissionReturned, settles: true, lines: out() }
 }
+
+/**
+ * The line to confirm next on a multi-session row: `no` when given, else the first line not confirmed yet and not
+ * refunded in full (review B1: a fully refunded session is never confirmed / settled). null when none.
+ */
+export function nextConfirmableLine(p, no = null) {
+  const lines = paymentLines(p)
+  const ok = (l) => !l.confirmedAt && !lineFullyRefunded(l)
+  if (no != null) return lines.find((l) => l.no === no && ok(l)) ?? null
+  return lines.find(ok) ?? null
+}
+/** A single-session row can be confirmed (paid, not yet confirmed, not refunded in full). */
+export const rowConfirmable = (p) => isPaid(p) && !p.confirmedAt && (p.refundedHalalas ?? 0) < p.amountHalalas
 
 /** The week a refund comes off (D4): the week it was sent (left the provider's money), Riyadh. null when it costs nothing. */
 export const refundWeek = (r) => (r?.effect?.settles !== false && (r?.effect?.providerCost ?? 0) > 0 && ['refunding', 'done'].includes(r.status) ? weekStart(r.sentAt ?? r.createdAt) : null)
@@ -240,24 +268,43 @@ export const requestOverdue = (rq, now) => rq.status === 'awaiting' && ms(now) >
  *   bookings paid at the clinic in the week (billed monthly, NOT deducted here: the detail note) ·
  *   netBeforeInvoice = gross − commission − fee − refunds · net = netBeforeInvoice − nabdiInvoice.
  */
-export function weekTotals({ lines, refunds = [], nabdiInvoices = [], payments = [], week }) {
-  const due = weekLines(lines, week)
+export function weekTotals({ lines, refunds = [], nabdiInvoices = [], payments = [], week, rates = DEFAULT_RATES, clip = null, branchIds = null }) {
+  // clip { from, to }: only the money dated inside (monthly / annual statements split a cross-month week, review S11).
+  // branchIds: a branch-scoped admin sees their branches' money only (review S6 / Q4); null = the whole hospital.
+  const inClip = (t) => !clip || inDates(t, clip.from, clip.to)
+  const inBranch = (b) => !branchIds || branchIds.includes(b)
+  const due = weekLines(lines, week).filter((l) => inClip(l.confirmedAt) && inBranch(l.payment?.branchId))
   const gross = due.reduce((s, l) => s + l.amountHalalas, 0)
   const commission = due.reduce((s, l) => s + l.breakdown.commission, 0)
   const paymentFee = due.reduce((s, l) => s + l.breakdown.paymentFee, 0)
-  const wr = refunds.filter((r) => refundWeek(r) === week)
+  const wr = refunds.filter((r) => refundWeek(r) === week && inClip(r.sentAt ?? r.createdAt) && inBranch(r.branchId))
   const refundTotal = wr.reduce((s, r) => s + r.effect.providerCost, 0)
-  const inv = nabdiInvoices.filter((n) => n.deductWeek === week)
-  const nabdiInvoice = inv.reduce((s, n) => s + n.amountHalalas, 0)
+  const inv = nabdiInvoices.filter((n) => n.deductWeek === week && inClip(n.deductWeek))
+  const nabdiInvoice = inv.reduce((s, n) => s + (branchIds ? branchIds.reduce((a, b) => a + (n.byBranch?.[b] ?? 0), 0) : n.amountHalalas), 0)
   const end = addDays(week, 6)
   const cashCommission = payments
-    .filter((p) => isPaid(p) && p.payment === 'clinic' && p.channel === 'nabdi' && inDates(p.paidAt, week, end))
-    .reduce((s, p) => s + Math.round(p.amountHalalas * RATES.commission.nabdi), 0)
+    .filter((p) => isPaid(p) && p.payment === 'clinic' && p.channel === 'nabdi' && inDates(p.paidAt, week, end) && inClip(p.paidAt) && inBranch(p.branchId))
+    .reduce((s, p) => s + Math.round(p.amountHalalas * commissionRate('nabdi', 'clinic', rates)), 0)
   const base = settlementNet({ gross, commission, paymentFee, refunds: refundTotal })
   return {
     week, end, sessions: due.length, gross, commission, paymentFee, refunds: refundTotal, refundCount: wr.length,
     nabdiInvoice, nabdiInvoiceIds: inv.map((n) => n.id), cashCommission, netBeforeInvoice: base.net, net: base.net - nabdiInvoice,
   }
+}
+
+/**
+ * Clipped week rows of the period [from, to] (review S11): each settlement week overlapping the period counts only the
+ * money dated inside it (lines by confirmation, refunds by sent date, the Nabdi invoice by its deduction week), so two
+ * consecutive monthly statements never count a boundary week twice. → { weeks: [weekTotals + clipped], totals }
+ */
+export function periodTotals({ lines, refunds = [], nabdiInvoices = [], payments = [], from, to, rates = DEFAULT_RATES, branchIds = null }) {
+  const weeks = []
+  for (let w = weekStart(from); w <= to; w = addDays(w, 7)) {
+    weeks.push({ ...weekTotals({ lines, refunds, nabdiInvoices, payments, week: w, rates, branchIds, clip: { from, to } }), clipped: w < from || addDays(w, 6) > to })
+  }
+  const keys = ['sessions', 'gross', 'commission', 'paymentFee', 'refunds', 'refundCount', 'nabdiInvoice', 'cashCommission', 'netBeforeInvoice', 'net']
+  const totals = Object.fromEntries(keys.map((k) => [k, weeks.reduce((n, x) => n + x[k], 0)]))
+  return { weeks, totals }
 }
 
 /**
@@ -309,13 +356,29 @@ export function previousHijriMonth(iso) {
   const h = toHijri(riyadhDate(iso))
   return h.month === 1 ? { y: h.year - 1, m: 12 } : { y: h.year, m: h.month - 1 }
 }
-/** 10% of every Nabdi booking paid at the clinic (cash or card) in the Hijri month (map §5.5). */
-export function nabdiInvoiceAmount(payments, { y, m }) {
+/**
+ * 10% (contract nabdiPayAtClinic) of every Nabdi booking paid at the clinic (cash or card) in the Hijri month (map §5.5),
+ * less the commission on cash handed back BEFORE the invoice was issued (`issuedAt`; a later cash refund doesn't change an
+ * issued invoice). → { amount, count, byBranch }
+ */
+export function nabdiInvoiceTotals(payments, { y, m }, { rates = DEFAULT_RATES, refunds = [], issuedAt = null } = {}) {
   const { from, to } = hijriMonthRange(y, m)
-  return payments
-    .filter((p) => isPaid(p) && p.payment === 'clinic' && p.channel === 'nabdi' && inDates(p.paidAt, from, to))
-    .reduce((s, p) => s + Math.round(p.amountHalalas * RATES.commission.nabdi) - Math.round((p.refundedHalalas ?? 0) * RATES.commission.nabdi), 0)
+  const rate = commissionRate('nabdi', 'clinic', rates)
+  const before = (r) => !issuedAt || ms(r.createdAt) < ms(issuedAt)
+  const byBranch = {}
+  let amount = 0
+  let count = 0
+  for (const p of payments) {
+    if (!(isPaid(p) && p.payment === 'clinic' && p.channel === 'nabdi' && inDates(p.paidAt, from, to))) continue
+    const back = issuedAt ? refunds.filter((r) => r.paymentId === p.id && before(r)).reduce((s, r) => s + r.amountHalalas, 0) : (p.refundedHalalas ?? 0)
+    const v = Math.round(p.amountHalalas * rate) - Math.round(back * rate)
+    amount += v
+    count++
+    byBranch[p.branchId] = (byBranch[p.branchId] ?? 0) + v
+  }
+  return { amount, count, byBranch }
 }
+export const nabdiInvoiceAmount = (payments, month, o) => nabdiInvoiceTotals(payments, month, o).amount
 /** NB-INV-1448-06 for Jumada II 1448. */
 export const nabdiInvoiceId = ({ y, m }) => `NB-INV-${y}-${String(m).padStart(2, '0')}`
 /**
@@ -328,6 +391,45 @@ export function nabdiInvoiceSchedule({ y, m }) {
   const next = addDays(to, 1)
   const issuedOn = weekStart(next) === next ? next : addDays(weekStart(next), 7)
   return { issuedOn, deductWeek: issuedOn, payday: addDays(issuedOn, 7) }
+}
+
+/** Invoice state by its dates: 'due' until the settlement it comes off is paid (payday), then 'paid' (review S9). */
+export const nabdiInvoiceStatus = (n, today) => (riyadhDate(today) >= n.payday ? 'paid' : 'due')
+
+/**
+ * Review Q5: the monthly Nabdi invoices, generated deterministically for EVERY completed Hijri month that has Nabdi
+ * bookings paid at the clinic (issued on the first Sunday after the month, 06:00; deducted from that week's settlement,
+ * D5). A stored row (data `nabdiInvoices`) keeps its issued amount; otherwise the amount is computed from the payments
+ * (refunds after the issue don't change it). Only invoices already issued by `now` are returned, oldest first.
+ * → [{ id, month, from, to, amountHalalas, paymentsCount, byBranch, issuedAt, deductWeek, payday, status due|paid }]
+ */
+export function nabdiInvoicesFor({ payments, refunds = [], stored = [], now, rates = DEFAULT_RATES }) {
+  const today = riyadhDate(now)
+  const months = new Set(stored.map((n) => `${n.month.y}-${n.month.m}`))
+  for (const p of payments) {
+    if (isPaid(p) && p.payment === 'clinic' && p.channel === 'nabdi' && p.paidAt) {
+      const h = toHijri(riyadhDate(p.paidAt))
+      months.add(`${h.year}-${h.month}`)
+    }
+  }
+  const out = []
+  for (const key of months) {
+    const [y, m] = key.split('-').map(Number)
+    const sched = nabdiInvoiceSchedule({ y, m })
+    const issuedAt = `${sched.issuedOn}T06:00:00+03:00`
+    if (ms(issuedAt) > ms(now)) continue
+    const { from, to } = hijriMonthRange(y, m)
+    const s = stored.find((n) => n.month?.y === y && n.month?.m === m)
+    const calc = nabdiInvoiceTotals(payments, { y, m }, { rates, refunds, issuedAt: s?.issuedAt ?? issuedAt })
+    if (!s && calc.amount <= 0) continue
+    const row = {
+      id: s?.id ?? nabdiInvoiceId({ y, m }), month: { y, m }, from, to, amountHalalas: s?.amountHalalas ?? calc.amount,
+      paymentsCount: s?.paymentsCount ?? calc.count, byBranch: calc.byBranch, issuedAt: s?.issuedAt ?? issuedAt,
+      deductWeek: s?.deductWeek ?? sched.deductWeek, payday: s?.payday ?? sched.payday,
+    }
+    out.push({ ...row, status: nabdiInvoiceStatus(row, today) })
+  }
+  return out.sort((a, b) => a.from.localeCompare(b.from))
 }
 
 // ── Statements (map §7.5) ──────────────────────────────────────────────────────────────────────────────────────────
@@ -397,7 +499,7 @@ export function revenueFor(payments, services, { from, to }) {
     if (!isPaid(p)) continue
     for (const l of paymentLines(p)) {
       if (!inDates(l.confirmedAt ?? p.paidAt, from, to)) continue
-      const amount = l.amountHalalas - (l.refundedHalalas ?? 0)
+      const amount = l.paidHalalas - (l.refundedHalalas ?? 0)
       if (amount <= 0) continue
       byService[revenueGroup(svc.get(l.serviceId ?? p.serviceId))] += amount
       byChannel[REVENUE_CHANNELS.includes(p.channel) ? p.channel : 'nabdi'] += amount

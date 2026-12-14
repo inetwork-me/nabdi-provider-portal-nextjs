@@ -1,6 +1,7 @@
 import { bookingRoute, check, findScoped, patchRow } from '@/lib/server/booking-actions'
 import { fail } from '@/lib/server/http'
 import { readCollection } from '@/lib/server/store'
+import { contractRates } from '@/lib/server/contract'
 import { caseInvoiceLines, caseLines, issueInvoice, nextGatewayRef } from '@/lib/server/money'
 import { PAYMENT_METHODS, planTotals } from '@/lib/domain/bookings'
 import { breakdown } from '@/lib/domain/commission'
@@ -31,11 +32,12 @@ const handler = bookingRoute('pay-at-clinic', async ({ body, now, branchIds }) =
   check(c.lines.length > 0, 'planEmpty')
   check(p.amountHalalas === planTotals(c.lines).gross, 'amountMismatch')
   const gateway = gatewayOf(method, 'online')
-  const [payments, refunds] = await Promise.all([readCollection('payments'), readCollection('refunds')])
+  const [payments, refunds, rates] = await Promise.all([readCollection('payments'), readCollection('refunds'), contractRates()])
   const gatewayRef = nextGatewayRef([...payments, ...refunds], gateway)
   const paid = await patchRow('payments', p.id, (x) => ({
     ...x, payment: 'online', method, instalments: method === 'tamara' ? 4 : null, gateway, gatewayRef, status: 'paid', code: null, paidAt: now,
-    breakdown: breakdown(x.amountHalalas, { channel: x.channel, payment: 'online' }), lines: caseLines(c), confirmedAt: null, settleWeek: null, weekStart: null,
+    breakdown: breakdown(x.amountHalalas, { channel: x.channel, payment: 'online', rates }), lines: caseLines(c), confirmedAt: null, settleWeek: null, weekStart: null,
+    heldRefundedHalalas: 0,
   }))
   const invoice = await issueInvoice(paid, now, { lines: caseInvoiceLines(c) })
   const payment = { ...paid, invoiceId: invoice?.id ?? null }
