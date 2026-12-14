@@ -50,7 +50,7 @@
       "title": "Weekly settlements",
       "titleAll": "All settlements",
       "note": "Amounts in SAR incl. VAT",
-      "orgWide": "Whole-hospital settlement: one transfer a week for every branch",
+      "branchesOnly": "Your branches only",
       "caption": "Weekly settlements, newest first"
     },
     "cols": {
@@ -68,7 +68,8 @@
       "meta": "{count} sessions · value {value}",
       "netCaption": "Net",
       "open": "Open the settlement {range}",
-      "pdf": "Download PDF · Settlement {date}"
+      "pdf": "Download PDF · Settlement {date}",
+      "invoice": "Nabdi invoice"
     },
     "foot": {
       "showing": "Showing the last 6 weeks",
@@ -89,7 +90,7 @@
       },
       "refunds": {
         "label": "Refunds",
-        "sub": "SAR · {count, plural, =0 {no refunds} one {1 request} other {# requests}}"
+        "sub": "SAR · {count, plural, =0 {no refunds} one {1 refund} other {# refunds}}"
       },
       "net": {
         "label": "Your net",
@@ -115,7 +116,8 @@
       "branch": "Branch",
       "allBranches": "All branches",
       "openInvoice": "Open {patient}'s invoice",
-      "empty": "No confirmed sessions in this settlement yet."
+      "empty": "No confirmed sessions in this settlement yet.",
+      "heldRefund": "Paid {paid} · {refunded} refunded"
     },
     "breakdown": {
       "title": "How your net is worked out",
@@ -149,29 +151,24 @@
   "statements": {
     "docs": {
       "weekly": {
-        "title": "Weekly settlement statement",
         "period": "Last week: {range}"
       },
       "monthly": {
-        "title": "Monthly account statement",
         "period": "{month} · all settlements and invoices"
       },
       "nabdi-invoice": {
-        "title": "Monthly Nabdi invoice",
         "period": "Cash-payment commission · {month} · {amount}",
         "periodNone": "Cash-payment commission · {month} · no invoice",
-        "badge": "Deducted from the {date} settlement"
+        "badge": "Deducted from the {date} settlement",
+        "badgePaid": "Deducted from the {date} settlement"
       },
       "vat": {
-        "title": "VAT report",
         "period": "Q{q} {year} · for your VAT return"
       },
       "annual": {
-        "title": "Annual statement",
         "period": "{year} · for your auditor"
       },
       "refunds": {
-        "title": "Refunds report",
         "period": "Last 3 months · with reasons"
       }
     },
@@ -181,15 +178,7 @@
     "charts": {
       "byService": "Revenue by service",
       "byChannel": "Revenue by booking channel",
-      "period": "Period",
       "empty": "No revenue in this month."
-    },
-    "services": {
-      "physio": "Physiotherapy sessions",
-      "homeNursing": "Home nursing visits",
-      "clinic": "Clinic consultations",
-      "lab": "Lab tests and samples",
-      "imaging": "Imaging"
     },
     "channels": {
       "nabdi": "Booked through Nabdi",
@@ -220,12 +209,6 @@
       "desc": "Week of {range} · {amount}",
       "type": "What’s the issue?",
       "typePlaceholder": "Choose the issue",
-      "types": {
-        "missing-session": "A session is missing",
-        "wrong-amount": "Wrong amount",
-        "refund": "A refund wasn’t deducted right",
-        "other": "Something else"
-      },
       "details": "Details",
       "detailsPlaceholder": "e.g. Salma Al-Shehri’s session on 2 Rajab was code-confirmed but isn’t in the statement.",
       "counter": "{n} of 500",
@@ -271,6 +254,7 @@
     "reason": "Reason",
     "auto": "Automatic",
     "yes": "Yes",
-    "no": "No"
+    "no": "No",
+    "clipped": "Only the days inside the period"
   }
 }

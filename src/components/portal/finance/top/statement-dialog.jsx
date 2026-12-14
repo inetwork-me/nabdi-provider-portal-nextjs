@@ -7,7 +7,7 @@
 //   stmt.open({ type: 'annual' })       // preset to a type (Statements card with two formats, D17)
 //   stmt.download({ type, format })     // straight download (single-format Statements cards), default period
 //   stmt.canDownload                    // the reports flow
-// Body: type Select (6) · From / To = DS Date Field + shared Hijri Date Picker (Hijri first) · Branch Select (all + the
+// Body: type Select (6) · From / To = DS Date Field (display long «1 جمادى الآخرة 1448», as drawn) + shared Hijri Date Picker (Hijri first) · Branch Select (all + the
 // user's branches) · Format RadioGroup in Choice Rows (a format the type lacks is disabled with its reason).
 // Validation as the server (rangeError): both dates, from ≤ to, not after today, ≤ 366 days.
 // Toasts: info «نجهّز الكشف» → success «نزل الملف» «PDF · <label>» (one toast, replaced). PDF = the A4 print view in
@@ -86,7 +86,7 @@ function useStatementRun() {
   const locale = useLocale()
   return React.useCallback(
     async ({ type, format, from, to, branch }) => {
-      const label = `${t(`statements.docs.${type}.title`)} · ${hijriRange(from, to, locale, t)}`
+      const label = `${t(`statementTypes.${type}`)} · ${hijriRange(from, to, locale, t)}`
       const id = `statement-${Date.now()}`
       notify.info(t('toasts.statement.title'), { description: t('toasts.statement.body'), id })
       const href = statementHref({ type, from, to, branch, format, locale })
@@ -157,7 +157,7 @@ function StatementDialog({ open, onOpenChange, preset, today, branches, run }) {
               aria-label={td('type')}
               value={type}
               onValueChange={changeType}
-              options={STATEMENT_TYPES.map((s) => ({ value: s.key, label: t(`statements.docs.${s.key}.title`) }))}
+              options={STATEMENT_TYPES.map((s) => ({ value: s.key, label: t(`statementTypes.${s.key}`) }))}
             />
           </Field>
           <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
@@ -171,6 +171,7 @@ function StatementDialog({ open, onOpenChange, preset, today, branches, run }) {
                   setFrom(v)
                   setErr(null)
                 }}
+                display="long"
                 today={today}
                 maxDate={today}
                 invalid={Boolean(err)}
@@ -186,6 +187,7 @@ function StatementDialog({ open, onOpenChange, preset, today, branches, run }) {
                   setTo(v)
                   setErr(null)
                 }}
+                display="long"
                 today={today}
                 maxDate={today}
                 invalid={Boolean(err)}

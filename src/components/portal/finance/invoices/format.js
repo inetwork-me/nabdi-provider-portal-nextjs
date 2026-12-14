@@ -23,6 +23,9 @@ const CHANNEL_LABEL = {
   print: { ar: 'مطبوعة', en: 'Printed' },
 }
 
+// The Invoices list «أرسلت للمريض» column draws the short «بريد» (Figma); the Send rows keep «البريد».
+const CHANNEL_SHORT = { email: { ar: 'بريد', en: 'Email' } }
+
 /** Print view of an invoice (D16). auto=true asks the page to open the print window on load. */
 export const printHref = (locale, id, auto = true) => `/${locale}/print/finance/invoice/${encodeURIComponent(id)}${auto ? '?print=1' : ''}`
 export function openPrint(locale, id) {
@@ -55,10 +58,10 @@ export function useFinanceFormat() {
       return instalments > 1 ? ti('methodInstalments', { method: tm(m), n: instalments }) : tm(m)
     },
     /** «رسالة نصية · واتساب» */
-    channels: (keys = []) =>
+    channels: (keys = [], { short = false } = {}) =>
       [...new Set(keys)]
         .sort((a, b) => CHANNEL_ORDER.indexOf(a) - CHANNEL_ORDER.indexOf(b))
-        .map((k) => CHANNEL_LABEL[k]?.[locale] ?? k)
+        .map((k) => (short && CHANNEL_SHORT[k]?.[locale]) || CHANNEL_LABEL[k]?.[locale] || k)
         .join(' · '),
   }
 }

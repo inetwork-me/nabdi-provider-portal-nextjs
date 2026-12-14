@@ -77,7 +77,7 @@
     "walkin": "حضور مباشر"
   },
   "refundReasons": {
-    "not-done": "الجلسة ما تمت",
+    "not-done": "جلسة ما انعملت",
     "cancelled-by-us": "انلغت من عندنا",
     "partly-delivered": "الخدمة ما اكتملت",
     "other": "سبب ثاني",
@@ -90,17 +90,17 @@
     "other": "سبب ثاني"
   },
   "issueTypes": {
-    "missing-session": "جلسة ناقصة",
+    "missing-session": "جلسة ناقصة من التسوية",
     "wrong-amount": "مبلغ غلط",
     "refund": "استرداد ما انخصم صح",
     "other": "شي ثاني"
   },
   "statementTypes": {
-    "weekly": "كشف التسوية الأسبوعية",
+    "weekly": "كشف التسوية الأسبوعي",
     "monthly": "كشف الحساب الشهري",
     "nabdi-invoice": "فاتورة نبضي الشهرية",
     "vat": "تقرير ضريبة القيمة المضافة",
-    "annual": "الكشف السنوي",
+    "annual": "كشف الحساب السنوي",
     "refunds": "تقرير المرتجعات"
   },
   "formats": {
@@ -108,10 +108,10 @@
     "excel": "Excel"
   },
   "revenueGroups": {
-    "physio": "علاج طبيعي",
-    "homeNursing": "تمريض منزلي",
-    "clinic": "زيارات العيادات",
-    "lab": "تحاليل",
+    "physio": "جلسات علاج طبيعي",
+    "homeNursing": "زيارات تمريض منزلية",
+    "clinic": "كشوفات العيادات",
+    "lab": "تحاليل وعينات",
     "imaging": "أشعة"
   },
   "toasts": {
@@ -133,11 +133,11 @@
     },
     "refunded": {
       "title": "انرسل الاسترداد",
-      "body": "{amount} لـ{name} عن طريق {gateway}"
+      "body": "{amount} ل{name} {gateway, select, tamara {عن طريق تمارا} myfatoorah {عن طريق ماي فاتورة} other {نقد بالعيادة}}"
     },
     "approved": {
       "title": "وافقت على الاسترداد",
-      "body": "{name} · {amount} · بلّغناه"
+      "body": "{name} · {amount} · {sex, select, f {بلّغناها} other {بلّغناه}}"
     },
     "declined": {
       "title": "انرفض الطلب",
@@ -162,6 +162,7 @@
     "invalidRange": "تاريخ البداية لازم يكون قبل النهاية.",
     "futureRange": "ما نقدر نطلع كشف لتواريخ جاية.",
     "tooLong": "أطول فترة للكشف سنة وحدة.",
-    "formatNotOffered": "الصيغة هذي مو متوفرة لهالكشف."
+    "formatNotOffered": "الصيغة هذي مو متوفرة لهالكشف.",
+    "nothingLeft": "ما بقى جلسات للاسترداد"
   }
 }

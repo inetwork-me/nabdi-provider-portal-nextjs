@@ -43,7 +43,7 @@
     "more": "إجراءات أكثر على تقييم {name}",
     "repliedBy": "ردّ {org} · {date}",
     "edited": "معدّل",
-    "window": "{date} · {hours, plural, one {باقي ساعة للرد} two {باقي ساعتين للرد} few {باقي {hours} ساعات للرد} other {باقي {hours} ساعة للرد}}",
+    "window": "{date} · {left}",
     "overdue": "{date} · فاتت مهلة الرد",
     "noVisit": "ما فيه زيارة مسجلة",
     "masked": "[نص فيه ألفاظ مسيئة — مخفي جزئيًا]",
@@ -84,14 +84,7 @@
     "expected": "الرد المتوقع خلال يومين عمل",
     "nabdiNote": "رد فريق نبضي",
     "withdraw": "اسحب البلاغ",
-    "reply": "رد",
-    "reasons": {
-      "offensive": "ألفاظ مسيئة",
-      "not-real": "مو زيارة حقيقية",
-      "personal": "معلومات شخصية أو طبية",
-      "spam": "إعلان أو سبام",
-      "other": "سبب ثاني"
-    }
+    "reply": "رد"
   },
   "policy": {
     "title": "متى نشيل التقييم؟",
@@ -115,13 +108,6 @@
     "report": {
       "title": "بلّغ عن تقييم",
       "group": "وش المشكلة؟",
-      "reasons": {
-        "offensive": "ألفاظ مسيئة أو تهديد",
-        "not-real": "مو من زيارة حقيقية",
-        "personal": "فيه معلومات شخصية أو طبية",
-        "spam": "إعلان أو سبام",
-        "other": "سبب ثاني"
-      },
       "details": "تفاصيل (اختياري)",
       "detailsRequired": "تفاصيل",
       "detailsPlaceholder": "وش اللي يخالف بالتقييم؟",

@@ -292,7 +292,7 @@ function CaseBody({ c, services, receivers = [], role }) {
     if (e.type === 'reminded') return { key, state: 'primary', title: t('case.track.reminded'), sub: `${fmtTime(e.at)} · ${joinChannels(e.channels, locale)}` }
     if (e.type === 'edited') return { key, state: 'muted', title: t('case.track.edited'), sub: t('case.track.editedSub', { time: fmtTime(e.at), version: e.version }) }
     if (e.type === 'paid') {
-      const amount = formatMoney(e.amountHalalas ?? c.payment?.amountHalalas ?? totals.gross, locale)
+      const amount = formatMoney(e.amountHalalas ?? c.payment?.amountHalalas ?? totals.gross, locale, { inline: true })
       return e.method === 'cash'
         ? { key, state: 'done', title: t('case.track.paidCash'), sub: t('case.track.paidCashSub', { time: fmtTime(e.at), amount, name: receiverName(c.payment?.receivedBy) }) }
         : { key, state: 'done', title: t('case.track.paid'), sub: t('case.track.paidSub', { time: fmtTime(e.at), amount, method: t(`pay.methods.${e.method}`) }) }

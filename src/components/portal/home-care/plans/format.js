@@ -26,7 +26,7 @@ export function usePlanFormat(today) {
       weekday: dayName,
       /** «الثلاثاء 6 رجب · 9:30 ص» / "Tomorrow 5 Rajab · 8:00 AM". */
       when: (iso, hhmm) => `${dayName(iso)} ${day(iso)} · ${time(hhmm)}`,
-      money: (h) => formatMoney(h, locale),
+      money: (h, opts) => formatMoney(h, locale, opts),
       amount: (h) => formatAmount(h),
       pct: (n) => formatPercent(n, { decimals: 0, locale }),
     }

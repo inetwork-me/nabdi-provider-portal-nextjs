@@ -195,7 +195,7 @@ export function ServiceDetailView({ data, branches }) {
               </dd>
             </div>
           </dl>
-          <p className="mt-auto pt-2 type-caption text-muted-foreground">{td('pricing.range', { min: locale === 'ar' ? f.amount(range.min) : f.money(range.min), max: locale === 'ar' ? f.money(range.max) : f.amount(range.max) })}</p>
+          <p className="mt-auto pt-2 type-caption text-muted-foreground">{td('pricing.range', { min: locale === 'ar' ? f.amount(range.min) : f.money(range.min), max: locale === 'ar' ? f.money(range.max, { inline: true }) : f.amount(range.max) })}</p>
         </Card>
       </div>
     </>

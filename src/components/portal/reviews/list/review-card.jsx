@@ -113,7 +113,11 @@ export function ReplyBlock({ review, org }) {
   if (!review.reply) return null
   return (
     <div className="flex flex-col gap-1 rounded-lg bg-muted px-3 py-2.5 md:px-4">
-      <span className="type-caption text-primary">{t('card.repliedBy', { org, date: f.date(review.reply.at) })}</span>
+      <span className="type-caption text-primary">
+        {t('card.repliedBy', { org, date: f.date(review.reply.at) })}
+        {/* Q3: late replies are allowed; the server flags them. */}
+        {(review.reply.late || review.late) && <span className="text-muted-foreground"> · {t('reply.late')}</span>}
+      </span>
       <p className="type-body-sm text-foreground">{pick(review.reply.text, f.locale)}</p>
     </div>
   )
@@ -129,7 +133,7 @@ function DateLine({ review, withWindow }) {
     if (review.hoursLeft != null)
       return (
         <span className={cn('type-caption', review.windowTone === 'urgent' ? 'text-warning-soft-foreground' : 'text-muted-foreground')}>
-          {t('card.window', { date, hours: review.hoursLeft })}
+          {t('card.window', { date, left: t('window.hoursLeft', { hours: review.hoursLeft }) })}
         </span>
       )
   }

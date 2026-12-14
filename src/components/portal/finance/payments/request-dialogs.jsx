@@ -46,7 +46,7 @@ import { refundEffect } from './refund-math'
 export function ApproveRefundAlert({ request, open, onOpenChange }) {
   const t = useTranslations('finance.dialogs.approve')
   const tr = useTranslations('finance.refunds')
-  const tt = useTranslations('finance.toastsB.approved')
+  const tt = useTranslations('finance.toasts.approved')
   const f = useFinanceFormat()
   const { run, pending } = useModuleAction('finance')
   const { data, error } = useRefundCheck(request?.invoiceId, open)
@@ -59,7 +59,7 @@ export function ApproveRefundAlert({ request, open, onOpenChange }) {
 
   const confirm = async (e) => {
     e.preventDefault()
-    const res = await run('approve-refund', { requestId: request.id }, { success: [tt('title'), tt('body', { name, amount: f.money(amount), sex })] })
+    const res = await run('approve-refund', { requestId: request.id }, { success: [tt('title'), tt('body', { name, amount: f.money(amount, { inline: true }), sex })] })
     if (res) onOpenChange?.(false)
   }
 
@@ -67,7 +67,7 @@ export function ApproveRefundAlert({ request, open, onOpenChange }) {
     <AlertDialog open={open} onOpenChange={(o) => !pending && onOpenChange?.(o)}>
       <AlertDialogContent size="md">
         <AlertDialogHeader>
-          <AlertDialogTitle>{t('title', { amount: f.money(request.amountHalalas), name })}</AlertDialogTitle>
+          <AlertDialogTitle>{t('title', { amount: f.money(request.amountHalalas, { inline: true }), name })}</AlertDialogTitle>
           <AlertDialogDescription asChild={!effect && !error}>
             {error ? (
               error
@@ -77,7 +77,7 @@ export function ApproveRefundAlert({ request, open, onOpenChange }) {
                 sex,
                 dest: t('dest', { method, sex }),
                 eta: tr('eta', { key: data.etaKey }),
-                cost: f.money(effect.providerCost),
+                cost: f.money(effect.providerCost, { inline: true }),
               })
             ) : (
               <span className="flex flex-col gap-2" aria-busy="true" aria-label={t('loading')}>
@@ -102,6 +102,7 @@ export function DeclineRefundDialog({ request, open, onOpenChange }) {
   const t = useTranslations('finance.dialogs.decline')
   const te = useTranslations('finance.errors')
   const tt = useTranslations('finance.toasts.declined')
+  const tf = useTranslations('finance')
   const f = useFinanceFormat()
   const id = React.useId()
   const { run, pending } = useModuleAction('finance')
@@ -134,7 +135,7 @@ export function DeclineRefundDialog({ request, open, onOpenChange }) {
       <ResponsiveDialogContent size="default" className="md:max-w-[min(536px,calc(100%-2rem))]">
         <ResponsiveDialogHeader>
           <ResponsiveDialogTitle>{t('title')}</ResponsiveDialogTitle>
-          <ResponsiveDialogDescription>{t('sub', { name, amount: f.money(request.amountHalalas) })}</ResponsiveDialogDescription>
+          <ResponsiveDialogDescription>{t('sub', { name, amount: f.money(request.amountHalalas, { inline: true }) })}</ResponsiveDialogDescription>
         </ResponsiveDialogHeader>
         <ResponsiveDialogBody className="gap-4">
           <Field data-invalid={err === 'reason' ? true : undefined}>
@@ -149,7 +150,7 @@ export function DeclineRefundDialog({ request, open, onOpenChange }) {
                 setReason(v)
                 setErr(null)
               }}
-              options={DECLINE_REASONS.map((r) => ({ value: r, label: t(`reasons.${r}`) }))}
+              options={DECLINE_REASONS.map((r) => ({ value: r, label: tf(`declineReasons.${r}`) }))}
               invalid={err === 'reason'}
             />
             {err === 'reason' && <FieldDescription className="text-destructive">{te('reasonRequired')}</FieldDescription>}
@@ -166,7 +167,7 @@ export function DeclineRefundDialog({ request, open, onOpenChange }) {
                 setErr(null)
               }}
               aria-invalid={err === 'message' || undefined}
-              className="min-h-24"
+              className="min-h-24 resize-none"
             />
             {err === 'message' && <FieldDescription className="text-destructive">{te('messageRequired')}</FieldDescription>}
           </Field>

@@ -20,15 +20,15 @@
     "declined": "Report declined · review stays"
   },
   "reportReasons": {
-    "offensive": "Offensive or hurtful",
+    "offensive": "Offensive language or threats",
     "not-real": "Not from a real visit",
-    "personal": "Shares personal or medical details",
-    "spam": "Ad or repeated text",
-    "other": "Other"
+    "personal": "Has personal or medical details",
+    "spam": "Ads or spam",
+    "other": "Something else"
   },
   "anonymous": "Nabdi user",
   "window": {
-    "hoursLeft": "{hours, plural, one {# hour left to reply} other {# hours left to reply}}",
+    "hoursLeft": "{hours, plural, one {# h left to reply} other {# h left to reply}}",
     "overdue": "Reply window passed"
   },
   "toasts": {
@@ -66,5 +66,15 @@
     "notUnderReview": "The report isn’t under review.",
     "reasonRequired": "Pick a reason for the report.",
     "detailsRequired": "Add the details."
+  },
+  "reportReasonsShort": {
+    "offensive": "offensive language",
+    "not-real": "not a real visit",
+    "personal": "personal or medical details",
+    "spam": "ads or spam",
+    "other": "something else"
+  },
+  "reply": {
+    "late": "Late reply"
   }
 }

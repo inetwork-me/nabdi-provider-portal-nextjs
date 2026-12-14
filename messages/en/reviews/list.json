@@ -43,7 +43,7 @@
     "more": "More actions on {name}’s review",
     "repliedBy": "{org} replied · {date}",
     "edited": "edited",
-    "window": "{date} · {hours} h left to reply",
+    "window": "{date} · {left}",
     "overdue": "{date} · Reply window passed",
     "noVisit": "No recorded visit",
     "masked": "[Contains offensive language — partly hidden]",
@@ -84,14 +84,7 @@
     "expected": "answer expected within 2 working days",
     "nabdiNote": "Nabdi team",
     "withdraw": "Withdraw report",
-    "reply": "Reply",
-    "reasons": {
-      "offensive": "offensive language",
-      "not-real": "not a real visit",
-      "personal": "personal or medical details",
-      "spam": "ads or spam",
-      "other": "something else"
-    }
+    "reply": "Reply"
   },
   "policy": {
     "title": "When do we remove a review?",
@@ -115,13 +108,6 @@
     "report": {
       "title": "Report a review",
       "group": "What’s wrong with it?",
-      "reasons": {
-        "offensive": "Offensive language or threats",
-        "not-real": "Not from a real visit",
-        "personal": "Has personal or medical details",
-        "spam": "Ads or spam",
-        "other": "Something else"
-      },
       "details": "Details (optional)",
       "detailsRequired": "Details",
       "detailsPlaceholder": "What breaks the rules in this review?",

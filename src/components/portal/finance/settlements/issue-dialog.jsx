@@ -62,7 +62,7 @@ export function IssueDialog({ week, open, onOpenChange }) {
         <ResponsiveDialogHeader>
           <ResponsiveDialogTitle>{td('title')}</ResponsiveDialogTitle>
           <ResponsiveDialogDescription>
-            {td('desc', { range: hijriRange(week.week, week.end, locale, t), amount: formatMoney(week.net, locale) })}
+            {td('desc', { range: hijriRange(week.week, week.end, locale, t), amount: formatMoney(week.net, locale, { inline: true }) })}
           </ResponsiveDialogDescription>
         </ResponsiveDialogHeader>
         <ResponsiveDialogBody className="gap-4">
@@ -78,7 +78,7 @@ export function IssueDialog({ week, open, onOpenChange }) {
                 setType(v)
                 setErr(null)
               }}
-              options={ISSUE_TYPES.map((k) => ({ value: k, label: td(`types.${k}`) }))}
+              options={ISSUE_TYPES.map((k) => ({ value: k, label: t(`issueTypes.${k}`) }))}
               invalid={err === 'type'}
             />
             {err === 'type' && <FieldError>{td('typeRequired')}</FieldError>}
@@ -93,6 +93,7 @@ export function IssueDialog({ week, open, onOpenChange }) {
               placeholder={td('detailsPlaceholder')}
               aria-invalid={err === 'details' || undefined}
               aria-describedby={`${id}-count`}
+              className="resize-none"
               onChange={(e) => {
                 setDetails(e.target.value)
                 setErr(null)

@@ -99,7 +99,8 @@ function useSteps(data) {
     const done = Boolean(s.at)
     const state = !done ? 'upcoming' : i === lastDone && i < steps.length - 1 ? 'current' : 'done'
     let sub
-    if (done) sub = s.key === 'sent' && s.ref ? `${whenLine(s.at, locale)} · ⁦${s.ref}⁩` : whenLine(s.at, locale)
+    // Q4: a branch-scoped user sees no whole-hospital transfer ref.
+    if (done) sub = s.key === 'sent' && s.ref && data.orgWide !== false ? `${whenLine(s.at, locale)} · ⁦${s.ref}⁩` : whenLine(s.at, locale)
     else if (s.key === 'closed') sub = whenLine(data.week.closesAt, locale)
     else if (s.key === 'reached') sub = t('withinDay')
     else sub = paydayLine
@@ -110,8 +111,10 @@ function useSteps(data) {
 function Transfer({ data }) {
   const t = useTranslations('finance.detail.transfer')
   const tb = useTranslations('finance.settlements.bank')
+  const tt = useTranslations('finance.settlements.table')
   const locale = useLocale()
   const steps = useSteps(data)
+  const scoped = data.orgWide === false
   const reached = data.steps.find((s) => s.key === 'reached')?.at
   const sent = data.steps.find((s) => s.key === 'sent')?.at
   const bank = data.week.transfer?.bank ?? data.bank
@@ -122,7 +125,8 @@ function Transfer({ data }) {
         {reached ? <TransferBadge status="reached" /> : sent ? <TransferBadge status="transferring" /> : <WeekStatusBadge status={data.week.status} />}
       </div>
       <VisitTimeline steps={steps} label={t('steps')} />
-      {bank && (
+      {scoped && <p className="mt-auto pt-2 type-caption text-muted-foreground">{tt('branchesOnly')}</p>}
+      {!scoped && bank && (
         <div className="mt-auto flex items-baseline justify-between gap-4 pt-2">
           <span className="type-body-sm text-muted-foreground">{pick(bank.name, locale) || tb('bank')}</span>
           <bdi dir="ltr" className="type-label-sm whitespace-nowrap tabular-nums text-foreground">
@@ -194,7 +198,15 @@ function Lines({ data, canInvoice }) {
                       )}
                     </TableCell>
                     <TableCell>
-                      <MoneyCell halalas={l.amountHalalas} currency={false} />
+                      <span className="flex flex-col">
+                        <MoneyCell halalas={l.amountHalalas} currency={false} />
+                        {/* Money refunded while held: the line settles on the rest (paid − held refund). */}
+                        {l.heldRefundedHalalas > 0 && (
+                          <span className="whitespace-nowrap type-caption text-muted-foreground">
+                            {t('heldRefund', { paid: amount(l.paidHalalas ?? l.amountHalalas + l.heldRefundedHalalas, locale), refunded: amount(l.heldRefundedHalalas, locale) })}
+                          </span>
+                        )}
+                      </span>
                     </TableCell>
                     <TableCell>
                       <MoneyCell halalas={l.commission} currency={false} tone="negative" className="text-muted-foreground" />
@@ -222,6 +234,11 @@ function Lines({ data, canInvoice }) {
                   <span className="type-label-sm text-foreground">{name}</span>
                   <span className="type-caption text-muted-foreground">{serviceLine(l, locale, t)}</span>
                   <span className="type-caption text-muted-foreground">{t('meta768', { date: dayMonth(l.confirmedAt, locale), value: amount(l.amountHalalas, locale) })}</span>
+                  {l.heldRefundedHalalas > 0 && (
+                    <span className="type-caption text-muted-foreground">
+                      {t('heldRefund', { paid: amount(l.paidHalalas ?? l.amountHalalas + l.heldRefundedHalalas, locale), refunded: amount(l.heldRefundedHalalas, locale) })}
+                    </span>
+                  )}
                 </>
               )
               return (
@@ -262,7 +279,7 @@ function Issues({ issues }) {
       {issues.map((x) => (
         <Alert key={x.id} variant="info">
           <AlertDescription className="text-info-soft-foreground">
-            {t(`detail.issues.${x.status === 'answered' ? 'answered' : 'open'}`, { type: t(`dialogs.issue.types.${x.type}`), date: dayMonth(x.replyDueBy, locale) })}
+            {t(`detail.issues.${x.status === 'answered' ? 'answered' : 'open'}`, { type: t(`issueTypes.${x.type}`), date: dayMonth(x.replyDueBy, locale) })}
           </AlertDescription>
         </Alert>
       ))}

@@ -50,39 +50,42 @@ export function PrintTable({ title, cols, rows, empty, foot }) {
       {rows.length === 0 ? (
         <p className="type-body-sm text-muted-foreground">{empty}</p>
       ) : (
-        <table className="w-full border-collapse type-caption">
-          <thead>
-            <tr className="border-b border-border bg-muted">
-              {cols.map((c) => (
-                <th key={c.key} className={cn('px-2 py-1.5 text-start font-medium text-muted-foreground', c.end && 'text-end')}>
-                  {c.label}
-                </th>
+        // Screens narrower than A4 scroll the table, not the page; print keeps the full width.
+        <div className="max-w-full overflow-x-auto print:overflow-visible">
+          <table className="w-full border-collapse type-caption">
+            <thead>
+              <tr className="border-b border-border bg-muted">
+                {cols.map((c) => (
+                  <th key={c.key} className={cn('px-2 py-1.5 text-start font-medium text-muted-foreground', c.end && 'text-end')}>
+                    {c.label}
+                  </th>
+                ))}
+              </tr>
+            </thead>
+            <tbody>
+              {rows.map((r) => (
+                <tr key={r.key} className="break-inside-avoid border-b border-border">
+                  {cols.map((c) => (
+                    <td key={c.key} className={cn('px-2 py-1.5 align-top text-foreground', c.end && 'text-end tabular-nums whitespace-nowrap')}>
+                      {r.cells[c.key]}
+                    </td>
+                  ))}
+                </tr>
               ))}
-            </tr>
-          </thead>
-          <tbody>
-            {rows.map((r) => (
-              <tr key={r.key} className="break-inside-avoid border-b border-border">
-                {cols.map((c) => (
-                  <td key={c.key} className={cn('px-2 py-1.5 align-top text-foreground', c.end && 'text-end tabular-nums whitespace-nowrap')}>
-                    {r.cells[c.key]}
-                  </td>
-                ))}
-              </tr>
-            ))}
-          </tbody>
-          {foot && (
-            <tfoot>
-              <tr className="font-semibold">
-                {cols.map((c) => (
-                  <td key={c.key} className={cn('px-2 py-1.5', c.end && 'text-end tabular-nums whitespace-nowrap')}>
-                    {foot[c.key]}
-                  </td>
-                ))}
-              </tr>
-            </tfoot>
-          )}
-        </table>
+            </tbody>
+            {foot && (
+              <tfoot>
+                <tr className="font-semibold">
+                  {cols.map((c) => (
+                    <td key={c.key} className={cn('px-2 py-1.5', c.end && 'text-end tabular-nums whitespace-nowrap')}>
+                      {foot[c.key]}
+                    </td>
+                  ))}
+                </tr>
+              </tfoot>
+            )}
+          </table>
+        </div>
       )}
     </section>
   )

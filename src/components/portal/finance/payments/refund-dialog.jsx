@@ -6,7 +6,7 @@
 //   «وش تسترد؟» RadioGroup: «جزء من المبلغ» (default, as drawn) / «المبلغ كامل» (locks the amount to the rest).
 //   Amount (Currency Input, helper «لين 2,590.00») + Reason (Select; options = builder copy, map §12.3); «سبب ثاني»
 //   asks for a note. Money rows: «يرجع للمريض» · «ترجع لك عمولة نبضي» · «ينقص من صافيك» (primary) computed with the
-//   same rule as the server (refund-math.js). Info Alert per gateway (Tamara / card · mada · Apple Pay / cash).
+//   read from the server's refund plan preview (refund-math.js). Info Alert per gateway (Tamara / card · mada · Apple Pay / cash).
 //   «أكّد الاسترداد» → POST finance/refund → toast «انرسل الاسترداد»; the page refreshes (credit note, status).
 import * as React from 'react'
 import { useTranslations } from 'next-intl'
@@ -67,7 +67,8 @@ export function RefundDialog({ invoice, open, onOpenChange, onDone }) {
   const t = useTranslations('finance.dialogs.refund')
   const tr = useTranslations('finance.refunds')
   const te = useTranslations('finance.errors')
-  const tt = useTranslations('finance.toastsB.refunded')
+  const tt = useTranslations('finance.toasts.refunded')
+  const tf = useTranslations('finance')
   const f = useFinanceFormat()
   const id = React.useId()
   const { run, pending } = useModuleAction('finance')
@@ -103,7 +104,7 @@ export function RefundDialog({ invoice, open, onOpenChange, onDone }) {
     etaKey === 'cash'
       ? t('feeNote.cash')
       : t(`feeNote.${etaKey === 'tamara' ? 'tamara' : 'card'}`, {
-          fee: money(refundEffect(data, valid ? amount : rest)?.feeKept ?? 0),
+          fee: f.money(refundEffect(data, valid ? amount : rest)?.feeKept ?? 0, { inline: true }),
           dest: tr('dest', { method: data?.method ?? 'card', sex }),
         })
 
@@ -114,7 +115,7 @@ export function RefundDialog({ invoice, open, onOpenChange, onDone }) {
     const res = await run(
       'refund',
       { invoiceId: invoice.id, kind, amountHalalas: amount, reason, note: note.trim() || undefined },
-      { success: (r) => [tt('title'), tt('body', { amount: f.money(r.refund.amountHalalas), name: f.name(invoice.patient?.name), gateway: data.gateway })] },
+      { success: (r) => [tt('title'), tt('body', { amount: f.money(r.refund.amountHalalas, { inline: true }), name: f.name(invoice.patient?.name), gateway: data.gateway })] },
     )
     if (res) {
       onOpenChange?.(false)
@@ -128,7 +129,7 @@ export function RefundDialog({ invoice, open, onOpenChange, onDone }) {
         <ResponsiveDialogHeader>
           <ResponsiveDialogTitle>{t('title')}</ResponsiveDialogTitle>
           <ResponsiveDialogDescription>
-            {t('sub', { id: ltr(invoice.id), name: f.name(invoice.patient?.name), amount: f.money(invoice.totalHalalas) })}
+            {t('sub', { id: ltr(invoice.id), name: f.name(invoice.patient?.name), amount: f.money(invoice.totalHalalas, { inline: true }) })}
           </ResponsiveDialogDescription>
         </ResponsiveDialogHeader>
         <ResponsiveDialogBody className="gap-4">
@@ -176,7 +177,7 @@ export function RefundDialog({ invoice, open, onOpenChange, onDone }) {
                     aria-describedby={`${id}-amount-help`}
                   />
                   <FieldDescription id={`${id}-amount-help`} className={err === 'amount' ? 'text-destructive' : undefined}>
-                    {err === 'amount' ? te('amountRange', { max: f.money(rest) }) : t('upTo', { max: f.money(rest, { currency: false }) })}
+                    {err === 'amount' ? te('amountRange', { max: f.money(rest, { inline: true }) }) : t('upTo', { max: f.money(rest, { currency: false }) })}
                   </FieldDescription>
                 </Field>
                 <Field className="min-w-0" data-invalid={err === 'reason' ? true : undefined}>
@@ -191,7 +192,7 @@ export function RefundDialog({ invoice, open, onOpenChange, onDone }) {
                       setReason(v)
                       setErr(null)
                     }}
-                    options={REFUND_REASONS.map((r) => ({ value: r, label: t(`reasons.${r}`) }))}
+                    options={REFUND_REASONS.map((r) => ({ value: r, label: tf(`refundReasons.${r}`) }))}
                     invalid={err === 'reason'}
                   />
                   {err === 'reason' && <FieldDescription className="text-destructive">{te('reasonRequired')}</FieldDescription>}
@@ -211,7 +212,7 @@ export function RefundDialog({ invoice, open, onOpenChange, onDone }) {
                       setErr(null)
                     }}
                     aria-invalid={err === 'note' || undefined}
-                    className="min-h-20"
+                    className="min-h-20 resize-none"
                   />
                   {err === 'note' && <FieldDescription className="text-destructive">{te('noteRequired')}</FieldDescription>}
                 </Field>

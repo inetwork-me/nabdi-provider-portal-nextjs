@@ -119,7 +119,7 @@ export function ServiceStep({ services, value, onChange }) {
               icon="health"
               className="h-full"
               title={pick(x.name, locale)}
-              description={[pick(x.group, locale), t('minutes', { n: x.durationMin }), formatMoney(x.priceHalalas, locale, { decimals: 'auto' })].filter(Boolean).join(' · ')}
+              description={[pick(x.group, locale), t('minutes', { n: x.durationMin }), formatMoney(x.priceHalalas, locale, { decimals: 'auto', inline: true })].filter(Boolean).join(' · ')}
             />
           ))}
         </RadioGroup>

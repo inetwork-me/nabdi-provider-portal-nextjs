@@ -61,12 +61,6 @@
       "upTo": "Up to {max}",
       "reason": "Reason",
       "reasonPlaceholder": "Choose a reason",
-      "reasons": {
-        "not-done": "Session not done",
-        "cancelled-by-us": "Cancelled by us",
-        "partly-delivered": "Service not fully delivered",
-        "other": "Other reason"
-      },
       "note": "Write the reason",
       "notePlaceholder": "What happened exactly?",
       "toPatient": "Back to the patient",
@@ -99,22 +93,7 @@
       "messagePlaceholder": "{sex, select, f {Explain to her why you declined} other {Explain to him why you declined}}",
       "dispute": "{sex, select, f {If she disputes it} other {If he disputes it}}, Nabdi reviews the request and replies within 2 working days.",
       "cancel": "Cancel",
-      "confirm": "Decline request",
-      "reasons": {
-        "fully-delivered": "The service was fully delivered",
-        "after-deadline": "The request came after the deadline",
-        "other": "Other reason"
-      }
-    }
-  },
-  "toastsB": {
-    "refunded": {
-      "title": "Refund sent",
-      "body": "{amount} to {name} {gateway, select, tamara {via Tamara} myfatoorah {via MyFatoorah} other {in cash at the clinic}}"
-    },
-    "approved": {
-      "title": "Refund approved",
-      "body": "{name} · {amount} · {sex, select, f {she’s been told} other {he’s been told}}"
+      "confirm": "Decline request"
     }
   }
 }

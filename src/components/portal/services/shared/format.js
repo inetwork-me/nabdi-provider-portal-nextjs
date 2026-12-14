@@ -42,7 +42,8 @@ export function useServicesFormat() {
   const locale = useLocale()
   const t = useTranslations('services')
   return React.useMemo(() => {
-    const money = (h) => formatMoney(h ?? 0, locale)
+    const money = (h, opts) => formatMoney(h ?? 0, locale, opts)
+    const moneyInline = (h) => formatMoney(h ?? 0, locale, { inline: true })
     const amount = (h) => formatAmount(h ?? 0)
     const minutes = (n) => t('units.minutes', { n, m: String(n) })
     const time = (iso) => formatTime(iso, locale)
@@ -56,8 +57,8 @@ export function useServicesFormat() {
     const logChange = (r) => {
       const isPriceKind = ['price', 'new', 'approved', 'declined', 'withdrawn'].includes(r.kind)
       if (isPriceKind) {
-        if (r.from == null) return t('log.change.new', { to: money(r.to) })
-        return t('log.change.price', { from: locale === 'ar' ? amount(r.from) : money(r.from), to: money(r.to) })
+        if (r.from == null) return t('log.change.new', { to: moneyInline(r.to) })
+        return t('log.change.price', { from: locale === 'ar' ? amount(r.from) : money(r.from), to: moneyInline(r.to) })
       }
       if (r.kind === 'duration') return t('log.change.duration', { from: String(r.from), to: minutes(Number(r.to)) })
       if (t.has(`log.change.${r.kind}`)) return t(`log.change.${r.kind}`)

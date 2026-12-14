@@ -35,7 +35,7 @@ export function paymentsQuery({ range, page }) {
 
 function useCaption() {
   const t = useTranslations('finance.refunds')
-  const tdr = useTranslations('finance.dialogs.decline.reasons')
+  const tdr = useTranslations('finance.declineReasons')
   const f = useFinanceFormat()
   return (rq) => {
     const sex = sexOf(rq.patient)

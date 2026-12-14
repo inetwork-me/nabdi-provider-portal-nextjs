@@ -61,12 +61,6 @@
       "upTo": "لين {max}",
       "reason": "السبب",
       "reasonPlaceholder": "اختر السبب",
-      "reasons": {
-        "not-done": "جلسة ما انعملت",
-        "cancelled-by-us": "انلغت من عندنا",
-        "partly-delivered": "الخدمة ما اكتملت",
-        "other": "سبب ثاني"
-      },
       "note": "اكتب السبب",
       "notePlaceholder": "وش صار بالضبط؟",
       "toPatient": "يرجع للمريض",
@@ -99,22 +93,7 @@
       "messagePlaceholder": "{sex, select, f {وضّح لها ليش رفضت الطلب} other {وضّح له ليش رفضت الطلب}}",
       "dispute": "{sex, select, f {لو اعترضت} other {لو اعترض}}، نبضي يراجع الطلب ويرد خلال يومين عمل.",
       "cancel": "إلغاء",
-      "confirm": "ارفض الطلب",
-      "reasons": {
-        "fully-delivered": "الخدمة انقدمت كاملة",
-        "after-deadline": "الطلب جا بعد المهلة",
-        "other": "سبب ثاني"
-      }
-    }
-  },
-  "toastsB": {
-    "refunded": {
-      "title": "انرسل الاسترداد",
-      "body": "{amount} ل{name} {gateway, select, tamara {عن طريق تمارا} myfatoorah {عن طريق ماي فاتورة} other {نقد بالعيادة}}"
-    },
-    "approved": {
-      "title": "وافقت على الاسترداد",
-      "body": "{name} · {amount} · {sex, select, f {بلّغناها} other {بلّغناه}}"
+      "confirm": "ارفض الطلب"
     }
   }
 }

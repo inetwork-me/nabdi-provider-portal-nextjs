@@ -50,8 +50,13 @@ export default async function Page({ params }) {
         meta={[
           [t('print.status'), t(`weekStatus.${w.status}`)],
           [t('print.issuedAt'), twin(nowFor(s.settings), locale)],
-          [t('print.bank'), bank ? <>{pick(bank.name, locale)} · <Ltr>{bank.ibanMasked}</Ltr></> : '—'],
-          [t('print.transfer'), w.transfer?.ref ? <><Ltr>{w.transfer.ref}</Ltr>{sent?.at ? ` · ${whenLine(sent.at, locale)}` : ''}</> : '—'],
+          // Q4: a branch-scoped user gets their branches' numbers, without the hospital's bank or transfer ref.
+          ...(first.orgWide === false
+            ? [[t('print.branch'), t('settlements.table.branchesOnly')]]
+            : [
+                [t('print.bank'), bank ? <>{pick(bank.name, locale)} · <Ltr>{bank.ibanMasked}</Ltr></> : '—'],
+                [t('print.transfer'), w.transfer?.ref ? <><Ltr>{w.transfer.ref}</Ltr>{sent?.at ? ` · ${whenLine(sent.at, locale)}` : ''}</> : '—'],
+              ]),
         ]}
       />
       <PrintSums
@@ -64,7 +69,7 @@ export default async function Page({ params }) {
           [t('detail.breakdown.net'), money(w.net, locale), true],
         ]}
       />
-      {first.cashCommission > 0 && <p className="type-caption text-muted-foreground">{t('detail.breakdown.cashNote', { amount: money(first.cashCommission, locale) })}</p>}
+      {first.cashCommission > 0 && <p className="type-caption text-muted-foreground">{t('detail.breakdown.cashNote', { amount: formatMoney(first.cashCommission, locale, { inline: true }) })}</p>}
       <PrintTable
         title={t('print.lines', { count: lines.length })}
         empty={t('print.noRows')}

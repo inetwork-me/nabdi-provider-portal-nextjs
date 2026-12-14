@@ -26,7 +26,7 @@ export function RemoveServiceDialog({ line, subtotal = 0, onOpenChange, onConfir
       <AlertDialogContent size="md" tone="destructive">
         <AlertDialogHeader>
           <AlertDialogTitle>{line ? t('title', { name: inSentence(pick(line.name, locale), locale) }) : ''}</AlertDialogTitle>
-          <AlertDialogDescription>{t('body', { amount: formatMoney(subtotal, locale) })}</AlertDialogDescription>
+          <AlertDialogDescription>{t('body', { amount: formatMoney(subtotal, locale, { inline: true }) })}</AlertDialogDescription>
         </AlertDialogHeader>
         <AlertDialogFooter>
           <AlertDialogCancel>{t('cancel')}</AlertDialogCancel>

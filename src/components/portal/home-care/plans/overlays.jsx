@@ -364,7 +364,7 @@ function PlanSheet({ open, mode, detail, options, onClose }) {
               <FieldErr id={`${id}-price-err`}>{errors.price}</FieldErr>
             ) : (
               <span id={`${id}-price-help`} className="type-caption text-muted-foreground" aria-live="polite">
-                {countOk && priceOk ? ts('total', { total: f.money(count * priceHalalas) }) : ' '}
+                {countOk && priceOk ? ts('total', { total: f.money(count * priceHalalas, { inline: true }) }) : ' '}
               </span>
             )}
           </Field>

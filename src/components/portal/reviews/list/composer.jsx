@@ -1,8 +1,8 @@
 'use client'
 
 // Inline reply composer (Awaiting 2013:1345 / EN 2017:5609, D18): bordered radius-lg box, 12 padding, 10 gap:
-//   «ردود جاهزة:» caption + 3 Outline sm quick replies (the label leads: rightmost in AR — map flag, Figma draws it
-//   last) · Textarea 96 (counter from 900) · notify Choice Row (checked, Nabdi app only, D19) · Outline «إلغاء» +
+//   «ردود جاهزة:» caption + 3 Outline sm quick replies (AR: «بنتواصل معك · اعتذار · شكر» from the right, the label
+//   last, as drawn) · Textarea 96 (counter from 900) · notify Choice Row (checked, Nabdi app only, D19) · Outline «إلغاء» +
 //   Default «انشر الرد» (`send-2`) at the end side, primary rightmost in AR / last in EN.
 // A quick reply fills the Textarea (replaces the text). Posting runs `reply`; the card then leaves Awaiting.
 import * as React from 'react'
@@ -45,10 +45,14 @@ export function ReplyComposer({ review, sex, onCancel, autoFocus = false }) {
   return (
     <div role="group" aria-label={t('composer.label', { name: f.name(review) })} className="flex flex-col gap-2.5 rounded-lg border border-border p-3">
       <div className="flex flex-wrap items-center gap-2">
-        <span id={`${id}-quick`} className="type-caption text-muted-foreground">
-          {t('composer.quickLabel')}
-        </span>
-        {QUICK.map((k) => (
+        {/* N4, as drawn: EN label + Thanks · Apology · We'll follow up; AR «بنتواصل معك · اعتذار · شكر» from the right,
+            then the label at the end. */}
+        {f.locale !== 'ar' && (
+          <span id={`${id}-quick`} className="type-caption text-muted-foreground">
+            {t('composer.quickLabel')}
+          </span>
+        )}
+        {(f.locale === 'ar' ? [...QUICK].reverse() : QUICK).map((k) => (
           <Button
             key={k}
             variant="outline"
@@ -63,6 +67,11 @@ export function ReplyComposer({ review, sex, onCancel, autoFocus = false }) {
             {t(`composer.quick.${k}`)}
           </Button>
         ))}
+        {f.locale === 'ar' && (
+          <span id={`${id}-quick`} className="type-caption text-muted-foreground">
+            {t('composer.quickLabel')}
+          </span>
+        )}
       </div>
       <Textarea
         ref={ref}
@@ -72,6 +81,7 @@ export function ReplyComposer({ review, sex, onCancel, autoFocus = false }) {
         aria-label={t('composer.label', { name: f.name(review) })}
         aria-invalid={err ? true : undefined}
         aria-describedby={err ? `${id}-err` : undefined}
+        className="resize-none"
         onChange={(e) => {
           setText(e.target.value)
           setErr(null)

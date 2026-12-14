@@ -12,7 +12,8 @@ describe('money', () => {
   })
   it('formats EN and AR', () => {
     expect(formatMoney(sar(1234.5), 'en')).toBe('SAR 1,234.50')
-    expect(formatMoney(sar(1234.5), 'ar')).toBe('1,234.50 ر.س')
+    expect(formatMoney(sar(1234.5), 'ar')).toBe('ر.س \u20661,234.50\u2069')
+    expect(formatMoney(sar(1234.5), 'ar', { inline: true })).toBe('1,234.50 ر.س')
     expect(formatMoney(sar(17089), 'en', { decimals: false })).toBe('SAR 17,089')
     expect(formatAmount(sar(4350), { decimals: 'auto' })).toBe('4,350')
   })
@@ -35,7 +36,8 @@ describe('money', () => {
   })
   it('negatives keep the minus in front', () => {
     expect(formatMoney(-sar(3450), 'en')).toBe('\u2212SAR 3,450.00')
-    expect(formatMoney(-sar(54), 'ar')).toBe('\u2066\u221254.00\u2069 ر.س')
+    expect(formatMoney(-sar(54), 'ar')).toBe('ر.س \u2066\u221254.00\u2069')
+    expect(formatMoney(-sar(54), 'ar', { inline: true })).toBe('\u2066\u221254.00\u2069 ر.س')
     expect(formatMoney(-sar(760), 'ar', { currency: false })).toBe('\u2066\u2212760.00\u2069')
     expect(formatMoney(sar(2090), 'en', { sign: 'always' })).toBe('+SAR 2,090.00')
   })

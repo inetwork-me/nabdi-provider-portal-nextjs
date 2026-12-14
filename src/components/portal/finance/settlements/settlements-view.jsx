@@ -28,34 +28,44 @@ import { MoneyCell, WeekStatusBadge } from '@/components/portal/finance/shared'
 import { dayMonth, gregRange, hijriRange, openPrint, pct, settlementPdfHref } from '../top/format'
 
 const amount = (h, locale) => formatMoney(h, locale, { currency: false })
+/** The monthly Nabdi invoice deducted from this week's settlement (server field, D5). */
+const invoiceOf = (w) => w.deductions?.nabdiInvoice ?? w.nabdiInvoice ?? 0
 
 function Stats({ kpis }) {
   const t = useTranslations('finance')
   const ts = useTranslations('finance.settlements.stats')
   const locale = useLocale()
   const { payingToday: pay, collecting: col, held, refunds30 } = kpis
-  return (
-    <div className="grid grid-cols-2 gap-4 lg:grid-cols-4">
+  // Q4: a branch-scoped admin may get no whole-hospital transfer figures (keys absent) → those cards are left out.
+  const cards = [
+    'payingToday' in kpis && (
       <StatCard
+        key="pay"
         label={ts('payingToday.label')}
         icon="wallet-money"
         value={pay ? amount(pay.net, locale) : '—'}
         caption={pay ? ts('payingToday.sub', { range: hijriRange(pay.week, pay.end, locale, t) }) : ts('payingToday.none')}
       />
+    ),
+    col && (
       <StatCard
+        key="col"
         label={ts('collecting.label')}
         icon="timer-1"
         value={amount(col.net, locale)}
         caption={
           col.nabdiInvoice > 0
-            ? ts('collecting.subInvoice', { date: dayMonth(col.payday, locale), amount: formatMoney(col.nabdiInvoice, locale) })
+            ? ts('collecting.subInvoice', { date: dayMonth(col.payday, locale), amount: formatMoney(col.nabdiInvoice, locale, { inline: true }) })
             : ts('collecting.sub', { date: dayMonth(col.payday, locale) })
         }
       />
-      <StatCard label={ts('held.label')} icon="lock" value={amount(held.amount, locale)} caption={ts('held.sub')} />
-      <StatCard label={ts('refunds.label')} icon="refresh" value={amount(refunds30.amount, locale)} caption={ts('refunds.sub', { count: refunds30.awaitingRequests })} />
-    </div>
-  )
+    ),
+    held && <StatCard key="held" label={ts('held.label')} icon="lock" value={amount(held.amount, locale)} caption={ts('held.sub')} />,
+    refunds30 && (
+      <StatCard key="ref" label={ts('refunds.label')} icon="refresh" value={amount(refunds30.amount, locale)} caption={ts('refunds.sub', { count: refunds30.awaitingRequests })} />
+    ),
+  ].filter(Boolean)
+  return <div className={cn('grid grid-cols-2 gap-4', cards.length === 4 ? 'lg:grid-cols-4' : cards.length === 3 ? 'lg:grid-cols-3' : 'lg:grid-cols-2')}>{cards}</div>
 }
 
 function InfoRow({ label, children }) {
@@ -205,7 +215,15 @@ function WeekTable({ rows, commission }) {
                 <MoneyCell halalas={w.paymentFee} currency={false} tone="negative" className="text-muted-foreground" />
               </TableCell>
               <TableCell>
-                {w.refunds > 0 ? <MoneyCell halalas={w.refunds} currency={false} tone="negative" className="text-muted-foreground" /> : <span className="text-muted-foreground">—</span>}
+                {/* S7: the Nabdi invoice deducted this week sits under the refunds so the row adds up to the net. */}
+                <span className="flex flex-col">
+                  {w.refunds > 0 ? <MoneyCell halalas={w.refunds} currency={false} tone="negative" className="text-muted-foreground" /> : <span className="text-muted-foreground">—</span>}
+                  {invoiceOf(w) > 0 && (
+                    <span className="whitespace-nowrap type-caption text-muted-foreground">
+                      {t('settlements.row.invoice')} <MoneyCell halalas={invoiceOf(w)} currency={false} tone="negative" />
+                    </span>
+                  )}
+                </span>
               </TableCell>
               <TableCell>
                 <MoneyCell halalas={w.net} currency={false} className="type-label-sm" />
@@ -239,6 +257,11 @@ function WeekList({ rows }) {
                 <bdi dir="ltr">{gregRange(w.week, w.end)}</bdi>
               </span>
               <span className="type-caption text-muted-foreground">{t('settlements.row.meta', { count: w.sessions, value: amount(w.gross, locale) })}</span>
+              {invoiceOf(w) > 0 && (
+                <span className="type-caption text-muted-foreground">
+                  {t('settlements.row.invoice')} <MoneyCell halalas={invoiceOf(w)} currency={false} tone="negative" />
+                </span>
+              )}
             </Link>
             <span className="flex shrink-0 flex-col items-end">
               <MoneyCell halalas={w.net} currency={false} className="type-label-sm" />
@@ -261,7 +284,7 @@ function WeeksCard({ data, all }) {
       <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-1 px-6 py-5">
         <CardTitle as="h2">{t(all ? 'table.titleAll' : 'table.title')}</CardTitle>
         <span className="type-caption text-muted-foreground">
-          {data.scopedUser ? `${t('table.orgWide')} · ` : ''}
+          {data.scopedUser ? `${t('table.branchesOnly')} · ` : ''}
           {t('table.note')}
         </span>
       </div>
@@ -283,11 +306,13 @@ function WeeksCard({ data, all }) {
 
 /** data: settlementsTab() · methods: org.paymentMethods · all: «كل التسويات» mode. */
 export function SettlementsView({ data, methods, all = false }) {
+  const showBank = data.orgWide !== false && data.bank !== undefined
   return (
     <div className="flex min-w-0 flex-col gap-4">
       <Stats kpis={data.kpis} />
-      <div className="grid gap-4 lg:grid-cols-2">
-        <BankCard bank={data.bank} />
+      {/* Q4: a branch-scoped admin (orgWide false) sees no whole-hospital bank → the card is left out. */}
+      <div className={cn('grid gap-4', showBank && 'lg:grid-cols-2')}>
+        {showBank && <BankCard bank={data.bank} />}
         <CollectCard methods={methods} />
       </div>
       <WeeksCard data={data} all={all} />

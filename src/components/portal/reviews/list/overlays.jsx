@@ -57,7 +57,11 @@ export function useReplySubmit() {
   const submit = React.useCallback(
     ({ review, text, notify: notifyOn, edit }) =>
       run(edit ? 'edit-reply' : 'reply', { id: review.id, text: text.trim(), notify: notifyOn }, {
-        success: [edit ? t('toastsExtra.edited') : t('toasts.reply.title'), notifyOn ? t('toasts.reply.body') : t('toasts.reply.bodyNoNotify')],
+        // The server lists the notices it sent (`notified`, [] when the patient wasn't told); the checkbox is the fallback.
+        success: (r) => [
+          edit ? t('toastsExtra.edited') : t('toasts.reply.title'),
+          (Array.isArray(r?.notified) ? r.notified.length > 0 : notifyOn) ? t('toasts.reply.body') : t('toasts.reply.bodyNoNotify'),
+        ],
       }),
     [run, t],
   )
@@ -161,6 +165,7 @@ export function ReplyDialog({ review, sex, edit = false, open, onOpenChange }) {
               placeholder={t('composer.placeholder')}
               aria-invalid={err ? true : undefined}
               aria-describedby={`${id}-help`}
+              className="resize-none"
               onChange={(e) => {
                 setText(e.target.value)
                 setErr(null)
@@ -256,7 +261,7 @@ export function ReportDialog({ review, open, onOpenChange }) {
               className="gap-1"
             >
               {REPORT_REASONS.map((r) => (
-                <ChoiceRow key={r} control="radio" value={r} label={td(`reasons.${r}`)} className="min-h-8 max-lg:min-h-11" />
+                <ChoiceRow key={r} control="radio" value={r} label={t(`reportReasons.${r}`)} className="min-h-8 max-lg:min-h-11" />
               ))}
             </RadioGroup>
           </FieldSet>

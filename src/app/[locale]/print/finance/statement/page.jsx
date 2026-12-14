@@ -50,8 +50,10 @@ export default async function Page({ params, searchParams }) {
           { key: 'comm', label: t('settlements.cols.comm', { rate: pct(org.commission?.nabdi ?? 0.1, locale) }), end: true },
           { key: 'fees', label: t('settlements.cols.fees', { rate: pct(org.commission?.paymentFee ?? 0.025, locale) }), end: true },
           { key: 'refunds', label: t('settlements.cols.refunds'), end: true },
+          // S7: the monthly Nabdi invoice is its own deduction, so each row adds up to its net.
+          { key: 'invoice', label: t('settlements.row.invoice'), end: true },
           { key: 'net', label: t('settlements.cols.net'), end: true },
-          { key: 'ref', label: t('print.transfer') },
+          ...(data.orgWide !== false ? [{ key: 'ref', label: t('print.transfer') }] : []),
         ]}
         rows={data.weeks.map((w) => ({
           key: w.week,
@@ -61,22 +63,29 @@ export default async function Page({ params, searchParams }) {
                 {hijriRange(w.week, w.end, locale, t)}
                 <br />
                 <Ltr>{gregRange(w.week, w.end)}</Ltr>
+                {w.clipped && (
+                  <>
+                    <br />
+                    <span className="text-muted-foreground">{t('print.clipped')}</span>
+                  </>
+                )}
               </span>
             ),
             sessions: w.sessions,
             value: m(w.gross),
             comm: n(w.commission),
             fees: n(w.paymentFee),
-            refunds: n(w.refunds + w.nabdiInvoice),
+            refunds: n(w.deductions?.refunds ?? w.refunds),
+            invoice: n(w.deductions?.nabdiInvoice ?? w.nabdiInvoice),
             net: m(w.net),
             ref: w.transfer?.ref ? <span className="whitespace-nowrap"><Ltr>{w.transfer.ref}</Ltr></span> : '—',
           },
         }))}
         foot={{
           week: t('print.total'),
-          sessions: data.weeks.reduce((x, w) => x + w.sessions, 0),
-          value: m(data.weeks.reduce((x, w) => x + w.gross, 0)),
-          net: m(data.weeks.reduce((x, w) => x + w.net, 0)),
+          sessions: data.totals?.sessions ?? data.weeks.reduce((x, w) => x + w.sessions, 0),
+          value: m(data.totals?.gross ?? data.weeks.reduce((x, w) => x + w.gross, 0)),
+          net: m(data.totals?.net ?? data.weeks.reduce((x, w) => x + w.net, 0)),
         }}
       />,
     )
@@ -109,7 +118,7 @@ export default async function Page({ params, searchParams }) {
     sections.push(
       <PrintTable
         key="nabdi"
-        title={t('statements.docs.nabdi-invoice.title')}
+        title={t('statementTypes.nabdi-invoice')}
         empty={t('print.noRows')}
         cols={[
           { key: 'id', label: t('print.invoice') },
@@ -135,17 +144,22 @@ export default async function Page({ params, searchParams }) {
     sections.push(
       <PrintTable
         key="months"
-        title={t('statements.docs.annual.title')}
+        title={t('statementTypes.annual')}
         empty={t('print.noRows')}
         cols={[
           { key: 'month', label: t('print.month') },
+          { key: 'sessions', label: t('settlements.cols.sessions'), end: true },
           { key: 'value', label: t('settlements.cols.value'), end: true },
           { key: 'comm', label: t('detail.lines.comm'), end: true },
           { key: 'fees', label: t('detail.lines.fees'), end: true },
           { key: 'refunds', label: t('settlements.cols.refunds'), end: true },
+          { key: 'invoice', label: t('settlements.row.invoice'), end: true },
           { key: 'net', label: t('settlements.cols.net'), end: true },
         ]}
-        rows={data.months.map((x) => ({ key: x.month, cells: { month: <Ltr>{x.month}</Ltr>, value: m(x.gross), comm: n(x.commission), fees: n(x.paymentFee), refunds: n(x.refunds), net: m(x.net) } }))}
+        rows={data.months.map((x) => ({
+          key: x.month,
+          cells: { month: <Ltr>{x.month}</Ltr>, sessions: x.sessions ?? '—', value: m(x.gross), comm: n(x.commission), fees: n(x.paymentFee), refunds: n(x.refunds), invoice: n(x.nabdiInvoice), net: m(x.net) },
+        }))}
         foot={{ month: t('print.total'), value: m(data.months.reduce((a, x) => a + x.gross, 0)), net: m(data.months.reduce((a, x) => a + x.net, 0)) }}
       />,
     )
@@ -160,7 +174,7 @@ export default async function Page({ params, searchParams }) {
         seller={{ name: org.name, holder: org.bank?.holder, address: org.address, vat: org.vat, cr: org.cr }}
         locale={locale}
         t={t}
-        title={t(`statements.docs.${type}.title`)}
+        title={t(`statementTypes.${type}`)}
         sub={
           <>
             {hijriRange(from, to, locale, t)} · <Ltr>{gregRange(from, to)}</Ltr>
@@ -169,7 +183,7 @@ export default async function Page({ params, searchParams }) {
         meta={[
           [t('print.branch'), branch],
           [t('print.issuedAt'), twin(now, locale)],
-          [t('print.bank'), data.bank ? <>{pick(data.bank.name, locale)} · <Ltr>{data.bank.ibanMasked}</Ltr></> : '—'],
+          ...(data.orgWide === false ? [] : [[t('print.bank'), data.bank ? <>{pick(data.bank.name, locale)} · <Ltr>{data.bank.ibanMasked}</Ltr></> : '—']]),
         ]}
       />
       {sections}

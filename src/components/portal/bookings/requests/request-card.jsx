@@ -38,7 +38,7 @@ export function RequestCard({ request, serverNow, now, pending, expired = false,
   const name = nameOf(p, locale)
   const meta = [f.years(p?.age ?? 0), t(`channel.via.${request.channel}`), p?.guardian ? t('requests.guardian') : null].filter(Boolean).join(' · ')
   const service = `${pick(request.service, locale)} · ${pick(request.doctor?.name, locale)}`
-  const price = `${formatMoney(request.priceHalalas, locale)} · ${t(`channel.payment.${request.payment}`)}`
+  const price = `${formatMoney(request.priceHalalas, locale, { inline: true })} · ${t(`channel.payment.${request.payment}`)}`
   const buttons = primaryRightmost(
     [
       <GatedButton key="d" flow="reply-request" variant="outline" className="w-full" wrapperClassName="flex-1" onClick={onDecline} disabled={pending} reason={expiredReason} aria-label={t('requests.declineLabel', { name })}>

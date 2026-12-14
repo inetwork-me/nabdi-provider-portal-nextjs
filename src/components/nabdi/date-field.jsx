@@ -3,7 +3,7 @@
 import { useState } from 'react'
 import { useLocale } from 'next-intl'
 import { cn } from '@/lib/utils'
-import { formatGregorianNumeric, formatHijriNumeric, formatReadout } from '@/lib/dates'
+import { formatGregorian, formatGregorianNumeric, formatHijri, formatHijriNumeric, formatReadout } from '@/lib/dates'
 import { Icon } from '@/components/icons'
 import { controlVariants } from '@/components/ui/input'
 import { DatePicker } from '@/components/nabdi/date-picker'
@@ -27,7 +27,8 @@ export function formatDateFieldValue(iso, calendar, locale) {
  * in the switch) + calendar-1 16 muted at the end. Opens the shared Date Picker (Popover ≥ 768, Bottom Sheet below).
  * Never <input type="date">.
  * Props: { value (ISO 'YYYY-MM-DD'), onChange(iso), placeholder, disabled, invalid, id, size, 'aria-label',
- *          calendar (force 'hijri' | 'gregorian'), today, minDate, maxDate, isDateDisabled(iso), className }
+ *          calendar (force 'hijri' | 'gregorian'), display ('numeric' default | 'long' → «1 جمادى الآخرة 1448» /
+ *          "1 Jumada II 1448", month in words, no suffix), today, minDate, maxDate, isDateDisabled(iso), className }
  */
 export function DateField({
   value,
@@ -39,6 +40,7 @@ export function DateField({
   size = 'default',
   'aria-label': ariaLabel,
   calendar: calendarProp,
+  display = 'numeric',
   today,
   minDate,
   maxDate,
@@ -51,7 +53,11 @@ export function DateField({
   const [pref] = useCalendarPreference()
   const calendar = calendarProp ?? pref
   const [open, setOpen] = useState(false)
-  const shown = value ? formatDateFieldValue(value, calendar, locale) : null
+  const shown = !value
+    ? null
+    : display === 'long'
+      ? { num: calendar === 'gregorian' ? formatGregorian(value, locale, { month: 'long' }) : formatHijri(value, locale), suffix: '', long: true }
+      : formatDateFieldValue(value, calendar, locale)
 
   return (
     <DatePicker
@@ -87,7 +93,7 @@ export function DateField({
       >
         {shown ? (
           <span className="flex min-w-0 items-center gap-1 truncate">
-            <bdi className="tabular-nums">{shown.num}</bdi>
+            {shown.long ? <span className="truncate tabular-nums">{shown.num}</span> : <bdi className="tabular-nums">{shown.num}</bdi>}
             {shown.suffix && <span>{shown.suffix}</span>}
           </span>
         ) : (

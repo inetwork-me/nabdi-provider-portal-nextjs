@@ -178,7 +178,7 @@ function LinkedRefund({ refund }) {
   return (
     <Alert variant="default" icon="info-circle">
       <AlertTitle className="font-normal">
-        {t('linkedRefund', { amount: formatMoney(refund.amountHalalas, locale), status: t.has(`refundStatus.${refund.status}`) ? t(`refundStatus.${refund.status}`) : refund.status })}
+        {t('linkedRefund', { amount: formatMoney(refund.amountHalalas, locale, { inline: true }), status: t.has(`refundStatus.${refund.status}`) ? t(`refundStatus.${refund.status}`) : refund.status })}
       </AlertTitle>
     </Alert>
   )
@@ -300,7 +300,7 @@ function ReportedTab({ data, org }) {
         <ul aria-label={t('tabs.reported')} className="flex flex-col gap-6">
           {data.rows.map((r) => {
             const rep = r.report
-            const reason = rep.reason === 'other' && rep.details ? pick(rep.details, f.locale) : t(`reported.reasons.${rep.reason}`)
+            const reason = rep.reason === 'other' && rep.details ? pick(rep.details, f.locale) : t(`reportReasonsShort.${rep.reason}`)
             const line = [t('reported.reasonLine', { reason, date: f.date(rep.at) }), rep.status === 'under-review' ? t('reported.expected') : null].filter(Boolean).join(' · ')
             return (
               <li key={r.id}>

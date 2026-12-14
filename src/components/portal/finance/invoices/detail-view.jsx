@@ -12,7 +12,6 @@
 import * as React from 'react'
 import { useLocale, useTranslations } from 'next-intl'
 import { Icon } from '@/components/icons'
-import { RATES } from '@/lib/domain/commission'
 import { formatPercent } from '@/lib/money'
 import { primaryRightmost } from '@/lib/reading-order'
 import { Button } from '@/components/ui/button'
@@ -103,8 +102,8 @@ function PaymentCard({ detail }) {
       <dl className="flex flex-col gap-3">
         <Row label={t('method')}>{f.method(payment.method, payment.instalments)}</Row>
         <Row label={t('txn')}>{ltr(payment.gatewayRef ?? '—')}</Row>
-        {b.commission > 0 && <Row label={t('nabdiFee', { rate: rate(RATES.commission[payment.channel] ?? b.commission / b.gross) })}>{f.money(-b.commission)}</Row>}
-        {b.paymentFee > 0 && <Row label={t('processingFee', { rate: rate(RATES.paymentFee) })}>{f.money(-b.paymentFee)}</Row>}
+        {b.commission > 0 && <Row label={t('nabdiFee', { rate: rate(payment.rates?.commission ?? b.commission / b.gross) })}>{f.money(-b.commission)}</Row>}
+        {b.paymentFee > 0 && <Row label={t('processingFee', { rate: rate(payment.rates?.paymentFee ?? b.paymentFee / b.gross) })}>{f.money(-b.paymentFee)}</Row>}
         {refunded > 0 && <Row label={t('refunded')}>{f.money(-refunded)}</Row>}
         <Row label={t('youReceive')} strong>
           {f.money(receive)}

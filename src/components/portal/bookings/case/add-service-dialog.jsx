@@ -103,7 +103,7 @@ export function AddServiceDialog({ open, onOpenChange, services = [], onAdd, pen
                     label={pick(s.name, locale)}
                     description={
                       <bdi>
-                        {t('meta', { duration: s.durationMin, price: formatMoney(s.priceHalalas, locale, { decimals: 'auto' }) })}
+                        {t('meta', { duration: s.durationMin, price: formatMoney(s.priceHalalas, locale, { decimals: 'auto', inline: true }) })}
                       </bdi>
                     }
                   />

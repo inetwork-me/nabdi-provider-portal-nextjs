@@ -90,7 +90,7 @@ function RequestCard({ card }) {
       <dl className="flex flex-col gap-2 rounded-lg bg-muted p-3">
         {isPrice ? (
           <>
-            <div className="flex flex-wrap items-center gap-2" aria-label={tp('priceChange', { from: f.money(r.fromHalalas), to: f.money(r.toHalalas) })} role="group">
+            <div className="flex flex-wrap items-center gap-2" aria-label={tp('priceChange', { from: f.money(r.fromHalalas, { inline: true }), to: f.money(r.toHalalas, { inline: true }) })} role="group">
               <span className="type-body-sm text-muted-foreground line-through">
                 <bdi>{f.money(r.fromHalalas)}</bdi>
               </span>

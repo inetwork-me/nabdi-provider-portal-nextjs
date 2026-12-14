@@ -62,7 +62,7 @@ export function PayView({ data, serverNow, receivers = [], userId }) {
       handled.current = true
       notify.success(t('toasts.case.patientPaid'), {
         description: t('toasts.case.patientPaidBody', {
-          amount: formatMoney(payment?.amountHalalas ?? gross, locale),
+          amount: formatMoney(payment?.amountHalalas ?? gross, locale, { inline: true }),
           method: t(`pay.methods.${payment?.method ?? 'mada'}`),
         }),
       })
@@ -100,7 +100,7 @@ export function PayView({ data, serverNow, receivers = [], userId }) {
       handled.current = true
       const name = pick(receivers.find((r) => r.id === receivedBy)?.name, locale)
       notify.success(t('toasts.case.cashRecorded'), {
-        description: t('toasts.case.cashRecordedBody', { amount: formatMoney(res.payment.amountHalalas, locale), name }),
+        description: t('toasts.case.cashRecordedBody', { amount: formatMoney(res.payment.amountHalalas, locale, { inline: true }), name }),
       })
       setCashOpen(false)
       router.push(caseHref)

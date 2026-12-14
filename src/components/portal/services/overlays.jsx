@@ -403,7 +403,7 @@ function EditPriceDialog({ open, service, onClose }) {
       { id: service.id, priceHalalas: next, ...(review ? { reason: reason.trim() } : {}) },
       review
         ? { success: [t('toasts.review.title'), t('toasts.review.body')], tone: 'info' }
-        : { success: [t('toasts.price.title'), t('toasts.price.body', { name, price: f.money(next) })] },
+        : { success: [t('toasts.price.title'), t('toasts.price.body', { name, price: f.money(next, { inline: true }) })] },
     )
     if (res) onClose()
   }
@@ -413,7 +413,7 @@ function EditPriceDialog({ open, service, onClose }) {
       <ResponsiveDialogContent size="default">
         <ResponsiveDialogHeader>
           <ResponsiveDialogTitle>{td('title')}</ResponsiveDialogTitle>
-          <ResponsiveDialogDescription>{td('description', { name, price: f.money(current) })}</ResponsiveDialogDescription>
+          <ResponsiveDialogDescription>{td('description', { name, price: f.money(current, { inline: true }) })}</ResponsiveDialogDescription>
         </ResponsiveDialogHeader>
         <ResponsiveDialogBody className="gap-4">
           <Field>

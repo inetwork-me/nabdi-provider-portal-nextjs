@@ -101,7 +101,7 @@ export function RecordCashDialog({ open, onOpenChange, caseId, patientName, tota
             />
           </Field>
           <Alert variant="info">
-            <AlertTitle>{t('commission', { amount: formatMoney(commissionHalalas, locale) })}</AlertTitle>
+            <AlertTitle>{t('commission', { amount: formatMoney(commissionHalalas, locale, { inline: true }) })}</AlertTitle>
           </Alert>
         </ResponsiveDialogBody>
         <ResponsiveDialogFooter>

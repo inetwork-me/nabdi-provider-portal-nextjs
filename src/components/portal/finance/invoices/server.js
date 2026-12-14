@@ -8,7 +8,8 @@ import { readCollection } from '@/lib/server/store'
 export async function patientSexer() {
   const patients = await readCollection('patients')
   const sex = new Map(patients.map((p) => [p.id, p.sex === 'f' ? 'f' : 'm']))
-  return (pub) => (pub ? { ...pub, sex: sex.get(pub.id) ?? 'm' } : pub)
+  // Once patientPub carries `sex` itself (server), it is kept as is.
+  return (pub) => (!pub || pub.sex ? pub : { ...pub, sex: sex.get(pub.id) ?? 'm' })
 }
 
 /** paymentsTab rows carry no instalments (Tamara · 4 دفعات, as drawn): id → instalments of the payment rows. */

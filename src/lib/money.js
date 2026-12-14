@@ -1,6 +1,6 @@
 /**
  * Money is stored as integer halalas (1 SAR = 100 halalas). One formatter for the whole app.
- * EN "SAR 1,234.50" · AR "1,234.50 ر.س" · Latin digits · negatives use U+2212 "−".
+ * EN "SAR 1,234.50" · AR shown "1,234.50 ر.س" (ر.س on the right, see formatMoney) · Latin digits · negatives use U+2212 "−".
  */
 export const VAT_RATE = 0.15
 const MINUS = '\u2212'
@@ -58,17 +58,21 @@ export function formatAmount(halalas, { decimals = true } = {}) {
 }
 
 /**
- * "SAR 1,234.50" / "1,234.50 ر.س". opts: { decimals, sign: 'auto'|'always'|'never', currency: true }
- * Arabic: the signed number is wrapped in an LTR isolate so the minus stays in front, and ر.س always sits
- * after the number in reading order (visually on its left), for positive and negative amounts alike.
+ * "SAR 1,234.50" / «ر.س 1,234.50» (shown as "1,234.50 ر.س"). opts: { decimals, sign: 'auto'|'always'|'never', currency: true,
+ * compact, inline }
+ * Arabic (Figma, Wave 5 Q1): a standalone amount is drawn with the number on the LEFT and ر.س on its RIGHT
+ * ("2,252.17 ر.س", "−259.00 ر.س"), so ر.س comes first in reading order and the signed number is an LTR isolate.
+ * Inside an Arabic sentence or caption (`inline: true`) Figma keeps the reading order «استرداد 150.00 ر.س لمنيرة»:
+ * number first, ر.س after it (visually on its left). Compact amounts carry an Arabic word and always read in order.
  */
-export function formatMoney(halalas, locale = 'ar', { decimals = true, sign = 'auto', currency = true, compact = false } = {}) {
+export function formatMoney(halalas, locale = 'ar', { decimals = true, sign = 'auto', currency = true, compact = false, inline = false } = {}) {
   const n = compact ? compactAmount(halalas, locale) : formatAmount(halalas, { decimals })
   const neg = halalas < 0
   const s = neg && sign !== 'never' ? MINUS : !neg && sign === 'always' && halalas !== 0 ? '+' : ''
   if (locale === 'ar') {
-    const body = s ? `${LRI}${s}${n}${PDI}` : n
-    return currency ? `${body} ر.س` : body
+    if (!currency) return s ? `${LRI}${s}${n}${PDI}` : n
+    if (compact || inline) return `${s ? `${LRI}${s}${n}${PDI}` : n} ر.س`
+    return `ر.س ${LRI}${s}${n}${PDI}`
   }
   return currency ? `${s}SAR ${n}` : `${s}${n}`
 }

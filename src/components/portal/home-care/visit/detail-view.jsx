@@ -254,7 +254,7 @@ function PatientCard({ detail }) {
   const locale = useLocale()
   const { visit, patient, plan } = detail
   const sex = sexOf(patient)
-  const amount = formatMoney(visit.priceHalalas, locale)
+  const amount = formatMoney(visit.priceHalalas, locale, { inline: true })
   const payment =
     visit.money?.status === 'refunded'
       ? tp('refunded', { sex, amount })

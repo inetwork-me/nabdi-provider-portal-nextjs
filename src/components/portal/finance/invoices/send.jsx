@@ -5,7 +5,7 @@
 //     dialog: SMS · WhatsApp · Nabdi app · Email · Printed from the patient's profile; a channel without a contact is
 //     disabled with its reason («ما عندنا بريده»); a channel already used for this invoice starts UNCHECKED and reads
 //     «انرسلت 3 رجب · 4:12 م» (lead rule fixing the card / dialog conflict); the others with a contact start checked,
-//     except Printed. If that leaves the app alone, the other profile channels start checked too (never app-only).
+//     except Printed. If that leaves the app alone, Send stays disabled with the never-app-only reason (N1).
 //   useSendInvoice() → send(invoice, keys): POST finance/send-invoice → toast «انرسلت الفاتورة» + the channels used;
 //     Printed opens the A4 print view in a new tab.
 //   SendInvoiceDialog (AR 2010:4944 / EN 2011:17627): 512 wide; group label + Choice Rows; privacy Alert; Outline Cancel
@@ -56,16 +56,11 @@ export function useInvoiceChannelRows(patient, sentChannels = {}) {
 }
 
 /**
- * Default selection of the rows above. When that would leave the app alone (never app-only), the other profile
- * channels are checked too, even if already used (re-sending is allowed).
+ * Default selection of the rows above (N1, as drawn): channels already used start unchecked, even when that leaves the
+ * app alone; the never-app-only rule then keeps Send disabled with its reason until the user picks another channel.
  */
 export function defaultKeys(rows) {
-  const keys = rows.filter((r) => r.checked && !r.disabledReason).map((r) => r.key)
-  if (!keys.length || keys.every((k) => k === 'app')) {
-    const more = rows.filter((r) => !r.disabledReason && ['sms', 'whatsapp', 'email'].includes(r.key)).map((r) => r.key)
-    if (more.length) return [...more, ...keys]
-  }
-  return keys
+  return rows.filter((r) => r.checked && !r.disabledReason).map((r) => r.key)
 }
 /** Never app-only (D19): the app alone is refused, also client-side. */
 export const appOnly = (keys) => keys.length > 0 && keys.every((k) => k === 'app')

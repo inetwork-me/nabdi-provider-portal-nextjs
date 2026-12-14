@@ -79,7 +79,7 @@ export function InvoicesView({ data, filters, rights }) {
   const sent = (r) => {
     const keys = r.sends.flatMap((s) => s.channels)
     return keys.length ? (
-      <span className="block truncate type-body-sm text-foreground">{f.channels(keys)}</span>
+      <span className="block truncate type-body-sm text-foreground">{f.channels(keys, { short: true })}</span>
     ) : (
       <span className="block truncate type-body-sm text-muted-foreground">{t('notSent')}</span>
     )
