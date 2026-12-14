@@ -1,7 +1,7 @@
 'use client'
 
 // Record cash dialog (38:20006 / EN 41:25775, WAVE2_MAP §3.2). DS Dialog sm (Bottom Sheet below md):
-//   «سجّل دفع كاش» · «الحالة NB-C-2207 · محمد القحطاني» · CurrencyInput «المبلغ المستلم (ر.س)» (prefilled with the
+//   «سجّل دفع كاش» · «الحالة NB-C-2207 · محمد القحطاني» · Input «المبلغ المستلم (ر.س)» (prefilled with the
 //   plan total) · Select «استلمه» (cashReceiversFor: branch staff with pay-at-clinic) · info Alert «عمولة نبضي 259.00 ر.س
 //   تنضاف على فاتورتك الشهرية» · «تراجع» · «سجّل الدفع». The amount must equal the plan total (server amountMismatch).
 import * as React from 'react'
@@ -11,7 +11,7 @@ import { formatAmount, formatMoney } from '@/lib/money'
 import { Alert, AlertTitle } from '@/components/ui/alert'
 import { Button } from '@/components/ui/button'
 import { Field, FieldLabel } from '@/components/ui/field'
-import { CurrencyInput } from '@/components/nabdi/currency-input'
+import { Input } from '@/components/ui/input'
 import { ResponsiveSelect } from '@/components/nabdi/responsive-select'
 import {
   ResponsiveDialog,
@@ -67,9 +67,12 @@ export function RecordCashDialog({ open, onOpenChange, caseId, patientName, tota
         <ResponsiveDialogBody>
           <Field data-invalid={error ? true : undefined}>
             <FieldLabel htmlFor={`${id}-amount`}>{t('amount')}</FieldLabel>
-            <CurrencyInput
+            {/* As drawn (Record cash): a plain DS Input at the logical start, no «ر.س» add-on (the label names the unit). */}
+            <Input
               id={`${id}-amount`}
-              dir="ltr"
+              inputMode="decimal"
+              autoComplete="off"
+              className="text-start tabular-nums"
               value={amount}
               onChange={(e) => {
                 setAmount(e.target.value)

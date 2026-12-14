@@ -88,7 +88,8 @@ export function Board({ board, now, pendingId, onCheckIn, onNoShow, onSendIn, on
   const full = 'w-full'
 
   return (
-    <div className="grid items-start gap-4 lg:grid-cols-3">
+    // Columns stretch to the tallest one (equal-height rule, 23:8535); stacked below lg.
+    <div className="grid gap-4 lg:grid-cols-3">
       <Column id="col-expected" title={t('columns.expected.title')} sub={t('columns.expected.sub')} count={board.expected.length} empty={t('emptyColumn')}>
         {board.expected.map((b) => {
           const late = lateMinutes(b, now)
@@ -138,7 +139,8 @@ export function Board({ board, now, pendingId, onCheckIn, onNoShow, onSendIn, on
       </Column>
 
       <Column id="col-session" title={t('columns.inSession.title')} sub={t('columns.inSession.sub')} count={board.inSession.length} empty={t('emptyColumn')}>
-        {board.inSession.map((b) => {
+        {/* Latest session first, as drawn (Mohammed 10:32 above Rahaf 10:05). */}
+        {[...board.inSession].sort((a, b) => String(b.sessionStartedAt ?? '').localeCompare(String(a.sessionStartedAt ?? ''))).map((b) => {
           const m = sessionMinutes(b, now)
           return (
             <PatientCard

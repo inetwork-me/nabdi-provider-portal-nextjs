@@ -30,7 +30,7 @@ export function EarningsCard({ totals, cash = false }) {
           <div key={r.key} className="flex items-baseline justify-between gap-4" data-row={r.key}>
             <dt className="type-body-sm text-muted-foreground">{r.label}</dt>
             <dd className="flex flex-col items-end gap-0.5">
-              <bdi className="type-label tabular-nums text-foreground">{r.value}</bdi>
+              <bdi className="type-label font-semibold tabular-nums text-foreground">{r.value}</bdi>
               {r.sub && <span className="type-caption text-muted-foreground">{r.sub}</span>}
             </dd>
           </div>

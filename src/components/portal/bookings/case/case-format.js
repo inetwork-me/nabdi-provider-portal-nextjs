@@ -3,7 +3,8 @@ import { SEND_CHANNELS } from '@/components/portal/send-to-patient'
 
 /** ['app','sms','whatsapp'] → «تطبيق نبضي ورسالة نصية وواتساب» / "Nabdi app, SMS and WhatsApp" (as drawn, no Oxford comma). */
 export function joinChannels(keys = [], locale = 'ar') {
-  const names = keys.map((k) => SEND_CHANNELS[k]?.[locale] ?? k)
+  // EN reads "via the Nabdi app…" (41:25740).
+  const names = keys.map((k) => (locale === 'en' && k === 'app' ? 'the ' : '') + (SEND_CHANNELS[k]?.[locale] ?? k))
   if (names.length <= 1) return names.join('')
   if (locale === 'ar') return names.join(' و')
   return `${names.slice(0, -1).join(', ')} and ${names[names.length - 1]}`
@@ -32,3 +33,6 @@ export function parseQty(text) {
 
 /** First name for the Send dialog title («نرسل الخطة لمحمد؟»). */
 export const firstName = (name = '') => String(name).trim().split(/\s+/)[0] ?? ''
+
+/** A service name inside an English sentence: "the knee MRI" (lower-case first letter; Arabic unchanged). */
+export const inSentence = (name, locale) => (locale === 'en' && name ? name.charAt(0).toLowerCase() + name.slice(1) : name)

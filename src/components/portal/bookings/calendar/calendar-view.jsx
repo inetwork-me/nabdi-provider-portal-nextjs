@@ -39,7 +39,10 @@ function useTitles(data) {
     const gb = new Date(`${b}T12:00:00Z`)
     const gFrom = ga.getUTCMonth() === gb.getUTCMonth() ? String(ga.getUTCDate()) : greg(a, { year: false })
     const gTo = greg(b, { year: false })
-    return { title: t('week', { from, to, gFrom: isolate(gFrom, locale), gTo: isolate(gTo, locale) }), compact: `${from} – ${to}` }
+    // 768 (21:8389 / EN 35:15467): Hijri only, no year — «من 4 إلى 10 رجب» / "4–10 Rajab".
+    const cFrom = ha.month === hb.month ? String(ha.day) : formatHijri(a, locale, { year: false })
+    const cTo = formatHijri(b, locale, { year: false })
+    return { title: t('week', { from, to, gFrom: isolate(gFrom, locale), gTo: isolate(gTo, locale) }), compact: t('weekCompact', { from: cFrom, to: cTo }) }
   }
   const { year, month } = data.hijri
   const first = fromHijri(year, month, 1)

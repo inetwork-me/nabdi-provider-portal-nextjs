@@ -15,7 +15,7 @@ import {
   AlertDialogHeader,
   AlertDialogTitle,
 } from '@/components/ui/alert-dialog'
-import { nameOf, sexOf, useBookingFormat } from '../requests/format'
+import { hijriDay, nameOf, sexOf, useBookingFormat } from '../requests/format'
 
 /** <CancelDialog booking={joined | null} onOpenChange /> */
 export function CancelDialog({ booking, onOpenChange }) {
@@ -26,6 +26,8 @@ export function CancelDialog({ booking, onOpenChange }) {
   const [shown, setShown] = React.useState(booking)
   if (booking && booking !== shown) setShown(booking)
   const b = booking ?? shown
+  // As drawn: «4 رجب 2:00 م» / "4 Rajab, 2:00 PM" (no weekday).
+  const whenShort = (iso) => `${hijriDay(iso, f.locale, { weekday: false })}${f.locale === 'ar' ? ' ' : ', '}${f.time(iso)}`
 
   const confirm = async (e) => {
     e.preventDefault()
@@ -35,10 +37,10 @@ export function CancelDialog({ booking, onOpenChange }) {
 
   return (
     <AlertDialog open={Boolean(booking)} onOpenChange={onOpenChange}>
-      <AlertDialogContent tone="destructive">
+      <AlertDialogContent size="md" tone="destructive">
         <AlertDialogHeader>
           <AlertDialogTitle>{t('title', { name: nameOf(b?.patient, f.locale) })}</AlertDialogTitle>
-          <AlertDialogDescription>{b ? t('description', { sex: sexOf(b.patient), when: f.when(b.startsAt) }) : null}</AlertDialogDescription>
+          <AlertDialogDescription>{b ? t('description', { sex: sexOf(b.patient), when: whenShort(b.startsAt) }) : null}</AlertDialogDescription>
         </AlertDialogHeader>
         <AlertDialogFooter>
           <AlertDialogCancel disabled={pending}>{t('keep')}</AlertDialogCancel>

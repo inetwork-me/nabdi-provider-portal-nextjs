@@ -30,7 +30,7 @@ export function ScanCodeBody({ scanHint, label, value, onChange, onComplete, err
       </div>
       <FieldSeparator>{t('or')}</FieldSeparator>
       <Field data-invalid={error ? true : undefined}>
-        <FieldLabel id={`${id}-label`}>{label ?? t('codeLabel')}</FieldLabel>
+        <FieldLabel id={`${id}-label`} className="justify-center text-center">{label ?? t('codeLabel')}</FieldLabel>
         <OtpField
           length={6}
           value={value}

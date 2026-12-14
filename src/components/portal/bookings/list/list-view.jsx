@@ -1,19 +1,20 @@
 'use client'
 
-// List tab body (18:5994 / EN 33:13108; WAVE2_MAP §2.2). DS FilterBar (search · clinic Select · period Select ·
-// status Select · reset; channel chips + Clear all + count), DataTable (Patient · Doctor · Time · Status · Amount · ⋯),
-// footer «عرض 8 من 78 حجز» + Pager (8 per page, page count from the data). A row opens /bookings/:id; the ⋯ menu
+// List tab body (18:5994 / EN 33:13108; WAVE2_MAP §2.2). DS FilterBar (search with the drawn ⌘K hint · clinic Select ·
+// period Select · status Select · reset; channel chips + Clear all + count), DataTable (Patient · Doctor · Time ·
+// Status · Amount · ⋯), footer «عرض 8 من 78 حجز» + Pager. The server filters and pages (URL state, list-params.js);
+// below lg (768 frame 18:6784 / 33:14278) the bar is search + filter icon button and the table keeps Patient · Time ·
+// Status. The header search owns ⌘K; this one only shows the hint as drawn. A row opens /bookings/:id; the ⋯ menu
 // (not drawn — map suggestion) opens the booking, Reschedule or Cancel.
 // DS gap: there is no range date picker, so the period trigger is a Select of week presets (Sunday-first weeks).
 import * as React from 'react'
 import { useTranslations } from 'next-intl'
 import { Icon } from '@/components/icons'
-import { addDays, hijriMonthName, toHijri } from '@/lib/dates'
-import { dayOf, listBadgeStatus } from '@/lib/domain/bookings'
-import { weekStart } from '@/lib/domain/settlement'
+import { hijriMonthName, toHijri } from '@/lib/dates'
 import { formatMoney } from '@/lib/money'
+import { cn } from '@/lib/utils'
 import { pick } from '@/lib/format'
-import { useRouter } from '@/i18n/navigation'
+import { usePathname, useRouter } from '@/i18n/navigation'
 import { Avatar } from '@/components/ui/avatar'
 import { Button } from '@/components/ui/button'
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select'
@@ -27,11 +28,7 @@ import { useAllowed } from '../requests/gated-button'
 import { initialsOf, nameOf, useBookingFormat } from '../requests/format'
 import { RescheduleDialog } from '../detail/reschedule-dialog'
 import { CancelDialog } from '../detail/cancel-dialog'
-
-const PAGE = 8
-const CHANNELS = ['nabdi', 'online', 'walkin']
-const STATUSES = ['confirmed', 'checked-in', 'waiting', 'no-show', 'cancelled', 'rescheduled']
-const DEFAULTS = { q: '', clinic: 'all', range: 'week', status: 'all', channels: CHANNELS }
+import { LIST_CHANNELS, LIST_STATUSES, listQuery, listRanges } from './list-params'
 
 /** «4–10 رجب» / "4–10 Rajab" (or «28 جمادى الآخرة – 4 رجب»). */
 function hijriSpan(from, to, locale) {
@@ -59,56 +56,42 @@ function FilterSelect({ value, onValueChange, label, options, className }) {
   )
 }
 
-export function ListView({ rows, serverNow }) {
+export function ListView({ data, filters, serverNow }) {
   const t = useTranslations('bookings')
   const tl = useTranslations('bookings.list')
   const f = useBookingFormat()
   const { locale } = f
   const router = useRouter()
+  const pathname = usePathname()
   const canChange = useAllowed('reschedule-cancel')
-  const [filters, setFilters] = React.useState(DEFAULTS)
-  const [page, setPage] = React.useState(1)
+  const [pending, startTransition] = React.useTransition()
   const [dialog, setDialog] = React.useState(null) // { kind: 'reschedule'|'cancel', booking }
-  const set = (patch) => {
-    setFilters((x) => ({ ...x, ...patch }))
-    setPage(1)
+  // The search box types locally and writes the URL after a short pause; null = show the URL's value.
+  const [draft, setDraft] = React.useState(null)
+  const timer = React.useRef(null)
+  React.useEffect(() => () => clearTimeout(timer.current), [])
+
+  const go = (next, { replace = false } = {}) => {
+    const qs = listQuery({ ...filters, page: 1, ...next })
+    const href = qs ? `${pathname}?${qs}` : pathname
+    startTransition(() => (replace ? router.replace(href, { scroll: false }) : router.push(href, { scroll: false })))
+  }
+  const set = (patch) => go(patch)
+  const onSearch = (e) => {
+    const v = e.target.value
+    setDraft(v)
+    clearTimeout(timer.current)
+    timer.current = setTimeout(() => go({ q: v }, { replace: true }), 300)
   }
 
-  const today = dayOf(serverNow)
   const ranges = React.useMemo(() => {
-    const w = weekStart(today)
-    const r = {
-      today: [today, today],
-      week: [w, addDays(w, 6)],
-      nextWeek: [addDays(w, 7), addDays(w, 13)],
-      all: [null, null],
-    }
-    return Object.fromEntries(Object.entries(r).map(([k, [a, b]]) => [k, { from: a, to: b, label: a ? tl(`range.${k}`, { d: hijriSpan(a, b, locale) }) : tl('range.all') }]))
-  }, [today, tl, locale])
+    const r = listRanges(serverNow)
+    return Object.fromEntries(
+      Object.entries(r).map(([k, { from, to }]) => [k, { from, to, label: from ? tl(`range.${k}`, { d: hijriSpan(from, to, locale) }) : tl('range.all') }]),
+    )
+  }, [serverNow, tl, locale])
 
-  const clinics = React.useMemo(() => {
-    const m = new Map()
-    for (const r of rows) if (r.clinic && !m.has(r.clinic.id)) m.set(r.clinic.id, r.clinic)
-    return [...m.values()]
-  }, [rows])
-
-  const q = filters.q.trim().toLowerCase()
-  const range = ranges[filters.range]
-  const filtered = rows.filter((r) => {
-    const d = dayOf(r.startsAt)
-    if (range.from && (d < range.from || d > range.to)) return false
-    if (filters.clinic !== 'all' && r.clinicId !== filters.clinic) return false
-    if (filters.status !== 'all' && listBadgeStatus(r) !== filters.status) return false
-    if (filters.channels.length && !filters.channels.includes(r.channel)) return false
-    if (q) {
-      const hay = [r.id, pick(r.patient?.name, 'ar'), pick(r.patient?.name, 'en'), r.patient?.fileNo].filter(Boolean).join(' ').toLowerCase()
-      if (!hay.includes(q)) return false
-    }
-    return true
-  })
-  const pageCount = Math.max(1, Math.ceil(filtered.length / PAGE))
-  const current = Math.min(page, pageCount)
-  const shown = filtered.slice((current - 1) * PAGE, current * PAGE)
+  const { rows, total, page, pages, facets } = data
 
   const columns = [
     {
@@ -122,14 +105,16 @@ export function ListView({ rows, serverNow }) {
         </div>
       ),
     },
-    { key: 'doctor', header: tl('cols.doctor'), mobile: 'meta', cell: (r) => <span className="type-body-sm text-foreground">{pick(r.doctor?.name, locale)}</span> },
+    { key: 'doctor', header: tl('cols.doctor'), mobile: 'meta', hideBelow: 'lg', cell: (r) => <span className="type-body-sm text-foreground">{pick(r.doctor?.name, locale)}</span> },
     { key: 'time', header: tl('cols.time'), mobile: 'meta', cell: (r) => <span className="whitespace-nowrap type-body-sm text-foreground">{f.when(r.startsAt)}</span> },
     { key: 'status', header: tl('cols.status'), mobile: 'status', cell: (r) => <StatusBadge row={r} /> },
     {
       key: 'amount',
       header: tl('cols.amount'),
-      align: 'end',
+      // Start-aligned as drawn (18:5994 / EN 33:13108).
+      align: 'start',
       mobile: 'amount',
+      hideBelow: 'lg',
       cell: (r) => <span className="whitespace-nowrap type-label text-foreground tabular-nums">{formatMoney(r.priceHalalas ?? 0, locale)}</span>,
     },
   ]
@@ -154,22 +139,27 @@ export function ListView({ rows, serverNow }) {
   }
 
   const reset = () => {
-    setFilters(DEFAULTS)
-    setPage(1)
+    clearTimeout(timer.current)
+    setDraft(null)
+    go({ q: '', clinic: 'all', range: 'week', status: 'all', channels: LIST_CHANNELS })
   }
 
   return (
-    <>
+    <div className={cn('flex min-w-0 flex-col gap-6 transition-opacity', pending && 'opacity-60')} aria-busy={pending || undefined}>
       <FilterBar
-        search={{ value: filters.q, onChange: (e) => set({ q: e.target.value }), placeholder: tl('search'), shortcut: false }}
+        breakpoint="lg"
+        labels={{ reset: tl('reset') }}
+        activeCount={[filters.clinic !== 'all', filters.range !== 'week', filters.status !== 'all', filters.channels.length !== LIST_CHANNELS.length].filter(Boolean).length}
+        compactChipsOnly
+        search={{ value: draft ?? filters.q, onChange: onSearch, placeholder: tl('search'), shortcut: 'hint' }}
         controls={[
           <FilterSelect
             key="clinic"
             label={tl('clinicLabel')}
             value={filters.clinic}
             onValueChange={(v) => set({ clinic: v })}
-            options={[{ value: 'all', label: tl('clinicAll') }, ...clinics.map((c) => ({ value: c.id, label: pick(c.specialty, locale) || pick(c.name, locale) }))]}
-            className="w-full md:w-[180px]"
+            options={[{ value: 'all', label: tl('clinicAll') }, ...facets.clinics.map((c) => ({ value: c.id, label: pick(c.specialty, locale) || pick(c.name, locale) }))]}
+            className="w-full lg:w-[180px]"
           />,
           <FilterSelect
             key="range"
@@ -177,29 +167,30 @@ export function ListView({ rows, serverNow }) {
             value={filters.range}
             onValueChange={(v) => set({ range: v })}
             options={Object.entries(ranges).map(([value, r]) => ({ value, label: r.label }))}
-            className="w-full md:w-[200px]"
+            className="w-full lg:w-[200px]"
           />,
           <FilterSelect
             key="status"
             label={tl('statusLabel')}
             value={filters.status}
             onValueChange={(v) => set({ status: v })}
-            options={[{ value: 'all', label: tl('statusAll') }, ...STATUSES.map((s) => ({ value: s, label: t(`status.${s}`) }))]}
-            className="w-full md:w-[160px]"
+            options={[{ value: 'all', label: tl('statusAll') }, ...LIST_STATUSES.map((s) => ({ value: s, label: t(`status.${s}`) }))]}
+            className="w-full lg:w-[160px]"
           />,
         ]}
         onReset={reset}
-        results={f.bookings(filtered.length)}
+        results={f.bookings(total)}
         chips={filters.channels.map((c) => ({ key: c, label: t(`channel.${c}`), onRemove: () => set({ channels: filters.channels.filter((x) => x !== c) }) }))}
         onClearAll={() => set({ channels: [] })}
       />
 
       <DataTable
         columns={columns}
-        rows={shown}
+        rows={rows}
         rowHref={(r) => `/bookings/${r.id}`}
         rowLabel={(r) => `${nameOf(r.patient, locale)} · ${r.id}`}
         rowActions={rowActions}
+        actionsHideBelow="lg"
         actionsHeader={tl('cols.actions')}
         caption={tl('caption')}
         empty={
@@ -217,15 +208,15 @@ export function ListView({ rows, serverNow }) {
         }
       />
 
-      {filtered.length > 0 && (
+      {total > 0 && (
         <div className="flex flex-wrap items-center justify-between gap-3">
-          <span className="type-body-sm text-muted-foreground">{tl('showing', { shown: String(shown.length), total: f.bookings(filtered.length) })}</span>
-          <Pager page={current} pageCount={pageCount} onPageChange={setPage} />
+          <span className="type-body-sm text-muted-foreground">{tl('showing', { shown: String(rows.length), total: f.bookings(total) })}</span>
+          <Pager page={page} pageCount={pages} onPageChange={(p) => go({ page: p })} />
         </div>
       )}
 
       <RescheduleDialog booking={dialog?.kind === 'reschedule' ? dialog.booking : null} serverNow={serverNow} onOpenChange={(o) => !o && setDialog(null)} />
       <CancelDialog booking={dialog?.kind === 'cancel' ? dialog.booking : null} onOpenChange={(o) => !o && setDialog(null)} />
-    </>
+    </div>
   )
 }

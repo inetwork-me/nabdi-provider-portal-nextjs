@@ -2,8 +2,9 @@
 
 // New requests tab body (17:5975 / EN 33:11390; WAVE2_MAP §2.1, §5.1, §7.1): SLA Alert, 4 StatCards, request cards
 // (2 per row from lg, 1 below; least time left first). Accept → toast success, card gone, sidebar badge −1 (refresh).
-// Decline → dialog. Countdowns tick from the server's demo now (useDemoNow); a request whose window runs out leaves
-// the tab (the server expires it lazily on the next read). 0 requests → the drawn Empty state (KPIs + alert hidden).
+// Decline → dialog. Countdowns tick from the server's demo now (useDemoNow); a request whose window runs out on screen
+// stays as an expired card (replies disabled) so the tab keeps agreeing with the sidebar badge and the KPIs, which
+// count from the server; the server expires it lazily on the next read (review nit 5). 0 requests → the drawn Empty state (KPIs + alert hidden).
 import * as React from 'react'
 import { useTranslations } from 'next-intl'
 import { useDemoNow } from '@/hooks/use-demo-now'
@@ -26,7 +27,8 @@ export function RequestsView({ requests, stats, serverNow }) {
   const [declining, setDeclining] = React.useState(null)
 
   const secondsLeft = (r) => Math.max(0, Math.ceil((Date.parse(r.deadline) - now.getTime()) / 1000))
-  const visible = requests.filter((r) => !gone.has(r.id) && secondsLeft(r) > 0)
+  const visible = requests.filter((r) => !gone.has(r.id))
+  const live = visible.filter((r) => secondsLeft(r) > 0)
   const hide = (id) => setGone((s) => new Set(s).add(id))
 
   const accept = async (r) => {
@@ -36,9 +38,10 @@ export function RequestsView({ requests, stats, serverNow }) {
     if (res) hide(r.id)
   }
 
-  if (!visible.length) return <ModuleEmpty moduleKey="bookings" />
+  // Empty state: the body reads on one line, as drawn.
+  if (!visible.length) return <ModuleEmpty moduleKey="bookings" className="max-w-[560px]" />
 
-  const next = visible.reduce((m, r) => Math.min(m, secondsLeft(r)), Infinity)
+  const next = live.length ? live.reduce((m, r) => Math.min(m, secondsLeft(r)), Infinity) : 0
   const lessBy = stats.declinedFewerThanLastWeek
   return (
     <>
@@ -84,6 +87,7 @@ export function RequestsView({ requests, stats, serverNow }) {
             serverNow={serverNow}
             now={now}
             pending={pendingId === r.id}
+            expired={secondsLeft(r) <= 0}
             onAccept={() => accept(r)}
             onDecline={() => setDeclining(r)}
           />

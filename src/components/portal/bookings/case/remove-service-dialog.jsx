@@ -5,6 +5,7 @@
 import { useLocale, useTranslations } from 'next-intl'
 import { pick } from '@/lib/format'
 import { formatMoney } from '@/lib/money'
+import { inSentence } from './case-format'
 import {
   AlertDialog,
   AlertDialogAction,
@@ -22,9 +23,9 @@ export function RemoveServiceDialog({ line, subtotal = 0, onOpenChange, onConfir
   const locale = useLocale()
   return (
     <AlertDialog open={Boolean(line)} onOpenChange={onOpenChange}>
-      <AlertDialogContent tone="destructive">
+      <AlertDialogContent size="md" tone="destructive">
         <AlertDialogHeader>
-          <AlertDialogTitle>{line ? t('title', { name: pick(line.name, locale) }) : ''}</AlertDialogTitle>
+          <AlertDialogTitle>{line ? t('title', { name: inSentence(pick(line.name, locale), locale) }) : ''}</AlertDialogTitle>
           <AlertDialogDescription>{t('body', { amount: formatMoney(subtotal, locale) })}</AlertDialogDescription>
         </AlertDialogHeader>
         <AlertDialogFooter>

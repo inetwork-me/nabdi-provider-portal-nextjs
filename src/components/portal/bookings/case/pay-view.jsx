@@ -43,14 +43,17 @@ export function PayView({ data, serverNow, receivers = [], userId }) {
   const [cashOpen, setCashOpen] = React.useState(false)
   const handled = React.useRef(false)
 
-  // No live code yet (or the plan changed since): issue one. Once per mount.
+  // No live code yet (or the plan changed since): issue one. Once per mount. A code voided later (the plan was edited
+  // in another tab, review B2) is not silently replaced: the page shows «رمز جديد» so staff know the amount changed.
   const needsCode = c.status !== 'paid' && (!p || p.status !== 'pending' || !p.code || p.amountHalalas !== gross)
-  const issued = React.useRef(false)
+  // Only what the page opened with: a later void (seen by the 5 s poll) waits for «رمز جديد».
+  const autoIssue = React.useRef(needsCode)
+  const [issuing, setIssuing] = React.useState(needsCode)
   React.useEffect(() => {
-    if (!needsCode || issued.current) return
-    issued.current = true
-    run('pay-code-new', { caseId: c.id }, { silent: false })
-  }, [needsCode, run, c.id])
+    if (!autoIssue.current) return
+    autoIssue.current = false
+    run('pay-code-new', { caseId: c.id }, { silent: false }).finally(() => setIssuing(false))
+  }, [run, c.id])
 
   // «دفع المريض» (patient paid through the QR / app): detected by polling, or right after the dev simulation.
   const paidToast = React.useCallback(
@@ -107,16 +110,35 @@ export function PayView({ data, serverNow, receivers = [], userId }) {
     }
   }
 
-  const live = p && p.status === 'pending' && p.code
+  const live = p && p.status === 'pending' && p.code && p.amountHalalas === gross
   return (
     <PageStack>
       {top && <PageCrumbs items={top.crumbs} />}
       <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_420px] lg:items-start">
         {live ? (
-          <CodeCard key={p.code.token} payment={p} serverNow={serverNow} serverExpired={data.expired} onNewCode={newCode} />
-        ) : (
+          <CodeCard
+            key={p.code.token}
+            payment={p}
+            serverNow={serverNow}
+            serverExpired={data.expired}
+            onNewCode={newCode}
+            labels={{ waiting: t('pay.waiting'), expiredNote: t('pay.expiredNote') }}
+          />
+        ) : issuing || pending || c.status === 'paid' ? (
           <Card className="min-h-[560px] items-center justify-center" aria-busy="true">
             <Icon name="scan" size={48} className="text-muted-foreground" />
+          </Card>
+        ) : (
+          <Card className="min-h-[560px] items-center justify-center gap-4 text-center" data-pay-state="void">
+            <Icon name="scan" size={48} className="text-muted-foreground" />
+            <div className="flex max-w-sm flex-col gap-1">
+              <h2 className="type-title text-foreground">{t('pay.voided.title')}</h2>
+              <p className="type-body-sm text-muted-foreground">{t('pay.voided.body')}</p>
+            </div>
+            <Button onClick={newCode} loading={pending}>
+              <Icon name="refresh-2" />
+              {t('pay.voided.newCode')}
+            </Button>
           </Card>
         )}
 
@@ -154,7 +176,7 @@ export function PayView({ data, serverNow, receivers = [], userId }) {
             </Button>
           </Card>
 
-          <Button variant="outline" className="self-end lg:w-full" asChild>
+          <Button variant="outline" className="self-start lg:w-full" asChild>
             <Link href={caseHref}>
               <Icon name="arrow-left-2" />
               {t('pay.back')}
@@ -194,7 +216,7 @@ export function PayView({ data, serverNow, receivers = [], userId }) {
 }
 
 /** Keyed by the code token: a new code remounts it, so the demo clock restarts from the server's now. */
-function CodeCard({ payment, serverNow, serverExpired, onNewCode }) {
+function CodeCard({ payment, serverNow, serverExpired, onNewCode, labels }) {
   const now = useDemoNow(serverNow)
   const expiresAt = paymentCodeExpiry(payment.code.issuedAt)
   const expired = serverExpired || now.getTime() >= expiresAt
@@ -208,6 +230,7 @@ function CodeCard({ payment, serverNow, serverExpired, onNewCode }) {
       expired={expired}
       onNewCode={onNewCode}
       onPrint={() => window.print()}
+      labels={labels}
     />
   )
 }

@@ -64,7 +64,7 @@ export function CheckInDialog({ open, onOpenChange, booking, lookup }) {
 
   return (
     <ResponsiveDialog open={open} onOpenChange={onOpenChange}>
-      <ResponsiveDialogContent>
+      <ResponsiveDialogContent size="xs">
         <ResponsiveDialogHeader>
           <ResponsiveDialogTitle>{t('title')}</ResponsiveDialogTitle>
           <ResponsiveDialogDescription>{t('description')}</ResponsiveDialogDescription>

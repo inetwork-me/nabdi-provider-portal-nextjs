@@ -23,7 +23,7 @@ const controlVariants = cva(
   {
     variants: {
       size: {
-        default: 'h-9 gap-2 rounded-md px-3 type-body-sm max-md:h-11',
+        default: 'h-9 gap-2 rounded-md px-3 type-body-sm max-lg:h-11',
         lg: 'h-11 gap-2 rounded-md px-3 type-body',
         xl: "h-12 gap-2 rounded-lg px-4 type-body [&_svg:not([class*='size-'])]:size-5",
       },

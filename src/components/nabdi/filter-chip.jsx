@@ -28,7 +28,7 @@ export function FilterChip({ selected = false, onSelectedChange, onRemove, remov
           aria-label={removeLabel}
           className={cn(
             'relative -my-1 inline-flex size-6 items-center justify-center rounded-full hover:bg-primary/10',
-            'max-md:after:absolute max-md:after:-inset-2.5',
+            'max-lg:after:absolute max-lg:after:-inset-2.5',
             focus,
           )}
         >
@@ -44,7 +44,7 @@ export function FilterChip({ selected = false, onSelectedChange, onRemove, remov
       data-selected={selected}
       aria-pressed={selected}
       onClick={() => onSelectedChange?.(!selected)}
-      className={cn(base, selected ? on : cn(off, 'hover:bg-accent'), focus, 'relative max-md:after:absolute max-md:after:inset-x-0 max-md:after:-inset-y-1', className)}
+      className={cn(base, selected ? on : cn(off, 'hover:bg-accent'), focus, 'relative max-lg:after:absolute max-lg:after:inset-x-0 max-lg:after:-inset-y-1', className)}
       {...props}
     >
       {selected && <Icon name="nabdi-check" size={14} />}

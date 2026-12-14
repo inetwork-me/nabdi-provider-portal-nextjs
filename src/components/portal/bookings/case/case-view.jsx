@@ -74,6 +74,7 @@ function CaseBody({ c, services, receivers = [], role }) {
   const [notes, setNotes] = React.useState(() => ({ complaint: pick(c.notes?.complaint, locale), diagnosis: pick(c.notes?.diagnosis, locale) }))
   const [lines, setLines] = React.useState(() => c.lines.map(toLocal))
   const mask = c.patient?.channels ?? {}
+  const sex = c.patient?.sex === 'f' ? 'f' : c.patient?.sex === 'm' ? 'm' : 'other'
   const [channels, setChannels] = React.useState(() => [...checkedChannels(c.channels), ...(c.channels?.print ? ['print'] : [])])
   const [addOpen, setAddOpen] = React.useState(false)
   const [removing, setRemoving] = React.useState(null)
@@ -130,7 +131,7 @@ function CaseBody({ c, services, receivers = [], role }) {
     if (!saved) return
     const res = await run('case-send', { id: c.id }, {
       success: c.version > 1
-        ? [t('toasts.case.versionSent'), t('toasts.case.versionSentBody', { version: c.version })]
+        ? [t('toasts.case.versionSent'), t('toasts.case.versionSentBody', { version: c.version, sex })]
         : [t('toasts.case.planSent'), t('toasts.case.planSentBody')],
     })
     if (res) {
@@ -241,7 +242,7 @@ function CaseBody({ c, services, receivers = [], role }) {
     <Card className="h-full gap-4">
       <h2 className="type-title text-foreground">{t('case.patient.title')}</h2>
       <div className="flex items-center gap-3">
-        <Avatar size="lg" initials={pick(c.patient?.initials, locale)} />
+        <Avatar initials={pick(c.patient?.initials, locale)} />
         <div className="flex min-w-0 flex-col gap-0.5">
           <span className="type-label text-foreground">{patientName}</span>
           <span className="type-caption text-muted-foreground">
@@ -256,13 +257,13 @@ function CaseBody({ c, services, receivers = [], role }) {
     </Card>
   )
 
-  const phone = (k) => (mask[k] ? { detail: t('case.send.hasPhone') } : { disabledReason: t('case.send.noPhone') })
+  const phone = (k) => (mask[k] ? { detail: t('case.send.hasPhone', { sex }) } : { disabledReason: t('case.send.noPhone', { sex }) })
   const sendRows = [
-    { key: 'app', ...(mask.app ? { detail: t('case.send.app') } : { disabledReason: t('case.send.noApp') }) },
+    { key: 'app', ...(mask.app ? { detail: t('case.send.app', { sex }) } : { disabledReason: t('case.send.noApp', { sex }) }) },
     { key: 'sms', ...phone('sms') },
     { key: 'whatsapp', ...phone('whatsapp') },
-    { key: 'email', ...(mask.email ? { detail: t('case.send.hasEmail') } : { disabledReason: t('case.send.noEmail') }) },
-    { key: 'print', detail: t('case.send.print') },
+    { key: 'email', ...(mask.email ? { detail: t('case.send.hasEmail', { sex }) } : { disabledReason: t('case.send.noEmail', { sex }) }) },
+    { key: 'print', detail: t('case.send.print', { sex }) },
   ].map((r) => (editable || r.disabledReason ? r : { ...r, disabledReason: r.detail }))
 
   const sendCard = (
@@ -396,6 +397,7 @@ function CaseBody({ c, services, receivers = [], role }) {
         open={sendOpen}
         onOpenChange={setSendOpen}
         name={firstName(patientName)}
+        sex={sex}
         totals={totals}
         channels={sendKeys}
         onConfirm={sendPlan}

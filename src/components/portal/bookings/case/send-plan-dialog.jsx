@@ -18,7 +18,8 @@ import {
 } from '@/components/nabdi/responsive-dialog'
 import { joinChannels } from './case-format'
 
-export function SendPlanDialog({ open, onOpenChange, name, totals, channels = [], onConfirm, pending }) {
+/** sex: 'f' | 'm' | 'other' — the body is gendered by the patient (AR «توافق/يوافق», EN she/he/they). */
+export function SendPlanDialog({ open, onOpenChange, name, sex = 'other', totals, channels = [], onConfirm, pending }) {
   const t = useTranslations('bookings.dialogs.sendPlan')
   const locale = useLocale()
   return (
@@ -26,7 +27,7 @@ export function SendPlanDialog({ open, onOpenChange, name, totals, channels = []
       <ResponsiveDialogContent size="sm">
         <ResponsiveDialogHeader>
           <ResponsiveDialogTitle>{t('title', { name })}</ResponsiveDialogTitle>
-          <ResponsiveDialogDescription>{t('body')}</ResponsiveDialogDescription>
+          <ResponsiveDialogDescription>{t('body', { sex })}</ResponsiveDialogDescription>
         </ResponsiveDialogHeader>
         <ResponsiveDialogBody>
           <dl className="flex flex-col gap-3">

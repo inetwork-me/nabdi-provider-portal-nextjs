@@ -50,8 +50,8 @@ function TabsList({ className, variant = 'segmented', size = 'default', ...props
 
 const triggerBase =
   'group/trigger relative inline-flex shrink-0 items-center justify-center gap-1.5 whitespace-nowrap outline-none transition-[color,background-color,border-color,box-shadow] focus-visible:ring-[3px] focus-visible:ring-ring/50 disabled:pointer-events-none disabled:opacity-50 disabled:text-muted-foreground ' +
-  // 44px touch target below md without changing the drawn size
-  'max-md:after:absolute max-md:after:inset-x-0 max-md:after:top-1/2 max-md:after:h-11 max-md:after:-translate-y-1/2'
+  // 44px touch target below lg (the 768 frame too, brief §7.9) without changing the drawn size
+  'max-lg:after:absolute max-lg:after:inset-x-0 max-lg:after:top-1/2 max-lg:after:h-11 max-lg:after:-translate-y-1/2'
 
 const ACTIVE_GLASS = 'data-[state=active]:border-white/90 data-[state=active]:bg-white/92 data-[state=active]:text-primary data-[state=active]:shadow-sm'
 const ACTIVE_PILL = 'data-[state=active]:border-primary data-[state=active]:bg-primary data-[state=active]:text-primary-foreground'

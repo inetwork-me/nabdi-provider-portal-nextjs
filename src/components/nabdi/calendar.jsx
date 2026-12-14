@@ -56,7 +56,9 @@ function firstOf(calendar, year, month) {
 /** "Jumada II 1448 AH" / «جمادى الآخرة 1448هـ» · "December 2026" / «ديسمبر 2026». */
 function monthTitle(calendar, { year, month }, locale) {
   const t = T[locale] ?? T.en
-  return calendar === 'hijri' ? `${hijriMonthName(month, locale)} ${year}${t.ah}` : `${gregorianMonthName(month, locale)} ${year}`
+  // Gregorian inside Arabic keeps Latin months (lead decision): «Dec 2026», isolated LTR.
+  if (calendar !== 'hijri') return locale === 'ar' ? `\u2066${gregorianMonthName(month, 'en', 'short')} ${year}\u2069` : `${gregorianMonthName(month, locale)} ${year}`
+  return `${hijriMonthName(month, locale)} ${year}${t.ah}`
 }
 
 /** The other calendar's month range for the visible month: "Nov – Dec 2026" / «جمادى الآخرة – رجب 1448هـ». */
@@ -68,13 +70,14 @@ function otherRange(calendar, weeks, locale) {
   if (calendar === 'hijri') {
     const da = parseISO(a)
     const db = parseISO(b)
-    const style = locale === 'ar' ? 'long' : 'short'
-    const ma = gregorianMonthName(da.getUTCMonth() + 1, locale, style)
-    const mb = gregorianMonthName(db.getUTCMonth() + 1, locale, style)
+    // Latin months in both languages (lead decision: «Nov – Dec 2026» inside Arabic too).
+    const ma = gregorianMonthName(da.getUTCMonth() + 1, 'en', 'short')
+    const mb = gregorianMonthName(db.getUTCMonth() + 1, 'en', 'short')
     const ya = da.getUTCFullYear()
     const yb = db.getUTCFullYear()
-    if (ma === mb && ya === yb) return `${ma} ${ya}`
-    return ya === yb ? `${ma} – ${mb} ${yb}` : `${ma} ${ya} – ${mb} ${yb}`
+    const iso = (x) => (locale === 'ar' ? `\u2066${x}\u2069` : x)
+    if (ma === mb && ya === yb) return iso(`${ma} ${ya}`)
+    return iso(ya === yb ? `${ma} – ${mb} ${yb}` : `${ma} ${ya} – ${mb} ${yb}`)
   }
   const ha = toHijri(a)
   const hb = toHijri(b)

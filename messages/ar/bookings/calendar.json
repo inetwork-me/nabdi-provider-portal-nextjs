@@ -8,6 +8,7 @@
     "title": {
       "day": "{hijri} · {gregorian}",
       "week": "من {from} إلى {to} · {gFrom} إلى {gTo}",
+      "weekCompact": "من {from} إلى {to}",
       "month": "{hijri} · {gFrom} إلى {gTo}"
     },
     "loading": "نجيب التقويم…",
@@ -82,6 +83,10 @@
       "next": "كمّل",
       "toConfirm": "كمّل للتأكيد",
       "confirm": "أكّد الحجز"
+    },
+    "noAccess": {
+      "title": "ما تقدر تسوي حجز جديد",
+      "body": "حسابك ما عنده صلاحية الحجز. الحجز يسويه الاستقبال أو مدير النظام."
     }
   },
   "toasts": {

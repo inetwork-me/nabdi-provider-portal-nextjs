@@ -4,6 +4,8 @@
 // actions-only row («سجّل حضوره» primary · «غيّر الموعد» outline) wired to this page's dialogs.
 // Status row (status badge · channel badge · id LTR), then main column (Booking details KV grid + patient note + card
 // actions; Booking activity timeline) and a 380 side column (Patient · Payment · Send to patient).
+// Below lg (768 frame 27:9586) one column: Details → Patient + Payment side by side → Send → Activity (the two column
+// wrappers become `contents` and the cards take an `order`).
 // Privacy: only `phoneMasked` is shown, never an e-mail address (brief §7.10).
 import * as React from 'react'
 import { useTranslations } from 'next-intl'
@@ -57,6 +59,8 @@ export function BookingDetailView({ booking: b, users, serverNow }) {
   const top = useRouteTop()
   const canCheckIn = useAllowed('check-in')
   const canChange = useAllowed('reschedule-cancel')
+  // «أرسل التفاصيل» runs `send-details`, which the server checks on the `new-booking` flow (doctor / accountant: 403).
+  const canSend = useAllowed('new-booking')
   const { run } = useBookingAction()
   const tt = useTranslations('bookings.toasts.bookings')
   const [dialog, setDialog] = React.useState(null) // 'checkIn' | 'reschedule' | 'cancel'
@@ -171,9 +175,9 @@ export function BookingDetailView({ booking: b, users, serverNow }) {
         </span>
       </div>
 
-      <div className="grid items-start gap-4 lg:grid-cols-[minmax(0,1fr)_380px]">
-        <div className="flex min-w-0 flex-col gap-4">
-          <Card className="gap-5">
+      <div className="flex flex-col gap-4 lg:grid lg:grid-cols-[minmax(0,1fr)_380px] lg:items-start">
+        <div className="contents lg:flex lg:min-w-0 lg:flex-col lg:gap-4">
+          <Card className="order-1 gap-5 lg:order-none">
             <SectionTitle>{td('details.title')}</SectionTitle>
             <KeyValueGrid items={items} />
             <Separator />
@@ -183,7 +187,7 @@ export function BookingDetailView({ booking: b, users, serverNow }) {
                 <p className="type-body-sm text-foreground">{note}</p>
               </div>
             )}
-            <div className="flex flex-wrap items-center justify-end gap-2">
+            <div className="flex flex-wrap items-center justify-start gap-2">
               {open && (
                 <GatedButton flow="reschedule-cancel" variant="outline" size="sm" onClick={() => setDialog('cancel')}>
                   <Icon name="close-circle" size={16} />
@@ -197,72 +201,75 @@ export function BookingDetailView({ booking: b, users, serverNow }) {
             </div>
           </Card>
 
-          <Card className="gap-5">
+          <Card className="order-4 gap-5 lg:order-none">
             <SectionTitle>{td('activity.title')}</SectionTitle>
             <VisitTimeline steps={steps} connector label={td('activity.title')} />
           </Card>
         </div>
 
-        <div className="flex min-w-0 flex-col gap-4">
-          <Card className="gap-4">
-            <SectionTitle>{td('patient.title')}</SectionTitle>
-            <div className="flex items-center gap-3">
-              <Avatar initials={initialsOf(p, locale)} />
-              <div className="flex min-w-0 flex-col">
-                <span className="truncate type-label text-foreground">{nameOf(p, locale)}</span>
-                <span className="truncate type-caption text-muted-foreground">
-                  {td('patient.meta', { age: f.years(p?.age ?? 0), sex: td(sexOf(p) === 'f' ? 'patient.female' : 'patient.male'), file: p?.fileNo ?? '' })}
-                </span>
-              </div>
-            </div>
-            {p?.phoneMasked && (ch.sms || ch.whatsapp) && (
-              <IconLine icon="call">
-                <span className="sr-only">{td('patient.phone')}: </span>
-                <bdi dir="ltr">{p.phoneMasked}</bdi>
-              </IconLine>
-            )}
-            <IconLine icon="sms">{ch.email ? td('patient.hasEmail') : td('patient.noEmail')}</IconLine>
-            <IconLine icon="clock">
-              {[td('patient.visits', { n: p?.visits?.count ?? 0, m: String(p?.visits?.count ?? 0) }), p?.visits?.lastHijri ? td('patient.lastVisit', { date: hijriFromParts(p.visits.lastHijri, locale) }) : null]
-                .filter(Boolean)
-                .join(' · ')}
-            </IconLine>
-            <SimpleTooltip label={td('patient.openFileSoon')}>
-              <span tabIndex={0} role="button" aria-disabled="true" aria-label={`${td('patient.openFile')}. ${td('patient.openFileSoon')}`} className="flex rounded-md outline-none focus-visible:ring-2 focus-visible:ring-ring">
-                <Button variant="outline" size="sm" disabled tabIndex={-1} aria-hidden="true" className="w-full">
-                  {td('patient.openFile')}
-                </Button>
-              </span>
-            </SimpleTooltip>
-          </Card>
-
-          <Card className="gap-4">
-            <div className="flex items-center justify-between gap-3">
-              <SectionTitle>{td('payment.title')}</SectionTitle>
-              <Badge variant={b.payment === 'clinic' ? 'warning' : 'success'} tone="soft">
-                {td(b.payment === 'clinic' ? 'payment.clinic' : 'payment.online')}
-              </Badge>
-            </div>
-            <dl className="flex flex-col gap-3">
-              <div className="flex items-center justify-between gap-3 type-body-sm">
-                <dt className="text-muted-foreground">{td('payment.price')}</dt>
-                <dd className="text-foreground tabular-nums">{formatMoney(price, locale)}</dd>
-              </div>
-              {ins && (
-                <div className="flex items-center justify-between gap-3 type-body-sm">
-                  <dt className="text-muted-foreground">{td('payment.insurance', { name: pick(ins.name, locale), pct: `${ins.coverPct}%` })}</dt>
-                  <dd className="text-foreground tabular-nums">{formatMoney(-covered, locale)}</dd>
+        <div className="contents lg:flex lg:min-w-0 lg:flex-col lg:gap-4">
+          <div className="order-2 grid gap-4 md:grid-cols-2 lg:order-none lg:grid-cols-1">
+            <Card className="gap-4">
+              <SectionTitle>{td('patient.title')}</SectionTitle>
+              <div className="flex items-center gap-3">
+                <Avatar initials={initialsOf(p, locale)} />
+                <div className="flex min-w-0 flex-col">
+                  <span className="truncate type-label text-foreground">{nameOf(p, locale)}</span>
+                  <span className="truncate type-caption text-muted-foreground">
+                    {td('patient.meta', { age: f.years(p?.age ?? 0), sex: td(sexOf(p) === 'f' ? 'patient.female' : 'patient.male'), file: p?.fileNo ?? '' })}
+                  </span>
                 </div>
-              )}
-              <Separator />
-              <div className="flex items-center justify-between gap-3">
-                <dt className="type-label text-foreground">{td('payment.patientPays')}</dt>
-                <dd className="type-title text-foreground tabular-nums">{formatMoney(patientPays, locale)}</dd>
               </div>
-            </dl>
-          </Card>
+              {p?.phoneMasked && (ch.sms || ch.whatsapp) && (
+                <IconLine icon="call">
+                  <span className="sr-only">{td('patient.phone')}: </span>
+                  <bdi dir="ltr">{p.phoneMasked}</bdi>
+                </IconLine>
+              )}
+              <IconLine icon="sms">{ch.email ? td('patient.hasEmail') : td('patient.noEmail')}</IconLine>
+              <IconLine icon="clock">
+                {[td('patient.visits', { n: p?.visits?.count ?? 0, m: String(p?.visits?.count ?? 0) }), p?.visits?.lastHijri ? td('patient.lastVisit', { date: hijriFromParts(p.visits.lastHijri, locale) }) : null]
+                  .filter(Boolean)
+                  .join(' · ')}
+              </IconLine>
+              <SimpleTooltip label={td('patient.openFileSoon')}>
+                <span tabIndex={0} role="button" aria-disabled="true" aria-label={`${td('patient.openFile')}. ${td('patient.openFileSoon')}`} className="flex rounded-md outline-none focus-visible:ring-2 focus-visible:ring-ring">
+                  <Button variant="outline" size="sm" disabled tabIndex={-1} aria-hidden="true" className="w-full">
+                    {td('patient.openFile')}
+                  </Button>
+                </span>
+              </SimpleTooltip>
+            </Card>
+
+            <Card className="gap-4">
+              <div className="flex items-center justify-between gap-3">
+                <SectionTitle>{td('payment.title')}</SectionTitle>
+                <Badge variant={b.payment === 'clinic' ? 'warning' : 'success'} tone="soft">
+                  {td(b.payment === 'clinic' ? 'payment.clinic' : 'payment.online')}
+                </Badge>
+              </div>
+              <dl className="flex flex-col gap-3">
+                <div className="flex items-center justify-between gap-3 type-body-sm">
+                  <dt className="text-muted-foreground">{td('payment.price')}</dt>
+                  <dd className="text-foreground tabular-nums">{formatMoney(price, locale)}</dd>
+                </div>
+                {ins && (
+                  <div className="flex items-center justify-between gap-3 type-body-sm">
+                    <dt className="text-muted-foreground">{td('payment.insurance', { name: pick(ins.name, locale), pct: `${ins.coverPct}%` })}</dt>
+                    <dd className="text-foreground tabular-nums">{formatMoney(-covered, locale)}</dd>
+                  </div>
+                )}
+                <Separator />
+                <div className="flex items-center justify-between gap-3">
+                  <dt className="type-label text-foreground">{td('payment.patientPays')}</dt>
+                  <dd className="type-title text-foreground tabular-nums">{formatMoney(patientPays, locale)}</dd>
+                </div>
+              </dl>
+            </Card>
+          </div>
 
           <SendToPatient
+            className="order-3 lg:order-none"
             title={td('send.title')}
             description={td('send.sub')}
             channels={sendChannels}
@@ -271,6 +278,7 @@ export function BookingDetailView({ booking: b, users, serverNow }) {
             layout="split"
             printAs="button"
             onSend={sendDetails}
+            sendDisabledReason={canSend ? undefined : forbidden}
             onPrint={() => window.print()}
           />
         </div>

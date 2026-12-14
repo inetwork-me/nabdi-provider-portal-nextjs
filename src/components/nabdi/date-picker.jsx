@@ -3,7 +3,7 @@
 import { useState } from 'react'
 import { useLocale } from 'next-intl'
 import { cn } from '@/lib/utils'
-import { formatReadout } from '@/lib/dates'
+import { formatGregorian, formatHijri } from '@/lib/dates'
 import { useIsDesktop } from '@/hooks/use-media-query'
 import { Button } from '@/components/ui/button'
 import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover'
@@ -19,6 +19,12 @@ import {
 } from '@/components/ui/drawer'
 import { Calendar, todayISO } from '@/components/nabdi/calendar'
 import { CalendarSwitch, useCalendarPreference } from '@/components/nabdi/calendar-switch'
+
+/** «الأحد 4 رجب 1448هـ · 13 Dec 2026» (isolated LTR) — Hijri first, Gregorian with Latin months in Arabic (lead decision). */
+function formatReadout(iso, locale) {
+  if (locale !== 'ar') return `${formatHijri(iso, locale, { weekday: true })} AH · ${formatGregorian(iso, locale)}`
+  return `${formatHijri(iso, locale, { weekday: true })}هـ · \u2066${formatGregorian(iso, 'en', { month: 'short' })}\u2069`
+}
 
 const T = {
   ar: { title: 'اختر التاريخ', today: 'اليوم', confirm: 'أكّد التاريخ', cancel: 'تراجع' },

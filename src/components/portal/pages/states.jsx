@@ -36,7 +36,8 @@ export function PagePlaceholder({ icon, title }) {
 }
 
 /** The designed Empty state of a module (§3). */
-export function ModuleEmpty({ moduleKey }) {
+/** className: on the Empty block (e.g. a wider body so the drawn one-line description fits). */
+export function ModuleEmpty({ moduleKey, className }) {
   const mod = MODULES[moduleKey]
   const t = useTranslations(mod.ns)
   const tc = useTranslations('common')
@@ -66,7 +67,7 @@ export function ModuleEmpty({ moduleKey }) {
   }
   return (
     <StateCard>
-      <Empty icon={spec.icon} title={t('empty.title')} description={t('empty.body')} action={action} />
+      <Empty icon={spec.icon} title={t('empty.title')} description={t('empty.body')} action={action} className={className} />
     </StateCard>
   )
 }

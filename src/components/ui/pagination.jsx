@@ -20,7 +20,7 @@ function PaginationItem(props) {
 }
 
 const cellCls =
-  'inline-flex size-9 items-center justify-center rounded-md border border-transparent type-label-sm tabular-nums text-foreground outline-none transition-colors hover:bg-accent hover:text-accent-foreground focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50 max-md:size-11 ' +
+  'inline-flex size-9 items-center justify-center rounded-md border border-transparent type-label-sm tabular-nums text-foreground outline-none transition-colors hover:bg-accent hover:text-accent-foreground focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50 max-lg:size-11 ' +
   'aria-[current=page]:border-primary aria-[current=page]:bg-primary-soft aria-[current=page]:text-primary'
 
 /** A page number. Renders <a> when href is given, else <button>. */
@@ -45,7 +45,7 @@ function PrevNext({ dir, label, href, as, disabled, className, ...props }) {
   if (href && !disabled) {
     const Comp = as ?? 'a'
     return (
-      <Button variant="outline" size="sm" asChild className={cn('max-md:h-11', className)}>
+      <Button variant="outline" size="sm" asChild className={cn('max-lg:h-11', className)}>
         <Comp href={href} rel={dir} {...props}>
           {inner}
         </Comp>
@@ -53,7 +53,7 @@ function PrevNext({ dir, label, href, as, disabled, className, ...props }) {
     )
   }
   return (
-    <Button variant="outline" size="sm" disabled={disabled} className={cn('max-md:h-11', className)} {...props}>
+    <Button variant="outline" size="sm" disabled={disabled} className={cn('max-lg:h-11', className)} {...props}>
       {inner}
     </Button>
   )

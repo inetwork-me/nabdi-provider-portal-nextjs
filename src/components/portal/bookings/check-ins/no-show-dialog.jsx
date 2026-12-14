@@ -37,7 +37,7 @@ export function NoShowDialog({ booking, lateMin = 0, onOpenChange }) {
 
   return (
     <AlertDialog open={Boolean(booking)} onOpenChange={onOpenChange}>
-      <AlertDialogContent>
+      <AlertDialogContent size="md">
         <AlertDialogHeader>
           <AlertDialogTitle>{t('title', { name: nameOf(b?.patient, locale) })}</AlertDialogTitle>
           <AlertDialogDescription>{t('description', { sex, time: f.minutes(lateMin) })}</AlertDialogDescription>

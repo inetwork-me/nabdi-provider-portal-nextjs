@@ -73,7 +73,7 @@ function useRoving(rtl) {
   }
 }
 
-function SlotGroup({ id, icon, label, slots, value, onChange, locale, rtl }) {
+function SlotGroup({ id, icon, label, slots, value, onChange, locale, rtl, strikeBooked, slotColumns }) {
   const onKeyDown = useRoving(rtl)
   // One tab stop per group: the selected slot, else the first free one.
   const tabStop = slots.some((s) => s.time === value) ? value : (slots.find((s) => !s.booked) ?? slots[0])?.time
@@ -83,16 +83,18 @@ function SlotGroup({ id, icon, label, slots, value, onChange, locale, rtl }) {
         <Icon name={icon} size={16} />
         <span>{label}</span>
       </div>
-      <div role="radiogroup" aria-labelledby={id} onKeyDown={onKeyDown} className="flex flex-wrap gap-2 max-md:grid max-md:grid-cols-3">
+      <div role="radiogroup" aria-labelledby={id} onKeyDown={onKeyDown} className={cn('flex flex-wrap gap-2 max-md:grid max-md:grid-cols-3', slotColumns === 4 && 'md:grid md:grid-cols-4')}>
         {slots.map((s) => (
           <TimeSlot
             key={s.time}
             label={formatSlotTime(s.time, locale)}
             booked={s.booked}
+            past={Boolean(s.past)}
+            strike={strikeBooked}
             selected={value === s.time}
             onSelect={() => onChange?.(s.time)}
             tabIndex={tabStop === s.time ? 0 : -1}
-            className="max-md:w-full"
+            className={cn('max-md:w-full', slotColumns && 'md:w-full')}
           />
         ))}
       </div>
@@ -111,6 +113,8 @@ function SlotGroup({ id, icon, label, slots, value, onChange, locale, rtl }) {
  * Props: start (ISO first day shown), minDate (ISO, optional), date / onDateChange (ISO), time / onTimeChange ("16:30"),
  * showContinue=false hides Continue when a dialog footer owns the action (Reschedule 31:10635).
  * getSlots(iso) → { morning: [{ time, booked }], evening: [...] }, isDayDisabled(iso), onContinue({ date, time }),
+ * strikeBooked (default true; false = booked slots only muted, as the Bookings frames draw), slotColumns (4 = a fixed
+ *   4-column slot grid from md, Reschedule 31:10635). Slots may carry `past` (announced as past, not booked).
  * onMoreDates (optional: shows a "More dates" link that opens the shared Date Picker — not drawn in Figma), title.
  */
 export function TimeSlotPicker({
@@ -126,6 +130,8 @@ export function TimeSlotPicker({
   showContinue = true,
   onMoreDates,
   title,
+  strikeBooked = true,
+  slotColumns,
   className,
   ...props
 }) {
@@ -210,10 +216,10 @@ export function TimeSlotPicker({
       )}
 
       {slots.morning?.length > 0 && (
-        <SlotGroup id={`${uid}-am`} icon="sun-1" label={t.morning} slots={slots.morning} value={time} onChange={onTimeChange} locale={locale} rtl={rtl} />
+        <SlotGroup id={`${uid}-am`} icon="sun-1" label={t.morning} slots={slots.morning} value={time} onChange={onTimeChange} locale={locale} rtl={rtl} strikeBooked={strikeBooked} slotColumns={slotColumns} />
       )}
       {slots.evening?.length > 0 && (
-        <SlotGroup id={`${uid}-pm`} icon="moon" label={t.evening} slots={slots.evening} value={time} onChange={onTimeChange} locale={locale} rtl={rtl} />
+        <SlotGroup id={`${uid}-pm`} icon="moon" label={t.evening} slots={slots.evening} value={time} onChange={onTimeChange} locale={locale} rtl={rtl} strikeBooked={strikeBooked} slotColumns={slotColumns} />
       )}
 
       <Separator />

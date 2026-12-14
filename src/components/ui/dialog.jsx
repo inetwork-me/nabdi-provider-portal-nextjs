@@ -39,6 +39,9 @@ function DialogOverlay({ className, ...props }) {
 
 const DIALOG_SIZES = {
   sm: 'max-w-[min(400px,calc(100%-2rem))]',
+  // Bookings frames: Check in 424 (31:11085), the booking alerts 464 (Cancel / No-show / Remove service).
+  xs: 'max-w-[min(424px,calc(100%-2rem))]',
+  md: 'max-w-[min(464px,calc(100%-2rem))]',
   default: 'max-w-[min(512px,calc(100%-2rem))]',
   lg: 'max-w-[min(720px,calc(100%-2rem))]',
 }
@@ -56,7 +59,7 @@ const OverlayCloseButton = React.forwardRef(function OverlayCloseButton({ label,
       type="button"
       aria-label={label ?? CLOSE[locale] ?? CLOSE.en}
       className={cn(
-        'inline-flex size-8 shrink-0 items-center justify-center rounded-md text-foreground outline-none transition-colors hover:bg-accent hover:text-accent-foreground focus-visible:ring-[3px] focus-visible:ring-ring/50 max-md:size-11',
+        'inline-flex size-8 shrink-0 items-center justify-center rounded-md text-foreground outline-none transition-colors hover:bg-accent hover:text-accent-foreground focus-visible:ring-[3px] focus-visible:ring-ring/50 max-lg:size-11',
         className,
       )}
       {...props}

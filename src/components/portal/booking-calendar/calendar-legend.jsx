@@ -15,7 +15,7 @@ export function CalendarLegend({ statuses = DEFAULT, className }) {
     <ul data-slot="calendar-legend" className={cn('flex flex-wrap items-center gap-x-3 gap-y-1', className)}>
       {statuses.map((s) => (
         <li key={s} className="flex items-center gap-1.5 type-caption text-muted-foreground">
-          <span aria-hidden="true" className={cn('size-3 rounded-sm border', BOOKING_STATUS[s].swatch)} />
+          <span aria-hidden="true" className={cn('size-3 rounded-[3px] border', BOOKING_STATUS[s].swatch)} />
           {BOOKING_STATUS[s].label[locale]}
         </li>
       ))}

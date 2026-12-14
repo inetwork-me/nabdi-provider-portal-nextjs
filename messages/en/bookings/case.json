@@ -85,8 +85,8 @@
     "qtyError": "Sessions must be 1 to 99",
     "qtyLabel": "Sessions of {name}",
     "priceLabel": "Unit price of {name}",
-    "removeLabel": "Remove {name} from the plan",
-    "total": "Plan total · {count} sessions & services",
+    "removeLabel": "Remove the {name} from the plan",
+    "total": "Plan total · {count, plural, one {{n} session or service} other {{n} sessions & services}}",
     "empty": {
       "title": "No services yet",
       "body": "Add the services the patient needs and we'll work out the total and your net."
@@ -115,6 +115,13 @@
       "applepay": "Apple Pay",
       "tamara": "Tamara",
       "cash": "cash"
+    },
+    "waiting": "Waiting for the patient to pay… this page updates itself",
+    "expiredNote": "The code expired after 10 minutes. Make a new one for the patient.",
+    "voided": {
+      "title": "The old code was cancelled",
+      "body": "The plan changed after the code was made, so it was cancelled and the patient can't pay an old amount. Make a new code for the current total.",
+      "newCode": "New code"
     }
   },
   "dialogs": {
@@ -140,14 +147,14 @@
       "confirm": "Add to plan"
     },
     "removeService": {
-      "title": "Remove {name} from the plan?",
+      "title": "Remove the {name} from the plan?",
       "body": "The plan total drops by {amount}.",
       "cancel": "No, keep it",
       "confirm": "Yes, remove it"
     },
     "sendPlan": {
       "title": "Send the plan to {name}?",
-      "body": "He approves and pays in the Nabdi app. Any later edit reaches him as a new version.",
+      "body": "{sex, select, f {She approves and pays in the Nabdi app. Any later edit reaches her as a new version.} m {He approves and pays in the Nabdi app. Any later edit reaches him as a new version.} other {They approve and pay in the Nabdi app. Any later edit reaches them as a new version.}}",
       "total": "Plan total",
       "net": "Your net",
       "via": "Sent via {channels}.",

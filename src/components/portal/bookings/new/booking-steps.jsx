@@ -210,6 +210,7 @@ export function TimeStep({ doctor, slots, loading, today, windowEnd, date, onDat
             getSlots={(iso) => slots[iso] ?? { morning: [], evening: [] }}
             isDayDisabled={dayDisabled}
             onMoreDates={() => setPicker(true)}
+            strikeBooked={false}
           />
           {/* The shared Date Picker (Hijri first, remembered calendar) for dates past the visible week. */}
           <DatePicker

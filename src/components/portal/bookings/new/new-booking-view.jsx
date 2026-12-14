@@ -5,7 +5,8 @@
 // in the 768 frame), then the main card (the step) + the «ملخص الحجز» side card, and the footer under the main card:
 // Outline «رجوع» + primary («كمّل» / «كمّل للتأكيد» / «أكّد الحجز»), primary rightmost in Arabic, last in English.
 // «أكّد الحجز» → POST create → (send-details to the ticked channels) → toast «انحجز الموعد» → /bookings/:id.
-// Role-only (flow new-booking): for other roles the confirm button stays visible, disabled, with the forbidden tooltip.
+// Role-only (flow new-booking): other roles (doctor, accountant) get a notice on top and every step's primary stays
+// visible but disabled with the forbidden tooltip, so nobody walks four steps into a 403.
 import * as React from 'react'
 import { useLocale, useTranslations } from 'next-intl'
 import { useRouter } from '@/i18n/navigation'
@@ -17,6 +18,7 @@ import { useBookingAction } from '@/hooks/use-booking-action'
 import { Icon } from '@/components/icons'
 import { Button } from '@/components/ui/button'
 import { Card } from '@/components/ui/card'
+import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert'
 import { Stepper } from '@/components/nabdi/stepper'
 import { usePageContext } from '@/components/portal/pages/page-context'
 import { allowed } from '@/components/portal/pages/route-top'
@@ -134,11 +136,12 @@ export function NewBookingView({ data }) {
 
   const primaryLabel = step === 4 ? t('actions.confirm') : step === 3 ? t('actions.toConfirm') : t('actions.next')
   const primary =
-    step === 4 && !canConfirm ? (
+    !canConfirm ? (
       <Blocked key="primary" reason={tErr('forbidden')} label={primaryLabel}>
         <Button disabled tabIndex={-1} aria-hidden="true">
-          <Icon name="tick-circle" />
+          {step === 4 && <Icon name="tick-circle" />}
           {primaryLabel}
+          {step < 4 && <Icon name="arrow-right-2" />}
         </Button>
       </Blocked>
     ) : (
@@ -163,6 +166,12 @@ export function NewBookingView({ data }) {
 
   return (
     <div className="flex min-w-0 flex-col gap-6" aria-busy={routing || undefined}>
+      {!canConfirm && (
+        <Alert variant="warning">
+          <AlertTitle>{t('noAccess.title')}</AlertTitle>
+          <AlertDescription>{t('noAccess.body')}</AlertDescription>
+        </Alert>
+      )}
       <Card className="py-5 md:px-6 md:py-5">
         <Stepper
           variant="horizontal"
@@ -171,7 +180,7 @@ export function NewBookingView({ data }) {
           label={t('stepsLabel')}
           steps={STEPS.map((k) => ({ label: t(`steps.${k}`) }))}
           current={step}
-          onStepClick={pending ? undefined : goTo}
+          onStepClick={pending || !canConfirm ? undefined : goTo}
         />
         <Stepper variant="compact" className="lg:hidden" label={t('stepsLabel')} steps={STEPS.map((k) => ({ label: t(`steps.${k}`) }))} current={step} />
       </Card>
@@ -220,7 +229,7 @@ export function NewBookingView({ data }) {
           />
         </aside>
 
-        <div className={cn('flex flex-wrap items-center justify-end gap-3 [grid-area:footer]')}>{primaryRightmost([back, primary].filter(Boolean), locale)}</div>
+        <div className={cn('flex flex-wrap items-center gap-3 [grid-area:footer] ltr:justify-end rtl:justify-start')}>{primaryRightmost([back, primary].filter(Boolean), locale)}</div>
       </div>
     </div>
   )

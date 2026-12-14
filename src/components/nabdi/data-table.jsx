@@ -17,6 +17,7 @@ import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow, TableCap
  * rowActions(row) → node in the last cell (e.g. Ghost sm `more` icon button opening a DropdownMenu); sits above the row link.
  * rowLabel(row) → accessible name of the row link (defaults to the title cell's text if it is a string).
  * caption → sr-only table caption. empty → node shown when rows is empty.
+ * actionsHideBelow: 'md' | 'lg' → the actions column only from that width (e.g. Bookings List 768 draws no ⋯).
  */
 export function TwoLine({ value, caption, className }) {
   return (
@@ -78,6 +79,7 @@ export function DataTable({
   rowActions,
   rowLabel,
   actionsHeader,
+  actionsHideBelow,
   caption,
   empty,
   className,
@@ -105,7 +107,7 @@ export function DataTable({
                 </TableHead>
               ))}
               {rowActions && (
-                <TableHead className="w-12">
+                <TableHead className={cn('w-12', HIDE[actionsHideBelow])}>
                   <span className="sr-only">{actionsHeader}</span>
                 </TableHead>
               )}
@@ -136,7 +138,7 @@ export function DataTable({
                       )}
                     </TableCell>
                   ))}
-                  {rowActions && <TableCell className="relative z-10 w-12 px-2 text-end">{rowActions(r)}</TableCell>}
+                  {rowActions && <TableCell className={cn('relative z-10 w-12 px-2 text-end', HIDE[actionsHideBelow])}>{rowActions(r)}</TableCell>}
                 </TableRow>
               )
             })}

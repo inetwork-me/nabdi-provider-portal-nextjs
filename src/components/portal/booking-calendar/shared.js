@@ -59,9 +59,28 @@ export const BOOKING_STATUS = {
   },
 }
 
+const AR_PLURAL = new Intl.PluralRules('ar')
+/** «0 حجز» · «حجز واحد» · «حجزين» · «3 حجوزات» … «10 حجوزات» · «11 حجز» (Arabic plural categories). */
+export function arBookings(n) {
+  switch (AR_PLURAL.select(n)) {
+    case 'one':
+      return 'حجز واحد'
+    case 'two':
+      return 'حجزين'
+    case 'few':
+      return `${n} حجوزات`
+    default:
+      return `${n} حجز`
+  }
+}
+
+/** Arabic short weekday as drawn in the 768 Week heads: «أحد», «اثنين», … (the long name without «ال»). */
+export const AR_WEEKDAY_SHORT = ['أحد', 'اثنين', 'ثلاثاء', 'أربعاء', 'خميس', 'جمعة', 'سبت']
+
 export const CAL_T = {
-  // Day / week heads (as drawn: «5 حجوزات», «2 حجوزات»); month cells «18 حجز».
-  bookingsHead: { ar: (n) => `${n} حجوزات`, en: (n) => `${n} booking${n === 1 ? '' : 's'}` },
+  // Day / week heads «5 حجوزات» — Arabic plural rules, Latin digits (1 «حجز واحد», 2 «حجزين»).
+  // Month cells keep the drawn counter form «18 حجز», «2 حجز» (22:7990, every cell).
+  bookingsHead: { ar: (n) => arBookings(n), en: (n) => `${n} booking${n === 1 ? '' : 's'}` },
   bookingsCell: { ar: (n) => `${n} حجز`, en: (n) => `${n} booking${n === 1 ? '' : 's'}` },
   awaiting: { ar: (n) => `${n} بانتظار ردك`, en: (n) => `${n} awaiting` },
   closed: { ar: 'مغلق', en: 'Closed' },

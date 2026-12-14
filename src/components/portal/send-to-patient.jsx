@@ -14,6 +14,7 @@ import { useLocale } from 'next-intl'
 import { cn } from '@/lib/utils'
 import { Icon } from '@/components/icons'
 import { Button } from '@/components/ui/button'
+import { SimpleTooltip } from '@/components/ui/tooltip'
 import { Card } from '@/components/ui/card'
 import { Checkbox } from '@/components/ui/checkbox'
 
@@ -44,6 +45,7 @@ export function maskPhone(phone) {
  *   disabledReason? (shown instead of detail; the row is disabled), checked? (default selection) }].
  * title, description, sendLabel, sendIcon ('send-2'), layout: 'split' | 'end' | 'start' (Visit detail draws it at the start), printAs: 'row' | 'button',
  * onSend(keys[]), onPrint(). value/onChange for a controlled selection.
+ * sendDisabledReason: the role may not send (server refuses) → Send stays visible but disabled with this tooltip.
  * hideActions: no button row (Case «وين نرسل الخطة؟» 37:18044: the page's «أرسل الخطة للمريض» sends).
  */
 export function SendToPatient({
@@ -60,6 +62,7 @@ export function SendToPatient({
   value,
   onChange,
   hideActions = false,
+  sendDisabledReason,
   className,
 }) {
   const locale = useLocale()
@@ -73,11 +76,36 @@ export function SendToPatient({
   }
   const rows = channels.filter((c) => !(printAs === 'button' && c.key === 'print'))
 
-  const send = (
-    <Button key="send" size={layout === 'split' ? 'default' : 'sm'} disabled={!selected.length} onClick={() => onSend?.(selected)} className={layout === 'split' ? 'flex-1' : undefined}>
+  const sendText = sendLabel ?? T.send[locale]
+  const sendBtn = (
+    <Button
+      key="send"
+      size={layout === 'split' ? 'default' : 'sm'}
+      disabled={!selected.length || !!sendDisabledReason}
+      onClick={() => onSend?.(selected)}
+      tabIndex={sendDisabledReason ? -1 : undefined}
+      aria-hidden={sendDisabledReason ? 'true' : undefined}
+      className={cn(layout === 'split' && 'flex-1', sendDisabledReason && 'pointer-events-none w-full')}
+    >
       <Icon name={sendIcon} />
-      {sendLabel ?? T.send[locale]}
+      {sendText}
     </Button>
+  )
+  const send = sendDisabledReason ? (
+    <SimpleTooltip key="send" label={sendDisabledReason}>
+      <span
+        tabIndex={0}
+        role="button"
+        aria-disabled="true"
+        aria-label={`${sendText}. ${sendDisabledReason}`}
+        data-disabled-reason={sendDisabledReason}
+        className={cn('inline-flex rounded-md outline-none focus-visible:ring-2 focus-visible:ring-ring', layout === 'split' && 'flex-1')}
+      >
+        {sendBtn}
+      </span>
+    </SimpleTooltip>
+  ) : (
+    sendBtn
   )
   const print =
     printAs === 'button' ? (

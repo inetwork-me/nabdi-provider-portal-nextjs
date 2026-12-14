@@ -32,7 +32,7 @@ const T = {
   },
   expiredChip: { ar: 'انتهى الرمز', en: 'Code expired' },
   paymentNo: { ar: 'رقم الدفع', en: 'Payment no.' },
-  waiting: { ar: 'ننتظر المريض يدفع... الصفحة تتحدّث لحالها', en: 'Waiting for the patient to pay... this page updates itself' },
+  waiting: { ar: 'ننتظر المريض يدفع… الصفحة تتحدّث لحالها', en: 'Waiting for the patient to pay… this page updates itself' },
   methods: { ar: 'مدى · بطاقات ائتمانية · Apple Pay · تمارا', en: 'mada · credit cards · Apple Pay · Tamara' },
   newCode: { ar: 'رمز جديد', en: 'New code' },
   print: { ar: 'اطبع الرمز', en: 'Print code' },
@@ -42,8 +42,9 @@ const T = {
 /**
  * code ('NB-P-5531'), url (QR payload), amount (halalas), expiresAt + now (ms | ISO), expired (force the state),
  * onNewCode(), onPrint(), onExpire(). methods (node; default as drawn).
+ * labels: optional copy from the page's messages { waiting, expiredNote } (the defaults are the drawn copy).
  */
-export function PaymentCodeCard({ code, url, amount, expiresAt, now, expired: forced, onNewCode, onPrint, onExpire, methods, className }) {
+export function PaymentCodeCard({ code, url, amount, expiresAt, now, expired: forced, onNewCode, onPrint, onExpire, methods, labels, className }) {
   const locale = useLocale()
   const [timedOut, setTimedOut] = React.useState(false)
   const expired = forced ?? timedOut
@@ -73,11 +74,11 @@ export function PaymentCodeCard({ code, url, amount, expiresAt, now, expired: fo
         <h3 className="type-h4 text-foreground">{T.title[locale]}</h3>
         {expired ? (
           <span className="inline-flex h-7 items-center gap-1 rounded-full bg-destructive-soft px-2.5 type-label-xs text-destructive-soft-foreground">
-            <Icon name="timer-1" size={14} />
+            <Icon name="clock" size={14} />
             {T.expiredChip[locale]}
           </span>
         ) : (
-          <CountdownChip deadline={expiresAt} now={now} variant="expires" urgentBelowSec={60} onExpire={handleExpire} />
+          <CountdownChip deadline={expiresAt} now={now} variant="expires" icon="clock" urgentBelowSec={60} onExpire={handleExpire} />
         )}
       </div>
 
@@ -109,7 +110,7 @@ export function PaymentCodeCard({ code, url, amount, expiresAt, now, expired: fo
 
         <div className="flex items-center gap-2 rounded-full bg-muted px-4 py-2 type-caption text-muted-foreground" aria-live="polite">
           {!expired && <Spinner size="sm" decorative />}
-          {expired ? T.expiredNote[locale] : T.waiting[locale]}
+          {expired ? (labels?.expiredNote ?? T.expiredNote[locale]) : (labels?.waiting ?? T.waiting[locale])}
         </div>
         <p className="type-caption text-muted-foreground">{methods ?? T.methods[locale]}</p>
 

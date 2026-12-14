@@ -27,8 +27,11 @@ function Line({ icon, children }) {
 }
 
 /** request: joined row from requestsFor (patient, doctor, deadline). serverNow: ISO (chip ticks from it); now: demo Date. */
-export function RequestCard({ request, serverNow, now, pending, onAccept, onDecline, onExpire }) {
+export function RequestCard({ request, serverNow, now, pending, expired = false, onAccept, onDecline, onExpire }) {
   const t = useTranslations('bookings')
+  // Window ran out on screen: the card stays (the server, sidebar badge and KPIs still count it until the next read)
+  // with the chip «خلصت المهلة» and both replies disabled with the reason.
+  const expiredReason = expired ? t('errors.requestExpired') : undefined
   const f = useBookingFormat()
   const { locale } = f
   const p = request.patient
@@ -38,10 +41,10 @@ export function RequestCard({ request, serverNow, now, pending, onAccept, onDecl
   const price = `${formatMoney(request.priceHalalas, locale)} · ${t(`channel.payment.${request.payment}`)}`
   const buttons = primaryRightmost(
     [
-      <GatedButton key="d" flow="reply-request" variant="outline" className="w-full" wrapperClassName="flex-1" onClick={onDecline} disabled={pending} aria-label={t('requests.declineLabel', { name })}>
+      <GatedButton key="d" flow="reply-request" variant="outline" className="w-full" wrapperClassName="flex-1" onClick={onDecline} disabled={pending} reason={expiredReason} aria-label={t('requests.declineLabel', { name })}>
         {t('requests.decline')}
       </GatedButton>,
-      <GatedButton key="a" flow="reply-request" className="w-full" wrapperClassName="flex-1" onClick={onAccept} loading={pending} aria-label={t('requests.acceptLabel', { name })}>
+      <GatedButton key="a" flow="reply-request" className="w-full" wrapperClassName="flex-1" onClick={onAccept} loading={pending} reason={expiredReason} aria-label={t('requests.acceptLabel', { name })}>
         <Icon name="tick-circle" size={16} />
         {t('requests.accept')}
       </GatedButton>,
@@ -54,7 +57,7 @@ export function RequestCard({ request, serverNow, now, pending, onAccept, onDecl
   )
 
   return (
-    <Card data-slot="request-card" data-id={request.id} className="h-full gap-4 md:p-5" aria-label={name} role="group">
+    <Card data-slot="request-card" data-id={request.id} data-expired={expired || undefined} className="h-full gap-4 md:p-5" aria-label={name} role="group">
       <div className="flex items-center gap-3">
         <Avatar initials={initialsOf(p, locale)} />
         <div className="flex min-w-0 flex-1 flex-col">

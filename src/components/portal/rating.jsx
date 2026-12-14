@@ -65,7 +65,7 @@ export function RatingInput({ value = 0, onChange, label, size = 20, disabled, c
             tabIndex={tabbable ? 0 : -1}
             disabled={disabled}
             onClick={() => onChange?.(n)}
-            className="inline-flex items-center justify-center rounded-sm outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50 max-md:size-11"
+            className="inline-flex items-center justify-center rounded-sm outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50 max-lg:size-11"
           >
             <Icon name="star-1" size={size} className={on ? 'text-warning' : 'text-muted-foreground'} />
           </button>

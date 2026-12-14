@@ -79,7 +79,10 @@
     "planEmpty": "Add at least one service.",
     "amountMismatch": "The amount must match the plan total.",
     "noChannel": "Pick at least one way to send it.",
-    "codeExpired": "The code expired. Make a new one."
+    "codeExpired": "The code expired. Make a new one.",
+    "slotUnavailable": "That time isn't in working hours. Pick one of the open slots.",
+    "tooManyAttempts": "Too many wrong codes. Wait a bit and try again.",
+    "codeVoided": "The plan changed, so the old code was cancelled. Make a new one."
   },
   "requests": {},
   "list": {},

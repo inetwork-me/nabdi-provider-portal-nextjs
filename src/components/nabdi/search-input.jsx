@@ -15,6 +15,7 @@ const T = {
 /**
  * Input Group · Search (Figma 10:84): search-normal-1 + input + ⌘K Kbd at the end.
  * shortcut=true shows the Kbd and focuses the field on ⌘K / Ctrl+K (pass onShortcut to open a Command dialog instead).
+ * shortcut="hint" only shows the drawn Kbd (no key listener) — for a page search under the header search, which owns ⌘K.
  * onChange receives the input event (like a native input).
  */
 export function SearchInput({
@@ -33,7 +34,7 @@ export function SearchInput({
   const ref = useRef(null)
 
   useEffect(() => {
-    if (!shortcut) return
+    if (!shortcut || shortcut === 'hint') return
     const onKey = (e) => {
       if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
         e.preventDefault()
@@ -62,7 +63,7 @@ export function SearchInput({
         {...props}
       />
       {shortcut && (
-        <InputGroupAddon align="inline-end">
+        <InputGroupAddon align="inline-end" className={shortcut === 'hint' ? 'max-lg:hidden' : undefined}>
           <Kbd>⌘K</Kbd>
         </InputGroupAddon>
       )}

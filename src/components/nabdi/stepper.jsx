@@ -141,7 +141,8 @@ function Compact({ steps, current, t, className }) {
         <span className="type-body-sm text-muted-foreground">{t.step(n, steps.length)}</span>
         <span className="type-label-sm text-foreground">{steps[current]?.label}</span>
       </div>
-      <Progress value={(n / steps.length) * 100} aria-label={t.step(n, steps.length)} />
+      {/* Fill = finished steps (768 New booking 29:10641: step 4 of 5 ≈ 60%). */}
+      <Progress value={(Math.min(current, steps.length) / steps.length) * 100} aria-label={t.step(n, steps.length)} />
     </div>
   )
 }

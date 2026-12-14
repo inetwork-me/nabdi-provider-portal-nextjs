@@ -59,7 +59,7 @@ export function ShiftChip({ kind = 'morning', label, detail, compact = false, on
       className={cn(
         'flex h-full min-h-12 w-full flex-col gap-0.5 rounded-md px-2 py-1.5 text-start outline-none',
         centred ? 'items-center justify-center' : 'justify-start',
-        onClick && 'cursor-pointer transition-[filter,box-shadow] hover:brightness-[0.97] focus-visible:ring-[3px] focus-visible:ring-ring/50 max-md:min-h-11',
+        onClick && 'cursor-pointer transition-[filter,box-shadow] hover:brightness-[0.97] focus-visible:ring-[3px] focus-visible:ring-ring/50 max-lg:min-h-11',
         k.tone,
         className,
       )}

@@ -1,5 +1,5 @@
 import 'server-only'
-import { doctorsFor, nowOf, patientsById, servicesFor, slotsFor, weekOf } from '@/lib/server/bookings'
+import { doctorsFor, nowOf, patientsById, servicesFor, slotsForDays, weekOf } from '@/lib/server/bookings'
 import { dayOf } from '@/lib/domain/bookings'
 import { addDays, parseISO } from '@/lib/dates'
 
@@ -16,12 +16,12 @@ export const SLOT_WEEKS = 9
 const NEXT_FREE_DAYS = 14
 
 const free = (slots) => [...slots.morning, ...slots.evening].find((x) => !x.disabled) ?? null
-const pickSlot = (x) => ({ time: x.time, booked: x.disabled })
+const pickSlot = (x) => ({ time: x.time, booked: x.disabled, past: x.reason === 'past' })
 
 export async function newBookingData(s, sp = {}) {
   const now = nowOf(s)
   const today = dayOf(now)
-  const [patientMap, services, doctors] = await Promise.all([patientsById(), servicesFor(s), doctorsFor(s)])
+  const [patientMap, services, doctors] = await Promise.all([patientsById(undefined, s), servicesFor(s), doctorsFor(s)])
 
   const patients = [...patientMap.values()].map((p) => ({
     id: p.id, fileNo: p.fileNo, name: p.name, initials: p.initials, age: p.age ?? null, channels: p.channels ?? {},
@@ -45,17 +45,19 @@ export async function newBookingData(s, sp = {}) {
   let nextFree = null
   if (service) {
     nextFree = {}
-    for (const d of docs.filter((x) => x.clinicId === service.clinicId)) {
+    const dates = Array.from({ length: NEXT_FREE_DAYS }, (_, i) => addDays(today, i))
+    const clinicDocs = docs.filter((x) => x.clinicId === service.clinicId)
+    const grids = await Promise.all(clinicDocs.map((d) => slotsForDays(s, { doctorId: d.id, dates, durationMin: service.durationMin })))
+    clinicDocs.forEach((d, k) => {
       nextFree[d.id] = null
-      for (let i = 0; i < NEXT_FREE_DAYS; i++) {
-        const date = addDays(today, i)
-        const f = free(await slotsFor(s, { doctorId: d.id, date, durationMin: service.durationMin }))
+      for (const date of dates) {
+        const f = free(grids[k][date])
         if (f) {
           nextFree[d.id] = { date, time: f.time }
           break
         }
       }
-    }
+    })
   }
 
   // Step 4: the picker's slots, from this week's Sunday for SLOT_WEEKS weeks.
@@ -63,8 +65,8 @@ export async function newBookingData(s, sp = {}) {
   if (service && doctor && doctor.clinicId === service.clinicId) {
     const first = weekOf(today)[0]
     const days = Array.from({ length: SLOT_WEEKS * 7 }, (_, i) => addDays(first, i))
-    const rows = await Promise.all(days.map((date) => slotsFor(s, { doctorId: doctor.id, date, durationMin: service.durationMin })))
-    slots = Object.fromEntries(rows.map((r) => [r.date, { closed: r.closed, morning: r.morning.map(pickSlot), evening: r.evening.map(pickSlot) }]))
+    const grids = await slotsForDays(s, { doctorId: doctor.id, dates: days, durationMin: service.durationMin })
+    slots = Object.fromEntries(days.map((date) => [date, { closed: grids[date].closed, morning: grids[date].morning.map(pickSlot), evening: grids[date].evening.map(pickSlot) }]))
   }
 
   return {

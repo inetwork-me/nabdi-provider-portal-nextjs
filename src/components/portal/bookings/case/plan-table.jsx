@@ -15,7 +15,7 @@ import { Icon } from '@/components/icons'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table'
-import { parseQty, parseRiyals } from './case-format'
+import { inSentence, parseQty, parseRiyals } from './case-format'
 
 /** A local plan line → { qty, price, qtyOk, priceOk, subtotal } from its input texts. */
 export function lineState(l) {
@@ -119,7 +119,7 @@ export function PlanTable({ lines, editable, onChangeLine, onRemove, total, coun
                 </TableCell>
                 {editable && (
                   <TableCell className="py-3">
-                    <Button variant="outline" size="icon-sm" onClick={() => onRemove?.(l)} aria-label={t('removeLabel', { name })}>
+                    <Button variant="outline" size="icon-sm" onClick={() => onRemove?.(l)} aria-label={t('removeLabel', { name: inSentence(name, locale) })}>
                       <Icon name="trash" />
                     </Button>
                   </TableCell>
@@ -129,7 +129,7 @@ export function PlanTable({ lines, editable, onChangeLine, onRemove, total, coun
           })}
           <TableRow className="bg-muted hover:bg-muted">
             <TableCell colSpan={editable ? 3 : 2} className="type-label text-foreground">
-              {t('total', { count })}
+              {t('total', { count, n: String(count) })}
             </TableCell>
             <TableCell colSpan={2} className="type-h4 whitespace-nowrap text-end text-foreground tabular-nums">
               <bdi>{formatMoney(total, locale)}</bdi>

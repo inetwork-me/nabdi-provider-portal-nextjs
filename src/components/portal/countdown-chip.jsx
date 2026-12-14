@@ -19,6 +19,16 @@ const TONE = {
   destructive: 'bg-destructive-soft text-destructive-soft-foreground',
 }
 
+// Arabic counted nouns with Latin digits: «دقيقة» · «دقيقتين» · «3 دقائق» · «11 دقيقة».
+const AR_PLURAL = new Intl.PluralRules('ar')
+const MIN_AR = { one: 'دقيقة', two: 'دقيقتين', few: 'دقائق', other: 'دقيقة' }
+const SEC_AR = { one: 'ثانية', two: 'ثانيتين', few: 'ثواني', other: 'ثانية' }
+function arUnit(n, forms) {
+  const c = AR_PLURAL.select(n)
+  if (c === 'one' || c === 'two') return forms[c]
+  return `${n} ${c === 'few' ? forms.few : forms.other}`
+}
+
 const T = {
   // variant "left" (Bookings / Dashboard) and "expires" (payment code)
   left: { ar: (v) => `باقي ${v}`, en: (v) => `${v} left` },
@@ -29,7 +39,7 @@ const T = {
   hourMin: { ar: (h, m) => (m ? `${h} س ${m} د` : `${h} س`), en: (h, m) => (m ? `${h} h ${m} min` : `${h} h`) },
   lastMinute: { ar: 'باقي أقل من دقيقة', en: 'Less than a minute left' },
   sr: {
-    ar: (m, s) => (m ? `باقي ${m} دقيقة${s ? ` و${s} ثانية` : ''}` : `باقي ${s} ثانية`),
+    ar: (m, s) => (m ? `باقي ${arUnit(m, MIN_AR)}${s ? ` و${arUnit(s, SEC_AR)}` : ''}` : `باقي ${arUnit(s, SEC_AR)}`),
     en: (m, s) => (m ? `${m} minute${m > 1 ? 's' : ''}${s ? ` ${s} seconds` : ''} left` : `${s} seconds left`),
   },
 }
@@ -57,6 +67,7 @@ export function countdownTone(sec, { warnBelowSec = Infinity, urgentBelowSec = 3
  * format: 'clock' (mm:ss) | 'minutes' ("12 د"). variant: 'left' («باقي …») | 'expires' («ينتهي بعد …»).
  * warnBelowSec (default Infinity = always amber) · urgentBelowSec (default 300 = red under 5 min).
  * ticking (default true) · onExpire() once at 0 · expiredLabel (default «خلصت المهلة» / "Time's up").
+ * icon (default `timer-1`; the payment code draws `clock`, 37:20988).
  */
 export function CountdownChip({
   deadline,
@@ -68,6 +79,7 @@ export function CountdownChip({
   ticking = true,
   onExpire,
   expiredLabel,
+  icon = 'timer-1',
   className,
 }) {
   const locale = useLocale()
@@ -117,7 +129,7 @@ export function CountdownChip({
         className,
       )}
     >
-      <Icon name="timer-1" size={14} />
+      <Icon name={icon} size={14} />
       <span aria-hidden="true">
         {expired || format !== 'clock' ? (
           text

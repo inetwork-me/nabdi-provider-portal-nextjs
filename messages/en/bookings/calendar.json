@@ -8,6 +8,7 @@
     "title": {
       "day": "{hijri} · {gregorian}",
       "week": "{from} – {to} · {gFrom} – {gTo}",
+      "weekCompact": "{from}–{to}",
       "month": "{hijri} · {gFrom} – {gTo}"
     },
     "loading": "Loading the calendar…",
@@ -82,6 +83,10 @@
       "next": "Continue",
       "toConfirm": "Continue to confirm",
       "confirm": "Confirm booking"
+    },
+    "noAccess": {
+      "title": "You can't make a new booking",
+      "body": "Your account can't book appointments. Reception or an admin makes the booking."
     }
   },
   "toasts": {

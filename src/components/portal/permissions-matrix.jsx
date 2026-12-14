@@ -118,7 +118,7 @@ export function PermissionsMatrix({ groups = [], roles = PORTAL_ROLES, value, on
                         type="button"
                         aria-label={name}
                         onClick={() => setLevel(row, r, NEXT[lvl])}
-                        className="inline-flex size-8 items-center justify-center rounded-full outline-none transition-colors hover:bg-accent focus-visible:ring-[3px] focus-visible:ring-ring/50 max-md:size-11"
+                        className="inline-flex size-8 items-center justify-center rounded-full outline-none transition-colors hover:bg-accent focus-visible:ring-[3px] focus-visible:ring-ring/50 max-lg:size-11"
                       >
                         <Icon name={L.icon} size={20} className={L.tone} />
                       </button>

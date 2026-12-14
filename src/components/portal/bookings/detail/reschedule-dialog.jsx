@@ -87,7 +87,8 @@ export function RescheduleDialog({ booking, serverNow, onOpenChange }) {
   }
   const ch = b?.patient?.channels ?? {}
   const list = NOTIFY_ORDER.filter((k) => ch[k])
-  const listText = f.channelList(list, { by: false })
+  // EN as drawn (31:10635): "… and Nabdi app" (no article).
+  const listText = f.channelList(list, { by: false }).replace('the Nabdi app', 'Nabdi app')
   const notifySub = ch.email ? listText : t('noEmail', { list: listText, sex: sexOf(b?.patient) })
 
   const confirm = async () => {
@@ -122,6 +123,8 @@ export function RescheduleDialog({ booking, serverNow, onOpenChange }) {
               getSlots={(d) => slots[d] ?? { morning: [], evening: [] }}
               isDayDisabled={dayDisabled}
               showContinue={false}
+              strikeBooked={false}
+              slotColumns={4}
             />
           ) : (
             <div role="status" className="flex items-center justify-center gap-2 rounded-xl border border-border py-16 type-body-sm text-muted-foreground">

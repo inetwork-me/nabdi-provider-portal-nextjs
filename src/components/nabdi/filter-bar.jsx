@@ -44,6 +44,11 @@ const T = {
  * controls: array of up to 3 nodes (Select / DateField). slotClassNames: widths per slot at desktop.
  * results: text ("248 منتج"). chips: [{ key, label, onRemove }]. onReset / onClearAll.
  * mode: 'auto' | 'desktop' | 'mobile' (showcase only).
+ * breakpoint: 'md' (default, DS: desktop ≥768) | 'lg' (desktop ≥1024 — pages whose 768 frame draws the compact bar,
+ *   e.g. Bookings List 18:6784).
+ * labels: optional copy overrides { reset, clearAll } (e.g. the page's own "Reset filters").
+ * activeCount: the number on the compact Filters button (default = chips.length; pass the non-default filters when
+ *   the chips start all selected). compactChipsOnly: the compact active row shows the chips only (Bookings List 768).
  */
 export function FilterBar({
   search,
@@ -54,15 +59,21 @@ export function FilterBar({
   chips = [],
   onClearAll,
   mode = 'auto',
+  breakpoint = 'md',
+  labels,
+  activeCount,
+  compactChipsOnly = false,
   className,
 }) {
   const locale = useLocale()
-  const t = (k) => T[k][locale]
+  const t = (k) => labels?.[k] ?? T[k][locale]
   const slots = controls.slice(0, 3)
   const count = chips.length
-  const desktopCls = mode === 'mobile' ? 'hidden' : mode === 'desktop' ? 'flex' : 'flex max-md:hidden'
-  const mobileCls = mode === 'mobile' ? 'flex' : mode === 'desktop' ? 'hidden' : 'flex md:hidden'
-  const filtersLabel = count ? `${t('filters')} · ${T.active[locale](count)}` : t('filters')
+  const active = activeCount ?? count
+  const lg = breakpoint === 'lg'
+  const desktopCls = mode === 'mobile' ? 'hidden' : mode === 'desktop' ? 'flex' : lg ? 'flex max-lg:hidden' : 'flex max-md:hidden'
+  const mobileCls = mode === 'mobile' ? 'flex' : mode === 'desktop' ? 'hidden' : lg ? 'flex lg:hidden' : 'flex md:hidden'
+  const filtersLabel = active ? `${t('filters')} · ${T.active[locale](active)}` : t('filters')
   const searchEl = search ? (
     <SearchInput placeholder={search.placeholder} value={search.value} onChange={search.onChange} shortcut={search.shortcut ?? false} />
   ) : null
@@ -113,9 +124,9 @@ export function FilterBar({
               <ResponsiveDialogTrigger asChild>
                 <Button variant="outline" size="icon" aria-label={filtersLabel} className="relative size-11 shrink-0">
                   <Icon name="filter" size={16} />
-                  {count > 0 && (
+                  {active > 0 && (
                     <span aria-hidden="true" className="absolute -top-1 -end-1 inline-flex size-5 items-center justify-center rounded-full bg-primary type-label-xs text-primary-foreground tabular-nums">
-                      {count}
+                      {active}
                     </span>
                   )}
                 </Button>
@@ -149,7 +160,7 @@ export function FilterBar({
         </div>
         {(results || count > 0) && (
           <div className="flex items-center gap-2">
-            {results && <span className="shrink-0 type-body-sm text-muted-foreground">{results}</span>}
+            {results && !compactChipsOnly && <span className="shrink-0 type-body-sm text-muted-foreground">{results}</span>}
             {count > 0 && (
               <div
                 className="flex min-w-0 flex-1 items-center gap-2 overflow-x-auto [mask-image:linear-gradient(to_right,black_80%,transparent)] [scrollbar-width:none] rtl:[mask-image:linear-gradient(to_left,black_80%,transparent)]"
@@ -157,7 +168,7 @@ export function FilterBar({
                 {chipEls}
               </div>
             )}
-            {count > 0 && onClearAll && (
+            {count > 0 && onClearAll && !compactChipsOnly && (
               <Button variant="outline" size="sm" onClick={onClearAll} className="shrink-0">
                 {t('clearAll')}
               </Button>

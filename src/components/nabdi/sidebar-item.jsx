@@ -8,7 +8,7 @@ import { Link } from '@/i18n/navigation'
 import { Badge } from '@/components/ui/badge'
 
 export const sidebarItemClass =
-  'group/sidebar-item flex h-10 w-full min-w-0 items-center gap-3 rounded-md px-3 text-start outline-none transition-colors hover:bg-sidebar-accent/60 focus-visible:ring-[3px] focus-visible:ring-sidebar-ring/50 data-[active=true]:bg-sidebar-accent max-md:h-11'
+  'group/sidebar-item flex h-10 w-full min-w-0 items-center gap-3 rounded-md px-3 text-start outline-none transition-colors hover:bg-sidebar-accent/60 focus-visible:ring-[3px] focus-visible:ring-sidebar-ring/50 data-[active=true]:bg-sidebar-accent max-lg:h-11'
 
 export function SidebarItem({ icon, label, href, active = false, count, className, ...props }) {
   const content = (

@@ -78,7 +78,8 @@
       "title": "No bookings match these filters",
       "body": "Try another period or status, or reset the filters.",
       "action": "Reset filters"
-    }
+    },
+    "reset": "Reset filters"
   },
   "checkIns": {
     "kpi": {

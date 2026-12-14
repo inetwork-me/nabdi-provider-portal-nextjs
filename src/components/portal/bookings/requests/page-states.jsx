@@ -7,7 +7,7 @@ import { useSearchParams } from 'next/navigation'
 import { useTranslations } from 'next-intl'
 import { Card } from '@/components/ui/card'
 import { Skeleton, SkeletonLines } from '@/components/ui/skeleton'
-import { ModuleEmpty, StateSkeleton } from '@/components/portal/pages/states'
+import { ModuleEmpty } from '@/components/portal/pages/states'
 
 function Status({ children }) {
   const t = useTranslations('common.states')
@@ -53,7 +53,27 @@ function CardSk() {
 
 /** kind: 'requests' | 'list' | 'checkIns' | 'detail'. */
 export function BookingsSkeleton({ kind }) {
-  if (kind === 'list') return <StateSkeleton kind="rows" />
+  if (kind === 'list')
+    // List loading (31:11674): one card of 8 rows — avatar + 2 bars at the start, 2 longer bars at the end.
+    return (
+      <Status>
+        <div className="overflow-hidden rounded-xl border border-border bg-card">
+          {Array.from({ length: 8 }, (_, i) => (
+            <div key={i} className="flex h-[73px] items-center gap-3 border-b border-border px-5 last:border-b-0">
+              <Skeleton className="size-10 shrink-0 rounded-full" />
+              <div className="flex w-36 shrink-0 flex-col gap-2">
+                <Skeleton className="h-3 w-full rounded-full" />
+                <Skeleton className="h-2.5 w-24 rounded-full" />
+              </div>
+              <div className="ms-auto flex w-full max-w-[528px] flex-col items-end gap-2 max-md:hidden">
+                <Skeleton className="h-3 w-full rounded-full" />
+                <Skeleton className="h-3 w-[88%] rounded-full" />
+              </div>
+            </div>
+          ))}
+        </div>
+      </Status>
+    )
   if (kind === 'requests')
     return (
       <Status>

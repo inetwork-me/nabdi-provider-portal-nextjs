@@ -8,14 +8,15 @@ import { CAL_T } from './shared'
 import { TimeGrid } from './time-grid'
 
 /**
- * doctors: [{ id, name, specialty, count? }]. bookings: { [doctorId]: booking[] } (count defaults to the non-break ones).
+ * doctors: [{ id, name, specialty, count? }]. bookings: { [doctorId]: booking[] } (count defaults to the bookings only:
+ *   breaks and awaiting requests are left out, so Day = Month = Check-ins; awaiting requests show as dashed blocks).
  * now ("10:40"), swipeHint (default built from the first hidden doctor), onSelect(booking, doctorId), label.
  * closed: the branch is closed that day (Friday) → every column is the muted «مغلق» panel, heads show «مغلق».
  */
 export function DayGrid({ doctors = [], bookings = {}, now, swipeHint, narrowVisible = 3, closed = false, onSelect, label, className }) {
   const locale = useLocale()
   const columns = doctors.map((d) => {
-    const n = d.count ?? (bookings[d.id] ?? []).filter((b) => b.status !== 'break').length
+    const n = d.count ?? (bookings[d.id] ?? []).filter((b) => b.status !== 'break' && b.status !== 'awaiting').length
     return {
       key: d.id,
       closed,
@@ -34,7 +35,7 @@ export function DayGrid({ doctors = [], bookings = {}, now, swipeHint, narrowVis
     swipeHint ??
     (locale === 'ar'
       ? `اسحب يمين ويسار عشان تشوف باقي الأطباء (${hidden})`
-      : `Swipe left and right to see the other doctors (${hidden})`)
+      : `Swipe sideways to see more doctors (${hidden})`)
   return (
     <TimeGrid
       className={className}

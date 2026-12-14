@@ -76,11 +76,11 @@ function IconNav({ dir, label, disabled, onClick, href, linkAs: L = 'a' }) {
   const icon = <Icon name={dir === 'prev' ? 'arrow-left-2' : 'arrow-right-2'} size={16} />
   const btn =
     href && !disabled ? (
-      <Button variant="outline" size="icon" asChild aria-label={label} className="max-md:size-11">
+      <Button variant="outline" size="icon" asChild aria-label={label} className="max-lg:size-11">
         <L href={href}>{icon}</L>
       </Button>
     ) : (
-      <Button variant="outline" size="icon" aria-label={label} disabled={disabled} onClick={onClick} className="max-md:size-11">
+      <Button variant="outline" size="icon" aria-label={label} disabled={disabled} onClick={onClick} className="max-lg:size-11">
         {icon}
       </Button>
     )
