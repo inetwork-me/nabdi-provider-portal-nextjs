@@ -1,1 +1,230 @@
-{}
+{
+  "leave": {
+    "count": {
+      "bookings": "{n, plural, =0 {No bookings} one {{m} booking} other {{m} bookings}}",
+      "affected": "{n, plural, =0 {No bookings} one {{m} booking affected} other {{m} bookings affected}}",
+      "moved": "{n, plural, =0 {Nothing moved} one {{m} booking moved} other {{m} bookings moved}}",
+      "told": "{n, plural, =0 {No bookings} one {{m} patient told} other {{m} patients told}}",
+      "cancelled": "{n, plural, =0 {No bookings} one {{m} booking cancelled} other {{m} bookings cancelled}}",
+      "days": "{n, plural, one {{m} day} other {{m} days}}",
+      "doctors": "{n, plural, one {{m} doctor} other {{m} doctors}}",
+      "nurses": "{n, plural, one {{m} nurse} other {{m} nurses}}",
+      "staff": "{n, plural, one {{m} staff member} other {{m} staff}}"
+    },
+    "period": {
+      "range": "{from} to {to}"
+    },
+    "stats": {
+      "waiting": "Waiting for you",
+      "waitingSub": "Reply before {date}",
+      "waitingNone": "Nothing waiting for you",
+      "month": "Leave this month",
+      "monthSub": "{a}, {b}",
+      "monthNone": "No leave this month",
+      "affected": "Bookings affected",
+      "affectedSub": "Need moving if approved",
+      "nextHoliday": "Next holiday",
+      "nextHolidayNone": "No holidays coming up"
+    },
+    "table": {
+      "title": "Leave requests",
+      "statusAll": "All statuses",
+      "statusLabel": "Status filter",
+      "staff": "Staff",
+      "type": "Type",
+      "period": "Period",
+      "bookings": "Bookings",
+      "status": "Status",
+      "actions": "Actions",
+      "approve": "Approve",
+      "decline": "Decline",
+      "details": "Details",
+      "approveAria": "Approve {name}'s leave",
+      "declineAria": "Decline {name}'s leave",
+      "detailsAria": "{name}'s schedule"
+    },
+    "empty": {
+      "title": "No leave requests",
+      "body": "When someone on the team asks for leave, their request shows here.",
+      "filtered": "No requests with this status."
+    },
+    "holidays": {
+      "title": "Public holidays {year}",
+      "sub": "Booking closes on closed days; affected patients are told",
+      "add": "Add holiday",
+      "edit": "Edit",
+      "editAria": "Edit {name}",
+      "allBranches": "All branches",
+      "empty": "No holidays added for this year."
+    },
+    "dept": {
+      "admin": "Management",
+      "receptionist": "Reception",
+      "coordinator": "Coordination",
+      "field": "Nursing",
+      "accountant": "Accounts",
+      "doctor": "Doctor"
+    }
+  },
+  "detail": {
+    "stats": {
+      "hours": "Hours this week",
+      "hoursSub": "{n, plural, =0 {No shifts this week} one {{m} working day} other {{m} working days}}",
+      "booked": "Booked",
+      "bookedSub": "of {m} open slots",
+      "fill": "Fill rate",
+      "fillSub": "Busiest: {day}",
+      "fillNone": "No bookings this week",
+      "nextLeave": "Next leave",
+      "nextLeaveSub": "{days} · approved",
+      "nextLeaveNone": "No leave coming up"
+    },
+    "profile": {
+      "clinic": "Clinic",
+      "branches": "Branches",
+      "slot": "Slot length",
+      "slotValue": "{m} min",
+      "channels": "Channels",
+      "channelsNone": "All channels are off",
+      "branchDays": "{name} ({days})",
+      "channel": {
+        "nabdi": "Nabdi",
+        "online": "Online",
+        "walkin": "Walk-in"
+      }
+    },
+    "leave": {
+      "title": "Leave",
+      "empty": "No leave on record.",
+      "moved": "{count} to {name}; patients were notified."
+    },
+    "weekly": {
+      "title": "Weekly shifts",
+      "hours": "{from} to {to}",
+      "closed": "Branch closed",
+      "holiday": "Holiday",
+      "off": "Day off",
+      "rowAria": "Open {day} in the calendar"
+    },
+    "today": {
+      "title": "Today · {day}",
+      "open": "{sex, select, f {Open her day} other {Open his day}}",
+      "legend": "{booked} booked · {open} open until {time}",
+      "slotsLabel": "Today's slots",
+      "none": "No slots left until {time}.",
+      "closed": {
+        "leave": "On leave today; booking is closed.",
+        "no-shift": "No shift today.",
+        "closed": "The branch is closed today.",
+        "holiday": "Holiday today; booking is closed."
+      }
+    }
+  },
+  "dialogs": {
+    "reviewLeave": {
+      "title": "Leave request · {name}",
+      "description": "{type}, {period}",
+      "reason": "Reason",
+      "note": "Note",
+      "submitted": "Submitted",
+      "submittedValue": "{date} · {via}",
+      "via": {
+        "app": "from the app",
+        "portal": "from the portal"
+      },
+      "affected": "Affected bookings",
+      "more": "and {m} more",
+      "question": "If approved, what happens to the bookings?",
+      "move": "Move them to {name}",
+      "moveDesc": "{sex, select, f {She has the same times free} other {He has the same times free}}",
+      "moveNone": "Move them to another doctor",
+      "moveNoneDesc": "No doctor is free at the same times",
+      "pick": "Let patients pick a new time",
+      "pickDesc": "Each booking stays as it is until the patient picks a new time",
+      "cancel": "Cancel and refund",
+      "cancelDesc": "Patients who paid online get their money back automatically",
+      "helper": "Patients are told by SMS, WhatsApp and the Nabdi app",
+      "noneAffected": "No bookings are affected in this period.",
+      "checking": "Checking bookings…",
+      "decline": "Decline",
+      "approve": {
+        "move": "Approve and move bookings",
+        "patient-picks": "Approve and tell patients",
+        "cancel-refund": "Approve and cancel bookings",
+        "none": "Approve leave"
+      }
+    },
+    "declineLeave": {
+      "title": "Decline this leave request?",
+      "description": "We tell {name} why; {sex, select, f {she} other {he}} can send a new request",
+      "reason": "Reason",
+      "placeholder": "Write the reason",
+      "back": "Back",
+      "confirm": "Decline request"
+    },
+    "addLeave": {
+      "title": "Add leave",
+      "description": "We check affected bookings before saving",
+      "staff": "Staff",
+      "staffPlaceholder": "Choose a staff member",
+      "selfOnly": "You can only request leave for yourself.",
+      "type": "Leave type",
+      "from": "From",
+      "to": "To",
+      "note": "Note",
+      "noneAffected": "No bookings are affected in this period.",
+      "affectedAdmin": "{count} in this period. We save it as waiting so you can choose what happens to them.",
+      "affectedSelf": "{count} in this period; the admin decides what happens to them if approved.",
+      "checking": "Checking bookings…",
+      "cancel": "Cancel",
+      "save": "Save leave"
+    },
+    "addHoliday": {
+      "title": "Add holiday",
+      "editTitle": "Edit holiday",
+      "description": "Booking closes automatically on these days",
+      "name": "Holiday name",
+      "from": "From",
+      "to": "To",
+      "branches": "Branches",
+      "allBranches": "All branches",
+      "mode": "What happens on these days?",
+      "closed": "Closed",
+      "short": "Short hours",
+      "opens": "Opens",
+      "closes": "Closes",
+      "er": "Keep the ER open",
+      "impact": "{count} fall on these days; we will ask those patients to pick another time.",
+      "noImpact": "No bookings fall on these days.",
+      "cancel": "Cancel",
+      "save": "Save holiday"
+    }
+  },
+  "toasts": {
+    "leave": {
+      "approved": "Leave approved",
+      "approvedMove": "{count} to {name}; patients told",
+      "approvedPick": "{count} to pick a new time",
+      "approvedCancel": "{count}; online payments refunded",
+      "approvedNone": "{name} · {period}",
+      "declined": "Leave request declined",
+      "declinedBody": "{name} was told why",
+      "added": "Leave added",
+      "addedBody": "{name} · {period}",
+      "requested": "Leave request sent",
+      "requestedBody": "{period} · waiting for approval",
+      "holiday": "Holiday added",
+      "holidayEdited": "Holiday saved",
+      "holidayBody": "{name} · {period}"
+    }
+  },
+  "states": {
+    "error": {
+      "workingDays": "We couldn't load working hours",
+      "staff": "We couldn't load staff schedules",
+      "rules": "We couldn't load booking rules",
+      "leave": "We couldn't load leave and holidays",
+      "detail": "We couldn't load this schedule"
+    }
+  }
+}

@@ -1,24 +1,52 @@
 import { Suspense } from 'react'
 import { connection } from 'next/server'
 import { notFound } from 'next/navigation'
-import { readCollection } from '@/lib/server/store'
-import { ModulePage, ModuleLoadingView } from '@/components/portal/pages/module-page'
+import { getSession } from '@/lib/server/session'
+import { nowOf } from '@/lib/server/bookings'
+import { staffDetail, staffOptionsFor, readPeople, person } from '@/lib/server/schedule'
+import { access } from '@/lib/domain/roles'
+import { dayOf } from '@/lib/domain/bookings'
+import { PageStack } from '@/components/portal/pages/module-page'
+import { ScheduleTop } from '@/components/portal/schedule/states/schedule-top'
+import { ScheduleSkeleton } from '@/components/portal/schedule/states/schedule-states'
+import { DoctorView } from '@/components/portal/schedule/doctor/doctor-view'
 
-// /schedule/staff/:id — Doctor schedule (2012:2994). Last crumb = the staff member's name («د. ريم الشهري»).
-// cacheComponents: params + store are request data, read inside this page's own Suspense (instant navigation).
-export default function Page({ params }) {
+// /schedule/staff/:id — Doctor schedule (2012:2994 / EN 2016:13652; WAVE3_MAP §2.5). Last crumb = the staff member's
+// name. Unknown id (or someone outside the user's branches) → notFound(). ?week=YYYY-MM-DD picks the week (Sunday).
+// Dev only: ?state=loading|error.
+export default function Page({ params, searchParams }) {
   return (
-    <Suspense fallback={<ModuleLoadingView />}>
-      <StaffSchedule params={params} />
-    </Suspense>
+    <PageStack>
+      <Suspense
+        fallback={
+          <>
+            <ScheduleTop primaryOnly disabled />
+            <ScheduleSkeleton view="detail" />
+          </>
+        }
+      >
+        <StaffSchedule params={params} searchParams={searchParams} />
+      </Suspense>
+    </PageStack>
   )
 }
 
-async function StaffSchedule({ params }) {
+async function StaffSchedule({ params, searchParams }) {
   await connection()
-  const { locale, id } = await params
-  const users = await readCollection('users')
-  const user = users.find((u) => u.id === id)
-  if (!user) notFound()
-  return <ModulePage crumbLabel={user.name?.[locale] ?? id} />
+  const [{ id }, sp, s] = await Promise.all([params, searchParams, getSession()])
+  const dev = process.env.NODE_ENV !== 'production' ? sp.state : null
+  if (dev === 'error') throw new Error('[dev] schedule detail error state')
+  const d = await staffDetail(s, decodeURIComponent(id), { weekStart: sp.week })
+  if (!d) notFound()
+  if (dev === 'loading')
+    return (
+      <>
+        <ScheduleTop primaryOnly disabled />
+        <ScheduleSkeleton view="detail" />
+      </>
+    )
+  const [staff, P] = await Promise.all([staffOptionsFor(s), readPeople()])
+  const requestOnly = access(s.role, 'leave-holidays') !== 'full'
+  const me = s.user ? person(s.user, P.clinics) : null
+  return <DoctorView d={d} staff={staff} me={me} requestOnly={requestOnly} today={dayOf(nowOf(s))} />
 }

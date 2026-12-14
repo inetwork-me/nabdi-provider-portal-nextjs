@@ -1,1 +1,230 @@
-{}
+{
+  "leave": {
+    "count": {
+      "bookings": "{n, plural, zero {ما فيه مواعيد} one {موعد واحد} two {موعدين} few {{m} مواعيد} other {{m} موعد}}",
+      "affected": "{n, plural, zero {ما فيه مواعيد} one {موعد واحد يتأثر} two {موعدين يتأثرون} few {{m} مواعيد تتأثر} other {{m} موعد يتأثر}}",
+      "moved": "{n, plural, zero {ما انتقل شي} one {موعد واحد انتقل} two {موعدين انتقلوا} few {{m} مواعيد انتقلت} other {{m} موعد انتقل}}",
+      "told": "{n, plural, zero {ما فيه مواعيد} one {موعد واحد بلّغنا صاحبه} two {موعدين بلّغنا أصحابها} few {{m} مواعيد بلّغنا أصحابها} other {{m} موعد بلّغنا أصحابها}}",
+      "cancelled": "{n, plural, zero {ما فيه مواعيد} one {موعد واحد انلغى} two {موعدين انلغوا} few {{m} مواعيد انلغت} other {{m} موعد انلغى}}",
+      "days": "{n, plural, one {يوم واحد} two {يومين} few {{m} أيام} other {{m} يوم}}",
+      "doctors": "{n, plural, one {طبيب} two {طبيبين} few {{m} أطباء} other {{m} طبيب}}",
+      "nurses": "{n, plural, one {ممرضة} two {ممرضتين} few {{m} ممرضات} other {{m} ممرضة}}",
+      "staff": "{n, plural, one {موظف} two {موظفين} few {{m} موظفين} other {{m} موظف}}"
+    },
+    "period": {
+      "range": "من {from} إلى {to}"
+    },
+    "stats": {
+      "waiting": "طلبات بانتظارك",
+      "waitingSub": "ردّ عليها قبل {date}",
+      "waitingNone": "ما فيه طلبات تنتظر ردّك",
+      "month": "إجازات هالشهر",
+      "monthSub": "{a} و{b}",
+      "monthNone": "ما فيه إجازات هالشهر",
+      "affected": "مواعيد متأثرة",
+      "affectedSub": "تحتاج نقل لو وافقت",
+      "nextHoliday": "العطلة الجاية",
+      "nextHolidayNone": "ما فيه عطل جاية"
+    },
+    "table": {
+      "title": "طلبات الإجازة",
+      "statusAll": "كل الحالات",
+      "statusLabel": "فلتر الحالة",
+      "staff": "الموظف",
+      "type": "النوع",
+      "period": "الفترة",
+      "bookings": "المواعيد",
+      "status": "الحالة",
+      "actions": "الإجراءات",
+      "approve": "وافق",
+      "decline": "ارفض",
+      "details": "التفاصيل",
+      "approveAria": "وافق على إجازة {name}",
+      "declineAria": "ارفض إجازة {name}",
+      "detailsAria": "تفاصيل جدول {name}"
+    },
+    "empty": {
+      "title": "ما فيه طلبات إجازة",
+      "body": "لما أحد من الطاقم يطلب إجازة يطلع طلبه هنا.",
+      "filtered": "ما فيه طلبات بهالحالة."
+    },
+    "holidays": {
+      "title": "العطل الرسمية {year}",
+      "sub": "الحجز يتقفل تلقائي في أيام الإغلاق، والمواعيد المتأثرة نبلغ أصحابها",
+      "add": "أضف عطلة",
+      "edit": "عدّل",
+      "editAria": "عدّل {name}",
+      "allBranches": "كل الفروع",
+      "empty": "ما فيه عطل مضافة لهالسنة."
+    },
+    "dept": {
+      "admin": "إدارة",
+      "receptionist": "استقبال",
+      "coordinator": "تنسيق",
+      "field": "تمريض",
+      "accountant": "محاسبة",
+      "doctor": "طبيب"
+    }
+  },
+  "detail": {
+    "stats": {
+      "hours": "ساعات هالأسبوع",
+      "hoursSub": "{n, plural, zero {ما فيه دوام هالأسبوع} one {يوم دوام واحد} two {يومين دوام} few {{m} أيام دوام} other {{m} يوم دوام}}",
+      "booked": "مواعيد محجوزة",
+      "bookedSub": "من {m} موعد متاح",
+      "fill": "نسبة الامتلاء",
+      "fillSub": "أعلى يوم: {day}",
+      "fillNone": "ما فيه حجوزات هالأسبوع",
+      "nextLeave": "{sex, select, f {إجازتها الجاية} other {إجازته الجاية}}",
+      "nextLeaveSub": "{days} · موافق عليها",
+      "nextLeaveNone": "ما فيه إجازة جاية"
+    },
+    "profile": {
+      "clinic": "العيادة",
+      "branches": "الفروع",
+      "slot": "مدة الموعد",
+      "slotValue": "{n, plural, one {دقيقة} two {دقيقتين} few {{m} دقائق} other {{m} دقيقة}}",
+      "channels": "القنوات",
+      "channelsNone": "كل القنوات موقفة",
+      "branchDays": "{name} ({days})",
+      "channel": {
+        "nabdi": "نبضي",
+        "online": "أونلاين",
+        "walkin": "بدون موعد"
+      }
+    },
+    "leave": {
+      "title": "الإجازات",
+      "empty": "ما فيه إجازات مسجلة.",
+      "moved": "{count} ل{name}، والمرضى وصلهم إشعار."
+    },
+    "weekly": {
+      "title": "{sex, select, f {دوامها الأسبوعي} other {دوامه الأسبوعي}}",
+      "hours": "{from} إلى {to}",
+      "closed": "الفرع مغلق",
+      "holiday": "عطلة",
+      "off": "راحة",
+      "rowAria": "افتح {day} في التقويم"
+    },
+    "today": {
+      "title": "مواعيد اليوم · {day}",
+      "open": "{sex, select, f {افتح يومها} other {افتح يومه}}",
+      "legend": "{booked} محجوزة · {open} فاضية لين {time}",
+      "slotsLabel": "مواعيد اليوم",
+      "none": "ما فيه مواعيد باقية لين {time}.",
+      "closed": {
+        "leave": "اليوم إجازة، والحجز مقفل.",
+        "no-shift": "ما فيه دوام اليوم.",
+        "closed": "الفرع مقفل اليوم.",
+        "holiday": "اليوم عطلة، والحجز مقفل."
+      }
+    }
+  },
+  "dialogs": {
+    "reviewLeave": {
+      "title": "طلب إجازة {name}",
+      "description": "{type} {period}",
+      "reason": "السبب",
+      "note": "ملاحظة",
+      "submitted": "{sex, select, f {قدّمته} other {قدّمه}}",
+      "submittedValue": "{date} · {via}",
+      "via": {
+        "app": "من التطبيق",
+        "portal": "من البوابة"
+      },
+      "affected": "المواعيد المتأثرة",
+      "more": "{n, plural, one {وموعد ثاني} two {وموعدين ثانيين} few {و{m} مواعيد ثانية} other {و{m} موعد ثاني}}",
+      "question": "وش نسوي بالمواعيد لو وافقت؟",
+      "move": "ننقلها ل{name}",
+      "moveDesc": "{sex, select, f {عندها نفس الأوقات فاضية} other {عنده نفس الأوقات فاضية}}",
+      "moveNone": "ننقلها لطبيب ثاني",
+      "moveNoneDesc": "ما فيه طبيب فاضي بنفس الأوقات",
+      "pick": "نخلي المريض يختار موعد ثاني",
+      "pickDesc": "يبقى موعده زي ما هو لين يختار وقت جديد",
+      "cancel": "نلغيها ونرجّع المبلغ",
+      "cancelDesc": "اللي دفع أونلاين يرجع له المبلغ تلقائي",
+      "helper": "نبلغ المرضى برسالة نصية وواتساب وتطبيق نبضي",
+      "noneAffected": "ما فيه مواعيد متأثرة بهالفترة.",
+      "checking": "نشيك على المواعيد…",
+      "decline": "ارفض",
+      "approve": {
+        "move": "وافق وانقل المواعيد",
+        "patient-picks": "وافق وبلّغ المرضى",
+        "cancel-refund": "وافق وألغِ المواعيد",
+        "none": "وافق على الإجازة"
+      }
+    },
+    "declineLeave": {
+      "title": "ترفض طلب الإجازة؟",
+      "description": "نبلغ {name} بالسبب، و{sex, select, f {تقدر تقدّم} other {يقدر يقدّم}} طلب جديد",
+      "reason": "السبب",
+      "placeholder": "اكتب السبب",
+      "back": "تراجع",
+      "confirm": "ارفض الطلب"
+    },
+    "addLeave": {
+      "title": "أضف إجازة",
+      "description": "نشيك على المواعيد المتأثرة قبل الحفظ",
+      "staff": "الموظف",
+      "staffPlaceholder": "اختر الموظف",
+      "selfOnly": "تقدر تطلب إجازة لنفسك بس.",
+      "type": "نوع الإجازة",
+      "from": "من",
+      "to": "إلى",
+      "note": "ملاحظة",
+      "noneAffected": "ما فيه مواعيد متأثرة بهالفترة.",
+      "affectedAdmin": "فيه {count} بهالفترة. نحفظها بانتظار الموافقة وتختار وش يصير فيها.",
+      "affectedSelf": "فيه {count} بهالفترة، والإدارة تقرر وش يصير فيها لو وافقت.",
+      "checking": "نشيك على المواعيد…",
+      "cancel": "إلغاء",
+      "save": "احفظ الإجازة"
+    },
+    "addHoliday": {
+      "title": "أضف عطلة",
+      "editTitle": "عدّل العطلة",
+      "description": "الحجز يتقفل تلقائي في أيامها",
+      "name": "اسم العطلة",
+      "from": "من",
+      "to": "إلى",
+      "branches": "الفروع",
+      "allBranches": "كل الفروع",
+      "mode": "وش يصير فيها؟",
+      "closed": "مغلق",
+      "short": "ساعات مختصرة",
+      "opens": "يفتح",
+      "closes": "يقفل",
+      "er": "الطوارئ تبقى شغالة",
+      "impact": "فيه {count} بهالأيام، نبلغ أصحابها ونطلب منهم يختارون موعد ثاني.",
+      "noImpact": "ما فيه مواعيد بهالأيام.",
+      "cancel": "إلغاء",
+      "save": "احفظ العطلة"
+    }
+  },
+  "toasts": {
+    "leave": {
+      "approved": "وافقت على الإجازة",
+      "approvedMove": "{count} ل{name} وبلّغنا المرضى",
+      "approvedPick": "بلّغنا أصحاب {count} يختارون موعد ثاني",
+      "approvedCancel": "{count} ورجّعنا المبلغ للي دفعوا أونلاين",
+      "approvedNone": "{name} · {period}",
+      "declined": "رفضت طلب الإجازة",
+      "declinedBody": "بلّغنا {name} بالسبب",
+      "added": "انضافت الإجازة",
+      "addedBody": "{name} · {period}",
+      "requested": "انرسل طلب الإجازة",
+      "requestedBody": "{period} · بانتظار الموافقة",
+      "holiday": "انضافت العطلة",
+      "holidayEdited": "انحفظت العطلة",
+      "holidayBody": "{name} · {period}"
+    }
+  },
+  "states": {
+    "error": {
+      "workingDays": "ما قدرنا نجيب ساعات العمل",
+      "staff": "ما قدرنا نجيب جداول الطاقم",
+      "rules": "ما قدرنا نجيب قواعد المواعيد",
+      "leave": "ما قدرنا نجيب الإجازات والعطل",
+      "detail": "ما قدرنا نجيب الجدول"
+    }
+  }
+}

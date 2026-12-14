@@ -3,7 +3,7 @@
 // From / To pair of Hijri Date Fields (Add leave 3.9, Add holiday 3.4, Special hours 3.6): DS Field + DateField ×2,
 // "Field pair" gap 12. DOM order from → to, so AR shows «من» on the right and EN "From" on the left (map §3).
 // Props: { from, to, onChange({ from, to }), labels: { from, to }, minDate, maxDate, today, disabled, invalid, idPrefix }
-// Choosing a `from` after `to` moves `to` along (single-day ranges stay valid).
+// Choosing a `from` after `to` moves `to` along (single-day ranges stay valid); a first `from` fills `to` too.
 import { Field, FieldLabel } from '@/components/ui/field'
 import { DateField } from '@/components/nabdi/date-field'
 
@@ -12,6 +12,8 @@ export function DateRangeField({ from, to, onChange, labels, minDate, maxDate, t
     const f = next.from ?? from
     let t = next.to ?? to
     if (f && t && t < f) t = f
+    // Picking `from` with no `to` yet makes a one-day range (Add leave / Add holiday default).
+    if (f && !t && next.from) t = f
     onChange({ from: f, to: t })
   }
   return (
