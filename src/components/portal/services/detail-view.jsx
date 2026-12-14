@@ -72,6 +72,8 @@ export function ServiceDetailView({ data, branches }) {
     {
       key: 'rating',
       icon: 'star-1',
+      // Figma 2020:2285 / 2023:9000: amber star on warning-soft.
+      iconTone: 'warning',
       value: stats.rating != null ? String(stats.rating) : '—',
       caption: stats.rating != null ? td('stats.ratingSub', { m: String(stats.ratingCount ?? 0) }) : td('stats.ratingNone'),
     },
@@ -88,7 +90,7 @@ export function ServiceDetailView({ data, branches }) {
       <ServicesTop service={s} crumbLabel={name} />
       <div className="grid grid-cols-2 gap-4 lg:grid-cols-4">
         {statItems.map((x) => (
-          <StatCard key={x.key} label={td(`stats.${x.key}`)} icon={x.icon} value={x.value} caption={x.caption} />
+          <StatCard key={x.key} label={td(`stats.${x.key}`)} icon={x.icon} iconTone={x.iconTone} value={x.value} caption={x.caption} />
         ))}
       </div>
 
@@ -119,7 +121,7 @@ export function ServiceDetailView({ data, branches }) {
                       <li key={d.id} className="flex items-center gap-3">
                         <Avatar initials={f.name(d.initials)} />
                         <div className="flex min-w-0 flex-col">
-                          <span className="type-label-sm text-foreground">{f.name(d.name)}</span>
+                          <span className="type-label text-foreground">{f.name(d.name)}</span>
                           <span className="type-caption text-muted-foreground">
                             {days ? `${days} · ${td('availability.range', { from: hm(d.from, locale), to: hm(d.to, locale) })}` : td('availability.none')}
                           </span>
@@ -156,12 +158,15 @@ export function ServiceDetailView({ data, branches }) {
             {recent.length ? (
               <ul className="flex flex-col gap-2">
                 {recent.map((r) => {
-                  const result = t(`logResult.${r.result}`)
+                  // Figma draws the result only on price rows («تعديل السعر · طبّق على طول»); duration / text edits always
+                  // apply at once, so their caption is date · person.
+                  const priceRow = ['price', 'new', 'approved', 'declined', 'withdrawn'].includes(r.kind)
+                  const result = priceRow ? t(`logResult.${r.result}`) : ''
                   const who = r.by === 'nabdi' ? t('log.nabdi') : f.name(r.byPerson?.name)
                   return (
                     <li key={r.id} className="flex flex-col gap-0.5 rounded-lg bg-muted px-3 py-2.5">
                       <span className="type-label-sm text-foreground">{f.logChange(r)}</span>
-                      <span className="type-caption text-muted-foreground">{[f.day(r.at), who, locale === 'en' ? result.charAt(0).toLowerCase() + result.slice(1) : result].filter(Boolean).join(' · ')}</span>
+                      <span className="type-caption text-muted-foreground">{[f.day(r.at), who, locale === 'en' && result ? result.charAt(0).toLowerCase() + result.slice(1) : result].filter(Boolean).join(' · ')}</span>
                     </li>
                   )
                 })}

@@ -39,8 +39,18 @@ export const clock = (hhmm, locale) => formatTime(`2026-01-01T${hhmm}:00+03:00`,
 // Users carry no gender (seed); the copy that addresses a person follows the first name. «ممارسة» / «مديرة» titles
 // end in ة too. Inference flagged in the Wave 3 report.
 const FEMALE = new Set(['نوف', 'ريم', 'هيفاء', 'منى', 'سارة', 'نورة', 'هند', 'أمل', 'مها', 'عبير', 'ريما', 'لمى'])
-/** 'f' | 'm' for ICU selects. */
+/** The seeded `sex` when the record carries it ('f' | 'm', also 'female' / 'male'), else null. */
+export function seededSex(p) {
+  const v = typeof p?.sex === 'string' ? p.sex.toLowerCase() : ''
+  if (v === 'f' || v === 'female') return 'f'
+  if (v === 'm' || v === 'male') return 'm'
+  return null
+}
+
+/** 'f' | 'm' for ICU selects: the user's real `sex` (seed), else the first-name heuristic below. */
 export function staffSex(p) {
+  const seeded = seededSex(p)
+  if (seeded) return seeded
   const ar = pick(p?.name, 'ar').replace(/^د\.\s*/, '')
   const first = ar.split(' ')[0] ?? ''
   if (FEMALE.has(first) || /ة$/.test(first)) return 'f'

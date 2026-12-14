@@ -186,6 +186,7 @@
       "resendTitle": "Edit and resend",
       "description": "Patients see it once Nabdi approves it",
       "name": "Service name",
+      "nameOther": "Service name in Arabic",
       "category": "Category",
       "specialty": "Nabdi specialty",
       "specialtyNone": "Choose a specialty",
@@ -205,6 +206,7 @@
       },
       "errors": {
         "name": "Enter the service name.",
+        "nameOther": "Enter the service name in Arabic.",
         "price": "Enter a valid price, like 220.00.",
         "branches": "Choose at least one branch."
       }
@@ -217,7 +219,7 @@
       "change": "Change",
       "earn": "You earn per booking",
       "ok": "Within the limit: applies at once to new bookings. Booked appointments keep their price.",
-      "review": "Above 15%, so it goes to Nabdi review. The current price stays until approved.",
+      "review": "More than 15% change, so it goes to Nabdi review. The current price stays until approved.",
       "reason": "Reason",
       "invalid": "Enter a valid price, like 260.00.",
       "cancel": "Cancel",

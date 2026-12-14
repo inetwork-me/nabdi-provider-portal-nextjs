@@ -25,7 +25,7 @@ export function AffectedBookings({ rows = [], title, countLabel, moreLabel, max 
       {shown.map((r) => (
         <Link key={r.id} href={`/bookings/${r.id}`} className="flex items-center justify-between gap-3 border-t border-border px-3 py-2.5 text-sm outline-none hover:bg-muted/50 focus-visible:ring-[3px] focus-visible:ring-ring/50">
           <span className="font-medium text-foreground">{pick(r.patient?.name, locale)}</span>
-          <span className="text-muted-foreground">{f.when(r.startsAt)}</span>
+          <span className="type-caption text-muted-foreground">{f.when(r.startsAt)}</span>
         </Link>
       ))}
       {more > 0 && moreLabel ? <div className="border-t border-border px-3 py-2.5 text-xs text-primary">{moreLabel(more)}</div> : null}

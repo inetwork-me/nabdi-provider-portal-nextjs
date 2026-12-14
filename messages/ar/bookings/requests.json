@@ -158,7 +158,8 @@
       "detailsSent": "انرسلت التفاصيل {channels}",
       "someone": "الفريق",
       "moved": "انتقل من {from} إلى {to}",
-      "notice": "طلبنا من المريض يختار موعد ثاني {channels}"
+      "notice": "طلبنا من المريض يختار موعد ثاني {channels}",
+      "noticeCleared": "ما عاد يحتاج يغيّر موعده، الموعد باقي وبلّغنا المريض"
     },
     "patient": {
       "title": "المريض",

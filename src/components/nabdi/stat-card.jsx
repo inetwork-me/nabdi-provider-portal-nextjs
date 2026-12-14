@@ -10,8 +10,16 @@ import { Badge } from '@/components/ui/badge'
  * Rows: 4 per row desktop, 2 tablet (gap 24 / 16); h-full so a row is equal height. No chart inside.
  */
 const DEFAULT_TONE = { up: 'success', down: 'destructive', neutral: 'secondary' }
+/** iconTone: the icon tile's colour (default primary-soft). Rating tiles use `warning` (amber star on warning-soft). */
+const ICON_TONE = {
+  primary: 'bg-primary-soft text-primary',
+  warning: 'bg-warning-soft text-warning',
+  success: 'bg-success-soft text-success-soft-foreground',
+  destructive: 'bg-destructive-soft text-destructive-soft-foreground',
+  info: 'bg-info-soft text-info-soft-foreground',
+}
 
-export function StatCard({ label, icon, value, delta, trend = 'neutral', tone, caption, className, ...props }) {
+export function StatCard({ label, icon, iconTone = 'primary', value, delta, trend = 'neutral', tone, caption, className, ...props }) {
   return (
     <div
       data-slot="stat-card"
@@ -22,7 +30,7 @@ export function StatCard({ label, icon, value, delta, trend = 'neutral', tone, c
       <div className="flex items-start gap-3">
         <div className="min-w-0 flex-1 pt-1 type-body-sm text-muted-foreground">{label}</div>
         {icon && (
-          <span className="flex size-9 shrink-0 items-center justify-center rounded-md bg-primary-soft text-primary" aria-hidden="true">
+          <span className={cn('flex size-9 shrink-0 items-center justify-center rounded-md', ICON_TONE[iconTone] ?? ICON_TONE.primary)} aria-hidden="true">
             <Icon name={icon} size={18} />
           </span>
         )}

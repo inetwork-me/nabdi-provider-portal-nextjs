@@ -41,7 +41,7 @@ export function DeclineLeaveDialog({ leave, onOpenChange }) {
     onOpenChange?.(open)
   }
   const confirm = async () => {
-    const res = await run('decline-leave', { id: lv.id, reason: reason.trim() }, { success: [tt('declined'), tt('declinedBody', { name: short })], tone: 'info' })
+    const res = await run('decline-leave', { id: lv.id, branchId: lv.branchId, reason: reason.trim() }, { success: [tt('declined'), tt('declinedBody', { name: short })], tone: 'info' })
     if (res) close(false)
   }
 

@@ -136,6 +136,9 @@ export function BookingDetailView({ booking: b, users, serverNow }) {
         return td('activity.moved', { from: actor(a.from) ? pick(actor(a.from).name, locale) : td('activity.someone'), to: actor(a.to) ? pick(actor(a.to).name, locale) : td('activity.someone') })
       case 'notice':
         return td('activity.notice', { channels: f.channelList(a.channels ?? []) })
+      // Review S3: the holiday / leave behind the notice was removed or moved; the booking keeps its slot.
+      case 'notice-cleared':
+        return td('activity.noticeCleared')
       default:
         return a.type
     }

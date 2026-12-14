@@ -18,6 +18,7 @@ const T = {
     days: 'الأيام',
     morning: 'الصباح',
     evening: 'المساء',
+    night: 'الليل',
     cont: 'كمّل',
     more: 'تواريخ ثانية',
     ah: 'هـ',
@@ -31,6 +32,7 @@ const T = {
     days: 'Days',
     morning: 'Morning',
     evening: 'Evening',
+    night: 'Night',
     cont: 'Continue',
     more: 'More dates',
     ah: ' AH',
@@ -151,6 +153,11 @@ export function TimeSlotPicker({
   }, [from])
 
   const slots = (date && getSlots?.(date)) || { morning: [], evening: [] }
+  // Night group (Wave 3 review): slots from 10 PM and after midnight (special hours such as Ramadan 8 PM–2 AM) read
+  // «الليل» / "Night", not «المساء». `slots.night` may also be passed explicitly.
+  const isNight = (x) => x.time >= '22:00' || x.time < '05:00'
+  const evening = slots.night ? (slots.evening ?? []) : (slots.evening ?? []).filter((x) => !isNight(x))
+  const night = slots.night ?? (slots.evening ?? []).filter(isNight)
   const dayStop = days.includes(date) ? date : days.find((d) => !isDayDisabled?.(d))
 
   const h = date ? toHijri(date) : null
@@ -218,8 +225,11 @@ export function TimeSlotPicker({
       {slots.morning?.length > 0 && (
         <SlotGroup id={`${uid}-am`} icon="sun-1" label={t.morning} slots={slots.morning} value={time} onChange={onTimeChange} locale={locale} rtl={rtl} strikeBooked={strikeBooked} slotColumns={slotColumns} />
       )}
-      {slots.evening?.length > 0 && (
-        <SlotGroup id={`${uid}-pm`} icon="moon" label={t.evening} slots={slots.evening} value={time} onChange={onTimeChange} locale={locale} rtl={rtl} strikeBooked={strikeBooked} slotColumns={slotColumns} />
+      {evening.length > 0 && (
+        <SlotGroup id={`${uid}-pm`} icon="moon" label={t.evening} slots={evening} value={time} onChange={onTimeChange} locale={locale} rtl={rtl} strikeBooked={strikeBooked} slotColumns={slotColumns} />
+      )}
+      {night.length > 0 && (
+        <SlotGroup id={`${uid}-night`} icon="moon" label={t.night} slots={night} value={time} onChange={onTimeChange} locale={locale} rtl={rtl} strikeBooked={strikeBooked} slotColumns={slotColumns} />
       )}
 
       <Separator />

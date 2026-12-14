@@ -9,19 +9,15 @@ import * as React from 'react'
 import { useTranslations } from 'next-intl'
 import { useSearchParams } from 'next/navigation'
 import { usePathname } from '@/i18n/navigation'
-import { access } from '@/lib/domain/roles'
+
 import { notify } from '@/components/nabdi/notify'
 import { PageCrumbs } from '@/components/portal/app-shell/page-crumbs'
 import { TabsRow } from '@/components/portal/page-top'
 import { usePageContext } from './page-context'
 import { MODULES, matchRoute, fillPath, moduleOfHref } from './routes'
+import { allowed, tabsFor } from './tab-access'
 
-/** Role check for one action spec. role undefined (no session yet) = not gated. */
-export function allowed(role, spec) {
-  if (role === undefined || !spec?.flow) return true
-  const a = access(role, spec.flow)
-  return spec.need === 'any' ? a !== 'none' : a === 'full'
-}
+export { allowed, tabsFor }
 
 const withExportIcon = (a) => a && { ...a, icon: a.icon ?? 'export' }
 
@@ -84,10 +80,17 @@ function useMatchNs(pathname) {
   return m ? MODULES[m.route.module].ns : 'common'
 }
 
+
+/** tabsFor with the session role from the page context. */
+export function useVisibleTabs(mod) {
+  const { role } = usePageContext()
+  return tabsFor(mod, role)
+}
+
 function useTabs(mod) {
   const t = useTranslations(mod.ns)
   const { counts = {} } = usePageContext()
-  return (mod.tabs ?? []).map((tab) => ({
+  return useVisibleTabs(mod).map((tab) => ({
     value: tab.value,
     label: t(tab.label),
     href: tab.href,

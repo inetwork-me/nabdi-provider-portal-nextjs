@@ -97,10 +97,9 @@ export function AddHolidayDialog({ open, onOpenChange, branches = [], today, hol
       erOpen: form.erOpen,
     }
     const msg = [tt(holiday ? 'holidayEdited' : 'holiday'), tt('holidayBody', { name: form.name.trim(), period: f.period(form.from, to) })]
-    // Edit = add the new row first (nothing is lost if it fails), then remove the old one.
-    const res = await run('add-holiday', body, holiday ? { refresh: false } : { success: msg })
+    // Edit = `update-holiday` in place (same id; only newly affected bookings are told, review S3).
+    const res = holiday ? await run('update-holiday', { id: holiday.id, ...body }, { success: msg }) : await run('add-holiday', body, { success: msg })
     if (!res) return
-    if (holiday) await run('delete-holiday', { id: holiday.id }, { success: msg })
     onOpenChange?.(false)
   }
 

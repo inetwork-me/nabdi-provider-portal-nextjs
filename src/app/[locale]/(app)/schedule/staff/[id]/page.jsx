@@ -1,9 +1,11 @@
 import { Suspense } from 'react'
 import { connection } from 'next/server'
 import { notFound } from 'next/navigation'
+import { getLocale } from 'next-intl/server'
+import { redirect } from '@/i18n/navigation'
 import { getSession } from '@/lib/server/session'
 import { nowOf } from '@/lib/server/bookings'
-import { staffDetail, staffOptionsFor, readPeople, person } from '@/lib/server/schedule'
+import { canOpenStaffPage, staffDetail, staffOptionsFor, readPeople, person } from '@/lib/server/schedule'
 import { access } from '@/lib/domain/roles'
 import { dayOf } from '@/lib/domain/bookings'
 import { PageStack } from '@/components/portal/pages/module-page'
@@ -36,7 +38,11 @@ async function StaffSchedule({ params, searchParams }) {
   const [{ id }, sp, s] = await Promise.all([params, searchParams, getSession()])
   const dev = process.env.NODE_ENV !== 'production' ? sp.state : null
   if (dev === 'error') throw new Error('[dev] schedule detail error state')
-  const d = await staffDetail(s, decodeURIComponent(id), { weekStart: sp.week })
+  const staffId = decodeURIComponent(id)
+  // Review S1 (lead decision): only Staff-schedules roles (admin) open anyone's page; everyone else opens their own
+  // page only. Someone else's page → Leave & holidays (the tab every role keeps), not a 404.
+  if (!canOpenStaffPage(s, staffId)) redirect({ href: '/schedule/leave', locale: await getLocale() })
+  const d = await staffDetail(s, staffId, { weekStart: sp.week })
   if (!d) notFound()
   if (dev === 'loading')
     return (

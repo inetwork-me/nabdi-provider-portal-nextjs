@@ -9,11 +9,12 @@
 import { useTranslations } from 'next-intl'
 import { PageCrumbs } from '@/components/portal/app-shell/page-crumbs'
 import { TabsRow } from '@/components/portal/page-top'
-import { useRouteTop } from '@/components/portal/pages/route-top'
+import { useRouteTop, useVisibleTabs } from '@/components/portal/pages/route-top'
 
 export function ScheduleTop({ actions: own, crumbLabel, primaryOnly = false, disabled = false }) {
   const t = useTranslations('schedule')
   const top = useRouteTop({ crumbLabel })
+  const visible = useVisibleTabs(top?.module)
   if (!top) return null
   const { route, module: mod, crumbs, tabLabel } = top
   let actions = own ?? top.actions
@@ -21,7 +22,7 @@ export function ScheduleTop({ actions: own, crumbLabel, primaryOnly = false, dis
   if (actions && disabled) {
     actions = Object.fromEntries(Object.entries(actions).map(([k, a]) => [k, a && { ...a, href: undefined, onClick: undefined, disabled: true }]))
   }
-  const tabs = route.tab && mod.tabs ? mod.tabs.map((x) => ({ value: x.value, label: t(x.label), href: x.href })) : null
+  const tabs = route.tab && mod.tabs ? visible.map((x) => ({ value: x.value, label: t(x.label), href: x.href })) : null
   return (
     <>
       <PageCrumbs items={crumbs} />

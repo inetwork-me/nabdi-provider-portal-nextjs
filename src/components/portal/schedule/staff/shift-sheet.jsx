@@ -120,7 +120,7 @@ export function ShiftSheet({ draft, onOpenChange, staffOptions = [], branch, bra
     }
   }
   const remove = async () => {
-    const res = await run('delete-shift', { id: d.shiftId }, { success: [tt('shiftDeleted'), tt('shiftBody', { name: pick(staff?.name, locale), day: hijriDayLabel(f.date, locale) })] })
+    const res = await run('delete-shift', { id: d.shiftId, branchId: branch?.id }, { success: [tt('shiftDeleted'), tt('shiftBody', { name: pick(staff?.name, locale), day: hijriDayLabel(f.date, locale) })] })
     if (res) onOpenChange(false)
   }
 
@@ -165,11 +165,12 @@ export function ShiftSheet({ draft, onOpenChange, staffOptions = [], branch, bra
                 const p = presetFor(v, f.date)
                 set(p ? { kind: v, from: p.from, to: p.to } : { kind: v })
               }}
+              // Figma 2013:3881: rows 32 apart at desktop; below lg the 42 px ChoiceRow keeps the touch target.
               className="gap-1"
             >
-              <ChoiceRow control="radio" value="morning" label={t('morning', { range: range(presetFor('morning', f.date)) })} />
-              <ChoiceRow control="radio" value="evening" label={t('evening', { range: range(presetFor('evening', f.date)) })} />
-              <ChoiceRow control="radio" value="custom" label={t('custom')} />
+              <ChoiceRow control="radio" value="morning" className="lg:min-h-7" label={t('morning', { range: range(presetFor('morning', f.date)) })} />
+              <ChoiceRow control="radio" value="evening" className="lg:min-h-7" label={t('evening', { range: range(presetFor('evening', f.date)) })} />
+              <ChoiceRow control="radio" value="custom" className="lg:min-h-7" label={t('custom')} />
             </RadioGroup>
           </Field>
           <div className="grid grid-cols-2 gap-3">

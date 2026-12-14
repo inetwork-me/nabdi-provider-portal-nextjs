@@ -101,7 +101,9 @@ export function StaffWeekView({ data, staffOptions, branches }) {
       })
     : null
   const alert = first && (
-    <Alert variant="warning" icon="warning-2">
+    // Figma 2007:1075 / 2016:8579 draw the warning TRIANGLE. In iconsax-reactjs that glyph is `danger` (the Alert
+    // warning default); iconsax `warning-2` is the rounded hexagon the review read as a circle.
+    <Alert variant="warning" icon="danger">
       <AlertTitle>
         {alertText}
         {data.conflicts.length > 1 && ` ${t('conflictMore', count(data.conflicts.length - 1))}`}

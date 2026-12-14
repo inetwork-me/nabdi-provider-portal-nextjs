@@ -26,6 +26,7 @@
   },
   "errors": {
     "conflict": "They have a shift at another branch at the same time. Resolve it before saving.",
+    "pastDate": "That leave ends before today. Pick dates from today on.",
     "overlap": "Another shift or period is already at that time.",
     "coverBusy": "No doctor is free at the same times.",
     "notPending": "This request has already been answered.",
@@ -37,7 +38,7 @@
     "devOnly": "Only available in development."
   },
   "leaveStatus": {
-    "pending": "Waiting for approval",
+    "pending": "Pending",
     "approved": "Approved",
     "declined": "Declined",
     "ended": "Ended"
@@ -48,7 +49,7 @@
     "emergency": "Emergency leave"
   },
   "handling": {
-    "move": "Move them to Dr. {name}",
+    "move": "Move them to {name}",
     "patientPicks": "Let patients pick a new time",
     "cancelRefund": "Cancel and refund"
   },
@@ -70,6 +71,7 @@
     "holiday": "Holiday",
     "leave": "On leave",
     "no-shift": "No shift",
-    "window": "Outside the booking window"
+    "window": "Outside the booking window",
+    "channelOff": "Booking on this channel is off"
   }
 }

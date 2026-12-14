@@ -23,15 +23,15 @@
   },
   "errors": {
     "reasonRequired": "The change is over 15%. Write a reason for Nabdi's review.",
-    "noChange": "Same price, nothing changed.",
+    "noChange": "Nothing changed to save.",
     "wrongStatus": "The service's status doesn't allow this.",
     "notPending": "This request has already been answered.",
     "devOnly": "Only available in development."
   },
   "status": {
     "live": "Live",
-    "price-review": "Price change in review",
-    "pending": "Waiting for review",
+    "price-review": "Price in review",
+    "pending": "Pending review",
     "declined": "Declined"
   },
   "category": {
@@ -43,7 +43,7 @@
     "home-care": "Home care"
   },
   "visitType": {
-    "clinic": "At the clinic",
+    "clinic": "At clinic",
     "home": "Home visit"
   },
   "logResult": {

@@ -69,7 +69,7 @@ export function LogView({ rows, filters, linkable, serviceName }) {
     { key: 'change', header: tl('cols.change'), width: 260, cell: (r) => <span className="type-body-sm text-foreground">{f.logChange(r)}</span> },
     { key: 'by', header: tl('cols.by'), width: 170, cell: (r) => <span className="type-body-sm text-muted-foreground">{by(r)}</span> },
     { key: 'result', header: tl('cols.result'), width: 150, mobile: 'status', cell: (r) => <LogResultBadge result={r.result} /> },
-  ]
+  ].map((c) => ({ ...c, className: 'h-12' })) // Figma 2019:2212: log rows ≈ 49 px (one-line cells), not the DS 60.
 
   const empty = <Empty icon="clipboard-text" title={tl('empty.title')} description={tl('empty.body')} className="max-w-[420px]" />
 

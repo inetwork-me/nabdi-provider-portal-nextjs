@@ -52,6 +52,7 @@
       "locked": "Booked times and leave days are locked automatically",
       "pickWith": "Pick a time with {doctor}",
       "noSlots": "No free times on this day",
+      "channelOff": "Booking on this channel is off",
       "loading": "Loading free times…"
     },
     "summary": {

@@ -85,9 +85,11 @@ export function VisibleSwitch({ row, className }) {
   const name = f.name(row.name)
   const on = row.visible !== false
   const statusOk = ['live', 'price-review'].includes(row.status)
-  const reason = !svc.canHide ? tc('forbidden') : !statusOk ? t('visibleLocked') : null
+  // Server row rights (review S12: the coordinator toggles home services only): rights.toggle = role + status.
+  const reason = row.rights?.toggle ? null : statusOk ? tc('forbidden') : t('visibleLocked')
   const sw = (
     <Switch
+      size="sm"
       checked={on && statusOk}
       disabled={Boolean(reason)}
       aria-label={t('visibleLabel', { name })}
@@ -97,7 +99,8 @@ export function VisibleSwitch({ row, className }) {
     />
   )
   return (
-    <span className={cn('relative z-10 inline-flex', className)}>
+    // flex + items-center: the sm Switch (28×16, 2017:839) sits on the row's vertical centre, not the text baseline.
+    <span className={cn('relative z-10 flex items-center', className)}>
       {reason ? (
         <SimpleTooltip label={reason}>
           <span tabIndex={0} role="img" aria-label={`${t('visibleLabel', { name })}. ${reason}`} className="inline-flex min-h-11 items-center rounded-md outline-none focus-visible:ring-2 focus-visible:ring-ring lg:min-h-0">
@@ -192,7 +195,7 @@ export function CatalogView({ data, filters }) {
     { key: 'duration', header: tl('cols.duration'), width: 110, hideBelow: 'lg', mobile: 'meta', cell: (r) => <span className="whitespace-nowrap type-body-sm text-foreground">{f.minutes(r.durationMin)}</span> },
     { key: 'price', header: tl('cols.price'), width: 130, mobile: 'amount', cell: (r) => <span className="whitespace-nowrap type-label-sm text-foreground tabular-nums">{f.money(r.priceHalalas)}</span> },
     { key: 'status', header: tl('cols.status'), width: 170, mobile: 'status', cell: (r) => <ServiceStatusBadge status={r.status} /> },
-    { key: 'visible', header: tl('cols.visible'), width: 64, cell: (r) => <VisibleSwitch row={r} /> },
+    { key: 'visible', header: tl('cols.visible'), width: 64, align: 'center', cell: (r) => <VisibleSwitch row={r} className="justify-center" /> },
   ]
 
   return (
@@ -243,13 +246,16 @@ export function CatalogView({ data, filters }) {
             }
           />
         }
+        // Figma 2017:54 / 2023:3872: «يعرض 9 من 32 خدمة» + Pager are the table card's last row (12 regular muted).
+        footer={
+          total > 0 ? (
+            <div className="flex flex-wrap items-center justify-between gap-3">
+              <span className="type-caption text-muted-foreground">{tl('showing', { shown: String(rows.length), total: t('units.services', { n: total, m: String(total) }) })}</span>
+              {pages > 1 && <Pager variant="default" className="mx-0 w-auto" page={page} pageCount={pages} onPageChange={(p) => go({ page: p })} />}
+            </div>
+          ) : undefined
+        }
       />
-      {total > 0 && (
-        <div className="flex flex-wrap items-center justify-between gap-3">
-          <span className="type-body-sm text-muted-foreground">{tl('showing', { shown: String(rows.length), total: t('units.services', { n: total, m: String(total) }) })}</span>
-          {pages > 1 && <Pager variant="default" className="mx-0 w-auto" page={page} pageCount={pages} onPageChange={(p) => go({ page: p })} />}
-        </div>
-      )}
       <Alert variant="info">
         <AlertTitle>{tl('note')}</AlertTitle>
       </Alert>

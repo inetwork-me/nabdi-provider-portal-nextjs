@@ -29,11 +29,14 @@ export const MODULES = {
     ns: 'schedule',
     href: '/schedule',
     icon: 'calendar-tick',
+    // Tab visibility (Wave 3 review S1): a tab shows only when the role can open its flow (`need` as for actions).
+    // Admin: all · doctor: Working days + Rules (read-only) + Leave · everyone else: Leave only. The routes of hidden
+    // tabs redirect to /schedule/leave (see schedule/tabs.js).
     tabs: [
-      { value: 'workingDays', label: 'tabs.workingDays', href: '/schedule' },
-      { value: 'staff', label: 'tabs.staff', href: '/schedule/staff' },
-      { value: 'rules', label: 'tabs.rules', href: '/schedule/rules' },
-      { value: 'leave', label: 'tabs.leave', href: '/schedule/leave' },
+      { value: 'workingDays', label: 'tabs.workingDays', href: '/schedule', flow: 'working-days', need: 'any' },
+      { value: 'staff', label: 'tabs.staff', href: '/schedule/staff', flow: 'staff-schedules' },
+      { value: 'rules', label: 'tabs.rules', href: '/schedule/rules', flow: 'slot-rules', need: 'any' },
+      { value: 'leave', label: 'tabs.leave', href: '/schedule/leave', flow: 'leave-holidays', need: 'any' },
     ],
     empty: { icon: 'calendar', flow: 'staff-schedules' },
     statesPrimaryOnly: true, // the state frames show only «أضف دوام»

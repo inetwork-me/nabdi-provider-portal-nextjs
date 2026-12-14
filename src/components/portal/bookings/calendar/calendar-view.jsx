@@ -69,12 +69,15 @@ export function CalendarView({ data }) {
   const now = useDemoNow(data.now, { stepMs: 30000 })
   const { title, compact } = useTitles(data)
 
+  // ?doctor= (from the Schedule doctor page) stays while paging days / weeks; a group-by or view change drops it.
   const go = (next) => {
-    const q = { view, date, group, ...next }
+    const q = { view, date, group, doctor: data.doctor, ...next }
+    if ('group' in next || 'view' in next) q.doctor = undefined
     const params = new URLSearchParams()
     if (q.view && q.view !== 'day') params.set('view', q.view)
     if (q.date && q.date !== today) params.set('date', q.date)
     if (q.group) params.set('group', q.group)
+    if (q.doctor) params.set('doctor', q.doctor)
     const qs = params.toString()
     startTransition(() => router.push(qs ? `${PATH}?${qs}` : PATH, { scroll: false }))
   }

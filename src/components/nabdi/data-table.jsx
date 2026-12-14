@@ -18,6 +18,8 @@ import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow, TableCap
  * rowLabel(row) → accessible name of the row link (defaults to the title cell's text if it is a string).
  * caption → sr-only table caption. empty → node shown when rows is empty.
  * actionsHideBelow: 'md' | 'lg' → the actions column only from that width (e.g. Bookings List 768 draws no ⋯).
+ * footer → node drawn as the last row INSIDE the table card (top border; e.g. «يعرض 9 من 32 خدمة» + Pager). Below md
+ *   it sits under the stacked cards.
  */
 export function TwoLine({ value, caption, className }) {
   return (
@@ -82,6 +84,7 @@ export function DataTable({
   actionsHideBelow,
   caption,
   empty,
+  footer,
   className,
 }) {
   const { keyOf, isSel } = useKeyHelpers({ getRowKey, selectedKeys })
@@ -144,6 +147,7 @@ export function DataTable({
             })}
           </TableBody>
         </Table>
+        {footer && <div className="border-t border-border px-5 py-3">{footer}</div>}
       </div>
 
       {/* below md: stacked list cards */}
@@ -204,6 +208,7 @@ export function DataTable({
           )
         })}
       </ul>
+      {footer && <div className="mt-3 md:hidden">{footer}</div>}
     </div>
   )
 }

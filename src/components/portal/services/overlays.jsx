@@ -15,7 +15,7 @@ import { pick } from '@/lib/format'
 import { formatAmount } from '@/lib/money'
 import { canWrite, access } from '@/lib/domain/roles'
 import { breakdown } from '@/lib/domain/commission'
-import { CATEGORIES, DURATIONS, priceDecision } from '@/lib/domain/services'
+import { CATEGORIES, DURATIONS, priceDecisionFor } from '@/lib/domain/services'
 import { useModuleAction } from '@/hooks/use-module-action'
 import { Alert, AlertTitle } from '@/components/ui/alert'
 import {
@@ -118,6 +118,7 @@ function initialForm(service, locale, branches, homeOnly) {
   if (service) {
     return {
       name: pick(service.name, locale),
+      nameOther: pick(service.name, locale === 'ar' ? 'en' : 'ar'),
       category: service.category ?? 'consult',
       specialty: service.nabdiSpecialty?.en ?? '',
       visitType: homeOnly ? 'home' : (service.visitType ?? 'clinic'),
@@ -128,6 +129,7 @@ function initialForm(service, locale, branches, homeOnly) {
   }
   return {
     name: '',
+    nameOther: '',
     category: homeOnly ? 'home-care' : 'consult',
     specialty: '',
     visitType: homeOnly ? 'home' : 'clinic',
@@ -171,6 +173,7 @@ function AddServiceSheet({ open, mode = 'add', service, options, homeOnly, onClo
     const priceHalalas = parseRiyals(form.price)
     const errs = {}
     if (form.name.trim().length < 2) errs.name = td('errors.name')
+    if (form.nameOther.trim().length < 2) errs.nameOther = td('errors.nameOther')
     if (Number.isNaN(priceHalalas) || priceHalalas < 100) errs.price = td('errors.price')
     if (!form.branchIds.length) errs.branchIds = td('errors.branches')
     setErrors(errs)
@@ -178,8 +181,9 @@ function AddServiceSheet({ open, mode = 'add', service, options, homeOnly, onClo
     const sp = specialties.find((x) => x.en === form.specialty) ?? null
     const clinic = sp ? (options?.clinics ?? []).find((c) => c.specialty?.en === sp.en && form.branchIds.includes(c.branchId)) : null
     const typed = form.name.trim()
-    // One name field (as drawn): the other language keeps the old name when this one wasn't changed.
-    const name = service && typed === pick(service.name, locale) ? service.name : { ar: typed, en: typed }
+    // Review N5: one name per language (the drawn field = the UI language, the second field = the other one).
+    const other = form.nameOther.trim()
+    const name = locale === 'ar' ? { ar: typed, en: other } : { ar: other, en: typed }
     const body = {
       name,
       category: form.category,
@@ -196,11 +200,10 @@ function AddServiceSheet({ open, mode = 'add', service, options, homeOnly, onClo
     try {
       let res
       if (mode === 'resend') res = await run('resend', { id: service.id, ...body }, { success })
-      else if (mode === 'edit') {
-        // No "edit a pending new service" action: withdraw the open request, then send the edited one (contract gap).
-        const w = await run('withdraw', { id: service.id }, { refresh: false })
-        res = w ? await run('add', body, { success }) : null
-      } else res = await run('add', body, { success })
+      // «عدّل الطلب» on a pending NEW service: edited in place (same service + request id, reply-by kept; review S3 server
+      // action `edit-pending`), not withdraw + add.
+      else if (mode === 'edit') res = await run('edit-pending', { id: service.id, ...body }, { success })
+      else res = await run('add', body, { success })
       if (res) onClose()
     } finally {
       setBusy(false)
@@ -228,6 +231,21 @@ function AddServiceSheet({ open, mode = 'add', service, options, homeOnly, onClo
               aria-describedby={errors.name ? `${id}-name-err` : undefined}
             />
             {errors.name && <FieldErr id={`${id}-name-err`}>{errors.name}</FieldErr>}
+          </Field>
+          {/* Not drawn (review N5): the name in the other language, so the EN UI / export never shows Arabic. */}
+          <Field data-invalid={errors.nameOther ? true : undefined}>
+            <FieldLabel htmlFor={`${id}-name-other`}>{td('nameOther')}</FieldLabel>
+            <Input
+              id={`${id}-name-other`}
+              dir={locale === 'ar' ? 'ltr' : 'rtl'}
+              lang={locale === 'ar' ? 'en' : 'ar'}
+              value={form.nameOther}
+              maxLength={80}
+              onChange={(e) => set({ nameOther: e.target.value })}
+              aria-invalid={errors.nameOther ? true : undefined}
+              aria-describedby={errors.nameOther ? `${id}-name-other-err` : undefined}
+            />
+            {errors.nameOther && <FieldErr id={`${id}-name-other-err`}>{errors.nameOther}</FieldErr>}
           </Field>
           <div className="grid grid-cols-2 gap-3">
             <Field className="min-w-0">
@@ -329,6 +347,20 @@ function FieldErr({ id, children }) {
 
 /* ---------------- Edit price dialog (3.11 / 3.12) ---------------- */
 
+/**
+ * Signed % change from the 15% baseline (last Nabdi-approved price) for display, kept on its side of the bound: 2
+ * decimals near the limit (14–16%: 287.51 → "+15.01%", never "+15%"), 1 decimal elsewhere. Over the limit rounds away
+ * from 15; within it rounds normally and is capped at 15. → { pct, decimals }
+ */
+function shownChange(base, next, review) {
+  const exact = ((next - base) / base) * 100
+  const abs = Math.abs(exact)
+  const decimals = abs >= 14 && abs <= 16 ? 2 : 1
+  const k = 10 ** decimals
+  const shown = review ? Math.max(Math.ceil(abs * k - 1e-9) / k, 15 + 1 / k) : Math.min(Math.round(abs * k) / k, 15)
+  return { pct: Math.sign(exact) * shown, decimals }
+}
+
 function EditPriceDialog({ open, service, onClose }) {
   const t = useTranslations('services')
   const td = useTranslations('services.dialogs.price')
@@ -353,10 +385,12 @@ function EditPriceDialog({ open, service, onClose }) {
   const current = service.priceHalalas
   const next = parseRiyals(price)
   const valid = !Number.isNaN(next) && next >= 100
-  const d = valid && next !== current ? priceDecision(current, next) : null
-  const range = priceDecision(current, current).range
+  // Review S5: the 15% rule is measured from the baseline (last Nabdi-approved price), not the current price.
+  const d = valid && next !== current ? priceDecisionFor(service, next) : null
+  const range = priceDecisionFor(service, current).range
   const review = d?.decision === 'review'
   const name = f.name(service.name)
+  const shown = d ? shownChange(d.baseline || current, next, review) : null
 
   const submit = async () => {
     if (!d) return
@@ -401,7 +435,7 @@ function EditPriceDialog({ open, service, onClose }) {
               <div className="flex items-center justify-between gap-4">
                 <dt className="type-body-sm text-muted-foreground">{td('change')}</dt>
                 <dd className={review ? 'type-label text-warning-soft-foreground' : 'type-label text-foreground'}>
-                  <bdi dir="ltr">{f.change(d.changePct)}</bdi>
+                  <bdi dir="ltr">{f.change(shown.pct, shown.decimals)}</bdi>
                 </dd>
               </div>
               {!review && (
@@ -416,6 +450,7 @@ function EditPriceDialog({ open, service, onClose }) {
           )}
           {d && (
             <Alert variant={review ? 'warning' : 'success'}>
+              {/* Copy follows the decision, direction-neutral (a decrease is not "above"; review S13 / Q11). */}
               <AlertTitle>{review ? td('review') : td('ok')}</AlertTitle>
             </Alert>
           )}

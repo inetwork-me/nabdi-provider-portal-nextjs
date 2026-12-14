@@ -23,6 +23,6 @@ export default function Page({ searchParams }) {
 async function Calendar({ searchParams }) {
   await connection()
   const [s, sp] = await Promise.all([getSession(), searchParams])
-  const data = await calendarData(s, { view: sp.view, date: sp.date, group: sp.group })
+  const data = await calendarData(s, { view: sp.view, date: sp.date, group: sp.group, doctor: sp.doctor })
   return <CalendarView data={data} />
 }

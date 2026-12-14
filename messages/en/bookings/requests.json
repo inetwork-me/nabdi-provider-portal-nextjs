@@ -158,7 +158,8 @@
       "detailsSent": "Details sent {channels}",
       "someone": "The team",
       "moved": "Moved from {from} to {to}",
-      "notice": "Patient asked to pick a new time {channels}"
+      "notice": "Patient asked to pick a new time {channels}",
+      "noticeCleared": "No need to change the time any more; the booking stays and the patient was told"
     },
     "patient": {
       "title": "Patient",

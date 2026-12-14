@@ -57,7 +57,7 @@ export function ShiftChip({ kind = 'morning', label, detail, compact = false, on
       onClick={onClick}
       aria-label={onClick ? [line1, detail].filter(Boolean).join(' · ') : undefined}
       className={cn(
-        'flex h-full min-h-12 w-full flex-col gap-0.5 rounded-md px-2 py-1.5 text-start outline-none',
+        'flex h-full min-h-12 w-full flex-col gap-0.5 rounded-md px-2 py-1.5 text-start outline-none @max-3xl/staff:px-1',
         centred ? 'items-center justify-center' : 'justify-start',
         onClick && 'cursor-pointer transition-[filter,box-shadow] hover:brightness-[0.97] focus-visible:ring-[3px] focus-visible:ring-ring/50 max-lg:min-h-11',
         k.tone,
@@ -65,7 +65,8 @@ export function ShiftChip({ kind = 'morning', label, detail, compact = false, on
       )}
       {...props}
     >
-      <span className={cn('flex items-center gap-1', centred ? 'type-caption' : 'type-label-xs')}>
+      {/* One line, as drawn at 768 (2007:1868): «إجازة مرضية» / "Sick leave" never wraps in the narrow day column. */}
+      <span className={cn('flex items-center gap-1 whitespace-nowrap', centred ? 'type-caption' : 'type-label-xs')}>
         {line1}
         {kind === 'conflict' && <Icon name="info-circle" size={12} />}
       </span>

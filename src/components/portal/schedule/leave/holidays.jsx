@@ -28,7 +28,8 @@ export function Holidays({ holidays, branches, today, onAdd, onEdit }) {
           .join(' · ')
   return (
     <section aria-labelledby="holidays-title" className="flex flex-col gap-4">
-      <div className="flex items-end justify-between gap-4">
+      {/* Figma 2011:2300 / 2016:11872: «أضف عطلة» is centred on the title + sub block. */}
+      <div className="flex items-center justify-between gap-4">
         <div className="flex min-w-0 flex-col gap-1">
           <h2 id="holidays-title" className="type-h4 text-foreground">
             {t('title', { year: String(year) })}

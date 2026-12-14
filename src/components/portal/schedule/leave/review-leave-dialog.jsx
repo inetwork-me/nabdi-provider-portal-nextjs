@@ -79,7 +79,8 @@ export function ReviewLeaveDialog({ leave, onOpenChange, onDecline }) {
   const approve = async () => {
     const res = await run(
       'approve-leave',
-      { id, handling: count ? handling : undefined, coverId: count && handling === 'move' ? cover?.id : undefined },
+      // branchId = the leave's branch (review S2: approve / decline look the leave up in the branch sent).
+      { id, branchId: lv.branchId, handling: count ? handling : undefined, coverId: count && handling === 'move' ? cover?.id : undefined },
       {
         success: (r) => {
           const n = r.count ?? 0

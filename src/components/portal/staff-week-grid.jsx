@@ -39,7 +39,7 @@ export function StaffWeekGrid({ weekStart, today, closedWeekdays = [5], days: da
     <div data-slot="staff-week-grid" className={cn('@container/staff overflow-hidden rounded-xl border border-border bg-card', className)}>
       <table className="w-full table-fixed border-collapse" aria-label={label}>
         <colgroup>
-          <col className="w-[210px] @max-3xl/staff:w-[130px]" />
+          <col className="w-[220px] @max-3xl/staff:w-[130px]" />
           {days.map((d) => (
             <col key={d} />
           ))}

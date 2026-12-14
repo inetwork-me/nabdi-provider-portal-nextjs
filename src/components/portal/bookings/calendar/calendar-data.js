@@ -15,6 +15,8 @@ import { branchDays, readScheduleSets } from '@/lib/server/schedule'
  *   week  → a clinic id (default: the single-doctor clinic with the most bookings that week, so the blocks read as one
  *           doctor's week as drawn — «عيادة الأسنان» with the seed)
  *   month → 'all' (default, «كل العيادات») | a clinic id
+ * doctor = a doctor id (Wave 3: the Schedule doctor page links «شوف اليوم» here). Day: only that doctor's column (even
+ *   with no bookings), group = their clinic. Week: their clinic's week. Unknown / out-of-scope ids are ignored.
  */
 export const VIEWS = ['day', 'week', 'month']
 const ISO_DAY = /^\d{4}-\d{2}-\d{2}$/
@@ -76,10 +78,11 @@ export async function calendarData(s, sp = {}) {
   for (const d of docs) if (d.clinic && !clinics.some((c) => c.id === d.clinic.id)) clinics.push({ id: d.clinic.id, name: d.clinic.name, doctors: docs.filter((x) => x.clinicId === d.clinic.id).length })
   const clinicIds = clinics.map((c) => c.id)
 
-  const base = { view, date, today, now, clinics: clinics.map(({ id, name }) => ({ id, name })) }
+  const focus = typeof sp.doctor === 'string' ? (docs.find((d) => d.id === sp.doctor) ?? null) : null
+  const base = { view, date, today, now, clinics: clinics.map(({ id, name }) => ({ id, name })), doctor: focus && view !== 'month' ? focus.id : null }
 
   if (view === 'day') {
-    const group = sp.group && clinicIds.includes(sp.group) ? sp.group : 'doctor'
+    const group = sp.group && clinicIds.includes(sp.group) ? sp.group : focus?.clinicId && clinicIds.includes(focus.clinicId) ? focus.clinicId : 'doctor'
     const clinicId = group === 'doctor' ? undefined : group
     const [bookings, requests, breaks] = await Promise.all([
       bookingsFor(s, { from: date, to: date, clinicId, includeCancelled: false }),
@@ -94,7 +97,8 @@ export async function calendarData(s, sp = {}) {
     // or every doctor on shift would get a column); none at all → every doctor of the group (empty grid).
     const busy = candidates.filter((d) => blocks[d.id].length)
     for (const x of breaks) if (blocks[x.doctorId]) blocks[x.doctorId].push(breakBlock(x))
-    const cols = (busy.length ? busy : candidates).map((d) => ({ id: d.id, name: d.name, specialty: d.specialty }))
+    const shown = focus && blocks[focus.id] ? [focus] : busy.length ? busy : candidates
+    const cols = shown.map((d) => ({ id: d.id, name: d.name, specialty: d.specialty }))
     const closed = (await closedDays(s, date, date))[date]
     return { ...base, group, closed, doctors: cols, blocks: Object.fromEntries(cols.map((d) => [d.id, blocks[d.id]])) }
   }
@@ -108,7 +112,7 @@ export async function calendarData(s, sp = {}) {
       requestsFor(s),
       breaksFor(s, { from, to }),
     ])
-    let group = sp.group && clinicIds.includes(sp.group) ? sp.group : null
+    let group = sp.group && clinicIds.includes(sp.group) ? sp.group : focus?.clinicId && clinicIds.includes(focus.clinicId) ? focus.clinicId : null
     if (!group) {
       const count = (id) => bookings.filter((b) => b.clinicId === id).length
       const single = clinics.filter((c) => c.doctors === 1).sort((a, b) => count(b.id) - count(a.id))

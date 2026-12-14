@@ -82,7 +82,9 @@
     "codeExpired": "The code expired. Make a new one.",
     "slotUnavailable": "That time isn't in working hours. Pick one of the open slots.",
     "tooManyAttempts": "Too many wrong codes. Wait a bit and try again.",
-    "codeVoided": "The plan changed, so the old code was cancelled. Make a new one."
+    "codeVoided": "The plan changed, so the old code was cancelled. Make a new one.",
+    "channelOff": "Booking {channel, select, nabdi {through Nabdi} online {online} walkin {for walk-ins} other {on this channel}} is off for the branch. Turn it on in Booking rules.",
+    "serviceClinicMismatch": "This service isn't offered by the doctor's clinic. Pick a doctor from the same clinic."
   },
   "requests": {},
   "list": {},

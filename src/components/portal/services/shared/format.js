@@ -22,14 +22,20 @@ export function branchShort(branch, locale) {
   return locale === 'ar' ? n.replace(/^فرع\s+/, '') : n.replace(/\s+branch$/i, '')
 }
 
-/** Feminine sender heuristic (users carry no gender; the title does: «مديرة النظام»). */
-export const isFem = (u) => /ة$/.test(pick(u?.title, 'ar').split(' ')[0] ?? '')
+/** Feminine sender: the user's seeded `sex` when present, else the title heuristic («مديرة النظام»). */
+export const isFem = (u) => {
+  const v = typeof u?.sex === 'string' ? u.sex.toLowerCase() : ''
+  if (v === 'f' || v === 'female') return true
+  if (v === 'm' || v === 'male') return false
+  return /ة$/.test(pick(u?.title, 'ar').split(' ')[0] ?? '')
+}
 
-/** Signed change: "+4%", "+28.6%", "−6%" (LTR-isolated in Arabic). */
-export function changeText(pct, locale) {
+/** Signed change: "+4%", "+28.6%", "−6%", "+15.01%" with decimals 2 (LTR-isolated in Arabic; trailing zeros dropped). */
+export function changeText(pct, locale, decimals = 1) {
   if (pct == null || Number.isNaN(pct)) return ''
   const sign = pct > 0 ? '+' : pct < 0 ? '−' : ''
-  return formatPercent(`${Math.abs(pct)}`, { locale, decimals: 1 }).replace(/^(‎?)/, `$1${sign}`)
+  const abs = Number(Math.abs(pct).toFixed(decimals))
+  return formatPercent(`${abs}`, { locale, decimals: String(abs).split('.')[1]?.length ?? 0 }).replace(/^(‎?)/, `$1${sign}`)
 }
 
 export function useServicesFormat() {
@@ -57,6 +63,6 @@ export function useServicesFormat() {
       if (t.has(`log.change.${r.kind}`)) return t(`log.change.${r.kind}`)
       return r.kind
     }
-    return { locale, money, amount, minutes, time, day, when, name, branches, logChange, change: (p) => changeText(p, locale) }
+    return { locale, money, amount, minutes, time, day, when, name, branches, logChange, change: (p, decimals) => changeText(p, locale, decimals) }
   }, [locale, t])
 }

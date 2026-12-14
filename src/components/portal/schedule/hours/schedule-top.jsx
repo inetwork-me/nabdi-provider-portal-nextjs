@@ -8,14 +8,15 @@ import * as React from 'react'
 import { useTranslations } from 'next-intl'
 import { PageCrumbs } from '@/components/portal/app-shell/page-crumbs'
 import { TabsRow } from '@/components/portal/page-top'
-import { useRouteTop } from '@/components/portal/pages/route-top'
+import { useRouteTop, useVisibleTabs } from '@/components/portal/pages/route-top'
 
 export function ScheduleTop({ overrides = {} }) {
   const top = useRouteTop()
   const t = useTranslations()
+  const visible = useVisibleTabs(top?.module)
   if (!top) return null
   const { route, module: mod, crumbs, tabLabel } = top
-  const tabs = (mod.tabs ?? []).map((tab) => ({ value: tab.value, label: t(`${mod.ns}.${tab.label}`), href: tab.href }))
+  const tabs = visible.map((tab) => ({ value: tab.value, label: t(`${mod.ns}.${tab.label}`), href: tab.href }))
   const merge = (key) => {
     const base = top.actions?.[key]
     if (!base) return undefined

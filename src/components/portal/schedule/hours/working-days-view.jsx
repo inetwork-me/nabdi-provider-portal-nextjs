@@ -120,9 +120,10 @@ export function WorkingDaysView({ data, today }) {
               const day = dayName(r.weekday)
               const invalid = tried && !rowOk(r)
               return (
-                <li key={r.weekday} data-weekday={r.weekday} className={cn(grid, 'min-h-[61px] border-t border-border px-5 py-3', !r.open && 'bg-muted')}>
+                <li key={r.weekday} data-weekday={r.weekday} className={cn(grid, 'border-t border-border px-5 py-3', r.open ? 'min-h-[61px]' : 'min-h-12 bg-muted')}>
                   <span className={cn('type-label-sm', r.open ? 'text-foreground' : 'text-muted-foreground')}>{day}</span>
-                  <span className="flex items-center">
+                  {/* Figma 2005:55: the Open switch sits at the END of its cell, next to the From select. */}
+                  <span className="flex items-center justify-end">
                     <Switch
                       size="sm"
                       checked={r.open}

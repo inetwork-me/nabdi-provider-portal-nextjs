@@ -57,13 +57,14 @@ export function ResolveConflictDialog({ conflict, onOpenChange, branch }) {
   React.useEffect(() => {
     if (!conflict || !trimOf(conflict.shift, conflict.other)) return undefined
     let live = true
-    check('resolve-conflict', { shiftId: conflict.shift.id, otherId: conflict.other.id, option: 'trim', check: true })
+    // branchId = the page's ?branch= (review S2: the action looks the shift up in that branch).
+    check('resolve-conflict', { shiftId: conflict.shift.id, otherId: conflict.other.id, option: 'trim', check: true, branchId: branch?.id })
       .then((r) => live && setPreview({ state: r.count ? 'ok' : 'none', count: r.count, cover: r.cover }))
       .catch((e) => live && setPreview({ state: e.code === 'coverBusy' ? 'busy' : 'none', count: e.data?.count ?? 0 }))
     return () => {
       live = false
     }
-  }, [conflict, check])
+  }, [conflict, check, branch?.id])
 
   const here = branchBare(branch, locale)
   const there = branchBare(c?.otherBranch, locale)
@@ -83,7 +84,7 @@ export function ResolveConflictDialog({ conflict, onOpenChange, branch }) {
   const resolve = async () => {
     const res = await run(
       'resolve-conflict',
-      { shiftId: c.shift.id, otherId: c.other.id, option: choice },
+      { shiftId: c.shift.id, otherId: c.other.id, option: choice, branchId: branch?.id },
       {
         success: (r) => [
           tt('conflict'),

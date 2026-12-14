@@ -225,7 +225,12 @@ export function TimeStep({ doctor, slots, loading, today, windowEnd, date, onDat
           >
             <span aria-hidden="true" className="pointer-events-none absolute start-5 top-[196px] size-px" />
           </DatePicker>
-          {date && dayDisabled(date) && <p role="status" className="mt-3 type-body-sm text-muted-foreground">{t('noSlots')}</p>}
+          {/* Review S10: a booking channel switched off for the branch closes the day with reason 'channelOff'. */}
+          {date && dayDisabled(date) && (
+            <p role="status" className="mt-3 type-body-sm text-muted-foreground">
+              {slots?.[date]?.reason === 'channelOff' ? t('channelOff') : t('noSlots')}
+            </p>
+          )}
         </div>
       )}
     </div>

@@ -123,7 +123,8 @@ export function RulesView({ data, branches }) {
         title={labelText}
         aria-label={labelText}
       />
-      {extra.help && <FieldDescription>{extra.help}</FieldDescription>}
+      {/* Figma 2008:2507 / 2016:10236: the helper is Caption 12 regular muted. */}
+      {extra.help && <FieldDescription className="type-caption">{extra.help}</FieldDescription>}
     </Field>
   )
   const toggle = (key, label, description) => (
