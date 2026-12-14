@@ -92,3 +92,16 @@ JSON body. Success is `{ok: true, …}`; failure is `{ok: false, error}`, with m
   - **B:** `calendar`, `newBooking`
   - **C:** `case`, `plan`, `pay`, `dialogs.{openCase, addService, removeService, sendPlan, recordCash}`, `toasts.case`
 - Both locales get the same keys.
+
+## Review follow-up (c6f8fcd)
+- **Module guard**: every read helper calls `requireBookings(s)` first (redirects to `/` when Bookings is hidden for the role/branch). Also `canReadBookings(s)`, `refuseToDashboard()`.
+- **List paging**: `bookingsPage(s, {from,to,q,status,channel,clinicId,doctorId,sort,page,perPage=8})` → `{rows,total,pages,page,perPage,facets:{clinics,doctors,status,channel}}`. Exports `LIST_STATUSES`, `LIST_PER_PAGE`. `todayFor` rows are slim.
+- **Slots**: `slotsForDays(s, {doctorId, dates, durationMin, ignoreId})` → `{[date]: grid}` (one store read). The server enforces the grid on `create` and `reschedule`, via `offeredSlot` / `slotGrid`.
+- **Payments**: a plan change voids the pending code (`status: 'void'`, `case.paymentId = null`; the response has `voidedPaymentId`). `pay-code-new` always uses the current total. `pay-simulate` refuses an `amountMismatch`.
+- **New errors**:
+  - `slotUnavailable` (422)
+  - `tooManyAttempts` (429): 5 wrong check-in or open-case codes in 10 min lock that user out for 10 min, stored in collection `attempts`
+  - `amountMismatch` (422)
+- **Clock**: production always uses real time. The fixed demo clock applies only outside production.
+- **Totals**: case-save and case-send return `totals` for the booking's real channel and payment, plus `totals.online` / `totals.clinic`.
+- **Tests**: `tests/unit/routes.test.js` runs against a scratch store (`PP_DATA_DIR`).
