@@ -91,7 +91,7 @@ function PeriodSelect({ months, value, label }) {
       value={value}
       onValueChange={(v) => router.replace(`${pathname}?month=${v}`, { scroll: false })}
       options={months.map((m) => ({ value: m.key, label: monthLabel(m, locale) }))}
-      className="w-auto min-w-40 max-lg:min-h-11"
+      className="w-auto min-w-48 max-lg:min-h-11"
     />
   )
 }
