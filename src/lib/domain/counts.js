@@ -1,0 +1,32 @@
+/**
+ * Sidebar count badges (Badge primary soft; solid on the active item). Figma: Bookings 4 · Home care 3 · Reviews 2 ·
+ * Notifications 5. Each count is computed from its module collection once that module's wave seeds it; until then
+ * the seeded `settings.demoCounts` stands in (Wave 1 only). Hidden modules get no count. readCollection is injected
+ * so this stays testable.
+ *
+ *   bookings       new Nabdi requests awaiting a reply (status 'awaiting-reply') in the branch
+ *   home-care      today's visits awaiting assignment in the branch
+ *   reviews        reviews awaiting a reply
+ *   notifications  unread notifications
+ */
+export async function shellCounts({ readCollection, hiddenModules = [], branchId, fallback = {} }) {
+  const hidden = new Set(hiddenModules)
+  const safe = async (name) => {
+    try {
+      const r = await readCollection(name)
+      return Array.isArray(r) && r.length ? r : null
+    } catch {
+      return null
+    }
+  }
+  const inBranch = (r) => !branchId || !r.branchId || r.branchId === branchId
+  const [requests, visits, reviews, notes] = await Promise.all([safe('requests'), safe('visits'), safe('reviews'), safe('notifications')])
+  const counts = {
+    bookings: requests ? requests.filter((r) => r.status === 'awaiting-reply' && inBranch(r)).length : fallback.bookings,
+    'home-care': visits ? visits.filter((v) => v.status === 'awaiting-assignment' && inBranch(v)).length : fallback['home-care'],
+    reviews: reviews ? reviews.filter((r) => r.status === 'awaiting-reply').length : fallback.reviews,
+    notifications: notes ? notes.filter((n) => !n.read).length : fallback.notifications,
+  }
+  for (const k of Object.keys(counts)) if (hidden.has(k) || !counts[k]) delete counts[k]
+  return counts
+}
