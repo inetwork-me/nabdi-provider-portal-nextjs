@@ -41,13 +41,17 @@ import { routing } from '@/i18n/routing'
 
 /** Refusal of the bookings read helpers: thrown (as a Next redirect) to the Dashboard of the request's locale. */
 export async function refuseToDashboard() {
+  await refuseTo('/')
+}
+/** Redirect (thrown) to `href` in the request's locale (Wave 3 review S1: a Schedule tab the role can't open → Leave). */
+export async function refuseTo(href) {
   let locale = routing.defaultLocale
   try {
     locale = await getLocale()
   } catch {
     /* outside a request scope (tests): default locale */
   }
-  redirect({ href: '/', locale })
+  redirect({ href, locale })
 }
 
 /** True when the session may read Bookings data (module visible for its role + branch). */
@@ -426,7 +430,10 @@ export function isClosedDay(date, ctx, { doctorId = null, clinicId = null } = {}
  */
 export function slotGrid(rows, now, { doctorId, date, durationMin = 30, ignoreId = null, channel = 'walkin', clinicId = null }, ctx) {
   const plan = dayPlan(ctx, { date, doctorId, clinicId })
-  return gridFor(plan, rows, { now, durationMin, doctorId, ignoreId, channel, rules: ctx.rules ?? {} })
+  // S10: a channel switched off for the branch offers no NEW slots (day reason 'channelOff'); moving an existing
+  // booking (ignoreId = reschedule) is not a new booking and is not affected.
+  const channelsOff = ignoreId ? [] : ctx.channelsOff ?? []
+  return gridFor(plan, rows, { now, durationMin, doctorId, ignoreId, channel, rules: ctx.rules ?? {}, channelsOff })
 }
 
 /**

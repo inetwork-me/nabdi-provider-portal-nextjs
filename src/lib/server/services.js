@@ -7,7 +7,7 @@ import { access } from '@/lib/domain/roles'
 import { ACTIVE_STATUSES, dayOf } from '@/lib/domain/bookings'
 import { breakdown } from '@/lib/domain/commission'
 import { allowedRange } from '@/lib/domain/pricing'
-import { CATEGORIES, canToggleVisible, serviceBranchIds } from '@/lib/domain/services'
+import { CATEGORIES, canToggleVisible, logNewestFirst, priceBaseline, serviceBranchIds } from '@/lib/domain/services'
 import { leaveOn, shiftTone, weekdayOf } from '@/lib/domain/availability'
 import { addDays } from '@/lib/dates'
 
@@ -34,7 +34,15 @@ export function canEditService(role, svc) {
   const a = access(role, 'edit-service')
   return a === 'full' || (a === 'home-services' && (svc?.visitType ?? 'clinic') === 'home')
 }
-export const canHideService = (role) => access(role, 'hide-service') === 'full'
+/**
+ * May the role hide / show services (hide-service flow)? With `svc`: that row (review S12, lead decision: the
+ * coordinator hides / shows home services only — the same scope as their edit right).
+ */
+export function canHideService(role, svc) {
+  if (access(role, 'hide-service') !== 'full') return false
+  if (svc === undefined) return true
+  return access(role, 'edit-service') !== 'home-services' || (svc?.visitType ?? 'clinic') === 'home'
+}
 
 async function scopedServices(s) {
   const rows = await readCollection('services')
@@ -42,7 +50,12 @@ async function scopedServices(s) {
   return rows.filter((x) => !x.deletedAt && serviceBranchIds(x).some((b) => ids.has(b)))
 }
 const sortServices = (a, b) => (a.order ?? 999) - (b.order ?? 999) || (a.createdAt ?? '').localeCompare(b.createdAt ?? '') || a.id.localeCompare(b.id)
-const withRights = (s, svc) => ({ ...svc, rights: { edit: canEditService(s.role, svc), toggle: canHideService(s.role) && canToggleVisible(svc) } })
+const withRights = (s, svc) => ({
+  ...svc,
+  // baseline = the last Nabdi-approved price the 15% rule measures from (S5); the Edit price dialog reads it.
+  baselineHalalas: priceBaseline(svc),
+  rights: { edit: canEditService(s.role, svc), toggle: canHideService(s.role, svc) && canToggleVisible(svc) },
+})
 
 /**
  * serviceStats(s) → { total, categories (distinct categories in use), visible, hidden, waiting (pending + price-review),
@@ -114,7 +127,8 @@ export async function pendingFor(s) {
   const now = nowOf(s)
   const [services, requests, P] = await Promise.all([scopedServices(s), readCollection('serviceRequests'), readPeople()])
   const byId = new Map(services.map((x) => [x.id, x]))
-  const open = requests.filter((r) => ['pending', 'declined'].includes(r.status) && byId.has(r.serviceId)).sort((a, b) => b.sentAt.localeCompare(a.sentAt))
+  // A declined request that was resent (or whose service was deleted) is retired (`closedAt`) and leaves the tab.
+  const open = requests.filter((r) => ['pending', 'declined'].includes(r.status) && !r.closedAt && byId.has(r.serviceId)).sort((a, b) => b.sentAt.localeCompare(a.sentAt))
   const cards = []
   for (const r of open) {
     const svc = byId.get(r.serviceId)
@@ -152,7 +166,7 @@ export async function logFor(s, { days = 30, serviceId = null, result = 'all' } 
     .filter((r) => !since || dayOf(r.at) >= since)
     .filter((r) => !serviceId || r.serviceId === serviceId)
     .filter((r) => result === 'all' || r.result === result)
-    .sort((a, b) => b.at.localeCompare(a.at))
+    .sort(logNewestFirst)
     .map((r) => ({ ...r, byPerson: person(P.byId.get(r.by), P.clinics) }))
   const names = new Map()
   mine.forEach((r) => names.set(r.serviceId, r.serviceName))
@@ -163,7 +177,7 @@ const WEEK = [0, 1, 2, 3, 4, 5, 6]
 /**
  * serviceDetail(s, id) → null | { service (+ rights), request (pending|null), stats: { bookingsMonth, bookingsDelta,
  *   revenueMonthHalalas, rating, ratingCount, channels, demo }, breakdown: commission.breakdown(price, nabdi online)
- *   (earn = «يوصلك من كل حجز»), range: allowedRange(price) (±15%), doctors: [person + { branchId, days: [weekday],
+ *   (earn = «يوصلك من كل حجز»), range: allowedRange(baseline) (±15% of the last Nabdi-approved price, S5), doctors: [person + { branchId, days: [weekday],
  *   from, to, tone }] (the clinic's doctors and this week's shifts, «متى تنحجز»), channels: { nabdi, online, walkin }
  *   (on for at least one branch of the service), recent: last 3 log rows, branches: [{ id, name }] }
  * stats: the seed demo block when present (Dermatology, map §6.2), else computed from active bookings this
@@ -211,10 +225,11 @@ export async function serviceDetail(s, id) {
     request: svc.pendingRequestId ? requests.find((r) => r.id === svc.pendingRequestId) ?? null : null,
     stats,
     breakdown: breakdown(svc.priceHalalas, { channel: 'nabdi', payment: 'online' }),
-    range: allowedRange(svc.priceHalalas),
+    // S5: the no-review range is measured from the last Nabdi-approved price.
+    range: allowedRange(priceBaseline(svc)),
     doctors,
     channels,
-    recent: log.filter((r) => r.serviceId === svc.id).sort((a, b) => b.at.localeCompare(a.at)).slice(0, 3).map((r) => ({ ...r, byPerson: person(P.byId.get(r.by), P.clinics) })),
+    recent: log.filter((r) => r.serviceId === svc.id).sort(logNewestFirst).slice(0, 3).map((r) => ({ ...r, byPerson: person(P.byId.get(r.by), P.clinics) })),
     branches: svcBranches.map((b) => ({ id: b, name: branches.find((x) => x.id === b)?.name ?? null })),
   }
 }

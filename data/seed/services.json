@@ -33,7 +33,8 @@
     "pendingRequestId": null,
     "createdAt": "2026-09-01T09:00:00+03:00",
     "updatedAt": "2026-09-01T09:00:00+03:00",
-    "deletedAt": null
+    "deletedAt": null,
+    "approvedPriceHalalas": 15000
   },
   {
     "id": "svc-int-follow",
@@ -70,7 +71,8 @@
     "pendingRequestId": null,
     "createdAt": "2026-09-01T09:00:00+03:00",
     "updatedAt": "2026-09-01T09:00:00+03:00",
-    "deletedAt": null
+    "deletedAt": null,
+    "approvedPriceHalalas": 25000
   },
   {
     "id": "svc-ortho-visit",
@@ -106,7 +108,8 @@
     "pendingRequestId": null,
     "createdAt": "2026-09-01T09:00:00+03:00",
     "updatedAt": "2026-09-01T09:00:00+03:00",
-    "deletedAt": null
+    "deletedAt": null,
+    "approvedPriceHalalas": 20000
   },
   {
     "id": "svc-ortho-follow",
@@ -145,7 +148,8 @@
     "pendingRequestId": null,
     "createdAt": "2026-09-01T09:00:00+03:00",
     "updatedAt": "2026-09-01T09:00:00+03:00",
-    "deletedAt": null
+    "deletedAt": null,
+    "approvedPriceHalalas": 15000
   },
   {
     "id": "svc-peds-visit",
@@ -182,7 +186,8 @@
     "createdAt": "2026-09-01T09:00:00+03:00",
     "updatedAt": "2026-12-05T09:00:00+03:00",
     "deletedAt": null,
-    "order": 2
+    "order": 2,
+    "approvedPriceHalalas": 20000
   },
   {
     "id": "svc-peds-vacc",
@@ -219,7 +224,8 @@
     "pendingRequestId": null,
     "createdAt": "2026-09-01T09:00:00+03:00",
     "updatedAt": "2026-09-01T09:00:00+03:00",
-    "deletedAt": null
+    "deletedAt": null,
+    "approvedPriceHalalas": 12000
   },
   {
     "id": "svc-dent-check",
@@ -256,7 +262,8 @@
     "pendingRequestId": null,
     "createdAt": "2026-09-01T09:00:00+03:00",
     "updatedAt": "2026-09-01T09:00:00+03:00",
-    "deletedAt": null
+    "deletedAt": null,
+    "approvedPriceHalalas": 15000
   },
   {
     "id": "svc-dent-clean",
@@ -293,7 +300,8 @@
     "createdAt": "2026-09-01T09:00:00+03:00",
     "updatedAt": "2026-12-12T09:05:00+03:00",
     "deletedAt": null,
-    "order": 3
+    "order": 3,
+    "approvedPriceHalalas": 35000
   },
   {
     "id": "svc-dent-filling",
@@ -329,7 +337,8 @@
     "pendingRequestId": null,
     "createdAt": "2026-09-01T09:00:00+03:00",
     "updatedAt": "2026-09-01T09:00:00+03:00",
-    "deletedAt": null
+    "deletedAt": null,
+    "approvedPriceHalalas": 40000
   },
   {
     "id": "svc-dent-ortho",
@@ -366,7 +375,8 @@
     "pendingRequestId": null,
     "createdAt": "2026-09-01T09:00:00+03:00",
     "updatedAt": "2026-09-01T09:00:00+03:00",
-    "deletedAt": null
+    "deletedAt": null,
+    "approvedPriceHalalas": 35000
   },
   {
     "id": "svc-obgyn-visit",
@@ -403,7 +413,8 @@
     "pendingRequestId": null,
     "createdAt": "2026-09-01T09:00:00+03:00",
     "updatedAt": "2026-09-01T09:00:00+03:00",
-    "deletedAt": null
+    "deletedAt": null,
+    "approvedPriceHalalas": 22000
   },
   {
     "id": "svc-obgyn-preg",
@@ -440,7 +451,8 @@
     "pendingRequestId": null,
     "createdAt": "2026-09-01T09:00:00+03:00",
     "updatedAt": "2026-09-01T09:00:00+03:00",
-    "deletedAt": null
+    "deletedAt": null,
+    "approvedPriceHalalas": 20000
   },
   {
     "id": "svc-pt-knee",
@@ -479,7 +491,8 @@
     "pendingRequestId": null,
     "createdAt": "2026-09-01T09:00:00+03:00",
     "updatedAt": "2026-09-01T09:00:00+03:00",
-    "deletedAt": null
+    "deletedAt": null,
+    "approvedPriceHalalas": 18000
   },
   {
     "id": "svc-pt-back",
@@ -518,7 +531,8 @@
     "pendingRequestId": null,
     "createdAt": "2026-09-01T09:00:00+03:00",
     "updatedAt": "2026-09-01T09:00:00+03:00",
-    "deletedAt": null
+    "deletedAt": null,
+    "approvedPriceHalalas": 18000
   },
   {
     "id": "svc-pt-rehab",
@@ -557,7 +571,8 @@
     "pendingRequestId": null,
     "createdAt": "2026-09-01T09:00:00+03:00",
     "updatedAt": "2026-09-01T09:00:00+03:00",
-    "deletedAt": null
+    "deletedAt": null,
+    "approvedPriceHalalas": 24000
   },
   {
     "id": "svc-rad-knee-mri",
@@ -597,7 +612,8 @@
     "createdAt": "2026-09-01T09:00:00+03:00",
     "updatedAt": "2026-12-05T09:30:00+03:00",
     "deletedAt": null,
-    "order": 4
+    "order": 4,
+    "approvedPriceHalalas": 85000
   },
   {
     "id": "svc-derm-consult",
@@ -646,7 +662,8 @@
       "rating": 4.8,
       "ratingCount": 64
     },
-    "approved": true
+    "approved": true,
+    "approvedPriceHalalas": 25000
   },
   {
     "id": "svc-lab-cbc",
@@ -683,7 +700,8 @@
     "updatedAt": "2026-09-01T09:00:00+03:00",
     "deletedAt": null,
     "order": 5,
-    "approved": true
+    "approved": true,
+    "approvedPriceHalalas": 6000
   },
   {
     "id": "svc-pt-session",
@@ -720,7 +738,8 @@
     "updatedAt": "2026-12-09T16:15:00+03:00",
     "deletedAt": null,
     "order": 6,
-    "approved": true
+    "approved": true,
+    "approvedPriceHalalas": 18000
   },
   {
     "id": "svc-hhc-nursing",
@@ -757,7 +776,8 @@
     "updatedAt": "2026-12-07T13:00:00+03:00",
     "deletedAt": null,
     "order": 7,
-    "approved": true
+    "approved": true,
+    "approvedPriceHalalas": 30000
   },
   {
     "id": "svc-hhc-iv",
@@ -795,7 +815,8 @@
     "updatedAt": "2026-12-11T11:20:00+03:00",
     "deletedAt": null,
     "order": 8,
-    "approved": false
+    "approved": false,
+    "approvedPriceHalalas": null
   },
   {
     "id": "svc-dent-fluoride",
@@ -832,7 +853,8 @@
     "updatedAt": "2026-12-10T14:40:00+03:00",
     "deletedAt": null,
     "order": 9,
-    "approved": false
+    "approved": false,
+    "approvedPriceHalalas": null
   },
   {
     "id": "svc-ent-consult",
@@ -869,7 +891,8 @@
     "updatedAt": "2026-09-01T09:00:00+03:00",
     "deletedAt": null,
     "filled": true,
-    "approved": true
+    "approved": true,
+    "approvedPriceHalalas": 20000
   },
   {
     "id": "svc-eye-consult",
@@ -906,7 +929,8 @@
     "updatedAt": "2026-09-01T09:00:00+03:00",
     "deletedAt": null,
     "filled": true,
-    "approved": true
+    "approved": true,
+    "approvedPriceHalalas": 20000
   },
   {
     "id": "svc-card-consult",
@@ -943,7 +967,8 @@
     "updatedAt": "2026-09-01T09:00:00+03:00",
     "deletedAt": null,
     "filled": true,
-    "approved": true
+    "approved": true,
+    "approvedPriceHalalas": 30000
   },
   {
     "id": "svc-rad-xray-chest",
@@ -980,7 +1005,8 @@
     "updatedAt": "2026-09-01T09:00:00+03:00",
     "deletedAt": null,
     "filled": true,
-    "approved": true
+    "approved": true,
+    "approvedPriceHalalas": 15000
   },
   {
     "id": "svc-rad-us-abd",
@@ -1017,7 +1043,8 @@
     "updatedAt": "2026-09-01T09:00:00+03:00",
     "deletedAt": null,
     "filled": true,
-    "approved": true
+    "approved": true,
+    "approvedPriceHalalas": 35000
   },
   {
     "id": "svc-lab-vitd",
@@ -1054,7 +1081,8 @@
     "updatedAt": "2026-09-01T09:00:00+03:00",
     "deletedAt": null,
     "filled": true,
-    "approved": true
+    "approved": true,
+    "approvedPriceHalalas": 12000
   },
   {
     "id": "svc-lab-hba1c",
@@ -1091,7 +1119,8 @@
     "updatedAt": "2026-09-01T09:00:00+03:00",
     "deletedAt": null,
     "filled": true,
-    "approved": true
+    "approved": true,
+    "approvedPriceHalalas": 9000
   },
   {
     "id": "svc-lab-lipid",
@@ -1128,7 +1157,8 @@
     "updatedAt": "2026-09-01T09:00:00+03:00",
     "deletedAt": null,
     "filled": true,
-    "approved": true
+    "approved": true,
+    "approvedPriceHalalas": 11000
   },
   {
     "id": "svc-hhc-physio",
@@ -1165,7 +1195,8 @@
     "updatedAt": "2026-09-01T09:00:00+03:00",
     "deletedAt": null,
     "filled": true,
-    "approved": true
+    "approved": true,
+    "approvedPriceHalalas": 35000
   },
   {
     "id": "svc-hhc-sample",
@@ -1202,6 +1233,7 @@
     "updatedAt": "2026-09-01T09:00:00+03:00",
     "deletedAt": null,
     "filled": true,
-    "approved": true
+    "approved": true,
+    "approvedPriceHalalas": 15000
   }
 ]

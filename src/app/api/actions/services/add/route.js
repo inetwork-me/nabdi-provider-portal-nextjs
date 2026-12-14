@@ -20,6 +20,7 @@ export const POST = actionRoute('edit-service', async ({ body, s, now, user }) =
     id, branchId: f.branchIds[0], branchIds: f.branchIds, clinicId: f.clinicId, name: f.name, group: f.nabdiSpecialty ?? f.name, sub: null, kind: 'session',
     category: f.category, nabdiSpecialty: f.nabdiSpecialty, visitType: f.visitType, description: f.description,
     durationMin: f.durationMin, priceHalalas: f.priceHalalas, minHalalas: f.priceHalalas, maxHalalas: f.priceHalalas,
+    approvedPriceHalalas: null, // set by Nabdi's approval (S5 baseline)
     status: 'pending', approved: false, visible: false, pendingRequestId: null, createdAt: now, updatedAt: now, deletedAt: null,
   }
   const request = await addRequest({

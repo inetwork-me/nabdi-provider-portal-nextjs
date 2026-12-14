@@ -1,6 +1,6 @@
 import { actionRoute } from '@/lib/server/actions'
 import { check, patchRow } from '@/lib/server/booking-actions'
-import { branchOf, staffAt, isDate, validRange, nextId, hijriMonthEnd, clashesOf } from '@/lib/server/schedule-actions'
+import { branchOf, rowBranches, staffAt, isDate, validRange, nextId, hijriMonthEnd, clashesOf } from '@/lib/server/schedule-actions'
 import { readScheduleSets, ctxFor } from '@/lib/server/schedule'
 import { updateCollection } from '@/lib/server/store'
 import { branchDay, presetFor, shiftsOverlap } from '@/lib/domain/availability'
@@ -20,12 +20,13 @@ import { addDays } from '@/lib/dates'
  * → { shifts: [saved], conflicts: [{ shiftId, date, other: { id, branchId, from, to } }] } (toast T2).
  */
 export const POST = actionRoute('staff-schedules', async ({ body, s, now, user }) => {
-  const branchId = branchOf(s, body.branchId)
   check(isDate(body.date) && ['morning', 'evening', 'custom'].includes(body.kind))
-  const staff = await staffAt(body.staffId, branchId)
   const sets = await readScheduleSets()
-  const old = body.id ? sets.shifts.find((x) => x.id === body.id && x.branchId === branchId) : null
+  // S2: an edit finds the shift in the page's branch (body.branchId) or any branch the user can open.
+  const old = body.id ? sets.shifts.find((x) => x.id === body.id && rowBranches(s, body.branchId).includes(x.branchId)) : null
   if (body.id) check(old, 'notFound')
+  const branchId = old ? old.branchId : branchOf(s, body.branchId)
+  const staff = await staffAt(body.staffId, branchId)
   const timesFor = (date) => (body.kind === 'custom' ? { from: body.from, to: body.to } : presetFor(body.kind, date))
   if (body.kind === 'custom') check(validRange(body.from, body.to), 'invalidTime')
   const ctx = ctxFor(sets, branchId)

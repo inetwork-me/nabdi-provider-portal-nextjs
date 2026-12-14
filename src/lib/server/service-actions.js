@@ -1,8 +1,8 @@
 import 'server-only'
 import { readCollection, updateCollection } from './store'
 import { check } from './booking-actions'
-import { canEditService } from './services'
-import { CATEGORIES, DURATIONS, VISIT_TYPES, logEntry, nextSeqId, replyByFor, serviceBranchIds } from '@/lib/domain/services'
+import { canEditService, canHideService } from './services'
+import { CATEGORIES, DURATIONS, VISIT_TYPES, logEntry, logSeq, nextSeqId, replyByFor, serviceBranchIds } from '@/lib/domain/services'
 
 /**
  * Shared plumbing of POST /api/actions/services/<name> (Wave 3). Call inside an actionRoute handler (store lock held).
@@ -20,12 +20,15 @@ export async function findService(id, branchIds) {
 
 /** Edit right on this row: admin, or coordinator ('home-services') on home-visit rows only → 403 forbidden. */
 export const assertCanEdit = (s, svc) => check(canEditService(s.role, svc), 'forbidden', 403)
+/** Hide / show right on this row (review S12): admin any row; coordinator home-visit rows only → 403 forbidden. */
+export const assertCanHide = (s, svc) => check(canHideService(s.role, svc), 'forbidden', 403)
 
 /** Append log rows → the stamped rows. rows: logEntry args without id. */
 export async function addLog(rows) {
   const all = await readCollection('serviceLog')
   let n = Number(nextSeqId('SL', all).slice(3))
-  const stamped = rows.map((r) => logEntry({ ...r, id: `SL-${n++}` }))
+  let seq = all.reduce((m, r) => Math.max(m, logSeq(r)), 0) + 1
+  const stamped = rows.map((r) => logEntry({ ...r, id: `SL-${n++}`, seq: seq++ }))
   await updateCollection('serviceLog', (xs) => [...xs, ...stamped])
   return stamped
 }
@@ -39,6 +42,11 @@ export async function addRequest({ service, type, fromHalalas = null, toHalalas,
   }
   await updateCollection('serviceRequests', (xs) => [...xs, row])
   return row
+}
+
+/** Mark a DECLINED request as handled (resent / deleted): it keeps its status but leaves Pending review. */
+export async function retireRequest(id, at, extra = {}) {
+  await updateCollection('serviceRequests', (xs) => xs.map((r) => (r.id === id ? { ...r, closedAt: at, ...extra } : r)))
 }
 
 /** Close a request (withdrawn / approved / declined). */

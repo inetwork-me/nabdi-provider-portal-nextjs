@@ -173,5 +173,12 @@ export function wave3Catalog(wave2) {
     L('SL-2', at(H.j25, '09:30'), 'svc-rad-knee-mri', 'price', 75000, 85000, 'u-abdullah-h', 'approved'),
     L('SL-1', at(H.j12, '11:00'), 'svc-derm-consult', 'duration', 20, 15, 'u-sarah', 'applied'),
   ]
-  return { services, serviceRequests, serviceLog }
+  // Wave 3 review S5: the 15% rule measures from the last Nabdi-approved price; seed = the current list price of every
+  // live / price-review row (teeth cleaning: 350, its 450 is still in review). Pending / declined rows: none yet.
+  // Log rows get a monotonic `seq` (order under the fixed clock = at, then seq).
+  return {
+    services: services.map((x) => ({ ...x, approvedPriceHalalas: x.status === 'live' || x.status === 'price-review' ? x.priceHalalas : null })),
+    serviceRequests,
+    serviceLog: serviceLog.map((r) => ({ ...r, seq: Number(r.id.slice(3)) })),
+  }
 }

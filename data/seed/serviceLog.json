@@ -12,7 +12,8 @@
     "to": 25000,
     "by": "u-sarah",
     "result": "applied",
-    "requestId": null
+    "requestId": null,
+    "seq": 8
   },
   {
     "id": "SL-7",
@@ -27,7 +28,8 @@
     "to": 45000,
     "by": "u-abdullah-h",
     "result": "waiting",
-    "requestId": "SR-2"
+    "requestId": "SR-2",
+    "seq": 7
   },
   {
     "id": "SL-6",
@@ -42,7 +44,8 @@
     "to": 22000,
     "by": "u-sarah",
     "result": "waiting",
-    "requestId": "SR-1"
+    "requestId": "SR-1",
+    "seq": 6
   },
   {
     "id": "SL-5",
@@ -57,7 +60,8 @@
     "to": 12000,
     "by": "u-abdullah-h",
     "result": "declined",
-    "requestId": "SR-3"
+    "requestId": "SR-3",
+    "seq": 5
   },
   {
     "id": "SL-4",
@@ -72,7 +76,8 @@
     "to": null,
     "by": "u-sarah",
     "result": "hidden",
-    "requestId": null
+    "requestId": null,
+    "seq": 4
   },
   {
     "id": "SL-3",
@@ -87,7 +92,8 @@
     "to": 60,
     "by": "u-sarah",
     "result": "applied",
-    "requestId": null
+    "requestId": null,
+    "seq": 3
   },
   {
     "id": "SL-2",
@@ -102,7 +108,8 @@
     "to": 85000,
     "by": "u-abdullah-h",
     "result": "approved",
-    "requestId": null
+    "requestId": null,
+    "seq": 2
   },
   {
     "id": "SL-1",
@@ -117,6 +124,7 @@
     "to": 15,
     "by": "u-sarah",
     "result": "applied",
-    "requestId": null
+    "requestId": null,
+    "seq": 1
   }
 ]

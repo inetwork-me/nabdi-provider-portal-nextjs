@@ -10,6 +10,7 @@
       "ar": "سع",
       "en": "SA"
     },
+    "sex": "f",
     "email": "sarah@taiba.sa",
     "branchIds": "all",
     "status": "active",
@@ -33,6 +34,7 @@
       "ar": "نق",
       "en": "NQ"
     },
+    "sex": "f",
     "email": "noura.q@taiba.sa",
     "branchIds": [
       "aziziyah"
@@ -54,6 +56,7 @@
       "ar": "خم",
       "en": "KM"
     },
+    "sex": "m",
     "email": "k.mutairi@taiba.sa",
     "branchIds": [
       "aziziyah",
@@ -79,6 +82,7 @@
       "ar": "فح",
       "en": "FH"
     },
+    "sex": "m",
     "email": "f.harbi@taiba.sa",
     "branchIds": [
       "aziziyah"
@@ -100,6 +104,7 @@
       "ar": "مق",
       "en": "MQ"
     },
+    "sex": "f",
     "email": "mona.q@taiba.sa",
     "branchIds": [
       "aziziyah"
@@ -126,6 +131,7 @@
       "ar": "عس",
       "en": "AS"
     },
+    "sex": "m",
     "email": "a.subaie@taiba.sa",
     "branchIds": "all",
     "status": "active",
@@ -145,6 +151,7 @@
       "ar": "هش",
       "en": "HS"
     },
+    "sex": "f",
     "email": "hind.s@taiba.sa",
     "branchIds": [
       "naseem"
@@ -166,6 +173,7 @@
       "ar": "بغ",
       "en": "BG"
     },
+    "sex": "m",
     "email": "b.ghamdi@taiba.sa",
     "branchIds": [
       "sharaie"
@@ -187,6 +195,7 @@
       "ar": "تر",
       "en": "TR"
     },
+    "sex": "m",
     "email": "t.rashed@taiba.sa",
     "branchIds": [
       "naseem"
@@ -213,6 +222,7 @@
       "ar": "أز",
       "en": "AZ"
     },
+    "sex": "f",
     "email": "amal.z@taiba.sa",
     "branchIds": [
       "sharaie"
@@ -239,6 +249,7 @@
       "ar": "مع",
       "en": "MO"
     },
+    "sex": "m",
     "email": "m.otaibi@taiba.sa",
     "branchIds": [
       "aziziyah"
@@ -262,6 +273,7 @@
       "ar": "ند",
       "en": "ND"
     },
+    "sex": "f",
     "email": "n.dosari@taiba.sa",
     "branchIds": [
       "aziziyah"
@@ -287,6 +299,7 @@
       "ar": "رش",
       "en": "RS"
     },
+    "sex": "f",
     "email": "r.shehri@taiba.sa",
     "branchIds": [
       "aziziyah"
@@ -312,6 +325,7 @@
       "ar": "فع",
       "en": "FO"
     },
+    "sex": "m",
     "email": "f.omari@taiba.sa",
     "branchIds": [
       "aziziyah"
@@ -335,6 +349,7 @@
       "ar": "هد",
       "en": "HD"
     },
+    "sex": "f",
     "email": "h.dossari@taiba.sa",
     "branchIds": [
       "aziziyah"
@@ -358,6 +373,7 @@
       "ar": "فع",
       "en": "FA"
     },
+    "sex": "m",
     "email": "f.anazi@taiba.sa",
     "branchIds": [
       "aziziyah"
@@ -383,6 +399,7 @@
       "ar": "عح",
       "en": "AH"
     },
+    "sex": "m",
     "email": "a.harbi@taiba.sa",
     "branchIds": [
       "aziziyah"
@@ -406,6 +423,7 @@
       "ar": "مع",
       "en": "MO"
     },
+    "sex": "f",
     "email": "maha.o@taiba.sa",
     "branchIds": [
       "sharaie"
@@ -428,6 +446,7 @@
       "ar": "عم",
       "en": "AM"
     },
+    "sex": "f",
     "email": "a.mutlaq@taiba.sa",
     "branchIds": [
       "aziziyah"
@@ -450,6 +469,7 @@
       "ar": "نز",
       "en": "NZ"
     },
+    "sex": "m",
     "email": "n.zahrani@taiba.sa",
     "branchIds": [
       "aziziyah"
@@ -472,6 +492,7 @@
       "ar": "رع",
       "en": "RA"
     },
+    "sex": "f",
     "email": "rima.a@taiba.sa",
     "branchIds": [
       "aziziyah"
@@ -494,6 +515,7 @@
       "ar": "أش",
       "en": "AS"
     },
+    "sex": "m",
     "email": "a.shahrani@taiba.sa",
     "branchIds": [
       "aziziyah"
@@ -518,6 +540,7 @@
       "ar": "لح",
       "en": "LH"
     },
+    "sex": "f",
     "email": "l.harthi@taiba.sa",
     "branchIds": [
       "aziziyah"
@@ -540,6 +563,7 @@
       "ar": "سن",
       "en": "SN"
     },
+    "sex": "m",
     "email": "s.nufaie@taiba.sa",
     "branchIds": [
       "aziziyah"

@@ -47,6 +47,8 @@ export const STATUS = {
   slotUnavailable: 422, tooManyAttempts: 429,
   // Wave 3 (schedule + services actions)
   conflict: 409, overlap: 409, coverBusy: 409, notPending: 409, noChange: 422, reasonRequired: 422, invalidTime: 422, devOnly: 403,
+  // Wave 3 review (server fixes)
+  pastDate: 422, channelOff: 422, serviceClinicMismatch: 422,
 }
 
 /** The row `id` of `collection`, in the session's branches; throws notFound (also for another branch's row). */

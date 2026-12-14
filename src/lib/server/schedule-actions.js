@@ -2,8 +2,9 @@ import 'server-only'
 import { readCollection, updateCollection } from './store'
 import { check } from './booking-actions'
 import { activity, allowedChannels } from '@/lib/domain/bookings'
-import { isHHMM, shiftsOverlap, toMin } from '@/lib/domain/availability'
+import { affectedBookings, isHHMM, shiftsOverlap, toMin } from '@/lib/domain/availability'
 import { nextSeqId } from '@/lib/domain/services'
+import { HOLIDAY_MODES } from '@/lib/domain/leave'
 import { addDays, fromHijri, hijriMonthLength, parseISO, toHijri } from '@/lib/dates'
 
 /**
@@ -27,6 +28,15 @@ export function branchOf(s, branchId) {
   if (branchId == null) return s.branch?.id
   check(typeof branchId === 'string' && s.branches.some((b) => b.id === branchId), 'forbidden', 403)
   return branchId
+}
+
+/**
+ * Review S2: the branches an action may find a row in. One rule with the pages' `?branch=`: body.branchId when the
+ * user can open it (403 otherwise) → [that branch]; none → every branch the user can open (s.branches).
+ */
+export function rowBranches(s, branchId) {
+  if (branchId != null) return [branchOf(s, branchId)]
+  return s.branches.map((b) => b.id)
 }
 
 /** The user (staff) `id` working at `branchId`, active; throws notFound. */
@@ -163,3 +173,71 @@ export async function branchAdmins(branchId) {
 /** Shifts that clash across branches with `shift` (same staff, same date, overlapping) → [{ id, branchId, from, to }]. */
 export const clashesOf = (shift, shifts) =>
   shifts.filter((x) => x.id !== shift.id && x.branchId !== shift.branchId && shiftsOverlap(x, shift)).map((x) => ({ id: x.id, branchId: x.branchId, date: x.date, from: x.from, to: x.to }))
+
+// ── Holidays (review S3 / S4)
+/**
+ * The stored branchIds of a holiday from the body: 'all' stays 'all' only for an all-branch admin (user.branchIds
+ * 'all'); a branch-scoped admin's 'all' resolves to their own branches (S4). A list must be ⊆ the session's branches.
+ */
+export function holidayBranchIds(s, branchIds) {
+  if (branchIds === 'all') return s.user?.branchIds === 'all' ? 'all' : s.branches.map((b) => b.id)
+  check(Array.isArray(branchIds) && branchIds.length > 0 && branchIds.every((b) => typeof b === 'string' && s.branches.some((x) => x.id === b)))
+  return [...new Set(branchIds)]
+}
+/** May the session change / delete this holiday? 'all' needs an all-branch admin; a list must be ⊆ the session's branches. */
+export const canEditHoliday = (s, h) =>
+  h.branchIds === 'all' ? s.user?.branchIds === 'all' : h.branchIds.every((b) => s.branches.some((x) => x.id === b))
+/** The holiday `id` the session can see (notFound) and change (403 forbidden). */
+export async function editableHoliday(s, id) {
+  check(typeof id === 'string' && id.length < 40)
+  const h = (await readCollection('holidays')).find((x) => x.id === id)
+  check(h && (h.branchIds === 'all' || h.branchIds.some((b) => s.branches.some((x) => x.id === b))), 'notFound')
+  check(canEditHoliday(s, h), 'forbidden', 403)
+  return h
+}
+/**
+ * Bookings a holiday touches (not started yet): closed → every booking on its days in its branches; short → those
+ * outside the short hours.
+ */
+export function holidayHits(rows, h, { now }) {
+  return affectedBookings(rows, { branchIds: h.branchIds, from: h.from, to: h.to ?? h.from, after: now }).filter((r) => {
+    if (h.mode !== 'short' || !h.shortHours) return true
+    const m = toMin(r.startsAt.slice(11, 16))
+    return m < toMin(h.shortHours.from) || m + (r.durationMin ?? 30) > toMin(h.shortHours.to)
+  })
+}
+/**
+ * Clear the 'pick-new-time' notice a holiday / leave (`ref`) left on bookings + requests (all of them, or only `ids`):
+ * the booking keeps its slot; an activity row 'notice-cleared' records it; the patient is told (outbox 'notice-cleared'). → [id]
+ */
+export async function clearNotices(ref, { now, by, ids = null }) {
+  const only = ids ? new Set(ids) : null
+  const cleared = []
+  for (const coll of ['bookings', 'requests']) {
+    await updateCollection(coll, (rows) =>
+      rows.map((r) => {
+        if (r.notice?.ref !== ref || (only && !only.has(r.id))) return r
+        cleared.push({ id: r.id, patientId: r.patientId, channels: r.notice.channels ?? [] })
+        const { notice: _drop, ...rest } = r
+        return { ...rest, activity: [...(r.activity ?? []), activity('notice-cleared', now, by, { kind: 'pick-new-time', ref })] }
+      }),
+    )
+  }
+  // The patients are told the earlier «pick a new time» no longer applies (mock outbox).
+  await outbox(cleared.map((m) => ({ at: now, kind: 'notice-cleared', ref: m.id, source: ref, to: { patientId: m.patientId }, channels: m.channels })))
+  return cleared.map((m) => m.id)
+}
+
+/** Validated holiday fields of add-holiday / update-holiday: { name, from, to, branchIds, mode, shortHours, erOpen }. */
+export function holidayFields(body, s) {
+  check(isText(body.name, { min: 1, max: 60, required: true }))
+  check(isDate(body.from) && isDate(body.to ?? body.from) && (body.to ?? body.from) >= body.from)
+  check(HOLIDAY_MODES.includes(body.mode))
+  const branchIds = holidayBranchIds(s, body.branchIds)
+  const shortHours = body.mode === 'short' ? body.shortHours : null
+  if (body.mode === 'short') check(validRange(shortHours?.from, shortHours?.to), 'invalidTime')
+  return {
+    name: cleanText(body.name), from: body.from, to: body.to ?? body.from, branchIds, mode: body.mode,
+    shortHours: shortHours ? { from: shortHours.from, to: shortHours.to } : null, erOpen: Boolean(body.erOpen),
+  }
+}

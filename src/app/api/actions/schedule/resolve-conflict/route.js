@@ -1,13 +1,13 @@
 import { actionRoute } from '@/lib/server/actions'
 import { check, findScoped, patchRow } from '@/lib/server/booking-actions'
-import { moveTo, outbox, branchAdmins } from '@/lib/server/schedule-actions'
+import { moveTo, outbox, branchAdmins, rowBranches } from '@/lib/server/schedule-actions'
 import { readScheduleSets, readPeople, bookingRows, coversFor } from '@/lib/server/schedule'
 import { updateCollection } from '@/lib/server/store'
 import { affectedBookings, fromMin, shiftsOverlap, toMin } from '@/lib/domain/availability'
 
 /**
  * POST { shiftId (this branch's shift), otherId (the clashing shift at another branch), option: 'trim'|'cancel-other',
- *        coverId?, check?: boolean } (Resolve conflict 3.5, flow schedule-conflict, admin).
+ *        coverId?, check?: boolean, branchId? (S2: the page's ?branch=) } (Resolve conflict 3.5, flow schedule-conflict, admin).
  * - trim «خلّ دوام العزيزية لين 4:00 م»: this shift ends where the other starts (or starts where it ends). This
  *   doctor's bookings here that no longer fit move to the first same-clinic doctor free at every time (or coverId);
  *   none free → 409 coverBusy. Patients told (mock outbox).
@@ -16,14 +16,14 @@ import { affectedBookings, fromMin, shiftsOverlap, toMin } from '@/lib/domain/av
  * check: true → preview, nothing saved. → { option, shift, from, to, moved: [{ id, channels }], cover (person|null),
  *   count, otherBookings, notified: [userId] } (toast T7 «دوام العزيزية ينتهي 4:00 م»).
  */
-export const POST = actionRoute('schedule-conflict', async ({ body, now, branchIds, user }) => {
+export const POST = actionRoute('schedule-conflict', async ({ body, s, now, user }) => {
   check(['trim', 'cancel-other'].includes(body.option))
-  const shift = await findScoped('shifts', body.shiftId, branchIds)
+  const shift = await findScoped('shifts', body.shiftId, rowBranches(s, body.branchId))
   const sets = await readScheduleSets()
   const other = sets.shifts.find((x) => x.id === body.otherId)
   check(other && other.branchId !== shift.branchId && shiftsOverlap(shift, other), 'notFound')
   const rows = await bookingRows()
-  const dayRows = (b) => affectedBookings(rows, { staffId: shift.staffId, branchIds: [b], from: shift.date, to: shift.date })
+  const dayRows = (b) => affectedBookings(rows, { staffId: shift.staffId, branchIds: [b], from: shift.date, to: shift.date, after: now })
   if (body.option === 'cancel-other') {
     const otherBookings = dayRows(other.branchId).filter((r) => {
       const m = toMin(r.startsAt.slice(11, 16))

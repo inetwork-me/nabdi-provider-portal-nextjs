@@ -158,3 +158,68 @@ Shared keys (lead, base files; ask before changing):
 - `src/components/portal/schedule/shared/affected-bookings.jsx`: `AffectedBookings` (Review leave box; copy passed in)
 - `src/components/portal/services/shared/service-badges.jsx`: `ServiceStatusBadge`, `VisitTypeBadge`, `LogResultBadge`, `RequestTypeBadge`
 - `routes.js` (map §1.3): `tick-circle` on Save changes / Save rules; `calendar-1` on «أضف عطلة» and the doctor-detail «أضف إجازة». Export buttons already default to `export`.
+
+## 9. Wave 3 review · server fixes (lead decisions, new contracts)
+
+This section supersedes the rows above where they differ.
+
+### Decisions
+| # | Decision |
+|---|---|
+| S1 | Schedule visibility. Admin sees everything. Doctor: Working days + Rules (read only), their OWN staff page, Leave (own requests + request). Receptionist, coordinator, field and accountant: Leave (own requests + request) and their own staff page only. The Staff grid is admin only. Enforced in the server reads: a refused tab redirects to `/schedule/leave` before any read; someone else's staff page → `staffDetail` returns `null` (notFound); `staffOptionsFor` returns only yourself without the staff-schedules / approve-leave rights; `leaveImpact.covers` is `[]` for request-only users. Others' leave and sick chips are never sent to non-admins. |
+| S2 | Schedule actions take an optional `branchId`, validated against `s.branches` (403 otherwise), the same rule as the pages' `?branch=`. With no branchId, the row may be in any branch the user can open. Applies to `delete-shift`, `delete-special-hours`, `resolve-conflict`, `approve-leave`, `decline-leave`, and the edit paths of `save-shift` and `save-special-hours`. |
+| S3 | `update-holiday` edits in place (same id). Patients are re-notified only when the dates or closure change (from, to, branches, mode, short hours): newly affected bookings get the notice, and bookings no longer affected have it cleared. `delete-holiday` clears the holiday's notices. Each cleared booking gets the activity `{ type: 'notice-cleared', kind: 'pick-new-time', ref }` and an outbox row of kind `notice-cleared`. |
+| S4 | `branchIds: 'all'` is stored as `'all'` only for an all-branch admin (`user.branchIds === 'all'`). A branch-scoped admin's `'all'` resolves to their own branches. Only an all-branch admin can edit or delete an `'all'` holiday; other holidays need every branch to be in `s.branches` (403). |
+| S5 | The 15% rule is measured from `services[].approvedPriceHalalas`, the last Nabdi-approved price (seed = the current list price; `null` for pending / declined new services). Any change whose total drift from that baseline is over 15% goes to review. Nabdi's approval resets the baseline (price → `toHalalas`, new service → its price). |
+| S6 | Unchanged engine, now pinned by a test: a slot whose start + service duration overlaps a held booking comes back `disabled` with reason `taken`. |
+| S7 | A leave closes the person at every branch, so its affected bookings are the person's bookings at every branch. `coversFor` checks each row at its own branch, and the cover must work at all of those branches. |
+| S8 | `fromTime` applies to the leave's first day only, in both `dayPlan` and `affectedBookings`. The other days are closed in full. |
+| S9 | A special period never opens a weekday the branch has closed (Friday stays closed). A holiday inside a period wins: closed stays closed, and short hours replace the period's hours. |
+| S10 | Channels switched off (`branches[].channelsOff`, D11) block NEW bookings on that channel: `bookings/create` → 422 `channelOff { channel }`, and `slotGrid` returns the day `{ closed: true, reason: 'channelOff' }` for that channel (reschedule grids, `ignoreId`, are not affected). Existing bookings and awaiting requests are untouched. The Nabdi / online grids close when the channel is off, so no new Nabdi requests are offered. `ctxFor(sets, branchId).channelsOff` carries the list (`readScheduleSets` now also reads `branches`). |
+| S11 | `bookings/create` refuses a service of another clinic than the doctor's: 422 `serviceClinicMismatch`. Clinic-less services such as lab tests are exempt. |
+| S12 | The coordinator can hide / show and edit home services only. `hide` / `show` → 403 on clinic rows; `rights.toggle` follows. |
+| N1 | `add-leave` refuses a leave that ended before today: 422 `pastDate`. |
+| N2 | Affected bookings leave out rows that already started (`affectedBookings({ after: now })`) in leave, holiday and conflict flows. |
+| N3 | Cover doctors are capacity-checked per clock hour, including the moved rows, and the moved rows may not overlap each other. |
+| N4 | The `staffDetail` today slots compare instants, so after-midnight special-hours slots respect the +3 h window. |
+| N6 | See S1 (`staffOptionsFor` self-only). |
+| Users | Every user has `sex: 'm'|'f'` (seed: Sarah, Noura, Mona, Hind, Haifa, Nouf, Reem, Amal, Maha, Abeer, Rima and Lama are `f`; the others are `m`). It is on `session.user.sex` and `person().sex`. |
+| Log | `serviceLog` rows carry a monotonic `seq`. Order is newest first by `at`, then `seq` (`logNewestFirst`), so rows written in one action keep their order under the fixed clock. This applies in `logFor` and `serviceDetail.recent`. |
+| B1 | CSV exports go through `src/lib/csv.js` (`csvCell` / `csvDocument` / `csvResponse`). A cell starting with `= + - @`, a tab or a CR is prefixed with `'`. A cell is quoted when it holds `" , CR LF '`. |
+| S14 | The Change log CSV is localised. Columns are Hijri date · Gregorian date · time · service · change kind (a label map in the route) · from / to (`SAR` / `min`) · by (Nabdi = «نبضي») · result (`services.logResult`). |
+
+### New / changed contracts
+- `src/lib/server/schedule.js`
+  - `scheduleTabsFor(s)` → a subset of `['workingDays', 'staff', 'rules', 'leave']`, the `routes.js` tab values.
+  - `canOpenStaffPage(s, staffId)`.
+  - `requireScheduleTab(s, tab)`: Dashboard when the module is hidden, `/schedule/leave` when the tab is refused.
+  - `holidayBranches(s, branchIds)`.
+  - `leaveAffected(rows, leave, { now })` now covers all branches.
+  - `person()` adds `sex`.
+  - `ctxFor()` adds `channelsOff`.
+- `src/lib/server/bookings.js`: `refuseTo(href)`.
+- `src/lib/server/schedule-actions.js`: `rowBranches(s, branchId)`, `holidayBranchIds`, `canEditHoliday`, `editableHoliday`, `holidayHits`, `clearNotices`, `holidayFields`.
+- `src/lib/domain/availability.js`
+  - `gridFor(…, { channelsOff })` adds the day reason `'channelOff'`.
+  - `affectedBookings(…, { after })`.
+  - `coverDoctors` calls `planFor(doctorId, date, item)` and checks capacity.
+- `src/lib/domain/services.js`
+  - `priceBaseline(svc)`.
+  - `priceDecisionFor(svc, next)` → `{ decision, changePct (vs baseline), range (baseline ±15%), baseline }`. Use it instead of `priceDecision(current, next)` in the Edit price dialog.
+  - `logSeq`, `logNewestFirst`.
+  - `logEntry` adds `seq`.
+- `src/lib/server/services.js`
+  - `canHideService(role, svc?)` is row-scoped.
+  - Rows carry `baselineHalalas`.
+  - `serviceDetail.range` = the baseline range.
+  - `pendingFor` skips retired requests (`closedAt`).
+- Error keys (status): `pastDate` 422 · `channelOff` 422 (+ `channel`) · `serviceClinicMismatch` 422.
+
+| Action | Flow (need) | Body → result |
+|---|---|---|
+| `schedule/update-holiday` | leave-holidays | `{ id, …add-holiday fields }` → `{ holiday, told: [{ id, channels }], cleared: [id], changed }`. Errors: 404 notFound · 403 forbidden (S4) |
+| `schedule/delete-holiday` | leave-holidays | `{ id }` → `{ id, cleared: [id] }` (403 per S4) |
+| `services/edit-pending` | edit-service (write; coordinator home only) | `{ id, …add fields }` → `{ service, request }`. Same service and request ids; `request.proposed` / `toHalalas` replaced, plus `editedAt`; log `edited` / `waiting`. Errors: 409 wrongStatus (not a pending NEW service) · 422 noChange |
+| `services/resend` | edit-service (write) | As before, and the old declined request gets `closedAt` + `resentAs` so it leaves Pending review |
+| `services/edit-price` | edit-service (write) | As before + `baseline` in the result; the decision is measured from the baseline |
+| `bookings/create` | new-booking | + 422 `channelOff { channel }`, 422 `serviceClinicMismatch` |

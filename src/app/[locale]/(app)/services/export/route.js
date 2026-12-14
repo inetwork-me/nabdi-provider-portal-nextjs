@@ -4,14 +4,12 @@ import { getSession } from '@/lib/server/session'
 import { fail } from '@/lib/server/http'
 import { canReadServices, catalogPage } from '@/lib/server/services'
 import { parseCatalogParams } from '@/components/portal/services/params'
+import { csvDocument, csvResponse } from '@/lib/csv'
 
 // GET /{locale}/services/export?q=&category=&visit= → «صدّر القائمة» (My services) as CSV, the same filters as the
 // table (all pages). UTF-8 with BOM (Excel reads Arabic); prices in SAR incl. VAT, 2 decimals. Mock download, like
-// the lead's export-log (there is no catalog export action in the plumbing).
-const cell = (v) => {
-  const t = v == null ? '' : String(v)
-  return /[",\n]/.test(t) ? `"${t.replace(/"/g, '""')}"` : t
-}
+// the lead's export-log (there is no catalog export action in the plumbing). Cells go through csvCell (review B1:
+// formula injection guard + quoting).
 const HEAD = {
   ar: ['الخدمة', 'الفئة', 'نوع الزيارة', 'المدة (دقيقة)', 'السعر شامل الضريبة (ر.س)', 'الحالة', 'ظاهرة'],
   en: ['Service', 'Category', 'Visit type', 'Duration (min)', 'Price incl. VAT (SAR)', 'Status', 'Visible'],
@@ -30,8 +28,5 @@ export async function GET(request, { params }) {
   const yes = locale === 'ar' ? 'نعم' : 'Yes'
   const no = locale === 'ar' ? 'لا' : 'No'
   const lines = rows.map((r) => [r.name?.[locale] ?? r.id, t(`category.${r.category}`), t(`visitType.${r.visitType ?? 'clinic'}`), r.durationMin, (r.priceHalalas / 100).toFixed(2), t(`status.${r.status}`), r.visible === false ? no : yes])
-  const csv = '﻿' + [HEAD[locale], ...lines].map((x) => x.map(cell).join(',')).join('\r\n')
-  return new Response(csv, {
-    headers: { 'content-type': 'text/csv; charset=utf-8', 'content-disposition': `attachment; filename="services-${locale}.csv"`, 'cache-control': 'no-store' },
-  })
+  return csvResponse(csvDocument([HEAD[locale], ...lines]), `services-${locale}.csv`)
 }

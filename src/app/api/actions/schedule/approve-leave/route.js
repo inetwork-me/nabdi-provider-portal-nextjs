@@ -1,13 +1,14 @@
 import { actionRoute } from '@/lib/server/actions'
 import { check, findScoped, patchRow } from '@/lib/server/booking-actions'
-import { moveTo, askToPick, cancelWithRefund, outbox } from '@/lib/server/schedule-actions'
+import { moveTo, askToPick, cancelWithRefund, outbox, rowBranches } from '@/lib/server/schedule-actions'
 import { readScheduleSets, readPeople, bookingRows, leaveAffected, coversFor } from '@/lib/server/schedule'
 import { LEAVE_HANDLINGS } from '@/lib/domain/leave'
 
 /**
- * POST { id, handling?: 'move'|'patient-picks'|'cancel-refund', coverId?, check?: boolean } → approve a pending leave
+ * POST { id, handling?: 'move'|'patient-picks'|'cancel-refund', coverId?, check?: boolean, branchId? } → approve a pending leave
  * (Review leave 3.2, flow leave-holidays, admin). The affected bookings (the person's confirmed / rescheduled, not
- * checked in, + awaiting requests in the leave's branch and dates) are handled:
+ * checked in, not started yet, + awaiting requests on the leave's dates at EVERY branch of the person — review S7:
+ * a leave closes the person everywhere) are handled:
  * - move: to `coverId` or the first same-clinic doctor free at every time (409 coverBusy when none / not free);
  *   each row gets doctorId = cover + activity 'moved' (from, to, channels, leaveId); patients told (mock outbox).
  * - patient-picks: rows keep their slot + `notice: { kind: 'pick-new-time' }` + activity 'notice'.
@@ -18,11 +19,11 @@ import { LEAVE_HANDLINGS } from '@/lib/domain/leave'
  * Errors: notPending 409 · coverBusy 409 · invalidBody (handling missing with affected bookings).
  * → { leave, handling, count, moved: [{ id, channels }], cover: person|null }
  */
-export const POST = actionRoute('leave-holidays', async ({ body, now, branchIds, user }) => {
-  const lv = await findScoped('leaves', body.id, branchIds)
+export const POST = actionRoute('leave-holidays', async ({ body, s, now, user }) => {
+  const lv = await findScoped('leaves', body.id, rowBranches(s, body.branchId))
   check(lv.status === 'pending', 'notPending')
   const rows = await bookingRows()
-  const items = leaveAffected(rows, lv)
+  const items = leaveAffected(rows, lv, { now })
   let covers = []
   if (items.length) {
     const [sets, P] = await Promise.all([readScheduleSets(), readPeople()])

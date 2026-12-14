@@ -9,7 +9,8 @@ import { ACTIVE_STATUSES, overlaps } from './bookings'
  *                 replaced by a special period (Ramadan 8 PM → 2 AM, crosses midnight) or a holiday
  *                 (closed → no bookings; short → its short hours)
  *   doctor day  = branch day ∩ the doctor's shifts at that branch on that date − the break,
- *                 closed by an approved leave (a partial leave with `fromTime` keeps the hours before it)
+ *                 closed by an approved leave (a partial leave with `fromTime` keeps the hours before it on its
+ *                 FIRST day only; the following days of that leave are closed in full — review S8)
  *                 During a special period the period's hours replace the shift times (anyone with a shift that day
  *                 works the special hours).
  *   step        = the clinic override (Dental 40, Dermatology 15: no buffer) or branch slot length + buffer (20 + 5)
@@ -73,16 +74,18 @@ export function branchDay({ schedule, specials = [], holidays = [], branchId }, 
   const holiday = holidayOn(holidays, date, branchId)
   const base = { weekday, special: null, holiday, breaks: [], capacityPerHour: row?.capacityPerHour ?? 2 }
   if (holiday?.mode === 'closed') return { ...base, open: false, reason: 'holiday', from: 0, to: 0 }
+  // Wave 3 review S9: a special period never opens a weekday the branch has closed (Friday stays closed), and a
+  // holiday (closed or short hours) inside a period wins over the period.
+  if (!row || !row.open) return { ...base, open: false, reason: 'closed', from: 0, to: 0 }
+  if (holiday?.mode === 'short' && holiday.shortHours) {
+    return { ...base, open: true, reason: null, from: toMin(holiday.shortHours.from), to: toMin(holiday.shortHours.to) }
+  }
   const special = specialOn(specials, date, branchId)
   if (special) {
     const from = toMin(special.opens)
     let to = toMin(special.closes)
     if (special.overnight || to <= from) to += 1440
     return { ...base, special, open: true, reason: null, from, to, capacityPerHour: special.capacityPerHour ?? base.capacityPerHour }
-  }
-  if (!row || !row.open) return { ...base, open: false, reason: 'closed', from: 0, to: 0 }
-  if (holiday?.mode === 'short' && holiday.shortHours) {
-    return { ...base, open: true, reason: null, from: toMin(holiday.shortHours.from), to: toMin(holiday.shortHours.to) }
   }
   const breaks = row.breakAt ? [{ from: toMin(row.breakAt), to: toMin(row.breakAt) + (row.breakMin ?? 30) }] : []
   return { ...base, open: true, reason: null, from: toMin(row.from), to: toMin(row.to), breaks }
@@ -140,13 +143,15 @@ export function dayPlan(ctx, { date, doctorId, clinicId = null }) {
   }
   const closed = (reason) => ({ ...base, closed: true, reason, windows: [] })
   if (!bd.open) return closed(bd.reason)
-  if (leave && !leave.fromTime) return closed('leave')
+  // S8: `fromTime` applies to the leave's first day only; every other day of the leave is closed in full.
+  const partial = leave?.fromTime && date === leave.from ? leave.fromTime : null
+  if (leave && !partial) return closed('leave')
   if (!shifts.length) return closed('no-shift')
   let windows = bd.special
     ? [{ from: bd.from, to: bd.to }]
     : merge(shifts.map((x) => ({ from: Math.max(toMin(x.from), bd.from), to: Math.min(toMin(x.to) <= toMin(x.from) ? toMin(x.to) + 1440 : toMin(x.to), bd.to) })))
   for (const b of bd.breaks) windows = subtract(windows, b.from, b.to)
-  if (leave?.fromTime) windows = subtract(windows, toMin(leave.fromTime), 48 * 60)
+  if (partial) windows = subtract(windows, toMin(partial), 48 * 60)
   windows = windows.filter((w) => w.to > w.from)
   if (!windows.length) return closed(leave ? 'leave' : 'no-shift')
   return { ...base, closed: false, reason: null, windows: windows.map((w) => ({ from: fromMin(w.from), to: fromMin(w.to), fromMin: w.from, toMin: w.to })) }
@@ -189,15 +194,18 @@ export const ONLINE_CHANNELS = ['nabdi', 'online']
 /**
  * gridFor(plan, rows, { now, durationMin, doctorId, ignoreId, channel = 'walkin', rules }) →
  *   { date, closed, reason, morning: [slot], evening: [slot] } — the Wave 2 slotGrid shape.
- * Day reasons: 'closed' | 'holiday' | 'leave' | 'no-shift' | 'window' (after today + windowDays).
+ * Day reasons: 'closed' | 'holiday' | 'leave' | 'no-shift' | 'window' (after today + windowDays) | 'channelOff'
+ * (`channelsOff` holds the channel). A slot whose start + durationMin overlaps a held booking is 'taken' (review S6).
  * slot = { time, startsAt, disabled, reason: null|'past'|'taken'|'full'|'notice' } (precedence in that order).
  * morning = starts before 12:00; evening = the rest (incl. after midnight).
  */
-export function gridFor(plan, rows, { now, durationMin = 30, doctorId, ignoreId = null, channel = 'walkin', rules = {} }) {
+export function gridFor(plan, rows, { now, durationMin = 30, doctorId, ignoreId = null, channel = 'walkin', rules = {}, channelsOff = [] }) {
   const date = plan.date
   const today = String(now).slice(0, 10)
   const out = { date, closed: plan.closed, reason: plan.reason, morning: [], evening: [] }
   if (plan.closed) return out
+  // S10: a channel switched off for the branch (branches[].channelsOff, D11) offers no new slots on that channel.
+  if (channelsOff?.includes(channel)) return { ...out, closed: true, reason: 'channelOff' }
   if (rules.windowDays != null && date > addDays(today, rules.windowDays)) return { ...out, closed: true, reason: 'window' }
   const nowMs = Date.parse(now)
   const online = ONLINE_CHANNELS.includes(channel)
@@ -228,9 +236,11 @@ export function fitsPlan(plan, startsAt, durationMin = 30) {
 /**
  * Bookings / requests a leave, holiday or hours change touches (map §5.4): active bookings not checked in
  * (confirmed / rescheduled) + awaiting requests, between from–to (dates, inclusive).
- * scope: { staffId?, branchIds? ('all' | [ids]), from, to, fromTime? ('HH:MM' on the first day) }.
+ * scope: { staffId?, branchIds? ('all' | [ids]), from, to, fromTime? ('HH:MM' on the first day), after? (ISO now:
+ * rows that already started are left out — review N2) }.
  */
-export function affectedBookings(rows, { staffId = null, branchIds = 'all', from, to, fromTime = null }) {
+export function affectedBookings(rows, { staffId = null, branchIds = 'all', from, to, fromTime = null, after = null }) {
+  const afterMs = after ? Date.parse(after) : null
   return rows
     .filter((r) => {
       const isBooking = ['confirmed', 'rescheduled'].includes(r.status) && !r.checkedInAt
@@ -240,6 +250,7 @@ export function affectedBookings(rows, { staffId = null, branchIds = 'all', from
       const d = r.startsAt.slice(0, 10)
       if (!inRange(d, from, to)) return false
       if (fromTime && d === from && r.startsAt.slice(11, 16) < fromTime) return false
+      if (afterMs != null && Date.parse(r.startsAt) <= afterMs) return false
       return true
     })
     .sort((a, b) => a.startsAt.localeCompare(b.startsAt))
@@ -252,19 +263,27 @@ export function outsideHours(rows, plan, { doctorId }) {
 
 /**
  * Cover doctors for `items` (affected bookings of one doctor): doctors (same clinic, passed in by the caller,
- * excluding the one on leave) whose plan on every item's date fits the item and who have nothing overlapping it.
- * planFor(doctorId, date) → dayPlan. rows = bookings + requests. → the doctors that can take ALL items, in order.
+ * excluding the one on leave) whose plan on every item's date fits the item, who have nothing overlapping it and who
+ * stay within the capacity per clock hour once the items are added (review N3).
+ * planFor(doctorId, date, item) → dayPlan (item: the row, so the plan can be read at the item's branch — S7).
+ * rows = bookings + requests. → the doctors that can take ALL items, in order.
  */
 export function coverDoctors(doctors, items, { planFor, rows }) {
   const moving = new Set(items.map((i) => i.id))
   const others = rows.filter((r) => !moving.has(r.id))
-  return doctors.filter((d) =>
-    items.every((it) => {
-      const plan = planFor(d.id, it.startsAt.slice(0, 10))
+  return doctors.filter((d) => {
+    const taken = []
+    return items.every((it) => {
+      const plan = planFor(d.id, it.startsAt.slice(0, 10), it)
       if (!fitsPlan(plan, it.startsAt, it.durationMin ?? 30)) return false
-      return !others.some((r) => r.doctorId === d.id && holds(r) && overlaps(r.startsAt, r.durationMin ?? 30, it.startsAt, it.durationMin ?? 30))
-    }),
-  )
+      if (others.some((r) => r.doctorId === d.id && holds(r) && overlaps(r.startsAt, r.durationMin ?? 30, it.startsAt, it.durationMin ?? 30))) return false
+      if (taken.some((r) => overlaps(r.startsAt, r.durationMin ?? 30, it.startsAt, it.durationMin ?? 30))) return false
+      const load = hourLoad(others, { doctorId: d.id, startsAt: it.startsAt }) + taken.filter((r) => hourKey(r.startsAt) === hourKey(it.startsAt)).length
+      if (plan.capacityPerHour && load >= plan.capacityPerHour) return false
+      taken.push(it)
+      return true
+    })
+  })
 }
 
 /** Shifts that overlap in time (same staff, same date). */

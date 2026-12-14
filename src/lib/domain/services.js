@@ -81,6 +81,26 @@ export function priceDecision(currentHalalas, newHalalas) {
 }
 
 /**
+ * Review S5 (lead decision): the 15% rule is measured from the service's last Nabdi-approved price
+ * (`approvedPriceHalalas`; seed = the current list price), not from the current price, so edits can't be chained.
+ * Any change whose total drift from that baseline exceeds 15% goes to review; Nabdi's approval resets the baseline.
+ * Rows without the field (older stores) fall back to the current price.
+ */
+export const priceBaseline = (svc) => svc?.approvedPriceHalalas ?? svc?.priceHalalas ?? null
+
+/**
+ * The Edit price decision for a SERVICE row → `next` (use this, not priceDecision(current, next)):
+ *   { decision: 'apply'|'review'|'none', changePct (vs the baseline), range (no-review range of the baseline), baseline }
+ * 'none' only when next = the current price; going back to the baseline is 'apply'.
+ */
+export function priceDecisionFor(svc, next) {
+  const base = priceBaseline(svc)
+  if (next === svc?.priceHalalas) return { decision: 'none', changePct: changePercent(base, next), range: allowedRange(base), baseline: base }
+  const d = priceDecision(base, next)
+  return { ...d, decision: d.decision === 'none' ? 'apply' : d.decision, baseline: base }
+}
+
+/**
  * Re-base a case-plan range when a new list price goes live (map §9.3): min/max × new/old, rounded to the halala,
  * then clamped so min ≤ price ≤ max. Existing case lines keep the min/max they copied.
  */
@@ -131,10 +151,17 @@ export function nextStatus(status, action, decision = null) {
   }
 }
 
-/** One change log row (serviceLog). `name` is a snapshot so the row survives a delete. */
-export const logEntry = ({ id, at, service, kind, from = null, to = null, by, result, requestId = null }) => ({
-  id, at, serviceId: service.id, serviceName: service.name, kind, from, to, by, result, requestId,
+/**
+ * One change log row (serviceLog). `name` is a snapshot so the row survives a delete. `seq` is monotonic across the
+ * log (review: rows written in the same action share `at` under the fixed demo clock; order = at, then seq).
+ */
+export const logEntry = ({ id, at, service, kind, from = null, to = null, by, result, requestId = null, seq = null }) => ({
+  id, seq, at, serviceId: service.id, serviceName: service.name, kind, from, to, by, result, requestId,
 })
+/** seq of a log row (older rows without one: the number of their 'SL-n' id). */
+export const logSeq = (r) => r?.seq ?? (Number(String(r?.id ?? '').split('-')[1]) || 0)
+/** Newest first: by `at`, then by seq (stable under the fixed clock). Use with Array.prototype.sort. */
+export const logNewestFirst = (a, b) => b.at.localeCompare(a.at) || logSeq(b) - logSeq(a)
 
 /** Next id of a 'PREFIX-n' collection (SR-4, SL-9 …); `width` zero-pads (SF-0356). */
 export function nextSeqId(prefix, rows = [], width = 0) {

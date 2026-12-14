@@ -1,7 +1,7 @@
 import 'server-only'
 import { readCollection } from './store'
 import { nowFor } from './clock'
-import { refuseToDashboard } from './bookings'
+import { refuseTo, refuseToDashboard } from './bookings'
 import { access, can } from '@/lib/domain/roles'
 import {
   affectedBookings, branchDay, coverDoctors, dayPlan, fromMin, holidayOn, leaveOn, planMinutes, shiftConflicts, shiftMinutes,
@@ -22,11 +22,41 @@ import { addDays, fromHijri, hijriMonthLength, toHijri } from '@/lib/dates'
  * Shared, unguarded internals (also used by the Bookings slot engine and the actions): readScheduleSets(),
  * ctxFor(sets, branchId), planOf(sets, { branchId, doctorId, clinicId, date }), breaksFromSchedule(sets, …).
  */
-export const SCHEDULE_SETS = ['schedules', 'specialHours', 'shifts', 'leaves', 'holidays', 'bookingRules']
+export const SCHEDULE_SETS = ['schedules', 'specialHours', 'shifts', 'leaves', 'holidays', 'bookingRules', 'branches']
 
 export const canReadSchedule = (s) => Boolean(s && s.role && !(s.hiddenModules ?? []).includes('schedule'))
 export async function requireSchedule(s) {
   if (!canReadSchedule(s)) await refuseToDashboard()
+}
+
+/**
+ * Wave 3 review S1 (lead decision): which Schedule tabs a session may open (routes.js MODULES.schedule.tabs values).
+ *   admin        → workingDays, staff, rules, leave (everything)
+ *   doctor       → workingDays + rules (read only), leave (own requests + request)
+ *   other roles  → leave (own requests + request)
+ * Staff grid = admin only. Everyone may open their OWN staff page (/schedule/staff/<own id>); only the staff-schedules
+ * flow opens someone else's (canOpenStaffPage). Module hidden → [].
+ */
+export function scheduleTabsFor(s) {
+  if (!canReadSchedule(s)) return []
+  const tabs = []
+  if (access(s.role, 'working-days') !== 'none') tabs.push('workingDays')
+  if (can(s.role, 'staff-schedules')) tabs.push('staff')
+  if (access(s.role, 'slot-rules') !== 'none') tabs.push('rules')
+  if (access(s.role, 'leave-holidays') !== 'none') tabs.push('leave')
+  return tabs
+}
+/** May the session open the staff page of `staffId`? Own page always; others' only with the staff-schedules flow. */
+export const canOpenStaffPage = (s, staffId) => canReadSchedule(s) && (can(s.role, 'staff-schedules') || (Boolean(s.user?.id) && s.user.id === staffId))
+/** Only the session's own schedule data (every role without the staff-schedules / approve-leave rights). */
+const selfOnly = (s) => !can(s.role, 'staff-schedules') && !can(s.role, 'leave-holidays')
+/**
+ * Guard of a tab read: module hidden → Dashboard; tab not allowed for the role → /schedule/leave (the tab every role
+ * has). Data is never read for a refused tab.
+ */
+export async function requireScheduleTab(s, tab) {
+  await requireSchedule(s)
+  if (!scheduleTabsFor(s).includes(tab)) await refuseTo('/schedule/leave')
 }
 
 /** Every schedule collection in one read: { schedules, specialHours, shifts, leaves, holidays, bookingRules }. */
@@ -45,6 +75,8 @@ export function ctxFor(sets, branchId) {
     leaves: sets.leaves,
     shifts: sets.shifts,
     rules: sets.bookingRules.find((x) => x.branchId === branchId) ?? null,
+    // D11 / review S10: channels switched off for the branch (no new bookings on them).
+    channelsOff: (sets.branches ?? []).find((b) => b.id === branchId)?.channelsOff ?? [],
   }
 }
 export const planOf = (sets, { branchId, doctorId, clinicId = null, date }) => dayPlan(ctxFor(sets, branchId), { date, doctorId, clinicId })
@@ -99,7 +131,7 @@ export const person = (u, clinics) => {
   if (!u) return null
   const c = clinics?.get(u.clinicId)
   return {
-    id: u.id, name: u.name, initials: u.initials, role: u.role, title: u.title ?? null, clinicId: u.clinicId ?? null,
+    id: u.id, name: u.name, initials: u.initials, role: u.role, title: u.title ?? null, clinicId: u.clinicId ?? null, sex: u.sex ?? null,
     // D1: a doctor's specialty comes from their clinic (seed identities win over file B's labels).
     specialty: c?.specialty ?? null, clinic: c ? { id: c.id, name: c.name, specialty: c.specialty } : null, room: u.room ?? null,
   }
@@ -129,7 +161,7 @@ const slimAffected = (r, patients) => ({
  * summary = weekSummary(schedule): hours net of the 30-min break (68 h drawn) and ≈ slots = Σ hours × capacity (190).
  */
 export async function workingDaysFor(s, { branchId } = {}) {
-  await requireSchedule(s)
+  await requireScheduleTab(s, 'workingDays')
   const id = branchFor(s, branchId)
   const sets = await readScheduleSets()
   const schedule = sets.schedules.find((x) => x.branchId === id) ?? null
@@ -157,7 +189,7 @@ export async function workingDaysFor(s, { branchId } = {}) {
  * Hours = Σ shift hours at this branch, leave days excluded.
  */
 export async function staffWeekFor(s, { branchId, weekStart } = {}) {
-  await requireSchedule(s)
+  await requireScheduleTab(s, 'staff')
   const id = branchFor(s, branchId)
   const today = todayOf(s)
   const start = sundayOf(/^\d{4}-\d{2}-\d{2}$/.test(weekStart ?? '') ? weekStart : today)
@@ -216,11 +248,18 @@ export async function staffWeekFor(s, { branchId, weekStart } = {}) {
   }
 }
 
-/** Staff the Add shift sheet can pick at a branch: active users of the branch (doctors first). → [person] */
+/**
+ * Staff the Add shift / Add leave sheets can pick at a branch: active users of the branch (doctors first). → [person]
+ * Review N6: a session without the staff-schedules / approve-leave rights gets only itself (it can only pick itself).
+ */
 export async function staffOptionsFor(s, { branchId } = {}) {
   await requireSchedule(s)
-  const id = branchFor(s, branchId)
   const P = await readPeople()
+  if (selfOnly(s)) {
+    const me = s.user ? P.byId.get(s.user.id) : null
+    return me ? [person(me, P.clinics)] : []
+  }
+  const id = branchFor(s, branchId)
   return P.users.filter((u) => u.status === 'active' && inBranch(u, id)).sort(staffSort).map((u) => person(u, P.clinics))
 }
 
@@ -230,7 +269,7 @@ export async function staffOptionsFor(s, { branchId } = {}) {
  *   D11), overrides: [{ clinicId, clinic, slotMin }], clinics: [{ id, name }] (branch clinics for the dialog), canEdit }
  */
 export async function rulesFor(s, { branchId } = {}) {
-  await requireSchedule(s)
+  await requireScheduleTab(s, 'rules')
   const id = branchFor(s, branchId)
   const [sets, clinics, branches] = await Promise.all([readScheduleSets(), readCollection('clinics'), readCollection('branches')])
   const rules = sets.bookingRules.find((x) => x.branchId === id) ?? null
@@ -247,9 +286,13 @@ export async function rulesFor(s, { branchId } = {}) {
 }
 
 // ── Leave & holidays (/schedule/leave)
-/** Bookings a leave would touch, live (pending rows, the Add leave check, Review leave). */
-export function leaveAffected(rows, leave) {
-  return affectedBookings(rows, { staffId: leave.staffId, branchIds: [leave.branchId], from: leave.from, to: leave.to ?? leave.from, fromTime: leave.fromTime ?? null })
+/**
+ * Bookings a leave would touch, live (pending rows, the Add leave check, Review leave).
+ * Review S7: a leave closes the person at EVERY branch (leaveOn ignores the branch), so the affected rows are the
+ * person's bookings at every branch, not only the leave's. Review N2: pass `now` to leave out rows that already started.
+ */
+export function leaveAffected(rows, leave, { now = null } = {}) {
+  return affectedBookings(rows, { staffId: leave.staffId, branchIds: 'all', from: leave.from, to: leave.to ?? leave.from, fromTime: leave.fromTime ?? null, after: now })
 }
 /** Hijri month (start, end ISO) of a date. */
 const hijriMonthOf = (date) => {
@@ -267,7 +310,7 @@ const hijriMonthOf = (date) => {
  *          today, not declined), affected (Σ pending affected), nextHoliday (holiday row|null) }.
  */
 export async function leavesFor(s, { status = 'all' } = {}) {
-  await requireSchedule(s)
+  await requireScheduleTab(s, 'leave')
   const today = todayOf(s)
   const scope = new Set(scopeIds(s))
   const [sets, P, rows] = await Promise.all([readScheduleSets(), readPeople(), bookingRows()])
@@ -275,7 +318,7 @@ export async function leavesFor(s, { status = 'all' } = {}) {
   const requestOnly = a !== 'full'
   const mine = sets.leaves.filter((l) => scope.has(l.branchId)).filter((l) => !requestOnly || l.staffId === s.user?.id)
   const view = mine.map((l) => {
-    const affected = l.status === 'pending' ? leaveAffected(rows, l).length : null
+    const affected = l.status === 'pending' ? leaveAffected(rows, l, { now: nowOf(s) }).length : null
     return {
       ...l,
       displayStatus: leaveDisplayStatus(l, today),
@@ -319,22 +362,25 @@ function holidaysIn(holidays, s, today) {
 }
 /** holidaysFor(s) → holidays of the session's branches, sorted, each with `badge` ('closed'|'closedEr'|'short') + `past`. */
 export async function holidaysFor(s) {
-  await requireSchedule(s)
+  await requireScheduleTab(s, 'leave')
   const sets = await readScheduleSets()
   return holidaysIn(sets.holidays, s, todayOf(s))
 }
 
 /**
- * Cover doctors for a set of affected rows of `staffId` (same clinic, free at every time: shift covers it, no leave,
- * nothing overlapping). → [person] in staff order. Used by Review leave and approve-leave.
+ * Cover doctors for a set of affected rows of `staffId` (same clinic, free at every time: shift covers it at the
+ * row's branch, no leave, nothing overlapping, within the capacity per hour). → [person] in staff order. Used by
+ * Review leave, approve-leave and resolve-conflict. Each item is checked at its own branch (S7: a leave's rows may sit
+ * at several branches); `branchId` is the fallback for rows without one.
  */
 export function coversFor(sets, P, rows, { staffId, branchId, items }) {
   const u = P.byId.get(staffId)
   if (!u?.clinicId) return []
+  const itemBranches = [...new Set(items.map((it) => it.branchId ?? branchId))]
   const doctors = P.users
-    .filter((x) => x.id !== staffId && x.role === 'doctor' && x.status === 'active' && x.clinicId === u.clinicId && inBranch(x, branchId))
+    .filter((x) => x.id !== staffId && x.role === 'doctor' && x.status === 'active' && x.clinicId === u.clinicId && itemBranches.every((b) => inBranch(x, b)))
     .sort(staffSort)
-  const planFor = (doctorId, date) => planOf(sets, { branchId, doctorId, clinicId: u.clinicId, date })
+  const planFor = (doctorId, date, it) => planOf(sets, { branchId: it?.branchId ?? branchId, doctorId, clinicId: u.clinicId, date })
   return coverDoctors(doctors, items, { planFor, rows }).map((d) => person(d, P.clinics))
 }
 
@@ -346,22 +392,29 @@ export function coversFor(sets, P, rows, { staffId, branchId, items }) {
 export async function leaveImpact(s, { staffId, from, to, fromTime = null, leaveId = null, branchId } = {}) {
   await requireSchedule(s)
   const [sets, P, rows, patients] = await Promise.all([readScheduleSets(), readPeople(), bookingRows(), readCollection('patients')])
-  const lv = leaveId ? sets.leaves.find((l) => l.id === leaveId && scopeIds(s).includes(l.branchId)) : null
+  const mine = s.branches.map((b) => b.id)
+  const lv = leaveId ? sets.leaves.find((l) => l.id === leaveId && mine.includes(l.branchId)) : null
   const q = lv ?? { staffId, from, to: to ?? from, fromTime, branchId: branchFor(s, branchId) }
   if (!q.staffId || !q.from) return { count: 0, rows: [], covers: [] }
-  const items = leaveAffected(rows, q)
+  const items = leaveAffected(rows, q, { now: nowOf(s) })
   const pm = new Map(patients.map((p) => [p.id, p]))
-  return { count: items.length, rows: items.map((r) => slimAffected(r, pm)), covers: items.length ? coversFor(sets, P, rows, { staffId: q.staffId, branchId: q.branchId, items }) : [] }
+  // Cover doctors are colleagues' names: only for those who approve leave (S1).
+  const full = can(s.role, 'leave-holidays')
+  return { count: items.length, rows: items.map((r) => slimAffected(r, pm)), covers: full && items.length ? coversFor(sets, P, rows, { staffId: q.staffId, branchId: q.branchId, items }) : [] }
 }
 
 /** holidayImpact(s, { from, to, branchIds }) → { count }: bookings on those days in those branches (Add holiday info Alert). */
 export async function holidayImpact(s, { from, to, branchIds = 'all' } = {}) {
   await requireSchedule(s)
   if (!from) return { count: 0 }
-  const scope = scopeIds(s)
-  const ids = branchIds === 'all' ? s.branches.map((b) => b.id) : [].concat(branchIds).filter((b) => scope.includes(b) || s.branches.some((x) => x.id === b))
+  const ids = holidayBranches(s, branchIds)
   const rows = await bookingRows()
-  return { count: affectedBookings(rows, { branchIds: ids, from, to: to ?? from }).length }
+  return { count: affectedBookings(rows, { branchIds: ids, from, to: to ?? from, after: nowOf(s) }).length }
+}
+/** Review S4: a holiday's branches resolved for the session: 'all' → the session's own branches; ids outside them dropped. */
+export function holidayBranches(s, branchIds) {
+  const mine = s.branches.map((b) => b.id)
+  return branchIds === 'all' ? mine : [].concat(branchIds ?? []).filter((b) => mine.includes(b))
 }
 
 // ── Staff detail (/schedule/staff/[id])
@@ -377,6 +430,8 @@ export async function holidayImpact(s, { from, to, branchIds = 'all' } = {}) {
  */
 export async function staffDetail(s, id, { weekStart } = {}) {
   await requireSchedule(s)
+  // S1: someone else's page only with the staff-schedules flow (admin); everyone else sees only their own.
+  if (!canOpenStaffPage(s, id)) return null
   const [sets, P, rows, branches] = await Promise.all([readScheduleSets(), readPeople(), bookingRows(), readCollection('branches')])
   const u = P.byId.get(id)
   const scope = scopeIds(s)
@@ -420,7 +475,9 @@ export async function staffDetail(s, id, { weekStart } = {}) {
     const plan = dayPlan(ctx, { date: today, doctorId: id, clinicId: u.clinicId ?? null })
     const grid = gridFor(plan, rows, { now, durationMin: step.slotMin, doctorId: id, rules: { ...rules, windowDays: null } })
     const untilMin = toMin(now.slice(11, 16)) + 180
-    const all = [...grid.morning, ...grid.evening].filter((x) => x.reason !== 'past' && toMin(x.time) < untilMin)
+    // N4: compare real instants, so after-midnight (nextDay) special-hours slots respect the +3 h window too.
+    const untilMs = Date.parse(now) + 180 * 60000
+    const all = [...grid.morning, ...grid.evening].filter((x) => x.reason !== 'past' && Date.parse(x.startsAt) < untilMs)
     const slots = all.map((x) => ({ time: x.time, startsAt: x.startsAt, state: x.reason === 'taken' || x.reason === 'full' ? 'booked' : 'available', reason: x.reason }))
     todayView = {
       date: today, now, closed: plan.closed, reason: plan.reason, until: fromMin(Math.min(untilMin, 24 * 60 - 1)),

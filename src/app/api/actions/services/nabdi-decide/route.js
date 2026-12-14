@@ -7,7 +7,7 @@ import { applyPrice } from '@/lib/domain/services'
 /**
  * DEV ONLY (403 devOnly in production). POST { requestId, decision: 'approve'|'decline', reason?: {ar,en}|string }
  * → Nabdi's review decision, so the flow can be demoed end to end (map §5.6):
- * - approve price → price = requested (range re-based), `live`; approve new → `live`, visible true. Log 'approved'.
+ * - approve price → price = requested (range re-based), `live`, 15% baseline reset to it (S5); approve new → `live`, visible true. Log 'approved'.
  * - decline price → back to `live` at the old price; decline new → `declined` + nabdiReason. Log 'declined'.
  * → { service, request }
  */
@@ -24,8 +24,8 @@ export const POST = actionRoute('edit-service', async ({ body, now, branchIds })
   if (body.decision === 'approve') {
     service = await patchRow('services', svc.id, (x) =>
       r.type === 'price'
-        ? { ...applyPrice(x, r.toHalalas, now), status: 'live', approved: true, pendingRequestId: null }
-        : { ...x, status: 'live', approved: true, visible: true, pendingRequestId: null, updatedAt: now },
+        ? { ...applyPrice(x, r.toHalalas, now), approvedPriceHalalas: r.toHalalas, status: 'live', approved: true, pendingRequestId: null }
+        : { ...x, approvedPriceHalalas: x.priceHalalas, status: 'live', approved: true, visible: true, pendingRequestId: null, updatedAt: now },
     )
   } else {
     service = await patchRow('services', svc.id, (x) =>

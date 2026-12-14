@@ -2,6 +2,7 @@ import { actionRoute } from '@/lib/server/actions'
 import { check, insertRow } from '@/lib/server/booking-actions'
 import { branchOf, staffAt, isDate, isTime, isText, cleanText, nextId, outbox, branchAdmins } from '@/lib/server/schedule-actions'
 import { readScheduleSets, bookingRows, leaveAffected } from '@/lib/server/schedule'
+import { dayOf } from '@/lib/domain/bookings'
 import { LEAVE_TYPES } from '@/lib/domain/leave'
 
 /**
@@ -11,7 +12,7 @@ import { LEAVE_TYPES } from '@/lib/domain/leave'
  *   saved `pending` (the client then opens Review leave with the returned id).
  * - Request-only (every other role): for oneself only (staffId other than self → 403); always `pending`; the
  *   branch admins are told (mock outbox 'leave-request').
- * Errors: invalidBody · overlap 409 (a pending/approved leave of the same person on those days) · notFound.
+ * Errors: invalidBody · pastDate 422 (the leave ends before today — review N1) · overlap 409 (a pending/approved leave of the same person on those days) · notFound.
  * → { leave, affectedCount } (toast T9 «<name> · <d> <month>»).
  */
 export const POST = actionRoute('leave-holidays', async ({ body, s, now, user, access }) => {
@@ -24,11 +25,12 @@ export const POST = actionRoute('leave-holidays', async ({ body, s, now, user, a
   check(body.fromTime == null || isTime(body.fromTime))
   check(isText(body.note, { max: 500 }) && isText(body.reason, { max: 200 }))
   const to = body.to ?? body.from
+  check(to >= dayOf(now), 'pastDate', 422)
   const sets = await readScheduleSets()
   const clash = sets.leaves.find((l) => l.staffId === staff.id && ['pending', 'approved'].includes(l.status) && l.from <= to && (l.to ?? l.from) >= body.from)
   check(!clash, 'overlap', 409, { leaveId: clash?.id })
   const draft = { branchId, staffId: staff.id, from: body.from, to, fromTime: body.fromTime ?? null }
-  const affected = leaveAffected(await bookingRows(), draft)
+  const affected = leaveAffected(await bookingRows(), draft, { now })
   const approved = full && affected.length === 0
   const leave = await insertRow('leaves', {
     id: await nextId('leaves', 'LV'), ...draft, type: body.type, reason: cleanText(body.reason), note: cleanText(body.note),

@@ -72,8 +72,10 @@ out('clinics', [
     ['obgyn', 'عيادة النساء والولادة', "Women's Health Clinic", 'النساء والولادة', 'Obstetrics & Gynecology'], ['derm', 'عيادة الجلدية', 'Skin Clinic', 'الجلدية', 'Dermatology']].map(([k, ar, en, sa, se]) => C(`cl-sh-${k}`, 'sharaie', ar, en, sa, se, 1, 5, true, null, true)),
 ].map((c) => (LOCATION[c.id] ? { ...c, location: LOCATION[c.id] } : c)))
 
+// Wave 3 review: `sex` ('m'|'f') on every user (Arabic copy agrees with it: «اعتمدت» / «اعتمد», «د. نوف» …).
+const FEMALE = new Set(['u-sarah', 'u-noura', 'u-mona', 'u-hind', 'u-haifa', 'u-nouf', 'u-rim', 'u-amal', 'u-maha', 'u-abeer', 'u-rima', 'u-lama'])
 const U = (id, role, ar, en, iar, ien, email, branchIds, status = 'active', extra = {}) =>
-  ({ id, role, name: t(ar, en), initials: t(iar, ien), email, branchIds, status, twoStep: true, prefs: { sidebarCollapsed: false }, ...extra })
+  ({ id, role, name: t(ar, en), initials: t(iar, ien), sex: FEMALE.has(id) ? 'f' : 'm', email, branchIds, status, twoStep: true, prefs: { sidebarCollapsed: false }, ...extra })
 out('users', [
   // drawn (2023:2083)
   U('u-sarah', 'admin', 'سارة العتيبي', 'Sarah Al-Otaibi', 'سع', 'SA', 'sarah@taiba.sa', 'all', 'active', { title: t('مديرة النظام', 'System admin') }),
