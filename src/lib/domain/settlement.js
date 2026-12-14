@@ -1,0 +1,45 @@
+import { addDays, parseISO } from '@/lib/dates'
+
+/**
+ * Weekly settlement (brief §6b, Finance 2003:54): the week runs Sunday → Saturday, closes Saturday 11:59 PM
+ * (Riyadh), and is paid the next Sunday. Amounts for upcoming sessions are HELD until the patient confirms the
+ * session with their 6-digit code. Pure functions on ISO dates ("YYYY-MM-DD").
+ */
+
+/** 0 = Sunday … 6 = Saturday. */
+export const weekday = (iso) => parseISO(iso).getUTCDay()
+
+/** Sunday that starts the week containing `iso` (weeks start on Sunday everywhere in the portal). */
+export const weekStart = (iso) => addDays(iso, -weekday(iso))
+
+/** { start (Sun), end (Sat), closesAt (Sat 23:59 Riyadh, ISO with +03:00), payday (next Sun) } for the week of `iso`. */
+export function settlementWeek(iso) {
+  const start = weekStart(iso)
+  const end = addDays(start, 6)
+  return { start, end, closesAt: `${end}T23:59:00+03:00`, payday: addDays(start, 7) }
+}
+
+/** The week paid on `iso` when it is a Sunday (payday), else null. Demo today Sun 4 Rajab pays 6–12 Dec 2026. */
+export function weekPaidOn(iso) {
+  if (weekday(iso) !== 0) return null
+  return settlementWeek(addDays(iso, -7))
+}
+
+/** The 7 ISO dates Sunday → Saturday of the week of `iso`. */
+export const weekDays = (iso) => Array.from({ length: 7 }, (_, i) => addDays(weekStart(iso), i))
+
+/**
+ * Settlement totals in halalas: sessions value − Nabdi commission − payment fees − refunds = net.
+ * Worked example (brief §6b): 21,560.00 − 2,156.00 − 539.00 − 320.00 = 18,545.00.
+ */
+export function settlementNet({ gross, commission, paymentFee, refunds = 0 }) {
+  return { gross, commission, paymentFee, refunds, net: gross - commission - paymentFee - refunds }
+}
+
+/**
+ * Session amount status for the settlement: 'held' until the patient confirms the session with the code,
+ * then 'due' in the week the confirmation falls in.
+ */
+export function sessionStatus({ confirmedAt }) {
+  return confirmedAt ? 'due' : 'held'
+}

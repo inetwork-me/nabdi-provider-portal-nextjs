@@ -1,0 +1,134 @@
+import { describe, expect, it } from 'vitest'
+import { sar } from '@/lib/money'
+import { breakdown, sumBreakdowns, refundEffect } from '@/lib/domain/commission'
+import { settlementWeek, weekPaidOn, weekDays, settlementNet, weekday } from '@/lib/domain/settlement'
+import { replySecondsLeft, replyState, canMarkNoShow, paymentCodeExpired, reviewReplyHoursLeft } from '@/lib/domain/timers'
+import { allowedRange, priceChangeDecision, changePercent } from '@/lib/domain/pricing'
+import { access, can, flowRoles, hiddenModulesFor, roleModules, FLOWS } from '@/lib/domain/roles'
+import { toHijri, DEMO_TODAY } from '@/lib/dates'
+
+describe('commission — brief §6b worked examples', () => {
+  it('service 250.00 = 217.39 + VAT 32.61; Nabdi 25.00 + payment 6.25 off → you earn 218.75', () => {
+    const b = breakdown(sar(250), { channel: 'nabdi', payment: 'online' })
+    expect(b.net).toBe(sar(217.39))
+    expect(b.vat).toBe(sar(32.61))
+    expect(b.commission).toBe(sar(25))
+    expect(b.paymentFee).toBe(sar(6.25))
+    expect(b.earn).toBe(sar(218.75))
+  })
+
+  it('case NB-C-2207: 2,590.00 − 259.00 − 64.75 = 2,266.25 (8 × 180 + 1 × 850 + 2 × 150)', () => {
+    const gross = 8 * sar(180) + sar(850) + 2 * sar(150)
+    expect(gross).toBe(sar(2590))
+    const b = breakdown(gross)
+    expect([b.commission, b.paymentFee, b.earn]).toEqual([sar(259), sar(64.75), sar(2266.25)])
+    expect(b.vat).toBe(sar(337.83)) // invoice INV-1448-02415 shows VAT 337.83
+  })
+
+  it('own-website online pays only the 2.5% payment fee; walk-in pays nothing', () => {
+    expect(breakdown(sar(100), { channel: 'online', payment: 'online' })).toMatchObject({ commission: 0, paymentFee: sar(2.5), earn: sar(97.5) })
+    expect(breakdown(sar(100), { channel: 'walkin', payment: 'clinic' })).toMatchObject({ commission: 0, paymentFee: 0, earn: sar(100) })
+  })
+
+  it('a Nabdi booking paid at the clinic still owes 10%, billed on the monthly invoice, no payment fee', () => {
+    const b = breakdown(sar(200), { channel: 'nabdi', payment: 'clinic' })
+    expect(b).toMatchObject({ commission: sar(20), paymentFee: 0, billedMonthly: true })
+  })
+
+  it('sums lines', () => {
+    expect(sumBreakdowns([{ gross: sar(250) }, { gross: sar(250) }]).earn).toBe(sar(437.5))
+  })
+
+  it('refund: commission back pro rata, payment fee not returned', () => {
+    const r = refundEffect(sar(100), breakdown(sar(200)))
+    expect(r.commissionReturned).toBe(sar(10))
+    expect(r.feeKept).toBe(sar(2.5))
+    expect(r.providerCost).toBe(sar(90))
+    expect(() => refundEffect(sar(300), breakdown(sar(200)))).toThrow()
+  })
+})
+
+describe('weekly settlement', () => {
+  it('demo today is Sunday 4 Rajab 1448 = 13 Dec 2026', () => {
+    expect(weekday(DEMO_TODAY)).toBe(0)
+    expect(toHijri(DEMO_TODAY)).toEqual({ year: 1448, month: 7, day: 4 })
+  })
+
+  it('weeks run Sunday → Saturday, close Saturday 11:59 PM, are paid Sunday', () => {
+    expect(settlementWeek('2026-12-16')).toEqual({ start: '2026-12-13', end: '2026-12-19', closesAt: '2026-12-19T23:59:00+03:00', payday: '2026-12-20' })
+    expect(weekDays('2026-12-13')[0]).toBe('2026-12-13')
+    expect(weekDays('2026-12-13')[6]).toBe('2026-12-19')
+  })
+
+  it('today (payday) pays 26 Jumada II – 3 Rajab = 6–12 Dec 2026', () => {
+    const w = weekPaidOn(DEMO_TODAY)
+    expect([w.start, w.end]).toEqual(['2026-12-06', '2026-12-12'])
+    expect(toHijri(w.start)).toEqual({ year: 1448, month: 6, day: 26 })
+    expect(toHijri(w.end)).toEqual({ year: 1448, month: 7, day: 3 })
+    expect(weekPaidOn('2026-12-14')).toBeNull()
+  })
+
+  it('21,560.00 − 2,156.00 − 539.00 − refunds 320.00 = 18,545.00', () => {
+    const gross = sar(21560)
+    const b = breakdown(gross)
+    expect([b.commission, b.paymentFee]).toEqual([sar(2156), sar(539)])
+    expect(settlementNet({ gross, commission: b.commission, paymentFee: b.paymentFee, refunds: sar(320) }).net).toBe(sar(18545))
+  })
+})
+
+describe('timers', () => {
+  const created = '2026-12-13T09:00:00+03:00'
+  it('15-min reply window', () => {
+    expect(replySecondsLeft(created, '2026-12-13T09:11:55+03:00')).toBe(185) // the «3:05» chip
+    expect(replyState(created, '2026-12-13T09:14:59+03:00')).toBe('open')
+    expect(replyState(created, '2026-12-13T09:15:00+03:00')).toBe('expired')
+  })
+  it('No-show only 15 min after the appointment and only if not checked in', () => {
+    const appt = { startsAt: '2026-12-13T10:00:00+03:00' }
+    expect(canMarkNoShow(appt, '2026-12-13T10:14:00+03:00')).toBe(false)
+    expect(canMarkNoShow(appt, '2026-12-13T10:15:00+03:00')).toBe(true)
+    expect(canMarkNoShow({ ...appt, checkedInAt: '2026-12-13T10:02:00+03:00' }, '2026-12-13T10:30:00+03:00')).toBe(false)
+  })
+  it('payment code valid 10 min; review reply window 48 h', () => {
+    expect(paymentCodeExpired(created, '2026-12-13T09:09:59+03:00')).toBe(false)
+    expect(paymentCodeExpired(created, '2026-12-13T09:10:00+03:00')).toBe(true)
+    expect(reviewReplyHoursLeft('2026-12-13T04:00:00+03:00', '2026-12-13T09:00:00+03:00')).toBe(43) // «باقي 43 ساعة للرد»
+  })
+})
+
+describe('price-change rule (15%)', () => {
+  it('allowed range 250.00 → 212.50 … 287.50', () => {
+    expect(allowedRange(sar(250))).toEqual({ min: sar(212.5), max: sar(287.5) })
+  })
+  it('≤ 15% applies at once; > 15% and new services go to Nabdi review', () => {
+    expect(priceChangeDecision(sar(240), sar(250))).toBe('apply') // change log «من 240.00 إلى 250.00»
+    expect(priceChangeDecision(sar(350), sar(450))).toBe('review') // teeth cleaning +28.6%
+    expect(changePercent(sar(350), sar(450))).toBe(28.6)
+    expect(priceChangeDecision(sar(250), sar(287.5))).toBe('apply')
+    expect(priceChangeDecision(sar(250), sar(287.51))).toBe('review')
+    expect(priceChangeDecision(0, sar(220), { isNew: true })).toBe('review')
+    expect(priceChangeDecision(sar(250), sar(250))).toBe('none')
+  })
+})
+
+describe('roles and module visibility', () => {
+  it('has the 32 flows of the design log', () => {
+    expect(FLOWS).toHaveLength(32)
+    expect(new Set(FLOWS.map((f) => f.id)).size).toBe(32)
+  })
+  it('role-only actions', () => {
+    expect(can('admin', 'pause-bookings')).toBe(true)
+    expect(can('receptionist', 'pause-bookings')).toBe(false)
+    expect(access('receptionist', 'case-plan')).toBe('open-case-only')
+    expect(access('accountant', 'contract-bank')).toBe('read')
+    expect(access('field', 'track-visit')).toBe('own')
+    expect(can('field', 'visit-status')).toBe(true)
+    expect(flowRoles('case-plan')).toEqual(['doctor', 'receptionist'])
+  })
+  it('a module switched off for the branch is hidden; so is one the role has no flow in', () => {
+    expect(hiddenModulesFor({ branch: { modulesOff: ['home-care'] }, role: 'admin' })).toEqual(['home-care'])
+    expect(hiddenModulesFor({ branch: {}, role: 'field' })).toEqual(['bookings', 'services', 'finance', 'reviews'])
+    expect(roleModules('accountant').has('finance')).toBe(true)
+    expect(hiddenModulesFor({ branch: {}, role: null })).toEqual(['bookings', 'schedule', 'home-care', 'services', 'finance', 'reviews'])
+  })
+})
