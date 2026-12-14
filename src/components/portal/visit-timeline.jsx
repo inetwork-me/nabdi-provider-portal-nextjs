@@ -11,10 +11,11 @@ const DOT = {
   upcoming: 'bg-border',
   primary: 'bg-primary',
   muted: 'bg-muted-foreground',
+  warning: 'bg-warning', // pending step (Case «بانتظار موافقته والدفع», amber dot 37:19930)
 }
 
 /**
- * steps: [{ key, title, sub, state: 'done'|'current'|'upcoming'|'primary'|'muted' }].
+ * steps: [{ key, title, sub, state: 'done'|'current'|'upcoming'|'primary'|'muted'|'warning' }].
  * connector: draw the 1 px line between dots (activity log style, 8 px dots, gap 20); default visit style (10 px dots, gap 16).
  * label: aria-label of the list.
  */

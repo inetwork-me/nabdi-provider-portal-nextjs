@@ -44,6 +44,7 @@ export function maskPhone(phone) {
  *   disabledReason? (shown instead of detail; the row is disabled), checked? (default selection) }].
  * title, description, sendLabel, sendIcon ('send-2'), layout: 'split' | 'end' | 'start' (Visit detail draws it at the start), printAs: 'row' | 'button',
  * onSend(keys[]), onPrint(). value/onChange for a controlled selection.
+ * hideActions: no button row (Case «وين نرسل الخطة؟» 37:18044: the page's «أرسل الخطة للمريض» sends).
  */
 export function SendToPatient({
   title,
@@ -58,6 +59,7 @@ export function SendToPatient({
   onPrint,
   value,
   onChange,
+  hideActions = false,
   className,
 }) {
   const locale = useLocale()
@@ -129,7 +131,9 @@ export function SendToPatient({
         })}
       </fieldset>
 
-      <div className={cn('mt-auto flex items-center gap-3', layout === 'split' ? 'w-full' : layout === 'start' ? 'justify-start' : 'justify-end')}>{actions}</div>
+      {!hideActions && (
+        <div className={cn('mt-auto flex items-center gap-3', layout === 'split' ? 'w-full' : layout === 'start' ? 'justify-start' : 'justify-end')}>{actions}</div>
+      )}
     </Card>
   )
 }

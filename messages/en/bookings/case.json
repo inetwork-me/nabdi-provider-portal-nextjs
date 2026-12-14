@@ -1,4 +1,122 @@
 {
+  "case": {
+    "consultPaid": "Consultation paid via Nabdi",
+    "actions": {
+      "saveDraft": "Save draft",
+      "sendPlan": "Send plan to patient",
+      "editPlan": "Edit plan",
+      "remind": "Remind patient"
+    },
+    "notes": {
+      "title": "Doctor's notes",
+      "complaint": "Complaint",
+      "diagnosis": "Diagnosis"
+    },
+    "earn": {
+      "title": "What you'll earn",
+      "total": "Plan total",
+      "commission": "Nabdi commission (10%)",
+      "fee": "Payment gateway fees (2.5%)",
+      "net": "Your net",
+      "note": "Paid in your weekly settlement, each session once the patient confirms it with their code.",
+      "monthly": "On your monthly invoice",
+      "cashNote": "Paid in cash at the clinic: no gateway fee, and Nabdi's commission is added to your monthly invoice."
+    },
+    "patient": {
+      "title": "Patient",
+      "meta": "{age} yrs · {sex} · File {file}",
+      "m": "Male",
+      "f": "Female",
+      "privacy": "The patient's contact details stay hidden; everything is sent through Nabdi."
+    },
+    "send": {
+      "title": "Where do we send the plan?",
+      "app": "Approves and pays in the app",
+      "noApp": "Doesn't have the Nabdi app",
+      "hasPhone": "Mobile number on file",
+      "noPhone": "No mobile number on file",
+      "hasEmail": "Email on file",
+      "noEmail": "No email on file",
+      "print": "We print it and hand it over at the clinic"
+    },
+    "payHere": {
+      "title": "Paying here instead?",
+      "body": "Show a payment code to scan with their phone, or record cash.",
+      "button": "Pay at clinic"
+    },
+    "track": {
+      "title": "Where is the plan?",
+      "sent": "Plan sent",
+      "sentVersion": "Version {version} of the plan sent",
+      "opened": "Patient opened it in the app",
+      "reminded": "Patient reminded",
+      "edited": "Plan edited",
+      "editedSub": "{time} · Version {version}",
+      "waiting": "Waiting for approval and payment",
+      "autoRemind": "Auto-reminder in 2 hours",
+      "paid": "Patient paid",
+      "paidSub": "{time} · {amount} via {method}",
+      "paidCash": "Cash payment recorded",
+      "paidCashSub": "{time} · {amount} · received by {name}"
+    },
+    "payment": {
+      "title": "Payment details",
+      "amount": "Amount",
+      "method": "Method",
+      "number": "Payment no.",
+      "receivedBy": "Received by",
+      "paidAt": "Paid at"
+    }
+  },
+  "plan": {
+    "title": "Treatment plan",
+    "add": "Add service",
+    "sub": "Services and prices come from your approved Nabdi list; you can adjust a price within its allowed range.",
+    "subLocked": "The plan is locked until the patient replies. Editing sends them a new version.",
+    "subPaid": "The patient approved and paid. The plan is active.",
+    "cols": {
+      "service": "Service",
+      "sessions": "Sessions",
+      "price": "Unit price",
+      "subtotal": "Subtotal",
+      "remove": "Remove"
+    },
+    "allowed": "Allowed {min} to {max}",
+    "qtyError": "Sessions must be 1 to 99",
+    "qtyLabel": "Sessions of {name}",
+    "priceLabel": "Unit price of {name}",
+    "removeLabel": "Remove {name} from the plan",
+    "total": "Plan total · {count} sessions & services",
+    "empty": {
+      "title": "No services yet",
+      "body": "Add the services the patient needs and we'll work out the total and your net."
+    }
+  },
+  "pay": {
+    "summary": {
+      "title": "What they're paying",
+      "line": "{name} × {qty}",
+      "total": "Total incl. VAT"
+    },
+    "cash": {
+      "title": "Paying cash?",
+      "body": "Record the amount you received. Nabdi's commission is added to your monthly invoice.",
+      "button": "Record a cash payment"
+    },
+    "back": "Back to case",
+    "dev": {
+      "title": "Development only",
+      "body": "Simulates the patient scanning the code and paying. Not shown in the live build.",
+      "simulate": "Patient paid (mada)"
+    },
+    "methods": {
+      "mada": "mada",
+      "card": "credit card",
+      "applepay": "Apple Pay",
+      "tamara": "Tamara",
+      "cash": "cash"
+    }
+  },
   "dialogs": {
     "openCase": {
       "title": "Open a case",
@@ -7,12 +125,69 @@
       "codeLabel": "Patient code (6 digits)",
       "cancel": "Go back",
       "confirm": "Open case"
+    },
+    "addService": {
+      "title": "Add a service to the plan",
+      "description": "From your approved Nabdi services.",
+      "search": "Search services",
+      "services": "Services",
+      "meta": "{duration} min · {price}",
+      "noResults": "No service matches that name.",
+      "qty": "Sessions",
+      "price": "Price per session (SAR)",
+      "total": "Subtotal",
+      "cancel": "Go back",
+      "confirm": "Add to plan"
+    },
+    "removeService": {
+      "title": "Remove {name} from the plan?",
+      "body": "The plan total drops by {amount}.",
+      "cancel": "No, keep it",
+      "confirm": "Yes, remove it"
+    },
+    "sendPlan": {
+      "title": "Send the plan to {name}?",
+      "body": "He approves and pays in the Nabdi app. Any later edit reaches him as a new version.",
+      "total": "Plan total",
+      "net": "Your net",
+      "via": "Sent via {channels}.",
+      "cancel": "Go back",
+      "confirm": "Send plan"
+    },
+    "recordCash": {
+      "title": "Record a cash payment",
+      "description": "Case {id} · {name}",
+      "amount": "Amount received (SAR)",
+      "receivedBy": "Received by",
+      "commission": "Nabdi's {amount} commission is added to your monthly invoice",
+      "cancel": "Go back",
+      "confirm": "Record payment"
     }
   },
   "toasts": {
     "case": {
       "opened": "Case opened",
-      "openedBody": "Start {name}'s treatment plan."
+      "openedBody": "Start {name}'s treatment plan.",
+      "serviceAdded": "Service added",
+      "serviceAddedBody": "{name} × {qty}",
+      "serviceRemoved": "Service removed",
+      "serviceRemovedBody": "The plan total is updated.",
+      "draftSaved": "Draft saved",
+      "draftSavedBody": "Pick it up again from the case page.",
+      "planSent": "Plan sent",
+      "planSentBody": "We'll tell you once the patient approves and pays.",
+      "versionSent": "New version sent",
+      "versionSentBody": "Version {version} reached the patient. We'll tell you once they approve and pay.",
+      "editing": "The plan is a draft again",
+      "editingBody": "Edit and send it; the patient gets it as version {version}.",
+      "reminded": "Reminder sent",
+      "remindedBody": "Via {channels}.",
+      "newCode": "New code ready",
+      "newCodeBody": "The old code no longer works.",
+      "cashRecorded": "Cash payment recorded",
+      "cashRecordedBody": "{amount} · received by {name}",
+      "patientPaid": "Patient paid",
+      "patientPaidBody": "{amount} received via {method}. The plan is active."
     }
   }
 }
