@@ -16,12 +16,14 @@ import { DEMO_USER } from '@/components/portal/nav-config'
 /**
  * status: 'accepting' | 'paused'. onStatusChange(next, { until, resumeAt }).
  * crumbs: [{ label, href }] (last = the page name). hourAt / tomorrowAt: Pause dialog times.
+ * statusDisabledReason: the user can't pause (role) — pill shown, Switch disabled + this tooltip.
  */
 export function PortalHeader({
   status = BOOKINGS_STATUS.accepting,
   onStatusChange,
   hourAt,
   tomorrowAt,
+  statusDisabledReason,
   crumbs,
   unread = true,
   user = DEMO_USER,
@@ -39,7 +41,7 @@ export function PortalHeader({
       sticky={sticky}
       className={className}
       searchPlaceholder={t('header.search')}
-      statusSlot={<BookingsStatus status={status} onStatusChange={onStatusChange} hourAt={hourAt} tomorrowAt={tomorrowAt} />}
+      statusSlot={<BookingsStatus status={status} onStatusChange={onStatusChange} hourAt={hourAt} tomorrowAt={tomorrowAt} disabledReason={statusDisabledReason} />}
       accountMenu={
         <UserMenu
           user={user}

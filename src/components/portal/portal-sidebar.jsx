@@ -85,6 +85,7 @@ export function PortalSidebar({
   branch,
   branches = DEMO_BRANCHES,
   onBranchChange,
+  showAllBranches = true,
   user = DEMO_USER,
   onLogout,
   className,
@@ -108,6 +109,7 @@ export function PortalSidebar({
           branches={branches}
           value={branch ?? branches[0]?.id}
           onValueChange={onBranchChange}
+          showAll={showAllBranches}
           trigger={
             <button
               type="button"
@@ -123,7 +125,7 @@ export function PortalSidebar({
         />
         {onCollapse !== null && (
           <SimpleTooltip label={collapse} side={endSide}>
-            <Button variant="ghost" size="icon-sm" aria-label={collapse} aria-expanded onClick={onCollapse} className="text-muted-foreground">
+            <Button variant="ghost" size="icon-sm" data-shell-toggle aria-label={collapse} aria-expanded onClick={onCollapse} className="text-muted-foreground">
               <Icon name="sidebar-left" size={16} />
             </Button>
           </SimpleTooltip>

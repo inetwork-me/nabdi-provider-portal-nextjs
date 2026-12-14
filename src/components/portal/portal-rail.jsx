@@ -39,6 +39,7 @@ export function PortalRail({
   branch,
   branches = DEMO_BRANCHES,
   onBranchChange,
+  showAllBranches = true,
   user = DEMO_USER,
   onLogout,
   className,
@@ -64,6 +65,7 @@ export function PortalRail({
           branches={branches}
           value={branch ?? branches[0]?.id}
           onValueChange={onBranchChange}
+          showAll={showAllBranches}
           side={endSide}
           trigger={
             <button
@@ -77,7 +79,7 @@ export function PortalRail({
         />
         {onExpand !== null && (
           <SimpleTooltip label={expand} side={endSide}>
-            <Button variant="ghost" size="icon-sm" aria-label={expand} aria-expanded={false} onClick={onExpand} className="text-muted-foreground">
+            <Button variant="ghost" size="icon-sm" data-shell-toggle aria-label={expand} aria-expanded={false} onClick={onExpand} className="text-muted-foreground">
               <Icon name="sidebar-left" size={16} />
             </Button>
           </SimpleTooltip>

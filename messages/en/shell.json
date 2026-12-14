@@ -26,7 +26,8 @@
     "logout": "Log out"
   },
   "header": {
-    "search": "Search patients or bookings"
+    "search": "Search patients or bookings",
+    "loading": "Loading the page…"
   },
   "status": {
     "label": "Bookings status",

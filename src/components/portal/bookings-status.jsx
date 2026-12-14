@@ -11,6 +11,7 @@ import * as React from 'react'
 import { useTranslations } from 'next-intl'
 import { cn } from '@/lib/utils'
 import { Switch } from '@/components/ui/switch'
+import { SimpleTooltip } from '@/components/ui/tooltip'
 import { notify } from '@/components/nabdi/notify'
 import { PauseDialog } from '@/components/portal/pause-dialog'
 
@@ -18,18 +19,19 @@ export const BOOKINGS_STATUS = { accepting: 'accepting', paused: 'paused' }
 
 /**
  * pause(until, resumeAt) / resume(): call onStatusChange and show the drawn toast.
- * onStatusChange(next, { until, resumeAt }) — the caller stores the status (Wave 1: server action).
+ * onStatusChange(next, { until, resumeAt }) — the caller stores the status (Wave 1: server action). It may be async:
+ * the toast waits for it, and a returned `false` (the save failed; the caller shows the error) skips the toast.
  */
 export function useBookingsStatusActions(onStatusChange) {
   const t = useTranslations('shell.toast')
   return React.useMemo(
     () => ({
-      pause: (until, resumeAt = null) => {
-        onStatusChange?.(BOOKINGS_STATUS.paused, { until, resumeAt })
+      pause: async (until, resumeAt = null) => {
+        if ((await onStatusChange?.(BOOKINGS_STATUS.paused, { until, resumeAt })) === false) return
         notify.warning(t('paused'), { description: t('pausedDesc') })
       },
-      resume: () => {
-        onStatusChange?.(BOOKINGS_STATUS.accepting, {})
+      resume: async () => {
+        if ((await onStatusChange?.(BOOKINGS_STATUS.accepting, {})) === false) return
         notify.success(t('resumed'), { description: t('resumedDesc') })
       },
     }),
@@ -42,31 +44,51 @@ const TONE = {
   paused: { pill: 'bg-warning-soft text-warning-soft-foreground', dot: 'bg-warning' },
 }
 
-/** Just the pill (no dialog). checked = accepting. onCheckedChange(next). */
-export function BookingsStatusPill({ status = BOOKINGS_STATUS.accepting, onCheckedChange, className }) {
+/**
+ * Just the pill (no dialog). checked = accepting. onCheckedChange(next).
+ * disabledReason: role-only control (brief §6g) — the pill still shows the status, the Switch is disabled and the
+ * reason shows in a tooltip.
+ */
+export function BookingsStatusPill({ status = BOOKINGS_STATUS.accepting, onCheckedChange, disabledReason, className }) {
   const t = useTranslations('shell.status')
   const id = React.useId()
   const accepting = status === BOOKINGS_STATUS.accepting
   const tone = TONE[accepting ? 'accepting' : 'paused']
-  return (
+  const disabled = Boolean(disabledReason)
+  const pill = (
     <label
       htmlFor={id}
       data-slot="bookings-status"
       data-status={status}
-      className={cn('inline-flex h-9 shrink-0 cursor-pointer items-center gap-2 rounded-full px-3 py-1.5', tone.pill, className)}
+      data-disabled={disabled || undefined}
+      tabIndex={disabled ? 0 : undefined}
+      className={cn(
+        'inline-flex h-9 shrink-0 items-center gap-2 rounded-full px-3 py-1.5 outline-none',
+        disabled ? 'cursor-not-allowed focus-visible:ring-[3px] focus-visible:ring-ring/50' : 'cursor-pointer',
+        tone.pill,
+        className,
+      )}
     >
       <span aria-hidden="true" className={cn('size-2 shrink-0 rounded-full', tone.dot)} />
       <span className="type-label-sm whitespace-nowrap max-sm:sr-only">{accepting ? t('accepting') : t('paused')}</span>
-      <Switch id={id} size="sm" checked={accepting} onCheckedChange={onCheckedChange} aria-description={t('label')} />
+      <Switch
+        id={id}
+        size="sm"
+        checked={accepting}
+        disabled={disabled}
+        onCheckedChange={onCheckedChange}
+        aria-description={disabled ? `${t('label')} · ${disabledReason}` : t('label')}
+      />
     </label>
   )
+  return disabled ? <SimpleTooltip label={disabledReason}>{pill}</SimpleTooltip> : pill
 }
 
 /**
  * The header control: pill + Pause dialog + toasts. Controlled by `status` / `onStatusChange(next, { until, resumeAt })`.
  * hourAt / tomorrowAt: ISO times shown in the dialog (now + 1 h · tomorrow's opening time).
  */
-export function BookingsStatus({ status = BOOKINGS_STATUS.accepting, onStatusChange, hourAt, tomorrowAt, className }) {
+export function BookingsStatus({ status = BOOKINGS_STATUS.accepting, onStatusChange, hourAt, tomorrowAt, disabledReason, className }) {
   const [open, setOpen] = React.useState(false)
   const { pause, resume } = useBookingsStatusActions(onStatusChange)
   return (
@@ -74,6 +96,7 @@ export function BookingsStatus({ status = BOOKINGS_STATUS.accepting, onStatusCha
       <BookingsStatusPill
         status={status}
         className={className}
+        disabledReason={disabledReason}
         onCheckedChange={(on) => (on ? resume() : setOpen(true))}
       />
       <PauseDialog open={open} onOpenChange={setOpen} onConfirm={pause} hourAt={hourAt} tomorrowAt={tomorrowAt} />

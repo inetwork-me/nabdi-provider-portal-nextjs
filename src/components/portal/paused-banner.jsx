@@ -9,9 +9,11 @@ import { useTranslations } from 'next-intl'
 import { cn } from '@/lib/utils'
 import { Icon } from '@/components/icons'
 import { Button } from '@/components/ui/button'
+import { SimpleTooltip } from '@/components/ui/tooltip'
 import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert'
 
-export function PausedBanner({ onResume, className }) {
+/** resumeDisabledReason: the user can't resume (role) — the button is disabled and the reason shows in a tooltip. */
+export function PausedBanner({ onResume, resumeDisabledReason, className }) {
   const t = useTranslations('shell.paused')
   return (
     <div
@@ -22,10 +24,21 @@ export function PausedBanner({ onResume, className }) {
         <AlertTitle>{t('title')}</AlertTitle>
         <AlertDescription>{t('description')}</AlertDescription>
       </Alert>
-      <Button onClick={onResume} className="shrink-0">
-        <Icon name="refresh" size={16} />
-        {t('resume')}
-      </Button>
+      {resumeDisabledReason ? (
+        <SimpleTooltip label={resumeDisabledReason}>
+          <span tabIndex={0} className="inline-flex shrink-0 rounded-md outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50 max-md:w-full">
+            <Button disabled aria-description={resumeDisabledReason} className="max-md:w-full">
+              <Icon name="refresh" size={16} />
+              {t('resume')}
+            </Button>
+          </span>
+        </SimpleTooltip>
+      ) : (
+        <Button onClick={onResume} className="shrink-0">
+          <Icon name="refresh" size={16} />
+          {t('resume')}
+        </Button>
+      )}
     </div>
   )
 }
