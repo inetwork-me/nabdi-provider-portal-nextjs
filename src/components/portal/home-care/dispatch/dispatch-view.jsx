@@ -26,6 +26,7 @@ import { LoadBar, MapPlaceholder, PracStatusBadge, PractitionerCell, VisitStatus
 import { assignedToast } from './assign-dialog'
 import { useHomeCareDispatch } from './provider'
 import { km1, useHomeCareFormat } from './format'
+import { CLOSED_VISIT } from '@/lib/domain/homecare'
 
 function DispatchStats({ kpis }) {
   const t = useTranslations('homeCare.dispatch.stats')
@@ -99,8 +100,8 @@ function AwaitingVisit({ row, canDispatch }) {
           <span className="type-body-sm">{ta('noSuggestion')}</span>
         </div>
       )}
-      {/* Figma: «عيّنها» at the start in both languages (AR rightmost, EN leftmost), «اختر ممارس» after it. */}
-      <div className="flex flex-wrap items-center gap-2">
+      {/* Primary «عيّنها» rightmost in Arabic; in English the primary goes last (portal rule over the drawn EN order). */}
+      <div className="flex flex-wrap items-center gap-2 ltr:+flex-row-reverse ltr:justify-end">
         <Gate reason={assignReason} label={`${ta('assign')} · ${patient}`}>
           <Button size="sm" onClick={assign} loading={pending} aria-label={`${ta('assign')} · ${patient}`} disabled={Boolean(assignReason)}>
             {ta('assign')}
@@ -271,7 +272,7 @@ export function DispatchView({ data }) {
       <div className="flex min-w-0 flex-col gap-4 lg:grid lg:grid-cols-[minmax(0,1fr)_380px] lg:items-start">
         <div className="contents lg:flex lg:min-w-0 lg:flex-col lg:gap-4">
           <AwaitingCard rows={data.awaiting} count={data.kpis.awaiting} canDispatch={canDispatch} className="max-lg:order-1" />
-          <AssignedCard rows={data.assigned} className="max-lg:order-3" />
+          <AssignedCard rows={data.assigned.filter((r) => !CLOSED_VISIT.includes(r.status))} className="max-lg:order-3" />
         </div>
         <div className="contents lg:flex lg:min-w-0 lg:flex-col lg:gap-4">
           <MapCard map={data.map} className="max-lg:order-2" />

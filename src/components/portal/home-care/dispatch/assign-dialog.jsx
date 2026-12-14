@@ -80,7 +80,8 @@ export function AssignDialog({ row, open, onClose }) {
               {td('choose')}
             </span>
             <RadioGroup aria-labelledby={`assign-${row.id}-label`} value={picked} onValueChange={setPicked} className="gap-1">
-              {row.candidates.map((c) => (
+              {/* Practitioners who don't offer the service are left out (Figma lists only those who could take it). */}
+              {row.candidates.filter((c) => c.reason !== 'service').map((c) => (
                 <ChoiceRow
                   key={c.practitionerId}
                   control="radio"
