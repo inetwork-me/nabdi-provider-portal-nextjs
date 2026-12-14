@@ -93,7 +93,7 @@ export const MODULES = {
     // Wave 5 map §9: admin all three · doctor (reply-review 'own') All + Awaiting on their own reviews; no Reported.
     tabs: [
       { value: 'all', label: 'tabs.all', href: '/reviews', flow: 'reply-review', need: 'any' },
-      { value: 'awaiting', label: 'tabs.awaiting', href: '/reviews?tab=awaiting', flow: 'reply-review', need: 'any', count: 'reviews' },
+      { value: 'awaiting', label: 'tabs.awaiting', href: '/reviews?tab=awaiting', flow: 'reply-review', need: 'any' },
       { value: 'reported', label: 'tabs.reported', href: '/reviews?tab=reported', flow: 'report-review' },
     ],
     // Brief §5d: Reviews empty → Settings › Facility (the Nabdi profile preview).
