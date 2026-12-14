@@ -1,1 +1,115 @@
-{}
+{
+  "detail": {
+    "map": {
+      "title": "وين وصل",
+      "home": "{sex, select, f {بيت المريضة} other {بيت المريض}}",
+      "left": "طلع {time}",
+      "km": "{km} كم",
+      "arrivesIn": "يوصل بعد {n} دقيقة",
+      "noLive": "الموقع المباشر يطلع وقت ما يكون الممارس بالطريق."
+    },
+    "timeline": {
+      "title": "مراحل الزيارة",
+      "booked": "انطلبت من نبضي",
+      "bookedPortal": "انضافت من البوابة",
+      "assigned": "توزّعت على {name}",
+      "assignedPending": "تتوزّع على ممارس",
+      "auto": "تلقائي",
+      "left": "{prac, select, f {طلعت} other {طلع}} {sex, select, f {للمريضة} other {للمريض}}",
+      "onTheWay": "في الطريق",
+      "eta": "يوصل تقريبًا {time}",
+      "arrived": "{prac, select, f {وصلت وسجّلت دخول} other {وصل وسجّل دخول}}",
+      "byLocation": "بالموقع",
+      "confirmed": "{sex, select, f {المريضة أكدت الجلسة برمزها} other {المريض أكد الجلسة برمزه}}",
+      "codeHint": "6 أرقام من تطبيق نبضي أو رسالة",
+      "done": "{prac, select, f {خلصت وسجّلت خروج} other {خلص وسجّل خروج}}",
+      "settlement": "المبلغ يدخل تسوية الأسبوع",
+      "cancelled": "انلغت الزيارة",
+      "notHome": "{sex, select, f {المريضة ما كانت موجودة} other {المريض ما كان موجود}}",
+      "timeLogged": "انحسب وقت الممارس {n} دقيقة"
+    },
+    "patient": {
+      "title": "{sex, select, f {المريضة} other {المريض}}",
+      "meta": "{sex, select, f {أنثى} other {ذكر}} · {age} سنة",
+      "district": "الحي",
+      "service": "الخدمة",
+      "payment": "الدفع",
+      "plan": "خطة الرعاية",
+      "planValue": "الجلسة {n} من {total}",
+      "paidNabdi": "مدفوعة في نبضي · {amount}",
+      "payAtHome": "الدفع بالبيت · {amount}",
+      "refunded": "{sex, select, f {انرجع لها المبلغ كامل} other {انرجع له المبلغ كامل}} · {amount}",
+      "note": "{sex, select, f {ملاحظة المريضة} other {ملاحظة المريض}}: {note}",
+      "privacy": "العنوان الكامل ورقم الجوال يطلعون للممارس بس وقت الزيارة."
+    },
+    "practitioner": {
+      "title": "الممارس",
+      "meta": "{role} · {sex, select, f {تقييمها} other {تقييمه}} {rating}",
+      "metaNoRating": "{role}",
+      "call": "{sex, select, f {اتصل فيها} other {اتصل فيه}}",
+      "message": "{sex, select, f {راسلها} other {راسله}}",
+      "none": "ما توزّعت على ممارس للحين."
+    },
+    "send": {
+      "title": "{sex, select, f {أرسل رابط التتبع للمريضة} other {أرسل رابط التتبع للمريض}}",
+      "desc": "{sex, select, f {القنوات من بيانات المريضة في ملفها} other {القنوات من بيانات المريض في ملفه}}",
+      "submit": "أرسل الرابط"
+    },
+    "channelDesc": {
+      "sms": "{sex, select, f {على جوالها المسجّل} other {على جواله المسجّل}}",
+      "whatsapp": "على نفس الرقم",
+      "app": "إشعار بالتطبيق",
+      "email": "{sex, select, f {على بريدها المسجّل} other {على بريده المسجّل}}"
+    },
+    "pending": {
+      "title": "{sex, select, f {ننتظر موافقة المريضة على {name}} other {ننتظر موافقة المريض على {name}}}",
+      "body": "طلبناها {time} · {channels}"
+    },
+    "reasons": {
+      "cancelStatus": "ما تنلغى بعد ما يوصل الممارس أو تنقفل الزيارة",
+      "substituteStatus": "التبديل يشتغل قبل ما يوصل الممارس بس",
+      "substitutePending": "{sex, select, f {فيه طلب ينتظر ردها} other {فيه طلب ينتظر رده}}",
+      "linkStatus": "الرابط يشتغل لين توصل الزيارة"
+    },
+    "more": "إجراءات ثانية"
+  },
+  "dialogs": {
+    "substitute": {
+      "title": "بدّل الممارس",
+      "desc": "{id} · {service} · {name}",
+      "substitute": "الممارس البديل",
+      "substitutePlaceholder": "اختر ممارس",
+      "option": "{name} · {role}",
+      "reason": "السبب",
+      "reasonPlaceholder": "اختر السبب",
+      "eta": "الوصول المتوقع",
+      "approval": "{sex, select, f {الزيارة ما تتبدّل لين توافق المريضة. لو رفضت يبقى {name}.} other {الزيارة ما تتبدّل لين يوافق المريض. لو رفض يبقى {name}.}}",
+      "channels": "{sex, select, f {نطلب موافقتها عن طريق} other {نطلب موافقته عن طريق}}",
+      "submit": "أرسل طلب الموافقة",
+      "cancel": "إلغاء",
+      "loading": "نجيب الممارسين المتاحين…",
+      "none": "ما فيه ممارس متاح يقدر يستلمها الحين.",
+      "chooseSubstitute": "اختر الممارس البديل."
+    },
+    "cancelVisit": {
+      "title": "تلغي زيارة {id}؟",
+      "desc": "{sex, select, f {نبلغ المريضة بالقنوات اللي في ملفها} other {نبلغ المريض بالقنوات اللي في ملفه}}{hasPrac, select, yes {، و{name} {prac, select, f {ترجع متاحة} other {يرجع متاح}}. } other {. }}{sex, select, f {لو دفعت، المبلغ يرجع لها كامل.} other {لو دفع، المبلغ يرجع له كامل.}}",
+      "back": "تراجع",
+      "confirm": "ألغِ الزيارة"
+    },
+    "message": {
+      "title": "راسل {name}",
+      "desc": "{sex, select, f {تطلع لها في تطبيق الممارس} other {تطلع له في تطبيق الممارس}}",
+      "field": "الرسالة",
+      "template": "{patient, select, f {المريضة تسأل} other {المريض يسأل}} متى {sex, select, f {توصلين} other {توصل}}؟ {sex, select, f {طمّني} other {طمّن}}{patient, select, f {ها} other {ه}} بالتطبيق لو سمحت.",
+      "empty": "اكتب الرسالة.",
+      "send": "أرسل",
+      "cancel": "إلغاء"
+    },
+    "trackingLink": {
+      "title": "أرسل رابط التتبع",
+      "desc": "{id} · {patient}",
+      "cancel": "إلغاء"
+    }
+  }
+}

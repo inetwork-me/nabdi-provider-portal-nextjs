@@ -1,1 +1,115 @@
-{}
+{
+  "detail": {
+    "map": {
+      "title": "Live location",
+      "home": "Patient’s home",
+      "left": "Left {time}",
+      "km": "{km} km",
+      "arrivesIn": "Arrives in {n} min",
+      "noLive": "The live location shows while the practitioner is on the way."
+    },
+    "timeline": {
+      "title": "Visit timeline",
+      "booked": "Booked on Nabdi",
+      "bookedPortal": "Added in the portal",
+      "assigned": "Assigned to {name}",
+      "assignedPending": "Assigned to a practitioner",
+      "auto": "auto",
+      "left": "Left for the patient",
+      "onTheWay": "On the way",
+      "eta": "ETA {time}",
+      "arrived": "Arrived and checked in",
+      "byLocation": "By location",
+      "confirmed": "{sex, select, f {Patient confirmed with her code} other {Patient confirmed with his code}}",
+      "codeHint": "6 digits from the Nabdi app or SMS",
+      "done": "Done and checked out",
+      "settlement": "Amount joins the weekly settlement",
+      "cancelled": "Visit cancelled",
+      "notHome": "Patient not home",
+      "timeLogged": "Practitioner time logged: {n} min"
+    },
+    "patient": {
+      "title": "Patient",
+      "meta": "{sex, select, f {Female} other {Male}} · {age} yrs",
+      "district": "District",
+      "service": "Service",
+      "payment": "Payment",
+      "plan": "Care plan",
+      "planValue": "Session {n} of {total}",
+      "paidNabdi": "Paid on Nabdi · {amount}",
+      "payAtHome": "Pay at home · {amount}",
+      "refunded": "Refunded in full · {amount}",
+      "note": "Patient note: {note}",
+      "privacy": "Full address and phone are shown to the practitioner only during the visit."
+    },
+    "practitioner": {
+      "title": "Practitioner",
+      "meta": "{role} · rated {rating}",
+      "metaNoRating": "{role}",
+      "call": "Call",
+      "message": "Message",
+      "none": "Not assigned to a practitioner yet."
+    },
+    "send": {
+      "title": "Send tracking link to patient",
+      "desc": "Channels from the patient’s profile",
+      "submit": "Send link"
+    },
+    "channelDesc": {
+      "sms": "{sex, select, f {To her registered mobile} other {To his registered mobile}}",
+      "whatsapp": "Same number",
+      "app": "App notification",
+      "email": "{sex, select, f {To her registered email} other {To his registered email}}"
+    },
+    "pending": {
+      "title": "Waiting for the patient to approve {name}",
+      "body": "Requested {time} · {channels}"
+    },
+    "reasons": {
+      "cancelStatus": "Can’t be cancelled once the practitioner has arrived or the visit is closed",
+      "substituteStatus": "You can only change before the practitioner arrives",
+      "substitutePending": "{sex, select, f {A request is waiting for her reply} other {A request is waiting for his reply}}",
+      "linkStatus": "The link only works until the visit arrives"
+    },
+    "more": "More actions"
+  },
+  "dialogs": {
+    "substitute": {
+      "title": "Change practitioner",
+      "desc": "{id} · {service} · {name}",
+      "substitute": "Substitute",
+      "substitutePlaceholder": "Choose a practitioner",
+      "option": "{name} · {role}",
+      "reason": "Reason",
+      "reasonPlaceholder": "Choose a reason",
+      "eta": "Expected arrival",
+      "approval": "{sex, select, f {The visit isn’t changed until the patient agrees. If she declines, {name} stays.} other {The visit isn’t changed until the patient agrees. If he declines, {name} stays.}}",
+      "channels": "{sex, select, f {Ask for her approval by} other {Ask for his approval by}}",
+      "submit": "Send approval request",
+      "cancel": "Cancel",
+      "loading": "Loading available practitioners…",
+      "none": "No practitioner can take it right now.",
+      "chooseSubstitute": "Choose the substitute."
+    },
+    "cancelVisit": {
+      "title": "Cancel visit {id}?",
+      "desc": "We notify the patient on the channels in {sex, select, f {her} other {his}} profile{hasPrac, select, yes { and {name} becomes free. } other {. }}If {sex, select, f {she} other {he}} paid, {sex, select, f {she} other {he}} gets a full refund.",
+      "back": "Back",
+      "confirm": "Cancel visit"
+    },
+    "message": {
+      "title": "Message {name}",
+      "desc": "{sex, select, f {She sees it in the practitioner app} other {He sees it in the practitioner app}}",
+      "field": "Message",
+      "template": "The patient asks when you’ll arrive. Please update {patient, select, f {her} other {him}} in the app.",
+      "empty": "Write the message.",
+      "send": "Send",
+      "cancel": "Cancel"
+    },
+    "trackingLink": {
+      "title": "Send tracking link",
+      "desc": "{id} · {patient}",
+      "cancel": "Cancel"
+    }
+  }
+}
