@@ -1,1 +1,168 @@
-{}
+{
+  "summary": {
+    "overall": "Overall rating",
+    "aspectsTitle": "What patients rate",
+    "aspects": {
+      "manner": "Staff manner",
+      "cleanliness": "Cleanliness",
+      "punctuality": "Punctuality",
+      "priceClarity": "Price clarity"
+    },
+    "replies": "Your replies",
+    "rate": "Reply rate",
+    "avgTime": "Avg. reply time",
+    "hours": "{n, plural, one {# hour} other {# hours}}",
+    "awaiting": "Awaiting your reply",
+    "underReview": "Under Nabdi review",
+    "tip": "Quick replies raise your place in Nabdi search results."
+  },
+  "filters": {
+    "search": "Search review text",
+    "rating": "All ratings",
+    "ratingLabel": "Rating",
+    "stars": "{n, plural, one {# star} other {# stars}}",
+    "doctor": "All doctors and practitioners",
+    "doctorLabel": "Doctor or practitioner",
+    "sortLabel": "Sort",
+    "sort": {
+      "newest": "Newest",
+      "oldest": "Oldest",
+      "lowest": "Lowest rating",
+      "highest": "Highest rating"
+    }
+  },
+  "byDoctor": {
+    "title": "By doctor and practitioner",
+    "count": "{n, plural, one {# review} other {# reviews}}",
+    "note": "You can’t delete a review. If it breaks the rules, report it and Nabdi reviews it."
+  },
+  "card": {
+    "reply": "Reply",
+    "editReply": "Edit reply",
+    "report": "Report",
+    "more": "More actions on {name}’s review",
+    "repliedBy": "{org} replied · {date}",
+    "edited": "edited",
+    "window": "{date} · {hours} h left to reply",
+    "overdue": "{date} · Reply window passed",
+    "noVisit": "No recorded visit",
+    "masked": "[Contains offensive language — partly hidden]",
+    "linkedRefund": "Linked to a {amount} refund you approved ({status}). You can mention it in your reply.",
+    "refundStatus": {
+      "refunding": "refunding",
+      "done": "refunded"
+    },
+    "notOwn": "You can only reply to your own reviews.",
+    "listLabel": "Reviews"
+  },
+  "awaiting": {
+    "guide": "Your reply is public on Nabdi. Keep it short and polite, with no medical or personal details about the patient."
+  },
+  "composer": {
+    "label": "Your reply to {name}",
+    "quickLabel": "Quick replies:",
+    "quick": {
+      "thanks": "Thanks",
+      "apology": "Apology",
+      "followUp": "We’ll follow up"
+    },
+    "templates": {
+      "thanks": "Thank you for your kind words; we’ve passed them to the team. It’s always a pleasure to care for you.",
+      "apology": "We’re sorry about your experience. Your feedback has reached the team and we’re working on it. We hope your next visit is better.",
+      "followUp": "Thank you for your feedback. We’ll contact you through Nabdi to follow up."
+    },
+    "placeholder": "Write your reply here",
+    "notify": "Let the patient know there’s a reply",
+    "notifyDesc": "Nabdi app notification",
+    "counter": "{n} / {max}",
+    "cancel": "Cancel",
+    "post": "Post reply",
+    "save": "Save changes"
+  },
+  "reported": {
+    "reasonLine": "Reason: {reason} · reported {date}",
+    "expected": "answer expected within 2 working days",
+    "nabdiNote": "Nabdi team",
+    "withdraw": "Withdraw report",
+    "reply": "Reply",
+    "reasons": {
+      "offensive": "offensive language",
+      "not-real": "not a real visit",
+      "personal": "personal or medical details",
+      "spam": "ads or spam",
+      "other": "something else"
+    }
+  },
+  "policy": {
+    "title": "When do we remove a review?",
+    "offensive": "Offensive language or threats",
+    "notReal": "Not from a real visit",
+    "personal": "Personal or medical details about someone",
+    "spam": "Ads or spam",
+    "footnote": "A negative rating alone isn’t a reason to remove. We review every report within 2 working days, and the review stays visible until we decide."
+  },
+  "dialogs": {
+    "reply": {
+      "title": "Reply to {name}",
+      "editTitle": "Edit your reply to {name}",
+      "label": "Your reply",
+      "helper": "Shown publicly on Nabdi under the hospital name",
+      "note": "Don’t mention any diagnosis, treatment or personal details. You can edit or delete your reply later.",
+      "cancel": "Cancel",
+      "post": "Post reply",
+      "save": "Save changes"
+    },
+    "report": {
+      "title": "Report a review",
+      "group": "What’s wrong with it?",
+      "reasons": {
+        "offensive": "Offensive language or threats",
+        "not-real": "Not from a real visit",
+        "personal": "Has personal or medical details",
+        "spam": "Ads or spam",
+        "other": "Something else"
+      },
+      "details": "Details (optional)",
+      "detailsRequired": "Details",
+      "detailsPlaceholder": "What breaks the rules in this review?",
+      "note": "We review it within 2 working days; the review stays visible until we decide.",
+      "cancel": "Cancel",
+      "send": "Send report"
+    },
+    "deleteReply": {
+      "title": "Delete your reply to {name}?",
+      "body": "The reply comes off Nabdi and the review goes back to Awaiting reply.",
+      "back": "Back",
+      "confirm": "Delete reply"
+    }
+  },
+  "menu": {
+    "reply": "Reply",
+    "editReply": "Edit reply",
+    "deleteReply": "Delete reply",
+    "report": "Report",
+    "copyLink": "Copy link"
+  },
+  "list": {
+    "showMore": "Show more"
+  },
+  "toastsExtra": {
+    "edited": "Changes saved",
+    "linkFailed": "We couldn’t copy the link"
+  },
+  "states": {
+    "noResults": {
+      "title": "No reviews match these filters",
+      "body": "Change the search words or filters to see reviews.",
+      "action": "Clear filters"
+    },
+    "awaitingEmpty": {
+      "title": "No reviews waiting for your reply",
+      "body": "You’ve replied to every review. New ones show up here as soon as they come in."
+    },
+    "reportedEmpty": {
+      "title": "You haven’t reported any review",
+      "body": "If a review breaks Nabdi’s rules, report it from the review list."
+    }
+  }
+}
