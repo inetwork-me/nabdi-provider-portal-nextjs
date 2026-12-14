@@ -1,0 +1,124 @@
+[
+  {
+    "id": "rules-aziziyah",
+    "branchId": "aziziyah",
+    "slotMin": 20,
+    "bufferMin": 5,
+    "clinicSlotMin": {
+      "cl-az-dent": 40,
+      "cl-az-derm": 15
+    },
+    "windowDays": 30,
+    "minNoticeMin": 120,
+    "sameDay": true,
+    "waitlist": true,
+    "noShowAfterMin": 15,
+    "autoRelease": true,
+    "blockAfterNoShows": {
+      "on": false,
+      "count": 3
+    },
+    "freeCancelHours": 6,
+    "lateFeeHalalas": 5000,
+    "policy": {
+      "ar": "تقدر تلغي أو تغيّر موعدك مجانًا لين 6 ساعات قبله. بعدها ناخذ 50 ريال رسوم.",
+      "en": "You can cancel or change for free until 6 hours before. After that a SAR 50 fee applies."
+    },
+    "confirm": "auto",
+    "reviewReplyMin": 30,
+    "reminders": [
+      {
+        "before": "P1D",
+        "channel": "sms"
+      },
+      {
+        "before": "PT2H",
+        "channel": "whatsapp"
+      }
+    ],
+    "updatedAt": "2026-09-01T09:00:00+03:00",
+    "updatedBy": "u-sarah"
+  },
+  {
+    "id": "rules-naseem",
+    "branchId": "naseem",
+    "slotMin": 20,
+    "bufferMin": 5,
+    "clinicSlotMin": {
+      "cl-na-dent": 40,
+      "cl-na-derm": 15
+    },
+    "windowDays": 30,
+    "minNoticeMin": 120,
+    "sameDay": true,
+    "waitlist": true,
+    "noShowAfterMin": 15,
+    "autoRelease": true,
+    "blockAfterNoShows": {
+      "on": false,
+      "count": 3
+    },
+    "freeCancelHours": 6,
+    "lateFeeHalalas": 5000,
+    "policy": {
+      "ar": "تقدر تلغي أو تغيّر موعدك مجانًا لين 6 ساعات قبله. بعدها ناخذ 50 ريال رسوم.",
+      "en": "You can cancel or change for free until 6 hours before. After that a SAR 50 fee applies."
+    },
+    "confirm": "auto",
+    "reviewReplyMin": 30,
+    "reminders": [
+      {
+        "before": "P1D",
+        "channel": "sms"
+      },
+      {
+        "before": "PT2H",
+        "channel": "whatsapp"
+      }
+    ],
+    "updatedAt": "2026-09-01T09:00:00+03:00",
+    "updatedBy": "u-sarah",
+    "filled": true
+  },
+  {
+    "id": "rules-sharaie",
+    "branchId": "sharaie",
+    "slotMin": 20,
+    "bufferMin": 5,
+    "clinicSlotMin": {
+      "cl-sh-dent": 40,
+      "cl-sh-derm": 15
+    },
+    "windowDays": 30,
+    "minNoticeMin": 120,
+    "sameDay": true,
+    "waitlist": true,
+    "noShowAfterMin": 15,
+    "autoRelease": true,
+    "blockAfterNoShows": {
+      "on": false,
+      "count": 3
+    },
+    "freeCancelHours": 6,
+    "lateFeeHalalas": 5000,
+    "policy": {
+      "ar": "تقدر تلغي أو تغيّر موعدك مجانًا لين 6 ساعات قبله. بعدها ناخذ 50 ريال رسوم.",
+      "en": "You can cancel or change for free until 6 hours before. After that a SAR 50 fee applies."
+    },
+    "confirm": "auto",
+    "reviewReplyMin": 30,
+    "reminders": [
+      {
+        "before": "P1D",
+        "channel": "sms"
+      },
+      {
+        "before": "PT2H",
+        "channel": "whatsapp"
+      }
+    ],
+    "updatedAt": "2026-09-01T09:00:00+03:00",
+    "updatedBy": "u-sarah",
+    "filled": true
+  }
+]

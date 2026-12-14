@@ -155,10 +155,12 @@ describe('case-save notes merge (nit 1) and real-channel totals (nit 2)', () => 
   })
 })
 
-describe('working hours (S1)', () => {
+describe('working hours (S1; Wave 3: the grid comes from the schedule)', () => {
   const base = { patientId: 'p-208114', serviceId: 'svc-int-follow', doctorId: 'u-rim' }
   it('create refuses times off the slot grid', async () => {
-    for (const startsAt of ['2026-12-14T03:00:00+03:00', '2026-12-14T09:15:00+03:00', '2026-12-14T13:00:00+03:00']) {
+    // Dr. Reem, Mon 14 Dec: morning shift 8:00–16:00, 25-min step (20 + 5 buffer) → 8:00, 8:25, 8:50, 9:15 …;
+    // 9:10 is off the step, 13:00 is inside the 13:00–13:30 break, 3:00 and 17:00 are outside her shift.
+    for (const startsAt of ['2026-12-14T03:00:00+03:00', '2026-12-14T09:10:00+03:00', '2026-12-14T13:00:00+03:00', '2026-12-14T17:00:00+03:00']) {
       expect(await call('create', { ...base, startsAt })).toEqual({ status: 422, json: { ok: false, error: 'slotUnavailable' } })
     }
   })
@@ -181,7 +183,7 @@ describe('working hours (S1)', () => {
   it('a taken grid slot is still slotTaken (409)', async () => {
     const s = await sessionAs('admin')
     const grid = await B.slotsFor(s, { doctorId: 'u-rim', date: '2026-12-14', durationMin: 30 })
-    const taken = [...grid.morning, ...grid.evening].find((x) => x.reason === 'booked')
+    const taken = [...grid.morning, ...grid.evening].find((x) => x.reason === 'taken')
     if (taken) expect((await call('create', { ...base, startsAt: taken.startsAt })).json.error).toBe('slotTaken')
   })
 })

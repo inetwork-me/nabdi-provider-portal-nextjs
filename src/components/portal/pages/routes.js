@@ -159,7 +159,7 @@ export const ROUTES = [
   },
 
   // Schedule (B 2003:2)
-  { path: '/schedule', module: 'schedule', tab: 'workingDays', actions: { primary: { label: 'actions.saveChanges', compactIcon: 'tick-circle', flow: 'working-days' } } },
+  { path: '/schedule', module: 'schedule', tab: 'workingDays', actions: { primary: { label: 'actions.saveChanges', icon: 'tick-circle', flow: 'working-days' } } },
   {
     path: '/schedule/staff',
     module: 'schedule',
@@ -169,13 +169,13 @@ export const ROUTES = [
       primary: { label: 'actions.addShift', icon: 'add', flow: 'staff-schedules' },
     },
   },
-  { path: '/schedule/rules', module: 'schedule', tab: 'rules', actions: { primary: { label: 'actions.saveRules', compactIcon: 'tick-circle', flow: 'slot-rules' } } },
+  { path: '/schedule/rules', module: 'schedule', tab: 'rules', actions: { primary: { label: 'actions.saveRules', icon: 'tick-circle', flow: 'slot-rules' } } },
   {
     path: '/schedule/leave',
     module: 'schedule',
     tab: 'leave',
     actions: {
-      secondary: { label: 'actions.addHoliday', icon: 'calendar', flow: 'leave-holidays' },
+      secondary: { label: 'actions.addHoliday', icon: 'calendar-1', flow: 'leave-holidays' },
       primary: { label: 'actions.addLeave', icon: 'add', flow: 'leave-holidays', need: 'any' },
     },
   },
@@ -184,7 +184,7 @@ export const ROUTES = [
     module: 'schedule',
     crumbs: [{ param: 'id' }],
     actions: {
-      secondary: { label: 'actions.addLeave', flow: 'leave-holidays', need: 'any' },
+      secondary: { label: 'actions.addLeave', icon: 'calendar-1', flow: 'leave-holidays', need: 'any' },
       primary: { label: 'actions.editShifts', icon: 'edit-2', flow: 'staff-schedules' },
     },
   },

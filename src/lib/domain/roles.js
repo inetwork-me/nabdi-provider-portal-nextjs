@@ -30,12 +30,14 @@ export const FLOWS = [
   { id: 6, key: 'no-show', module: 'bookings', roles: ['admin', 'receptionist', 'doctor'] },
   { id: 7, key: 'case-plan', module: 'bookings', roles: ['admin', 'doctor'], partial: { receptionist: 'open-case-only' } },
   { id: 8, key: 'pay-at-clinic', module: 'bookings', roles: ['admin', 'receptionist', 'accountant'] },
-  { id: 9, key: 'working-days', module: 'schedule', roles: ['admin'] },
+  // Wave 3: the Wave 1 permissions matrix gives doctors «يشوف بس» on working days + booking rules, and doctors /
+  // accountants «يشوف بس» on services & prices → 'read' partials (open the tabs read-only; every write needs full).
+  { id: 9, key: 'working-days', module: 'schedule', roles: ['admin'], partial: { doctor: 'read' } },
   { id: 10, key: 'staff-schedules', module: 'schedule', roles: ['admin'] },
-  { id: 11, key: 'slot-rules', module: 'schedule', roles: ['admin'] },
+  { id: 11, key: 'slot-rules', module: 'schedule', roles: ['admin'], partial: { doctor: 'read' } },
   { id: 12, key: 'leave-holidays', module: 'schedule', roles: ['admin'], partial: { receptionist: 'request-only', doctor: 'request-only', coordinator: 'request-only', field: 'request-only', accountant: 'request-only' } },
   { id: 13, key: 'schedule-conflict', module: 'schedule', roles: ['admin'] },
-  { id: 14, key: 'edit-service', module: 'services', roles: ['admin'], partial: { coordinator: 'home-services' } },
+  { id: 14, key: 'edit-service', module: 'services', roles: ['admin'], partial: { coordinator: 'home-services', doctor: 'read', accountant: 'read' } },
   { id: 15, key: 'hide-service', module: 'services', roles: ['admin', 'coordinator'] },
   { id: 16, key: 'dispatch', module: 'home-care', roles: ['admin', 'coordinator'] },
   { id: 17, key: 'substitute', module: 'home-care', roles: ['admin', 'coordinator'] },
@@ -68,6 +70,11 @@ export function access(role, flowKey) {
   return f.partial?.[role] ?? 'none'
 }
 export const can = (role, flowKey) => access(role, flowKey) === 'full'
+/** May write in the flow: full, or a partial scope other than 'read' (e.g. coordinator 'home-services'). */
+export const canWrite = (role, flowKey) => {
+  const a = access(role, flowKey)
+  return a !== 'none' && a !== 'read'
+}
 
 /** Roles listed on a flow's tour (full + partial), for the role labels. */
 export const flowRoles = (flowKey) => {

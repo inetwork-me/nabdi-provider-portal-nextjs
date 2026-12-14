@@ -156,7 +156,9 @@
       "finished": "خلصت الجلسة",
       "noShow": "سجّلنا المريض «لم يحضر»",
       "detailsSent": "انرسلت التفاصيل {channels}",
-      "someone": "الفريق"
+      "someone": "الفريق",
+      "moved": "انتقل من {from} إلى {to}",
+      "notice": "طلبنا من المريض يختار موعد ثاني {channels}"
     },
     "patient": {
       "title": "المريض",

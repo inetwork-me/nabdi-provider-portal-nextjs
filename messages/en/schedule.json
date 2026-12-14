@@ -23,5 +23,53 @@
   "error": {
     "title": "We couldn't load working hours",
     "body": "A connection problem. Try again; if it keeps happening, contact support."
+  },
+  "errors": {
+    "conflict": "They have a shift at another branch at the same time. Resolve it before saving.",
+    "overlap": "Another shift or period is already at that time.",
+    "coverBusy": "No doctor is free at the same times.",
+    "notPending": "This request has already been answered.",
+    "reasonRequired": "Write a reason (at least 3 characters).",
+    "invalidTime": "Check the times: the start must be before the end.",
+    "closedDay": "The branch is closed that day.",
+    "noChannel": "Keep at least one booking channel on.",
+    "noChange": "Nothing changed.",
+    "devOnly": "Only available in development."
+  },
+  "leaveStatus": {
+    "pending": "Waiting for approval",
+    "approved": "Approved",
+    "declined": "Declined",
+    "ended": "Ended"
+  },
+  "leaveType": {
+    "annual": "Annual leave",
+    "sick": "Sick leave",
+    "emergency": "Emergency leave"
+  },
+  "handling": {
+    "move": "Move them to Dr. {name}",
+    "patientPicks": "Let patients pick a new time",
+    "cancelRefund": "Cancel and refund"
+  },
+  "holidayMode": {
+    "closed": "Closed",
+    "closedEr": "Closed · ER open",
+    "short": "Short hours"
+  },
+  "cell": {
+    "morning": "Morning",
+    "evening": "Evening",
+    "leave": "Leave",
+    "conflict": "Conflict",
+    "off": "Off",
+    "closed": "Closed"
+  },
+  "dayReason": {
+    "closed": "Branch closed",
+    "holiday": "Holiday",
+    "leave": "On leave",
+    "no-shift": "No shift",
+    "window": "Outside the booking window"
   }
 }

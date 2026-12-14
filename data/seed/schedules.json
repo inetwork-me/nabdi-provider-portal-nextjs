@@ -1,0 +1,217 @@
+[
+  {
+    "id": "wd-aziziyah",
+    "branchId": "aziziyah",
+    "days": [
+      {
+        "weekday": 0,
+        "open": true,
+        "from": "08:00",
+        "to": "22:00",
+        "breakAt": "13:00",
+        "breakMin": 30,
+        "capacityPerHour": 3
+      },
+      {
+        "weekday": 1,
+        "open": true,
+        "from": "08:00",
+        "to": "22:00",
+        "breakAt": "13:00",
+        "breakMin": 30,
+        "capacityPerHour": 3
+      },
+      {
+        "weekday": 2,
+        "open": true,
+        "from": "08:00",
+        "to": "22:00",
+        "breakAt": "13:00",
+        "breakMin": 30,
+        "capacityPerHour": 3
+      },
+      {
+        "weekday": 3,
+        "open": true,
+        "from": "08:00",
+        "to": "22:00",
+        "breakAt": "13:00",
+        "breakMin": 30,
+        "capacityPerHour": 3
+      },
+      {
+        "weekday": 4,
+        "open": true,
+        "from": "08:00",
+        "to": "16:00",
+        "breakAt": null,
+        "breakMin": 30,
+        "capacityPerHour": 2
+      },
+      {
+        "weekday": 5,
+        "open": false,
+        "from": "08:00",
+        "to": "16:00",
+        "breakAt": null,
+        "breakMin": 30,
+        "capacityPerHour": 2
+      },
+      {
+        "weekday": 6,
+        "open": true,
+        "from": "16:00",
+        "to": "22:00",
+        "breakAt": null,
+        "breakMin": 30,
+        "capacityPerHour": 2
+      }
+    ],
+    "updatedAt": "2026-09-01T09:00:00+03:00",
+    "updatedBy": "u-sarah"
+  },
+  {
+    "id": "wd-naseem",
+    "branchId": "naseem",
+    "days": [
+      {
+        "weekday": 0,
+        "open": true,
+        "from": "08:00",
+        "to": "22:00",
+        "breakAt": "13:00",
+        "breakMin": 30,
+        "capacityPerHour": 3
+      },
+      {
+        "weekday": 1,
+        "open": true,
+        "from": "08:00",
+        "to": "22:00",
+        "breakAt": "13:00",
+        "breakMin": 30,
+        "capacityPerHour": 3
+      },
+      {
+        "weekday": 2,
+        "open": true,
+        "from": "08:00",
+        "to": "22:00",
+        "breakAt": "13:00",
+        "breakMin": 30,
+        "capacityPerHour": 3
+      },
+      {
+        "weekday": 3,
+        "open": true,
+        "from": "08:00",
+        "to": "22:00",
+        "breakAt": "13:00",
+        "breakMin": 30,
+        "capacityPerHour": 3
+      },
+      {
+        "weekday": 4,
+        "open": true,
+        "from": "08:00",
+        "to": "16:00",
+        "breakAt": null,
+        "breakMin": 30,
+        "capacityPerHour": 2
+      },
+      {
+        "weekday": 5,
+        "open": false,
+        "from": "08:00",
+        "to": "16:00",
+        "breakAt": null,
+        "breakMin": 30,
+        "capacityPerHour": 2
+      },
+      {
+        "weekday": 6,
+        "open": true,
+        "from": "16:00",
+        "to": "22:00",
+        "breakAt": null,
+        "breakMin": 30,
+        "capacityPerHour": 2
+      }
+    ],
+    "updatedAt": "2026-09-01T09:00:00+03:00",
+    "updatedBy": "u-sarah",
+    "filled": true
+  },
+  {
+    "id": "wd-sharaie",
+    "branchId": "sharaie",
+    "days": [
+      {
+        "weekday": 0,
+        "open": true,
+        "from": "08:00",
+        "to": "22:00",
+        "breakAt": "13:00",
+        "breakMin": 30,
+        "capacityPerHour": 3
+      },
+      {
+        "weekday": 1,
+        "open": true,
+        "from": "08:00",
+        "to": "22:00",
+        "breakAt": "13:00",
+        "breakMin": 30,
+        "capacityPerHour": 3
+      },
+      {
+        "weekday": 2,
+        "open": true,
+        "from": "08:00",
+        "to": "22:00",
+        "breakAt": "13:00",
+        "breakMin": 30,
+        "capacityPerHour": 3
+      },
+      {
+        "weekday": 3,
+        "open": true,
+        "from": "08:00",
+        "to": "22:00",
+        "breakAt": "13:00",
+        "breakMin": 30,
+        "capacityPerHour": 3
+      },
+      {
+        "weekday": 4,
+        "open": true,
+        "from": "08:00",
+        "to": "16:00",
+        "breakAt": null,
+        "breakMin": 30,
+        "capacityPerHour": 2
+      },
+      {
+        "weekday": 5,
+        "open": false,
+        "from": "08:00",
+        "to": "16:00",
+        "breakAt": null,
+        "breakMin": 30,
+        "capacityPerHour": 2
+      },
+      {
+        "weekday": 6,
+        "open": true,
+        "from": "16:00",
+        "to": "22:00",
+        "breakAt": null,
+        "breakMin": 30,
+        "capacityPerHour": 2
+      }
+    ],
+    "updatedAt": "2026-09-01T09:00:00+03:00",
+    "updatedBy": "u-sarah",
+    "filled": true
+  }
+]

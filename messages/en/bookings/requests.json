@@ -156,7 +156,9 @@
       "finished": "Session finished",
       "noShow": "Marked as no-show",
       "detailsSent": "Details sent {channels}",
-      "someone": "The team"
+      "someone": "The team",
+      "moved": "Moved from {from} to {to}",
+      "notice": "Patient asked to pick a new time {channels}"
     },
     "patient": {
       "title": "Patient",

@@ -135,6 +135,7 @@ export function CalendarView({ data }) {
               label={title}
               weekStart={data.weekStart}
               today={today}
+              closedWeekdays={data.closedWeekdays}
               bookings={Object.fromEntries(Object.entries(data.blocks).map(([k, v]) => [k, localize(v)]))}
               now={nowClock}
               onSelect={open}
@@ -148,6 +149,7 @@ export function CalendarView({ data }) {
             month={data.hijri.month}
             today={today}
             days={data.days}
+            closedWeekdays={data.closedWeekdays}
             onSelectDay={(iso) => go({ view: 'day', date: iso, group: undefined })}
           />
         )}

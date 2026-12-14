@@ -1,10 +1,13 @@
 // Wave 2 seed: Bookings + Cases + Pay at clinic (docs/WAVE2_MAP.md §2, §6, §9.3). Run: node scripts/seed/bookings.mjs
-// Writes data/seed/{patients,requests,bookings,cases,payments,services,breaks}.json.
+// (or `npm run seed`: core → bookings → schedule). Writes data/seed/{patients,requests,bookings,cases,payments,services,
+// serviceRequests,serviceLog}.json. Wave 3 (docs/WAVE3_MAP.md §6) is appended at the END so the PRNG sequence of every
+// Wave 2 row (check-in codes, created times) is unchanged; breaks now come from the schedule (scripts/seed/schedule.mjs).
 // Figma rows are word for word; rows marked `filled: true` were not drawn and only make the computed numbers match
 // the frames (today = 24 bookings at Aziziyah, 14 checked in, 1 no-show, 15 via Nabdi; the Month view counts).
 // Patients NEVER carry a phone or e-mail: only the channel mask and `phoneMasked` (brief §7.10).
 // Deterministic: same output on every run (seeded PRNG).
-import { writeFileSync, mkdirSync } from 'node:fs'
+import { writeFileSync, mkdirSync, rmSync } from 'node:fs'
+import { wave3Catalog } from './lib/services-wave3.mjs'
 
 const out = (name, data) => writeFileSync(`data/seed/${name}.json`, JSON.stringify(data, null, 2) + '\n')
 mkdirSync('data/seed', { recursive: true })
@@ -361,23 +364,56 @@ const payments = [{
   receivedBy: null, paidAt: null, invoiceId: null, breakdown: null, createdAt: '2026-12-13T10:39:42+03:00',
 }]
 
-// ── Breaks (Day view «استراحة»): until Schedule (Wave 3) owns them. Reem 12:00–13:00, Khalid 13:00–14:00, open days.
-const breaks = []
-for (let day = 1; day <= 30; day++) {
-  const date = rajab(day)
-  if (new Date(`${date}T12:00:00Z`).getUTCDay() === 5) continue
-  breaks.push({ id: `br-rim-${date}`, branchId: BRANCH, doctorId: 'u-rim', startsAt: at(date, '12:00'), durationMin: 60 })
-  breaks.push({ id: `br-khalid-${date}`, branchId: BRANCH, doctorId: 'u-khalid', startsAt: at(date, '13:00'), durationMin: 60 })
+// ── Wave 3 (docs/WAVE3_MAP.md §6.1, §6.4; WAVE3_PLUMBING.md). Everything below runs after the Wave 2 rows.
+// LV-1 · Dr. Nouf's annual leave 11–13 Rajab (20–22 Dec) affects 6 bookings: 3 drawn patients (new rows) + 3 filled.
+// The 6 rows REPLACE filled bookings of Dr. Faisal / Dr. Haifa on those days (same ids, codes, channels), so the
+// Month view counts (map Wave 2 §6) stay as drawn. Every time sits inside the cover dentist's shift (Dr. Ahmed
+// Al-Shahrani: Sun morning, Mon evening, Tue morning), so «ننقلها» can move all 6.
+P('rayanG', 'ريان الغامدي', 'Rayan Al-Ghamdi', 30, 'm')
+P('lamaZ', 'لمى الزهراني', 'Lama Al-Zahrani', 27, 'f', { email: true })
+P('yazanS', 'يزن الشمري', 'Yazan Al-Shammari', 35, 'm')
+const LV1 = [
+  ['2026-12-20', '09:00', PT_BY.rayanG, 'svc-dent-clean'],
+  ['2026-12-20', '10:30', PT_BY.lamaZ, 'svc-dent-check'],
+  ['2026-12-20', '11:30', adultPool[7], 'svc-dent-filling'],
+  ['2026-12-21', '15:00', adultPool[9], 'svc-dent-check'],
+  ['2026-12-21', '16:00', PT_BY.yazanS, 'svc-dent-clean'],
+  ['2026-12-22', '09:30', adultPool[11], 'svc-dent-filling'],
+]
+const taken = new Set()
+for (const [date, time, p, svcId] of LV1) {
+  const b = bookings.find((x) => x.filled && !taken.has(x.id) && x.startsAt.startsWith(date) && ['u-faisal-o', 'u-haifa'].includes(x.doctorId) && x.status === 'confirmed')
+  if (!b) throw new Error(`LV-1: no filled booking to reuse on ${date}`)
+  taken.add(b.id)
+  const svc = SVC[svcId]
+  Object.assign(b, { patientId: p.id, doctorId: 'u-nouf', clinicId: 'cl-az-dent', serviceId: svc.id, service: svc.name, durationMin: svc.durationMin, priceHalalas: svc.priceHalalas, startsAt: at(date, time) })
 }
+// LV-3 · Dr. Reem's approved annual leave 18–22 Rajab (27–31 Dec): 9 bookings moved to Dr. Majed Al-Otaibi (same
+// clinic, D1; Figma says Dr. Nouf). They are the first 9 of Dr. Majed's filled bookings on those days, with a `moved`
+// activity row (from u-rim) + the channels the patients were told on.
+const LV3_AT = '2026-12-09T12:30:00+03:00'
+const lv3 = bookings.filter((b) => b.doctorId === 'u-majed' && b.startsAt >= '2026-12-27' && b.startsAt < '2027-01-01' && b.status === 'confirmed').slice(0, 9)
+if (lv3.length !== 9) throw new Error('LV-3: expected 9 bookings of Dr. Majed on 27–31 Dec')
+const ptById = Object.fromEntries(patients.map((p) => [p.id, p]))
+for (const b of lv3) {
+  const channels = ['sms', 'whatsapp', 'app'].filter((k) => ptById[b.patientId].channels[k])
+  b.activity = [...b.activity, { at: LV3_AT, type: 'moved', by: 'u-sarah', from: 'u-rim', to: 'u-majed', leaveId: 'LV-3', channels }]
+}
+bookings.sort((a, b) => a.startsAt.localeCompare(b.startsAt) || a.doctorId.localeCompare(b.doctorId))
 
-out('services', services)
+// Services & prices catalog (D7, D8): file B owns list prices / durations; stored booking prices are untouched.
+const catalog = wave3Catalog(services)
+
+out('services', catalog.services)
+out('serviceRequests', catalog.serviceRequests)
+out('serviceLog', catalog.serviceLog)
 out('patients', patients)
 out('bookings', bookings)
 out('requests', requests)
 out('cases', cases)
 out('payments', payments)
-out('breaks', breaks)
+rmSync('data/seed/breaks.json', { force: true }) // Wave 3: breaks come from the schedule (working-day break)
 const today = bookings.filter((b) => b.startsAt.startsWith(TODAY))
 console.log(`bookings seed written: ${patients.length} patients · ${bookings.length} bookings (today ${today.length}, ` +
   `checked in ${today.filter((b) => b.checkedInAt).length}, no-show ${today.filter((b) => b.status === 'no-show').length}, ` +
-  `nabdi ${today.filter((b) => b.channel === 'nabdi').length}) · ${requests.length} requests · ${services.length} services`)
+  `nabdi ${today.filter((b) => b.channel === 'nabdi').length}) · ${requests.length} requests · ${catalog.services.length} services`)

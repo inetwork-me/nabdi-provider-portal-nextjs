@@ -1,0 +1,137 @@
+[
+  {
+    "id": "OB-0001",
+    "at": "2026-12-09T12:30:00+03:00",
+    "kind": "booking-moved",
+    "ref": "NB-B-4724",
+    "leaveId": "LV-3",
+    "to": {
+      "patientId": "p-212045"
+    },
+    "channels": [
+      "sms",
+      "whatsapp",
+      "app"
+    ]
+  },
+  {
+    "id": "OB-0002",
+    "at": "2026-12-09T12:30:00+03:00",
+    "kind": "booking-moved",
+    "ref": "NB-B-4727",
+    "leaveId": "LV-3",
+    "to": {
+      "patientId": "p-212048"
+    },
+    "channels": [
+      "sms",
+      "whatsapp",
+      "app"
+    ]
+  },
+  {
+    "id": "OB-0003",
+    "at": "2026-12-09T12:30:00+03:00",
+    "kind": "booking-moved",
+    "ref": "NB-B-4730",
+    "leaveId": "LV-3",
+    "to": {
+      "patientId": "p-212031"
+    },
+    "channels": [
+      "sms",
+      "whatsapp",
+      "app"
+    ]
+  },
+  {
+    "id": "OB-0004",
+    "at": "2026-12-09T12:30:00+03:00",
+    "kind": "booking-moved",
+    "ref": "NB-B-4733",
+    "leaveId": "LV-3",
+    "to": {
+      "patientId": "p-212034"
+    },
+    "channels": [
+      "sms",
+      "whatsapp",
+      "app"
+    ]
+  },
+  {
+    "id": "OB-0005",
+    "at": "2026-12-09T12:30:00+03:00",
+    "kind": "booking-moved",
+    "ref": "NB-B-4736",
+    "leaveId": "LV-3",
+    "to": {
+      "patientId": "p-212037"
+    },
+    "channels": [
+      "sms",
+      "whatsapp",
+      "app"
+    ]
+  },
+  {
+    "id": "OB-0006",
+    "at": "2026-12-09T12:30:00+03:00",
+    "kind": "booking-moved",
+    "ref": "NB-B-4739",
+    "leaveId": "LV-3",
+    "to": {
+      "patientId": "p-212040"
+    },
+    "channels": [
+      "sms",
+      "whatsapp",
+      "app"
+    ]
+  },
+  {
+    "id": "OB-0007",
+    "at": "2026-12-09T12:30:00+03:00",
+    "kind": "booking-moved",
+    "ref": "NB-B-4740",
+    "leaveId": "LV-3",
+    "to": {
+      "patientId": "p-212041"
+    },
+    "channels": [
+      "sms",
+      "whatsapp",
+      "app"
+    ]
+  },
+  {
+    "id": "OB-0008",
+    "at": "2026-12-09T12:30:00+03:00",
+    "kind": "booking-moved",
+    "ref": "NB-B-4743",
+    "leaveId": "LV-3",
+    "to": {
+      "patientId": "p-212044"
+    },
+    "channels": [
+      "sms",
+      "whatsapp",
+      "app"
+    ]
+  },
+  {
+    "id": "OB-0009",
+    "at": "2026-12-09T12:30:00+03:00",
+    "kind": "booking-moved",
+    "ref": "NB-B-4745",
+    "leaveId": "LV-3",
+    "to": {
+      "patientId": "p-212046"
+    },
+    "channels": [
+      "sms",
+      "whatsapp",
+      "app"
+    ]
+  }
+]

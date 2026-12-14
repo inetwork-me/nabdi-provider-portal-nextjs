@@ -1,0 +1,92 @@
+[
+  {
+    "id": "SR-1",
+    "serviceId": "svc-hhc-iv",
+    "branchId": "aziziyah",
+    "type": "new",
+    "fromHalalas": null,
+    "toHalalas": 22000,
+    "changePct": null,
+    "reason": null,
+    "proposed": {
+      "name": {
+        "ar": "محلول وريدي بالبيت",
+        "en": "IV drip at home"
+      },
+      "category": "home-care",
+      "nabdiSpecialty": {
+        "ar": "التمريض",
+        "en": "Nursing"
+      },
+      "visitType": "home",
+      "durationMin": 45,
+      "priceHalalas": 22000,
+      "branchIds": [
+        "aziziyah",
+        "naseem"
+      ]
+    },
+    "sentBy": "u-sarah",
+    "sentAt": "2026-12-11T11:20:00+03:00",
+    "replyBy": "2026-12-15",
+    "status": "pending",
+    "decidedAt": null,
+    "nabdiReason": null
+  },
+  {
+    "id": "SR-2",
+    "serviceId": "svc-dent-clean",
+    "branchId": "aziziyah",
+    "type": "price",
+    "fromHalalas": 35000,
+    "toHalalas": 45000,
+    "changePct": 28.6,
+    "reason": {
+      "ar": "تغيّر سعر المواد",
+      "en": "Supply costs went up"
+    },
+    "proposed": null,
+    "sentBy": "u-abdullah-h",
+    "sentAt": "2026-12-12T09:05:00+03:00",
+    "replyBy": "2026-12-16",
+    "status": "pending",
+    "decidedAt": null,
+    "nabdiReason": null
+  },
+  {
+    "id": "SR-3",
+    "serviceId": "svc-dent-fluoride",
+    "branchId": "aziziyah",
+    "type": "new",
+    "fromHalalas": null,
+    "toHalalas": 12000,
+    "changePct": null,
+    "reason": null,
+    "proposed": {
+      "name": {
+        "ar": "فلورايد للأطفال",
+        "en": "Fluoride for children"
+      },
+      "category": "dental",
+      "nabdiSpecialty": {
+        "ar": "طب الأسنان",
+        "en": "Dentistry"
+      },
+      "visitType": "clinic",
+      "durationMin": 20,
+      "priceHalalas": 12000,
+      "branchIds": [
+        "aziziyah"
+      ]
+    },
+    "sentBy": "u-abdullah-h",
+    "sentAt": "2026-12-08T12:00:00+03:00",
+    "replyBy": "2026-12-10",
+    "status": "declined",
+    "decidedAt": "2026-12-10T14:40:00+03:00",
+    "nabdiReason": {
+      "ar": "نبضي: السعر أعلى من المعتاد بالمنطقة، المعتاد من 80 إلى 100 ر.س.",
+      "en": "Nabdi: price is above the area norm of SAR 80 to 100."
+    }
+  }
+]

@@ -7,7 +7,10 @@ import {
 import { replyState, paymentCodeExpiry, paymentCodeExpired, replyDeadline } from '@/lib/domain/timers'
 import { riyadhIso } from '@/lib/domain/pause'
 import { weekStart } from '@/lib/domain/settlement'
-import { addDays, parseISO } from '@/lib/dates'
+import { dayPlan, gridFor, weekdayOf } from '@/lib/domain/availability'
+import { isBookable, serviceBranchIds } from '@/lib/domain/services'
+import { addDays } from '@/lib/dates'
+import { breaksFromSchedule, ctxFor, readScheduleSets } from './schedule'
 import { getLocale } from 'next-intl/server'
 import { redirect } from '@/i18n/navigation'
 import { routing } from '@/i18n/routing'
@@ -355,14 +358,16 @@ export async function requestById(s, id) {
 }
 
 // ── Calendar helpers
-/** breaksFor(session, { from, to, doctorId }) → [{ id, doctorId, startsAt, durationMin }] (Day view «استراحة»). */
+/**
+ * breaksFor(session, { from, to, doctorId }) → [{ id, branchId, doctorId, startsAt, durationMin }] (Day view «استراحة»).
+ * Wave 3: computed from the schedule (the working-day break, 13:00 for 30 min Sun–Wed at Aziziyah, for each doctor
+ * whose shift covers it); breaks.json is gone. from / to default to today; at most 63 days.
+ */
 export async function breaksFor(s, { from, to, doctorId } = {}) {
   await requireBookings(s)
-  const rows = await readCollection('breaks')
-  return rows.filter(inScope(s)).filter((b) => {
-    const d = dayOf(b.startsAt)
-    return (!from || d >= from) && (!to || d <= to) && (!doctorId || b.doctorId === doctorId)
-  })
+  const today = dayOf(nowOf(s))
+  const sets = await readScheduleSets()
+  return breaksFromSchedule(sets, { branchIds: scopeIds(s), from: from ?? today, to: to ?? from ?? today, doctorId: doctorId ?? null })
 }
 
 /** doctorsFor(session, { clinicId }) → active doctors of the branch(es): [{ id, name, initials, clinicId, room, clinic }]. */
@@ -378,74 +383,101 @@ export async function doctorsFor(s, { clinicId } = {}) {
     .map((u) => ({ ...doctorOf(u), clinic: clinicOf(cl.get(u.clinicId)) }))
 }
 
-/** servicesFor(session, { clinicId, q }) → approved catalog rows (Add-service dialog, New booking step 2). q matches the name or group, AR or EN («علاج طبيعي» → the 3 physio rows). */
+/**
+ * servicesFor(session, { clinicId, q }) → bookable catalog rows (Add-service dialog, New booking step 2). q matches the
+ * name or group, AR or EN («علاج طبيعي» → the physio rows).
+ * Wave 3: a service is in scope when one of its branchIds is; bookable = live or price-review (pending / declined /
+ * deleted are left out); HIDDEN services stay (front desk + case plan still book them, brief §6d).
+ */
 export async function servicesFor(s, { clinicId, q } = {}) {
   await requireBookings(s)
   const rows = await readCollection('services')
+  const ids = new Set(scopeIds(s))
   const needle = q?.trim().toLowerCase()
   return rows
-    .filter(inScope(s))
-    .filter((x) => x.approved !== false && (!clinicId || x.clinicId === clinicId))
+    .filter((x) => serviceBranchIds(x).some((b) => ids.has(b)))
+    .filter((x) => isBookable(x) && (!clinicId || x.clinicId === clinicId))
     .filter((x) => !needle || [x.name, x.group].some((t) => t && (t.ar.includes(q.trim()) || t.en.toLowerCase().includes(needle))))
 }
 
-/** Slot template of the drawn TimeSlotPicker (New booking 29:9824): mornings 9:00–11:30, evenings 4:00–6:30 PM. */
-export const SLOT_TIMES = {
-  morning: ['09:00', '09:30', '10:00', '10:30', '11:00', '11:30'],
-  evening: ['16:00', '16:30', '17:00', '17:30', '18:00', '18:30'],
+/**
+ * Wave 3: the slot grid comes from Schedule & availability (domain/availability.js, map §9.2). `ctx` = ctxFor(sets,
+ * branchId) from src/lib/server/schedule.js: the branch's working days / special hours / holidays, the shifts, the
+ * approved leave and the booking rules (step = clinic override or slot + buffer; capacity per hour; notice; window).
+ * The Wave 2 SLOT_TIMES / CLOSED_WEEKDAYS are gone.
+ *
+ * closedReason(ctx, { date, doctorId, clinicId }) → null | 'closed' | 'holiday' | 'leave' | 'no-shift' (the doctor-day).
+ * isClosedDay(date, ctx?, { doctorId, clinicId }?) → true when the BRANCH is closed that day (closed / holiday) or the
+ *   doctor is on leave. Without ctx it answers the old Friday rule (kept for callers outside a store read).
+ */
+export const closedReason = (ctx, { date, doctorId, clinicId = null }) => dayPlan(ctx, { date, doctorId, clinicId }).reason
+export function isClosedDay(date, ctx, { doctorId = null, clinicId = null } = {}) {
+  if (!ctx) return weekdayOf(date) === 5
+  const r = closedReason(ctx, { date, doctorId, clinicId })
+  return r === 'closed' || r === 'holiday' || r === 'leave'
 }
-/** Fridays are closed at this demo branch (closedWeekdays [5]). */
-export const CLOSED_WEEKDAYS = [5]
-export const isClosedDay = (date) => CLOSED_WEEKDAYS.includes(parseISO(date).getUTCDay())
 
 /**
- * The slot grid of one doctor-day from rows already read (bookings + requests): { date, closed, morning, evening }.
+ * The slot grid of one doctor-day from rows already read (bookings + requests): { date, closed, reason, morning,
+ * evening } — the Wave 2 shape. Each slot { time, startsAt, disabled, reason: null|'past'|'taken'|'full'|'notice' }
+ * (Wave 2's 'booked' is now 'taken'). Day `reason` when closed: 'closed'|'holiday'|'leave'|'no-shift'|'window'.
+ * channel: 'walkin' (front desk, default: ignores the minimum notice) | 'nabdi' | 'online'.
  * Pure; the read helpers and the create / reschedule actions share it.
  */
-export function slotGrid(rows, now, { doctorId, date, durationMin = 30, ignoreId = null }) {
-  const closed = isClosedDay(date)
-  const mk = (time) => {
-    const startsAt = `${date}T${time}:00+03:00`
-    const past = Date.parse(startsAt) <= Date.parse(now)
-    const booked = slotTaken(rows, { doctorId, startsAt, durationMin, ignoreId })
-    return { time, startsAt, disabled: closed || past || booked, reason: booked ? 'booked' : past ? 'past' : null }
-  }
-  return { date, closed, morning: SLOT_TIMES.morning.map(mk), evening: SLOT_TIMES.evening.map(mk) }
+export function slotGrid(rows, now, { doctorId, date, durationMin = 30, ignoreId = null, channel = 'walkin', clinicId = null }, ctx) {
+  const plan = dayPlan(ctx, { date, doctorId, clinicId })
+  return gridFor(plan, rows, { now, durationMin, doctorId, ignoreId, channel, rules: ctx.rules ?? {} })
 }
 
 /**
- * The grid slot at exactly `startsAt` for that doctor / duration, or null when the time is not on the working grid
- * (outside 9:00–11:30 / 16:00–18:30, or off the 30-min steps). Check `.disabled` / `.reason` for past / booked /
- * closed. Used by create + reschedule (review S1: 422 slotUnavailable).
+ * The grid slot at exactly `startsAt` for that doctor / duration, or null when the time is not on the doctor's grid
+ * that day (outside the shift ∩ working hours, inside the break, off the step). Check `.disabled` / `.reason`.
+ * After-midnight starts (special hours) are looked up on the previous day's grid too.
  */
-export function offeredSlot(rows, now, { doctorId, startsAt, durationMin = 30, ignoreId = null }) {
+export function offeredSlot(rows, now, { doctorId, startsAt, durationMin = 30, ignoreId = null, channel = 'walkin', clinicId = null }, ctx) {
   const t = Date.parse(startsAt)
   if (Number.isNaN(t)) return null
-  const grid = slotGrid(rows, now, { doctorId, date: dayOf(startsAt), durationMin, ignoreId })
-  return [...grid.morning, ...grid.evening].find((x) => Date.parse(x.startsAt) === t) ?? null
+  const day = dayOf(startsAt)
+  for (const date of [day, addDays(day, -1)]) {
+    const grid = slotGrid(rows, now, { doctorId, date, durationMin, ignoreId, channel, clinicId }, ctx)
+    const hit = [...grid.morning, ...grid.evening].find((x) => Date.parse(x.startsAt) === t)
+    if (hit) return hit
+  }
+  return null
+}
+
+/** The branch a doctor's slots are read for: `branchId` when given, else the session branch if the doctor works there. */
+function slotBranch(s, doctor, branchId) {
+  const ids = scopeIds(s)
+  if (branchId && ids.includes(branchId)) return branchId
+  const works = (b) => !doctor || doctor.branchIds === 'all' || doctor.branchIds?.includes(b)
+  if (s.branch?.id && ids.includes(s.branch.id) && works(s.branch.id)) return s.branch.id
+  return ids.find(works) ?? s.branch?.id
 }
 
 /**
- * slotsFor(session, { doctorId, date, durationMin = 30, ignoreId }) → { date, closed, morning: [{ time, startsAt,
- * disabled, reason: 'booked'|'past'|null }], evening: […] }. Booked = an active booking or awaiting request of the
- * doctor overlaps (ignoreId = the booking being rescheduled). For many days use slotsForDays (one store read).
+ * slotsFor(session, { doctorId, date, durationMin = 30, ignoreId, channel = 'walkin', branchId }) → slotGrid result.
+ * Taken = an active booking or awaiting request of the doctor overlaps (ignoreId = the booking being rescheduled).
+ * For many days use slotsForDays (one store read).
  */
-export async function slotsFor(s, { doctorId, date, durationMin = 30, ignoreId = null }) {
-  await requireBookings(s)
-  const [bookings, requests] = await Promise.all([readCollection('bookings'), readCollection('requests')])
-  return slotGrid([...bookings, ...requests], nowOf(s), { doctorId, date, durationMin, ignoreId })
+export async function slotsFor(s, { doctorId, date, durationMin = 30, ignoreId = null, channel = 'walkin', branchId = null }) {
+  const days = await slotsForDays(s, { doctorId, dates: [date], durationMin, ignoreId, channel, branchId })
+  return days[date]
 }
 
 /**
- * slotsForDays(session, { doctorId, dates: ['YYYY-MM-DD'…] (≤ 120), durationMin = 30, ignoreId }) → { [date]: slotsFor
- * result }. Reads bookings + requests ONCE (review nit 3: the Reschedule dialog and New booking did ~70 reads).
+ * slotsForDays(session, { doctorId, dates: ['YYYY-MM-DD'…] (≤ 120), durationMin = 30, ignoreId, channel, branchId })
+ * → { [date]: slotsFor result }. Reads bookings + requests + the schedule ONCE (review nit 3).
  */
-export async function slotsForDays(s, { doctorId, dates = [], durationMin = 30, ignoreId = null }) {
+export async function slotsForDays(s, { doctorId, dates = [], durationMin = 30, ignoreId = null, channel = 'walkin', branchId = null }) {
   await requireBookings(s)
-  const [bookings, requests] = await Promise.all([readCollection('bookings'), readCollection('requests')])
+  const [bookings, requests, users, sets] = await Promise.all([readCollection('bookings'), readCollection('requests'), readCollection('users'), readScheduleSets()])
+  const doctor = users.find((u) => u.id === doctorId) ?? null
+  const ctx = ctxFor(sets, slotBranch(s, doctor, branchId))
   const rows = [...bookings, ...requests].filter((r) => r.doctorId === doctorId)
   const now = nowOf(s)
-  return Object.fromEntries(dates.slice(0, 120).map((date) => [date, slotGrid(rows, now, { doctorId, date, durationMin, ignoreId })]))
+  const clinicId = doctor?.clinicId ?? null
+  return Object.fromEntries(dates.slice(0, 120).map((date) => [date, slotGrid(rows, now, { doctorId, date, durationMin, ignoreId, channel, clinicId }, ctx)]))
 }
 
 /** The 7 days (Sunday first) of the week containing `date`. */

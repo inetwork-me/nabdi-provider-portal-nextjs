@@ -4,7 +4,7 @@ import { breakdown, sumBreakdowns, refundEffect } from '@/lib/domain/commission'
 import { settlementWeek, weekPaidOn, weekDays, settlementNet, weekday } from '@/lib/domain/settlement'
 import { replySecondsLeft, replyState, canMarkNoShow, paymentCodeExpired, reviewReplyHoursLeft } from '@/lib/domain/timers'
 import { allowedRange, priceChangeDecision, changePercent } from '@/lib/domain/pricing'
-import { access, can, flowRoles, hiddenModulesFor, roleModules, FLOWS } from '@/lib/domain/roles'
+import { access, can, canWrite, flowRoles, hiddenModulesFor, roleModules, FLOWS } from '@/lib/domain/roles'
 import { toHijri, DEMO_TODAY } from '@/lib/dates'
 
 describe('commission — brief §6b worked examples', () => {
@@ -134,6 +134,18 @@ describe('roles and module visibility', () => {
     expect(hiddenModulesFor({ branch: { modulesOff: ['bookings', 'services'] }, role: 'admin' })).toEqual(['services'])
     expect(hiddenModulesFor({ branch: {}, role: 'field' })).toEqual(['bookings', 'services', 'finance', 'reviews'])
     expect(roleModules('accountant').has('finance')).toBe(true)
+    // Wave 3 (permissions matrix): doctor views working days / rules and services; accountant views services;
+    // the receptionist has no Services flow, so the module stays hidden for them.
+    expect(access('doctor', 'working-days')).toBe('read')
+    expect(access('doctor', 'slot-rules')).toBe('read')
+    expect(access('doctor', 'edit-service')).toBe('read')
+    expect(access('accountant', 'edit-service')).toBe('read')
+    expect(canWrite('doctor', 'edit-service')).toBe(false)
+    expect(canWrite('coordinator', 'edit-service')).toBe(true)
+    expect(canWrite('doctor', 'leave-holidays')).toBe(true)
+    expect(hiddenModulesFor({ branch: {}, role: 'doctor' })).not.toContain('services')
+    expect(hiddenModulesFor({ branch: {}, role: 'accountant' })).not.toContain('services')
+    expect(hiddenModulesFor({ branch: {}, role: 'receptionist' })).toContain('services')
     expect(hiddenModulesFor({ branch: {}, role: null })).toEqual(['bookings', 'schedule', 'home-care', 'services', 'finance', 'reviews'])
   })
 })

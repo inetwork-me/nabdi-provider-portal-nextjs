@@ -1,0 +1,122 @@
+[
+  {
+    "id": "SL-8",
+    "at": "2026-12-13T10:12:00+03:00",
+    "serviceId": "svc-derm-consult",
+    "serviceName": {
+      "ar": "كشف جلدية",
+      "en": "Dermatology consultation"
+    },
+    "kind": "price",
+    "from": 24000,
+    "to": 25000,
+    "by": "u-sarah",
+    "result": "applied",
+    "requestId": null
+  },
+  {
+    "id": "SL-7",
+    "at": "2026-12-12T09:05:00+03:00",
+    "serviceId": "svc-dent-clean",
+    "serviceName": {
+      "ar": "تنظيف أسنان",
+      "en": "Teeth cleaning"
+    },
+    "kind": "price",
+    "from": 35000,
+    "to": 45000,
+    "by": "u-abdullah-h",
+    "result": "waiting",
+    "requestId": "SR-2"
+  },
+  {
+    "id": "SL-6",
+    "at": "2026-12-11T11:20:00+03:00",
+    "serviceId": "svc-hhc-iv",
+    "serviceName": {
+      "ar": "محلول وريدي بالبيت",
+      "en": "IV drip at home"
+    },
+    "kind": "new",
+    "from": null,
+    "to": 22000,
+    "by": "u-sarah",
+    "result": "waiting",
+    "requestId": "SR-1"
+  },
+  {
+    "id": "SL-5",
+    "at": "2026-12-10T14:40:00+03:00",
+    "serviceId": "svc-dent-fluoride",
+    "serviceName": {
+      "ar": "فلورايد للأطفال",
+      "en": "Fluoride for children"
+    },
+    "kind": "new",
+    "from": null,
+    "to": 12000,
+    "by": "u-abdullah-h",
+    "result": "declined",
+    "requestId": "SR-3"
+  },
+  {
+    "id": "SL-4",
+    "at": "2026-12-09T16:15:00+03:00",
+    "serviceId": "svc-pt-session",
+    "serviceName": {
+      "ar": "جلسة علاج طبيعي",
+      "en": "Physiotherapy session"
+    },
+    "kind": "hidden",
+    "from": null,
+    "to": null,
+    "by": "u-sarah",
+    "result": "hidden",
+    "requestId": null
+  },
+  {
+    "id": "SL-3",
+    "at": "2026-12-07T13:00:00+03:00",
+    "serviceId": "svc-hhc-nursing",
+    "serviceName": {
+      "ar": "زيارة تمريض منزلية",
+      "en": "Home nursing visit"
+    },
+    "kind": "duration",
+    "from": 45,
+    "to": 60,
+    "by": "u-sarah",
+    "result": "applied",
+    "requestId": null
+  },
+  {
+    "id": "SL-2",
+    "at": "2026-12-05T09:30:00+03:00",
+    "serviceId": "svc-rad-knee-mri",
+    "serviceName": {
+      "ar": "رنين مغناطيسي للركبة",
+      "en": "Knee MRI"
+    },
+    "kind": "price",
+    "from": 75000,
+    "to": 85000,
+    "by": "u-abdullah-h",
+    "result": "approved",
+    "requestId": null
+  },
+  {
+    "id": "SL-1",
+    "at": "2026-11-22T11:00:00+03:00",
+    "serviceId": "svc-derm-consult",
+    "serviceName": {
+      "ar": "كشف جلدية",
+      "en": "Dermatology consultation"
+    },
+    "kind": "duration",
+    "from": 20,
+    "to": 15,
+    "by": "u-sarah",
+    "result": "applied",
+    "requestId": null
+  }
+]

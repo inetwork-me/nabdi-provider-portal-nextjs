@@ -78,9 +78,9 @@ out('users', [
   // drawn (2023:2083)
   U('u-sarah', 'admin', 'سارة العتيبي', 'Sarah Al-Otaibi', 'سع', 'SA', 'sarah@taiba.sa', 'all', 'active', { title: t('مديرة النظام', 'System admin') }),
   U('u-noura', 'receptionist', 'نورة القحطاني', 'Noura Al-Qahtani', 'نق', 'NQ', 'noura.q@taiba.sa', ['aziziyah']),
-  U('u-khalid', 'doctor', 'د. خالد المطيري', 'Dr. Khalid Al-Mutairi', 'خم', 'KM', 'k.mutairi@taiba.sa', ['aziziyah', 'naseem'], 'active', { clinicId: 'cl-az-ortho', room: '4' }),
+  U('u-khalid', 'doctor', 'د. خالد المطيري', 'Dr. Khalid Al-Mutairi', 'خم', 'KM', 'k.mutairi@taiba.sa', ['aziziyah', 'naseem'], 'active', { clinicId: 'cl-az-ortho', room: '4', staffOrder: 4 }),
   U('u-faisal-h', 'coordinator', 'فيصل الحربي', 'Faisal Al-Harbi', 'فح', 'FH', 'f.harbi@taiba.sa', ['aziziyah']),
-  U('u-mona', 'field', 'منى القحطاني', 'Mona Al-Qahtani', 'مق', 'MQ', 'mona.q@taiba.sa', ['aziziyah'], 'active', { title: t('ممارسة ميدانية', 'Field practitioner') }),
+  U('u-mona', 'field', 'منى القحطاني', 'Mona Al-Qahtani', 'مق', 'MQ', 'mona.q@taiba.sa', ['aziziyah'], 'active', { title: t('ممارسة ميدانية', 'Field practitioner'), staffOrder: 5 }),
   U('u-abdulaziz', 'accountant', 'عبدالعزيز السبيعي', 'Abdulaziz Al-Subaie', 'عس', 'AS', 'a.subaie@taiba.sa', 'all'),
   U('u-hind', 'receptionist', 'هند الشمري', 'Hind Al-Shammari', 'هش', 'HS', 'hind.s@taiba.sa', ['naseem'], 'invited'),
   U('u-bandar', 'doctor', 'د. بندر الغامدي', 'Dr. Bandar Al-Ghamdi', 'بغ', 'BG', 'b.ghamdi@taiba.sa', ['sharaie'], 'paused'),
@@ -89,19 +89,22 @@ out('users', [
     ['u-turki', 'admin', 'تركي الراشد', 'Turki Al-Rashed', 'تر', 'TR', 't.rashed@taiba.sa', ['naseem'], { title: t('مدير فرع النسيم', 'Al Naseem branch manager') }],
     ['u-amal', 'admin', 'أمل الزهراني', 'Amal Al-Zahrani', 'أز', 'AZ', 'amal.z@taiba.sa', ['sharaie'], { title: t('مديرة فرع الشرائع', 'Al Sharaie branch manager') }],
     ['u-majed', 'doctor', 'د. ماجد العتيبي', 'Dr. Majed Al-Otaibi', 'مع', 'MO', 'm.otaibi@taiba.sa', ['aziziyah'], { clinicId: 'cl-az-int' }],
-    ['u-nouf', 'doctor', 'د. نوف الدوسري', 'Dr. Nouf Al-Dosari', 'ند', 'ND', 'n.dosari@taiba.sa', ['aziziyah'], { clinicId: 'cl-az-dent', room: '2' }],
-    ['u-rim', 'doctor', 'د. ريم الشهري', 'Dr. Reem Al-Shehri', 'رش', 'RS', 'r.shehri@taiba.sa', ['aziziyah'], { clinicId: 'cl-az-int', room: '1' }],
+    ['u-nouf', 'doctor', 'د. نوف الدوسري', 'Dr. Nouf Al-Dosari', 'ند', 'ND', 'n.dosari@taiba.sa', ['aziziyah'], { clinicId: 'cl-az-dent', room: '2', staffOrder: 3 }],
+    ['u-rim', 'doctor', 'د. ريم الشهري', 'Dr. Reem Al-Shehri', 'رش', 'RS', 'r.shehri@taiba.sa', ['aziziyah'], { clinicId: 'cl-az-int', room: '1', staffOrder: 1 }],
     ['u-faisal-o', 'doctor', 'د. فيصل العمري', 'Dr. Faisal Al-Omari', 'فع', 'FO', 'f.omari@taiba.sa', ['aziziyah'], { clinicId: 'cl-az-peds' }],
     ['u-haifa', 'doctor', 'د. هيفاء الدوسري', 'Dr. Haifa Al-Dossari', 'هد', 'HD', 'h.dossari@taiba.sa', ['aziziyah'], { clinicId: 'cl-az-obgyn' }],
-    ['u-fahad', 'doctor', 'د. فهد العنزي', 'Dr. Fahad Al-Anazi', 'فع', 'FA', 'f.anazi@taiba.sa', ['aziziyah'], { clinicId: 'cl-az-peds', room: '3' }],
-    ['u-yousef', 'receptionist', 'يوسف المالكي', 'Yousef Al-Malki', 'يم', 'YM', 'y.malki@taiba.sa', ['aziziyah'], {}],
+    ['u-fahad', 'doctor', 'د. فهد العنزي', 'Dr. Fahad Al-Anazi', 'فع', 'FA', 'f.anazi@taiba.sa', ['aziziyah'], { clinicId: 'cl-az-peds', room: '3', staffOrder: 2 }],
+    // Wave 3 D3: u-yousef → Abdullah Al-Harbi (Figma B staff grid «استقبال» + Services sender); total stays 24
+    ['u-abdullah-h', 'receptionist', 'عبدالله الحربي', 'Abdullah Al-Harbi', 'عح', 'AH', 'a.harbi@taiba.sa', ['aziziyah'], { staffOrder: 6 }],
     ['u-maha', 'receptionist', 'مها العتيبي', 'Maha Al-Otaibi', 'مع', 'MO', 'maha.o@taiba.sa', ['sharaie'], {}],
     ['u-abeer', 'coordinator', 'عبير المطلق', 'Abeer Al-Mutlaq', 'عم', 'AM', 'a.mutlaq@taiba.sa', ['aziziyah'], {}],
     ['u-nawaf', 'field', 'نواف الزهراني', 'Nawaf Al-Zahrani', 'نز', 'NZ', 'n.zahrani@taiba.sa', ['aziziyah'], {}],
     ['u-rima', 'field', 'ريما العنزي', 'Rima Al-Anazi', 'رع', 'RA', 'rima.a@taiba.sa', ['aziziyah'], {}],
-    ['u-ahmed', 'field', 'أحمد الشهراني', 'Ahmed Al-Shahrani', 'أش', 'AS', 'a.shahrani@taiba.sa', ['aziziyah'], {}],
+    // Wave 3: the 2nd dentist at Aziziyah (cl-az-dent claims 4 doctors; LV-1 needs a same-clinic cover for Dr. Nouf)
+    ['u-ahmed', 'doctor', 'د. أحمد الشهراني', 'Dr. Ahmed Al-Shahrani', 'أش', 'AS', 'a.shahrani@taiba.sa', ['aziziyah'], { clinicId: 'cl-az-dent', room: '5' }],
     ['u-lama', 'field', 'لمى الحارثي', 'Lama Al-Harthi', 'لح', 'LH', 'l.harthi@taiba.sa', ['aziziyah'], {}],
-    ['u-asma', 'accountant', 'أسماء الجهني', 'Asma Al-Juhani', 'أج', 'AJ', 'a.juhani@taiba.sa', 'all', {}],
+    // Wave 3 D3: u-asma (2nd accountant) → Dr. Sultan Al-Nufaie, dermatology (Figma B Service detail, Sat 4–10 PM)
+    ['u-sultan', 'doctor', 'د. سلطان النفيعي', 'Dr. Sultan Al-Nufaie', 'سن', 'SN', 's.nufaie@taiba.sa', ['aziziyah'], { clinicId: 'cl-az-derm' }],
   ].map(([id, role, ar, en, iar, ien, email, b, extra]) => U(id, role, ar, en, iar, ien, email, b, 'active', { ...extra, filled: true })),
 ])
 

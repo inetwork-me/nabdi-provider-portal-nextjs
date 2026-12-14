@@ -35,13 +35,13 @@ export function action(handler) {
     try {
       return await handler(request, ctx)
     } catch (e) {
-      console.error('[action]', e)
-      return fail(e?.code ?? 'server', e?.status ?? 500)
+      if (!(e instanceof ActionError)) console.error('[action]', e)
+      return fail(e?.code ?? 'server', e?.status ?? 500, e?.extra ?? {})
     }
   }
 }
 
-/** Throw inside an action to answer with a 4xx and a message key. */
+/** Throw inside an action to answer with a 4xx and a message key; `extra` fields ride along ({ ok: false, error, …extra }). */
 export class ActionError extends Error {
-  constructor(code, status = 400) { super(code); this.code = code; this.status = status }
+  constructor(code, status = 400, extra = {}) { super(code); this.code = code; this.status = status; this.extra = extra }
 }

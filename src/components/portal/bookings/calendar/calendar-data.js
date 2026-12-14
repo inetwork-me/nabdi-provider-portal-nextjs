@@ -3,7 +3,8 @@ import {
   breaksFor, bookingsFor, doctorsFor, monthCounts, nowOf, requestsFor, servicesFor, weekOf,
 } from '@/lib/server/bookings'
 import { ACTIVE_STATUSES, calendarStatus, dayOf, minuteOfDay } from '@/lib/domain/bookings'
-import { monthGrid, parseISO, toHijri } from '@/lib/dates'
+import { addDays, monthGrid, parseISO, toHijri } from '@/lib/dates'
+import { branchDays, readScheduleSets } from '@/lib/server/schedule'
 
 /**
  * Calendar tab data (map §2.3), read on the server through the Wave 2 helpers. Everything shown is counted from the
@@ -17,8 +18,24 @@ import { monthGrid, parseISO, toHijri } from '@/lib/dates'
  */
 export const VIEWS = ['day', 'week', 'month']
 const ISO_DAY = /^\d{4}-\d{2}-\d{2}$/
-const CLOSED_WEEKDAYS = [5]
-const isClosed = (iso) => CLOSED_WEEKDAYS.includes(parseISO(iso).getUTCDay())
+// Wave 3: closed days come from Schedule › Working days / holidays (branchDays), not a fixed Friday rule. A day is
+// closed when every branch in scope is closed (with «كل الفروع» one open branch keeps it open).
+async function closedDays(s, from, to) {
+  const sets = await readScheduleSets()
+  const ids = s.allBranches ? s.branches.map((b) => b.id) : [s.branch?.id].filter(Boolean)
+  const per = ids.map((branchId) => branchDays(sets, { branchId, from, to }))
+  const out = {}
+  for (let d = from; d <= to; d = addDays(d, 1)) out[d] = per.length > 0 && per.every((p) => !p[d]?.open)
+  return out
+}
+/** Weekdays closed in every branch's working days (Week / Month grids take `closedWeekdays`; Fri at the demo branches). */
+async function closedWeekdays(s) {
+  const sets = await readScheduleSets()
+  const ids = s.allBranches ? s.branches.map((b) => b.id) : [s.branch?.id].filter(Boolean)
+  const rows = ids.map((id) => sets.schedules.find((x) => x.branchId === id)).filter(Boolean)
+  if (!rows.length) return [5]
+  return [0, 1, 2, 3, 4, 5, 6].filter((wd) => rows.every((r) => !r.days.find((d) => d.weekday === wd)?.open))
+}
 const hhmm = (iso) => {
   const m = minuteOfDay(iso)
   return `${String(Math.floor(m / 60)).padStart(2, '0')}:${String(m % 60).padStart(2, '0')}`
@@ -73,11 +90,13 @@ export async function calendarData(s, sp = {}) {
     const blocks = Object.fromEntries(candidates.map((d) => [d.id, []]))
     for (const b of bookings) if (blocks[b.doctorId] && calendarStatus(b)) blocks[b.doctorId].push(bookingBlock(b))
     for (const r of requests) if (blocks[r.doctorId] && dayOf(r.startsAt) === date) blocks[r.doctorId].push(requestBlock(r))
-    for (const x of breaks) if (blocks[x.doctorId]) blocks[x.doctorId].push(breakBlock(x))
-    // The doctors working that day (anything on their column); none at all → every doctor of the group (empty grid).
+    // The doctors working that day (a booking or request on their column; Wave 3: schedule breaks alone don't count,
+    // or every doctor on shift would get a column); none at all → every doctor of the group (empty grid).
     const busy = candidates.filter((d) => blocks[d.id].length)
+    for (const x of breaks) if (blocks[x.doctorId]) blocks[x.doctorId].push(breakBlock(x))
     const cols = (busy.length ? busy : candidates).map((d) => ({ id: d.id, name: d.name, specialty: d.specialty }))
-    return { ...base, group, closed: isClosed(date), doctors: cols, blocks: Object.fromEntries(cols.map((d) => [d.id, blocks[d.id]])) }
+    const closed = (await closedDays(s, date, date))[date]
+    return { ...base, group, closed, doctors: cols, blocks: Object.fromEntries(cols.map((d) => [d.id, blocks[d.id]])) }
   }
 
   if (view === 'week') {
@@ -100,7 +119,7 @@ export async function calendarData(s, sp = {}) {
     for (const b of bookings) if (b.clinicId === group && calendarStatus(b)) blocks[dayOf(b.startsAt)]?.push(bookingBlock(b))
     for (const r of requests) if (r.clinicId === group) blocks[dayOf(r.startsAt)]?.push(requestBlock(r))
     for (const x of breaks) if (docIds.has(x.doctorId)) blocks[dayOf(x.startsAt)]?.push(breakBlock(x))
-    return { ...base, group, weekStart: from, blocks }
+    return { ...base, group, weekStart: from, blocks, closedDays: await closedDays(s, from, to), closedWeekdays: await closedWeekdays(s) }
   }
 
   // month: the Hijri month of `date`, with the outside days of its first and last weeks.
@@ -127,5 +146,5 @@ export async function calendarData(s, sp = {}) {
     for (const r of requests) if (r.clinicId === group) bump(dayOf(r.startsAt), 'awaiting')
   }
   const days = Object.fromEntries(Object.entries(counts).map(([d, c]) => [d, { count: c.bookings, awaiting: c.awaiting }]))
-  return { ...base, group, hijri: { year: h.year, month: h.month }, days }
+  return { ...base, group, hijri: { year: h.year, month: h.month }, days, closedDays: await closedDays(s, from, to), closedWeekdays: await closedWeekdays(s) }
 }

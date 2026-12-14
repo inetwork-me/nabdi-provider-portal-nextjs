@@ -20,5 +20,45 @@
   "error": {
     "title": "We couldn't load your services",
     "body": "A connection problem. Try again; if it keeps happening, contact support."
+  },
+  "errors": {
+    "reasonRequired": "The change is over 15%. Write a reason for Nabdi's review.",
+    "noChange": "Same price, nothing changed.",
+    "wrongStatus": "The service's status doesn't allow this.",
+    "notPending": "This request has already been answered.",
+    "devOnly": "Only available in development."
+  },
+  "status": {
+    "live": "Live",
+    "price-review": "Price change in review",
+    "pending": "Waiting for review",
+    "declined": "Declined"
+  },
+  "category": {
+    "consult": "Consultation",
+    "dental": "Dental",
+    "imaging": "Imaging",
+    "lab": "Lab",
+    "physio": "Physiotherapy",
+    "home-care": "Home care"
+  },
+  "visitType": {
+    "clinic": "At the clinic",
+    "home": "Home visit"
+  },
+  "logResult": {
+    "applied": "Applied at once",
+    "waiting": "Waiting for Nabdi",
+    "approved": "Approved by Nabdi",
+    "declined": "Declined by Nabdi",
+    "hidden": "Hidden",
+    "shown": "Shown again",
+    "withdrawn": "Withdrawn",
+    "deleted": "Deleted"
+  },
+  "requestType": {
+    "new": "New service",
+    "price": "Price change",
+    "declined": "Declined"
   }
 }

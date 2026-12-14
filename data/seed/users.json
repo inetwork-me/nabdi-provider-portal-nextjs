@@ -65,7 +65,8 @@
       "sidebarCollapsed": false
     },
     "clinicId": "cl-az-ortho",
-    "room": "4"
+    "room": "4",
+    "staffOrder": 4
   },
   {
     "id": "u-faisal-h",
@@ -111,7 +112,8 @@
     "title": {
       "ar": "ممارسة ميدانية",
       "en": "Field practitioner"
-    }
+    },
+    "staffOrder": 5
   },
   {
     "id": "u-abdulaziz",
@@ -271,6 +273,7 @@
     },
     "clinicId": "cl-az-dent",
     "room": "2",
+    "staffOrder": 3,
     "filled": true
   },
   {
@@ -295,6 +298,7 @@
     },
     "clinicId": "cl-az-int",
     "room": "1",
+    "staffOrder": 1,
     "filled": true
   },
   {
@@ -365,20 +369,21 @@
     },
     "clinicId": "cl-az-peds",
     "room": "3",
+    "staffOrder": 2,
     "filled": true
   },
   {
-    "id": "u-yousef",
+    "id": "u-abdullah-h",
     "role": "receptionist",
     "name": {
-      "ar": "يوسف المالكي",
-      "en": "Yousef Al-Malki"
+      "ar": "عبدالله الحربي",
+      "en": "Abdullah Al-Harbi"
     },
     "initials": {
-      "ar": "يم",
-      "en": "YM"
+      "ar": "عح",
+      "en": "AH"
     },
-    "email": "y.malki@taiba.sa",
+    "email": "a.harbi@taiba.sa",
     "branchIds": [
       "aziziyah"
     ],
@@ -387,6 +392,7 @@
     "prefs": {
       "sidebarCollapsed": false
     },
+    "staffOrder": 6,
     "filled": true
   },
   {
@@ -479,10 +485,10 @@
   },
   {
     "id": "u-ahmed",
-    "role": "field",
+    "role": "doctor",
     "name": {
-      "ar": "أحمد الشهراني",
-      "en": "Ahmed Al-Shahrani"
+      "ar": "د. أحمد الشهراني",
+      "en": "Dr. Ahmed Al-Shahrani"
     },
     "initials": {
       "ar": "أش",
@@ -497,6 +503,8 @@
     "prefs": {
       "sidebarCollapsed": false
     },
+    "clinicId": "cl-az-dent",
+    "room": "5",
     "filled": true
   },
   {
@@ -522,23 +530,26 @@
     "filled": true
   },
   {
-    "id": "u-asma",
-    "role": "accountant",
+    "id": "u-sultan",
+    "role": "doctor",
     "name": {
-      "ar": "أسماء الجهني",
-      "en": "Asma Al-Juhani"
+      "ar": "د. سلطان النفيعي",
+      "en": "Dr. Sultan Al-Nufaie"
     },
     "initials": {
-      "ar": "أج",
-      "en": "AJ"
+      "ar": "سن",
+      "en": "SN"
     },
-    "email": "a.juhani@taiba.sa",
-    "branchIds": "all",
+    "email": "s.nufaie@taiba.sa",
+    "branchIds": [
+      "aziziyah"
+    ],
     "status": "active",
     "twoStep": true,
     "prefs": {
       "sidebarCollapsed": false
     },
+    "clinicId": "cl-az-derm",
     "filled": true
   }
 ]

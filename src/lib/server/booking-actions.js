@@ -37,14 +37,16 @@ export function bookingRoute(flow, handler, { need = 'full' } = {}) {
   })
 }
 
-/** Throw unless `cond`. */
-export function check(cond, code = 'invalidBody', status) {
-  if (!cond) throw new ActionError(code, status ?? STATUS[code] ?? 400)
+/** Throw unless `cond`; `extra` fields ride along in the error body. */
+export function check(cond, code = 'invalidBody', status, extra) {
+  if (!cond) throw new ActionError(code, status ?? STATUS[code] ?? 400, extra)
 }
-const STATUS = {
+export const STATUS = {
   invalidBody: 400, forbidden: 403, notFound: 404, wrongStatus: 409, requestExpired: 409, slotTaken: 409, tooEarly: 409, notToday: 409,
   wrongCode: 422, slotPast: 422, closedDay: 422, outOfRange: 422, planEmpty: 422, amountMismatch: 422, noChannel: 422, codeExpired: 410,
   slotUnavailable: 422, tooManyAttempts: 429,
+  // Wave 3 (schedule + services actions)
+  conflict: 409, overlap: 409, coverBusy: 409, notPending: 409, noChange: 422, reasonRequired: 422, invalidTime: 422, devOnly: 403,
 }
 
 /** The row `id` of `collection`, in the session's branches; throws notFound (also for another branch's row). */

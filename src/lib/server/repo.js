@@ -10,7 +10,10 @@ import { readCollection } from './store'
 export const COLLECTIONS = [
   'org', 'settings', 'branches', 'users', 'clinics', 'permissions',
   // Wave 2: Bookings + Cases + Pay at clinic (scripts/seed/bookings.mjs)
-  'patients', 'requests', 'bookings', 'cases', 'payments', 'services', 'breaks',
+  'patients', 'requests', 'bookings', 'cases', 'payments', 'services',
+  // Wave 3: Schedule & availability (scripts/seed/schedule.mjs) + Services & prices (scripts/seed/bookings.mjs).
+  // breaks.json is gone (breaks come from the schedule). 'outbox' (mock sent messages) is never served.
+  'schedules', 'specialHours', 'shifts', 'bookingRules', 'leaves', 'holidays', 'serviceRequests', 'serviceLog',
 ]
 const ALLOWED = new Set(COLLECTIONS)
 

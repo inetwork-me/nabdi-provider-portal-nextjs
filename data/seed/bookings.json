@@ -6002,109 +6002,6 @@
     ]
   },
   {
-    "id": "NB-B-4657",
-    "branchId": "aziziyah",
-    "requestId": "NB-B-4657",
-    "patientId": "p-212054",
-    "doctorId": "u-faisal-o",
-    "clinicId": "cl-az-peds",
-    "serviceId": "svc-peds-visit",
-    "service": {
-      "ar": "كشف أطفال",
-      "en": "Paediatrics visit"
-    },
-    "durationMin": 30,
-    "startsAt": "2026-12-20T09:00:00+03:00",
-    "priceHalalas": 18000,
-    "channel": "nabdi",
-    "payment": "online",
-    "status": "confirmed",
-    "unscheduled": false,
-    "checkInCode": "785458",
-    "checkedInAt": null,
-    "sessionStartedAt": null,
-    "finishedAt": null,
-    "room": null,
-    "noShowAt": null,
-    "disputeUntil": null,
-    "cancelledAt": null,
-    "rescheduledFrom": null,
-    "note": {
-      "patient": null,
-      "doctor": null
-    },
-    "caseId": null,
-    "createdAt": "2026-12-19T15:00:00+03:00",
-    "requestedAt": "2026-12-19T15:00:00+03:00",
-    "activity": [
-      {
-        "at": "2026-12-19T15:00:00+03:00",
-        "type": "requested",
-        "by": null
-      },
-      {
-        "at": "2026-12-19T15:06:00+03:00",
-        "type": "accepted",
-        "by": "u-noura"
-      },
-      {
-        "at": "2026-12-19T15:06:00+03:00",
-        "type": "confirmation-sent",
-        "by": null,
-        "channels": [
-          "sms",
-          "whatsapp",
-          "app"
-        ]
-      }
-    ],
-    "filled": true
-  },
-  {
-    "id": "NB-B-4656",
-    "branchId": "aziziyah",
-    "requestId": null,
-    "patientId": "p-212044",
-    "doctorId": "u-haifa",
-    "clinicId": "cl-az-obgyn",
-    "serviceId": "svc-obgyn-preg",
-    "service": {
-      "ar": "متابعة حمل",
-      "en": "Pregnancy follow-up"
-    },
-    "durationMin": 30,
-    "startsAt": "2026-12-20T09:00:00+03:00",
-    "priceHalalas": 20000,
-    "channel": "online",
-    "payment": "online",
-    "status": "confirmed",
-    "unscheduled": false,
-    "checkInCode": "343275",
-    "checkedInAt": null,
-    "sessionStartedAt": null,
-    "finishedAt": null,
-    "room": null,
-    "noShowAt": null,
-    "disputeUntil": null,
-    "cancelledAt": null,
-    "rescheduledFrom": null,
-    "note": {
-      "patient": null,
-      "doctor": null
-    },
-    "caseId": null,
-    "createdAt": "2026-12-17T11:01:00+03:00",
-    "requestedAt": null,
-    "activity": [
-      {
-        "at": "2026-12-17T11:01:00+03:00",
-        "type": "created",
-        "by": null
-      }
-    ],
-    "filled": true
-  },
-  {
     "id": "NB-B-4655",
     "branchId": "aziziyah",
     "requestId": "NB-B-4655",
@@ -6164,25 +6061,25 @@
     "filled": true
   },
   {
-    "id": "NB-B-4660",
+    "id": "NB-B-4657",
     "branchId": "aziziyah",
-    "requestId": null,
-    "patientId": "p-212057",
-    "doctorId": "u-faisal-o",
-    "clinicId": "cl-az-peds",
-    "serviceId": "svc-peds-vacc",
+    "requestId": "NB-B-4657",
+    "patientId": "p-212059",
+    "doctorId": "u-nouf",
+    "clinicId": "cl-az-dent",
+    "serviceId": "svc-dent-clean",
     "service": {
-      "ar": "تطعيم أطفال",
-      "en": "Child vaccination"
+      "ar": "تنظيف أسنان",
+      "en": "Teeth cleaning"
     },
-    "durationMin": 30,
-    "startsAt": "2026-12-20T09:30:00+03:00",
-    "priceHalalas": 12000,
-    "channel": "walkin",
-    "payment": "clinic",
+    "durationMin": 45,
+    "startsAt": "2026-12-20T09:00:00+03:00",
+    "priceHalalas": 25000,
+    "channel": "nabdi",
+    "payment": "online",
     "status": "confirmed",
     "unscheduled": false,
-    "checkInCode": "551572",
+    "checkInCode": "785458",
     "checkedInAt": null,
     "sessionStartedAt": null,
     "finishedAt": null,
@@ -6196,13 +6093,28 @@
       "doctor": null
     },
     "caseId": null,
-    "createdAt": "2026-12-19T11:38:00+03:00",
-    "requestedAt": null,
+    "createdAt": "2026-12-19T15:00:00+03:00",
+    "requestedAt": "2026-12-19T15:00:00+03:00",
     "activity": [
       {
-        "at": "2026-12-19T11:38:00+03:00",
-        "type": "created",
+        "at": "2026-12-19T15:00:00+03:00",
+        "type": "requested",
+        "by": null
+      },
+      {
+        "at": "2026-12-19T15:06:00+03:00",
+        "type": "accepted",
         "by": "u-noura"
+      },
+      {
+        "at": "2026-12-19T15:06:00+03:00",
+        "type": "confirmation-sent",
+        "by": null,
+        "channels": [
+          "sms",
+          "whatsapp",
+          "app"
+        ]
       }
     ],
     "filled": true
@@ -6635,6 +6547,50 @@
     "filled": true
   },
   {
+    "id": "NB-B-4656",
+    "branchId": "aziziyah",
+    "requestId": null,
+    "patientId": "p-212060",
+    "doctorId": "u-nouf",
+    "clinicId": "cl-az-dent",
+    "serviceId": "svc-dent-check",
+    "service": {
+      "ar": "كشف أسنان",
+      "en": "Dental check-up"
+    },
+    "durationMin": 45,
+    "startsAt": "2026-12-20T10:30:00+03:00",
+    "priceHalalas": 15000,
+    "channel": "online",
+    "payment": "online",
+    "status": "confirmed",
+    "unscheduled": false,
+    "checkInCode": "343275",
+    "checkedInAt": null,
+    "sessionStartedAt": null,
+    "finishedAt": null,
+    "room": null,
+    "noShowAt": null,
+    "disputeUntil": null,
+    "cancelledAt": null,
+    "rescheduledFrom": null,
+    "note": {
+      "patient": null,
+      "doctor": null
+    },
+    "caseId": null,
+    "createdAt": "2026-12-17T11:01:00+03:00",
+    "requestedAt": null,
+    "activity": [
+      {
+        "at": "2026-12-17T11:01:00+03:00",
+        "type": "created",
+        "by": null
+      }
+    ],
+    "filled": true
+  },
+  {
     "id": "NB-B-4669",
     "branchId": "aziziyah",
     "requestId": "NB-B-4669",
@@ -6856,84 +6812,25 @@
     "filled": true
   },
   {
-    "id": "NB-B-4673",
-    "branchId": "aziziyah",
-    "requestId": "NB-B-4673",
-    "patientId": "p-212054",
-    "doctorId": "u-faisal-o",
-    "clinicId": "cl-az-peds",
-    "serviceId": "svc-peds-visit",
-    "service": {
-      "ar": "كشف أطفال",
-      "en": "Paediatrics visit"
-    },
-    "durationMin": 30,
-    "startsAt": "2026-12-21T09:00:00+03:00",
-    "priceHalalas": 18000,
-    "channel": "nabdi",
-    "payment": "online",
-    "status": "confirmed",
-    "unscheduled": false,
-    "checkInCode": "984997",
-    "checkedInAt": null,
-    "sessionStartedAt": null,
-    "finishedAt": null,
-    "room": null,
-    "noShowAt": null,
-    "disputeUntil": null,
-    "cancelledAt": null,
-    "rescheduledFrom": null,
-    "note": {
-      "patient": null,
-      "doctor": null
-    },
-    "caseId": null,
-    "createdAt": "2026-12-20T11:55:00+03:00",
-    "requestedAt": "2026-12-20T11:55:00+03:00",
-    "activity": [
-      {
-        "at": "2026-12-20T11:55:00+03:00",
-        "type": "requested",
-        "by": null
-      },
-      {
-        "at": "2026-12-20T12:01:00+03:00",
-        "type": "accepted",
-        "by": "u-noura"
-      },
-      {
-        "at": "2026-12-20T12:01:00+03:00",
-        "type": "confirmation-sent",
-        "by": null,
-        "channels": [
-          "sms",
-          "whatsapp",
-          "app"
-        ]
-      }
-    ],
-    "filled": true
-  },
-  {
-    "id": "NB-B-4672",
+    "id": "NB-B-4660",
     "branchId": "aziziyah",
     "requestId": null,
-    "patientId": "p-212036",
-    "doctorId": "u-haifa",
-    "clinicId": "cl-az-obgyn",
-    "serviceId": "svc-obgyn-preg",
+    "patientId": "p-212038",
+    "doctorId": "u-nouf",
+    "clinicId": "cl-az-dent",
+    "serviceId": "svc-dent-filling",
     "service": {
-      "ar": "متابعة حمل",
-      "en": "Pregnancy follow-up"
+      "ar": "حشو أسنان",
+      "en": "Dental filling"
     },
-    "durationMin": 30,
-    "startsAt": "2026-12-21T09:00:00+03:00",
-    "priceHalalas": 20000,
+    "durationMin": 45,
+    "startsAt": "2026-12-20T11:30:00+03:00",
+    "priceHalalas": 40000,
     "channel": "walkin",
     "payment": "clinic",
     "status": "confirmed",
     "unscheduled": false,
-    "checkInCode": "581034",
+    "checkInCode": "551572",
     "checkedInAt": null,
     "sessionStartedAt": null,
     "finishedAt": null,
@@ -6947,11 +6844,11 @@
       "doctor": null
     },
     "caseId": null,
-    "createdAt": "2026-12-18T18:00:00+03:00",
+    "createdAt": "2026-12-19T11:38:00+03:00",
     "requestedAt": null,
     "activity": [
       {
-        "at": "2026-12-18T18:00:00+03:00",
+        "at": "2026-12-19T11:38:00+03:00",
         "type": "created",
         "by": "u-noura"
       }
@@ -7533,25 +7430,25 @@
     "filled": true
   },
   {
-    "id": "NB-B-4686",
+    "id": "NB-B-4673",
     "branchId": "aziziyah",
-    "requestId": "NB-B-4686",
-    "patientId": "p-212051",
-    "doctorId": "u-faisal-o",
-    "clinicId": "cl-az-peds",
-    "serviceId": "svc-peds-visit",
+    "requestId": "NB-B-4673",
+    "patientId": "p-212040",
+    "doctorId": "u-nouf",
+    "clinicId": "cl-az-dent",
+    "serviceId": "svc-dent-check",
     "service": {
-      "ar": "كشف أطفال",
-      "en": "Paediatrics visit"
+      "ar": "كشف أسنان",
+      "en": "Dental check-up"
     },
-    "durationMin": 30,
-    "startsAt": "2026-12-22T09:00:00+03:00",
-    "priceHalalas": 18000,
+    "durationMin": 45,
+    "startsAt": "2026-12-21T15:00:00+03:00",
+    "priceHalalas": 15000,
     "channel": "nabdi",
     "payment": "online",
     "status": "confirmed",
     "unscheduled": false,
-    "checkInCode": "669950",
+    "checkInCode": "984997",
     "checkedInAt": null,
     "sessionStartedAt": null,
     "finishedAt": null,
@@ -7565,21 +7462,21 @@
       "doctor": null
     },
     "caseId": null,
-    "createdAt": "2026-12-19T11:16:00+03:00",
-    "requestedAt": "2026-12-19T11:16:00+03:00",
+    "createdAt": "2026-12-20T11:55:00+03:00",
+    "requestedAt": "2026-12-20T11:55:00+03:00",
     "activity": [
       {
-        "at": "2026-12-19T11:16:00+03:00",
+        "at": "2026-12-20T11:55:00+03:00",
         "type": "requested",
         "by": null
       },
       {
-        "at": "2026-12-19T11:22:00+03:00",
+        "at": "2026-12-20T12:01:00+03:00",
         "type": "accepted",
         "by": "u-noura"
       },
       {
-        "at": "2026-12-19T11:22:00+03:00",
+        "at": "2026-12-20T12:01:00+03:00",
         "type": "confirmation-sent",
         "by": null,
         "channels": [
@@ -7587,6 +7484,50 @@
           "whatsapp",
           "app"
         ]
+      }
+    ],
+    "filled": true
+  },
+  {
+    "id": "NB-B-4672",
+    "branchId": "aziziyah",
+    "requestId": null,
+    "patientId": "p-212061",
+    "doctorId": "u-nouf",
+    "clinicId": "cl-az-dent",
+    "serviceId": "svc-dent-clean",
+    "service": {
+      "ar": "تنظيف أسنان",
+      "en": "Teeth cleaning"
+    },
+    "durationMin": 45,
+    "startsAt": "2026-12-21T16:00:00+03:00",
+    "priceHalalas": 25000,
+    "channel": "walkin",
+    "payment": "clinic",
+    "status": "confirmed",
+    "unscheduled": false,
+    "checkInCode": "581034",
+    "checkedInAt": null,
+    "sessionStartedAt": null,
+    "finishedAt": null,
+    "room": null,
+    "noShowAt": null,
+    "disputeUntil": null,
+    "cancelledAt": null,
+    "rescheduledFrom": null,
+    "note": {
+      "patient": null,
+      "doctor": null
+    },
+    "caseId": null,
+    "createdAt": "2026-12-18T18:00:00+03:00",
+    "requestedAt": null,
+    "activity": [
+      {
+        "at": "2026-12-18T18:00:00+03:00",
+        "type": "created",
+        "by": "u-noura"
       }
     ],
     "filled": true
@@ -7845,6 +7786,65 @@
       },
       {
         "at": "2026-12-19T14:21:00+03:00",
+        "type": "confirmation-sent",
+        "by": null,
+        "channels": [
+          "sms",
+          "whatsapp",
+          "app"
+        ]
+      }
+    ],
+    "filled": true
+  },
+  {
+    "id": "NB-B-4686",
+    "branchId": "aziziyah",
+    "requestId": "NB-B-4686",
+    "patientId": "p-212042",
+    "doctorId": "u-nouf",
+    "clinicId": "cl-az-dent",
+    "serviceId": "svc-dent-filling",
+    "service": {
+      "ar": "حشو أسنان",
+      "en": "Dental filling"
+    },
+    "durationMin": 45,
+    "startsAt": "2026-12-22T09:30:00+03:00",
+    "priceHalalas": 40000,
+    "channel": "nabdi",
+    "payment": "online",
+    "status": "confirmed",
+    "unscheduled": false,
+    "checkInCode": "669950",
+    "checkedInAt": null,
+    "sessionStartedAt": null,
+    "finishedAt": null,
+    "room": null,
+    "noShowAt": null,
+    "disputeUntil": null,
+    "cancelledAt": null,
+    "rescheduledFrom": null,
+    "note": {
+      "patient": null,
+      "doctor": null
+    },
+    "caseId": null,
+    "createdAt": "2026-12-19T11:16:00+03:00",
+    "requestedAt": "2026-12-19T11:16:00+03:00",
+    "activity": [
+      {
+        "at": "2026-12-19T11:16:00+03:00",
+        "type": "requested",
+        "by": null
+      },
+      {
+        "at": "2026-12-19T11:22:00+03:00",
+        "type": "accepted",
+        "by": "u-noura"
+      },
+      {
+        "at": "2026-12-19T11:22:00+03:00",
         "type": "confirmation-sent",
         "by": null,
         "channels": [
@@ -9795,6 +9795,19 @@
         "at": "2026-12-24T12:40:00+03:00",
         "type": "created",
         "by": null
+      },
+      {
+        "at": "2026-12-09T12:30:00+03:00",
+        "type": "moved",
+        "by": "u-sarah",
+        "from": "u-rim",
+        "to": "u-majed",
+        "leaveId": "LV-3",
+        "channels": [
+          "sms",
+          "whatsapp",
+          "app"
+        ]
       }
     ],
     "filled": true
@@ -9957,6 +9970,19 @@
           "whatsapp",
           "app"
         ]
+      },
+      {
+        "at": "2026-12-09T12:30:00+03:00",
+        "type": "moved",
+        "by": "u-sarah",
+        "from": "u-rim",
+        "to": "u-majed",
+        "leaveId": "LV-3",
+        "channels": [
+          "sms",
+          "whatsapp",
+          "app"
+        ]
       }
     ],
     "filled": true
@@ -10099,6 +10125,19 @@
         "at": "2026-12-26T13:47:00+03:00",
         "type": "confirmation-sent",
         "by": null,
+        "channels": [
+          "sms",
+          "whatsapp",
+          "app"
+        ]
+      },
+      {
+        "at": "2026-12-09T12:30:00+03:00",
+        "type": "moved",
+        "by": "u-sarah",
+        "from": "u-rim",
+        "to": "u-majed",
+        "leaveId": "LV-3",
         "channels": [
           "sms",
           "whatsapp",
@@ -10281,6 +10320,19 @@
           "whatsapp",
           "app"
         ]
+      },
+      {
+        "at": "2026-12-09T12:30:00+03:00",
+        "type": "moved",
+        "by": "u-sarah",
+        "from": "u-rim",
+        "to": "u-majed",
+        "leaveId": "LV-3",
+        "channels": [
+          "sms",
+          "whatsapp",
+          "app"
+        ]
       }
     ],
     "filled": true
@@ -10428,6 +10480,19 @@
         "at": "2026-12-25T13:33:00+03:00",
         "type": "created",
         "by": null
+      },
+      {
+        "at": "2026-12-09T12:30:00+03:00",
+        "type": "moved",
+        "by": "u-sarah",
+        "from": "u-rim",
+        "to": "u-majed",
+        "leaveId": "LV-3",
+        "channels": [
+          "sms",
+          "whatsapp",
+          "app"
+        ]
       }
     ],
     "filled": true
@@ -10482,6 +10547,19 @@
         "at": "2026-12-27T18:00:00+03:00",
         "type": "confirmation-sent",
         "by": null,
+        "channels": [
+          "sms",
+          "whatsapp",
+          "app"
+        ]
+      },
+      {
+        "at": "2026-12-09T12:30:00+03:00",
+        "type": "moved",
+        "by": "u-sarah",
+        "from": "u-rim",
+        "to": "u-majed",
+        "leaveId": "LV-3",
         "channels": [
           "sms",
           "whatsapp",
@@ -10649,6 +10727,19 @@
         "at": "2026-12-28T17:27:00+03:00",
         "type": "created",
         "by": null
+      },
+      {
+        "at": "2026-12-09T12:30:00+03:00",
+        "type": "moved",
+        "by": "u-sarah",
+        "from": "u-rim",
+        "to": "u-majed",
+        "leaveId": "LV-3",
+        "channels": [
+          "sms",
+          "whatsapp",
+          "app"
+        ]
       }
     ],
     "filled": true
@@ -10737,6 +10828,19 @@
         "at": "2026-12-28T17:30:00+03:00",
         "type": "created",
         "by": null
+      },
+      {
+        "at": "2026-12-09T12:30:00+03:00",
+        "type": "moved",
+        "by": "u-sarah",
+        "from": "u-rim",
+        "to": "u-majed",
+        "leaveId": "LV-3",
+        "channels": [
+          "sms",
+          "whatsapp",
+          "app"
+        ]
       }
     ],
     "filled": true
@@ -10909,6 +11013,19 @@
         "at": "2026-12-27T11:53:00+03:00",
         "type": "confirmation-sent",
         "by": null,
+        "channels": [
+          "sms",
+          "whatsapp",
+          "app"
+        ]
+      },
+      {
+        "at": "2026-12-09T12:30:00+03:00",
+        "type": "moved",
+        "by": "u-sarah",
+        "from": "u-rim",
+        "to": "u-majed",
+        "leaveId": "LV-3",
         "channels": [
           "sms",
           "whatsapp",

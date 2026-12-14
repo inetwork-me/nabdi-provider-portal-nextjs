@@ -17,7 +17,23 @@
       "en": "Internal medicine"
     },
     "sub": null,
-    "approved": true
+    "approved": true,
+    "branchIds": [
+      "aziziyah"
+    ],
+    "category": "consult",
+    "nabdiSpecialty": {
+      "ar": "الباطنة",
+      "en": "Internal Medicine"
+    },
+    "visitType": "clinic",
+    "description": null,
+    "status": "live",
+    "visible": true,
+    "pendingRequestId": null,
+    "createdAt": "2026-09-01T09:00:00+03:00",
+    "updatedAt": "2026-09-01T09:00:00+03:00",
+    "deletedAt": null
   },
   {
     "id": "svc-int-follow",
@@ -38,7 +54,23 @@
     },
     "sub": null,
     "approved": true,
-    "filled": true
+    "filled": true,
+    "branchIds": [
+      "aziziyah"
+    ],
+    "category": "consult",
+    "nabdiSpecialty": {
+      "ar": "الباطنة",
+      "en": "Internal Medicine"
+    },
+    "visitType": "clinic",
+    "description": null,
+    "status": "live",
+    "visible": true,
+    "pendingRequestId": null,
+    "createdAt": "2026-09-01T09:00:00+03:00",
+    "updatedAt": "2026-09-01T09:00:00+03:00",
+    "deletedAt": null
   },
   {
     "id": "svc-ortho-visit",
@@ -58,7 +90,23 @@
       "en": "Orthopaedics"
     },
     "sub": null,
-    "approved": true
+    "approved": true,
+    "branchIds": [
+      "aziziyah"
+    ],
+    "category": "consult",
+    "nabdiSpecialty": {
+      "ar": "جراحة العظام",
+      "en": "Orthopedics"
+    },
+    "visitType": "clinic",
+    "description": null,
+    "status": "live",
+    "visible": true,
+    "pendingRequestId": null,
+    "createdAt": "2026-09-01T09:00:00+03:00",
+    "updatedAt": "2026-09-01T09:00:00+03:00",
+    "deletedAt": null
   },
   {
     "id": "svc-ortho-follow",
@@ -81,7 +129,23 @@
       "ar": "د. خالد المطيري · 20 دقيقة",
       "en": "Dr. Khalid Al-Mutairi · 20 min"
     },
-    "approved": true
+    "approved": true,
+    "branchIds": [
+      "aziziyah"
+    ],
+    "category": "consult",
+    "nabdiSpecialty": {
+      "ar": "جراحة العظام",
+      "en": "Orthopedics"
+    },
+    "visitType": "clinic",
+    "description": null,
+    "status": "live",
+    "visible": true,
+    "pendingRequestId": null,
+    "createdAt": "2026-09-01T09:00:00+03:00",
+    "updatedAt": "2026-09-01T09:00:00+03:00",
+    "deletedAt": null
   },
   {
     "id": "svc-peds-visit",
@@ -89,19 +153,36 @@
     "clinicId": "cl-az-peds",
     "name": {
       "ar": "كشف أطفال",
-      "en": "Paediatrics visit"
+      "en": "Pediatrics consultation"
     },
-    "durationMin": 30,
-    "priceHalalas": 18000,
-    "minHalalas": 16000,
-    "maxHalalas": 20000,
+    "durationMin": 20,
+    "priceHalalas": 20000,
+    "minHalalas": 17778,
+    "maxHalalas": 22222,
     "kind": "session",
     "group": {
       "ar": "الأطفال",
       "en": "Paediatrics"
     },
     "sub": null,
-    "approved": true
+    "approved": true,
+    "branchIds": [
+      "aziziyah"
+    ],
+    "category": "consult",
+    "nabdiSpecialty": {
+      "ar": "طب الأطفال",
+      "en": "Pediatrics"
+    },
+    "visitType": "clinic",
+    "description": null,
+    "status": "live",
+    "visible": true,
+    "pendingRequestId": null,
+    "createdAt": "2026-09-01T09:00:00+03:00",
+    "updatedAt": "2026-12-05T09:00:00+03:00",
+    "deletedAt": null,
+    "order": 2
   },
   {
     "id": "svc-peds-vacc",
@@ -122,7 +203,23 @@
     },
     "sub": null,
     "approved": true,
-    "filled": true
+    "filled": true,
+    "branchIds": [
+      "aziziyah"
+    ],
+    "category": "consult",
+    "nabdiSpecialty": {
+      "ar": "طب الأطفال",
+      "en": "Pediatrics"
+    },
+    "visitType": "clinic",
+    "description": null,
+    "status": "live",
+    "visible": true,
+    "pendingRequestId": null,
+    "createdAt": "2026-09-01T09:00:00+03:00",
+    "updatedAt": "2026-09-01T09:00:00+03:00",
+    "deletedAt": null
   },
   {
     "id": "svc-dent-check",
@@ -143,7 +240,23 @@
     },
     "sub": null,
     "approved": true,
-    "filled": true
+    "filled": true,
+    "branchIds": [
+      "aziziyah"
+    ],
+    "category": "dental",
+    "nabdiSpecialty": {
+      "ar": "طب الأسنان",
+      "en": "Dentistry"
+    },
+    "visitType": "clinic",
+    "description": null,
+    "status": "live",
+    "visible": true,
+    "pendingRequestId": null,
+    "createdAt": "2026-09-01T09:00:00+03:00",
+    "updatedAt": "2026-09-01T09:00:00+03:00",
+    "deletedAt": null
   },
   {
     "id": "svc-dent-clean",
@@ -153,17 +266,34 @@
       "ar": "تنظيف أسنان",
       "en": "Teeth cleaning"
     },
-    "durationMin": 45,
-    "priceHalalas": 25000,
-    "minHalalas": 22000,
-    "maxHalalas": 28000,
+    "durationMin": 40,
+    "priceHalalas": 35000,
+    "minHalalas": 30800,
+    "maxHalalas": 39200,
     "kind": "session",
     "group": {
       "ar": "الأسنان",
       "en": "Dental"
     },
     "sub": null,
-    "approved": true
+    "approved": true,
+    "branchIds": [
+      "aziziyah"
+    ],
+    "category": "dental",
+    "nabdiSpecialty": {
+      "ar": "طب الأسنان",
+      "en": "Dentistry"
+    },
+    "visitType": "clinic",
+    "description": null,
+    "status": "price-review",
+    "visible": true,
+    "pendingRequestId": "SR-2",
+    "createdAt": "2026-09-01T09:00:00+03:00",
+    "updatedAt": "2026-12-12T09:05:00+03:00",
+    "deletedAt": null,
+    "order": 3
   },
   {
     "id": "svc-dent-filling",
@@ -183,7 +313,23 @@
       "en": "Dental"
     },
     "sub": null,
-    "approved": true
+    "approved": true,
+    "branchIds": [
+      "aziziyah"
+    ],
+    "category": "dental",
+    "nabdiSpecialty": {
+      "ar": "طب الأسنان",
+      "en": "Dentistry"
+    },
+    "visitType": "clinic",
+    "description": null,
+    "status": "live",
+    "visible": true,
+    "pendingRequestId": null,
+    "createdAt": "2026-09-01T09:00:00+03:00",
+    "updatedAt": "2026-09-01T09:00:00+03:00",
+    "deletedAt": null
   },
   {
     "id": "svc-dent-ortho",
@@ -204,7 +350,23 @@
     },
     "sub": null,
     "approved": true,
-    "filled": true
+    "filled": true,
+    "branchIds": [
+      "aziziyah"
+    ],
+    "category": "dental",
+    "nabdiSpecialty": {
+      "ar": "طب الأسنان",
+      "en": "Dentistry"
+    },
+    "visitType": "clinic",
+    "description": null,
+    "status": "live",
+    "visible": true,
+    "pendingRequestId": null,
+    "createdAt": "2026-09-01T09:00:00+03:00",
+    "updatedAt": "2026-09-01T09:00:00+03:00",
+    "deletedAt": null
   },
   {
     "id": "svc-obgyn-visit",
@@ -225,7 +387,23 @@
     },
     "sub": null,
     "approved": true,
-    "filled": true
+    "filled": true,
+    "branchIds": [
+      "aziziyah"
+    ],
+    "category": "consult",
+    "nabdiSpecialty": {
+      "ar": "النساء والولادة",
+      "en": "Obstetrics & Gynecology"
+    },
+    "visitType": "clinic",
+    "description": null,
+    "status": "live",
+    "visible": true,
+    "pendingRequestId": null,
+    "createdAt": "2026-09-01T09:00:00+03:00",
+    "updatedAt": "2026-09-01T09:00:00+03:00",
+    "deletedAt": null
   },
   {
     "id": "svc-obgyn-preg",
@@ -246,7 +424,23 @@
     },
     "sub": null,
     "approved": true,
-    "filled": true
+    "filled": true,
+    "branchIds": [
+      "aziziyah"
+    ],
+    "category": "consult",
+    "nabdiSpecialty": {
+      "ar": "النساء والولادة",
+      "en": "Obstetrics & Gynecology"
+    },
+    "visitType": "clinic",
+    "description": null,
+    "status": "live",
+    "visible": true,
+    "pendingRequestId": null,
+    "createdAt": "2026-09-01T09:00:00+03:00",
+    "updatedAt": "2026-09-01T09:00:00+03:00",
+    "deletedAt": null
   },
   {
     "id": "svc-pt-knee",
@@ -269,7 +463,23 @@
       "ar": "علاج طبيعي · 45 دقيقة",
       "en": "Physiotherapy · 45 min"
     },
-    "approved": true
+    "approved": true,
+    "branchIds": [
+      "aziziyah"
+    ],
+    "category": "physio",
+    "nabdiSpecialty": {
+      "ar": "العلاج الطبيعي",
+      "en": "Physiotherapy"
+    },
+    "visitType": "clinic",
+    "description": null,
+    "status": "live",
+    "visible": true,
+    "pendingRequestId": null,
+    "createdAt": "2026-09-01T09:00:00+03:00",
+    "updatedAt": "2026-09-01T09:00:00+03:00",
+    "deletedAt": null
   },
   {
     "id": "svc-pt-back",
@@ -292,7 +502,23 @@
       "ar": "علاج طبيعي · 45 دقيقة",
       "en": "Physiotherapy · 45 min"
     },
-    "approved": true
+    "approved": true,
+    "branchIds": [
+      "aziziyah"
+    ],
+    "category": "physio",
+    "nabdiSpecialty": {
+      "ar": "العلاج الطبيعي",
+      "en": "Physiotherapy"
+    },
+    "visitType": "clinic",
+    "description": null,
+    "status": "live",
+    "visible": true,
+    "pendingRequestId": null,
+    "createdAt": "2026-09-01T09:00:00+03:00",
+    "updatedAt": "2026-09-01T09:00:00+03:00",
+    "deletedAt": null
   },
   {
     "id": "svc-pt-rehab",
@@ -315,7 +541,23 @@
       "ar": "علاج طبيعي · 60 دقيقة",
       "en": "Physiotherapy · 60 min"
     },
-    "approved": true
+    "approved": true,
+    "branchIds": [
+      "aziziyah"
+    ],
+    "category": "physio",
+    "nabdiSpecialty": {
+      "ar": "العلاج الطبيعي",
+      "en": "Physiotherapy"
+    },
+    "visitType": "clinic",
+    "description": null,
+    "status": "live",
+    "visible": true,
+    "pendingRequestId": null,
+    "createdAt": "2026-09-01T09:00:00+03:00",
+    "updatedAt": "2026-09-01T09:00:00+03:00",
+    "deletedAt": null
   },
   {
     "id": "svc-rad-knee-mri",
@@ -325,7 +567,7 @@
       "ar": "رنين مغناطيسي للركبة",
       "en": "Knee MRI"
     },
-    "durationMin": 30,
+    "durationMin": 45,
     "priceHalalas": 85000,
     "minHalalas": 80000,
     "maxHalalas": 90000,
@@ -338,6 +580,628 @@
       "ar": "أشعة · مرة وحدة",
       "en": "Imaging · once"
     },
+    "approved": true,
+    "branchIds": [
+      "aziziyah"
+    ],
+    "category": "imaging",
+    "nabdiSpecialty": {
+      "ar": "الأشعة",
+      "en": "Radiology"
+    },
+    "visitType": "clinic",
+    "description": null,
+    "status": "live",
+    "visible": true,
+    "pendingRequestId": null,
+    "createdAt": "2026-09-01T09:00:00+03:00",
+    "updatedAt": "2026-12-05T09:30:00+03:00",
+    "deletedAt": null,
+    "order": 4
+  },
+  {
+    "id": "svc-derm-consult",
+    "branchId": "aziziyah",
+    "clinicId": "cl-az-derm",
+    "name": {
+      "ar": "كشف جلدية",
+      "en": "Dermatology consultation"
+    },
+    "durationMin": 15,
+    "priceHalalas": 25000,
+    "minHalalas": 22000,
+    "maxHalalas": 28000,
+    "kind": "session",
+    "group": {
+      "ar": "الجلدية",
+      "en": "Dermatology"
+    },
+    "sub": null,
+    "branchIds": [
+      "aziziyah",
+      "naseem"
+    ],
+    "category": "consult",
+    "nabdiSpecialty": {
+      "ar": "الجلدية",
+      "en": "Dermatology"
+    },
+    "visitType": "clinic",
+    "description": {
+      "ar": "كشف عند استشاري جلدية يشمل الفحص والتشخيص ووصف العلاج. ما يشمل الإجراءات التجميلية.",
+      "en": "A visit with a consultant dermatologist: exam, diagnosis and treatment plan. Cosmetic procedures not included."
+    },
+    "status": "live",
+    "visible": true,
+    "pendingRequestId": null,
+    "createdAt": "2026-10-04T10:00:00+03:00",
+    "updatedAt": "2026-12-13T10:12:00+03:00",
+    "deletedAt": null,
+    "order": 1,
+    "stats": {
+      "demo": true,
+      "bookingsMonth": 86,
+      "bookingsDelta": 12,
+      "revenueMonthHalalas": 2150000,
+      "rating": 4.8,
+      "ratingCount": 64
+    },
+    "approved": true
+  },
+  {
+    "id": "svc-lab-cbc",
+    "branchId": "aziziyah",
+    "clinicId": null,
+    "name": {
+      "ar": "تحليل صورة دم كاملة",
+      "en": "Complete blood count (CBC)"
+    },
+    "durationMin": 10,
+    "priceHalalas": 6000,
+    "minHalalas": 5000,
+    "maxHalalas": 7000,
+    "kind": "once",
+    "group": {
+      "ar": "مختبر",
+      "en": "Lab"
+    },
+    "sub": null,
+    "branchIds": [
+      "aziziyah"
+    ],
+    "category": "lab",
+    "nabdiSpecialty": {
+      "ar": "المختبر",
+      "en": "Laboratory"
+    },
+    "visitType": "clinic",
+    "description": null,
+    "status": "live",
+    "visible": true,
+    "pendingRequestId": null,
+    "createdAt": "2026-09-01T09:00:00+03:00",
+    "updatedAt": "2026-09-01T09:00:00+03:00",
+    "deletedAt": null,
+    "order": 5,
+    "approved": true
+  },
+  {
+    "id": "svc-pt-session",
+    "branchId": "aziziyah",
+    "clinicId": "cl-az-pt",
+    "name": {
+      "ar": "جلسة علاج طبيعي",
+      "en": "Physiotherapy session"
+    },
+    "durationMin": 45,
+    "priceHalalas": 18000,
+    "minHalalas": 16000,
+    "maxHalalas": 20000,
+    "kind": "session",
+    "group": {
+      "ar": "علاج طبيعي",
+      "en": "Physiotherapy"
+    },
+    "sub": null,
+    "branchIds": [
+      "aziziyah"
+    ],
+    "category": "physio",
+    "nabdiSpecialty": {
+      "ar": "العلاج الطبيعي",
+      "en": "Physiotherapy"
+    },
+    "visitType": "clinic",
+    "description": null,
+    "status": "live",
+    "visible": false,
+    "pendingRequestId": null,
+    "createdAt": "2026-09-01T09:00:00+03:00",
+    "updatedAt": "2026-12-09T16:15:00+03:00",
+    "deletedAt": null,
+    "order": 6,
+    "approved": true
+  },
+  {
+    "id": "svc-hhc-nursing",
+    "branchId": "aziziyah",
+    "clinicId": "cl-az-hhc",
+    "name": {
+      "ar": "زيارة تمريض منزلية",
+      "en": "Home nursing visit"
+    },
+    "durationMin": 60,
+    "priceHalalas": 30000,
+    "minHalalas": 27000,
+    "maxHalalas": 33000,
+    "kind": "session",
+    "group": {
+      "ar": "رعاية منزلية",
+      "en": "Home care"
+    },
+    "sub": null,
+    "branchIds": [
+      "aziziyah"
+    ],
+    "category": "home-care",
+    "nabdiSpecialty": {
+      "ar": "التمريض",
+      "en": "Nursing"
+    },
+    "visitType": "home",
+    "description": null,
+    "status": "live",
+    "visible": true,
+    "pendingRequestId": null,
+    "createdAt": "2026-09-01T09:00:00+03:00",
+    "updatedAt": "2026-12-07T13:00:00+03:00",
+    "deletedAt": null,
+    "order": 7,
+    "approved": true
+  },
+  {
+    "id": "svc-hhc-iv",
+    "branchId": "aziziyah",
+    "clinicId": "cl-az-hhc",
+    "name": {
+      "ar": "محلول وريدي بالبيت",
+      "en": "IV drip at home"
+    },
+    "durationMin": 45,
+    "priceHalalas": 22000,
+    "minHalalas": 20000,
+    "maxHalalas": 24000,
+    "kind": "session",
+    "group": {
+      "ar": "رعاية منزلية",
+      "en": "Home care"
+    },
+    "sub": null,
+    "branchIds": [
+      "aziziyah",
+      "naseem"
+    ],
+    "category": "home-care",
+    "nabdiSpecialty": {
+      "ar": "التمريض",
+      "en": "Nursing"
+    },
+    "visitType": "home",
+    "description": null,
+    "status": "pending",
+    "visible": false,
+    "pendingRequestId": "SR-1",
+    "createdAt": "2026-12-11T11:20:00+03:00",
+    "updatedAt": "2026-12-11T11:20:00+03:00",
+    "deletedAt": null,
+    "order": 8,
+    "approved": false
+  },
+  {
+    "id": "svc-dent-fluoride",
+    "branchId": "aziziyah",
+    "clinicId": "cl-az-dent",
+    "name": {
+      "ar": "فلورايد للأطفال",
+      "en": "Fluoride for children"
+    },
+    "durationMin": 20,
+    "priceHalalas": 12000,
+    "minHalalas": 10000,
+    "maxHalalas": 14000,
+    "kind": "session",
+    "group": {
+      "ar": "الأسنان",
+      "en": "Dental"
+    },
+    "sub": null,
+    "branchIds": [
+      "aziziyah"
+    ],
+    "category": "dental",
+    "nabdiSpecialty": {
+      "ar": "طب الأسنان",
+      "en": "Dentistry"
+    },
+    "visitType": "clinic",
+    "description": null,
+    "status": "declined",
+    "visible": false,
+    "pendingRequestId": null,
+    "createdAt": "2026-12-08T12:00:00+03:00",
+    "updatedAt": "2026-12-10T14:40:00+03:00",
+    "deletedAt": null,
+    "order": 9,
+    "approved": false
+  },
+  {
+    "id": "svc-ent-consult",
+    "branchId": "aziziyah",
+    "clinicId": "cl-az-ent",
+    "name": {
+      "ar": "كشف أنف وأذن وحنجرة",
+      "en": "ENT consultation"
+    },
+    "durationMin": 20,
+    "priceHalalas": 20000,
+    "minHalalas": 18000,
+    "maxHalalas": 22000,
+    "kind": "session",
+    "group": {
+      "ar": "الأنف والأذن والحنجرة",
+      "en": "ENT"
+    },
+    "sub": null,
+    "branchIds": [
+      "aziziyah"
+    ],
+    "category": "consult",
+    "nabdiSpecialty": {
+      "ar": "الأنف والأذن والحنجرة",
+      "en": "Ear, Nose & Throat"
+    },
+    "visitType": "clinic",
+    "description": null,
+    "status": "live",
+    "visible": true,
+    "pendingRequestId": null,
+    "createdAt": "2026-09-01T09:00:00+03:00",
+    "updatedAt": "2026-09-01T09:00:00+03:00",
+    "deletedAt": null,
+    "filled": true,
+    "approved": true
+  },
+  {
+    "id": "svc-eye-consult",
+    "branchId": "aziziyah",
+    "clinicId": "cl-az-eye",
+    "name": {
+      "ar": "كشف عيون",
+      "en": "Eye consultation"
+    },
+    "durationMin": 20,
+    "priceHalalas": 20000,
+    "minHalalas": 18000,
+    "maxHalalas": 22000,
+    "kind": "session",
+    "group": {
+      "ar": "العيون",
+      "en": "Eyes"
+    },
+    "sub": null,
+    "branchIds": [
+      "aziziyah"
+    ],
+    "category": "consult",
+    "nabdiSpecialty": {
+      "ar": "طب وجراحة العيون",
+      "en": "Ophthalmology"
+    },
+    "visitType": "clinic",
+    "description": null,
+    "status": "live",
+    "visible": true,
+    "pendingRequestId": null,
+    "createdAt": "2026-09-01T09:00:00+03:00",
+    "updatedAt": "2026-09-01T09:00:00+03:00",
+    "deletedAt": null,
+    "filled": true,
+    "approved": true
+  },
+  {
+    "id": "svc-card-consult",
+    "branchId": "aziziyah",
+    "clinicId": "cl-az-card",
+    "name": {
+      "ar": "كشف قلب",
+      "en": "Cardiology consultation"
+    },
+    "durationMin": 30,
+    "priceHalalas": 30000,
+    "minHalalas": 27000,
+    "maxHalalas": 33000,
+    "kind": "session",
+    "group": {
+      "ar": "القلب",
+      "en": "Cardiology"
+    },
+    "sub": null,
+    "branchIds": [
+      "aziziyah"
+    ],
+    "category": "consult",
+    "nabdiSpecialty": {
+      "ar": "القلب والأوعية الدموية",
+      "en": "Cardiology"
+    },
+    "visitType": "clinic",
+    "description": null,
+    "status": "live",
+    "visible": true,
+    "pendingRequestId": null,
+    "createdAt": "2026-09-01T09:00:00+03:00",
+    "updatedAt": "2026-09-01T09:00:00+03:00",
+    "deletedAt": null,
+    "filled": true,
+    "approved": true
+  },
+  {
+    "id": "svc-rad-xray-chest",
+    "branchId": "aziziyah",
+    "clinicId": "cl-az-rad",
+    "name": {
+      "ar": "أشعة سينية للصدر",
+      "en": "Chest X-ray"
+    },
+    "durationMin": 15,
+    "priceHalalas": 15000,
+    "minHalalas": 13000,
+    "maxHalalas": 17000,
+    "kind": "once",
+    "group": {
+      "ar": "أشعة",
+      "en": "Imaging"
+    },
+    "sub": null,
+    "branchIds": [
+      "aziziyah"
+    ],
+    "category": "imaging",
+    "nabdiSpecialty": {
+      "ar": "الأشعة",
+      "en": "Radiology"
+    },
+    "visitType": "clinic",
+    "description": null,
+    "status": "live",
+    "visible": true,
+    "pendingRequestId": null,
+    "createdAt": "2026-09-01T09:00:00+03:00",
+    "updatedAt": "2026-09-01T09:00:00+03:00",
+    "deletedAt": null,
+    "filled": true,
+    "approved": true
+  },
+  {
+    "id": "svc-rad-us-abd",
+    "branchId": "aziziyah",
+    "clinicId": "cl-az-rad",
+    "name": {
+      "ar": "أشعة صوتية للبطن",
+      "en": "Abdominal ultrasound"
+    },
+    "durationMin": 30,
+    "priceHalalas": 35000,
+    "minHalalas": 32000,
+    "maxHalalas": 38000,
+    "kind": "once",
+    "group": {
+      "ar": "أشعة",
+      "en": "Imaging"
+    },
+    "sub": null,
+    "branchIds": [
+      "aziziyah"
+    ],
+    "category": "imaging",
+    "nabdiSpecialty": {
+      "ar": "الأشعة",
+      "en": "Radiology"
+    },
+    "visitType": "clinic",
+    "description": null,
+    "status": "live",
+    "visible": false,
+    "pendingRequestId": null,
+    "createdAt": "2026-09-01T09:00:00+03:00",
+    "updatedAt": "2026-09-01T09:00:00+03:00",
+    "deletedAt": null,
+    "filled": true,
+    "approved": true
+  },
+  {
+    "id": "svc-lab-vitd",
+    "branchId": "aziziyah",
+    "clinicId": null,
+    "name": {
+      "ar": "تحليل فيتامين د",
+      "en": "Vitamin D test"
+    },
+    "durationMin": 10,
+    "priceHalalas": 12000,
+    "minHalalas": 10000,
+    "maxHalalas": 14000,
+    "kind": "once",
+    "group": {
+      "ar": "مختبر",
+      "en": "Lab"
+    },
+    "sub": null,
+    "branchIds": [
+      "aziziyah"
+    ],
+    "category": "lab",
+    "nabdiSpecialty": {
+      "ar": "المختبر",
+      "en": "Laboratory"
+    },
+    "visitType": "clinic",
+    "description": null,
+    "status": "live",
+    "visible": true,
+    "pendingRequestId": null,
+    "createdAt": "2026-09-01T09:00:00+03:00",
+    "updatedAt": "2026-09-01T09:00:00+03:00",
+    "deletedAt": null,
+    "filled": true,
+    "approved": true
+  },
+  {
+    "id": "svc-lab-hba1c",
+    "branchId": "aziziyah",
+    "clinicId": null,
+    "name": {
+      "ar": "تحليل السكر التراكمي",
+      "en": "HbA1c test"
+    },
+    "durationMin": 10,
+    "priceHalalas": 9000,
+    "minHalalas": 8000,
+    "maxHalalas": 10000,
+    "kind": "once",
+    "group": {
+      "ar": "مختبر",
+      "en": "Lab"
+    },
+    "sub": null,
+    "branchIds": [
+      "aziziyah"
+    ],
+    "category": "lab",
+    "nabdiSpecialty": {
+      "ar": "المختبر",
+      "en": "Laboratory"
+    },
+    "visitType": "clinic",
+    "description": null,
+    "status": "live",
+    "visible": true,
+    "pendingRequestId": null,
+    "createdAt": "2026-09-01T09:00:00+03:00",
+    "updatedAt": "2026-09-01T09:00:00+03:00",
+    "deletedAt": null,
+    "filled": true,
+    "approved": true
+  },
+  {
+    "id": "svc-lab-lipid",
+    "branchId": "aziziyah",
+    "clinicId": null,
+    "name": {
+      "ar": "تحليل الدهون",
+      "en": "Lipid profile"
+    },
+    "durationMin": 10,
+    "priceHalalas": 11000,
+    "minHalalas": 10000,
+    "maxHalalas": 12000,
+    "kind": "once",
+    "group": {
+      "ar": "مختبر",
+      "en": "Lab"
+    },
+    "sub": null,
+    "branchIds": [
+      "aziziyah"
+    ],
+    "category": "lab",
+    "nabdiSpecialty": {
+      "ar": "المختبر",
+      "en": "Laboratory"
+    },
+    "visitType": "clinic",
+    "description": null,
+    "status": "live",
+    "visible": false,
+    "pendingRequestId": null,
+    "createdAt": "2026-09-01T09:00:00+03:00",
+    "updatedAt": "2026-09-01T09:00:00+03:00",
+    "deletedAt": null,
+    "filled": true,
+    "approved": true
+  },
+  {
+    "id": "svc-hhc-physio",
+    "branchId": "aziziyah",
+    "clinicId": "cl-az-hhc",
+    "name": {
+      "ar": "علاج طبيعي بالبيت",
+      "en": "Home physiotherapy"
+    },
+    "durationMin": 60,
+    "priceHalalas": 35000,
+    "minHalalas": 32000,
+    "maxHalalas": 38000,
+    "kind": "session",
+    "group": {
+      "ar": "رعاية منزلية",
+      "en": "Home care"
+    },
+    "sub": null,
+    "branchIds": [
+      "aziziyah"
+    ],
+    "category": "home-care",
+    "nabdiSpecialty": {
+      "ar": "التمريض",
+      "en": "Nursing"
+    },
+    "visitType": "home",
+    "description": null,
+    "status": "live",
+    "visible": true,
+    "pendingRequestId": null,
+    "createdAt": "2026-09-01T09:00:00+03:00",
+    "updatedAt": "2026-09-01T09:00:00+03:00",
+    "deletedAt": null,
+    "filled": true,
+    "approved": true
+  },
+  {
+    "id": "svc-hhc-sample",
+    "branchId": "aziziyah",
+    "clinicId": "cl-az-hhc",
+    "name": {
+      "ar": "سحب عينة بالبيت",
+      "en": "Home sample collection"
+    },
+    "durationMin": 30,
+    "priceHalalas": 15000,
+    "minHalalas": 13000,
+    "maxHalalas": 17000,
+    "kind": "once",
+    "group": {
+      "ar": "رعاية منزلية",
+      "en": "Home care"
+    },
+    "sub": null,
+    "branchIds": [
+      "aziziyah"
+    ],
+    "category": "home-care",
+    "nabdiSpecialty": {
+      "ar": "التمريض",
+      "en": "Nursing"
+    },
+    "visitType": "home",
+    "description": null,
+    "status": "live",
+    "visible": true,
+    "pendingRequestId": null,
+    "createdAt": "2026-09-01T09:00:00+03:00",
+    "updatedAt": "2026-09-01T09:00:00+03:00",
+    "deletedAt": null,
+    "filled": true,
     "approved": true
   }
 ]

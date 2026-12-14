@@ -131,6 +131,11 @@ export function BookingDetailView({ booking: b, users, serverNow }) {
         return td('activity.finished')
       case 'no-show':
         return td('activity.noShow')
+      // Wave 3: leave / shift conflict moved the booking to a cover doctor; holiday / leave asked the patient to re-pick.
+      case 'moved':
+        return td('activity.moved', { from: actor(a.from) ? pick(actor(a.from).name, locale) : td('activity.someone'), to: actor(a.to) ? pick(actor(a.to).name, locale) : td('activity.someone') })
+      case 'notice':
+        return td('activity.notice', { channels: f.channelList(a.channels ?? []) })
       default:
         return a.type
     }

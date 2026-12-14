@@ -1,0 +1,50 @@
+[
+  {
+    "id": "HD-1",
+    "name": {
+      "ar": "يوم التأسيس",
+      "en": "Founding Day"
+    },
+    "from": "2027-02-22",
+    "to": "2027-02-22",
+    "branchIds": "all",
+    "mode": "closed",
+    "shortHours": null,
+    "erOpen": false,
+    "createdBy": "u-sarah",
+    "createdAt": "2026-09-01T09:00:00+03:00"
+  },
+  {
+    "id": "HD-2",
+    "name": {
+      "ar": "عيد الفطر",
+      "en": "Eid al-Fitr"
+    },
+    "from": "2027-03-09",
+    "to": "2027-03-12",
+    "branchIds": "all",
+    "mode": "closed",
+    "shortHours": null,
+    "erOpen": true,
+    "createdBy": "u-sarah",
+    "createdAt": "2026-09-01T09:00:00+03:00"
+  },
+  {
+    "id": "HD-3",
+    "name": {
+      "ar": "عيد الأضحى",
+      "en": "Eid al-Adha"
+    },
+    "from": "2027-05-15",
+    "to": "2027-05-19",
+    "branchIds": "all",
+    "mode": "short",
+    "shortHours": {
+      "from": "08:00",
+      "to": "14:00"
+    },
+    "erOpen": false,
+    "createdBy": "u-sarah",
+    "createdAt": "2026-09-01T09:00:00+03:00"
+  }
+]

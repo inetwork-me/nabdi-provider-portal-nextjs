@@ -1,0 +1,19 @@
+[
+  {
+    "id": "SH-1",
+    "branchId": "aziziyah",
+    "name": {
+      "ar": "ساعات رمضان",
+      "en": "Ramadan hours"
+    },
+    "from": "2027-02-08",
+    "to": "2027-03-08",
+    "opens": "20:00",
+    "closes": "02:00",
+    "overnight": true,
+    "capacityPerHour": 2,
+    "sameEveryDay": true,
+    "createdBy": "u-sarah",
+    "createdAt": "2026-11-30T10:00:00+03:00"
+  }
+]
