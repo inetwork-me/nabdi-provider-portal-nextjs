@@ -4,6 +4,7 @@ import { readCollection } from './store'
 import { ActionError } from './http'
 import { check, findScoped, insertRow, patchRow, isCode6, assertNotLocked, recordWrongCode, clearWrongCodes } from './booking-actions'
 import { outbox } from './schedule-actions'
+import { contractRates } from './contract'
 import { confirmPayment, insertPayment, issueInvoice, refundVisitPayment, takeVisitPayment } from './money'
 import { addWorkingDays } from '@/lib/domain/availability'
 import { addDays } from '@/lib/dates'
@@ -116,9 +117,10 @@ export function assertEligible(prac, visit, ctx) {
 
 /** Assign `visit` to `prac` (manual or auto): status, activity, money held, outbox. → the new row. */
 export async function assignVisit(visit, prac, { now, by, auto = false, patients }) {
+  const rates = await contractRates() // §6.11 carry-over: the org contract, not the defaults
   const patient = patients.find((p) => p.id === visit.patientId)
   const row = await patchRow('visits', visit.id, (v) => ({
-    ...v, status: 'assigned', practitionerId: prac.id, suggest: v.suggest, field: null, money: moneyHeld(v),
+    ...v, status: 'assigned', practitionerId: prac.id, suggest: v.suggest, field: null, money: moneyHeld(v, rates),
     activity: [...(v.activity ?? []), act('assigned', now, by, { auto, practitionerId: prac.id })],
   }))
   await patchPlanSession(row, (sx) => ({ ...sx, practitionerId: prac.id, visitId: row.id }))
@@ -150,6 +152,7 @@ export function substituteEta(prac, visit, districts, now, busyWith = null, visi
  * `visit.money.paymentId` points at it. → the payment row.
  */
 export async function recordVisitPayment(visit, now) {
+  const rates = await contractRates() // §6.11 carry-over: the org contract, not the defaults
   const [payments, plans] = await Promise.all([readCollection('payments'), readCollection('carePlans')])
   const had = payments.find((p) => p.visitId === visit.id && p.status !== 'void')
   const at = visit.confirmedAt ?? now
@@ -158,7 +161,7 @@ export async function recordVisitPayment(visit, now) {
     row = had.status === 'paid' ? await confirmPayment(had, at) : had
   } else {
     const plan = visit.planId ? plans.find((p) => p.id === visit.planId) : null
-    const base = visitPayment(visit, { id: nextPaymentNo(payments), now, plan })
+    const base = visitPayment(visit, { id: nextPaymentNo(payments), now, plan, rates })
     row = await insertPayment({
       ...base, source: 'home-care', practitionerId: visit.practitionerId ?? null, serviceId: visit.serviceId ?? null,
       confirmedAt: base.status === 'paid' ? at : null,
@@ -194,6 +197,7 @@ function planAssignee(v, practitionerId, { practitioners, work, districts, now }
  * Call under the store lock after the plan row is saved. → { plan, created[ids], updated[ids], cancelled[{ id, refundHalalas }] }
  */
 export async function syncPlanVisits(planId, { now, by, cancelReason = 'plan-edited' }) {
+  const rates = await contractRates() // §6.11 carry-over: the org contract, not the defaults
   const [plans, visits, practitioners, districts, patients, services] = await Promise.all(
     ['carePlans', 'visits', 'practitioners', 'districts', 'patients', 'services'].map((c) => readCollection(c)),
   )
@@ -232,7 +236,7 @@ export async function syncPlanVisits(planId, { now, by, cancelReason = 'plan-edi
       const pid = planAssignee(draft, s.practitionerId, env)
       const next = {
         ...draft, practitionerId: pid, status: pid ? 'assigned' : 'awaiting-assignment', substitution: withdrawSub(draft, now),
-        money: moneyHeld(draft),
+        money: moneyHeld(draft, rates),
         activity: [...(draft.activity ?? []), act('plan-updated', now, by, { planId: plan.id, practitionerId: pid })],
       }
       if (w >= 0) work[w] = next
@@ -252,7 +256,7 @@ export async function syncPlanVisits(planId, { now, by, cancelReason = 'plan-edi
     }
     const pid = planAssignee(base, s.practitionerId, env)
     const row = {
-      ...base, practitionerId: pid, status: pid ? 'assigned' : 'awaiting-assignment', money: moneyHeld(base),
+      ...base, practitionerId: pid, status: pid ? 'assigned' : 'awaiting-assignment', money: moneyHeld(base, rates),
       activity: pid ? [...base.activity, act('assigned', now, by, { auto: true, practitionerId: pid, plan: true })] : base.activity,
     }
     work.push(row)
@@ -267,7 +271,7 @@ export async function syncPlanVisits(planId, { now, by, cancelReason = 'plan-edi
     const refund = refundFor(v, cancelReason, now)
     if (refund) await refundVisitPayment(v.id, { now, reason: 'cancelled-by-us' })
     await patchRow('visits', v.id, (x) => ({
-      ...x, status: 'cancelled', cancelledAt: now, cancelledBy: by, cancelReason, refund, money: moneyClosed(x), substitution: withdrawSub(x, now),
+      ...x, status: 'cancelled', cancelledAt: now, cancelledBy: by, cancelReason, refund, money: moneyClosed(x, rates), substitution: withdrawSub(x, now),
       activity: [...(x.activity ?? []), act('cancelled', now, by, { reason: cancelReason, refundHalalas: refund?.amountHalalas ?? 0 })],
     }))
     cancelled.push({ id: v.id, refundHalalas: refund?.amountHalalas ?? 0 })
@@ -315,6 +319,7 @@ async function tellWithdrawn(before, after, { now, patients }) {
  * withdraw a pending substitute request (B1; outbox substitute-withdrawn). done writes the `payments` row (S6).
  */
 export async function fieldEvent(v, body, { now, by, userId, districts, practitioners, patients = [] }) {
+  const rates = await contractRates() // §6.11 carry-over: the org contract, not the defaults
   const e = body.event
   const f = v.field ?? {}
   const prac = practitioners.find((p) => p.id === v.practitionerId)
@@ -362,7 +367,7 @@ export async function fieldEvent(v, body, { now, by, userId, districts, practiti
     check(v.status === 'in-session', 'wrongStatus')
     check(v.confirmedAt, 'codeRequired')
     const row = await patchRow('visits', v.id, (x) => ({
-      ...x, status: 'done', doneAt: now, money: moneyDue(x, x.confirmedAt), field: { ...(x.field ?? {}), at: now }, substitution: withdrawSub(x, now),
+      ...x, status: 'done', doneAt: now, money: moneyDue(x, x.confirmedAt, rates), field: { ...(x.field ?? {}), at: now }, substitution: withdrawSub(x, now),
       activity: [...(x.activity ?? []), act('done', now, by)],
     }))
     await patchPlanSession(row, (sx) => ({ ...sx, status: 'done', confirmedAt: row.confirmedAt, visitId: row.id }))
@@ -375,7 +380,7 @@ export async function fieldEvent(v, body, { now, by, userId, districts, practiti
     const timeLoggedMin = f.leftAt ? Math.max(0, minutesFrom(f.leftAt, now)) : 0
     const row = await patchRow('visits', v.id, (x) => ({
       ...x, status: 'not-home', field: { ...(x.field ?? {}), notHomeAt: now, timeLoggedMin, at: now },
-      refund: refundFor(x, 'patient-not-home', now), money: moneyClosed(x), substitution: withdrawSub(x, now),
+      refund: refundFor(x, 'patient-not-home', now), money: moneyClosed(x, rates), substitution: withdrawSub(x, now),
       activity: [...(x.activity ?? []), act('not-home', now, by, { timeLoggedMin })],
     }))
     if (row.refund) await refundVisitPayment(v.id, { now, reason: 'patient-not-home', causedBy: 'patient' })

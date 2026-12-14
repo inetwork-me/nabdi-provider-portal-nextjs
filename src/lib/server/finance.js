@@ -418,8 +418,6 @@ export async function nabdiClinicRate() {
   const org = await readCollection('org')
   return commissionRate('nabdi', 'clinic', ratesOf(org?.commission))
 }
-/** @deprecated the contract rate is read with nabdiClinicRate(); kept for old imports. */
-export const NABDI_CLINIC_RATE = DEFAULT_RATES.nabdiPayAtClinic
 
 // ── Statement files (CSV route + print views, D16) ────────────────────────────────────────────────────────────────
 /**

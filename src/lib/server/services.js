@@ -1,5 +1,6 @@
 import 'server-only'
 import { readCollection } from './store'
+import { contractRates } from './contract'
 import { nowFor } from './clock'
 import { refuseToDashboard } from './bookings'
 import { readScheduleSets, readPeople, person, inBranch } from './schedule'
@@ -190,8 +191,8 @@ export async function serviceDetail(s, id) {
   if (!svc) return null
   const now = nowOf(s)
   const today = dayOf(now)
-  const [requests, log, bookings, branches, sets, P] = await Promise.all([
-    readCollection('serviceRequests'), readCollection('serviceLog'), readCollection('bookings'), readCollection('branches'), readScheduleSets(), readPeople(),
+  const [requests, log, bookings, branches, sets, P, rates] = await Promise.all([
+    readCollection('serviceRequests'), readCollection('serviceLog'), readCollection('bookings'), readCollection('branches'), readScheduleSets(), readPeople(), contractRates(),
   ])
   const svcBranches = serviceBranchIds(svc).filter((b) => scopeIds(s).includes(b) || s.branches.some((x) => x.id === b))
   const offOn = (k) => svcBranches.some((b) => !(branches.find((x) => x.id === b)?.channelsOff ?? []).includes(k))
@@ -224,7 +225,8 @@ export async function serviceDetail(s, id) {
     service: withRights(s, svc),
     request: svc.pendingRequestId ? requests.find((r) => r.id === svc.pendingRequestId) ?? null : null,
     stats,
-    breakdown: breakdown(svc.priceHalalas, { channel: 'nabdi', payment: 'online' }),
+    breakdown: breakdown(svc.priceHalalas, { channel: 'nabdi', payment: 'online', rates }),
+    rates,
     // S5: the no-review range is measured from the last Nabdi-approved price.
     range: allowedRange(priceBaseline(svc)),
     doctors,
@@ -239,5 +241,6 @@ export async function serviceFormOptions(s) {
   await requireServices(s)
   const clinics = await readCollection('clinics')
   const ids = new Set(scopeIds(s))
-  return { clinics: clinics.filter((c) => ids.has(c.branchId)).map((c) => ({ id: c.id, name: c.name, branchId: c.branchId, specialty: c.specialty ?? null })), branches: s.branches.map((b) => ({ id: b.id, name: b.name })) }
+  // §6.11 (d): the contract rates for the Edit price «يوصلك» preview (one source, never the client default).
+  return { clinics: clinics.filter((c) => ids.has(c.branchId)).map((c) => ({ id: c.id, name: c.name, branchId: c.branchId, specialty: c.specialty ?? null })), branches: s.branches.map((b) => ({ id: b.id, name: b.name })), rates: await contractRates() }
 }

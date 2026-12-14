@@ -1,3 +1,4 @@
+import { contractRates } from '@/lib/server/contract'
 import { actionRoute } from '@/lib/server/actions'
 import { check, patchRow, shortText } from '@/lib/server/booking-actions'
 import { act, clientVisit, findVisit, notifyPatient, patchPlanSession, readCtx, withdrawSub } from '@/lib/server/homecare-actions'
@@ -18,8 +19,9 @@ export const POST = actionRoute('dispatch', async ({ body, s, now, branchIds, us
   const ctx = await readCtx()
   const patient = ctx.patients.find((p) => p.id === v.patientId)
   const refund = refundFor(v, 'provider-caused', now)
+  const rates = await contractRates()
   const visit = await patchRow('visits', v.id, (x) => ({
-    ...x, status: 'cancelled', cancelledAt: now, cancelledBy: user.id, cancelReason: 'provider', cancelNote: body.note ?? null, refund, money: moneyClosed(x),
+    ...x, status: 'cancelled', cancelledAt: now, cancelledBy: user.id, cancelReason: 'provider', cancelNote: body.note ?? null, refund, money: moneyClosed(x, rates),
     substitution: withdrawSub(x, now),
     activity: [...(x.activity ?? []), act('cancelled', now, user.id, { refundHalalas: refund?.amountHalalas ?? 0 })],
   }))

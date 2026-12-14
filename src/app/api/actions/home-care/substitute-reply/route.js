@@ -1,3 +1,4 @@
+import { contractRates } from '@/lib/server/contract'
 import { actionRoute, devOnly } from '@/lib/server/actions'
 import { check, patchRow } from '@/lib/server/booking-actions'
 import { act, clientVisit, findVisit, notifyPatient, patchPlanSession, readCtx } from '@/lib/server/homecare-actions'
@@ -46,8 +47,9 @@ export const POST = actionRoute('substitute', async ({ body, s, now, branchIds, 
     await notifyPatient('substitute-expired', patient, { at: now, ref: v.id, practitionerId: to, reason })
     return { visit: clientVisit(visit), outcome: 'expired', reason }
   }
+  const rates = await contractRates()
   const visit = await patchRow('visits', v.id, (x) => ({
-    ...x, substitution: { ...x.substitution, status: 'accepted', answeredAt: now }, practitionerId: to, status: 'assigned', field: null, money: moneyHeld(x),
+    ...x, substitution: { ...x.substitution, status: 'accepted', answeredAt: now }, practitionerId: to, status: 'assigned', field: null, money: moneyHeld(x, rates),
     activity: [...(x.activity ?? []), act('substitute-accepted', now, 'patient', { practitionerId: to }), act('assigned', now, 'patient', { auto: false, substitute: true, practitionerId: to })],
   }))
   await patchPlanSession(visit, (sx) => ({ ...sx, practitionerId: to, visitId: visit.id }))

@@ -1,6 +1,7 @@
 import 'server-only'
 import { readCollection, updateCollection, withStoreLock } from './store'
 import { nowFor } from './clock'
+import { contractRates } from './contract'
 import {
   ACTIVE_STATUSES, boardColumn, dayOf, lateMinutes, listBadgeStatus, planTotals, requestClock, sessionMinutes, slotTaken, soonMinutes, waitingMinutes,
 } from '@/lib/domain/bookings'
@@ -521,10 +522,11 @@ export async function caseById(s, id) {
   if (!c || !inScope(s)(c)) return null
   const b = bookings.find((x) => x.id === c.bookingId)
   const channel = b?.channel ?? 'nabdi'
+  const rates = await contractRates()
   return {
     ...joiner(L, { withPhone: false })(c),
     booking: b ? { id: b.id, status: b.status, channel: b.channel, payment: b.payment, startsAt: b.startsAt } : null,
-    totals: { online: planTotals(c.lines, { channel, payment: 'online' }), clinic: planTotals(c.lines, { channel, payment: 'clinic' }) },
+    totals: { online: planTotals(c.lines, { channel, payment: 'online', rates }), clinic: planTotals(c.lines, { channel, payment: 'clinic', rates }) },
     payment: payments.find((p) => p.id === c.paymentId) ?? null,
   }
 }

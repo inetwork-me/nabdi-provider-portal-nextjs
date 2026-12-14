@@ -1,3 +1,4 @@
+import { contractRates } from '@/lib/server/contract'
 import { readCollection } from '@/lib/server/store'
 import { bookingRoute, caseTotals, check, findScoped, patchRow } from '@/lib/server/booking-actions'
 import { checkedChannels, withinLineRange } from '@/lib/domain/bookings'
@@ -20,5 +21,5 @@ export const POST = bookingRoute('case-plan', async ({ body, now, branchIds, use
     timeline: [...x.timeline, { at: now, type: 'sent', by: user.id, version: x.version, channels }],
   }))
   const booking = (await readCollection('bookings')).find((b) => b.id === c.bookingId)
-  return { case: next, channels, totals: caseTotals(next.lines, booking) }
+  return { case: next, channels, totals: caseTotals(next.lines, booking, await contractRates()) }
 })

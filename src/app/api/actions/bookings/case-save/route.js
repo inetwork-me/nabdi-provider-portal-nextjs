@@ -1,3 +1,4 @@
+import { contractRates } from '@/lib/server/contract'
 import { readCollection } from '@/lib/server/store'
 import { bookingRoute, caseTotals, check, findScoped, patchRow, shortText, voidPendingPayment } from '@/lib/server/booking-actions'
 import { withinLineRange, SEND_CHANNEL_KEYS } from '@/lib/domain/bookings'
@@ -55,5 +56,5 @@ export const POST = bookingRoute('case-plan', async ({ body, now, branchIds, use
     ...x, notes, lines, channels, updatedAt: now, updatedBy: user.id, ...(voided ? { paymentId: null } : {}),
   }))
   const booking = (await readCollection('bookings')).find((b) => b.id === c.bookingId)
-  return { case: next, totals: caseTotals(next.lines, booking), voidedPaymentId: voided?.id ?? null }
+  return { case: next, totals: caseTotals(next.lines, booking, await contractRates()), voidedPaymentId: voided?.id ?? null }
 })

@@ -1,5 +1,5 @@
 import { addDays, parseISO } from '@/lib/dates'
-import { breakdown } from './commission'
+import { DEFAULT_RATES, breakdown } from './commission'
 import { weekStart } from './settlement'
 
 /**
@@ -367,15 +367,15 @@ export function timelineSteps(v) {
 
 // ── Money ─────────────────────────────────────────────────────────────────────────────────────────────────────
 /** The visit's breakdown (commission.js): its channel, online or pay-at-home ('clinic'). */
-export const visitBreakdown = (v) => breakdown(v.priceHalalas, { channel: v.channel ?? 'nabdi', payment: v.payment === 'clinic' ? 'clinic' : 'online' })
+export const visitBreakdown = (v, rates = DEFAULT_RATES) => breakdown(v.priceHalalas, { channel: v.channel ?? 'nabdi', payment: v.payment === 'clinic' ? 'clinic' : 'online', rates })
 /** Where the amount goes: online → weekly settlement; pay at home → the monthly Nabdi invoice (commission only). */
 export const moneyVia = (v) => (v.payment === 'clinic' ? 'monthly-invoice' : 'settlement')
 /** Money while the visit is open: held. */
-export const moneyHeld = (v) => ({ status: 'held', breakdown: visitBreakdown(v), weekStart: null, via: moneyVia(v) })
+export const moneyHeld = (v, rates = DEFAULT_RATES) => ({ status: 'held', breakdown: visitBreakdown(v, rates), weekStart: null, via: moneyVia(v) })
 /** Money at check-out (done after the code): due in the settlement week of the confirmation (brief §6b). */
-export const moneyDue = (v, confirmedAt) => ({ status: 'due', breakdown: visitBreakdown(v), weekStart: weekStart(confirmedAt), via: moneyVia(v) })
+export const moneyDue = (v, confirmedAt, rates = DEFAULT_RATES) => ({ status: 'due', breakdown: visitBreakdown(v, rates), weekStart: weekStart(confirmedAt), via: moneyVia(v) })
 /** Cancelled / not home: refunded when prepaid online, nothing otherwise. */
-export const moneyClosed = (v) => ({ status: v.paid && v.payment !== 'clinic' ? 'refunded' : 'none', breakdown: visitBreakdown(v), weekStart: null, via: moneyVia(v) })
+export const moneyClosed = (v, rates = DEFAULT_RATES) => ({ status: v.paid && v.payment !== 'clinic' ? 'refunded' : 'none', breakdown: visitBreakdown(v, rates), weekStart: null, via: moneyVia(v) })
 /**
  * The `payments` row of a done visit (S6 / lead Q2: one money shape for Wave 5 Finance). Same collection and fields as
  * Wave 2 (id NB-P-####, branchId, caseId null, patientId, amountHalalas, channel, payment online|clinic, method, code null,
@@ -385,14 +385,14 @@ export const moneyClosed = (v) => ({ status: v.paid && v.payment !== 'clinic' ? 
  * status: 'paid' when prepaid online or collected at home (cash, receivedBy = the practitioner); 'pending' for an unpaid
  * online amount (an extra session billed by payment-request) — Wave 5 settles 'paid' rows only.
  */
-export function visitPayment(v, { id, now, plan = null }) {
+export function visitPayment(v, { id, now, plan = null, rates = DEFAULT_RATES }) {
   const clinic = v.payment === 'clinic'
   const paid = clinic || Boolean(v.paid)
   return {
     id, branchId: v.branchId, caseId: null, patientId: v.patientId, amountHalalas: v.priceHalalas, channel: v.channel ?? 'nabdi',
     payment: clinic ? 'clinic' : 'online', method: clinic ? 'cash' : paid ? 'mada' : null, code: null, status: paid ? 'paid' : 'pending',
     receivedBy: clinic ? v.practitionerId : null, paidAt: paid ? (clinic ? (v.doneAt ?? now) : now) : null, // review S2: never back-dated
-    invoiceId: null, breakdown: visitBreakdown(v), createdAt: now,
+    invoiceId: null, breakdown: visitBreakdown(v, rates), createdAt: now,
     source: 'home-care', visitId: v.id, planId: v.planId ?? null, sessionNo: v.sessionNo ?? null,
     weekStart: weekStart(v.confirmedAt ?? now), via: moneyVia(v), prepaidByPlan: Boolean(v.planId && v.paid && plan?.payment?.paid),
   }

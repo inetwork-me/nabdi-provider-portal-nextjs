@@ -67,7 +67,7 @@ export function parseRiyals(text) {
 const amountText = (h) => formatAmount(h).replace(/,/g, '')
 
 /**
- * options: { clinics: [{ id, branchId, specialty }], branches: [{ id, name, short }] } (serviceFormOptions + session
+ * options: { clinics: [{ id, branchId, specialty }], branches: [{ id, name, short }], rates (the org contract) } (serviceFormOptions + session
  * branches with their short names).
  */
 export function ServicesProvider({ options, children }) {
@@ -99,7 +99,7 @@ export function ServicesProvider({ options, children }) {
     <Ctx.Provider value={value}>
       {children}
       <AddServiceSheet open={s.kind === 'add'} mode={s.mode} service={s.service} options={options} homeOnly={value.homeOnly} onClose={close} />
-      <EditPriceDialog open={s.kind === 'price'} service={s.service} onClose={close} />
+      <EditPriceDialog open={s.kind === 'price'} service={s.service} rates={options?.rates} onClose={close} />
       <ConfirmAlert kind={s.kind === 'hide' || s.kind === 'withdraw' || s.kind === 'delete' ? s.kind : null} service={s.service} request={s.request} onClose={close} />
     </Ctx.Provider>
   )
@@ -361,7 +361,7 @@ function shownChange(base, next, review) {
   return { pct: Math.sign(exact) * shown, decimals }
 }
 
-function EditPriceDialog({ open, service, onClose }) {
+function EditPriceDialog({ open, service, rates, onClose }) {
   const t = useTranslations('services')
   const td = useTranslations('services.dialogs.price')
   const f = useServicesFormat()
@@ -442,7 +442,7 @@ function EditPriceDialog({ open, service, onClose }) {
                 <div className="flex items-center justify-between gap-4">
                   <dt className="type-body-sm text-muted-foreground">{td('earn')}</dt>
                   <dd className="type-price text-primary">
-                    <bdi>{f.money(breakdown(next, { channel: 'nabdi', payment: 'online' }).earn)}</bdi>
+                    <bdi>{f.money(breakdown(next, { channel: 'nabdi', payment: 'online', ...(rates ? { rates } : {}) }).earn)}</bdi>
                   </dd>
                 </div>
               )}

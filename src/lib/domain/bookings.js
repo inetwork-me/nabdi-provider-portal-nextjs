@@ -1,4 +1,4 @@
-import { breakdown } from './commission'
+import { DEFAULT_RATES, breakdown } from './commission'
 import { withinPlanRange } from './pricing'
 import { canMarkNoShow, replySecondsLeft, replyState } from './timers'
 import { riyadhIso } from './pause'
@@ -171,11 +171,11 @@ export function withinLineRange(line) {
  * commission billed monthly. 2,590.00 online → earn 2,266.25; cash → earn 2,331.00.
  * Returns { gross, count (sessions & services), lines: [subtotal…], net, vat, commission, paymentFee, billedMonthly, earn }.
  */
-export function planTotals(lines = [], { channel = 'nabdi', payment = 'online' } = {}) {
+export function planTotals(lines = [], { channel = 'nabdi', payment = 'online', rates = DEFAULT_RATES } = {}) {
   const subtotals = lines.map(lineTotal)
   const gross = subtotals.reduce((s, x) => s + x, 0)
   const count = lines.reduce((s, l) => s + (Number(l.qty) || 0), 0)
-  return { ...breakdown(gross, { channel, payment }), count, lines: subtotals }
+  return { ...breakdown(gross, { channel, payment, rates }), count, lines: subtotals }
 }
 
 /** One booking activity / case timeline entry. */

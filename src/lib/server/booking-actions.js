@@ -182,12 +182,12 @@ export async function checkCode(ok, kind, userId) {
  * default): planTotals(lines, { channel: booking.channel, payment: booking.payment }). Plus `online` / `clinic`, the
  * same pair caseById returns.
  */
-export function caseTotals(lines, booking) {
+export function caseTotals(lines, booking, rates) {
   const channel = booking?.channel ?? 'nabdi'
   return {
-    ...planTotals(lines, { channel, payment: booking?.payment === 'clinic' ? 'clinic' : 'online' }),
-    online: planTotals(lines, { channel, payment: 'online' }),
-    clinic: planTotals(lines, { channel, payment: 'clinic' }),
+    ...planTotals(lines, { channel, payment: booking?.payment === 'clinic' ? 'clinic' : 'online', rates }),
+    online: planTotals(lines, { channel, payment: 'online', rates }),
+    clinic: planTotals(lines, { channel, payment: 'clinic', rates }),
   }
 }
 
