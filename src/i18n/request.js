@@ -10,10 +10,29 @@ export const NAMESPACES = [
   'common', 'shell', 'dashboard', 'bookings', 'schedule', 'services', 'homeCare', 'finance', 'reviews', 'settings', 'notifications', 'help', 'tours',
 ]
 
+/**
+ * Part files deep-merged into a namespace, so parallel builders never edit the same JSON:
+ * messages/<locale>/<ns>/<part>.json (every listed part must exist in both locales, even as {}).
+ */
+export const PARTS = { bookings: ['requests', 'calendar', 'case'] }
+
+const isObj = (v) => v && typeof v === 'object' && !Array.isArray(v)
+function deepMerge(a, b) {
+  const out = { ...a }
+  for (const [k, v] of Object.entries(b)) out[k] = isObj(v) && isObj(out[k]) ? deepMerge(out[k], v) : v
+  return out
+}
+
 export default getRequestConfig(async ({ requestLocale }) => {
   const requested = await requestLocale
   const locale = hasLocale(routing.locales, requested) ? requested : routing.defaultLocale
   const base = (await import(`../../messages/${locale}.json`)).default
-  const parts = await Promise.all(NAMESPACES.map((ns) => import(`../../messages/${locale}/${ns}.json`).then((m) => [ns, m.default])))
+  const parts = await Promise.all(
+    NAMESPACES.map(async (ns) => {
+      let messages = (await import(`../../messages/${locale}/${ns}.json`)).default
+      for (const part of PARTS[ns] ?? []) messages = deepMerge(messages, (await import(`../../messages/${locale}/${ns}/${part}.json`)).default)
+      return [ns, messages]
+    }),
+  )
   return { locale, messages: { ...base, ...Object.fromEntries(parts) }, timeZone: 'Asia/Riyadh' }
 })
