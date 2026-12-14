@@ -6,13 +6,14 @@
  */
 export const ROLES = ['admin', 'receptionist', 'doctor', 'coordinator', 'field', 'accountant']
 
+// Settings › Users table wording (C 2023:2083). A user's own `title` (e.g. «مديرة النظام», «ممارسة ميدانية») wins.
 export const ROLE_LABELS = {
-  admin: { ar: 'مدير النظام', en: 'System admin' },
-  receptionist: { ar: 'موظف الاستقبال', en: 'Receptionist' },
-  doctor: { ar: 'الطبيب', en: 'Doctor' },
-  coordinator: { ar: 'منسّق الرعاية المنزلية', en: 'Home-care coordinator' },
-  field: { ar: 'الممارس الميداني', en: 'Field practitioner' },
-  accountant: { ar: 'المحاسب', en: 'Accountant' },
+  admin: { ar: 'مدير النظام', en: 'Admin' },
+  receptionist: { ar: 'استقبال', en: 'Front desk' },
+  doctor: { ar: 'طبيب', en: 'Doctor' },
+  coordinator: { ar: 'منسق رعاية منزلية', en: 'Home care coordinator' },
+  field: { ar: 'ممارس ميداني', en: 'Field practitioner' },
+  accountant: { ar: 'محاسب', en: 'Accountant' },
 }
 
 const ALL = ROLES

@@ -71,7 +71,7 @@ out('users', [
   U('u-noura', 'receptionist', 'نورة القحطاني', 'Noura Al-Qahtani', 'نق', 'NQ', 'noura.q@taiba.sa', ['aziziyah']),
   U('u-khalid', 'doctor', 'د. خالد المطيري', 'Dr. Khalid Al-Mutairi', 'خم', 'KM', 'k.mutairi@taiba.sa', ['aziziyah', 'naseem'], 'active', { clinicId: 'cl-az-ortho' }),
   U('u-faisal-h', 'coordinator', 'فيصل الحربي', 'Faisal Al-Harbi', 'فح', 'FH', 'f.harbi@taiba.sa', ['aziziyah']),
-  U('u-mona', 'field', 'منى القحطاني', 'Mona Al-Qahtani', 'مق', 'MQ', 'mona.q@taiba.sa', ['aziziyah']),
+  U('u-mona', 'field', 'منى القحطاني', 'Mona Al-Qahtani', 'مق', 'MQ', 'mona.q@taiba.sa', ['aziziyah'], 'active', { title: t('ممارسة ميدانية', 'Field practitioner') }),
   U('u-abdulaziz', 'accountant', 'عبدالعزيز السبيعي', 'Abdulaziz Al-Subaie', 'عس', 'AS', 'a.subaie@taiba.sa', 'all'),
   U('u-hind', 'receptionist', 'هند الشمري', 'Hind Al-Shammari', 'هش', 'HS', 'hind.s@taiba.sa', ['naseem'], 'invited'),
   U('u-bandar', 'doctor', 'د. بندر الغامدي', 'Dr. Bandar Al-Ghamdi', 'بغ', 'BG', 'b.ghamdi@taiba.sa', ['sharaie'], 'paused'),

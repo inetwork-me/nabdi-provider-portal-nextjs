@@ -21,11 +21,14 @@ import { Button } from '@/components/ui/button'
 import { SimpleTooltip } from '@/components/ui/tooltip'
 import { Tabs, TabsList, TabsTrigger } from '@/components/ui/tabs'
 
-/** Disabled with a reason: the tooltip sits on a focusable wrapper (disabled buttons get no events). */
+/**
+ * Disabled with a reason: the tooltip sits on a focusable wrapper (disabled buttons get no events). The wrapper is the
+ * one control screen readers meet (role=button, aria-disabled, label + reason); the visual Button inside is aria-hidden.
+ */
 function Blocked({ reason, label, children }) {
   return (
     <SimpleTooltip label={reason}>
-      <span tabIndex={0} role="button" aria-disabled="true" aria-label={label} data-disabled-reason={reason} className="inline-flex rounded-md outline-none focus-visible:ring-2 focus-visible:ring-ring">
+      <span tabIndex={0} role="button" aria-disabled="true" aria-label={`${label}. ${reason}`} data-disabled-reason={reason} className="inline-flex rounded-md outline-none focus-visible:ring-2 focus-visible:ring-ring">
         {children}
       </span>
     </SimpleTooltip>
@@ -44,7 +47,7 @@ function ActionButton({ action, variant }) {
   if (disabledReason) {
     return (
       <Blocked reason={disabledReason} label={label}>
-        <Button variant={variant} disabled tabIndex={-1}>
+        <Button variant={variant} disabled tabIndex={-1} aria-hidden="true">
           {content}
         </Button>
       </Blocked>
@@ -72,7 +75,7 @@ function CompactPrimary({ action }) {
   if (disabledReason) {
     return (
       <Blocked reason={disabledReason} label={label}>
-        <Button size="icon" shape="round" aria-label={label} disabled tabIndex={-1}>
+        <Button size="icon" shape="round" disabled tabIndex={-1} aria-hidden="true">
           <Icon name={icon} size={16} />
         </Button>
       </Blocked>
@@ -103,7 +106,7 @@ export function PageActions({ actions, collapse = true, className }) {
   const { export: exp, secondary, primary } = actions
   if (!exp && !secondary && !primary) return null
   const full = [
-    exp && <ActionButton key="export" variant="outline" action={{ icon: 'export', ...exp }} />,
+    exp && <ActionButton key="export" variant="outline" action={{ ...exp, icon: exp.icon ?? 'export' }} />,
     secondary && <ActionButton key="secondary" variant="outline" action={secondary} />,
     primary && <ActionButton key="primary" variant="default" action={primary} />,
   ].filter(Boolean)

@@ -72,3 +72,14 @@ export function refundEffect(amountHalalas, original) {
     providerCost: amountHalalas - commissionReturned,
   }
 }
+
+/**
+ * Where each line's money goes (brief §6b): online-paid lines flow through the weekly settlement (commission and fee
+ * taken off); clinic-paid lines never touch it — the clinic already holds the cash, and a Nabdi booking's 10%
+ * commission is added to the monthly Nabdi invoice instead.
+ */
+export function splitForSettlement(lines) {
+  const online = lines.filter((l) => (l.payment ?? 'online') !== 'clinic')
+  const clinic = lines.filter((l) => l.payment === 'clinic')
+  return { settlement: sumBreakdowns(online), monthlyInvoice: sumBreakdowns(clinic).commission }
+}

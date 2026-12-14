@@ -3,6 +3,7 @@ import { cookies } from 'next/headers'
 import { readCollection } from './store'
 import { ROLES, hiddenModulesFor } from '@/lib/domain/roles'
 import { shellCounts } from '@/lib/domain/counts'
+import { combinedStatus, effectiveStatus } from '@/lib/domain/pause'
 
 /**
  * The signed-in context (no login screens in this build: the seeded Sarah Al-Otaibi, brief §9).
@@ -33,10 +34,14 @@ export async function getSession() {
   // A user with an unknown role gets null → only the always-on modules (fail closed).
   const role = ROLES.includes(user?.role) ? user.role : null
   const allowed = (b) => !user || user.branchIds === 'all' || (Array.isArray(user.branchIds) && user.branchIds.includes(b.id))
-  const mine = branches.filter(allowed)
-  const allBranches = settings.currentBranchId === ALL_BRANCHES && mine.length > 1
+  const now = settings.now ?? new Date().toISOString()
+  // A timed pause that has run out reads as accepting (auto-resume without a job).
+  const mine = branches.filter(allowed).map((b) => ({ ...b, bookingsStatus: effectiveStatus(b.bookingsStatus, now) }))
+  // The working branch is per user (prefs), falling back to the org default.
+  const wanted = user?.prefs?.currentBranchId ?? settings.currentBranchId
+  const allBranches = wanted === ALL_BRANCHES && mine.length > 1
   const main = mine.find((b) => b.main) ?? mine[0] ?? null
-  const branch = allBranches ? main : (mine.find((b) => b.id === settings.currentBranchId) ?? main)
+  const branch = allBranches ? main : (mine.find((b) => b.id === wanted) ?? main)
   const hiddenModules = allBranches
     ? mine.map((b) => hiddenModulesFor({ branch: b, role })).reduce((acc, h) => acc.filter((m) => h.includes(m)))
     : hiddenModulesFor({ branch, role })
@@ -54,7 +59,7 @@ export async function getSession() {
     hiddenModules,
     counts,
     unread: (counts.notifications ?? 0) > 0,
-    bookingsStatus: branch?.bookingsStatus ?? { status: 'accepting' },
+    bookingsStatus: allBranches ? combinedStatus(mine, now) : (branch?.bookingsStatus ?? { status: 'accepting' }),
     prefs: user?.prefs ?? {},
   }
 }

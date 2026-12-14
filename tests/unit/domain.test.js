@@ -134,3 +134,42 @@ describe('roles and module visibility', () => {
     expect(hiddenModulesFor({ branch: {}, role: null })).toEqual(['bookings', 'schedule', 'home-care', 'services', 'finance', 'reviews'])
   })
 })
+
+describe('Wave 1 review follow-ups', () => {
+  it('week boundary: Saturday 23:59 Riyadh is still the old week, Sunday 00:00 starts the new one', async () => {
+    expect(settlementWeek('2026-12-19T23:59:00+03:00').start).toBe('2026-12-13')
+    expect(settlementWeek('2026-12-20T00:00:00+03:00').start).toBe('2026-12-20')
+    // 21:30 UTC Saturday = 00:30 Sunday in Riyadh
+    expect(weekday('2026-12-19T21:30:00Z')).toBe(0)
+  })
+  it('15% rule never rounds outward: 199.99 → max 229.98', () => {
+    expect(allowedRange(19999)).toEqual({ min: 17000, max: 22998 })
+    expect(priceChangeDecision(19999, 22999)).toBe('review')
+  })
+  it('clinic-paid Nabdi bookings skip the settlement; their commission goes to the monthly invoice', async () => {
+    const { splitForSettlement } = await import('@/lib/domain/commission')
+    const r = splitForSettlement([
+      { gross: sar(250), channel: 'nabdi', payment: 'online' },
+      { gross: sar(200), channel: 'nabdi', payment: 'clinic' },
+      { gross: sar(150), channel: 'walkin', payment: 'clinic' },
+    ])
+    expect(r.settlement).toEqual({ gross: sar(250), commission: sar(25), paymentFee: sar(6.25), earn: sar(218.75) })
+    expect(r.monthlyInvoice).toBe(sar(20))
+  })
+  it('a refund lowers the settlement by its provider cost', () => {
+    const r = refundEffect(sar(100), breakdown(sar(200)))
+    const net = settlementNet({ gross: sar(200), commission: sar(20), paymentFee: sar(5), refunds: r.providerCost }).net
+    expect(net).toBe(sar(200) - sar(20) - sar(5) - r.providerCost)
+  })
+  it('pause: the server computes the resume time; a passed timed pause reads as accepting', async () => {
+    const { pauseResumeAt, effectiveStatus, combinedStatus } = await import('@/lib/domain/pause')
+    const now = '2026-12-13T10:40:00+03:00'
+    expect(pauseResumeAt('hour', now)).toBe('2026-12-13T11:40:00+03:00')
+    expect(pauseResumeAt('day', now)).toBe('2026-12-14T08:00:00+03:00')
+    expect(pauseResumeAt('resume', now)).toBeNull()
+    expect(effectiveStatus({ status: 'paused', resumeAt: '2026-12-13T10:00:00+03:00' }, now)).toEqual({ status: 'accepting' })
+    const sharaie = { id: 'sharaie', bookingsStatus: { status: 'paused', until: 'date', resumeAt: '2026-12-19T00:00:00+03:00' } }
+    expect(combinedStatus([{ id: 'aziziyah' }, sharaie], now)).toEqual({ status: 'accepting', pausedBranchIds: ['sharaie'] })
+    expect(combinedStatus([sharaie], now).status).toBe('paused')
+  })
+})

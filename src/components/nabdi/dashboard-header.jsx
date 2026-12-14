@@ -17,7 +17,7 @@ import { Link, usePathname, useRouter } from '@/i18n/navigation'
 import { Button } from '@/components/ui/button'
 import { Avatar, AvatarFallback } from '@/components/ui/avatar'
 import { SimpleTooltip } from '@/components/ui/tooltip'
-import { Breadcrumb, BreadcrumbItem, BreadcrumbLink, BreadcrumbList, BreadcrumbPage, BreadcrumbSeparator } from '@/components/ui/breadcrumb'
+import { Breadcrumb, BreadcrumbEllipsis, BreadcrumbItem, BreadcrumbLink, BreadcrumbList, BreadcrumbPage, BreadcrumbSeparator } from '@/components/ui/breadcrumb'
 import { CommandDialog, CommandEmpty, CommandGroup, CommandInput, CommandItem, CommandList } from '@/components/ui/command'
 import { SearchInput } from '@/components/nabdi/search-input'
 import { LanguageSwitch } from '@/components/nabdi/language-switch'
@@ -89,9 +89,19 @@ export function DashboardHeader({
         <BreadcrumbList className="flex-nowrap">
           {items.map((c, i) => {
             const last = i === items.length - 1
+            // Below 1024 a 3+ trail collapses to first › … › last (WAVE1_MAP §2, EN 768 detail frames).
+            const middle = items.length > 2 && i > 0 && !last
             return (
               <React.Fragment key={`${c.label}-${i}`}>
-                <BreadcrumbItem className={cn(!last && 'shrink-0')}>
+                {i === 1 && items.length > 2 && (
+                  <>
+                    <BreadcrumbItem className="shrink-0 lg:hidden">
+                      <BreadcrumbEllipsis label={items.slice(1, -1).map((m) => m.label).join(' › ')} />
+                    </BreadcrumbItem>
+                    <BreadcrumbSeparator className="lg:hidden" />
+                  </>
+                )}
+                <BreadcrumbItem className={cn(!last && 'shrink-0', middle && 'max-lg:hidden')}>
                   {last || !c.href ? (
                     <BreadcrumbPage>{c.label}</BreadcrumbPage>
                   ) : (
@@ -100,7 +110,7 @@ export function DashboardHeader({
                     </BreadcrumbLink>
                   )}
                 </BreadcrumbItem>
-                {!last && <BreadcrumbSeparator />}
+                {!last && <BreadcrumbSeparator className={cn(middle && 'max-lg:hidden')} />}
               </React.Fragment>
             )
           })}

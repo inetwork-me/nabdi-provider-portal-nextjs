@@ -4,11 +4,13 @@
 import { useTranslations } from 'next-intl'
 import { usePathname } from '@/i18n/navigation'
 import { SectionNav } from '@/components/portal/section-nav'
-import { SETTINGS_SECTIONS, activeSection } from './sections'
+import { access } from '@/lib/domain/roles'
+import { visibleSections, activeSection } from './sections'
 
-export function SettingsNav({ className }) {
+/** role: the session role (undefined while the session loads → every section). */
+export function SettingsNav({ role, className }) {
   const t = useTranslations('settings')
   const pathname = usePathname()
-  const items = SETTINGS_SECTIONS.map((s) => ({ key: s.key, label: t(`sections.${s.key}`), icon: s.icon, href: s.href }))
+  const items = visibleSections(role, access).map((s) => ({ key: s.key, label: t(`sections.${s.key}`), icon: s.icon, href: s.href }))
   return <SectionNav items={items} value={activeSection(pathname)} label={t('sectionLabel')} className={className} />
 }

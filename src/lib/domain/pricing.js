@@ -9,7 +9,9 @@ export const PRICE_CHANGE_LIMIT = 0.15
 
 /** Allowed range for the price at once: 250.00 → 212.50 … 287.50 (halalas, rounded to the halala). */
 export function allowedRange(currentHalalas, limit = PRICE_CHANGE_LIMIT) {
-  return { min: Math.round(currentHalalas * (1 - limit)), max: Math.round(currentHalalas * (1 + limit)) }
+  // Round inward so a bound never exceeds 15% (199.99 → max 229.98, not 229.99 = 15.0008%).
+  const snap = (x) => Math.round(x * 1e6) / 1e6 // 25000 × 1.15 = 28749.999… in floats
+  return { min: Math.ceil(snap(currentHalalas * (1 - limit))), max: Math.floor(snap(currentHalalas * (1 + limit))) }
 }
 
 /** Change in percent (signed, one decimal): 350.00 → 450.00 = 28.6. */

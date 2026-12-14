@@ -1,4 +1,5 @@
 import { addDays, parseISO } from '@/lib/dates'
+import { riyadhIso } from './pause'
 
 /**
  * Weekly settlement (brief §6b, Finance 2003:54): the week runs Sunday → Saturday, closes Saturday 11:59 PM
@@ -6,11 +7,14 @@ import { addDays, parseISO } from '@/lib/dates'
  * session with their 6-digit code. Pure functions on ISO dates ("YYYY-MM-DD").
  */
 
-/** 0 = Sunday … 6 = Saturday. */
-export const weekday = (iso) => parseISO(iso).getUTCDay()
+/** The Riyadh calendar date of a date or datetime (`2026-12-12T21:30:00Z` is already Sunday 13 Dec in Riyadh). */
+export const riyadhDate = (iso) => (iso.length > 10 ? riyadhIso(Date.parse(iso)).slice(0, 10) : iso)
+
+/** 0 = Sunday … 6 = Saturday (Riyadh). */
+export const weekday = (iso) => parseISO(riyadhDate(iso)).getUTCDay()
 
 /** Sunday that starts the week containing `iso` (weeks start on Sunday everywhere in the portal). */
-export const weekStart = (iso) => addDays(iso, -weekday(iso))
+export const weekStart = (iso) => addDays(riyadhDate(iso), -weekday(iso))
 
 /** { start (Sun), end (Sat), closesAt (Sat 23:59 Riyadh, ISO with +03:00), payday (next Sun) } for the week of `iso`. */
 export function settlementWeek(iso) {

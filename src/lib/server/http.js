@@ -7,8 +7,19 @@ import 'server-only'
 export const ok = (data = {}, init) => Response.json({ ok: true, ...data }, init)
 export const fail = (error, status = 400, extra = {}) => Response.json({ ok: false, error, ...extra }, { status })
 
-/** Parse the JSON body; returns [body, null] or [null, Response]. */
+/**
+ * Parse the JSON body; returns [body, null] or [null, Response].
+ * CSRF guard for every action: the body must be `application/json` (a cross-site form or text/plain POST can't
+ * send it without a CORS preflight, which these routes never answer) and a present Origin must be this host.
+ */
 export async function readJson(request) {
+  const origin = request.headers.get('origin')
+  if (origin) {
+    let host = null
+    try { host = new URL(origin).host } catch { /* malformed → refused below */ }
+    if (host !== request.headers.get('host')) return [null, fail('forbidden', 403)]
+  }
+  if (!(request.headers.get('content-type') ?? '').toLowerCase().startsWith('application/json')) return [null, fail('invalidBody', 415)]
   try {
     const body = await request.json()
     if (!body || typeof body !== 'object') return [null, fail('invalidBody')]

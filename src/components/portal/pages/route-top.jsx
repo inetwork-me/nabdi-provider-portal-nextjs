@@ -23,6 +23,8 @@ export function allowed(role, spec) {
   return spec.need === 'any' ? a !== 'none' : a === 'full'
 }
 
+const withExportIcon = (a) => a && { ...a, icon: a.icon ?? 'export' }
+
 /** spec → page-top action ({ label, icon, href | onClick, disabledReason }). */
 export function useResolveAction(ns) {
   const t = useTranslations()
@@ -35,7 +37,8 @@ export function useResolveAction(ns) {
       const ok = allowed(role, spec) && !intoHidden
       return {
         label: t(`${ns}.${spec.label}`),
-        icon: spec.icon,
+        // Figma draws the icon on the full button too (B 2005:55 tick-circle, C 2007:2914 document-download).
+        icon: spec.icon ?? spec.compactIcon,
         compactIcon: spec.compactIcon,
         href: ok ? href : undefined,
         // Wave 1: the dialogs / flows behind these buttons arrive with their module wave.
@@ -69,7 +72,7 @@ export function useRouteTop({ crumbLabel } = {}) {
   const crumbs = trail.map((c, i) => (i === trail.length - 1 ? { label: c.label } : c))
 
   const actions = route.actions && {
-    export: route.actions.export && { icon: 'export', ...resolve(route.actions.export, params) },
+    export: route.actions.export && withExportIcon(resolve(route.actions.export, params)),
     secondary: resolve(route.actions.secondary, params),
     primary: resolve(route.actions.primary, params),
   }
