@@ -1,1 +1,253 @@
-{}
+{
+  "branchLabel": "Branch",
+  "workingDays": {
+    "branchHint": "Each branch has its own days, hours and capacity",
+    "head": {
+      "day": "Day",
+      "open": "Open",
+      "from": "From",
+      "to": "To",
+      "break": "30-min break",
+      "capacity": "Per hour",
+      "hours": "Hours"
+    },
+    "toWord": "To",
+    "noBreak": "No break",
+    "closedRow": "Closed · no bookings",
+    "foot": "Capacity = bookings accepted per hour, per doctor",
+    "aria": {
+      "open": "{day} open",
+      "from": "{day} · from",
+      "to": "{day} · to",
+      "break": "{day} · 30-min break",
+      "capacity": "{day} · bookings per hour"
+    },
+    "invalidRow": "Check the hours on {day}: start before end, and the break inside the day.",
+    "invalidCapacity": "Capacity must be a number from {min} to {max}.",
+    "summary": {
+      "title": "Week summary",
+      "openDays": "Open days",
+      "hours": "Open hours",
+      "slots": "Approx. bookable slots",
+      "openDaysValue": "{n, plural, one {{m} day} other {{m} days}}",
+      "hoursValue": "{n, plural, one {{m} hour} other {{m} hours}}",
+      "slotsValue": "{n, plural, one {{m} slot} other {{m} slots}}",
+      "applyNote": "Changes apply to new bookings; existing ones stay as they are."
+    },
+    "special": {
+      "title": "Special hours",
+      "add": "Add period",
+      "edit": "Edit",
+      "editAria": "Edit {name}",
+      "sub": "From {from} · daily {opens} to {closes}",
+      "empty": "No special periods for this branch."
+    }
+  },
+  "staff": {
+    "prevWeek": "Previous week",
+    "nextWeek": "Next week",
+    "thisWeek": "This week",
+    "weekLabel": "{from}–{to}",
+    "conflictAlert": "Conflict: {name} has a shift at {branch} on {day} at the same time.",
+    "conflictMore": "{n, plural, one {There is {m} more conflict this week.} other {There are {m} more conflicts this week.}}",
+    "conflictChip": "Shift at {bare}",
+    "fullDay": "Full day",
+    "fromTime": "From {time}",
+    "range": "{from}–{to}",
+    "openStaff": "Open {name}'s schedule",
+    "roles": {
+      "admin": "Administration",
+      "receptionist": "Reception",
+      "field": "Nursing",
+      "coordinator": "Coordination",
+      "accountant": "Accounts",
+      "doctor": "Doctor"
+    },
+    "footer": {
+      "staff": "{n, plural, other {{m} staff}}",
+      "hours": "{n, plural, one {{m} hour this week} other {{m} hours this week}}",
+      "leaves": "{n, plural, =0 {no leave} one {{m} leave} other {{m} leaves}}",
+      "conflicts": "{n, plural, =0 {no conflicts} one {{m} conflict} other {{m} conflicts}}"
+    },
+    "gridLabel": "Staff shift schedule"
+  },
+  "rules": {
+    "branchHint": "Rules apply to every booking at this branch: app, website and front desk",
+    "slot": {
+      "title": "Slot length",
+      "description": "How long one booking takes and the gap between bookings",
+      "slotMin": "Slot length",
+      "bufferMin": "Buffer",
+      "overrides": "Different length for some clinics",
+      "edit": "Edit",
+      "editAria": "Edit {clinic} length",
+      "addClinic": "Add clinic"
+    },
+    "window": {
+      "title": "Booking window",
+      "description": "How far ahead patients can book, and when booking closes",
+      "windowDays": "Book up to",
+      "minNotice": "Minimum notice",
+      "sameDay": "Allow same-day bookings",
+      "sameDayDesc": "When a slot is free {notice} or more ahead",
+      "sameDayDescNone": "When a slot is free",
+      "waitlist": "Waitlist",
+      "waitlistDesc": "Notify the first patient on the list when a booking is cancelled"
+    },
+    "noShow": {
+      "title": "No-shows",
+      "description": "What happens when a patient does not show up",
+      "after": "Mark as no-show after",
+      "afterHelp": "The slot is then released to another patient",
+      "autoRelease": "Release the slot automatically",
+      "block": "Block online booking after {count} no-shows",
+      "blockDesc": "Front desk can still book them"
+    },
+    "cancel": {
+      "title": "Cancellation policy",
+      "description": "Patients see this before they confirm",
+      "freeUntil": "Free cancellation until",
+      "lateFee": "Late cancellation fee (SAR)",
+      "policy": "Policy text",
+      "invalidFee": "Enter the fee in riyals, a whole number from 0 to 1000."
+    },
+    "channels": {
+      "title": "Booking channels",
+      "description": "Where this branch accepts bookings from",
+      "nabdi": "Book through Nabdi",
+      "nabdiDesc": "Nabdi app and website",
+      "online": "Online booking",
+      "onlineDesc": "Your website and booking link",
+      "walkin": "Walk-ins",
+      "walkinDesc": "Front desk adds them on the day"
+    },
+    "confirm": {
+      "title": "Confirming bookings",
+      "description": "Confirm right away or review first",
+      "auto": "Confirm automatically",
+      "autoDesc": "Confirmed when the slot is free",
+      "review": "Review first",
+      "reviewDesc": "Shows in New requests; we have {min} min to reply",
+      "reminders": "Reminder before the visit",
+      "reminder": "{before} · {channel}",
+      "before": {
+        "P1D": "1 day before",
+        "P2D": "2 days before",
+        "PT2H": "2 hours before",
+        "PT1H": "1 hour before"
+      },
+      "channel": {
+        "sms": "SMS",
+        "whatsapp": "WhatsApp",
+        "app": "Nabdi app",
+        "email": "Email"
+      }
+    },
+    "options": {
+      "minutes": "{n, plural, other {{m} min}}",
+      "noBuffer": "No buffer",
+      "days": "{n, plural, one {{m} day ahead} other {{m} days ahead}}",
+      "notice": {
+        "0": "No minimum",
+        "30": "30 min",
+        "60": "1 hour",
+        "120": "2 hours",
+        "180": "3 hours",
+        "240": "4 hours",
+        "1440": "1 day"
+      },
+      "noShowAfter": "{n, plural, other {{m} min after start}}",
+      "freeCancel": {
+        "0": "No free cancellation",
+        "2": "2 hours before",
+        "6": "6 hours before",
+        "12": "12 hours before",
+        "24": "1 day before",
+        "48": "2 days before"
+      }
+    }
+  },
+  "dialogs": {
+    "shift": {
+      "title": "Add shift",
+      "editTitle": "Edit shift",
+      "description": "{branch} · choose staff, day and time",
+      "staff": "Staff",
+      "staffPlaceholder": "Choose staff",
+      "day": "Day",
+      "type": "Shift type",
+      "morning": "Morning · {range}",
+      "evening": "Evening · {range}",
+      "custom": "Custom time",
+      "from": "From",
+      "to": "To",
+      "repeat": "Repeat weekly until end of {month}",
+      "conflictWarning": "They have a shift at {branch} that day from {time}. You will be asked to resolve it before saving.",
+      "closedDay": "The branch is closed that day. Pick another day.",
+      "cancel": "Cancel",
+      "save": "Save shift",
+      "delete": "Delete shift",
+      "range": "{from} to {to}"
+    },
+    "conflict": {
+      "title": "Shift conflict · {name}",
+      "description": "{day} · two shifts at the same time",
+      "question": "How should we fix it?",
+      "trimEnd": "End the {branch} shift at {time}",
+      "trimStart": "Start the {branch} shift at {time}",
+      "trimMoves": "{n, plural, one {{m} booking moves to {cover}} other {{m} bookings move to {cover}}}",
+      "trimNone": "No bookings are affected",
+      "trimBusy": "No doctor is free to take the bookings. Choose the other option.",
+      "trimChecking": "Checking bookings…",
+      "cancelOther": "Cancel the {branch} shift that day",
+      "cancelOtherDesc": "We notify the {branch} branch manager",
+      "back": "Back",
+      "resolve": "Resolve conflict"
+    },
+    "copyWeek": {
+      "title": "Copy last week’s shifts?",
+      "description": "Shifts from {from} to {to} are copied to this week. Days that already have shifts stay as they are.",
+      "back": "Back",
+      "confirm": "Copy"
+    },
+    "specialHours": {
+      "newTitle": "Special hours",
+      "description": "Applies to {branch} only",
+      "from": "From",
+      "to": "To",
+      "opens": "Opens",
+      "closes": "Closes",
+      "capacity": "Bookings per hour",
+      "sameEveryDay": "Same hours every day",
+      "cancel": "Cancel",
+      "save": "Save"
+    },
+    "clinicSlot": {
+      "title": "Clinic slot length",
+      "description": "Overrides the branch default",
+      "clinic": "Clinic",
+      "clinicPlaceholder": "Choose a clinic",
+      "slotMin": "Slot length",
+      "cancel": "Cancel",
+      "save": "Save"
+    }
+  },
+  "toasts": {
+    "week": {
+      "hours": "Working hours saved",
+      "hoursBody": "Applies to new bookings",
+      "shift": "Shift added",
+      "shiftBody": "{name} · {day}",
+      "shiftRepeat": "{name} · {n, plural, one {{m} shift} other {{m} shifts}}",
+      "shiftSaved": "Shift saved",
+      "shiftDeleted": "Shift deleted",
+      "rules": "Rules saved",
+      "conflict": "Conflict resolved",
+      "conflictTrimEnd": "{branch} shift now ends at {time}",
+      "conflictTrimStart": "{branch} shift now starts at {time}",
+      "conflictCancelled": "{branch} shift cancelled; branch manager told",
+      "copied": "Week copied",
+      "copiedBody": "{n, plural, =0 {No new shifts} one {{m} shift added} other {{m} shifts added}}"
+    }
+  }
+}

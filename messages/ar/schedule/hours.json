@@ -1,1 +1,253 @@
-{}
+{
+  "branchLabel": "الفرع",
+  "workingDays": {
+    "branchHint": "كل فرع له أيامه وساعاته وسعته",
+    "head": {
+      "day": "اليوم",
+      "open": "مفتوح",
+      "from": "من",
+      "to": "إلى",
+      "break": "استراحة نص ساعة",
+      "capacity": "السعة بالساعة",
+      "hours": "الساعات"
+    },
+    "toWord": "إلى",
+    "noBreak": "بدون استراحة",
+    "closedRow": "مغلق · ما نستقبل مواعيد",
+    "foot": "السعة = كم حجز نقبل في الساعة الوحدة لكل طبيب",
+    "aria": {
+      "open": "{day} مفتوح",
+      "from": "{day} · من",
+      "to": "{day} · إلى",
+      "break": "{day} · استراحة نص ساعة",
+      "capacity": "{day} · السعة بالساعة"
+    },
+    "invalidRow": "تأكد من ساعات يوم {day}: البداية قبل النهاية، والاستراحة داخل الدوام.",
+    "invalidCapacity": "السعة لازم تكون رقم من {min} إلى {max}.",
+    "summary": {
+      "title": "ملخص الأسبوع",
+      "openDays": "أيام مفتوحة",
+      "hours": "ساعات العمل",
+      "slots": "مواعيد متاحة تقريبًا",
+      "openDaysValue": "{n, plural, zero {ولا يوم} one {يوم واحد} two {يومين} few {{m} أيام} other {{m} يوم}}",
+      "hoursValue": "{n, plural, zero {0 ساعة} one {ساعة وحدة} two {ساعتين} few {{m} ساعات} other {{m} ساعة}}",
+      "slotsValue": "{n, plural, zero {0 موعد} one {موعد واحد} two {موعدين} few {{m} مواعيد} other {{m} موعد}}",
+      "applyNote": "التغيير يطبّق على المواعيد الجديدة، والمحجوزة تبقى زي ما هي."
+    },
+    "special": {
+      "title": "ساعات خاصة",
+      "add": "أضف فترة",
+      "edit": "عدّل",
+      "editAria": "عدّل {name}",
+      "sub": "من {from} · كل يوم من {opens} إلى {closes}",
+      "empty": "ما فيه فترات خاصة لهالفرع."
+    }
+  },
+  "staff": {
+    "prevWeek": "الأسبوع اللي قبل",
+    "nextWeek": "الأسبوع الجاي",
+    "thisWeek": "هالأسبوع",
+    "weekLabel": "من {from} إلى {to}",
+    "conflictAlert": "فيه تعارض: {name} عنده دوام ب{branch} يوم {day} بنفس الوقت.",
+    "conflictMore": "{n, plural, one {وفيه تعارض ثاني بهالأسبوع.} two {وفيه تعارضين ثانيين بهالأسبوع.} few {وفيه {m} تعارضات ثانية بهالأسبوع.} other {وفيه {m} تعارض ثاني بهالأسبوع.}}",
+    "conflictChip": "دوام ب{branch}",
+    "fullDay": "يوم كامل",
+    "fromTime": "من {time}",
+    "range": "{from} إلى {to}",
+    "openStaff": "افتح جدول {name}",
+    "roles": {
+      "admin": "إدارة",
+      "receptionist": "استقبال",
+      "field": "تمريض",
+      "coordinator": "تنسيق",
+      "accountant": "محاسبة",
+      "doctor": "طبيب"
+    },
+    "footer": {
+      "staff": "{n, plural, zero {ما فيه أحد من الطاقم} other {{m} من الطاقم}}",
+      "hours": "{n, plural, zero {0 ساعة هالأسبوع} one {ساعة وحدة هالأسبوع} two {ساعتين هالأسبوع} few {{m} ساعات هالأسبوع} other {{m} ساعة هالأسبوع}}",
+      "leaves": "{n, plural, zero {ما فيه إجازات} one {إجازة وحدة} two {إجازتين} few {{m} إجازات} other {{m} إجازة}}",
+      "conflicts": "{n, plural, zero {ما فيه تعارض} one {تعارض واحد} two {تعارضين} few {{m} تعارضات} other {{m} تعارض}}"
+    },
+    "gridLabel": "جدول دوام الطاقم"
+  },
+  "rules": {
+    "branchHint": "القواعد تطبّق على كل حجوزات الفرع، من التطبيق والموقع والاستقبال",
+    "slot": {
+      "title": "مدة الموعد",
+      "description": "كم ياخذ الموعد الواحد وكم فاصل بين كل موعد والثاني",
+      "slotMin": "مدة الموعد",
+      "bufferMin": "فاصل بين المواعيد",
+      "overrides": "مدة مختلفة لبعض العيادات",
+      "edit": "عدّل",
+      "editAria": "عدّل مدة {clinic}",
+      "addClinic": "أضف عيادة"
+    },
+    "window": {
+      "title": "نافذة الحجز",
+      "description": "متى يقدر المريض يحجز، ومتى يتقفل الحجز",
+      "windowDays": "يحجز قبلها بـ",
+      "minNotice": "أقل وقت قبل الموعد",
+      "sameDay": "نقبل حجز نفس اليوم",
+      "sameDayDesc": "لو فيه مكان فاضي بعد {notice} أو أكثر",
+      "sameDayDescNone": "لو فيه مكان فاضي",
+      "waitlist": "قائمة انتظار",
+      "waitlistDesc": "نبلّغ أول واحد بالقائمة لو انلغى موعد"
+    },
+    "noShow": {
+      "title": "عدم الحضور",
+      "description": "وش يصير لو المريض ما جا",
+      "after": "نعتبره ما حضر بعد",
+      "afterHelp": "بعدها الموعد يتحرر لمريض ثاني",
+      "autoRelease": "نحرر الموعد تلقائي",
+      "block": "نوقف الحجز الأونلاين بعد {count} مرات غياب",
+      "blockDesc": "يقدر يحجز من الاستقبال بس"
+    },
+    "cancel": {
+      "title": "سياسة الإلغاء",
+      "description": "المريض يشوفها قبل ما يأكد الحجز",
+      "freeUntil": "إلغاء مجاني لين",
+      "lateFee": "رسوم الإلغاء المتأخر (ر.س)",
+      "policy": "نص السياسة",
+      "invalidFee": "اكتب الرسوم بالريال، رقم صحيح من 0 إلى 1000."
+    },
+    "channels": {
+      "title": "قنوات الحجز",
+      "description": "من وين نستقبل الحجوزات في هالفرع",
+      "nabdi": "احجز عبر نبضي",
+      "nabdiDesc": "تطبيق نبضي وموقعه",
+      "online": "الحجز أونلاين",
+      "onlineDesc": "موقع المنشأة ورابط الحجز",
+      "walkin": "حضور بدون موعد",
+      "walkinDesc": "الاستقبال يسجله بنفس اليوم"
+    },
+    "confirm": {
+      "title": "تأكيد الحجز",
+      "description": "نأكد الحجز على طول أو نراجعه أول",
+      "auto": "تأكيد تلقائي",
+      "autoDesc": "الحجز يتأكد لو الوقت فاضي",
+      "review": "نراجعه أول",
+      "reviewDesc": "يطلع بالطلبات الجديدة وعندنا {min} دقيقة نرد",
+      "reminders": "التذكير قبل الموعد",
+      "reminder": "{before} · {channel}",
+      "before": {
+        "P1D": "قبل يوم",
+        "P2D": "قبل يومين",
+        "PT2H": "قبل ساعتين",
+        "PT1H": "قبل ساعة"
+      },
+      "channel": {
+        "sms": "رسالة نصية",
+        "whatsapp": "واتساب",
+        "app": "تطبيق نبضي",
+        "email": "البريد"
+      }
+    },
+    "options": {
+      "minutes": "{n, plural, one {دقيقة} two {دقيقتين} few {{m} دقايق} other {{m} دقيقة}}",
+      "noBuffer": "بدون فاصل",
+      "days": "{n, plural, one {يوم} two {يومين} few {{m} أيام} other {{m} يوم}}",
+      "notice": {
+        "0": "بدون حد",
+        "30": "نص ساعة",
+        "60": "ساعة",
+        "120": "ساعتين",
+        "180": "3 ساعات",
+        "240": "4 ساعات",
+        "1440": "يوم كامل"
+      },
+      "noShowAfter": "{n, plural, few {{m} دقايق من الموعد} other {{m} دقيقة من الموعد}}",
+      "freeCancel": {
+        "0": "ما فيه إلغاء مجاني",
+        "2": "ساعتين قبل",
+        "6": "6 ساعات قبل",
+        "12": "12 ساعة قبل",
+        "24": "يوم قبل",
+        "48": "يومين قبل"
+      }
+    }
+  },
+  "dialogs": {
+    "shift": {
+      "title": "أضف دوام",
+      "editTitle": "عدّل الدوام",
+      "description": "{branch} · حدّد الموظف واليوم والوقت",
+      "staff": "الموظف",
+      "staffPlaceholder": "اختر الموظف",
+      "day": "اليوم",
+      "type": "نوع الدوام",
+      "morning": "صباحي · {range}",
+      "evening": "مسائي · {range}",
+      "custom": "وقت مخصص",
+      "from": "من",
+      "to": "إلى",
+      "repeat": "كرره كل أسبوع لين آخر {month}",
+      "conflictWarning": "عنده دوام ب{branch} نفس اليوم من {time}. بنطلب منك تحل التعارض قبل الحفظ.",
+      "closedDay": "الفرع مقفل هاليوم، اختر يوم ثاني.",
+      "cancel": "إلغاء",
+      "save": "احفظ الدوام",
+      "delete": "احذف الدوام",
+      "range": "{from} إلى {to}"
+    },
+    "conflict": {
+      "title": "تعارض بدوام {name}",
+      "description": "{day} · عنده دوامين بنفس الوقت",
+      "question": "كيف نحله؟",
+      "trimEnd": "خلّ دوام {branch} لين {time}",
+      "trimStart": "خلّ دوام {branch} يبدأ من {time}",
+      "trimMoves": "{n, plural, one {ينتقل موعد واحد ل{cover}} two {ينتقل موعدين ل{cover}} few {ينتقل {m} مواعيد ل{cover}} other {ينتقل {m} موعد ل{cover}}}",
+      "trimNone": "ما فيه مواعيد تتأثر",
+      "trimBusy": "ما فيه طبيب فاضي ياخذ مواعيده، اختر الحل الثاني.",
+      "trimChecking": "نشيّك على المواعيد…",
+      "cancelOther": "نلغي دوام {branch} هاليوم",
+      "cancelOtherDesc": "نبلغ مدير فرع {branch}",
+      "back": "تراجع",
+      "resolve": "حل التعارض"
+    },
+    "copyWeek": {
+      "title": "ننسخ دوام الأسبوع اللي قبل؟",
+      "description": "ننسخ دوامات {from} إلى {to} على هالأسبوع. الأيام اللي فيها دوام ما نغيرها.",
+      "back": "تراجع",
+      "confirm": "انسخ"
+    },
+    "specialHours": {
+      "newTitle": "ساعات خاصة",
+      "description": "تطبّق على {branch} بس",
+      "from": "من",
+      "to": "إلى",
+      "opens": "يفتح",
+      "closes": "يقفل",
+      "capacity": "السعة بالساعة",
+      "sameEveryDay": "نفس الساعات كل أيام الأسبوع",
+      "cancel": "إلغاء",
+      "save": "احفظ"
+    },
+    "clinicSlot": {
+      "title": "مدة موعد العيادة",
+      "description": "تغلب المدة العامة للفرع",
+      "clinic": "العيادة",
+      "clinicPlaceholder": "اختر العيادة",
+      "slotMin": "مدة الموعد",
+      "cancel": "إلغاء",
+      "save": "احفظ"
+    }
+  },
+  "toasts": {
+    "week": {
+      "hours": "انحفظت ساعات العمل",
+      "hoursBody": "تطبّق على المواعيد الجديدة",
+      "shift": "انضاف الدوام",
+      "shiftBody": "{name} · {day}",
+      "shiftRepeat": "{name} · {n, plural, one {دوام واحد} two {دوامين} few {{m} دوامات} other {{m} دوام}}",
+      "shiftSaved": "انحفظ الدوام",
+      "shiftDeleted": "انحذف الدوام",
+      "rules": "انحفظت القواعد",
+      "conflict": "انحل التعارض",
+      "conflictTrimEnd": "دوام {branch} ينتهي {time}",
+      "conflictTrimStart": "دوام {branch} يبدأ {time}",
+      "conflictCancelled": "انلغى دوام {branch} وبلّغنا مدير الفرع",
+      "copied": "انتسخ الأسبوع",
+      "copiedBody": "{n, plural, zero {ما فيه دوامات جديدة} one {دوام واحد انضاف} two {دوامين انضافوا} few {{m} دوامات انضافت} other {{m} دوام انضاف}}"
+    }
+  }
+}

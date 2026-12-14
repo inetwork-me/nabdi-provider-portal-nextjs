@@ -7,9 +7,13 @@
 // Staff cell: Avatar 40 (hidden at 768) + name Label + role Caption muted. Cell padding 6, chip fills the cell.
 // Footer Caption muted. 768 = container query (@container/staff, below 48rem): no avatar, no Gregorian, chips line 1.
 // Click a chip → onShiftClick(staff, iso, shift); empty cell → onEmptyClick(staff, iso) (Add shift prefilled).
+// Wave 3 (optional props): `days` [{ date, open }] closes cells from the branch schedule (holidays included) instead of
+// closedWeekdays; `staffHref(staff)` links the staff cell (→ /schedule/staff/[id]); a shift with `clickable: false`
+// renders as a plain chip; `label` = the table's aria-label.
 import * as React from 'react'
 import { useLocale } from 'next-intl'
 import { cn } from '@/lib/utils'
+import { Link } from '@/i18n/navigation'
 import { Avatar } from '@/components/ui/avatar'
 import { addDays, formatGregorian, hijriMonthName, parseISO, toHijri, weekdayName } from '@/lib/dates'
 import { ShiftChip } from './shift-chip'
@@ -23,14 +27,17 @@ const T = {
  * weekStart (ISO Sunday), today (ISO), closedWeekdays ([5] = Friday), staff: [{ id, name, role, initials,
  * shifts: { [iso]: { kind, label?, detail? } } }], footer (node), onShiftClick, onEmptyClick.
  */
-export function StaffWeekGrid({ weekStart, today, closedWeekdays = [5], staff = [], footer, onShiftClick, onEmptyClick, className }) {
+export function StaffWeekGrid({ weekStart, today, closedWeekdays = [5], days: dayInfo, staff = [], footer, onShiftClick, onEmptyClick, staffHref, label, className }) {
   const locale = useLocale()
   const days = Array.from({ length: 7 }, (_, i) => addDays(weekStart, i))
-  const isClosed = (iso) => closedWeekdays.includes(parseISO(iso).getUTCDay())
+  const isClosed = (iso) => {
+    const info = dayInfo?.find((d) => d.date === iso)
+    return info ? !info.open : closedWeekdays.includes(parseISO(iso).getUTCDay())
+  }
 
   return (
     <div data-slot="staff-week-grid" className={cn('@container/staff overflow-hidden rounded-xl border border-border bg-card', className)}>
-      <table className="w-full table-fixed border-collapse">
+      <table className="w-full table-fixed border-collapse" aria-label={label}>
         <colgroup>
           <col className="w-[210px] @max-3xl/staff:w-[130px]" />
           {days.map((d) => (
@@ -72,7 +79,16 @@ export function StaffWeekGrid({ weekStart, today, closedWeekdays = [5], staff = 
                 <div className="flex items-center gap-3">
                   <Avatar initials={s.initials} className="@max-3xl/staff:hidden" />
                   <div className="flex min-w-0 flex-col">
-                    <span className="type-label text-foreground @max-3xl/staff:type-label-sm">{s.name}</span>
+                    {staffHref ? (
+                      <Link
+                        href={staffHref(s)}
+                        className="rounded-sm type-label text-foreground underline-offset-4 outline-none hover:underline max-lg:inline-flex max-lg:min-h-11 max-lg:items-center focus-visible:ring-[3px] focus-visible:ring-ring/50 @max-3xl/staff:type-label-sm"
+                      >
+                        {s.name}
+                      </Link>
+                    ) : (
+                      <span className="type-label text-foreground @max-3xl/staff:type-label-sm">{s.name}</span>
+                    )}
                     <span className="type-caption text-muted-foreground">{s.role}</span>
                   </div>
                 </div>
@@ -93,7 +109,7 @@ export function StaffWeekGrid({ weekStart, today, closedWeekdays = [5], staff = 
                         kind={shift.kind}
                         label={shift.label}
                         detail={shift.detail}
-                        onClick={onShiftClick ? () => onShiftClick(s, iso, shift) : undefined}
+                        onClick={onShiftClick && shift.clickable !== false ? () => onShiftClick(s, iso, shift) : undefined}
                       />
                     ) : onEmptyClick ? (
                       <button
