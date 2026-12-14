@@ -154,6 +154,8 @@ export function VisitsView({ data, filters, today }) {
         rowLabel={(r) => `${r.id} · ${f.name(r.patient?.name)}`}
         rowActions={(r) => <VisitRowMenu row={r} />}
         actionsHeader={t('cols.actions')}
+        headerHideBelow="lg"
+        cellClassName="h-[71px] max-lg:h-20 max-lg:py-2"
         caption={t('caption')}
         className="[&>div:first-child]:rounded-xl [&>div:first-child]:shadow-sm"
         empty={

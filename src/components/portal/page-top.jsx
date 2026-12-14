@@ -6,7 +6,8 @@
 //   Page actions at the logical end, gap 2, Buttons default (36): LEFT → RIGHT in both languages export · secondary ·
 //   primary (= primary rightmost; DOM in reading order via primaryRightmost). No tabs → actions-only row at the end.
 //   No actions and no tabs → renders nothing.
-//   Below 1024 (768 frame 17:6451): only the primary, as a round Icon Button (aria-label + tooltip = its label).
+//   Below 1024 (768 frame 17:6451): only the primary, as a round Icon Button (aria-label + tooltip = its label); the tab
+//   triggers are 44 px tall there (touch targets, brief §7.9; lead decision Wave 4 Q5).
 // GreetingRow (Dashboard only, 64:26474 / EN 61:6721): ~52 high; greeting (Title) + date line (Caption muted) at the
 //   start, page actions at the end (same rules).
 // Role-only actions (brief §6g): `disabledReason` keeps the action visible but disabled, with the reason as a tooltip
@@ -142,7 +143,7 @@ export function TabsRow({ tabs, value, onValueChange, label, actions, className 
         <Tabs value={value} onValueChange={change} className="min-w-0">
           <TabsList aria-label={label}>
             {tabs.map((tab) => (
-              <TabsTrigger key={tab.value} value={tab.value} icon={tab.icon} count={tab.count}>
+              <TabsTrigger key={tab.value} value={tab.value} icon={tab.icon} count={tab.count} className="max-lg:h-11 max-lg:px-3.5">
                 {tab.label}
               </TabsTrigger>
             ))}

@@ -21,6 +21,7 @@ import {
   ResponsiveDialogTitle,
 } from '@/components/nabdi/responsive-dialog'
 import { useModuleAction } from '@/hooks/use-module-action'
+import { notify } from '@/components/nabdi/notify'
 import { firstName, ltr, useHomeCareFormat } from './format'
 
 export function AutoAssignDialog({ open, onClose }) {
@@ -46,10 +47,18 @@ export function AutoAssignDialog({ open, onClose }) {
   const total = preview ? preview.assigned.length + preview.unplaced.length : 0
   const ready = state.status === 'ready' && preview.assigned.length > 0
 
+  // N12: the previewed pairs go with the run; if loads changed meanwhile the server answers 409 previewChanged with a
+  // fresh preview, shown here with the error copy (nothing was assigned).
   const submit = async () => {
     const ids = [...preview.assigned.map((a) => a.id), ...preview.unplaced.map((u) => u.id)]
-    const res = await run('auto-assign', { ids }, { success: (r) => [t('toasts.auto', { count: r.count }), t('toasts.autoDesc')] })
-    if (res) onClose()
+    const pairs = preview.assigned.map((a) => ({ id: a.id, practitionerId: a.practitionerId }))
+    try {
+      const res = await run('auto-assign', { ids, pairs }, { silent: true, success: (r) => [t('toasts.auto', { count: r.count }), t('toasts.autoDesc')] })
+      if (res) onClose()
+    } catch (e) {
+      if (e.code === 'previewChanged' && e.data?.preview) setState({ status: 'ready', preview: e.data.preview, changed: errorText(e.code) })
+      else notify.error(errorText(e.code))
+    }
   }
 
   const pracName = (id) => preview.assigned.find((a) => a.practitionerId === id)?.practitioner
@@ -87,6 +96,11 @@ export function AutoAssignDialog({ open, onClose }) {
           )}
           {state.status === 'ready' && (
             <>
+              {state.changed && (
+                <Alert variant="warning" live>
+                  <AlertTitle>{state.changed}</AlertTitle>
+                </Alert>
+              )}
               <ul aria-label={td('listLabel')} className="flex flex-col rounded-lg border border-border py-1">
                 {preview.assigned.map((a) => (
                   <li key={a.id} className="flex items-center justify-between gap-4 px-4 py-2.5">

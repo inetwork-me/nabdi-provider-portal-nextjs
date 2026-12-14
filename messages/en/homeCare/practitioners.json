@@ -30,7 +30,8 @@
     "empty": {
       "title": "No practitioners yet",
       "body": "Add the nurses and physiotherapists who visit patients at home; we check their licences with SCFHS."
-    }
+    },
+    "mobileEnding": "Ending in {last4}"
   },
   "dialogs": {
     "pracSheet": {
@@ -92,7 +93,8 @@
         "nameOther": "Enter the name in Arabic.",
         "areas": "Choose at least one district.",
         "services": "Choose at least one service."
-      }
+      },
+      "mobileKeep": "Leave blank to keep the current number"
     },
     "pausePrac": {
       "title": "Pause visits for {name}?",

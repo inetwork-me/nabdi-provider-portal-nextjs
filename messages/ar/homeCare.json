@@ -120,7 +120,8 @@
     "leave": "إجازة اليوم",
     "service": "{sex, select, f {ما تقدم هالخدمة} other {ما يقدم هالخدمة}}",
     "limit": "{sex, select, f {وصلت حدها اليومي} other {وصل حده اليومي}}",
-    "busy": "{sex, select, f {عندها زيارة بنفس الوقت} other {عنده زيارة بنفس الوقت}}"
+    "busy": "{sex, select, f {عندها زيارة بنفس الوقت} other {عنده زيارة بنفس الوقت}}",
+    "busyUntil": "{sex, select, f {مشغولة لين {time}} other {مشغول لين {time}}}"
   },
   "load": {
     "count": "{count} من {limit} زيارات",
@@ -149,7 +150,7 @@
     "byLocation": "بالموقع",
     "confirmed": "المريضة أكدت الجلسة برمزها",
     "codeHint": "6 أرقام من تطبيق نبضي أو رسالة",
-    "done": "{sex, select, f {خلصت وسجّلت خروج} other {خلص وسجّل خروج}}",
+    "done": "{sex, select, f {خلصت وسجّلت خروج} other {خلصت وسجّل خروج}}",
     "settlement": "المبلغ يدخل تسوية الأسبوع",
     "cancelled": "انلغت الزيارة",
     "notHome": "المريض ما كان موجود"
@@ -187,6 +188,7 @@
     "pracResumedDesc": "{sex, select, f {{name} تستلم زيارات جديدة} other {{name} يستلم زيارات جديدة}}"
   },
   "errors": {
+    "previewChanged": "تغيّر التوزيع من آخر معاينة، راجع الاقتراح الجديد.",
     "wrongStatus": "حالة الزيارة ما تسمح بهالإجراء.",
     "unavailable": "الممارس هذا ما يقدر يستلمها الحين.",
     "pendingApproval": "فيه طلب تبديل ينتظر رد المريض.",

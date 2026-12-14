@@ -1,6 +1,6 @@
 'use client'
 
-// Supply Rating (local pattern, map §1.3): the text "★ 4.7" with ONLY the ★ in text-warning (amber, never gold).
+// Rating (map §1.3, Figma B 2026:3712): outline iconsax `star-1` in text-warning (amber, never gold) + the value.
 // RatingInput (Rate dialog 141:4533): 5 `star-1` icons, amber when selected, muted when not; fills from the logical
 // start. Keyboard: a radiogroup — arrows move (mirrored in RTL by Radix-like logic below), Home/End, 1–5 keys.
 import * as React from 'react'
@@ -13,13 +13,14 @@ const T = {
   stars: { ar: (n) => (n === 1 ? 'نجمة وحدة' : n === 2 ? 'نجمتين' : `${n} نجوم`), en: (n) => `${n} star${n > 1 ? 's' : ''}` },
 }
 
-/** "★ 4.7" (+ optional suffix like "· 41"). */
+/** Outline star + "4.7" (+ optional suffix like "· 41"). */
 export function Rating({ value, decimals = 1, suffix, className }) {
   const locale = useLocale()
   const v = Number(value).toFixed(decimals)
   return (
-    <span className={cn('inline-flex items-center gap-1 tabular-nums', className)} aria-label={T.outOf[locale](v)}>
-      <span aria-hidden="true" className="text-warning">★</span>
+    // LTR in both languages: the star sits left of the value as drawn (AR «4.9 ☆», EN "☆ 4.9").
+    <span dir="ltr" className={cn('inline-flex items-center gap-1 tabular-nums', className)} aria-label={T.outOf[locale](v)}>
+      <Icon name="star-1" size={16} aria-hidden="true" className="shrink-0 text-warning" />
       <span aria-hidden="true">
         <bdi>{v}</bdi>
         {suffix}

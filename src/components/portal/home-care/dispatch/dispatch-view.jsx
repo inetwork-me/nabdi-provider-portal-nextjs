@@ -169,7 +169,9 @@ function AssignedCard({ rows, className }) {
       {rows.length ? (
         <ul>
           {rows.map((r) => {
-            const line2 = [f.service(r), r.planId && r.sessionNo ? t('session', { n: String(r.sessionNo), total: String(r.sessionsTotal ?? '–') }) : null, f.name(r.practitioner?.name)].filter(Boolean).join(' · ')
+            // Plan sessions read short as drawn: «علاج طبيعي · الجلسة 5 من 12» / "Physio · session 5 of 12".
+            const service = r.planId && t.has(`serviceShort.${r.serviceKey}`) ? t(`serviceShort.${r.serviceKey}`) : f.service(r)
+            const line2 = [service, r.planId && r.sessionNo ? t('session', { n: String(r.sessionNo), total: String(r.sessionsTotal ?? '–') }) : null, f.name(r.practitioner?.name)].filter(Boolean).join(' · ')
             return (
               <li key={r.id} className="border-t border-border">
                 <Link
@@ -231,6 +233,8 @@ function PractitionersCard({ rows, className }) {
             const cell = (
               <PractitionerCell
                 practitioner={p}
+                wrapName
+                sub={t.has(`profession.${p.profession}`) ? t(`profession.${p.profession}`, { sex: p.sex ?? 'm' }) : undefined}
                 trailing={
                   <span className="flex shrink-0 items-center gap-3">
                     <LoadBar done={p.load.count} capacity={p.load.limit} />
@@ -263,6 +267,17 @@ function PractitionersCard({ rows, className }) {
   )
 }
 
+// «زيارات اليوم الموزّعة» as drawn (2025:54, 4 rows): the latest closed visit (done / not home) leads, then the open
+// ones by time (fewer open → more of the latest closed); capped at 4 rows, «كل الزيارات» opens the rest. Rows stay in time order as drawn.
+const ASSIGNED_ROWS = 4
+function assignedWindow(rows) {
+  const closed = rows.filter((r) => CLOSED_VISIT.includes(r.status))
+  const open = rows.filter((r) => !CLOSED_VISIT.includes(r.status))
+  const nOpen = Math.min(open.length, ASSIGNED_ROWS - Math.min(1, closed.length))
+  const nClosed = Math.min(closed.length, ASSIGNED_ROWS - nOpen)
+  return [...(nClosed ? closed.slice(-nClosed) : []), ...open.slice(0, nOpen)]
+}
+
 export function DispatchView({ data }) {
   const { role } = usePageContext()
   const canDispatch = allowed(role, { flow: 'dispatch' })
@@ -272,7 +287,7 @@ export function DispatchView({ data }) {
       <div className="flex min-w-0 flex-col gap-4 lg:grid lg:grid-cols-[minmax(0,1fr)_380px] lg:items-start">
         <div className="contents lg:flex lg:min-w-0 lg:flex-col lg:gap-4">
           <AwaitingCard rows={data.awaiting} count={data.kpis.awaiting} canDispatch={canDispatch} className="max-lg:order-1" />
-          <AssignedCard rows={data.assigned.filter((r) => !CLOSED_VISIT.includes(r.status))} className="max-lg:order-3" />
+          <AssignedCard rows={assignedWindow(data.assigned)} className="max-lg:order-3" />
         </div>
         <div className="contents lg:flex lg:min-w-0 lg:flex-col lg:gap-4">
           <MapCard map={data.map} className="max-lg:order-2" />

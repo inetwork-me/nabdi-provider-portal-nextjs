@@ -139,7 +139,11 @@ export function SubstituteDialog({ visit, open, onOpenChange, onDone }) {
           name: n.full(c.practitioner?.name),
           role: role(c.practitioner ?? {}),
         })
-      : `${td('option', { name: n.full(c.practitioner?.name), role: role(c.practitioner ?? {}) })} · ${t(`reason.${c.reason}`, { sex: sexOf(c.practitioner) })}`,
+      : `${td('option', { name: n.full(c.practitioner?.name), role: role(c.practitioner ?? {}) })} · ${
+          c.busyWith
+            ? t('reason.busyUntil', { sex: sexOf(c.practitioner), time: time12(c.busyWith.freeAt, locale) })
+            : t(`reason.${c.reason}`, { sex: sexOf(c.practitioner) })
+        }`,
   }))
   const reasons = data?.reasons?.length ? data.reasons : ['late', 'emergency', 'load']
   const loading = open && !data

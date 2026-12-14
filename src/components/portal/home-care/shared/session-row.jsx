@@ -25,12 +25,6 @@ export function time12(hhmm, locale) {
   return `${((h + 11) % 12) + 1}:${String(m).padStart(2, '0')} ${suffix}`
 }
 
-/**
- * session: planDetail().sessions[i] ({ no, date, time, status, confirmedAt, caption, practitioner }).
- * showPractitioner (default true) · trailing: node after the badge (e.g. a ⋯ menu).
- * timeInCaption: put the time in the caption instead of the date line (Figma: upcoming rows).
- * dateLabel: replaces the Hijri date on the date line (e.g. «اليوم»).
- */
 /** Only the digits are LTR, so «ص/م» stays after the number in Arabic. */
 export function Time12({ hhmm, locale }) {
   const [num, suffix] = time12(hhmm, locale).split(' ')
@@ -42,24 +36,45 @@ export function Time12({ hhmm, locale }) {
   )
 }
 
-export function SessionRow({ session, showPractitioner = true, timeInCaption = false, dateLabel, trailing, className }) {
+/**
+ * session: planDetail().sessions[i] ({ no, date, time, status, confirmedAt, caption, practitioner }).
+ * showPractitioner (default true) · trailing: node after the badge (e.g. a ⋯ menu).
+ * time: where the time goes (Figma 2028:3478) — 'title' «4 رجب · 9:30 ص» (default) · 'caption' at the end of the
+ * caption «ماجد السبيعي · 9:30 ص» (upcoming rows) · 'none' (done rows show the date only).
+ * dateLabel: word before the time on the title line, e.g. «4 رجب · اليوم 9:30 ص» / "4 Rajab · Today 9:30 AM".
+ * timeInCaption: legacy alias of time="caption".
+ */
+export function SessionRow({ session, showPractitioner = true, time, timeInCaption = false, dateLabel, trailing, className }) {
   const locale = useLocale()
   const tone = SESSION_TONE[session.status] ?? 'muted'
   const caption = pick(session.caption, locale)
+  const where = session.time ? (time ?? (timeInCaption ? 'caption' : 'title')) : 'none'
+  const captionParts = [caption, showPractitioner ? pick(session.practitioner?.name, locale) : null].filter(Boolean)
   return (
-    <div data-session={session.no} aria-current={session.current ? 'step' : undefined} className={cn('flex min-h-11 items-center gap-3 py-3', className)}>
+    <div data-session={session.no} aria-current={session.current ? 'step' : undefined} className={cn('flex min-h-11 items-center gap-3 py-2.5', className)}>
       <span className={cn('flex size-8 shrink-0 items-center justify-center rounded-full type-label-sm tabular-nums', CIRCLE[tone])} dir="ltr">
         {session.no}
       </span>
       <div className="flex min-w-0 flex-1 flex-col">
         <span className="type-label-sm text-foreground">
-          {dateLabel ?? formatHijri(session.date, locale, { year: false })}
-          {!timeInCaption && session.time ? <> · <Time12 hhmm={session.time} locale={locale} /></> : null}
+          {formatHijri(session.date, locale, { year: false })}
+          {where === 'title' ? (
+            <>
+              {' · '}
+              {dateLabel ? `${dateLabel} ` : null}
+              <Time12 hhmm={session.time} locale={locale} />
+            </>
+          ) : null}
         </span>
-        {(caption || (showPractitioner && session.practitioner) || (timeInCaption && session.time)) && (
+        {(captionParts.length > 0 || where === 'caption') && (
           <span className="truncate type-caption text-muted-foreground">
-            {timeInCaption && session.time ? <><Time12 hhmm={session.time} locale={locale} />{caption || session.practitioner ? ' · ' : ''}</> : null}
-            {[caption, showPractitioner ? pick(session.practitioner?.name, locale) : null].filter(Boolean).join(' · ')}
+            {captionParts.join(' · ')}
+            {where === 'caption' ? (
+              <>
+                {captionParts.length ? ' · ' : ''}
+                <Time12 hhmm={session.time} locale={locale} />
+              </>
+            ) : null}
           </span>
         )}
       </div>

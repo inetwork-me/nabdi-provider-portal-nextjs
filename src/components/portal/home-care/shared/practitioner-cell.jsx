@@ -19,7 +19,8 @@ export function PractitionerAvatar({ practitioner, size = 'default', className }
 }
 
 /** sub: node to replace the profession line (e.g. «2.8 كم · فاضية من 10:30»); trailing: node at the end (badge, menu). */
-export function PractitionerCell({ practitioner, sub, trailing, size = 'default', className }) {
+/** wrapName: the name wraps to two lines instead of truncating (narrow columns, Figma Dispatch EN 2037:5402). */
+export function PractitionerCell({ practitioner, sub, trailing, size = 'default', wrapName = false, className }) {
   const locale = useLocale()
   const t = useTranslations('homeCare.profession')
   if (!practitioner) return null
@@ -27,7 +28,7 @@ export function PractitionerCell({ practitioner, sub, trailing, size = 'default'
     <div className={cn('flex min-w-0 items-center gap-3', className)}>
       <PractitionerAvatar practitioner={practitioner} size={size} />
       <div className="flex min-w-0 flex-1 flex-col">
-        <span className="truncate type-label-sm text-foreground">{pick(practitioner.name, locale)}</span>
+        <span className={cn('type-label-sm text-foreground', wrapName ? 'line-clamp-2 break-words' : 'truncate')}>{pick(practitioner.name, locale)}</span>
         <span className="truncate type-caption text-muted-foreground">{sub ?? (practitioner.profession ? t(practitioner.profession, { sex: practitioner.sex ?? 'm' }) : null)}</span>
       </div>
       {trailing}

@@ -18,6 +18,8 @@ import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow, TableCap
  * rowLabel(row) → accessible name of the row link (defaults to the title cell's text if it is a string).
  * caption → sr-only table caption. empty → node shown when rows is empty.
  * actionsHideBelow: 'md' | 'lg' → the actions column only from that width (e.g. Bookings List 768 draws no ⋯).
+ * headerHideBelow: 'lg' → the header row is visually hidden below lg (kept for screen readers and column widths; Home
+ *   care Visits / Practitioners 768 draw no header). cellClassName → extra classes on every body cell (e.g. row height).
  * footer → node drawn as the last row INSIDE the table card (top border; e.g. «يعرض 9 من 32 خدمة» + Pager). Below md
  *   it sits under the stacked cards.
  */
@@ -82,6 +84,8 @@ export function DataTable({
   rowLabel,
   actionsHeader,
   actionsHideBelow,
+  headerHideBelow,
+  cellClassName,
   caption,
   empty,
   footer,
@@ -103,14 +107,14 @@ export function DataTable({
         <Table>
           {caption && <TableCaption className="sr-only">{caption}</TableCaption>}
           <TableHeader>
-            <TableRow>
+            <TableRow className={cn(headerHideBelow === 'lg' && 'max-lg:border-0')}>
               {columns.map((c) => (
-                <TableHead key={c.key} style={c.width ? { width: c.width } : undefined} className={cn(ALIGN[c.align], HIDE[c.hideBelow], c.headClassName)}>
-                  {c.header}
+                <TableHead key={c.key} style={c.width ? { width: c.width } : undefined} className={cn(ALIGN[c.align], HIDE[c.hideBelow], headerHideBelow === 'lg' && 'max-lg:h-0 max-lg:p-0', c.headClassName)}>
+                  {headerHideBelow === 'lg' ? <span className="max-lg:sr-only">{c.header}</span> : c.header}
                 </TableHead>
               ))}
               {rowActions && (
-                <TableHead className={cn('w-12', HIDE[actionsHideBelow])}>
+                <TableHead className={cn('w-12', HIDE[actionsHideBelow], headerHideBelow === 'lg' && 'max-lg:h-0 max-lg:p-0')}>
                   <span className="sr-only">{actionsHeader}</span>
                 </TableHead>
               )}
@@ -129,7 +133,7 @@ export function DataTable({
                   className={cn(href && 'relative cursor-pointer', cp.className)}
                 >
                   {columns.map((c) => (
-                    <TableCell key={c.key} className={cn(ALIGN[c.align], HIDE[c.hideBelow], c.className)}>
+                    <TableCell key={c.key} className={cn(ALIGN[c.align], HIDE[c.hideBelow], cellClassName, c.className)}>
                       {href && c.key === linkCol ? (
                         <RowLink href={href} linkAs={linkAs} label={labelOf(r)}>
                           {c.cell ? c.cell(r) : r[c.key]}
@@ -141,7 +145,7 @@ export function DataTable({
                       )}
                     </TableCell>
                   ))}
-                  {rowActions && <TableCell className={cn('relative z-10 w-12 px-2 text-end', HIDE[actionsHideBelow])}>{rowActions(r)}</TableCell>}
+                  {rowActions && <TableCell className={cn('relative z-10 w-12 px-2 text-end', HIDE[actionsHideBelow], cellClassName)}>{rowActions(r)}</TableCell>}
                 </TableRow>
               )
             })}

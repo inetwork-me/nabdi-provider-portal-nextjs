@@ -50,6 +50,8 @@ export function AssignDialog({ row, open, onClose }) {
   }
 
   const meta = (c) => {
+    // S7: on a live visit now → «مشغول لين 11:25 ص» (server busyWith.freeAt).
+    if (!c.ok && c.busyWith) return t('reason.busyUntil', { sex: c.practitioner?.sex ?? 'm', time: f.time(c.busyWith.freeAt) })
     if (!c.ok) return t(`reason.${c.reason}`, { sex: c.practitioner?.sex ?? 'm' })
     const parts = [td('meta', { km: km1(c.km), count: String(c.load.count), limit: String(c.load.limit) })]
     if (c.practitionerId === suggestion?.practitionerId) parts.push(td('closest'))

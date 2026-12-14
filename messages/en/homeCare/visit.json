@@ -71,7 +71,21 @@
       "substitutePending": "{sex, select, f {A request is waiting for her reply} other {A request is waiting for his reply}}",
       "linkStatus": "The link only works until the visit arrives"
     },
-    "more": "More actions"
+    "more": "More actions",
+    "substituteEnded": {
+      "withdrawn": {
+        "title": "Change request withdrawn; the patient doesn’t need to reply",
+        "body": "The visit carried on with {name}."
+      },
+      "started": {
+        "title": "The patient’s reply came after the visit started",
+        "body": "{sex, select, f {Nothing changed: the visit stays with {name}, and we let her know.} other {Nothing changed: the visit stays with {name}, and we let him know.}}"
+      },
+      "unavailable": {
+        "title": "{sub} was no longer available when the patient agreed",
+        "body": "{sex, select, f {Nothing changed: the visit stays with {name}, and we let her know.} other {Nothing changed: the visit stays with {name}, and we let him know.}}"
+      }
+    }
   },
   "dialogs": {
     "substitute": {

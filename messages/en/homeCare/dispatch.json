@@ -31,7 +31,10 @@
       "all": "All visits",
       "session": "session {n} of {total}",
       "eta": "On the way · {n} min",
-      "none": "No visits assigned today"
+      "none": "No visits assigned today",
+      "serviceShort": {
+        "physio": "Physio"
+      }
     },
     "map": {
       "title": "On the map",
@@ -40,7 +43,12 @@
     "practitioners": {
       "title": "Practitioners today",
       "open": "Open {name}'s profile",
-      "none": "No practitioners on shift today"
+      "none": "No practitioners on shift today",
+      "profession": {
+        "nurse": "Nurse",
+        "physio": "Physiotherapist",
+        "phlebotomist": "Phlebotomist"
+      }
     }
   },
   "visits": {

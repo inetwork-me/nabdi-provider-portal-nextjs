@@ -61,7 +61,10 @@
         "payment": "Payment",
         "paid": "Paid on Nabdi · released per session",
         "due": "Awaiting payment on Nabdi · released per session",
-        "releaseNote": "Each session is confirmed with the patient’s code; its amount then joins the weekly settlement."
+        "releaseNote": "Each session is confirmed with the patient’s code; its amount then joins the weekly settlement.",
+        "specialtyShort": {
+          "orthopedics": "Ortho"
+        }
       },
       "reasons": {
         "done": "This plan is finished; it can't be changed.",

@@ -95,7 +95,7 @@ function SessionsCard({ detail, today }) {
               <SessionRow
                 session={session}
                 showPractitioner={showPractitioner}
-                timeInCaption={s.status === 'scheduled'}
+                time={['done', 'missed', 'cancelled'].includes(s.status) ? 'none' : current || s.date === today ? 'title' : 'caption'}
                 dateLabel={s.date === today ? tl('today') : undefined}
                 className="px-5"
               />
@@ -142,9 +142,12 @@ function PatientCard({ detail, today }) {
   const f = usePlanFormat(today)
   const { patient, plan, referrer } = detail
   if (!patient) return null
+  // The referrer's clinic specialty reads short as drawn (2028:3478 «· عظام» / "· Ortho"); unknown ones stay full.
+  const specKey = String(referrer?.specialty?.en ?? '').toLowerCase().replace(/[^a-z]+/g, '-')
+  const specialty = (x) => (specKey && tp.has(`specialtyShort.${specKey}`) ? tp(`specialtyShort.${specKey}`) : f.name(x))
   const meta = [tp('sex', { sex: patient.sex ?? 'm' }), patient.age != null ? tp('age', { n: patient.age }) : null, f.name(patient.district?.name)].filter(Boolean).join(' · ')
   const rows = [
-    referrer && { key: 'referrer', label: tp('referrer'), value: [f.name(referrer.name), f.name(referrer.specialty)].filter(Boolean).join(' · ') },
+    referrer && { key: 'referrer', label: tp('referrer'), value: [f.name(referrer.name), specialty(referrer.specialty)].filter(Boolean).join(' · ') },
     plan.surgery && { key: 'surgery', label: tp('surgery'), value: [f.name(plan.surgery.name), plan.surgery.date ? f.day(plan.surgery.date) : null].filter(Boolean).join(' · ') },
     plan.payment && { key: 'payment', label: tp('payment'), value: plan.payment.paid ? tp('paid') : tp('due') },
   ].filter(Boolean)

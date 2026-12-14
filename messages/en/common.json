@@ -14,5 +14,11 @@
     "tryAgain": "Try again",
     "contactSupport": "Contact support",
     "loading": "Loading…"
+  },
+  "notFound": {
+    "crumb": "Page not found",
+    "title": "We couldn’t find this page",
+    "body": "The link may be old, the page may have been removed, or you don’t have access to it.",
+    "action": "Back to home"
   }
 }

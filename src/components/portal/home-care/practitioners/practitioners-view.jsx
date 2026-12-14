@@ -180,7 +180,11 @@ export function PractitionersView({ data, options, branchNames, defaultBranch })
     go({ q: '', profession: 'all' })
   }
 
-  const branchOf = (r) => branchShort(branchNames[r.branchId], locale) || r.branchId
+  // S4 / D2: the label branch (Turki, Hind «النسيم») is shown; scope still uses branchId.
+  const branchOf = (r) => {
+    const id = r.branchLabelId ?? r.homeBranchId ?? r.branchId
+    return branchShort(branchNames[id], locale) || id
+  }
   const role = (r) => t(`profession.${r.profession}`, { sex: sexOf(r) })
   // ?open=<id> (Dispatch rows of builder A): opened on load above (only ids in this role's scoped rows); closing clears it.
   const close = (o) => {
@@ -296,6 +300,8 @@ export function PractitionersView({ data, options, branchNames, defaultBranch })
             />
           )}
           actionsHeader={tp('cols.actions')}
+          headerHideBelow="lg"
+          cellClassName="h-[73px] max-lg:h-16"
           caption={tp('caption')}
           empty={
             <Card className="items-center justify-center border-0 px-6 py-16 shadow-none">
@@ -318,7 +324,7 @@ export function PractitionersView({ data, options, branchNames, defaultBranch })
           }
         />
       </div>
-      <PractitionerSheet id={overlay?.kind === 'sheet' ? overlay.id : current?.id} open={overlay?.kind === 'sheet'} onOpenChange={close} />
+      <PractitionerSheet id={overlay?.kind === 'sheet' ? overlay.id : current?.id} open={overlay?.kind === 'sheet'} onOpenChange={close} branchNames={branchNames} />
       <PractitionerFormSheet
         mode="add"
         open={overlay?.kind === 'add'}

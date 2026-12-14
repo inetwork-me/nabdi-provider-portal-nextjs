@@ -143,9 +143,10 @@ export function useResumePractitioner() {
 
 /**
  * id: practitioner id. open / onOpenChange. onChanged(): after an edit / resume from inside the sheet.
+ * branchNames ({ id: { name, short } }): names for the subtitle branch when it is outside the form options (D2 «النسيم»).
  * The Edit sheet opens from the footer by itself (no wiring needed on other pages).
  */
-export function PractitionerSheet({ id, open, onOpenChange, onChanged }) {
+export function PractitionerSheet({ id, open, onOpenChange, onChanged, branchNames }) {
   const t = useTranslations('homeCare')
   const td = useTranslations('homeCare.dialogs.pracSheet')
   const tc = useTranslations('common.errors')
@@ -165,8 +166,9 @@ export function PractitionerSheet({ id, open, onOpenChange, onChanged }) {
 
   const p = data?.practitioner
   const sex = sexOf(p)
-  const branch = p && data.options?.branches?.find((b) => b.id === p.branchId)
-  const branchName = branch ? branchShort(branch, locale) : (p?.branchId ?? '')
+  const labelBranchId = p && (p.branchLabelId ?? p.homeBranchId ?? p.branchId)
+  const branch = p && (data.options?.branches?.find((b) => b.id === labelBranchId) ?? data.branchLabel ?? branchNames?.[labelBranchId])
+  const branchName = branch ? branchShort(branch, locale) : (labelBranchId ?? '')
   const assignReason =
     data && !data.rights?.assign ? (data.reasons?.assign === 'unavailable' ? td('assignUnavailable', { sex }) : tc('forbidden')) : undefined
   const editReason = data && !data.rights?.edit ? tc('forbidden') : undefined
@@ -368,7 +370,15 @@ export function PractitionerSheet({ id, open, onOpenChange, onChanged }) {
 
 /* ---------------- Add / Edit sheet ---------------- */
 
-const localMobile = (m) => String(m ?? '').replace(/^\+966\s*/, '')
+// S10: the raw mobile never reaches the browser. Edit starts with an empty mobile field whose placeholder is the masked
+// number («5• ••• 2290»); `mobile` is sent only when the coordinator types a new one.
+const localMasked = (m) => String(m ?? '').replace(/^\+966\s*/, '')
+const formOf = (data) =>
+  data?.form && {
+    ...data.form,
+    mobileMasked: data.form.mobileMasked ?? data.practitioner?.mobileMasked ?? '',
+    mobileLast4: data.form.mobileLast4 ?? data.practitioner?.mobileLast4 ?? null,
+  }
 
 function initialForm(mode, form, options, locale, defaultBranch) {
   if (mode === 'edit' && form) {
@@ -379,7 +389,9 @@ function initialForm(mode, form, options, locale, defaultBranch) {
       sex: form.sex,
       profession: form.profession,
       scfhs: form.scfhs,
-      mobile: localMobile(form.mobile),
+      mobile: '',
+      mobileMasked: form.mobileMasked ?? '',
+      mobileLast4: form.mobileLast4 ?? null,
       branchId: form.branchId,
       dailyLimit: String(form.dailyLimit),
       areas: form.areas ?? [],
@@ -395,6 +407,8 @@ function initialForm(mode, form, options, locale, defaultBranch) {
     profession: 'nurse',
     scfhs: '',
     mobile: '',
+    mobileMasked: '',
+    mobileLast4: null,
     branchId: branches.find((b) => b.id === defaultBranch)?.id ?? branches[0]?.id ?? '',
     dailyLimit: '5',
     areas: [],
@@ -410,6 +424,7 @@ function initialForm(mode, form, options, locale, defaultBranch) {
 export function PractitionerFormSheet({ mode = 'add', open, onOpenChange, id, data: given, options: givenOptions, defaultBranch, onDone }) {
   const t = useTranslations('homeCare')
   const td = useTranslations('homeCare.dialogs.pracForm')
+  const tp = useTranslations('homeCare.practitioners')
   const locale = useLocale()
   const uid = React.useId()
   const { run, pending } = useModuleAction('homeCare')
@@ -417,14 +432,14 @@ export function PractitionerFormSheet({ mode = 'add', open, onOpenChange, id, da
   const data = given?.form ? given : fetched
   const options = givenOptions ?? data?.options
   const ready = mode === 'add' || Boolean(data?.form)
-  const [form, setForm] = React.useState(() => initialForm(mode, data?.form, options, locale, defaultBranch))
+  const [form, setForm] = React.useState(() => initialForm(mode, formOf(data), options, locale, defaultBranch))
   const [errors, setErrors] = React.useState({})
   const key = open && ready ? `${mode}:${id ?? ''}` : null
   const [lastKey, setLastKey] = React.useState(null)
   if (key !== lastKey) {
     setLastKey(key)
     if (key) {
-      setForm(initialForm(mode, data?.form, options, locale, defaultBranch))
+      setForm(initialForm(mode, formOf(data), options, locale, defaultBranch))
       setErrors({})
     }
   }
@@ -442,8 +457,9 @@ export function PractitionerFormSheet({ mode = 'add', open, onOpenChange, id, da
     if (form.nameOther.trim().length < 2) errs.nameOther = td('errors.nameOther')
     const scfhs = form.scfhs.trim().toUpperCase()
     if (!SCFHS_RE.test(scfhs)) errs.scfhs = t('errors.invalidLicence')
-    const mobile = normalizeMobile(form.mobile)
-    if (!mobile) errs.mobile = t('errors.invalidMobile')
+    const keepMobile = mode === 'edit' && !form.mobile.trim()
+    const mobile = keepMobile ? null : normalizeMobile(form.mobile)
+    if (!keepMobile && !mobile) errs.mobile = t('errors.invalidMobile')
     if (!form.areas.length) errs.areas = td('errors.areas')
     if (!form.serviceIds.length) errs.serviceIds = td('errors.services')
     setErrors(errs)
@@ -455,7 +471,7 @@ export function PractitionerFormSheet({ mode = 'add', open, onOpenChange, id, da
       sex: form.sex,
       profession: form.profession,
       scfhs,
-      mobile,
+      ...(keepMobile ? {} : { mobile }),
       branchId: form.branchId,
       dailyLimit: Number(form.dailyLimit),
       areas: form.areas,
@@ -584,8 +600,21 @@ export function PractitionerFormSheet({ mode = 'add', open, onOpenChange, id, da
                   value={form.mobile}
                   onChange={(e) => set({ mobile: e.target.value })}
                   aria-label={td('mobile')}
+                  {...(mode === 'edit' && form.mobileMasked ? { placeholder: localMasked(form.mobileMasked) } : {})}
                   {...inv('mobile')}
+                  {...(mode === 'edit' && form.mobileMasked && !errors.mobile ? { 'aria-describedby': `${uid}-mobile-keep` } : {})}
                 />
+                {mode === 'edit' && form.mobileMasked && (
+                  <span id={`${uid}-mobile-keep`} className="type-caption text-muted-foreground">
+                    {form.mobileLast4 && (
+                      <>
+                        {tp('mobileEnding', { last4: '\u2066' + form.mobileLast4 + '\u2069' })}
+                        {' · '}
+                      </>
+                    )}
+                    {td('mobileKeep')}
+                  </span>
+                )}
                 {err('mobile')}
               </Field>
               <div className="grid grid-cols-2 gap-3">

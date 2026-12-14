@@ -411,6 +411,28 @@ function PendingAlert({ detail }) {
   )
 }
 
+/**
+ * A substitute request that ended without a change (server B1): `withdrawn` (the original reached the patient / the visit
+ * closed) or `expired` (the patient's yes came after the visit started, or the substitute was no longer free). Not shown
+ * on a cancelled visit (the cancel says it all).
+ */
+function SubstituteEndedAlert({ detail }) {
+  const t = useTranslations('homeCare.detail.substituteEnded')
+  const n = useNames()
+  const sub = detail.visit.substitution
+  if (!sub || !['withdrawn', 'expired'].includes(sub.status) || detail.visit.status === 'cancelled') return null
+  const sex = sexOf(detail.patient)
+  const name = n.full(detail.visit.practitioner?.name)
+  const subName = n.full(sub.toPractitioner?.name)
+  const key = sub.status === 'withdrawn' ? 'withdrawn' : sub.expiredReason === 'unavailable' ? 'unavailable' : 'started'
+  return (
+    <Alert variant="default">
+      <AlertTitle>{t(`${key}.title`, { sex, sub: subName, subSex: sexOf(sub.toPractitioner) })}</AlertTitle>
+      <AlertDescription>{t(`${key}.body`, { sex, name })}</AlertDescription>
+    </Alert>
+  )
+}
+
 /* ---------------- View ---------------- */
 
 export function VisitDetailView({ detail }) {
@@ -424,6 +446,7 @@ export function VisitDetailView({ detail }) {
     <>
       <VisitTop visit={visit} reasons={detail.reasons} onCancel={() => setOpen('cancel')} onSubstitute={() => setOpen('substitute')} />
       <PendingAlert detail={detail} />
+      <SubstituteEndedAlert detail={detail} />
       <div className="flex min-w-0 flex-col gap-4 lg:flex-row lg:items-start">
         <div className="flex min-w-0 flex-1 flex-col gap-4">
           <MapCard detail={detail} />

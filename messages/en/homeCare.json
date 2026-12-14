@@ -120,7 +120,8 @@
     "leave": "On leave today",
     "service": "Doesn't offer this service",
     "limit": "Daily limit reached",
-    "busy": "Has a visit at the same time"
+    "busy": "Has a visit at the same time",
+    "busyUntil": "Busy until {time}"
   },
   "load": {
     "count": "{count} of {limit} visits",
@@ -148,9 +149,9 @@
     "arrived": "Arrived and checked in",
     "byLocation": "By location",
     "confirmed": "Patient confirmed with her code",
-    "codeHint": "6 digits from the Nabdi app or a message",
-    "done": "Finished and checked out",
-    "settlement": "The amount joins this week's settlement",
+    "codeHint": "6 digits from the Nabdi app or SMS",
+    "done": "Done and checked out",
+    "settlement": "Amount joins the weekly settlement",
     "cancelled": "Visit cancelled",
     "notHome": "Patient not home"
   },
@@ -187,6 +188,7 @@
     "pracResumedDesc": "{name} gets new visits again"
   },
   "errors": {
+    "previewChanged": "Assignments changed since the preview. Check the new suggestion.",
     "wrongStatus": "The visit's status doesn't allow this.",
     "unavailable": "This practitioner can't take it right now.",
     "pendingApproval": "A change request is waiting for the patient's reply.",
