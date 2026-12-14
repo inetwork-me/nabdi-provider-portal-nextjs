@@ -6,7 +6,8 @@ import { formOptions, homeCareTabsFor, practitionerSheet } from '@/lib/server/ho
 // GET /{locale}/home-care/practitioners/sheet?id=pr-mona → the Practitioner sheet data (builder B, Wave 4):
 // practitionerSheet(s, id) + options{ districts, branches, dailyLimits, professions, services } for the Edit sheet.
 // Lets the profile sheet open from any page (Practitioners tab, Dispatch «الممارسون اليوم» of builder A). Same guards
-// as the Practitioners tab (practitioners flow; module on; branch scope). The raw mobile rides only in `form`.
+// as the Practitioners tab (practitioners flow; module on; branch scope). No raw mobile anywhere (S10): mobileMasked /
+// mobileLast4 only; edit-practitioner keeps the stored number unless a new one is sent.
 export async function GET(request) {
   await connection()
   const s = await getSession()

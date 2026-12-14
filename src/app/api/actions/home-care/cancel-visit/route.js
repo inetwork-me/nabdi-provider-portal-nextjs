@@ -1,6 +1,6 @@
 import { actionRoute } from '@/lib/server/actions'
 import { check, patchRow, shortText } from '@/lib/server/booking-actions'
-import { act, clientVisit, findVisit, notifyPatient, patchPlanSession, profileChannels, readCtx } from '@/lib/server/homecare-actions'
+import { act, clientVisit, findVisit, notifyPatient, patchPlanSession, readCtx, withdrawSub } from '@/lib/server/homecare-actions'
 import { moneyClosed, refundFor } from '@/lib/domain/homecare'
 
 /**
@@ -19,10 +19,10 @@ export const POST = actionRoute('dispatch', async ({ body, s, now, branchIds, us
   const refund = refundFor(v, 'provider-caused', now)
   const visit = await patchRow('visits', v.id, (x) => ({
     ...x, status: 'cancelled', cancelledAt: now, cancelledBy: user.id, cancelReason: 'provider', cancelNote: body.note ?? null, refund, money: moneyClosed(x),
-    substitution: x.substitution?.status === 'pending' ? { ...x.substitution, status: 'withdrawn', answeredAt: now } : x.substitution,
+    substitution: withdrawSub(x, now),
     activity: [...(x.activity ?? []), act('cancelled', now, user.id, { refundHalalas: refund?.amountHalalas ?? 0 })],
   }))
   await patchPlanSession(visit, (sx) => ({ ...sx, status: 'cancelled' }))
-  const channels = await notifyPatient('visit-cancelled', v.patientId, profileChannels(patient), { at: now, ref: v.id, refundHalalas: refund?.amountHalalas ?? 0 })
+  const channels = await notifyPatient('visit-cancelled', patient ?? { id: v.patientId }, { at: now, ref: v.id, refundHalalas: refund?.amountHalalas ?? 0 })
   return { visit: clientVisit(visit), refund, channels }
 }, { module: 'home-care' })

@@ -1,14 +1,16 @@
 import 'server-only'
+import { randomInt } from 'node:crypto'
 import { readCollection } from './store'
 import { ActionError } from './http'
-import { check, findScoped, patchRow, isCode6, assertNotLocked, recordWrongCode, clearWrongCodes } from './booking-actions'
+import { check, findScoped, insertRow, patchRow, isCode6, assertNotLocked, recordWrongCode, clearWrongCodes } from './booking-actions'
 import { outbox } from './schedule-actions'
 import { addWorkingDays } from '@/lib/domain/availability'
 import { addDays } from '@/lib/dates'
+import { nextPaymentNo } from '@/lib/domain/ids'
 import {
   DAILY_LIMITS, FREQUENCIES, MOBILE_RE, PLAN_TYPE_BY_ID, PRAC_SERVICES, PROFESSIONS, SCFHS_RE, SESSIONS_RANGE,
   eligibility, etaMinutes, fromMin, hhmmOf, initialsOf, kmBetween, maskMobile, minutesFrom, moneyClosed,
-  moneyDue, moneyHeld, normalizeMobile, onLeave, refundFor, sessionDates, toMin,
+  moneyDue, moneyHeld, nextVisitNo, normalizeMobile, onLeave, refundFor, sessionDates, toMin, visitPayment,
 } from '@/lib/domain/homecare'
 
 /**
@@ -62,15 +64,23 @@ export async function findPrac(id, { s, branchIds }) {
 export const act = (type, at, by, extra = {}) => ({ at, type, by, ...extra })
 
 const SEND_KEYS = ['sms', 'whatsapp', 'email', 'app']
-/** The patient's available profile channels (never print). */
+/** The patient's profile channels as stored (never print). Use patientChannels() for anything that sends. */
 export const profileChannels = (patient) => SEND_KEYS.filter((k) => patient?.channels?.[k])
 /**
- * Validate a channel pick against the patient's profile (brief §6f): at least one (422 noChannel), each available
+ * The channels a patient message goes on (S3, lead Q6: never app-only). Every Nabdi patient has a verified mobile, so
+ * SMS is always available: when the profile has no non-app channel, SMS is added. → ordered keys (sms · whatsapp · email · app).
+ */
+export function patientChannels(patient) {
+  const list = profileChannels(patient)
+  return list.some((k) => k !== 'app') ? list : SEND_KEYS.filter((k) => k === 'sms' || list.includes(k))
+}
+/**
+ * Validate a channel pick against the patient's channels (brief §6f): at least one (422 noChannel), each available
  * (422 noChannel { channel }), never app-only (422 appOnly). No `print` here (tracking link / approval request).
  * `wanted` null → every available channel (row menu «أرسل رابط التتبع»).
  */
 export function pickChannels(wanted, patient) {
-  const available = profileChannels(patient)
+  const available = patientChannels(patient)
   const list = wanted == null ? available : wanted
   check(Array.isArray(list) && list.length > 0 && list.every((k) => typeof k === 'string'), 'noChannel')
   const uniq = [...new Set(list)]
@@ -80,11 +90,20 @@ export function pickChannels(wanted, patient) {
   return SEND_KEYS.filter((k) => uniq.includes(k))
 }
 
-/** Tell the patient on their profile channels (mock outbox). → the channels used. */
-export async function notifyPatient(kind, patientId, channels, { at, ref, ...extra }) {
-  await outbox([{ at, kind, ref, to: { patientId }, channels, ...extra }])
-  return channels
+/**
+ * Tell the patient (mock outbox: patient id + channels only, never contacts). Every patient send goes through here
+ * (S3): `channels` (an explicit pick, already validated) or patientChannels(patient); SMS is added if a list would be
+ * app-only. → the channels used.
+ */
+export async function notifyPatient(kind, patient, { at, ref, channels = null, ...extra }) {
+  const list = channels ?? patientChannels(patient)
+  const safe = list.some((k) => k !== 'app') ? list : SEND_KEYS.filter((k) => k === 'sms' || list.includes(k))
+  await outbox([{ at, kind, ref, to: { patientId: patient?.id ?? null }, channels: safe, ...extra }])
+  return safe
 }
+
+/** A pending substitute request is withdrawn (the original reached the patient / the visit closed). */
+export const withdrawSub = (x, now) => (x.substitution?.status === 'pending' ? { ...x.substitution, status: 'withdrawn', answeredAt: now } : x.substitution)
 
 /** Eligibility of one practitioner for a visit, or 409 unavailable { reason }. */
 export function assertEligible(prac, visit, ctx) {
@@ -101,18 +120,150 @@ export async function assignVisit(visit, prac, { now, by, auto = false, patients
     ...v, status: 'assigned', practitionerId: prac.id, suggest: v.suggest, field: null, money: moneyHeld(v),
     activity: [...(v.activity ?? []), act('assigned', now, by, { auto, practitionerId: prac.id })],
   }))
-  const channels = profileChannels(patient)
-  await notifyPatient('visit-assigned', visit.patientId, channels, { at: now, ref: visit.id, practitionerId: prac.id })
+  await patchPlanSession(row, (sx) => ({ ...sx, practitionerId: prac.id, visitId: row.id }))
+  const channels = await notifyPatient('visit-assigned', patient ?? { id: visit.patientId }, { at: now, ref: visit.id, practitionerId: prac.id })
   return { visit: row, channels }
 }
 
-/** Substitute's arrival estimate: its km to the patient's district at SPEED_KMH from `now` → { km, etaMin, etaAt (HH:MM) }. */
-export function substituteEta(prac, visit, districts, now) {
+/**
+ * Substitute's arrival estimate: its km to the patient's district at SPEED_KMH → { km, etaMin, etaAt (HH:MM) }. It leaves
+ * at `now`, or (S7) when its live visit ends (`freeAt` HH:MM from eligibility().busyWith); the km is from that visit's
+ * district then.
+ */
+export function substituteEta(prac, visit, districts, now, busyWith = null, visits = []) {
   const d = districts.find((x) => x.id === visit.districtId)
-  const km = kmBetween(prac.location?.grid, d?.grid)
+  const from = busyWith ? districts.find((x) => x.id === visits.find((v) => v.id === busyWith.visitId)?.districtId)?.grid : null
+  const km = kmBetween(from ?? prac.location?.grid, d?.grid)
   const etaMin = etaMinutes(km)
-  const base = Math.max(toMin(hhmmOf(now)), toMin(visit.time) - (etaMin ?? 0))
+  const leave = busyWith ? toMin(busyWith.freeAt) : toMin(hhmmOf(now))
+  const base = Math.max(leave, toMin(visit.time) - (etaMin ?? 0))
   return { km, etaMin, etaAt: etaMin == null ? null : fromMin(base + etaMin) }
+}
+
+// ── Money (S6) ───────────────────────────────────────────────────────────────────────────────────────────────────
+/**
+ * Write the `payments` row of a done visit (visitPayment, one row per visit, idempotent) and point `visit.money` at it
+ * (money.paymentId). → the payment row.
+ */
+export async function recordVisitPayment(visit, now) {
+  const [payments, plans] = await Promise.all([readCollection('payments'), readCollection('carePlans')])
+  const had = payments.find((p) => p.visitId === visit.id && p.status !== 'void')
+  if (had) return had
+  const plan = visit.planId ? plans.find((p) => p.id === visit.planId) : null
+  const row = visitPayment(visit, { id: nextPaymentNo(payments), now, plan })
+  await insertRow('payments', row)
+  await patchRow('visits', visit.id, (x) => ({ ...x, money: { ...(x.money ?? {}), paymentId: row.id } }))
+  return row
+}
+
+// ── Plan sessions → visits (S6, lead Q2) ─────────────────────────────────────────────────────────────────────────
+const OPEN_PLAN_VISIT = ['awaiting-assignment', 'assigned']
+const fresh6 = (visits) => {
+  const used = new Set(visits.map((v) => v.code).filter(Boolean))
+  let c
+  do c = String(randomInt(100000, 1000000))
+  while (used.has(c))
+  return c
+}
+/** Assign to the session's practitioner when eligible (live rules, S7), else awaiting assignment. */
+function planAssignee(v, practitionerId, { practitioners, work, districts, now }) {
+  const prac = practitioners.find((p) => p.id === practitionerId && p.branchId === v.branchId)
+  const e = prac ? eligibility(prac, v, { visits: work, districts, now }) : null
+  return e?.ok ? prac.id : null
+}
+/**
+ * Make the plan's visits match its sessions: every scheduled session of an active plan has one visit (assigned to the
+ * session practitioner when free, else awaiting-assignment), priced at the session price, paid when the plan is paid.
+ * A session keeps its open visit (date / time / price / practitioner follow the session); sessions without one reuse a
+ * spare open visit of the plan (date order) or get a new visit (source 'plan'). Spare open visits (awaiting / assigned:
+ * never on the way / in session) are cancelled: cancelReason `cancelReason`, refund when prepaid, money closed, pending
+ * substitute withdrawn. A paused or done plan wants no open visits. No patient message here (the caller sends one).
+ * Call under the store lock after the plan row is saved. → { plan, created[ids], updated[ids], cancelled[{ id, refundHalalas }] }
+ */
+export async function syncPlanVisits(planId, { now, by, cancelReason = 'plan-edited' }) {
+  const [plans, visits, practitioners, districts, patients, services] = await Promise.all(
+    ['carePlans', 'visits', 'practitioners', 'districts', 'patients', 'services'].map((c) => readCollection(c)),
+  )
+  const plan = plans.find((p) => p.id === planId)
+  if (!plan) return { plan: null, created: [], updated: [], cancelled: [] }
+  const patient = patients.find((p) => p.id === plan.patientId)
+  const mine = visits.filter((v) => v.planId === plan.id)
+  const byId = new Map(mine.map((v) => [v.id, v]))
+  const linkedOk = (s) => {
+    const v = s.visitId ? byId.get(s.visitId) : null
+    return v && v.status !== 'cancelled' ? v : null
+  }
+  const scheduled = (plan.sessions ?? []).filter((s) => s.status === 'scheduled').sort((a, b) => (a.date + a.time).localeCompare(b.date + b.time) || a.no - b.no)
+  const wanted = plan.status === 'active' ? scheduled : scheduled.filter((s) => linkedOk(s) && !OPEN_PLAN_VISIT.includes(linkedOk(s).status))
+  const used = new Set(wanted.map((s) => linkedOk(s)?.id).filter(Boolean))
+  const pool = mine.filter((v) => OPEN_PLAN_VISIT.includes(v.status) && !used.has(v.id)).sort((a, b) => (a.date + a.time).localeCompare(b.date + b.time))
+  const work = visits.map((v) => ({ ...v }))
+  const env = { practitioners, work, districts, now }
+  const durationOf = (id) => services.find((x) => x.id === id)?.durationMin ?? 60
+  const links = new Map()
+  const created = []
+  const updated = []
+  const cancelled = []
+  for (const s of wanted) {
+    const price = s.priceHalalas ?? plan.priceHalalas
+    let v = linkedOk(s)
+    if (!v && pool.length) v = pool.shift()
+    if (v) {
+      links.set(s.no, v.id)
+      if (!OPEN_PLAN_VISIT.includes(v.status)) continue
+      const moved = v.date !== s.date || v.time !== s.time || v.sessionNo !== s.no || v.priceHalalas !== price || (v.practitionerId ?? null) !== (s.practitionerId ?? null)
+      if (!moved) continue
+      const draft = { ...v, date: s.date, time: s.time, sessionNo: s.no, priceHalalas: price }
+      const w = work.findIndex((x) => x.id === v.id)
+      if (w >= 0) work[w] = { ...draft, status: 'awaiting-assignment', practitionerId: null }
+      const pid = planAssignee(draft, s.practitionerId, env)
+      const next = {
+        ...draft, practitionerId: pid, status: pid ? 'assigned' : 'awaiting-assignment', substitution: withdrawSub(draft, now),
+        money: moneyHeld(draft),
+        activity: [...(draft.activity ?? []), act('plan-updated', now, by, { planId: plan.id, practitionerId: pid })],
+      }
+      if (w >= 0) work[w] = next
+      await patchRow('visits', v.id, () => next)
+      updated.push(v.id)
+      continue
+    }
+    const base = {
+      id: nextVisitNo(work), branchId: plan.branchId, patientId: plan.patientId, serviceId: plan.serviceId, districtId: patient?.districtId ?? null,
+      date: s.date, time: s.time, durationMin: durationOf(plan.serviceId),
+      channel: plan.payment?.channel ?? 'nabdi', payment: plan.payment?.payment === 'clinic' ? 'clinic' : 'online',
+      paid: Boolean(plan.payment?.paid) && !s.extra && s.paid !== false, priceHalalas: price,
+      planId: plan.id, sessionNo: s.no, practitionerId: null, status: 'awaiting-assignment', field: null, suggest: null, substitution: null,
+      code: fresh6(work), confirmedAt: null, doneAt: null, cancelledAt: null, cancelReason: null, cancelledBy: null, refund: null,
+      money: null, note: null, trackingSentAt: null, activity: [act('requested', now, by, { channel: 'plan', planId: plan.id })],
+      createdAt: now, source: 'plan',
+    }
+    const pid = planAssignee(base, s.practitionerId, env)
+    const row = {
+      ...base, practitionerId: pid, status: pid ? 'assigned' : 'awaiting-assignment', money: moneyHeld(base),
+      activity: pid ? [...base.activity, act('assigned', now, by, { auto: true, practitionerId: pid, plan: true })] : base.activity,
+    }
+    work.push(row)
+    await insertRow('visits', row)
+    links.set(s.no, row.id)
+    created.push(row.id)
+  }
+  for (const v of pool) {
+    const refund = refundFor(v, cancelReason, now)
+    await patchRow('visits', v.id, (x) => ({
+      ...x, status: 'cancelled', cancelledAt: now, cancelledBy: by, cancelReason, refund, money: moneyClosed(x), substitution: withdrawSub(x, now),
+      activity: [...(x.activity ?? []), act('cancelled', now, by, { reason: cancelReason, refundHalalas: refund?.amountHalalas ?? 0 })],
+    }))
+    cancelled.push({ id: v.id, refundHalalas: refund?.amountHalalas ?? 0 })
+  }
+  const next = await patchRow('carePlans', plan.id, (p) => ({
+    ...p,
+    sessions: (p.sessions ?? []).map((s) => {
+      if (links.has(s.no)) return { ...s, visitId: links.get(s.no) }
+      if (s.visitId && cancelled.some((c) => c.id === s.visitId)) return { ...s, visitId: null }
+      return s
+    }),
+  }))
+  return { plan: next, created, updated, cancelled }
 }
 
 /** Mark the plan session linked to a visit (cancelled / done …). */
@@ -126,6 +277,13 @@ export async function patchPlanSession(visit, fn) {
   })
 }
 
+/** Tell the patient a pending substitute request she no longer needs to answer was withdrawn (B1). */
+async function tellWithdrawn(before, after, { now, patients }) {
+  if (before.substitution?.status !== 'pending' || after.substitution?.status !== 'withdrawn') return
+  const patient = patients.find((p) => p.id === before.patientId) ?? { id: before.patientId }
+  await notifyPatient('substitute-withdrawn', patient, { at: now, ref: before.id, practitionerId: before.substitution.to, reason: after.status })
+}
+
 // ── Field events (dev-only practitioner-app simulator, D9) ─────────────────────────────────────────────────────
 /**
  * One practitioner-app event on a visit → the new row. Rules (map §7.6, lead D9):
@@ -136,8 +294,10 @@ export async function patchPlanSession(visit, fn) {
  *   done      in-session + confirmed (409 codeRequired) → done; money DUE in the confirmation's settlement week;
  *             the linked plan session is done (plan done when it was the last one)
  *   not-home  on-the-way / in-session (not confirmed) → not-home; prepaid → full refund; practitioner time logged
+ * Plan visits move their session: arrived → in-session, done → done, not-home → missed (S2). arrived / done / not-home
+ * withdraw a pending substitute request (B1; outbox substitute-withdrawn). done writes the `payments` row (S6).
  */
-export async function fieldEvent(v, body, { now, by, userId, districts, practitioners }) {
+export async function fieldEvent(v, body, { now, by, userId, districts, practitioners, patients = [] }) {
   const e = body.event
   const f = v.field ?? {}
   const prac = practitioners.find((p) => p.id === v.practitionerId)
@@ -159,10 +319,13 @@ export async function fieldEvent(v, body, { now, by, userId, districts, practiti
   }
   if (e === 'arrived') {
     check(v.status === 'on-the-way', 'wrongStatus')
-    return patchRow('visits', v.id, (x) => ({
-      ...x, status: 'in-session', field: { ...f, arrivedAt: now, checkInBy: 'location', lateMin: 0, at: now },
+    const row = await patchRow('visits', v.id, (x) => ({
+      ...x, status: 'in-session', field: { ...f, arrivedAt: now, checkInBy: 'location', lateMin: 0, at: now }, substitution: withdrawSub(x, now),
       activity: [...(x.activity ?? []), act('arrived', now, by, { checkInBy: 'location' })],
     }))
+    await patchPlanSession(row, (sx) => ({ ...sx, status: 'in-session', visitId: row.id }))
+    await tellWithdrawn(v, row, { now, patients })
+    return row
   }
   if (e === 'confirm') {
     check(v.status === 'in-session', 'wrongStatus')
@@ -182,21 +345,24 @@ export async function fieldEvent(v, body, { now, by, userId, districts, practiti
     check(v.status === 'in-session', 'wrongStatus')
     check(v.confirmedAt, 'codeRequired')
     const row = await patchRow('visits', v.id, (x) => ({
-      ...x, status: 'done', doneAt: now, money: moneyDue(x, x.confirmedAt), field: { ...(x.field ?? {}), at: now },
+      ...x, status: 'done', doneAt: now, money: moneyDue(x, x.confirmedAt), field: { ...(x.field ?? {}), at: now }, substitution: withdrawSub(x, now),
       activity: [...(x.activity ?? []), act('done', now, by)],
     }))
     await patchPlanSession(row, (sx) => ({ ...sx, status: 'done', confirmedAt: row.confirmedAt, visitId: row.id }))
-    return row
+    await tellWithdrawn(v, row, { now, patients })
+    const payment = await recordVisitPayment(row, now)
+    return { ...row, money: { ...row.money, paymentId: payment.id } }
   }
   if (e === 'not-home') {
     check(['on-the-way', 'in-session'].includes(v.status) && !v.confirmedAt, 'wrongStatus')
     const timeLoggedMin = f.leftAt ? Math.max(0, minutesFrom(f.leftAt, now)) : 0
     const row = await patchRow('visits', v.id, (x) => ({
       ...x, status: 'not-home', field: { ...(x.field ?? {}), notHomeAt: now, timeLoggedMin, at: now },
-      refund: refundFor(x, 'patient-not-home', now), money: moneyClosed(x),
+      refund: refundFor(x, 'patient-not-home', now), money: moneyClosed(x), substitution: withdrawSub(x, now),
       activity: [...(x.activity ?? []), act('not-home', now, by, { timeLoggedMin })],
     }))
-    await patchPlanSession(row, (sx) => ({ ...sx, status: 'missed' }))
+    await patchPlanSession(row, (sx) => ({ ...sx, status: 'missed', visitId: row.id }))
+    await tellWithdrawn(v, row, { now, patients })
     return row
   }
   throw new ActionError('invalidBody', 400)
@@ -207,14 +373,17 @@ const isName = (v) => v && typeof v === 'object' && ['ar', 'en'].every((k) => ty
 /**
  * Validate the Add / Edit practitioner body → clean fields. One-language names are accepted as a string and copied to
  * both languages. 422 invalidLicence (SCFHS NN-XX-NNNNN) · 422 invalidMobile · 400 invalidBody · 403 forbidden (branch).
+ * `edit` (the stored row): a missing / blank `mobile` keeps the stored number (S10).
  */
-export function pracFields(body, { s, branchIds, districts }) {
+export function pracFields(body, { s, branchIds, districts, edit = null }) {
   const name = typeof body.name === 'string' ? { ar: body.name.trim(), en: body.name.trim() } : body.name
   check(isName(name))
   check(['m', 'f'].includes(body.sex) && PROFESSIONS.includes(body.profession))
   const scfhs = String(body.scfhs ?? '').trim().toUpperCase()
   check(SCFHS_RE.test(scfhs), 'invalidLicence')
-  const mobile = normalizeMobile(body.mobile)
+  // S10: Edit keeps the stored mobile unless a new one is typed (the browser never holds the full number).
+  const keep = edit && (body.mobile == null || String(body.mobile).trim() === '')
+  const mobile = keep ? edit.mobile : normalizeMobile(body.mobile)
   check(mobile && MOBILE_RE.test(mobile), 'invalidMobile')
   const branchId = body.branchId ?? s.branch?.id
   check(homeCareBranchIds(s, branchIds).includes(branchId), 'forbidden', 403)

@@ -4,6 +4,7 @@ import { nowFor } from './clock'
 import { refuseTo, refuseToDashboard, scopeIds } from './bookings'
 import { access, can } from '@/lib/domain/roles'
 import { timeOptions } from '@/lib/domain/availability'
+import { homeCareBranchIds, patientChannels } from './homecare-actions'
 import {
   ACTIVE_VISIT, DAILY_LIMITS, FREQUENCIES, PLAN_FILTERS, PLAN_STATUSES, PLAN_TYPES, PRAC_SERVICES, PROFESSIONS, SERVICE_KEY,
   SUBSTITUTE_REASONS, VISIT_FILTER_STATUSES, VISIT_RANGES, VISITS_PER_PAGE, autoAssignPlan, candidatesFor, canReceive, isLate,
@@ -19,8 +20,10 @@ import {
  *
  * Privacy (brief §7.10, map §7.9): patients carry name, initials, sex, age, district and channel AVAILABILITY only —
  * never a phone, address or e-mail; the address and mobile reach the practitioner in the app during the visit only.
- * A visit's confirmation `code` is never returned. A practitioner's raw mobile only rides along in the Edit form
- * payload (`practitionerSheet(...).form`) for roles with the practitioners flow.
+ * A visit's confirmation `code` is never returned. A practitioner's raw mobile never leaves the server (S10, lead Q4):
+ * reads carry `mobileMasked` / `mobileLast4` only; calls go through the masked bridge.
+ * Scope (S5): with «كل الفروع» every read drops branches where Home care is off (hcScope = homeCareBranchIds, the same
+ * rule as the actions), Dashboard's homeCareToday too.
  * Field users see their OWN visits only (practitioners[].userId === user.id); nothing else of the module.
  * Every number is computed from the store (D3).
  */
@@ -73,20 +76,29 @@ const districtOf = (L, id) => {
   const d = L.district.get(id)
   return d ? { id: d.id, name: d.name, pin: d.pin } : null
 }
-/** Patient as the portal may show it: no phone / address / e-mail; `channels` = availability booleans. */
+/** Channel availability booleans; SMS is always available (S3: every Nabdi patient has a verified mobile). */
+const channelFlags = (p) => {
+  const ok = new Set(patientChannels(p))
+  return { sms: ok.has('sms'), whatsapp: ok.has('whatsapp'), email: ok.has('email'), app: ok.has('app') }
+}
+/** Patient as the portal may show it: no phone / address / e-mail; `channels` = availability booleans (SMS always). */
 export function patientView(p, L) {
   if (!p) return null
   return {
     id: p.id, name: p.name, initials: p.initials, sex: p.sex, age: p.age ?? null, district: districtOf(L, p.districtId),
-    channels: { sms: Boolean(p.channels?.sms), whatsapp: Boolean(p.channels?.whatsapp), email: Boolean(p.channels?.email), app: Boolean(p.channels?.app) },
+    channels: channelFlags(p),
   }
 }
 /** Slim practitioner (cells, selects, toasts). */
 export const pracSlim = (p) => (p ? { id: p.id, name: p.name, initials: p.initials, sex: p.sex, profession: p.profession } : null)
-/** Practitioner row (Practitioners table, Dispatch «الممارسون اليوم», sheet head). */
+/**
+ * Practitioner row (Practitioners table, Dispatch «الممارسون اليوم», sheet head). branchId = the work scope (home-care
+ * branch); branchLabelId = homeBranchId ?? branchId — the branch the Branch column and the sheet subtitle show (S4, Figma:
+ * Turki / Hind → naseem «النسيم»).
+ */
 export function pracCard(p, data, date) {
   return {
-    ...pracSlim(p), userId: p.userId ?? null, branchId: p.branchId, homeBranchId: p.homeBranchId ?? null, rating: p.rating ?? null,
+    ...pracSlim(p), userId: p.userId ?? null, branchId: p.branchId, homeBranchId: p.homeBranchId ?? null, branchLabelId: p.homeBranchId ?? p.branchId, rating: p.rating ?? null,
     dailyLimit: p.dailyLimit, shiftStart: p.shiftStart ?? null, areas: p.areas ?? [], serviceIds: p.serviceIds ?? [],
     paused: p.paused ?? null, leave: p.leave ?? null, licence: { status: p.licence?.status ?? 'pending', dueBy: p.licence?.dueBy ?? null },
     live: pracLiveStatus(p, data.visits, date), load: pracLoad(p, data.visits, date), onShift: canReceive(p, date), pin: p.location?.pin ?? null,
@@ -103,13 +115,15 @@ export function visitRow(v, L) {
     planId: v.planId ?? null, sessionNo: v.sessionNo ?? null, sessionsTotal: v.planId ? (L.plan.get(v.planId)?.sessions?.filter((x) => x.status !== 'cancelled').length ?? null) : null,
     patient: patientView(L.patient.get(v.patientId), L), district: districtOf(L, v.districtId),
     practitioner: pracSlim(L.prac.get(v.practitionerId)), substitution: v.substitution ? { status: v.substitution.status, to: pracSlim(L.prac.get(v.substitution.to)), requestedAt: v.substitution.requestedAt } : null,
-    money: { status: v.money?.status ?? 'held', via: v.money?.via ?? 'settlement', weekStart: v.money?.weekStart ?? null },
+    money: { status: v.money?.status ?? 'held', via: v.money?.via ?? 'settlement', weekStart: v.money?.weekStart ?? null, paymentId: v.money?.paymentId ?? null },
     trackingSentAt: v.trackingSentAt ?? null,
   }
 }
-/** Visits the session can see: branch scope (+ own only for field users). */
+/** Branches of the session scope where Home care is on (S5: same rule as the actions). */
+export const hcScope = (s) => homeCareBranchIds(s, scopeIds(s))
+/** Visits the session can see: branch scope with Home care on (+ own only for field users). */
 function scopedVisits(s, data) {
-  const ids = new Set(scopeIds(s))
+  const ids = new Set(hcScope(s))
   let rows = data.visits.filter((v) => ids.has(v.branchId))
   if (isOwnScope(s)) {
     const me = ownPractitioner(s, data.practitioners)
@@ -118,7 +132,7 @@ function scopedVisits(s, data) {
   return rows
 }
 const scopedPracs = (s, data) => {
-  const ids = new Set(scopeIds(s))
+  const ids = new Set(hcScope(s))
   return data.practitioners.filter((p) => ids.has(p.branchId)).sort((a, b) => (a.order ?? 99) - (b.order ?? 99) || a.id.localeCompare(b.id))
 }
 const candidateView = (c, L) => ({ ...c, practitioner: pracSlim(L.prac.get(c.practitionerId)) })
@@ -149,7 +163,7 @@ export async function homeCareToday(s) {
   const lateRows = rows.filter(isLate).sort((a, b) => lateMinOf(b) - lateMinOf(a))
   const wayRows = rows.filter((v) => v.status === 'on-the-way' && !isLate(v))
   const etas = wayRows.map((v) => v.field?.etaMin).filter((n) => typeof n === 'number')
-  const ctx = { practitioners: pracs, visits: data.visits, districts: data.districts }
+  const ctx = { practitioners: pracs, visits: data.visits, districts: data.districts, now: nowFor(s.settings) }
   const kpis = {
     visitsToday: rows.filter((v) => v.status !== 'cancelled').length,
     onShift: pracs.filter((p) => canReceive(p, date)).length,
@@ -169,7 +183,7 @@ export async function homeCareToday(s) {
   })
   const assigned = rows.filter((v) => v.status !== 'awaiting-assignment' && v.status !== 'cancelled').sort((a, b) => toMin(a.time) - toMin(b.time) || a.id.localeCompare(b.id)).map((v) => visitRow(v, L))
   const practitioners = pracs.filter((p) => canReceive(p, date) || rows.some((v) => v.practitionerId === p.id)).map((p) => pracCard(p, data, date))
-  const branch = data.districts.find((d) => d.id === (s.branch?.id ?? 'aziziyah')) ?? data.districts.find((d) => d.id === 'aziziyah')
+  const branch = data.districts.find((d) => d.id === (s.branch?.districtId ?? s.branch?.id ?? 'aziziyah')) ?? data.districts.find((d) => d.id === 'aziziyah')
   const pins = [{ key: 'branch', kind: 'branch', x: branch?.pin?.x ?? 50, y: branch?.pin?.y ?? 50, label: true }]
   for (const p of practitioners) {
     const live = p.live.key
@@ -234,7 +248,10 @@ export async function visitsPage(s, { q = '', range = 'today-yesterday', status 
 
 /** Channels of a patient for the Send-to-patient block (no print): [{ key, available }] in drawn order. */
 export const SEND_ORDER = ['sms', 'whatsapp', 'app', 'email']
-export const patientChannelRows = (p) => SEND_ORDER.map((key) => ({ key, available: Boolean(p?.channels?.[key]) }))
+export const patientChannelRows = (p) => {
+  const ok = new Set(patientChannels(p))
+  return SEND_ORDER.map((key) => ({ key, available: ok.has(key) }))
+}
 
 /**
  * visitDetail(s, id) → null (notFound: other branch, or not the field user's own) or
@@ -273,7 +290,7 @@ export async function visitDetail(s, id) {
     substitute: !roleSub ? 'role' : !['assigned', 'on-the-way'].includes(status) ? 'status' : pendingSub ? 'pending' : null,
     sendLink: !roleLink ? 'role' : !['assigned', 'on-the-way'].includes(status) ? 'status' : null,
   }
-  const ctx = { practitioners: scopedPracs(s, data), visits: data.visits, districts: data.districts }
+  const ctx = { practitioners: scopedPracs(s, data), visits: data.visits, districts: data.districts, now: nowFor(s.settings) }
   return {
     visit: {
       ...visitRow(v, L), note: v.note ?? null,
@@ -308,7 +325,7 @@ function planCard(p, L) {
   }
 }
 const scopedPlans = (s, data) => {
-  const ids = new Set(scopeIds(s))
+  const ids = new Set(hcScope(s))
   return data.plans.filter((p) => ids.has(p.branchId))
 }
 /**
@@ -382,11 +399,14 @@ export async function practitionersFor(s, { q = '', profession = 'all' } = {}) {
 
 /**
  * practitionerSheet(s, id) → null or
- * { practitioner: pracCard + { scfhs, mobileMasked, areaNames[{ id, name }], services[{ id, key }] },
- *   todayVisits[visitRow] (by time), form: { name, sex, profession, scfhs, mobile, branchId, dailyLimit, areas, serviceIds } (Edit sheet prefill),
+ * { practitioner: pracCard + { scfhs, mobileMasked, mobileLast4, areaNames[{ id, name }], services[{ id, key }] },
+ *   todayVisits[visitRow] (by time), form: { name, sex, profession, scfhs, mobileMasked, mobileLast4, branchId, dailyLimit,
+ *   areas, serviceIds, licenceLocked } (Edit sheet prefill — NO raw mobile, S10: leave the field blank to keep the number;
+ *   edit-practitioner gets `mobile` only when a new one was typed),
  *   rights{ edit, pause, resume, assign, viewSchedule }, scheduleHref: '/schedule/staff/<userId>' | null,
  *   reasons{ viewSchedule: null | 'app-only' | 'role', assign: null | 'unavailable' } }
  */
+const last4 = (p) => String(p.mobile ?? p.mobileMasked ?? '').replace(/\D/g, '').slice(-4) || null
 export async function practitionerSheet(s, id) {
   await requireHomeCareTab(s, 'practitioners')
   const data = await readHomeCare()
@@ -399,12 +419,12 @@ export async function practitionerSheet(s, id) {
   const schedReason = !p.userId ? 'app-only' : !can(s.role, 'staff-schedules') ? 'role' : null
   return {
     practitioner: {
-      ...card, scfhs: p.scfhs, mobileMasked: p.mobileMasked,
+      ...card, scfhs: p.scfhs, mobileMasked: p.mobileMasked, mobileLast4: last4(p),
       areaNames: (p.areas ?? []).map((a) => districtOf(L, a)).filter(Boolean),
       services: (p.serviceIds ?? []).map((sid) => ({ id: sid, key: SERVICE_KEY[sid] ?? null })),
     },
     todayVisits: data.visits.filter((v) => v.practitionerId === p.id && v.date === date && v.status !== 'cancelled').sort((a, b) => toMin(a.time) - toMin(b.time)).map((v) => visitRow(v, L)),
-    form: role ? { name: p.name, sex: p.sex, profession: p.profession, scfhs: p.scfhs, mobile: p.mobile ?? '', branchId: p.branchId, dailyLimit: p.dailyLimit, areas: p.areas ?? [], serviceIds: p.serviceIds ?? [], licenceLocked: p.licence?.status === 'verified' } : null,
+    form: role ? { name: p.name, sex: p.sex, profession: p.profession, scfhs: p.scfhs, mobileMasked: p.mobileMasked ?? '', mobileLast4: last4(p), branchId: p.branchId, dailyLimit: p.dailyLimit, areas: p.areas ?? [], serviceIds: p.serviceIds ?? [], licenceLocked: p.licence?.status === 'verified' } : null,
     rights: { edit: role, pause: role && !p.paused, resume: role && Boolean(p.paused), assign: can(s.role, 'dispatch') && canReceive(p, date), viewSchedule: !schedReason },
     scheduleHref: p.userId ? `/schedule/staff/${p.userId}` : null,
     reasons: { viewSchedule: schedReason, assign: canReceive(p, date) ? null : 'unavailable' },
@@ -423,7 +443,7 @@ export async function formOptions(s) {
   const data = await readHomeCare()
   const L = lookups(data)
   const date = today(s)
-  const scope = new Set(scopeIds(s))
+  const scope = new Set(hcScope(s))
   return {
     today: date,
     practitioners: scopedPracs(s, data).map((p) => ({ ...pracSlim(p), serviceIds: p.serviceIds ?? [], branchId: p.branchId, onShift: canReceive(p, date), onLeave: onLeave(p, date), licence: p.licence?.status ?? 'pending', paused: Boolean(p.paused) })),

@@ -9,7 +9,7 @@ Source: `docs/WAVE4_MAP.md` (screens, copy word for word, rules). Demo clock: Su
 | # | Decision |
 |---|---|
 | D1 | New `practitioners` collection (`pr-*`), optional `userId`. pr-mona → u-mona, pr-nawaf → u-nawaf, pr-rima → u-rima (renamed «ريما الحارثي» / Rima Al-Harthi), pr-majed → `u-majed-s` «ماجد السبيعي» / Majed Al-Subaie (m) — the old `u-lama` re-identified (grep: only core seed + users.json referenced it). pr-turki (Turki Al-Dosari) and pr-hind (Hind Al-Omari) are app-only (no user). Users stay 24. EN spellings "Al-Harthi", "Al-Buqami". |
-| D2 | All practitioners `branchId: 'aziziyah'`; Turki and Hind carry `homeBranchId: 'naseem'` (shown, never used for scope). Mona's areas = her visits' districts (shifa, badr, namar). |
+| D2 | All practitioners `branchId: 'aziziyah'` (work scope); Turki and Hind carry `homeBranchId: 'naseem'`. Review S4 (Figma wins): reads expose `branchLabelId = homeBranchId ?? branchId` — the Branch column and the sheet subtitle show it (Turki / Hind «النسيم»); scope, eligibility and actions keep using `branchId`. Mona's areas = her visits' districts (shifa, badr, namar). |
 | D3 | Every count is computed by exported helpers; the Dashboard (Wave 7) calls `homeCareToday(s)`. |
 | D4 | Field snapshot per active visit (`visit.field`); lateness is never derived from the clock. NB-HV-4821 Nawaf **12 min late**, still on the way (ETA 10:12 as drawn). NB-HV-4822 Turki on the way, **not late** (ETA 10:30, 14 min). |
 | D5 | Auto-assign late note when a proposed practitioner has an active visit with `lateMin ≥ 10` (note only, nothing blocked). Seed: Nawaf 12. |
@@ -37,12 +37,27 @@ Figma copy defects fixed in messages: «مؤكدة», Hind «ما عندها» (
 7. Added session keeps the next number (13) even when its date is earlier than another upcoming one; lists sort by date.
 8. Plan type labels not drawn (builder-checked): «علاج طبيعي للظهر», «تأهيل بعد جلطة», «عناية بالجروح», «متابعة أمراض مزمنة», «علاج وريدي».
 
+### Review fixes (2026-12-14, `WAVE4_REVIEW.md`; lead decisions Q2 / Q4 / Q6)
+
+| # | Rule |
+|---|---|
+| B1 | `substitute-reply` accept only while the visit is `assigned` / `on-the-way` AND the substitute is still eligible (live re-check). Otherwise `substitution.status 'expired'` (`expiredReason` 'visit-started' \| 'unavailable'), nothing else on the visit changes, outbox `substitute-expired { reason }`; response `{ visit, outcome: 'expired', reason }` (else `outcome: 'accepted' \| 'declined'`). field-event `arrived` / `done` / `not-home` (and cancel-visit) set a pending request to `withdrawn` (outbox `substitute-withdrawn`). |
+| S1 | pause-plan: sessions whose visit has started (on the way / in session) carry on; the others go on hold and their open visits (awaiting / assigned) are cancelled `cancelReason 'plan-paused'` like cancel-visit (prepaid → refund, money `refunded`; else `none`), `plan.payment.refundedHalalas` += refunds, ONE outbox `plan-paused { cancelledVisits, refundHalalas }`. resume-plan re-dates and re-creates the visits (unpaid when refunded at pause → `payment-request`). |
+| S2 | field-event `arrived` → plan session `in-session`; `done` → `done`; `not-home` → `missed` (progress, current row, edit lock follow). |
+| S3 / Q6 | Never app-only: `patientChannels(patient)` (homecare-actions) adds SMS when a profile has no non-app channel (every Nabdi patient has a verified mobile — seed: all 79 patients `channels.sms` + `phoneMasked`). Every patient send goes through `notifyPatient(kind, patient, { at, ref, channels? })`; reads (`patientView().channels`, `sendChannels`) report SMS as available. |
+| S5 | Every read (lists, KPIs, sheet, form options, `homeCareToday`) uses `hcScope(s) = homeCareBranchIds(s, scopeIds(s))`; the sidebar badge too. |
+| S6 / Q2 | One money shape: a done visit writes a `payments` row (Wave 2 collection and fields + `source 'home-care'`, `visitId`, `planId`, `sessionNo`, `weekStart`, `via`, `prepaidByPlan`; `visitPayment()` in the domain, `recordVisitPayment()` on the server); `visit.money.paymentId` points at it. Plan sessions ARE visits: new-plan / edit-plan / add-session / resume-plan call `syncPlanVisits(planId)` — one visit per scheduled session (plan practitioner when free, else awaiting), priced at the session price, paid when the plan is paid. Wave 5 Finance reads `payments` only (status 'paid'; `via` settlement vs monthly-invoice). |
+| S7 | Eligibility with `ctx.now` (all server reads / actions): a practitioner on a live visit (on the way, in session, assigned and late) that ends after the needed time (max(now, visit time)) is `busy` → `candidate.busyWith { visitId, freeAt }`; substitute ETA starts at `freeAt` from that visit's district. |
+| S10 / Q4 | No full mobile reaches the browser: sheet `practitioner.mobileMasked`, `mobileLast4`, `form.mobileMasked`, `form.mobileLast4` (no `form.mobile`). edit-practitioner keeps the stored mobile when `mobile` is missing / blank. |
+| Nits | N7 CSV Gregorian Latin-only in both files («13 Dec 2026») · N8 add-session refuses a time already past today (422 pastDate) · N10 sidebar Home care badge only for `dispatch` / full `track-visit` roles · N11 dispatch branch pin uses `branch.districtId ?? branch.id` · N12 auto-assign run takes the previewed `pairs` and refuses a changed plan (409 previewChanged { preview }). |
+
 ## 2. Data (store collections; `npm run seed` → `scripts/seed/homecare.mjs`)
 
 - `practitioners` (6): `{ id, userId, name{ar,en}, initials{ar,en}, sex, profession, scfhs, licence{ status: verified|pending|rejected, dueBy, verifiedAt }, mobile (secret), mobileMasked, branchId, homeBranchId?, dailyLimit, areas[], serviceIds[], shiftStart, rating{ value, count }, paused, leave{ from, to } | null, location{ grid{x,y}, pin{x,y}, at }, order }`.
-- `visits` (36; today 16 = 5 done · 1 in session · 2 on the way (1 late) · 5 assigned · 3 awaiting): `{ id NB-HV-####, branchId, patientId, serviceId, districtId, date, time, durationMin, channel, payment, paid, priceHalalas, planId, sessionNo, practitionerId, status, field, suggest[], substitution, code (secret), confirmedAt, doneAt, cancelledAt, cancelReason, cancelledBy, refund, money{ status: held|due|refunded|none, breakdown, weekStart, via }, note, trackingSentAt, activity[], createdAt, source }`. Statuses: `awaiting-assignment · assigned · on-the-way · in-session · done · cancelled · not-home`.
+- `visits` (99 after S6; today unchanged 16 = 5 done · 1 in session · 2 on the way (1 late) · 5 assigned · 3 awaiting; plan-session history NB-HV-4761…4789, upcoming plan visits NB-HV-4826…4859, every live session has `visitId`, on-hold ones none): `{ id NB-HV-####, branchId, patientId, serviceId, districtId, date, time, durationMin, channel, payment, paid, priceHalalas, planId, sessionNo, practitionerId, status, field, suggest[], substitution, code (secret), confirmedAt, doneAt, cancelledAt, cancelReason, cancelledBy, refund, money{ status: held|due|refunded|none, breakdown, weekStart, via, paymentId? }, note, trackingSentAt, activity[], createdAt, source }`. Statuses: `awaiting-assignment · assigned · on-the-way · in-session · done · cancelled · not-home`.
 - `carePlans` (6: CP-0112 active 5/12, 0108, 0104, 0115 active, 0117 paused, 0097 done): `{ id, branchId, patientId, practitionerId, type, serviceId, title, frequency, sessionsTotal, priceHalalas, startDate, time, status, pausedAt, pauseNote, finishedAt, goals[], referrer, surgery, payment, sessions[{ no, date, time, practitionerId, status, confirmedAt, caption, visitId, priceHalalas, paid?, extra? }], log[] }`.
 - `districts` (9): `{ id, name{ar,en}, grid{x,y} (km), pin{x,y} (%) }`.
+- `payments` (S6): Wave 2 row + 52 home-care rows NB-P-5401… (one per done visit, by confirmation time; Wave 2 keeps NB-P-5531 first and numbers on from it).
 - 15 home-care patients (`homeCare: true`, `districtId`, channels; no contacts leave the server); 7 Wave 2 patients got a `districtId`.
 - `repo.js`: secrets scrubbed in list / getById (`visits.code`, `practitioners.mobile`). `counts.js`: the shell badge counts today's visits only.
 
@@ -57,7 +72,8 @@ Every page read calls `requireHomeCareTab(s, tab)`: module hidden → Dashboard;
 - `homeCareToday(s)` (Dashboard, never redirects; `null` when hidden / no dispatch right) and `dispatchFor(s)` → `{ date, now, kpis{ visitsToday 16, onShift 5, awaiting 3, nextAwaitingTime '11:00', onTheWay 1, avgEtaMin 14, late 1, lateTop{ visitId, practitioner, lateMin 12 }, done 5, inSession 1, assigned 5 }, awaiting[visitRow + suggestion + candidates], assigned[visitRow], practitioners[pracCard], map{ pins, legend }, lateNotes, canAutoAssign }`.
 - `visitsPage(s, { q, range = 'today-yesterday', status = 'all', practitionerId = 'all', page })` → `{ rows[visitRow], page, pages, total, from, to, q, range, status, practitionerId, facets, canAutoAssign, canExport, awaitingToday, own }`.
 - `visitDetail(s, id)`, `plansFor(s, { q, status })`, `planDetail(s, id)`, `practitionersFor(s, { q, profession })`, `practitionerSheet(s, id)`, `formOptions(s)`: shapes in the JSDoc above each function.
-- `visitRow`: `{ id, date, time, durationMin, status, display, lateMin, etaMin, serviceKey, serviceName, priceHalalas, channel, payment, paid, planId, sessionNo, sessionsTotal, patient{ id, name, initials, sex, age, district }, district, practitioner (pracSlim), substitution, money, trackingSentAt }`. No code, no phone / email / address.
+- `visitRow`: `{ id, date, time, durationMin, status, display, lateMin, etaMin, serviceKey, serviceName, priceHalalas, channel, payment, paid, planId, sessionNo, sessionsTotal, patient{ id, name, initials, sex, age, district }, district, practitioner (pracSlim), substitution, money{ status, via, weekStart, paymentId }, trackingSentAt }`. No code, no phone / email / address.
+- `pracCard` adds `branchLabelId` (S4). Candidates may carry `busyWith { visitId, freeAt }` (S7). Practitioner sheet: `mobileMasked`, `mobileLast4` only (S10).
 
 ## 5. Actions (`POST /api/actions/home-care/<name>`, `{ module: 'home-care' }`)
 
@@ -66,25 +82,25 @@ Client: `useModuleAction('homeCare')` (path mapped to `home-care`; errors read `
 | Action | Flow (need) | Input → output | Errors |
 |---|---|---|---|
 | assign | dispatch | `{ id, check? }` → `{ suggestion, candidates }`; `{ id, practitionerId }` → `{ visit, channels }` | 409 wrongStatus, 409 unavailable { reason } |
-| auto-assign | dispatch | `{ check?, ids? }` → `{ assigned[{ id, practitionerId, km, time, patient, practitioner }], unplaced, lateNotes, count }` | 409 nothingToAssign, 409 unavailable { unplaced } |
+| auto-assign | dispatch | `{ check?, ids?, pairs? }` → `{ assigned[{ id, practitionerId, km, time, patient, practitioner }], unplaced, lateNotes, count }` | 409 nothingToAssign, 409 unavailable { unplaced }, 409 previewChanged { preview } (N12) |
 | substitute-request | substitute | `{ id, check? }` → `{ candidates[+eta], channels, reasons }`; `{ id, practitionerId, reason, channels }` → `{ visit, eta }` | 409 wrongStatus / pendingApproval / unavailable, 422 reasonRequired / noChannel { channel } / appOnly |
-| substitute-reply (dev) | substitute | `{ id, answer: accept|decline }` → `{ visit }` | 409 notPending, 403 devOnly |
+| substitute-reply (dev) | substitute | `{ id, answer: accept|decline }` → `{ visit, outcome: accepted|declined|expired, reason? }` (B1) | 409 notPending, 403 devOnly |
 | cancel-visit | dispatch | `{ id, note? }` → `{ visit, refund, channels }` | 409 wrongStatus |
 | send-tracking-link | track-visit (write; field own) | `{ id, channels? }` → `{ sent, at }` | 409 wrongStatus, 422 noChannel / appOnly |
 | message | track-visit | `{ id, text 1–500 }` → `{ id, practitionerId }` | 400, 409 wrongStatus |
 | call | track-visit | `{ id }` → `{ id, practitionerId, masked }` | 409 wrongStatus |
-| field-event (dev) | track-visit (write; field own) | `{ id, event, code?, lateMin? }` → `{ visit }` | 409 wrongStatus / codeRequired, 422 invalidCode, 429 tooManyAttempts |
+| field-event (dev) | track-visit (write; field own) | `{ id, event, code?, lateMin? }` → `{ visit }` (done: `visit.money.paymentId`) | 409 wrongStatus / codeRequired, 422 invalidCode, 429 tooManyAttempts |
 | add-practitioner | practitioners | `{ name, sex, profession, scfhs, mobile, branchId, dailyLimit, areas, serviceIds }` → `{ practitioner }` (licence pending) | 422 invalidLicence / invalidMobile, 409 duplicateLicence, 403 forbidden |
-| edit-practitioner | practitioners | `{ id, …same }` → `{ practitioner }` | + 422 licenceLocked |
+| edit-practitioner | practitioners | `{ id, …same, mobile? (only when changed) }` → `{ practitioner }` | + 422 licenceLocked |
 | pause-practitioner / resume-practitioner | practitioners | `{ id }` → `{ practitioner, keep[visit ids] }` / `{ practitioner }` | 422 noChange |
 | licence-decide (dev) | practitioners | `{ id, decision: verify|reject }` → `{ practitioner }` | 409 notPending |
-| new-plan | care-plans | `{ patientId, type, sessionsTotal, frequency, practitionerId, startDate, priceHalalas, goals, time?, title? }` → `{ plan }` | 422 pastDate, 409 unavailable { reason }, 404 |
-| edit-plan | care-plans | `{ id, …same (patient read-only) }` → `{ plan, deltaHalalas }` | 422 doneLocked { min } / pastDate, 409 wrongStatus |
-| pause-plan / resume-plan | care-plans | `{ id, note? }` → `{ plan, cancelledVisits }` / `{ plan }` | 409 wrongStatus |
-| add-session | care-plans | `{ id, date, time, practitionerId? }` → `{ plan, session }` | 422 pastDate, 409 wrongStatus / unavailable |
+| new-plan | care-plans | `{ patientId, type, sessionsTotal, frequency, practitionerId, startDate, priceHalalas, goals, time?, title? }` → `{ plan, createdVisits }` | 422 pastDate, 409 unavailable { reason }, 404 |
+| edit-plan | care-plans | `{ id, …same (patient read-only) }` → `{ plan, deltaHalalas, visits{ created, updated, cancelled } }` | 422 doneLocked { min } / pastDate, 409 wrongStatus |
+| pause-plan / resume-plan | care-plans | `{ id, note? }` → `{ plan, cancelledVisits, refundHalalas }` / `{ plan, createdVisits, requestedHalalas }` | 409 wrongStatus |
+| add-session | care-plans | `{ id, date, time, practitionerId? }` → `{ plan, session, visitId }` | 422 pastDate (also a past time today), 409 wrongStatus / unavailable |
 | export (GET) | track-visit full | `?locale&range&status&practitioner&q` → CSV (BOM, Hijri + Gregorian, 12-h time, SAR) | 403 |
 
-Mock outbox kinds: visit-assigned, substitute-approval, visit-cancelled, tracking-link, practitioner-message, bridge-call, practitioner-app-link, plan-created, plan-updated, plan-paused, plan-resumed, session-added, payment-request (patient id + channels only).
+Mock outbox kinds: visit-assigned, substitute-approval, substitute-expired, substitute-withdrawn, visit-cancelled, tracking-link, practitioner-message, bridge-call, practitioner-app-link, plan-created, plan-updated, plan-paused, plan-resumed, session-added, payment-request (patient id + channels only; patient rows never app-only).
 
 ## 6. i18n
 

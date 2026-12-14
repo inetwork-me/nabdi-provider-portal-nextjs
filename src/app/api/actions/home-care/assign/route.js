@@ -8,6 +8,7 @@ import { candidatesFor, suggestFor } from '@/lib/domain/homecare'
  * Awaiting visits only (409 wrongStatus; after assignment a change is a Substitute, which needs the patient's OK).
  * check: true → { suggestion, candidates[{ practitionerId, ok, reason, km, inArea, load, freeFrom }] } (ranked; the
  * ineligible ones carry their reason for the disabled rows). Nothing written.
+ * Eligibility uses live state (S7: on a live visit that runs past the needed time → busy, candidate.busyWith).
  * Else the practitioner must be eligible (409 unavailable { reason }); the visit becomes `assigned`, money held,
  * activity `assigned { auto: false }`, the patient is told on her profile channels (outbox visit-assigned).
  * → { visit, channels }
@@ -16,7 +17,7 @@ export const POST = actionRoute('dispatch', async ({ body, s, now, branchIds, us
   const v = await findVisit(body.id, { s, branchIds, access })
   check(v.status === 'awaiting-assignment', 'wrongStatus')
   const ctx = await readCtx()
-  const c = { practitioners: ctx.practitioners.filter((p) => p.branchId === v.branchId), visits: ctx.visits, districts: ctx.districts }
+  const c = { practitioners: ctx.practitioners.filter((p) => p.branchId === v.branchId), visits: ctx.visits, districts: ctx.districts, now }
   if (body.check) return { suggestion: suggestFor(v, c), candidates: candidatesFor(v, c) }
   check(typeof body.practitionerId === 'string')
   const prac = c.practitioners.find((p) => p.id === body.practitionerId)

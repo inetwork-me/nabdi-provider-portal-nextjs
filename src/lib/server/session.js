@@ -1,7 +1,7 @@
 import 'server-only'
 import { cookies } from 'next/headers'
 import { readCollection } from './store'
-import { ROLES, hiddenModulesFor } from '@/lib/domain/roles'
+import { ROLES, access, can, hiddenModulesFor } from '@/lib/domain/roles'
 import { shellCounts } from '@/lib/domain/counts'
 import { combinedStatus, effectiveStatus } from '@/lib/domain/pause'
 import { nowFor } from './clock'
@@ -50,7 +50,9 @@ export async function getSession() {
   const scope = allBranches ? ALL_BRANCHES : (branch?.id ?? null)
   // Requests past their 15-min window drop out of the Bookings badge (lazy expiry; never writes with the fixed clock).
   await expireStaleRequests(now)
-  const counts = await shellCounts({ readCollection, hiddenModules, branchId: allBranches ? null : branch?.id, today: now.slice(0, 10), fallback: settings.demoCounts })
+  // Home care badge (awaiting today): dispatching roles only (N10), branches with Home care on (S5).
+  const homeCare = { show: Boolean(role) && (can(role, 'dispatch') || access(role, 'track-visit') === 'full'), branchIds: mine.filter((b) => !(b.modulesOff ?? []).includes('home-care')).map((b) => b.id) }
+  const counts = await shellCounts({ readCollection, hiddenModules, branchId: allBranches ? null : branch?.id, today: now.slice(0, 10), fallback: settings.demoCounts, homeCare })
   return {
     org,
     branches: mine,

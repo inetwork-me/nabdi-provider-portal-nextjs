@@ -1,5 +1,2113 @@
 [
   {
+    "id": "NB-HV-4859",
+    "branchId": "aziziyah",
+    "patientId": "p-215013",
+    "serviceId": "svc-hhc-nursing",
+    "districtId": "dar-baida",
+    "date": "2027-01-14",
+    "time": "10:00",
+    "durationMin": 60,
+    "channel": "nabdi",
+    "payment": "online",
+    "paid": true,
+    "priceHalalas": 20000,
+    "planId": "CP-0115",
+    "sessionNo": 8,
+    "practitionerId": "pr-turki",
+    "status": "assigned",
+    "field": null,
+    "suggest": null,
+    "substitution": null,
+    "code": "434336",
+    "confirmedAt": null,
+    "doneAt": null,
+    "cancelledAt": null,
+    "cancelReason": null,
+    "cancelledBy": null,
+    "refund": null,
+    "money": {
+      "status": "held",
+      "breakdown": {
+        "gross": 20000,
+        "net": 17391,
+        "vat": 2609,
+        "commission": 2000,
+        "paymentFee": 500,
+        "billedMonthly": false,
+        "earn": 17500
+      },
+      "weekStart": null,
+      "via": "settlement"
+    },
+    "note": null,
+    "trackingSentAt": null,
+    "activity": [
+      {
+        "at": "2026-11-08T11:00:00+03:00",
+        "type": "requested",
+        "by": null,
+        "channel": "plan"
+      },
+      {
+        "at": "2026-11-08T11:00:00+03:00",
+        "type": "assigned",
+        "by": "u-faisal-h",
+        "auto": false,
+        "practitionerId": "pr-turki"
+      }
+    ],
+    "createdAt": "2026-11-08T11:00:00+03:00",
+    "source": "plan",
+    "filled": true
+  },
+  {
+    "id": "NB-HV-4858",
+    "branchId": "aziziyah",
+    "patientId": "p-215013",
+    "serviceId": "svc-hhc-nursing",
+    "districtId": "dar-baida",
+    "date": "2027-01-07",
+    "time": "10:00",
+    "durationMin": 60,
+    "channel": "nabdi",
+    "payment": "online",
+    "paid": true,
+    "priceHalalas": 20000,
+    "planId": "CP-0115",
+    "sessionNo": 7,
+    "practitionerId": "pr-turki",
+    "status": "assigned",
+    "field": null,
+    "suggest": null,
+    "substitution": null,
+    "code": "411680",
+    "confirmedAt": null,
+    "doneAt": null,
+    "cancelledAt": null,
+    "cancelReason": null,
+    "cancelledBy": null,
+    "refund": null,
+    "money": {
+      "status": "held",
+      "breakdown": {
+        "gross": 20000,
+        "net": 17391,
+        "vat": 2609,
+        "commission": 2000,
+        "paymentFee": 500,
+        "billedMonthly": false,
+        "earn": 17500
+      },
+      "weekStart": null,
+      "via": "settlement"
+    },
+    "note": null,
+    "trackingSentAt": null,
+    "activity": [
+      {
+        "at": "2026-11-08T11:00:00+03:00",
+        "type": "requested",
+        "by": null,
+        "channel": "plan"
+      },
+      {
+        "at": "2026-11-08T11:00:00+03:00",
+        "type": "assigned",
+        "by": "u-faisal-h",
+        "auto": false,
+        "practitionerId": "pr-turki"
+      }
+    ],
+    "createdAt": "2026-11-08T11:00:00+03:00",
+    "source": "plan",
+    "filled": true
+  },
+  {
+    "id": "NB-HV-4857",
+    "branchId": "aziziyah",
+    "patientId": "p-215006",
+    "serviceId": "svc-hhc-physio",
+    "districtId": "badr",
+    "date": "2027-01-05",
+    "time": "09:30",
+    "durationMin": 60,
+    "channel": "nabdi",
+    "payment": "online",
+    "paid": true,
+    "priceHalalas": 18000,
+    "planId": "CP-0112",
+    "sessionNo": 12,
+    "practitionerId": "pr-majed",
+    "status": "assigned",
+    "field": null,
+    "suggest": null,
+    "substitution": null,
+    "code": "392864",
+    "confirmedAt": null,
+    "doneAt": null,
+    "cancelledAt": null,
+    "cancelReason": null,
+    "cancelledBy": null,
+    "refund": null,
+    "money": {
+      "status": "held",
+      "breakdown": {
+        "gross": 18000,
+        "net": 15652,
+        "vat": 2348,
+        "commission": 1800,
+        "paymentFee": 450,
+        "billedMonthly": false,
+        "earn": 15750
+      },
+      "weekStart": null,
+      "via": "settlement"
+    },
+    "note": null,
+    "trackingSentAt": null,
+    "activity": [
+      {
+        "at": "2026-11-26T11:00:00+03:00",
+        "type": "requested",
+        "by": null,
+        "channel": "plan"
+      },
+      {
+        "at": "2026-11-26T11:00:00+03:00",
+        "type": "assigned",
+        "by": "u-faisal-h",
+        "auto": false,
+        "practitionerId": "pr-majed"
+      }
+    ],
+    "createdAt": "2026-11-26T11:00:00+03:00",
+    "source": "plan",
+    "filled": true
+  },
+  {
+    "id": "NB-HV-4856",
+    "branchId": "aziziyah",
+    "patientId": "p-215007",
+    "serviceId": "svc-hhc-wound",
+    "districtId": "shifa",
+    "date": "2027-01-05",
+    "time": "08:00",
+    "durationMin": 45,
+    "channel": "nabdi",
+    "payment": "online",
+    "paid": true,
+    "priceHalalas": 15000,
+    "planId": "CP-0108",
+    "sessionNo": 20,
+    "practitionerId": "pr-mona",
+    "status": "assigned",
+    "field": null,
+    "suggest": null,
+    "substitution": null,
+    "code": "641824",
+    "confirmedAt": null,
+    "doneAt": null,
+    "cancelledAt": null,
+    "cancelReason": null,
+    "cancelledBy": null,
+    "refund": null,
+    "money": {
+      "status": "held",
+      "breakdown": {
+        "gross": 15000,
+        "net": 13043,
+        "vat": 1957,
+        "commission": 1500,
+        "paymentFee": 375,
+        "billedMonthly": false,
+        "earn": 13125
+      },
+      "weekStart": null,
+      "via": "settlement"
+    },
+    "note": null,
+    "trackingSentAt": null,
+    "activity": [
+      {
+        "at": "2026-11-25T11:00:00+03:00",
+        "type": "requested",
+        "by": null,
+        "channel": "plan"
+      },
+      {
+        "at": "2026-11-25T11:00:00+03:00",
+        "type": "assigned",
+        "by": "u-faisal-h",
+        "auto": false,
+        "practitionerId": "pr-mona"
+      }
+    ],
+    "createdAt": "2026-11-25T11:00:00+03:00",
+    "source": "plan",
+    "filled": true
+  },
+  {
+    "id": "NB-HV-4855",
+    "branchId": "aziziyah",
+    "patientId": "p-215012",
+    "serviceId": "svc-hhc-physio",
+    "districtId": "aziziyah",
+    "date": "2027-01-04",
+    "time": "16:00",
+    "durationMin": 60,
+    "channel": "nabdi",
+    "payment": "online",
+    "paid": true,
+    "priceHalalas": 18000,
+    "planId": "CP-0104",
+    "sessionNo": 24,
+    "practitionerId": "pr-rima",
+    "status": "assigned",
+    "field": null,
+    "suggest": null,
+    "substitution": null,
+    "code": "908384",
+    "confirmedAt": null,
+    "doneAt": null,
+    "cancelledAt": null,
+    "cancelReason": null,
+    "cancelledBy": null,
+    "refund": null,
+    "money": {
+      "status": "held",
+      "breakdown": {
+        "gross": 18000,
+        "net": 15652,
+        "vat": 2348,
+        "commission": 1800,
+        "paymentFee": 450,
+        "billedMonthly": false,
+        "earn": 15750
+      },
+      "weekStart": null,
+      "via": "settlement"
+    },
+    "note": null,
+    "trackingSentAt": null,
+    "activity": [
+      {
+        "at": "2026-11-09T11:00:00+03:00",
+        "type": "requested",
+        "by": null,
+        "channel": "plan"
+      },
+      {
+        "at": "2026-11-09T11:00:00+03:00",
+        "type": "assigned",
+        "by": "u-faisal-h",
+        "auto": false,
+        "practitionerId": "pr-rima"
+      }
+    ],
+    "createdAt": "2026-11-09T11:00:00+03:00",
+    "source": "plan",
+    "filled": true
+  },
+  {
+    "id": "NB-HV-4854",
+    "branchId": "aziziyah",
+    "patientId": "p-215006",
+    "serviceId": "svc-hhc-physio",
+    "districtId": "badr",
+    "date": "2027-01-03",
+    "time": "09:30",
+    "durationMin": 60,
+    "channel": "nabdi",
+    "payment": "online",
+    "paid": true,
+    "priceHalalas": 18000,
+    "planId": "CP-0112",
+    "sessionNo": 11,
+    "practitionerId": "pr-majed",
+    "status": "assigned",
+    "field": null,
+    "suggest": null,
+    "substitution": null,
+    "code": "257056",
+    "confirmedAt": null,
+    "doneAt": null,
+    "cancelledAt": null,
+    "cancelReason": null,
+    "cancelledBy": null,
+    "refund": null,
+    "money": {
+      "status": "held",
+      "breakdown": {
+        "gross": 18000,
+        "net": 15652,
+        "vat": 2348,
+        "commission": 1800,
+        "paymentFee": 450,
+        "billedMonthly": false,
+        "earn": 15750
+      },
+      "weekStart": null,
+      "via": "settlement"
+    },
+    "note": null,
+    "trackingSentAt": null,
+    "activity": [
+      {
+        "at": "2026-11-26T11:00:00+03:00",
+        "type": "requested",
+        "by": null,
+        "channel": "plan"
+      },
+      {
+        "at": "2026-11-26T11:00:00+03:00",
+        "type": "assigned",
+        "by": "u-faisal-h",
+        "auto": false,
+        "practitionerId": "pr-majed"
+      }
+    ],
+    "createdAt": "2026-11-26T11:00:00+03:00",
+    "source": "plan",
+    "filled": true
+  },
+  {
+    "id": "NB-HV-4853",
+    "branchId": "aziziyah",
+    "patientId": "p-215007",
+    "serviceId": "svc-hhc-wound",
+    "districtId": "shifa",
+    "date": "2027-01-03",
+    "time": "08:00",
+    "durationMin": 45,
+    "channel": "nabdi",
+    "payment": "online",
+    "paid": true,
+    "priceHalalas": 15000,
+    "planId": "CP-0108",
+    "sessionNo": 19,
+    "practitionerId": "pr-mona",
+    "status": "assigned",
+    "field": null,
+    "suggest": null,
+    "substitution": null,
+    "code": "870784",
+    "confirmedAt": null,
+    "doneAt": null,
+    "cancelledAt": null,
+    "cancelReason": null,
+    "cancelledBy": null,
+    "refund": null,
+    "money": {
+      "status": "held",
+      "breakdown": {
+        "gross": 15000,
+        "net": 13043,
+        "vat": 1957,
+        "commission": 1500,
+        "paymentFee": 375,
+        "billedMonthly": false,
+        "earn": 13125
+      },
+      "weekStart": null,
+      "via": "settlement"
+    },
+    "note": null,
+    "trackingSentAt": null,
+    "activity": [
+      {
+        "at": "2026-11-25T11:00:00+03:00",
+        "type": "requested",
+        "by": null,
+        "channel": "plan"
+      },
+      {
+        "at": "2026-11-25T11:00:00+03:00",
+        "type": "assigned",
+        "by": "u-faisal-h",
+        "auto": false,
+        "practitionerId": "pr-mona"
+      }
+    ],
+    "createdAt": "2026-11-25T11:00:00+03:00",
+    "source": "plan",
+    "filled": true
+  },
+  {
+    "id": "NB-HV-4852",
+    "branchId": "aziziyah",
+    "patientId": "p-215012",
+    "serviceId": "svc-hhc-physio",
+    "districtId": "aziziyah",
+    "date": "2027-01-01",
+    "time": "16:00",
+    "durationMin": 60,
+    "channel": "nabdi",
+    "payment": "online",
+    "paid": true,
+    "priceHalalas": 18000,
+    "planId": "CP-0104",
+    "sessionNo": 23,
+    "practitionerId": "pr-rima",
+    "status": "assigned",
+    "field": null,
+    "suggest": null,
+    "substitution": null,
+    "code": "397472",
+    "confirmedAt": null,
+    "doneAt": null,
+    "cancelledAt": null,
+    "cancelReason": null,
+    "cancelledBy": null,
+    "refund": null,
+    "money": {
+      "status": "held",
+      "breakdown": {
+        "gross": 18000,
+        "net": 15652,
+        "vat": 2348,
+        "commission": 1800,
+        "paymentFee": 450,
+        "billedMonthly": false,
+        "earn": 15750
+      },
+      "weekStart": null,
+      "via": "settlement"
+    },
+    "note": null,
+    "trackingSentAt": null,
+    "activity": [
+      {
+        "at": "2026-11-09T11:00:00+03:00",
+        "type": "requested",
+        "by": null,
+        "channel": "plan"
+      },
+      {
+        "at": "2026-11-09T11:00:00+03:00",
+        "type": "assigned",
+        "by": "u-faisal-h",
+        "auto": false,
+        "practitionerId": "pr-rima"
+      }
+    ],
+    "createdAt": "2026-11-09T11:00:00+03:00",
+    "source": "plan",
+    "filled": true
+  },
+  {
+    "id": "NB-HV-4851",
+    "branchId": "aziziyah",
+    "patientId": "p-215007",
+    "serviceId": "svc-hhc-wound",
+    "districtId": "shifa",
+    "date": "2027-01-01",
+    "time": "08:00",
+    "durationMin": 45,
+    "channel": "nabdi",
+    "payment": "online",
+    "paid": true,
+    "priceHalalas": 15000,
+    "planId": "CP-0108",
+    "sessionNo": 18,
+    "practitionerId": "pr-mona",
+    "status": "assigned",
+    "field": null,
+    "suggest": null,
+    "substitution": null,
+    "code": "171488",
+    "confirmedAt": null,
+    "doneAt": null,
+    "cancelledAt": null,
+    "cancelReason": null,
+    "cancelledBy": null,
+    "refund": null,
+    "money": {
+      "status": "held",
+      "breakdown": {
+        "gross": 15000,
+        "net": 13043,
+        "vat": 1957,
+        "commission": 1500,
+        "paymentFee": 375,
+        "billedMonthly": false,
+        "earn": 13125
+      },
+      "weekStart": null,
+      "via": "settlement"
+    },
+    "note": null,
+    "trackingSentAt": null,
+    "activity": [
+      {
+        "at": "2026-11-25T11:00:00+03:00",
+        "type": "requested",
+        "by": null,
+        "channel": "plan"
+      },
+      {
+        "at": "2026-11-25T11:00:00+03:00",
+        "type": "assigned",
+        "by": "u-faisal-h",
+        "auto": false,
+        "practitionerId": "pr-mona"
+      }
+    ],
+    "createdAt": "2026-11-25T11:00:00+03:00",
+    "source": "plan",
+    "filled": true
+  },
+  {
+    "id": "NB-HV-4850",
+    "branchId": "aziziyah",
+    "patientId": "p-215013",
+    "serviceId": "svc-hhc-nursing",
+    "districtId": "dar-baida",
+    "date": "2026-12-31",
+    "time": "10:00",
+    "durationMin": 60,
+    "channel": "nabdi",
+    "payment": "online",
+    "paid": true,
+    "priceHalalas": 20000,
+    "planId": "CP-0115",
+    "sessionNo": 6,
+    "practitionerId": "pr-turki",
+    "status": "assigned",
+    "field": null,
+    "suggest": null,
+    "substitution": null,
+    "code": "744320",
+    "confirmedAt": null,
+    "doneAt": null,
+    "cancelledAt": null,
+    "cancelReason": null,
+    "cancelledBy": null,
+    "refund": null,
+    "money": {
+      "status": "held",
+      "breakdown": {
+        "gross": 20000,
+        "net": 17391,
+        "vat": 2609,
+        "commission": 2000,
+        "paymentFee": 500,
+        "billedMonthly": false,
+        "earn": 17500
+      },
+      "weekStart": null,
+      "via": "settlement"
+    },
+    "note": null,
+    "trackingSentAt": null,
+    "activity": [
+      {
+        "at": "2026-11-08T11:00:00+03:00",
+        "type": "requested",
+        "by": null,
+        "channel": "plan"
+      },
+      {
+        "at": "2026-11-08T11:00:00+03:00",
+        "type": "assigned",
+        "by": "u-faisal-h",
+        "auto": false,
+        "practitionerId": "pr-turki"
+      }
+    ],
+    "createdAt": "2026-11-08T11:00:00+03:00",
+    "source": "plan",
+    "filled": true
+  },
+  {
+    "id": "NB-HV-4849",
+    "branchId": "aziziyah",
+    "patientId": "p-215012",
+    "serviceId": "svc-hhc-physio",
+    "districtId": "aziziyah",
+    "date": "2026-12-30",
+    "time": "16:00",
+    "durationMin": 60,
+    "channel": "nabdi",
+    "payment": "online",
+    "paid": true,
+    "priceHalalas": 18000,
+    "planId": "CP-0104",
+    "sessionNo": 22,
+    "practitionerId": "pr-rima",
+    "status": "assigned",
+    "field": null,
+    "suggest": null,
+    "substitution": null,
+    "code": "478176",
+    "confirmedAt": null,
+    "doneAt": null,
+    "cancelledAt": null,
+    "cancelReason": null,
+    "cancelledBy": null,
+    "refund": null,
+    "money": {
+      "status": "held",
+      "breakdown": {
+        "gross": 18000,
+        "net": 15652,
+        "vat": 2348,
+        "commission": 1800,
+        "paymentFee": 450,
+        "billedMonthly": false,
+        "earn": 15750
+      },
+      "weekStart": null,
+      "via": "settlement"
+    },
+    "note": null,
+    "trackingSentAt": null,
+    "activity": [
+      {
+        "at": "2026-11-09T11:00:00+03:00",
+        "type": "requested",
+        "by": null,
+        "channel": "plan"
+      },
+      {
+        "at": "2026-11-09T11:00:00+03:00",
+        "type": "assigned",
+        "by": "u-faisal-h",
+        "auto": false,
+        "practitionerId": "pr-rima"
+      }
+    ],
+    "createdAt": "2026-11-09T11:00:00+03:00",
+    "source": "plan",
+    "filled": true
+  },
+  {
+    "id": "NB-HV-4848",
+    "branchId": "aziziyah",
+    "patientId": "p-215007",
+    "serviceId": "svc-hhc-wound",
+    "districtId": "shifa",
+    "date": "2026-12-30",
+    "time": "08:00",
+    "durationMin": 45,
+    "channel": "nabdi",
+    "payment": "online",
+    "paid": true,
+    "priceHalalas": 15000,
+    "planId": "CP-0108",
+    "sessionNo": 17,
+    "practitionerId": "pr-mona",
+    "status": "assigned",
+    "field": null,
+    "suggest": null,
+    "substitution": null,
+    "code": "620800",
+    "confirmedAt": null,
+    "doneAt": null,
+    "cancelledAt": null,
+    "cancelReason": null,
+    "cancelledBy": null,
+    "refund": null,
+    "money": {
+      "status": "held",
+      "breakdown": {
+        "gross": 15000,
+        "net": 13043,
+        "vat": 1957,
+        "commission": 1500,
+        "paymentFee": 375,
+        "billedMonthly": false,
+        "earn": 13125
+      },
+      "weekStart": null,
+      "via": "settlement"
+    },
+    "note": null,
+    "trackingSentAt": null,
+    "activity": [
+      {
+        "at": "2026-11-25T11:00:00+03:00",
+        "type": "requested",
+        "by": null,
+        "channel": "plan"
+      },
+      {
+        "at": "2026-11-25T11:00:00+03:00",
+        "type": "assigned",
+        "by": "u-faisal-h",
+        "auto": false,
+        "practitionerId": "pr-mona"
+      }
+    ],
+    "createdAt": "2026-11-25T11:00:00+03:00",
+    "source": "plan",
+    "filled": true
+  },
+  {
+    "id": "NB-HV-4847",
+    "branchId": "aziziyah",
+    "patientId": "p-215006",
+    "serviceId": "svc-hhc-physio",
+    "districtId": "badr",
+    "date": "2026-12-29",
+    "time": "09:30",
+    "durationMin": 60,
+    "channel": "nabdi",
+    "payment": "online",
+    "paid": true,
+    "priceHalalas": 18000,
+    "planId": "CP-0112",
+    "sessionNo": 10,
+    "practitionerId": "pr-majed",
+    "status": "assigned",
+    "field": null,
+    "suggest": null,
+    "substitution": null,
+    "code": "408128",
+    "confirmedAt": null,
+    "doneAt": null,
+    "cancelledAt": null,
+    "cancelReason": null,
+    "cancelledBy": null,
+    "refund": null,
+    "money": {
+      "status": "held",
+      "breakdown": {
+        "gross": 18000,
+        "net": 15652,
+        "vat": 2348,
+        "commission": 1800,
+        "paymentFee": 450,
+        "billedMonthly": false,
+        "earn": 15750
+      },
+      "weekStart": null,
+      "via": "settlement"
+    },
+    "note": null,
+    "trackingSentAt": null,
+    "activity": [
+      {
+        "at": "2026-11-26T11:00:00+03:00",
+        "type": "requested",
+        "by": null,
+        "channel": "plan"
+      },
+      {
+        "at": "2026-11-26T11:00:00+03:00",
+        "type": "assigned",
+        "by": "u-faisal-h",
+        "auto": false,
+        "practitionerId": "pr-majed"
+      }
+    ],
+    "createdAt": "2026-11-26T11:00:00+03:00",
+    "source": "plan",
+    "filled": true
+  },
+  {
+    "id": "NB-HV-4846",
+    "branchId": "aziziyah",
+    "patientId": "p-215012",
+    "serviceId": "svc-hhc-physio",
+    "districtId": "aziziyah",
+    "date": "2026-12-28",
+    "time": "16:00",
+    "durationMin": 60,
+    "channel": "nabdi",
+    "payment": "online",
+    "paid": true,
+    "priceHalalas": 18000,
+    "planId": "CP-0104",
+    "sessionNo": 21,
+    "practitionerId": "pr-rima",
+    "status": "assigned",
+    "field": null,
+    "suggest": null,
+    "substitution": null,
+    "code": "989760",
+    "confirmedAt": null,
+    "doneAt": null,
+    "cancelledAt": null,
+    "cancelReason": null,
+    "cancelledBy": null,
+    "refund": null,
+    "money": {
+      "status": "held",
+      "breakdown": {
+        "gross": 18000,
+        "net": 15652,
+        "vat": 2348,
+        "commission": 1800,
+        "paymentFee": 450,
+        "billedMonthly": false,
+        "earn": 15750
+      },
+      "weekStart": null,
+      "via": "settlement"
+    },
+    "note": null,
+    "trackingSentAt": null,
+    "activity": [
+      {
+        "at": "2026-11-09T11:00:00+03:00",
+        "type": "requested",
+        "by": null,
+        "channel": "plan"
+      },
+      {
+        "at": "2026-11-09T11:00:00+03:00",
+        "type": "assigned",
+        "by": "u-faisal-h",
+        "auto": false,
+        "practitionerId": "pr-rima"
+      }
+    ],
+    "createdAt": "2026-11-09T11:00:00+03:00",
+    "source": "plan",
+    "filled": true
+  },
+  {
+    "id": "NB-HV-4845",
+    "branchId": "aziziyah",
+    "patientId": "p-215007",
+    "serviceId": "svc-hhc-wound",
+    "districtId": "shifa",
+    "date": "2026-12-28",
+    "time": "08:00",
+    "durationMin": 45,
+    "channel": "nabdi",
+    "payment": "online",
+    "paid": true,
+    "priceHalalas": 15000,
+    "planId": "CP-0108",
+    "sessionNo": 16,
+    "practitionerId": "pr-mona",
+    "status": "assigned",
+    "field": null,
+    "suggest": null,
+    "substitution": null,
+    "code": "870720",
+    "confirmedAt": null,
+    "doneAt": null,
+    "cancelledAt": null,
+    "cancelReason": null,
+    "cancelledBy": null,
+    "refund": null,
+    "money": {
+      "status": "held",
+      "breakdown": {
+        "gross": 15000,
+        "net": 13043,
+        "vat": 1957,
+        "commission": 1500,
+        "paymentFee": 375,
+        "billedMonthly": false,
+        "earn": 13125
+      },
+      "weekStart": null,
+      "via": "settlement"
+    },
+    "note": null,
+    "trackingSentAt": null,
+    "activity": [
+      {
+        "at": "2026-11-25T11:00:00+03:00",
+        "type": "requested",
+        "by": null,
+        "channel": "plan"
+      },
+      {
+        "at": "2026-11-25T11:00:00+03:00",
+        "type": "assigned",
+        "by": "u-faisal-h",
+        "auto": false,
+        "practitionerId": "pr-mona"
+      }
+    ],
+    "createdAt": "2026-11-25T11:00:00+03:00",
+    "source": "plan",
+    "filled": true
+  },
+  {
+    "id": "NB-HV-4844",
+    "branchId": "aziziyah",
+    "patientId": "p-215006",
+    "serviceId": "svc-hhc-physio",
+    "districtId": "badr",
+    "date": "2026-12-27",
+    "time": "09:30",
+    "durationMin": 60,
+    "channel": "nabdi",
+    "payment": "online",
+    "paid": true,
+    "priceHalalas": 18000,
+    "planId": "CP-0112",
+    "sessionNo": 9,
+    "practitionerId": "pr-majed",
+    "status": "assigned",
+    "field": null,
+    "suggest": null,
+    "substitution": null,
+    "code": "503520",
+    "confirmedAt": null,
+    "doneAt": null,
+    "cancelledAt": null,
+    "cancelReason": null,
+    "cancelledBy": null,
+    "refund": null,
+    "money": {
+      "status": "held",
+      "breakdown": {
+        "gross": 18000,
+        "net": 15652,
+        "vat": 2348,
+        "commission": 1800,
+        "paymentFee": 450,
+        "billedMonthly": false,
+        "earn": 15750
+      },
+      "weekStart": null,
+      "via": "settlement"
+    },
+    "note": null,
+    "trackingSentAt": null,
+    "activity": [
+      {
+        "at": "2026-11-26T11:00:00+03:00",
+        "type": "requested",
+        "by": null,
+        "channel": "plan"
+      },
+      {
+        "at": "2026-11-26T11:00:00+03:00",
+        "type": "assigned",
+        "by": "u-faisal-h",
+        "auto": false,
+        "practitionerId": "pr-majed"
+      }
+    ],
+    "createdAt": "2026-11-26T11:00:00+03:00",
+    "source": "plan",
+    "filled": true
+  },
+  {
+    "id": "NB-HV-4843",
+    "branchId": "aziziyah",
+    "patientId": "p-215007",
+    "serviceId": "svc-hhc-wound",
+    "districtId": "shifa",
+    "date": "2026-12-26",
+    "time": "08:00",
+    "durationMin": 45,
+    "channel": "nabdi",
+    "payment": "online",
+    "paid": true,
+    "priceHalalas": 15000,
+    "planId": "CP-0108",
+    "sessionNo": 15,
+    "practitionerId": "pr-mona",
+    "status": "assigned",
+    "field": null,
+    "suggest": null,
+    "substitution": null,
+    "code": "339968",
+    "confirmedAt": null,
+    "doneAt": null,
+    "cancelledAt": null,
+    "cancelReason": null,
+    "cancelledBy": null,
+    "refund": null,
+    "money": {
+      "status": "held",
+      "breakdown": {
+        "gross": 15000,
+        "net": 13043,
+        "vat": 1957,
+        "commission": 1500,
+        "paymentFee": 375,
+        "billedMonthly": false,
+        "earn": 13125
+      },
+      "weekStart": null,
+      "via": "settlement"
+    },
+    "note": null,
+    "trackingSentAt": null,
+    "activity": [
+      {
+        "at": "2026-11-25T11:00:00+03:00",
+        "type": "requested",
+        "by": null,
+        "channel": "plan"
+      },
+      {
+        "at": "2026-11-25T11:00:00+03:00",
+        "type": "assigned",
+        "by": "u-faisal-h",
+        "auto": false,
+        "practitionerId": "pr-mona"
+      }
+    ],
+    "createdAt": "2026-11-25T11:00:00+03:00",
+    "source": "plan",
+    "filled": true
+  },
+  {
+    "id": "NB-HV-4842",
+    "branchId": "aziziyah",
+    "patientId": "p-215012",
+    "serviceId": "svc-hhc-physio",
+    "districtId": "aziziyah",
+    "date": "2026-12-25",
+    "time": "16:00",
+    "durationMin": 60,
+    "channel": "nabdi",
+    "payment": "online",
+    "paid": true,
+    "priceHalalas": 18000,
+    "planId": "CP-0104",
+    "sessionNo": 20,
+    "practitionerId": "pr-rima",
+    "status": "assigned",
+    "field": null,
+    "suggest": null,
+    "substitution": null,
+    "code": "539680",
+    "confirmedAt": null,
+    "doneAt": null,
+    "cancelledAt": null,
+    "cancelReason": null,
+    "cancelledBy": null,
+    "refund": null,
+    "money": {
+      "status": "held",
+      "breakdown": {
+        "gross": 18000,
+        "net": 15652,
+        "vat": 2348,
+        "commission": 1800,
+        "paymentFee": 450,
+        "billedMonthly": false,
+        "earn": 15750
+      },
+      "weekStart": null,
+      "via": "settlement"
+    },
+    "note": null,
+    "trackingSentAt": null,
+    "activity": [
+      {
+        "at": "2026-11-09T11:00:00+03:00",
+        "type": "requested",
+        "by": null,
+        "channel": "plan"
+      },
+      {
+        "at": "2026-11-09T11:00:00+03:00",
+        "type": "assigned",
+        "by": "u-faisal-h",
+        "auto": false,
+        "practitionerId": "pr-rima"
+      }
+    ],
+    "createdAt": "2026-11-09T11:00:00+03:00",
+    "source": "plan",
+    "filled": true
+  },
+  {
+    "id": "NB-HV-4841",
+    "branchId": "aziziyah",
+    "patientId": "p-215013",
+    "serviceId": "svc-hhc-nursing",
+    "districtId": "dar-baida",
+    "date": "2026-12-24",
+    "time": "10:00",
+    "durationMin": 60,
+    "channel": "nabdi",
+    "payment": "online",
+    "paid": true,
+    "priceHalalas": 20000,
+    "planId": "CP-0115",
+    "sessionNo": 5,
+    "practitionerId": "pr-turki",
+    "status": "assigned",
+    "field": null,
+    "suggest": null,
+    "substitution": null,
+    "code": "391200",
+    "confirmedAt": null,
+    "doneAt": null,
+    "cancelledAt": null,
+    "cancelReason": null,
+    "cancelledBy": null,
+    "refund": null,
+    "money": {
+      "status": "held",
+      "breakdown": {
+        "gross": 20000,
+        "net": 17391,
+        "vat": 2609,
+        "commission": 2000,
+        "paymentFee": 500,
+        "billedMonthly": false,
+        "earn": 17500
+      },
+      "weekStart": null,
+      "via": "settlement"
+    },
+    "note": null,
+    "trackingSentAt": null,
+    "activity": [
+      {
+        "at": "2026-11-08T11:00:00+03:00",
+        "type": "requested",
+        "by": null,
+        "channel": "plan"
+      },
+      {
+        "at": "2026-11-08T11:00:00+03:00",
+        "type": "assigned",
+        "by": "u-faisal-h",
+        "auto": false,
+        "practitionerId": "pr-turki"
+      }
+    ],
+    "createdAt": "2026-11-08T11:00:00+03:00",
+    "source": "plan",
+    "filled": true
+  },
+  {
+    "id": "NB-HV-4840",
+    "branchId": "aziziyah",
+    "patientId": "p-215007",
+    "serviceId": "svc-hhc-wound",
+    "districtId": "shifa",
+    "date": "2026-12-24",
+    "time": "08:00",
+    "durationMin": 45,
+    "channel": "nabdi",
+    "payment": "online",
+    "paid": true,
+    "priceHalalas": 15000,
+    "planId": "CP-0108",
+    "sessionNo": 14,
+    "practitionerId": "pr-mona",
+    "status": "assigned",
+    "field": null,
+    "suggest": null,
+    "substitution": null,
+    "code": "261408",
+    "confirmedAt": null,
+    "doneAt": null,
+    "cancelledAt": null,
+    "cancelReason": null,
+    "cancelledBy": null,
+    "refund": null,
+    "money": {
+      "status": "held",
+      "breakdown": {
+        "gross": 15000,
+        "net": 13043,
+        "vat": 1957,
+        "commission": 1500,
+        "paymentFee": 375,
+        "billedMonthly": false,
+        "earn": 13125
+      },
+      "weekStart": null,
+      "via": "settlement"
+    },
+    "note": null,
+    "trackingSentAt": null,
+    "activity": [
+      {
+        "at": "2026-11-25T11:00:00+03:00",
+        "type": "requested",
+        "by": null,
+        "channel": "plan"
+      },
+      {
+        "at": "2026-11-25T11:00:00+03:00",
+        "type": "assigned",
+        "by": "u-faisal-h",
+        "auto": false,
+        "practitionerId": "pr-mona"
+      }
+    ],
+    "createdAt": "2026-11-25T11:00:00+03:00",
+    "source": "plan",
+    "filled": true
+  },
+  {
+    "id": "NB-HV-4839",
+    "branchId": "aziziyah",
+    "patientId": "p-215012",
+    "serviceId": "svc-hhc-physio",
+    "districtId": "aziziyah",
+    "date": "2026-12-23",
+    "time": "16:00",
+    "durationMin": 60,
+    "channel": "nabdi",
+    "payment": "online",
+    "paid": true,
+    "priceHalalas": 18000,
+    "planId": "CP-0104",
+    "sessionNo": 19,
+    "practitionerId": "pr-rima",
+    "status": "assigned",
+    "field": null,
+    "suggest": null,
+    "substitution": null,
+    "code": "735104",
+    "confirmedAt": null,
+    "doneAt": null,
+    "cancelledAt": null,
+    "cancelReason": null,
+    "cancelledBy": null,
+    "refund": null,
+    "money": {
+      "status": "held",
+      "breakdown": {
+        "gross": 18000,
+        "net": 15652,
+        "vat": 2348,
+        "commission": 1800,
+        "paymentFee": 450,
+        "billedMonthly": false,
+        "earn": 15750
+      },
+      "weekStart": null,
+      "via": "settlement"
+    },
+    "note": null,
+    "trackingSentAt": null,
+    "activity": [
+      {
+        "at": "2026-11-09T11:00:00+03:00",
+        "type": "requested",
+        "by": null,
+        "channel": "plan"
+      },
+      {
+        "at": "2026-11-09T11:00:00+03:00",
+        "type": "assigned",
+        "by": "u-faisal-h",
+        "auto": false,
+        "practitionerId": "pr-rima"
+      }
+    ],
+    "createdAt": "2026-11-09T11:00:00+03:00",
+    "source": "plan",
+    "filled": true
+  },
+  {
+    "id": "NB-HV-4838",
+    "branchId": "aziziyah",
+    "patientId": "p-215006",
+    "serviceId": "svc-hhc-physio",
+    "districtId": "badr",
+    "date": "2026-12-22",
+    "time": "09:30",
+    "durationMin": 60,
+    "channel": "nabdi",
+    "payment": "online",
+    "paid": true,
+    "priceHalalas": 18000,
+    "planId": "CP-0112",
+    "sessionNo": 8,
+    "practitionerId": "pr-majed",
+    "status": "assigned",
+    "field": null,
+    "suggest": null,
+    "substitution": null,
+    "code": "335136",
+    "confirmedAt": null,
+    "doneAt": null,
+    "cancelledAt": null,
+    "cancelReason": null,
+    "cancelledBy": null,
+    "refund": null,
+    "money": {
+      "status": "held",
+      "breakdown": {
+        "gross": 18000,
+        "net": 15652,
+        "vat": 2348,
+        "commission": 1800,
+        "paymentFee": 450,
+        "billedMonthly": false,
+        "earn": 15750
+      },
+      "weekStart": null,
+      "via": "settlement"
+    },
+    "note": null,
+    "trackingSentAt": null,
+    "activity": [
+      {
+        "at": "2026-11-26T11:00:00+03:00",
+        "type": "requested",
+        "by": null,
+        "channel": "plan"
+      },
+      {
+        "at": "2026-11-26T11:00:00+03:00",
+        "type": "assigned",
+        "by": "u-faisal-h",
+        "auto": false,
+        "practitionerId": "pr-majed"
+      }
+    ],
+    "createdAt": "2026-11-26T11:00:00+03:00",
+    "source": "plan",
+    "filled": true
+  },
+  {
+    "id": "NB-HV-4837",
+    "branchId": "aziziyah",
+    "patientId": "p-215007",
+    "serviceId": "svc-hhc-wound",
+    "districtId": "shifa",
+    "date": "2026-12-22",
+    "time": "08:00",
+    "durationMin": 45,
+    "channel": "nabdi",
+    "payment": "online",
+    "paid": true,
+    "priceHalalas": 15000,
+    "planId": "CP-0108",
+    "sessionNo": 13,
+    "practitionerId": "pr-mona",
+    "status": "assigned",
+    "field": null,
+    "suggest": null,
+    "substitution": null,
+    "code": "518368",
+    "confirmedAt": null,
+    "doneAt": null,
+    "cancelledAt": null,
+    "cancelReason": null,
+    "cancelledBy": null,
+    "refund": null,
+    "money": {
+      "status": "held",
+      "breakdown": {
+        "gross": 15000,
+        "net": 13043,
+        "vat": 1957,
+        "commission": 1500,
+        "paymentFee": 375,
+        "billedMonthly": false,
+        "earn": 13125
+      },
+      "weekStart": null,
+      "via": "settlement"
+    },
+    "note": null,
+    "trackingSentAt": null,
+    "activity": [
+      {
+        "at": "2026-11-25T11:00:00+03:00",
+        "type": "requested",
+        "by": null,
+        "channel": "plan"
+      },
+      {
+        "at": "2026-11-25T11:00:00+03:00",
+        "type": "assigned",
+        "by": "u-faisal-h",
+        "auto": false,
+        "practitionerId": "pr-mona"
+      }
+    ],
+    "createdAt": "2026-11-25T11:00:00+03:00",
+    "source": "plan",
+    "filled": true
+  },
+  {
+    "id": "NB-HV-4836",
+    "branchId": "aziziyah",
+    "patientId": "p-215012",
+    "serviceId": "svc-hhc-physio",
+    "districtId": "aziziyah",
+    "date": "2026-12-21",
+    "time": "16:00",
+    "durationMin": 60,
+    "channel": "nabdi",
+    "payment": "online",
+    "paid": true,
+    "priceHalalas": 18000,
+    "planId": "CP-0104",
+    "sessionNo": 18,
+    "practitionerId": "pr-rima",
+    "status": "assigned",
+    "field": null,
+    "suggest": null,
+    "substitution": null,
+    "code": "763680",
+    "confirmedAt": null,
+    "doneAt": null,
+    "cancelledAt": null,
+    "cancelReason": null,
+    "cancelledBy": null,
+    "refund": null,
+    "money": {
+      "status": "held",
+      "breakdown": {
+        "gross": 18000,
+        "net": 15652,
+        "vat": 2348,
+        "commission": 1800,
+        "paymentFee": 450,
+        "billedMonthly": false,
+        "earn": 15750
+      },
+      "weekStart": null,
+      "via": "settlement"
+    },
+    "note": null,
+    "trackingSentAt": null,
+    "activity": [
+      {
+        "at": "2026-11-09T11:00:00+03:00",
+        "type": "requested",
+        "by": null,
+        "channel": "plan"
+      },
+      {
+        "at": "2026-11-09T11:00:00+03:00",
+        "type": "assigned",
+        "by": "u-faisal-h",
+        "auto": false,
+        "practitionerId": "pr-rima"
+      }
+    ],
+    "createdAt": "2026-11-09T11:00:00+03:00",
+    "source": "plan",
+    "filled": true
+  },
+  {
+    "id": "NB-HV-4835",
+    "branchId": "aziziyah",
+    "patientId": "p-215006",
+    "serviceId": "svc-hhc-physio",
+    "districtId": "badr",
+    "date": "2026-12-20",
+    "time": "09:30",
+    "durationMin": 60,
+    "channel": "nabdi",
+    "payment": "online",
+    "paid": true,
+    "priceHalalas": 18000,
+    "planId": "CP-0112",
+    "sessionNo": 7,
+    "practitionerId": "pr-majed",
+    "status": "assigned",
+    "field": null,
+    "suggest": null,
+    "substitution": null,
+    "code": "954816",
+    "confirmedAt": null,
+    "doneAt": null,
+    "cancelledAt": null,
+    "cancelReason": null,
+    "cancelledBy": null,
+    "refund": null,
+    "money": {
+      "status": "held",
+      "breakdown": {
+        "gross": 18000,
+        "net": 15652,
+        "vat": 2348,
+        "commission": 1800,
+        "paymentFee": 450,
+        "billedMonthly": false,
+        "earn": 15750
+      },
+      "weekStart": null,
+      "via": "settlement"
+    },
+    "note": null,
+    "trackingSentAt": null,
+    "activity": [
+      {
+        "at": "2026-11-26T11:00:00+03:00",
+        "type": "requested",
+        "by": null,
+        "channel": "plan"
+      },
+      {
+        "at": "2026-11-26T11:00:00+03:00",
+        "type": "assigned",
+        "by": "u-faisal-h",
+        "auto": false,
+        "practitionerId": "pr-majed"
+      }
+    ],
+    "createdAt": "2026-11-26T11:00:00+03:00",
+    "source": "plan",
+    "filled": true
+  },
+  {
+    "id": "NB-HV-4834",
+    "branchId": "aziziyah",
+    "patientId": "p-215007",
+    "serviceId": "svc-hhc-wound",
+    "districtId": "shifa",
+    "date": "2026-12-20",
+    "time": "08:00",
+    "durationMin": 45,
+    "channel": "nabdi",
+    "payment": "online",
+    "paid": true,
+    "priceHalalas": 15000,
+    "planId": "CP-0108",
+    "sessionNo": 12,
+    "practitionerId": "pr-mona",
+    "status": "assigned",
+    "field": null,
+    "suggest": null,
+    "substitution": null,
+    "code": "121088",
+    "confirmedAt": null,
+    "doneAt": null,
+    "cancelledAt": null,
+    "cancelReason": null,
+    "cancelledBy": null,
+    "refund": null,
+    "money": {
+      "status": "held",
+      "breakdown": {
+        "gross": 15000,
+        "net": 13043,
+        "vat": 1957,
+        "commission": 1500,
+        "paymentFee": 375,
+        "billedMonthly": false,
+        "earn": 13125
+      },
+      "weekStart": null,
+      "via": "settlement"
+    },
+    "note": null,
+    "trackingSentAt": null,
+    "activity": [
+      {
+        "at": "2026-11-25T11:00:00+03:00",
+        "type": "requested",
+        "by": null,
+        "channel": "plan"
+      },
+      {
+        "at": "2026-11-25T11:00:00+03:00",
+        "type": "assigned",
+        "by": "u-faisal-h",
+        "auto": false,
+        "practitionerId": "pr-mona"
+      }
+    ],
+    "createdAt": "2026-11-25T11:00:00+03:00",
+    "source": "plan",
+    "filled": true
+  },
+  {
+    "id": "NB-HV-4833",
+    "branchId": "aziziyah",
+    "patientId": "p-215012",
+    "serviceId": "svc-hhc-physio",
+    "districtId": "aziziyah",
+    "date": "2026-12-18",
+    "time": "16:00",
+    "durationMin": 60,
+    "channel": "nabdi",
+    "payment": "online",
+    "paid": true,
+    "priceHalalas": 18000,
+    "planId": "CP-0104",
+    "sessionNo": 17,
+    "practitionerId": "pr-rima",
+    "status": "assigned",
+    "field": null,
+    "suggest": null,
+    "substitution": null,
+    "code": "615648",
+    "confirmedAt": null,
+    "doneAt": null,
+    "cancelledAt": null,
+    "cancelReason": null,
+    "cancelledBy": null,
+    "refund": null,
+    "money": {
+      "status": "held",
+      "breakdown": {
+        "gross": 18000,
+        "net": 15652,
+        "vat": 2348,
+        "commission": 1800,
+        "paymentFee": 450,
+        "billedMonthly": false,
+        "earn": 15750
+      },
+      "weekStart": null,
+      "via": "settlement"
+    },
+    "note": null,
+    "trackingSentAt": null,
+    "activity": [
+      {
+        "at": "2026-11-09T11:00:00+03:00",
+        "type": "requested",
+        "by": null,
+        "channel": "plan"
+      },
+      {
+        "at": "2026-11-09T11:00:00+03:00",
+        "type": "assigned",
+        "by": "u-faisal-h",
+        "auto": false,
+        "practitionerId": "pr-rima"
+      }
+    ],
+    "createdAt": "2026-11-09T11:00:00+03:00",
+    "source": "plan",
+    "filled": true
+  },
+  {
+    "id": "NB-HV-4832",
+    "branchId": "aziziyah",
+    "patientId": "p-215007",
+    "serviceId": "svc-hhc-wound",
+    "districtId": "shifa",
+    "date": "2026-12-18",
+    "time": "08:00",
+    "durationMin": 45,
+    "channel": "nabdi",
+    "payment": "online",
+    "paid": true,
+    "priceHalalas": 15000,
+    "planId": "CP-0108",
+    "sessionNo": 11,
+    "practitionerId": "pr-mona",
+    "status": "assigned",
+    "field": null,
+    "suggest": null,
+    "substitution": null,
+    "code": "621568",
+    "confirmedAt": null,
+    "doneAt": null,
+    "cancelledAt": null,
+    "cancelReason": null,
+    "cancelledBy": null,
+    "refund": null,
+    "money": {
+      "status": "held",
+      "breakdown": {
+        "gross": 15000,
+        "net": 13043,
+        "vat": 1957,
+        "commission": 1500,
+        "paymentFee": 375,
+        "billedMonthly": false,
+        "earn": 13125
+      },
+      "weekStart": null,
+      "via": "settlement"
+    },
+    "note": null,
+    "trackingSentAt": null,
+    "activity": [
+      {
+        "at": "2026-11-25T11:00:00+03:00",
+        "type": "requested",
+        "by": null,
+        "channel": "plan"
+      },
+      {
+        "at": "2026-11-25T11:00:00+03:00",
+        "type": "assigned",
+        "by": "u-faisal-h",
+        "auto": false,
+        "practitionerId": "pr-mona"
+      }
+    ],
+    "createdAt": "2026-11-25T11:00:00+03:00",
+    "source": "plan",
+    "filled": true
+  },
+  {
+    "id": "NB-HV-4831",
+    "branchId": "aziziyah",
+    "patientId": "p-215013",
+    "serviceId": "svc-hhc-nursing",
+    "districtId": "dar-baida",
+    "date": "2026-12-17",
+    "time": "10:00",
+    "durationMin": 60,
+    "channel": "nabdi",
+    "payment": "online",
+    "paid": true,
+    "priceHalalas": 20000,
+    "planId": "CP-0115",
+    "sessionNo": 4,
+    "practitionerId": "pr-turki",
+    "status": "assigned",
+    "field": null,
+    "suggest": null,
+    "substitution": null,
+    "code": "435616",
+    "confirmedAt": null,
+    "doneAt": null,
+    "cancelledAt": null,
+    "cancelReason": null,
+    "cancelledBy": null,
+    "refund": null,
+    "money": {
+      "status": "held",
+      "breakdown": {
+        "gross": 20000,
+        "net": 17391,
+        "vat": 2609,
+        "commission": 2000,
+        "paymentFee": 500,
+        "billedMonthly": false,
+        "earn": 17500
+      },
+      "weekStart": null,
+      "via": "settlement"
+    },
+    "note": null,
+    "trackingSentAt": null,
+    "activity": [
+      {
+        "at": "2026-11-08T11:00:00+03:00",
+        "type": "requested",
+        "by": null,
+        "channel": "plan"
+      },
+      {
+        "at": "2026-11-08T11:00:00+03:00",
+        "type": "assigned",
+        "by": "u-faisal-h",
+        "auto": false,
+        "practitionerId": "pr-turki"
+      }
+    ],
+    "createdAt": "2026-11-08T11:00:00+03:00",
+    "source": "plan",
+    "filled": true
+  },
+  {
+    "id": "NB-HV-4830",
+    "branchId": "aziziyah",
+    "patientId": "p-215012",
+    "serviceId": "svc-hhc-physio",
+    "districtId": "aziziyah",
+    "date": "2026-12-16",
+    "time": "16:00",
+    "durationMin": 60,
+    "channel": "nabdi",
+    "payment": "online",
+    "paid": true,
+    "priceHalalas": 18000,
+    "planId": "CP-0104",
+    "sessionNo": 16,
+    "practitionerId": "pr-rima",
+    "status": "assigned",
+    "field": null,
+    "suggest": null,
+    "substitution": null,
+    "code": "534272",
+    "confirmedAt": null,
+    "doneAt": null,
+    "cancelledAt": null,
+    "cancelReason": null,
+    "cancelledBy": null,
+    "refund": null,
+    "money": {
+      "status": "held",
+      "breakdown": {
+        "gross": 18000,
+        "net": 15652,
+        "vat": 2348,
+        "commission": 1800,
+        "paymentFee": 450,
+        "billedMonthly": false,
+        "earn": 15750
+      },
+      "weekStart": null,
+      "via": "settlement"
+    },
+    "note": null,
+    "trackingSentAt": null,
+    "activity": [
+      {
+        "at": "2026-11-09T11:00:00+03:00",
+        "type": "requested",
+        "by": null,
+        "channel": "plan"
+      },
+      {
+        "at": "2026-11-09T11:00:00+03:00",
+        "type": "assigned",
+        "by": "u-faisal-h",
+        "auto": false,
+        "practitionerId": "pr-rima"
+      }
+    ],
+    "createdAt": "2026-11-09T11:00:00+03:00",
+    "source": "plan",
+    "filled": true
+  },
+  {
+    "id": "NB-HV-4829",
+    "branchId": "aziziyah",
+    "patientId": "p-215007",
+    "serviceId": "svc-hhc-wound",
+    "districtId": "shifa",
+    "date": "2026-12-16",
+    "time": "08:00",
+    "durationMin": 45,
+    "channel": "nabdi",
+    "payment": "online",
+    "paid": true,
+    "priceHalalas": 15000,
+    "planId": "CP-0108",
+    "sessionNo": 10,
+    "practitionerId": "pr-mona",
+    "status": "assigned",
+    "field": null,
+    "suggest": null,
+    "substitution": null,
+    "code": "178016",
+    "confirmedAt": null,
+    "doneAt": null,
+    "cancelledAt": null,
+    "cancelReason": null,
+    "cancelledBy": null,
+    "refund": null,
+    "money": {
+      "status": "held",
+      "breakdown": {
+        "gross": 15000,
+        "net": 13043,
+        "vat": 1957,
+        "commission": 1500,
+        "paymentFee": 375,
+        "billedMonthly": false,
+        "earn": 13125
+      },
+      "weekStart": null,
+      "via": "settlement"
+    },
+    "note": null,
+    "trackingSentAt": null,
+    "activity": [
+      {
+        "at": "2026-11-25T11:00:00+03:00",
+        "type": "requested",
+        "by": null,
+        "channel": "plan"
+      },
+      {
+        "at": "2026-11-25T11:00:00+03:00",
+        "type": "assigned",
+        "by": "u-faisal-h",
+        "auto": false,
+        "practitionerId": "pr-mona"
+      }
+    ],
+    "createdAt": "2026-11-25T11:00:00+03:00",
+    "source": "plan",
+    "filled": true
+  },
+  {
+    "id": "NB-HV-4828",
+    "branchId": "aziziyah",
+    "patientId": "p-215006",
+    "serviceId": "svc-hhc-physio",
+    "districtId": "badr",
+    "date": "2026-12-15",
+    "time": "09:30",
+    "durationMin": 60,
+    "channel": "nabdi",
+    "payment": "online",
+    "paid": true,
+    "priceHalalas": 18000,
+    "planId": "CP-0112",
+    "sessionNo": 6,
+    "practitionerId": "pr-majed",
+    "status": "assigned",
+    "field": null,
+    "suggest": null,
+    "substitution": null,
+    "code": "384408",
+    "confirmedAt": null,
+    "doneAt": null,
+    "cancelledAt": null,
+    "cancelReason": null,
+    "cancelledBy": null,
+    "refund": null,
+    "money": {
+      "status": "held",
+      "breakdown": {
+        "gross": 18000,
+        "net": 15652,
+        "vat": 2348,
+        "commission": 1800,
+        "paymentFee": 450,
+        "billedMonthly": false,
+        "earn": 15750
+      },
+      "weekStart": null,
+      "via": "settlement"
+    },
+    "note": null,
+    "trackingSentAt": null,
+    "activity": [
+      {
+        "at": "2026-11-26T11:00:00+03:00",
+        "type": "requested",
+        "by": null,
+        "channel": "plan"
+      },
+      {
+        "at": "2026-11-26T11:00:00+03:00",
+        "type": "assigned",
+        "by": "u-faisal-h",
+        "auto": false,
+        "practitionerId": "pr-majed"
+      }
+    ],
+    "createdAt": "2026-11-26T11:00:00+03:00",
+    "source": "plan",
+    "filled": true
+  },
+  {
+    "id": "NB-HV-4827",
+    "branchId": "aziziyah",
+    "patientId": "p-215012",
+    "serviceId": "svc-hhc-physio",
+    "districtId": "aziziyah",
+    "date": "2026-12-14",
+    "time": "16:00",
+    "durationMin": 60,
+    "channel": "nabdi",
+    "payment": "online",
+    "paid": true,
+    "priceHalalas": 18000,
+    "planId": "CP-0104",
+    "sessionNo": 15,
+    "practitionerId": "pr-rima",
+    "status": "assigned",
+    "field": null,
+    "suggest": null,
+    "substitution": null,
+    "code": "451936",
+    "confirmedAt": null,
+    "doneAt": null,
+    "cancelledAt": null,
+    "cancelReason": null,
+    "cancelledBy": null,
+    "refund": null,
+    "money": {
+      "status": "held",
+      "breakdown": {
+        "gross": 18000,
+        "net": 15652,
+        "vat": 2348,
+        "commission": 1800,
+        "paymentFee": 450,
+        "billedMonthly": false,
+        "earn": 15750
+      },
+      "weekStart": null,
+      "via": "settlement"
+    },
+    "note": null,
+    "trackingSentAt": null,
+    "activity": [
+      {
+        "at": "2026-11-09T11:00:00+03:00",
+        "type": "requested",
+        "by": null,
+        "channel": "plan"
+      },
+      {
+        "at": "2026-11-09T11:00:00+03:00",
+        "type": "assigned",
+        "by": "u-faisal-h",
+        "auto": false,
+        "practitionerId": "pr-rima"
+      }
+    ],
+    "createdAt": "2026-11-09T11:00:00+03:00",
+    "source": "plan",
+    "filled": true
+  },
+  {
+    "id": "NB-HV-4826",
+    "branchId": "aziziyah",
+    "patientId": "p-215007",
+    "serviceId": "svc-hhc-wound",
+    "districtId": "shifa",
+    "date": "2026-12-14",
+    "time": "08:00",
+    "durationMin": 45,
+    "channel": "nabdi",
+    "payment": "online",
+    "paid": true,
+    "priceHalalas": 15000,
+    "planId": "CP-0108",
+    "sessionNo": 9,
+    "practitionerId": "pr-mona",
+    "status": "assigned",
+    "field": null,
+    "suggest": null,
+    "substitution": null,
+    "code": "340096",
+    "confirmedAt": null,
+    "doneAt": null,
+    "cancelledAt": null,
+    "cancelReason": null,
+    "cancelledBy": null,
+    "refund": null,
+    "money": {
+      "status": "held",
+      "breakdown": {
+        "gross": 15000,
+        "net": 13043,
+        "vat": 1957,
+        "commission": 1500,
+        "paymentFee": 375,
+        "billedMonthly": false,
+        "earn": 13125
+      },
+      "weekStart": null,
+      "via": "settlement"
+    },
+    "note": null,
+    "trackingSentAt": null,
+    "activity": [
+      {
+        "at": "2026-11-25T11:00:00+03:00",
+        "type": "requested",
+        "by": null,
+        "channel": "plan"
+      },
+      {
+        "at": "2026-11-25T11:00:00+03:00",
+        "type": "assigned",
+        "by": "u-faisal-h",
+        "auto": false,
+        "practitionerId": "pr-mona"
+      }
+    ],
+    "createdAt": "2026-11-25T11:00:00+03:00",
+    "source": "plan",
+    "filled": true
+  },
+  {
     "id": "NB-HV-4813",
     "branchId": "aziziyah",
     "patientId": "p-212017",
@@ -796,7 +2904,8 @@
         "earn": 30625
       },
       "weekStart": "2026-12-13",
-      "via": "settlement"
+      "via": "settlement",
+      "paymentId": "NB-P-5452"
     },
     "note": null,
     "trackingSentAt": null,
@@ -892,7 +3001,8 @@
         "earn": 13125
       },
       "weekStart": "2026-12-13",
-      "via": "settlement"
+      "via": "settlement",
+      "paymentId": "NB-P-5451"
     },
     "note": null,
     "trackingSentAt": null,
@@ -988,7 +3098,8 @@
         "earn": 26250
       },
       "weekStart": "2026-12-13",
-      "via": "settlement"
+      "via": "settlement",
+      "paymentId": "NB-P-5450"
     },
     "note": null,
     "trackingSentAt": null,
@@ -1083,7 +3194,8 @@
         "earn": 26250
       },
       "weekStart": "2026-12-13",
-      "via": "settlement"
+      "via": "settlement",
+      "paymentId": "NB-P-5449"
     },
     "note": null,
     "trackingSentAt": null,
@@ -1179,7 +3291,8 @@
         "earn": 30625
       },
       "weekStart": "2026-12-13",
-      "via": "settlement"
+      "via": "settlement",
+      "paymentId": "NB-P-5448"
     },
     "note": null,
     "trackingSentAt": null,
@@ -1275,7 +3388,8 @@
         "earn": 30625
       },
       "weekStart": "2026-12-06",
-      "via": "settlement"
+      "via": "settlement",
+      "paymentId": "NB-P-5447"
     },
     "note": null,
     "trackingSentAt": null,
@@ -1367,7 +3481,8 @@
         "earn": 26250
       },
       "weekStart": "2026-12-06",
-      "via": "settlement"
+      "via": "settlement",
+      "paymentId": "NB-P-5446"
     },
     "note": null,
     "trackingSentAt": null,
@@ -1535,7 +3650,8 @@
         "earn": 13125
       },
       "weekStart": "2026-12-06",
-      "via": "settlement"
+      "via": "settlement",
+      "paymentId": "NB-P-5445"
     },
     "note": null,
     "trackingSentAt": null,
@@ -1631,7 +3747,8 @@
         "earn": 13125
       },
       "weekStart": "2026-12-06",
-      "via": "settlement"
+      "via": "settlement",
+      "paymentId": "NB-P-5444"
     },
     "note": null,
     "trackingSentAt": null,
@@ -1727,7 +3844,8 @@
         "earn": 13125
       },
       "weekStart": "2026-12-06",
-      "via": "settlement"
+      "via": "settlement",
+      "paymentId": "NB-P-5443"
     },
     "note": null,
     "trackingSentAt": null,
@@ -1922,7 +4040,8 @@
         "earn": 15750
       },
       "weekStart": "2026-12-06",
-      "via": "settlement"
+      "via": "settlement",
+      "paymentId": "NB-P-5442"
     },
     "note": null,
     "trackingSentAt": null,
@@ -2018,7 +4137,8 @@
         "earn": 30625
       },
       "weekStart": "2026-12-06",
-      "via": "settlement"
+      "via": "settlement",
+      "paymentId": "NB-P-5441"
     },
     "note": null,
     "trackingSentAt": null,
@@ -2114,7 +4234,8 @@
         "earn": 17500
       },
       "weekStart": "2026-12-06",
-      "via": "settlement"
+      "via": "settlement",
+      "paymentId": "NB-P-5440"
     },
     "note": null,
     "trackingSentAt": null,
@@ -2210,7 +4331,8 @@
         "earn": 13125
       },
       "weekStart": "2026-12-06",
-      "via": "settlement"
+      "via": "settlement",
+      "paymentId": "NB-P-5439"
     },
     "note": null,
     "trackingSentAt": null,
@@ -2306,7 +4428,8 @@
         "earn": 15750
       },
       "weekStart": "2026-12-06",
-      "via": "settlement"
+      "via": "settlement",
+      "paymentId": "NB-P-5438"
     },
     "note": null,
     "trackingSentAt": null,
@@ -2402,7 +4525,8 @@
         "earn": 26250
       },
       "weekStart": "2026-12-06",
-      "via": "settlement"
+      "via": "settlement",
+      "paymentId": "NB-P-5437"
     },
     "note": null,
     "trackingSentAt": null,
@@ -2498,7 +4622,8 @@
         "earn": 15750
       },
       "weekStart": "2026-12-06",
-      "via": "settlement"
+      "via": "settlement",
+      "paymentId": "NB-P-5436"
     },
     "note": null,
     "trackingSentAt": null,
@@ -2594,7 +4719,8 @@
         "earn": 15750
       },
       "weekStart": "2026-12-06",
-      "via": "settlement"
+      "via": "settlement",
+      "paymentId": "NB-P-5435"
     },
     "note": null,
     "trackingSentAt": null,
@@ -2690,7 +4816,8 @@
         "earn": 13125
       },
       "weekStart": "2026-12-06",
-      "via": "settlement"
+      "via": "settlement",
+      "paymentId": "NB-P-5434"
     },
     "note": null,
     "trackingSentAt": null,
@@ -2786,7 +4913,8 @@
         "earn": 15750
       },
       "weekStart": "2026-12-06",
-      "via": "settlement"
+      "via": "settlement",
+      "paymentId": "NB-P-5433"
     },
     "note": null,
     "trackingSentAt": null,
@@ -2882,7 +5010,8 @@
         "earn": 19250
       },
       "weekStart": "2026-12-06",
-      "via": "settlement"
+      "via": "settlement",
+      "paymentId": "NB-P-5432"
     },
     "note": null,
     "trackingSentAt": null,
@@ -2978,7 +5107,8 @@
         "earn": 19250
       },
       "weekStart": "2026-12-06",
-      "via": "settlement"
+      "via": "settlement",
+      "paymentId": "NB-P-5431"
     },
     "note": null,
     "trackingSentAt": null,
@@ -3074,7 +5204,8 @@
         "earn": 13125
       },
       "weekStart": "2026-12-06",
-      "via": "settlement"
+      "via": "settlement",
+      "paymentId": "NB-P-5430"
     },
     "note": null,
     "trackingSentAt": null,
@@ -3115,6 +5246,2819 @@
       }
     ],
     "createdAt": "2026-12-05T19:30:00+03:00",
+    "source": "plan",
+    "filled": true
+  },
+  {
+    "id": "NB-HV-4789",
+    "branchId": "aziziyah",
+    "patientId": "p-215015",
+    "serviceId": "svc-hhc-physio",
+    "districtId": "badr",
+    "date": "2026-12-05",
+    "time": "16:00",
+    "durationMin": 60,
+    "channel": "nabdi",
+    "payment": "online",
+    "paid": true,
+    "priceHalalas": 18000,
+    "planId": "CP-0097",
+    "sessionNo": 9,
+    "practitionerId": "pr-majed",
+    "status": "done",
+    "field": {
+      "leftAt": "2026-12-05T15:35:00+03:00",
+      "etaAt": "2026-12-05T16:00:00+03:00",
+      "etaMin": null,
+      "km": null,
+      "lateMin": 0,
+      "pin": {
+        "x": 72.7,
+        "y": 25
+      },
+      "at": "2026-12-05T17:00:00+03:00",
+      "arrivedAt": "2026-12-05T15:57:00+03:00",
+      "checkInBy": "location"
+    },
+    "suggest": null,
+    "substitution": null,
+    "code": "593248",
+    "confirmedAt": "2026-12-05T16:51:00+03:00",
+    "doneAt": "2026-12-05T16:58:00+03:00",
+    "cancelledAt": null,
+    "cancelReason": null,
+    "cancelledBy": null,
+    "refund": null,
+    "money": {
+      "status": "due",
+      "breakdown": {
+        "gross": 18000,
+        "net": 15652,
+        "vat": 2348,
+        "commission": 1800,
+        "paymentFee": 450,
+        "billedMonthly": false,
+        "earn": 15750
+      },
+      "weekStart": "2026-11-29",
+      "via": "settlement",
+      "paymentId": "NB-P-5429"
+    },
+    "note": null,
+    "trackingSentAt": null,
+    "activity": [
+      {
+        "at": "2026-11-05T11:00:00+03:00",
+        "type": "requested",
+        "by": null,
+        "channel": "plan"
+      },
+      {
+        "at": "2026-11-05T11:00:00+03:00",
+        "type": "assigned",
+        "by": "u-faisal-h",
+        "auto": false,
+        "practitionerId": "pr-majed"
+      },
+      {
+        "at": "2026-12-05T15:35:00+03:00",
+        "type": "left",
+        "by": "pr-majed"
+      },
+      {
+        "at": "2026-12-05T15:57:00+03:00",
+        "type": "arrived",
+        "by": "pr-majed",
+        "checkInBy": "location"
+      },
+      {
+        "at": "2026-12-05T16:51:00+03:00",
+        "type": "confirmed",
+        "by": "pr-majed"
+      },
+      {
+        "at": "2026-12-05T16:58:00+03:00",
+        "type": "done",
+        "by": "pr-majed"
+      }
+    ],
+    "createdAt": "2026-11-05T11:00:00+03:00",
+    "source": "plan",
+    "filled": true
+  },
+  {
+    "id": "NB-HV-4788",
+    "branchId": "aziziyah",
+    "patientId": "p-215006",
+    "serviceId": "svc-hhc-physio",
+    "districtId": "badr",
+    "date": "2026-12-05",
+    "time": "09:30",
+    "durationMin": 60,
+    "channel": "nabdi",
+    "payment": "online",
+    "paid": true,
+    "priceHalalas": 18000,
+    "planId": "CP-0112",
+    "sessionNo": 3,
+    "practitionerId": "pr-majed",
+    "status": "done",
+    "field": {
+      "leftAt": "2026-12-05T09:05:00+03:00",
+      "etaAt": "2026-12-05T09:30:00+03:00",
+      "etaMin": null,
+      "km": null,
+      "lateMin": 0,
+      "pin": {
+        "x": 72.7,
+        "y": 25
+      },
+      "at": "2026-12-05T10:30:00+03:00",
+      "arrivedAt": "2026-12-05T09:27:00+03:00",
+      "checkInBy": "location"
+    },
+    "suggest": null,
+    "substitution": null,
+    "code": "369600",
+    "confirmedAt": "2026-12-05T10:21:00+03:00",
+    "doneAt": "2026-12-05T10:28:00+03:00",
+    "cancelledAt": null,
+    "cancelReason": null,
+    "cancelledBy": null,
+    "refund": null,
+    "money": {
+      "status": "due",
+      "breakdown": {
+        "gross": 18000,
+        "net": 15652,
+        "vat": 2348,
+        "commission": 1800,
+        "paymentFee": 450,
+        "billedMonthly": false,
+        "earn": 15750
+      },
+      "weekStart": "2026-11-29",
+      "via": "settlement",
+      "paymentId": "NB-P-5428"
+    },
+    "note": null,
+    "trackingSentAt": null,
+    "activity": [
+      {
+        "at": "2026-11-26T11:00:00+03:00",
+        "type": "requested",
+        "by": null,
+        "channel": "plan"
+      },
+      {
+        "at": "2026-11-26T11:00:00+03:00",
+        "type": "assigned",
+        "by": "u-faisal-h",
+        "auto": false,
+        "practitionerId": "pr-majed"
+      },
+      {
+        "at": "2026-12-05T09:05:00+03:00",
+        "type": "left",
+        "by": "pr-majed"
+      },
+      {
+        "at": "2026-12-05T09:27:00+03:00",
+        "type": "arrived",
+        "by": "pr-majed",
+        "checkInBy": "location"
+      },
+      {
+        "at": "2026-12-05T10:21:00+03:00",
+        "type": "confirmed",
+        "by": "pr-majed"
+      },
+      {
+        "at": "2026-12-05T10:28:00+03:00",
+        "type": "done",
+        "by": "pr-majed"
+      }
+    ],
+    "createdAt": "2026-11-26T11:00:00+03:00",
+    "source": "plan",
+    "filled": true
+  },
+  {
+    "id": "NB-HV-4787",
+    "branchId": "aziziyah",
+    "patientId": "p-215012",
+    "serviceId": "svc-hhc-physio",
+    "districtId": "aziziyah",
+    "date": "2026-12-04",
+    "time": "16:00",
+    "durationMin": 60,
+    "channel": "nabdi",
+    "payment": "online",
+    "paid": true,
+    "priceHalalas": 18000,
+    "planId": "CP-0104",
+    "sessionNo": 11,
+    "practitionerId": "pr-rima",
+    "status": "done",
+    "field": {
+      "leftAt": "2026-12-04T15:35:00+03:00",
+      "etaAt": "2026-12-04T16:00:00+03:00",
+      "etaMin": null,
+      "km": null,
+      "lateMin": 0,
+      "pin": {
+        "x": 40,
+        "y": 45
+      },
+      "at": "2026-12-04T17:00:00+03:00",
+      "arrivedAt": "2026-12-04T15:57:00+03:00",
+      "checkInBy": "location"
+    },
+    "suggest": null,
+    "substitution": null,
+    "code": "136384",
+    "confirmedAt": "2026-12-04T16:51:00+03:00",
+    "doneAt": "2026-12-04T16:58:00+03:00",
+    "cancelledAt": null,
+    "cancelReason": null,
+    "cancelledBy": null,
+    "refund": null,
+    "money": {
+      "status": "due",
+      "breakdown": {
+        "gross": 18000,
+        "net": 15652,
+        "vat": 2348,
+        "commission": 1800,
+        "paymentFee": 450,
+        "billedMonthly": false,
+        "earn": 15750
+      },
+      "weekStart": "2026-11-29",
+      "via": "settlement",
+      "paymentId": "NB-P-5427"
+    },
+    "note": null,
+    "trackingSentAt": null,
+    "activity": [
+      {
+        "at": "2026-11-09T11:00:00+03:00",
+        "type": "requested",
+        "by": null,
+        "channel": "plan"
+      },
+      {
+        "at": "2026-11-09T11:00:00+03:00",
+        "type": "assigned",
+        "by": "u-faisal-h",
+        "auto": false,
+        "practitionerId": "pr-rima"
+      },
+      {
+        "at": "2026-12-04T15:35:00+03:00",
+        "type": "left",
+        "by": "pr-rima"
+      },
+      {
+        "at": "2026-12-04T15:57:00+03:00",
+        "type": "arrived",
+        "by": "pr-rima",
+        "checkInBy": "location"
+      },
+      {
+        "at": "2026-12-04T16:51:00+03:00",
+        "type": "confirmed",
+        "by": "pr-rima"
+      },
+      {
+        "at": "2026-12-04T16:58:00+03:00",
+        "type": "done",
+        "by": "pr-rima"
+      }
+    ],
+    "createdAt": "2026-11-09T11:00:00+03:00",
+    "source": "plan",
+    "filled": true
+  },
+  {
+    "id": "NB-HV-4786",
+    "branchId": "aziziyah",
+    "patientId": "p-215007",
+    "serviceId": "svc-hhc-wound",
+    "districtId": "shifa",
+    "date": "2026-12-04",
+    "time": "08:00",
+    "durationMin": 45,
+    "channel": "nabdi",
+    "payment": "online",
+    "paid": true,
+    "priceHalalas": 15000,
+    "planId": "CP-0108",
+    "sessionNo": 4,
+    "practitionerId": "pr-mona",
+    "status": "done",
+    "field": {
+      "leftAt": "2026-12-04T07:35:00+03:00",
+      "etaAt": "2026-12-04T08:00:00+03:00",
+      "etaMin": null,
+      "km": null,
+      "lateMin": 0,
+      "pin": {
+        "x": 88,
+        "y": 58
+      },
+      "at": "2026-12-04T08:45:00+03:00",
+      "arrivedAt": "2026-12-04T07:57:00+03:00",
+      "checkInBy": "location"
+    },
+    "suggest": null,
+    "substitution": null,
+    "code": "462848",
+    "confirmedAt": "2026-12-04T08:38:00+03:00",
+    "doneAt": "2026-12-04T08:43:00+03:00",
+    "cancelledAt": null,
+    "cancelReason": null,
+    "cancelledBy": null,
+    "refund": null,
+    "money": {
+      "status": "due",
+      "breakdown": {
+        "gross": 15000,
+        "net": 13043,
+        "vat": 1957,
+        "commission": 1500,
+        "paymentFee": 375,
+        "billedMonthly": false,
+        "earn": 13125
+      },
+      "weekStart": "2026-11-29",
+      "via": "settlement",
+      "paymentId": "NB-P-5426"
+    },
+    "note": null,
+    "trackingSentAt": null,
+    "activity": [
+      {
+        "at": "2026-11-25T11:00:00+03:00",
+        "type": "requested",
+        "by": null,
+        "channel": "plan"
+      },
+      {
+        "at": "2026-11-25T11:00:00+03:00",
+        "type": "assigned",
+        "by": "u-faisal-h",
+        "auto": false,
+        "practitionerId": "pr-mona"
+      },
+      {
+        "at": "2026-12-04T07:35:00+03:00",
+        "type": "left",
+        "by": "pr-mona"
+      },
+      {
+        "at": "2026-12-04T07:57:00+03:00",
+        "type": "arrived",
+        "by": "pr-mona",
+        "checkInBy": "location"
+      },
+      {
+        "at": "2026-12-04T08:38:00+03:00",
+        "type": "confirmed",
+        "by": "pr-mona"
+      },
+      {
+        "at": "2026-12-04T08:43:00+03:00",
+        "type": "done",
+        "by": "pr-mona"
+      }
+    ],
+    "createdAt": "2026-11-25T11:00:00+03:00",
+    "source": "plan",
+    "filled": true
+  },
+  {
+    "id": "NB-HV-4785",
+    "branchId": "aziziyah",
+    "patientId": "p-215013",
+    "serviceId": "svc-hhc-nursing",
+    "districtId": "dar-baida",
+    "date": "2026-12-03",
+    "time": "10:00",
+    "durationMin": 60,
+    "channel": "nabdi",
+    "payment": "online",
+    "paid": true,
+    "priceHalalas": 20000,
+    "planId": "CP-0115",
+    "sessionNo": 2,
+    "practitionerId": "pr-turki",
+    "status": "done",
+    "field": {
+      "leftAt": "2026-12-03T09:35:00+03:00",
+      "etaAt": "2026-12-03T10:00:00+03:00",
+      "etaMin": null,
+      "km": null,
+      "lateMin": 0,
+      "pin": {
+        "x": 19.4,
+        "y": 78
+      },
+      "at": "2026-12-03T11:00:00+03:00",
+      "arrivedAt": "2026-12-03T09:57:00+03:00",
+      "checkInBy": "location"
+    },
+    "suggest": null,
+    "substitution": null,
+    "code": "153600",
+    "confirmedAt": "2026-12-03T10:51:00+03:00",
+    "doneAt": "2026-12-03T10:58:00+03:00",
+    "cancelledAt": null,
+    "cancelReason": null,
+    "cancelledBy": null,
+    "refund": null,
+    "money": {
+      "status": "due",
+      "breakdown": {
+        "gross": 20000,
+        "net": 17391,
+        "vat": 2609,
+        "commission": 2000,
+        "paymentFee": 500,
+        "billedMonthly": false,
+        "earn": 17500
+      },
+      "weekStart": "2026-11-29",
+      "via": "settlement",
+      "paymentId": "NB-P-5425"
+    },
+    "note": null,
+    "trackingSentAt": null,
+    "activity": [
+      {
+        "at": "2026-11-08T11:00:00+03:00",
+        "type": "requested",
+        "by": null,
+        "channel": "plan"
+      },
+      {
+        "at": "2026-11-08T11:00:00+03:00",
+        "type": "assigned",
+        "by": "u-faisal-h",
+        "auto": false,
+        "practitionerId": "pr-turki"
+      },
+      {
+        "at": "2026-12-03T09:35:00+03:00",
+        "type": "left",
+        "by": "pr-turki"
+      },
+      {
+        "at": "2026-12-03T09:57:00+03:00",
+        "type": "arrived",
+        "by": "pr-turki",
+        "checkInBy": "location"
+      },
+      {
+        "at": "2026-12-03T10:51:00+03:00",
+        "type": "confirmed",
+        "by": "pr-turki"
+      },
+      {
+        "at": "2026-12-03T10:58:00+03:00",
+        "type": "done",
+        "by": "pr-turki"
+      }
+    ],
+    "createdAt": "2026-11-08T11:00:00+03:00",
+    "source": "plan",
+    "filled": true
+  },
+  {
+    "id": "NB-HV-4784",
+    "branchId": "aziziyah",
+    "patientId": "p-215012",
+    "serviceId": "svc-hhc-physio",
+    "districtId": "aziziyah",
+    "date": "2026-12-02",
+    "time": "16:00",
+    "durationMin": 60,
+    "channel": "nabdi",
+    "payment": "online",
+    "paid": true,
+    "priceHalalas": 18000,
+    "planId": "CP-0104",
+    "sessionNo": 10,
+    "practitionerId": "pr-rima",
+    "status": "done",
+    "field": {
+      "leftAt": "2026-12-02T15:35:00+03:00",
+      "etaAt": "2026-12-02T16:00:00+03:00",
+      "etaMin": null,
+      "km": null,
+      "lateMin": 0,
+      "pin": {
+        "x": 40,
+        "y": 45
+      },
+      "at": "2026-12-02T17:00:00+03:00",
+      "arrivedAt": "2026-12-02T15:57:00+03:00",
+      "checkInBy": "location"
+    },
+    "suggest": null,
+    "substitution": null,
+    "code": "718464",
+    "confirmedAt": "2026-12-02T16:51:00+03:00",
+    "doneAt": "2026-12-02T16:58:00+03:00",
+    "cancelledAt": null,
+    "cancelReason": null,
+    "cancelledBy": null,
+    "refund": null,
+    "money": {
+      "status": "due",
+      "breakdown": {
+        "gross": 18000,
+        "net": 15652,
+        "vat": 2348,
+        "commission": 1800,
+        "paymentFee": 450,
+        "billedMonthly": false,
+        "earn": 15750
+      },
+      "weekStart": "2026-11-29",
+      "via": "settlement",
+      "paymentId": "NB-P-5424"
+    },
+    "note": null,
+    "trackingSentAt": null,
+    "activity": [
+      {
+        "at": "2026-11-09T11:00:00+03:00",
+        "type": "requested",
+        "by": null,
+        "channel": "plan"
+      },
+      {
+        "at": "2026-11-09T11:00:00+03:00",
+        "type": "assigned",
+        "by": "u-faisal-h",
+        "auto": false,
+        "practitionerId": "pr-rima"
+      },
+      {
+        "at": "2026-12-02T15:35:00+03:00",
+        "type": "left",
+        "by": "pr-rima"
+      },
+      {
+        "at": "2026-12-02T15:57:00+03:00",
+        "type": "arrived",
+        "by": "pr-rima",
+        "checkInBy": "location"
+      },
+      {
+        "at": "2026-12-02T16:51:00+03:00",
+        "type": "confirmed",
+        "by": "pr-rima"
+      },
+      {
+        "at": "2026-12-02T16:58:00+03:00",
+        "type": "done",
+        "by": "pr-rima"
+      }
+    ],
+    "createdAt": "2026-11-09T11:00:00+03:00",
+    "source": "plan",
+    "filled": true
+  },
+  {
+    "id": "NB-HV-4783",
+    "branchId": "aziziyah",
+    "patientId": "p-215007",
+    "serviceId": "svc-hhc-wound",
+    "districtId": "shifa",
+    "date": "2026-12-02",
+    "time": "08:00",
+    "durationMin": 45,
+    "channel": "nabdi",
+    "payment": "online",
+    "paid": true,
+    "priceHalalas": 15000,
+    "planId": "CP-0108",
+    "sessionNo": 3,
+    "practitionerId": "pr-mona",
+    "status": "done",
+    "field": {
+      "leftAt": "2026-12-02T07:35:00+03:00",
+      "etaAt": "2026-12-02T08:00:00+03:00",
+      "etaMin": null,
+      "km": null,
+      "lateMin": 0,
+      "pin": {
+        "x": 88,
+        "y": 58
+      },
+      "at": "2026-12-02T08:45:00+03:00",
+      "arrivedAt": "2026-12-02T07:57:00+03:00",
+      "checkInBy": "location"
+    },
+    "suggest": null,
+    "substitution": null,
+    "code": "122272",
+    "confirmedAt": "2026-12-02T08:38:00+03:00",
+    "doneAt": "2026-12-02T08:43:00+03:00",
+    "cancelledAt": null,
+    "cancelReason": null,
+    "cancelledBy": null,
+    "refund": null,
+    "money": {
+      "status": "due",
+      "breakdown": {
+        "gross": 15000,
+        "net": 13043,
+        "vat": 1957,
+        "commission": 1500,
+        "paymentFee": 375,
+        "billedMonthly": false,
+        "earn": 13125
+      },
+      "weekStart": "2026-11-29",
+      "via": "settlement",
+      "paymentId": "NB-P-5423"
+    },
+    "note": null,
+    "trackingSentAt": null,
+    "activity": [
+      {
+        "at": "2026-11-25T11:00:00+03:00",
+        "type": "requested",
+        "by": null,
+        "channel": "plan"
+      },
+      {
+        "at": "2026-11-25T11:00:00+03:00",
+        "type": "assigned",
+        "by": "u-faisal-h",
+        "auto": false,
+        "practitionerId": "pr-mona"
+      },
+      {
+        "at": "2026-12-02T07:35:00+03:00",
+        "type": "left",
+        "by": "pr-mona"
+      },
+      {
+        "at": "2026-12-02T07:57:00+03:00",
+        "type": "arrived",
+        "by": "pr-mona",
+        "checkInBy": "location"
+      },
+      {
+        "at": "2026-12-02T08:38:00+03:00",
+        "type": "confirmed",
+        "by": "pr-mona"
+      },
+      {
+        "at": "2026-12-02T08:43:00+03:00",
+        "type": "done",
+        "by": "pr-mona"
+      }
+    ],
+    "createdAt": "2026-11-25T11:00:00+03:00",
+    "source": "plan",
+    "filled": true
+  },
+  {
+    "id": "NB-HV-4782",
+    "branchId": "aziziyah",
+    "patientId": "p-215015",
+    "serviceId": "svc-hhc-physio",
+    "districtId": "badr",
+    "date": "2026-12-01",
+    "time": "16:00",
+    "durationMin": 60,
+    "channel": "nabdi",
+    "payment": "online",
+    "paid": true,
+    "priceHalalas": 18000,
+    "planId": "CP-0097",
+    "sessionNo": 8,
+    "practitionerId": "pr-majed",
+    "status": "done",
+    "field": {
+      "leftAt": "2026-12-01T15:35:00+03:00",
+      "etaAt": "2026-12-01T16:00:00+03:00",
+      "etaMin": null,
+      "km": null,
+      "lateMin": 0,
+      "pin": {
+        "x": 72.7,
+        "y": 25
+      },
+      "at": "2026-12-01T17:00:00+03:00",
+      "arrivedAt": "2026-12-01T15:57:00+03:00",
+      "checkInBy": "location"
+    },
+    "suggest": null,
+    "substitution": null,
+    "code": "903296",
+    "confirmedAt": "2026-12-01T16:51:00+03:00",
+    "doneAt": "2026-12-01T16:58:00+03:00",
+    "cancelledAt": null,
+    "cancelReason": null,
+    "cancelledBy": null,
+    "refund": null,
+    "money": {
+      "status": "due",
+      "breakdown": {
+        "gross": 18000,
+        "net": 15652,
+        "vat": 2348,
+        "commission": 1800,
+        "paymentFee": 450,
+        "billedMonthly": false,
+        "earn": 15750
+      },
+      "weekStart": "2026-11-29",
+      "via": "settlement",
+      "paymentId": "NB-P-5422"
+    },
+    "note": null,
+    "trackingSentAt": null,
+    "activity": [
+      {
+        "at": "2026-11-05T11:00:00+03:00",
+        "type": "requested",
+        "by": null,
+        "channel": "plan"
+      },
+      {
+        "at": "2026-11-05T11:00:00+03:00",
+        "type": "assigned",
+        "by": "u-faisal-h",
+        "auto": false,
+        "practitionerId": "pr-majed"
+      },
+      {
+        "at": "2026-12-01T15:35:00+03:00",
+        "type": "left",
+        "by": "pr-majed"
+      },
+      {
+        "at": "2026-12-01T15:57:00+03:00",
+        "type": "arrived",
+        "by": "pr-majed",
+        "checkInBy": "location"
+      },
+      {
+        "at": "2026-12-01T16:51:00+03:00",
+        "type": "confirmed",
+        "by": "pr-majed"
+      },
+      {
+        "at": "2026-12-01T16:58:00+03:00",
+        "type": "done",
+        "by": "pr-majed"
+      }
+    ],
+    "createdAt": "2026-11-05T11:00:00+03:00",
+    "source": "plan",
+    "filled": true
+  },
+  {
+    "id": "NB-HV-4781",
+    "branchId": "aziziyah",
+    "patientId": "p-215006",
+    "serviceId": "svc-hhc-physio",
+    "districtId": "badr",
+    "date": "2026-12-01",
+    "time": "09:30",
+    "durationMin": 60,
+    "channel": "nabdi",
+    "payment": "online",
+    "paid": true,
+    "priceHalalas": 18000,
+    "planId": "CP-0112",
+    "sessionNo": 2,
+    "practitionerId": "pr-majed",
+    "status": "done",
+    "field": {
+      "leftAt": "2026-12-01T09:05:00+03:00",
+      "etaAt": "2026-12-01T09:30:00+03:00",
+      "etaMin": null,
+      "km": null,
+      "lateMin": 0,
+      "pin": {
+        "x": 72.7,
+        "y": 25
+      },
+      "at": "2026-12-01T10:30:00+03:00",
+      "arrivedAt": "2026-12-01T09:27:00+03:00",
+      "checkInBy": "location"
+    },
+    "suggest": null,
+    "substitution": null,
+    "code": "170336",
+    "confirmedAt": "2026-12-01T10:21:00+03:00",
+    "doneAt": "2026-12-01T10:28:00+03:00",
+    "cancelledAt": null,
+    "cancelReason": null,
+    "cancelledBy": null,
+    "refund": null,
+    "money": {
+      "status": "due",
+      "breakdown": {
+        "gross": 18000,
+        "net": 15652,
+        "vat": 2348,
+        "commission": 1800,
+        "paymentFee": 450,
+        "billedMonthly": false,
+        "earn": 15750
+      },
+      "weekStart": "2026-11-29",
+      "via": "settlement",
+      "paymentId": "NB-P-5421"
+    },
+    "note": null,
+    "trackingSentAt": null,
+    "activity": [
+      {
+        "at": "2026-11-26T11:00:00+03:00",
+        "type": "requested",
+        "by": null,
+        "channel": "plan"
+      },
+      {
+        "at": "2026-11-26T11:00:00+03:00",
+        "type": "assigned",
+        "by": "u-faisal-h",
+        "auto": false,
+        "practitionerId": "pr-majed"
+      },
+      {
+        "at": "2026-12-01T09:05:00+03:00",
+        "type": "left",
+        "by": "pr-majed"
+      },
+      {
+        "at": "2026-12-01T09:27:00+03:00",
+        "type": "arrived",
+        "by": "pr-majed",
+        "checkInBy": "location"
+      },
+      {
+        "at": "2026-12-01T10:21:00+03:00",
+        "type": "confirmed",
+        "by": "pr-majed"
+      },
+      {
+        "at": "2026-12-01T10:28:00+03:00",
+        "type": "done",
+        "by": "pr-majed"
+      }
+    ],
+    "createdAt": "2026-11-26T11:00:00+03:00",
+    "source": "plan",
+    "filled": true
+  },
+  {
+    "id": "NB-HV-4780",
+    "branchId": "aziziyah",
+    "patientId": "p-215012",
+    "serviceId": "svc-hhc-physio",
+    "districtId": "aziziyah",
+    "date": "2026-11-30",
+    "time": "16:00",
+    "durationMin": 60,
+    "channel": "nabdi",
+    "payment": "online",
+    "paid": true,
+    "priceHalalas": 18000,
+    "planId": "CP-0104",
+    "sessionNo": 9,
+    "practitionerId": "pr-rima",
+    "status": "done",
+    "field": {
+      "leftAt": "2026-11-30T15:35:00+03:00",
+      "etaAt": "2026-11-30T16:00:00+03:00",
+      "etaMin": null,
+      "km": null,
+      "lateMin": 0,
+      "pin": {
+        "x": 40,
+        "y": 45
+      },
+      "at": "2026-11-30T17:00:00+03:00",
+      "arrivedAt": "2026-11-30T15:57:00+03:00",
+      "checkInBy": "location"
+    },
+    "suggest": null,
+    "substitution": null,
+    "code": "309664",
+    "confirmedAt": "2026-11-30T16:51:00+03:00",
+    "doneAt": "2026-11-30T16:58:00+03:00",
+    "cancelledAt": null,
+    "cancelReason": null,
+    "cancelledBy": null,
+    "refund": null,
+    "money": {
+      "status": "due",
+      "breakdown": {
+        "gross": 18000,
+        "net": 15652,
+        "vat": 2348,
+        "commission": 1800,
+        "paymentFee": 450,
+        "billedMonthly": false,
+        "earn": 15750
+      },
+      "weekStart": "2026-11-29",
+      "via": "settlement",
+      "paymentId": "NB-P-5420"
+    },
+    "note": null,
+    "trackingSentAt": null,
+    "activity": [
+      {
+        "at": "2026-11-09T11:00:00+03:00",
+        "type": "requested",
+        "by": null,
+        "channel": "plan"
+      },
+      {
+        "at": "2026-11-09T11:00:00+03:00",
+        "type": "assigned",
+        "by": "u-faisal-h",
+        "auto": false,
+        "practitionerId": "pr-rima"
+      },
+      {
+        "at": "2026-11-30T15:35:00+03:00",
+        "type": "left",
+        "by": "pr-rima"
+      },
+      {
+        "at": "2026-11-30T15:57:00+03:00",
+        "type": "arrived",
+        "by": "pr-rima",
+        "checkInBy": "location"
+      },
+      {
+        "at": "2026-11-30T16:51:00+03:00",
+        "type": "confirmed",
+        "by": "pr-rima"
+      },
+      {
+        "at": "2026-11-30T16:58:00+03:00",
+        "type": "done",
+        "by": "pr-rima"
+      }
+    ],
+    "createdAt": "2026-11-09T11:00:00+03:00",
+    "source": "plan",
+    "filled": true
+  },
+  {
+    "id": "NB-HV-4779",
+    "branchId": "aziziyah",
+    "patientId": "p-215007",
+    "serviceId": "svc-hhc-wound",
+    "districtId": "shifa",
+    "date": "2026-11-30",
+    "time": "08:00",
+    "durationMin": 45,
+    "channel": "nabdi",
+    "payment": "online",
+    "paid": true,
+    "priceHalalas": 15000,
+    "planId": "CP-0108",
+    "sessionNo": 2,
+    "practitionerId": "pr-mona",
+    "status": "done",
+    "field": {
+      "leftAt": "2026-11-30T07:35:00+03:00",
+      "etaAt": "2026-11-30T08:00:00+03:00",
+      "etaMin": null,
+      "km": null,
+      "lateMin": 0,
+      "pin": {
+        "x": 88,
+        "y": 58
+      },
+      "at": "2026-11-30T08:45:00+03:00",
+      "arrivedAt": "2026-11-30T07:57:00+03:00",
+      "checkInBy": "location"
+    },
+    "suggest": null,
+    "substitution": null,
+    "code": "430816",
+    "confirmedAt": "2026-11-30T08:38:00+03:00",
+    "doneAt": "2026-11-30T08:43:00+03:00",
+    "cancelledAt": null,
+    "cancelReason": null,
+    "cancelledBy": null,
+    "refund": null,
+    "money": {
+      "status": "due",
+      "breakdown": {
+        "gross": 15000,
+        "net": 13043,
+        "vat": 1957,
+        "commission": 1500,
+        "paymentFee": 375,
+        "billedMonthly": false,
+        "earn": 13125
+      },
+      "weekStart": "2026-11-29",
+      "via": "settlement",
+      "paymentId": "NB-P-5419"
+    },
+    "note": null,
+    "trackingSentAt": null,
+    "activity": [
+      {
+        "at": "2026-11-25T11:00:00+03:00",
+        "type": "requested",
+        "by": null,
+        "channel": "plan"
+      },
+      {
+        "at": "2026-11-25T11:00:00+03:00",
+        "type": "assigned",
+        "by": "u-faisal-h",
+        "auto": false,
+        "practitionerId": "pr-mona"
+      },
+      {
+        "at": "2026-11-30T07:35:00+03:00",
+        "type": "left",
+        "by": "pr-mona"
+      },
+      {
+        "at": "2026-11-30T07:57:00+03:00",
+        "type": "arrived",
+        "by": "pr-mona",
+        "checkInBy": "location"
+      },
+      {
+        "at": "2026-11-30T08:38:00+03:00",
+        "type": "confirmed",
+        "by": "pr-mona"
+      },
+      {
+        "at": "2026-11-30T08:43:00+03:00",
+        "type": "done",
+        "by": "pr-mona"
+      }
+    ],
+    "createdAt": "2026-11-25T11:00:00+03:00",
+    "source": "plan",
+    "filled": true
+  },
+  {
+    "id": "NB-HV-4778",
+    "branchId": "aziziyah",
+    "patientId": "p-215015",
+    "serviceId": "svc-hhc-physio",
+    "districtId": "badr",
+    "date": "2026-11-28",
+    "time": "16:00",
+    "durationMin": 60,
+    "channel": "nabdi",
+    "payment": "online",
+    "paid": true,
+    "priceHalalas": 18000,
+    "planId": "CP-0097",
+    "sessionNo": 7,
+    "practitionerId": "pr-majed",
+    "status": "done",
+    "field": {
+      "leftAt": "2026-11-28T15:35:00+03:00",
+      "etaAt": "2026-11-28T16:00:00+03:00",
+      "etaMin": null,
+      "km": null,
+      "lateMin": 0,
+      "pin": {
+        "x": 72.7,
+        "y": 25
+      },
+      "at": "2026-11-28T17:00:00+03:00",
+      "arrivedAt": "2026-11-28T15:57:00+03:00",
+      "checkInBy": "location"
+    },
+    "suggest": null,
+    "substitution": null,
+    "code": "940640",
+    "confirmedAt": "2026-11-28T16:51:00+03:00",
+    "doneAt": "2026-11-28T16:58:00+03:00",
+    "cancelledAt": null,
+    "cancelReason": null,
+    "cancelledBy": null,
+    "refund": null,
+    "money": {
+      "status": "due",
+      "breakdown": {
+        "gross": 18000,
+        "net": 15652,
+        "vat": 2348,
+        "commission": 1800,
+        "paymentFee": 450,
+        "billedMonthly": false,
+        "earn": 15750
+      },
+      "weekStart": "2026-11-22",
+      "via": "settlement",
+      "paymentId": "NB-P-5418"
+    },
+    "note": null,
+    "trackingSentAt": null,
+    "activity": [
+      {
+        "at": "2026-11-05T11:00:00+03:00",
+        "type": "requested",
+        "by": null,
+        "channel": "plan"
+      },
+      {
+        "at": "2026-11-05T11:00:00+03:00",
+        "type": "assigned",
+        "by": "u-faisal-h",
+        "auto": false,
+        "practitionerId": "pr-majed"
+      },
+      {
+        "at": "2026-11-28T15:35:00+03:00",
+        "type": "left",
+        "by": "pr-majed"
+      },
+      {
+        "at": "2026-11-28T15:57:00+03:00",
+        "type": "arrived",
+        "by": "pr-majed",
+        "checkInBy": "location"
+      },
+      {
+        "at": "2026-11-28T16:51:00+03:00",
+        "type": "confirmed",
+        "by": "pr-majed"
+      },
+      {
+        "at": "2026-11-28T16:58:00+03:00",
+        "type": "done",
+        "by": "pr-majed"
+      }
+    ],
+    "createdAt": "2026-11-05T11:00:00+03:00",
+    "source": "plan",
+    "filled": true
+  },
+  {
+    "id": "NB-HV-4777",
+    "branchId": "aziziyah",
+    "patientId": "p-215006",
+    "serviceId": "svc-hhc-physio",
+    "districtId": "badr",
+    "date": "2026-11-28",
+    "time": "09:30",
+    "durationMin": 60,
+    "channel": "nabdi",
+    "payment": "online",
+    "paid": true,
+    "priceHalalas": 18000,
+    "planId": "CP-0112",
+    "sessionNo": 1,
+    "practitionerId": "pr-majed",
+    "status": "done",
+    "field": {
+      "leftAt": "2026-11-28T09:05:00+03:00",
+      "etaAt": "2026-11-28T09:30:00+03:00",
+      "etaMin": null,
+      "km": null,
+      "lateMin": 0,
+      "pin": {
+        "x": 72.7,
+        "y": 25
+      },
+      "at": "2026-11-28T10:30:00+03:00",
+      "arrivedAt": "2026-11-28T09:27:00+03:00",
+      "checkInBy": "location"
+    },
+    "suggest": null,
+    "substitution": null,
+    "code": "280928",
+    "confirmedAt": "2026-11-28T10:21:00+03:00",
+    "doneAt": "2026-11-28T10:28:00+03:00",
+    "cancelledAt": null,
+    "cancelReason": null,
+    "cancelledBy": null,
+    "refund": null,
+    "money": {
+      "status": "due",
+      "breakdown": {
+        "gross": 18000,
+        "net": 15652,
+        "vat": 2348,
+        "commission": 1800,
+        "paymentFee": 450,
+        "billedMonthly": false,
+        "earn": 15750
+      },
+      "weekStart": "2026-11-22",
+      "via": "settlement",
+      "paymentId": "NB-P-5417"
+    },
+    "note": null,
+    "trackingSentAt": null,
+    "activity": [
+      {
+        "at": "2026-11-26T11:00:00+03:00",
+        "type": "requested",
+        "by": null,
+        "channel": "plan"
+      },
+      {
+        "at": "2026-11-26T11:00:00+03:00",
+        "type": "assigned",
+        "by": "u-faisal-h",
+        "auto": false,
+        "practitionerId": "pr-majed"
+      },
+      {
+        "at": "2026-11-28T09:05:00+03:00",
+        "type": "left",
+        "by": "pr-majed"
+      },
+      {
+        "at": "2026-11-28T09:27:00+03:00",
+        "type": "arrived",
+        "by": "pr-majed",
+        "checkInBy": "location"
+      },
+      {
+        "at": "2026-11-28T10:21:00+03:00",
+        "type": "confirmed",
+        "by": "pr-majed"
+      },
+      {
+        "at": "2026-11-28T10:28:00+03:00",
+        "type": "done",
+        "by": "pr-majed"
+      }
+    ],
+    "createdAt": "2026-11-26T11:00:00+03:00",
+    "source": "plan",
+    "filled": true
+  },
+  {
+    "id": "NB-HV-4776",
+    "branchId": "aziziyah",
+    "patientId": "p-215007",
+    "serviceId": "svc-hhc-wound",
+    "districtId": "shifa",
+    "date": "2026-11-28",
+    "time": "08:00",
+    "durationMin": 45,
+    "channel": "nabdi",
+    "payment": "online",
+    "paid": true,
+    "priceHalalas": 15000,
+    "planId": "CP-0108",
+    "sessionNo": 1,
+    "practitionerId": "pr-mona",
+    "status": "done",
+    "field": {
+      "leftAt": "2026-11-28T07:35:00+03:00",
+      "etaAt": "2026-11-28T08:00:00+03:00",
+      "etaMin": null,
+      "km": null,
+      "lateMin": 0,
+      "pin": {
+        "x": 88,
+        "y": 58
+      },
+      "at": "2026-11-28T08:45:00+03:00",
+      "arrivedAt": "2026-11-28T07:57:00+03:00",
+      "checkInBy": "location"
+    },
+    "suggest": null,
+    "substitution": null,
+    "code": "388448",
+    "confirmedAt": "2026-11-28T08:38:00+03:00",
+    "doneAt": "2026-11-28T08:43:00+03:00",
+    "cancelledAt": null,
+    "cancelReason": null,
+    "cancelledBy": null,
+    "refund": null,
+    "money": {
+      "status": "due",
+      "breakdown": {
+        "gross": 15000,
+        "net": 13043,
+        "vat": 1957,
+        "commission": 1500,
+        "paymentFee": 375,
+        "billedMonthly": false,
+        "earn": 13125
+      },
+      "weekStart": "2026-11-22",
+      "via": "settlement",
+      "paymentId": "NB-P-5416"
+    },
+    "note": null,
+    "trackingSentAt": null,
+    "activity": [
+      {
+        "at": "2026-11-25T11:00:00+03:00",
+        "type": "requested",
+        "by": null,
+        "channel": "plan"
+      },
+      {
+        "at": "2026-11-25T11:00:00+03:00",
+        "type": "assigned",
+        "by": "u-faisal-h",
+        "auto": false,
+        "practitionerId": "pr-mona"
+      },
+      {
+        "at": "2026-11-28T07:35:00+03:00",
+        "type": "left",
+        "by": "pr-mona"
+      },
+      {
+        "at": "2026-11-28T07:57:00+03:00",
+        "type": "arrived",
+        "by": "pr-mona",
+        "checkInBy": "location"
+      },
+      {
+        "at": "2026-11-28T08:38:00+03:00",
+        "type": "confirmed",
+        "by": "pr-mona"
+      },
+      {
+        "at": "2026-11-28T08:43:00+03:00",
+        "type": "done",
+        "by": "pr-mona"
+      }
+    ],
+    "createdAt": "2026-11-25T11:00:00+03:00",
+    "source": "plan",
+    "filled": true
+  },
+  {
+    "id": "NB-HV-4775",
+    "branchId": "aziziyah",
+    "patientId": "p-215012",
+    "serviceId": "svc-hhc-physio",
+    "districtId": "aziziyah",
+    "date": "2026-11-27",
+    "time": "16:00",
+    "durationMin": 60,
+    "channel": "nabdi",
+    "payment": "online",
+    "paid": true,
+    "priceHalalas": 18000,
+    "planId": "CP-0104",
+    "sessionNo": 8,
+    "practitionerId": "pr-rima",
+    "status": "done",
+    "field": {
+      "leftAt": "2026-11-27T15:35:00+03:00",
+      "etaAt": "2026-11-27T16:00:00+03:00",
+      "etaMin": null,
+      "km": null,
+      "lateMin": 0,
+      "pin": {
+        "x": 40,
+        "y": 45
+      },
+      "at": "2026-11-27T17:00:00+03:00",
+      "arrivedAt": "2026-11-27T15:57:00+03:00",
+      "checkInBy": "location"
+    },
+    "suggest": null,
+    "substitution": null,
+    "code": "710560",
+    "confirmedAt": "2026-11-27T16:51:00+03:00",
+    "doneAt": "2026-11-27T16:58:00+03:00",
+    "cancelledAt": null,
+    "cancelReason": null,
+    "cancelledBy": null,
+    "refund": null,
+    "money": {
+      "status": "due",
+      "breakdown": {
+        "gross": 18000,
+        "net": 15652,
+        "vat": 2348,
+        "commission": 1800,
+        "paymentFee": 450,
+        "billedMonthly": false,
+        "earn": 15750
+      },
+      "weekStart": "2026-11-22",
+      "via": "settlement",
+      "paymentId": "NB-P-5415"
+    },
+    "note": null,
+    "trackingSentAt": null,
+    "activity": [
+      {
+        "at": "2026-11-09T11:00:00+03:00",
+        "type": "requested",
+        "by": null,
+        "channel": "plan"
+      },
+      {
+        "at": "2026-11-09T11:00:00+03:00",
+        "type": "assigned",
+        "by": "u-faisal-h",
+        "auto": false,
+        "practitionerId": "pr-rima"
+      },
+      {
+        "at": "2026-11-27T15:35:00+03:00",
+        "type": "left",
+        "by": "pr-rima"
+      },
+      {
+        "at": "2026-11-27T15:57:00+03:00",
+        "type": "arrived",
+        "by": "pr-rima",
+        "checkInBy": "location"
+      },
+      {
+        "at": "2026-11-27T16:51:00+03:00",
+        "type": "confirmed",
+        "by": "pr-rima"
+      },
+      {
+        "at": "2026-11-27T16:58:00+03:00",
+        "type": "done",
+        "by": "pr-rima"
+      }
+    ],
+    "createdAt": "2026-11-09T11:00:00+03:00",
+    "source": "plan",
+    "filled": true
+  },
+  {
+    "id": "NB-HV-4774",
+    "branchId": "aziziyah",
+    "patientId": "p-215013",
+    "serviceId": "svc-hhc-nursing",
+    "districtId": "dar-baida",
+    "date": "2026-11-26",
+    "time": "10:00",
+    "durationMin": 60,
+    "channel": "nabdi",
+    "payment": "online",
+    "paid": true,
+    "priceHalalas": 20000,
+    "planId": "CP-0115",
+    "sessionNo": 1,
+    "practitionerId": "pr-turki",
+    "status": "done",
+    "field": {
+      "leftAt": "2026-11-26T09:35:00+03:00",
+      "etaAt": "2026-11-26T10:00:00+03:00",
+      "etaMin": null,
+      "km": null,
+      "lateMin": 0,
+      "pin": {
+        "x": 19.4,
+        "y": 78
+      },
+      "at": "2026-11-26T11:00:00+03:00",
+      "arrivedAt": "2026-11-26T09:57:00+03:00",
+      "checkInBy": "location"
+    },
+    "suggest": null,
+    "substitution": null,
+    "code": "593760",
+    "confirmedAt": "2026-11-26T10:51:00+03:00",
+    "doneAt": "2026-11-26T10:58:00+03:00",
+    "cancelledAt": null,
+    "cancelReason": null,
+    "cancelledBy": null,
+    "refund": null,
+    "money": {
+      "status": "due",
+      "breakdown": {
+        "gross": 20000,
+        "net": 17391,
+        "vat": 2609,
+        "commission": 2000,
+        "paymentFee": 500,
+        "billedMonthly": false,
+        "earn": 17500
+      },
+      "weekStart": "2026-11-22",
+      "via": "settlement",
+      "paymentId": "NB-P-5414"
+    },
+    "note": null,
+    "trackingSentAt": null,
+    "activity": [
+      {
+        "at": "2026-11-08T11:00:00+03:00",
+        "type": "requested",
+        "by": null,
+        "channel": "plan"
+      },
+      {
+        "at": "2026-11-08T11:00:00+03:00",
+        "type": "assigned",
+        "by": "u-faisal-h",
+        "auto": false,
+        "practitionerId": "pr-turki"
+      },
+      {
+        "at": "2026-11-26T09:35:00+03:00",
+        "type": "left",
+        "by": "pr-turki"
+      },
+      {
+        "at": "2026-11-26T09:57:00+03:00",
+        "type": "arrived",
+        "by": "pr-turki",
+        "checkInBy": "location"
+      },
+      {
+        "at": "2026-11-26T10:51:00+03:00",
+        "type": "confirmed",
+        "by": "pr-turki"
+      },
+      {
+        "at": "2026-11-26T10:58:00+03:00",
+        "type": "done",
+        "by": "pr-turki"
+      }
+    ],
+    "createdAt": "2026-11-08T11:00:00+03:00",
+    "source": "plan",
+    "filled": true
+  },
+  {
+    "id": "NB-HV-4773",
+    "branchId": "aziziyah",
+    "patientId": "p-215012",
+    "serviceId": "svc-hhc-physio",
+    "districtId": "aziziyah",
+    "date": "2026-11-25",
+    "time": "16:00",
+    "durationMin": 60,
+    "channel": "nabdi",
+    "payment": "online",
+    "paid": true,
+    "priceHalalas": 18000,
+    "planId": "CP-0104",
+    "sessionNo": 7,
+    "practitionerId": "pr-rima",
+    "status": "done",
+    "field": {
+      "leftAt": "2026-11-25T15:35:00+03:00",
+      "etaAt": "2026-11-25T16:00:00+03:00",
+      "etaMin": null,
+      "km": null,
+      "lateMin": 0,
+      "pin": {
+        "x": 40,
+        "y": 45
+      },
+      "at": "2026-11-25T17:00:00+03:00",
+      "arrivedAt": "2026-11-25T15:57:00+03:00",
+      "checkInBy": "location"
+    },
+    "suggest": null,
+    "substitution": null,
+    "code": "949728",
+    "confirmedAt": "2026-11-25T16:51:00+03:00",
+    "doneAt": "2026-11-25T16:58:00+03:00",
+    "cancelledAt": null,
+    "cancelReason": null,
+    "cancelledBy": null,
+    "refund": null,
+    "money": {
+      "status": "due",
+      "breakdown": {
+        "gross": 18000,
+        "net": 15652,
+        "vat": 2348,
+        "commission": 1800,
+        "paymentFee": 450,
+        "billedMonthly": false,
+        "earn": 15750
+      },
+      "weekStart": "2026-11-22",
+      "via": "settlement",
+      "paymentId": "NB-P-5413"
+    },
+    "note": null,
+    "trackingSentAt": null,
+    "activity": [
+      {
+        "at": "2026-11-09T11:00:00+03:00",
+        "type": "requested",
+        "by": null,
+        "channel": "plan"
+      },
+      {
+        "at": "2026-11-09T11:00:00+03:00",
+        "type": "assigned",
+        "by": "u-faisal-h",
+        "auto": false,
+        "practitionerId": "pr-rima"
+      },
+      {
+        "at": "2026-11-25T15:35:00+03:00",
+        "type": "left",
+        "by": "pr-rima"
+      },
+      {
+        "at": "2026-11-25T15:57:00+03:00",
+        "type": "arrived",
+        "by": "pr-rima",
+        "checkInBy": "location"
+      },
+      {
+        "at": "2026-11-25T16:51:00+03:00",
+        "type": "confirmed",
+        "by": "pr-rima"
+      },
+      {
+        "at": "2026-11-25T16:58:00+03:00",
+        "type": "done",
+        "by": "pr-rima"
+      }
+    ],
+    "createdAt": "2026-11-09T11:00:00+03:00",
+    "source": "plan",
+    "filled": true
+  },
+  {
+    "id": "NB-HV-4772",
+    "branchId": "aziziyah",
+    "patientId": "p-215015",
+    "serviceId": "svc-hhc-physio",
+    "districtId": "badr",
+    "date": "2026-11-24",
+    "time": "16:00",
+    "durationMin": 60,
+    "channel": "nabdi",
+    "payment": "online",
+    "paid": true,
+    "priceHalalas": 18000,
+    "planId": "CP-0097",
+    "sessionNo": 6,
+    "practitionerId": "pr-majed",
+    "status": "done",
+    "field": {
+      "leftAt": "2026-11-24T15:35:00+03:00",
+      "etaAt": "2026-11-24T16:00:00+03:00",
+      "etaMin": null,
+      "km": null,
+      "lateMin": 0,
+      "pin": {
+        "x": 72.7,
+        "y": 25
+      },
+      "at": "2026-11-24T17:00:00+03:00",
+      "arrivedAt": "2026-11-24T15:57:00+03:00",
+      "checkInBy": "location"
+    },
+    "suggest": null,
+    "substitution": null,
+    "code": "295584",
+    "confirmedAt": "2026-11-24T16:51:00+03:00",
+    "doneAt": "2026-11-24T16:58:00+03:00",
+    "cancelledAt": null,
+    "cancelReason": null,
+    "cancelledBy": null,
+    "refund": null,
+    "money": {
+      "status": "due",
+      "breakdown": {
+        "gross": 18000,
+        "net": 15652,
+        "vat": 2348,
+        "commission": 1800,
+        "paymentFee": 450,
+        "billedMonthly": false,
+        "earn": 15750
+      },
+      "weekStart": "2026-11-22",
+      "via": "settlement",
+      "paymentId": "NB-P-5412"
+    },
+    "note": null,
+    "trackingSentAt": null,
+    "activity": [
+      {
+        "at": "2026-11-05T11:00:00+03:00",
+        "type": "requested",
+        "by": null,
+        "channel": "plan"
+      },
+      {
+        "at": "2026-11-05T11:00:00+03:00",
+        "type": "assigned",
+        "by": "u-faisal-h",
+        "auto": false,
+        "practitionerId": "pr-majed"
+      },
+      {
+        "at": "2026-11-24T15:35:00+03:00",
+        "type": "left",
+        "by": "pr-majed"
+      },
+      {
+        "at": "2026-11-24T15:57:00+03:00",
+        "type": "arrived",
+        "by": "pr-majed",
+        "checkInBy": "location"
+      },
+      {
+        "at": "2026-11-24T16:51:00+03:00",
+        "type": "confirmed",
+        "by": "pr-majed"
+      },
+      {
+        "at": "2026-11-24T16:58:00+03:00",
+        "type": "done",
+        "by": "pr-majed"
+      }
+    ],
+    "createdAt": "2026-11-05T11:00:00+03:00",
+    "source": "plan",
+    "filled": true
+  },
+  {
+    "id": "NB-HV-4771",
+    "branchId": "aziziyah",
+    "patientId": "p-215012",
+    "serviceId": "svc-hhc-physio",
+    "districtId": "aziziyah",
+    "date": "2026-11-23",
+    "time": "16:00",
+    "durationMin": 60,
+    "channel": "nabdi",
+    "payment": "online",
+    "paid": true,
+    "priceHalalas": 18000,
+    "planId": "CP-0104",
+    "sessionNo": 6,
+    "practitionerId": "pr-rima",
+    "status": "done",
+    "field": {
+      "leftAt": "2026-11-23T15:35:00+03:00",
+      "etaAt": "2026-11-23T16:00:00+03:00",
+      "etaMin": null,
+      "km": null,
+      "lateMin": 0,
+      "pin": {
+        "x": 40,
+        "y": 45
+      },
+      "at": "2026-11-23T17:00:00+03:00",
+      "arrivedAt": "2026-11-23T15:57:00+03:00",
+      "checkInBy": "location"
+    },
+    "suggest": null,
+    "substitution": null,
+    "code": "434688",
+    "confirmedAt": "2026-11-23T16:51:00+03:00",
+    "doneAt": "2026-11-23T16:58:00+03:00",
+    "cancelledAt": null,
+    "cancelReason": null,
+    "cancelledBy": null,
+    "refund": null,
+    "money": {
+      "status": "due",
+      "breakdown": {
+        "gross": 18000,
+        "net": 15652,
+        "vat": 2348,
+        "commission": 1800,
+        "paymentFee": 450,
+        "billedMonthly": false,
+        "earn": 15750
+      },
+      "weekStart": "2026-11-22",
+      "via": "settlement",
+      "paymentId": "NB-P-5411"
+    },
+    "note": null,
+    "trackingSentAt": null,
+    "activity": [
+      {
+        "at": "2026-11-09T11:00:00+03:00",
+        "type": "requested",
+        "by": null,
+        "channel": "plan"
+      },
+      {
+        "at": "2026-11-09T11:00:00+03:00",
+        "type": "assigned",
+        "by": "u-faisal-h",
+        "auto": false,
+        "practitionerId": "pr-rima"
+      },
+      {
+        "at": "2026-11-23T15:35:00+03:00",
+        "type": "left",
+        "by": "pr-rima"
+      },
+      {
+        "at": "2026-11-23T15:57:00+03:00",
+        "type": "arrived",
+        "by": "pr-rima",
+        "checkInBy": "location"
+      },
+      {
+        "at": "2026-11-23T16:51:00+03:00",
+        "type": "confirmed",
+        "by": "pr-rima"
+      },
+      {
+        "at": "2026-11-23T16:58:00+03:00",
+        "type": "done",
+        "by": "pr-rima"
+      }
+    ],
+    "createdAt": "2026-11-09T11:00:00+03:00",
+    "source": "plan",
+    "filled": true
+  },
+  {
+    "id": "NB-HV-4770",
+    "branchId": "aziziyah",
+    "patientId": "p-215015",
+    "serviceId": "svc-hhc-physio",
+    "districtId": "badr",
+    "date": "2026-11-21",
+    "time": "16:00",
+    "durationMin": 60,
+    "channel": "nabdi",
+    "payment": "online",
+    "paid": true,
+    "priceHalalas": 18000,
+    "planId": "CP-0097",
+    "sessionNo": 5,
+    "practitionerId": "pr-majed",
+    "status": "done",
+    "field": {
+      "leftAt": "2026-11-21T15:35:00+03:00",
+      "etaAt": "2026-11-21T16:00:00+03:00",
+      "etaMin": null,
+      "km": null,
+      "lateMin": 0,
+      "pin": {
+        "x": 72.7,
+        "y": 25
+      },
+      "at": "2026-11-21T17:00:00+03:00",
+      "arrivedAt": "2026-11-21T15:57:00+03:00",
+      "checkInBy": "location"
+    },
+    "suggest": null,
+    "substitution": null,
+    "code": "913536",
+    "confirmedAt": "2026-11-21T16:51:00+03:00",
+    "doneAt": "2026-11-21T16:58:00+03:00",
+    "cancelledAt": null,
+    "cancelReason": null,
+    "cancelledBy": null,
+    "refund": null,
+    "money": {
+      "status": "due",
+      "breakdown": {
+        "gross": 18000,
+        "net": 15652,
+        "vat": 2348,
+        "commission": 1800,
+        "paymentFee": 450,
+        "billedMonthly": false,
+        "earn": 15750
+      },
+      "weekStart": "2026-11-15",
+      "via": "settlement",
+      "paymentId": "NB-P-5410"
+    },
+    "note": null,
+    "trackingSentAt": null,
+    "activity": [
+      {
+        "at": "2026-11-05T11:00:00+03:00",
+        "type": "requested",
+        "by": null,
+        "channel": "plan"
+      },
+      {
+        "at": "2026-11-05T11:00:00+03:00",
+        "type": "assigned",
+        "by": "u-faisal-h",
+        "auto": false,
+        "practitionerId": "pr-majed"
+      },
+      {
+        "at": "2026-11-21T15:35:00+03:00",
+        "type": "left",
+        "by": "pr-majed"
+      },
+      {
+        "at": "2026-11-21T15:57:00+03:00",
+        "type": "arrived",
+        "by": "pr-majed",
+        "checkInBy": "location"
+      },
+      {
+        "at": "2026-11-21T16:51:00+03:00",
+        "type": "confirmed",
+        "by": "pr-majed"
+      },
+      {
+        "at": "2026-11-21T16:58:00+03:00",
+        "type": "done",
+        "by": "pr-majed"
+      }
+    ],
+    "createdAt": "2026-11-05T11:00:00+03:00",
+    "source": "plan",
+    "filled": true
+  },
+  {
+    "id": "NB-HV-4769",
+    "branchId": "aziziyah",
+    "patientId": "p-215012",
+    "serviceId": "svc-hhc-physio",
+    "districtId": "aziziyah",
+    "date": "2026-11-20",
+    "time": "16:00",
+    "durationMin": 60,
+    "channel": "nabdi",
+    "payment": "online",
+    "paid": true,
+    "priceHalalas": 18000,
+    "planId": "CP-0104",
+    "sessionNo": 5,
+    "practitionerId": "pr-rima",
+    "status": "done",
+    "field": {
+      "leftAt": "2026-11-20T15:35:00+03:00",
+      "etaAt": "2026-11-20T16:00:00+03:00",
+      "etaMin": null,
+      "km": null,
+      "lateMin": 0,
+      "pin": {
+        "x": 40,
+        "y": 45
+      },
+      "at": "2026-11-20T17:00:00+03:00",
+      "arrivedAt": "2026-11-20T15:57:00+03:00",
+      "checkInBy": "location"
+    },
+    "suggest": null,
+    "substitution": null,
+    "code": "422624",
+    "confirmedAt": "2026-11-20T16:51:00+03:00",
+    "doneAt": "2026-11-20T16:58:00+03:00",
+    "cancelledAt": null,
+    "cancelReason": null,
+    "cancelledBy": null,
+    "refund": null,
+    "money": {
+      "status": "due",
+      "breakdown": {
+        "gross": 18000,
+        "net": 15652,
+        "vat": 2348,
+        "commission": 1800,
+        "paymentFee": 450,
+        "billedMonthly": false,
+        "earn": 15750
+      },
+      "weekStart": "2026-11-15",
+      "via": "settlement",
+      "paymentId": "NB-P-5409"
+    },
+    "note": null,
+    "trackingSentAt": null,
+    "activity": [
+      {
+        "at": "2026-11-09T11:00:00+03:00",
+        "type": "requested",
+        "by": null,
+        "channel": "plan"
+      },
+      {
+        "at": "2026-11-09T11:00:00+03:00",
+        "type": "assigned",
+        "by": "u-faisal-h",
+        "auto": false,
+        "practitionerId": "pr-rima"
+      },
+      {
+        "at": "2026-11-20T15:35:00+03:00",
+        "type": "left",
+        "by": "pr-rima"
+      },
+      {
+        "at": "2026-11-20T15:57:00+03:00",
+        "type": "arrived",
+        "by": "pr-rima",
+        "checkInBy": "location"
+      },
+      {
+        "at": "2026-11-20T16:51:00+03:00",
+        "type": "confirmed",
+        "by": "pr-rima"
+      },
+      {
+        "at": "2026-11-20T16:58:00+03:00",
+        "type": "done",
+        "by": "pr-rima"
+      }
+    ],
+    "createdAt": "2026-11-09T11:00:00+03:00",
+    "source": "plan",
+    "filled": true
+  },
+  {
+    "id": "NB-HV-4768",
+    "branchId": "aziziyah",
+    "patientId": "p-215012",
+    "serviceId": "svc-hhc-physio",
+    "districtId": "aziziyah",
+    "date": "2026-11-18",
+    "time": "16:00",
+    "durationMin": 60,
+    "channel": "nabdi",
+    "payment": "online",
+    "paid": true,
+    "priceHalalas": 18000,
+    "planId": "CP-0104",
+    "sessionNo": 4,
+    "practitionerId": "pr-rima",
+    "status": "done",
+    "field": {
+      "leftAt": "2026-11-18T15:35:00+03:00",
+      "etaAt": "2026-11-18T16:00:00+03:00",
+      "etaMin": null,
+      "km": null,
+      "lateMin": 0,
+      "pin": {
+        "x": 40,
+        "y": 45
+      },
+      "at": "2026-11-18T17:00:00+03:00",
+      "arrivedAt": "2026-11-18T15:57:00+03:00",
+      "checkInBy": "location"
+    },
+    "suggest": null,
+    "substitution": null,
+    "code": "489280",
+    "confirmedAt": "2026-11-18T16:51:00+03:00",
+    "doneAt": "2026-11-18T16:58:00+03:00",
+    "cancelledAt": null,
+    "cancelReason": null,
+    "cancelledBy": null,
+    "refund": null,
+    "money": {
+      "status": "due",
+      "breakdown": {
+        "gross": 18000,
+        "net": 15652,
+        "vat": 2348,
+        "commission": 1800,
+        "paymentFee": 450,
+        "billedMonthly": false,
+        "earn": 15750
+      },
+      "weekStart": "2026-11-15",
+      "via": "settlement",
+      "paymentId": "NB-P-5408"
+    },
+    "note": null,
+    "trackingSentAt": null,
+    "activity": [
+      {
+        "at": "2026-11-09T11:00:00+03:00",
+        "type": "requested",
+        "by": null,
+        "channel": "plan"
+      },
+      {
+        "at": "2026-11-09T11:00:00+03:00",
+        "type": "assigned",
+        "by": "u-faisal-h",
+        "auto": false,
+        "practitionerId": "pr-rima"
+      },
+      {
+        "at": "2026-11-18T15:35:00+03:00",
+        "type": "left",
+        "by": "pr-rima"
+      },
+      {
+        "at": "2026-11-18T15:57:00+03:00",
+        "type": "arrived",
+        "by": "pr-rima",
+        "checkInBy": "location"
+      },
+      {
+        "at": "2026-11-18T16:51:00+03:00",
+        "type": "confirmed",
+        "by": "pr-rima"
+      },
+      {
+        "at": "2026-11-18T16:58:00+03:00",
+        "type": "done",
+        "by": "pr-rima"
+      }
+    ],
+    "createdAt": "2026-11-09T11:00:00+03:00",
+    "source": "plan",
+    "filled": true
+  },
+  {
+    "id": "NB-HV-4767",
+    "branchId": "aziziyah",
+    "patientId": "p-215015",
+    "serviceId": "svc-hhc-physio",
+    "districtId": "badr",
+    "date": "2026-11-17",
+    "time": "16:00",
+    "durationMin": 60,
+    "channel": "nabdi",
+    "payment": "online",
+    "paid": true,
+    "priceHalalas": 18000,
+    "planId": "CP-0097",
+    "sessionNo": 4,
+    "practitionerId": "pr-majed",
+    "status": "done",
+    "field": {
+      "leftAt": "2026-11-17T15:35:00+03:00",
+      "etaAt": "2026-11-17T16:00:00+03:00",
+      "etaMin": null,
+      "km": null,
+      "lateMin": 0,
+      "pin": {
+        "x": 72.7,
+        "y": 25
+      },
+      "at": "2026-11-17T17:00:00+03:00",
+      "arrivedAt": "2026-11-17T15:57:00+03:00",
+      "checkInBy": "location"
+    },
+    "suggest": null,
+    "substitution": null,
+    "code": "499616",
+    "confirmedAt": "2026-11-17T16:51:00+03:00",
+    "doneAt": "2026-11-17T16:58:00+03:00",
+    "cancelledAt": null,
+    "cancelReason": null,
+    "cancelledBy": null,
+    "refund": null,
+    "money": {
+      "status": "due",
+      "breakdown": {
+        "gross": 18000,
+        "net": 15652,
+        "vat": 2348,
+        "commission": 1800,
+        "paymentFee": 450,
+        "billedMonthly": false,
+        "earn": 15750
+      },
+      "weekStart": "2026-11-15",
+      "via": "settlement",
+      "paymentId": "NB-P-5407"
+    },
+    "note": null,
+    "trackingSentAt": null,
+    "activity": [
+      {
+        "at": "2026-11-05T11:00:00+03:00",
+        "type": "requested",
+        "by": null,
+        "channel": "plan"
+      },
+      {
+        "at": "2026-11-05T11:00:00+03:00",
+        "type": "assigned",
+        "by": "u-faisal-h",
+        "auto": false,
+        "practitionerId": "pr-majed"
+      },
+      {
+        "at": "2026-11-17T15:35:00+03:00",
+        "type": "left",
+        "by": "pr-majed"
+      },
+      {
+        "at": "2026-11-17T15:57:00+03:00",
+        "type": "arrived",
+        "by": "pr-majed",
+        "checkInBy": "location"
+      },
+      {
+        "at": "2026-11-17T16:51:00+03:00",
+        "type": "confirmed",
+        "by": "pr-majed"
+      },
+      {
+        "at": "2026-11-17T16:58:00+03:00",
+        "type": "done",
+        "by": "pr-majed"
+      }
+    ],
+    "createdAt": "2026-11-05T11:00:00+03:00",
+    "source": "plan",
+    "filled": true
+  },
+  {
+    "id": "NB-HV-4766",
+    "branchId": "aziziyah",
+    "patientId": "p-215012",
+    "serviceId": "svc-hhc-physio",
+    "districtId": "aziziyah",
+    "date": "2026-11-16",
+    "time": "16:00",
+    "durationMin": 60,
+    "channel": "nabdi",
+    "payment": "online",
+    "paid": true,
+    "priceHalalas": 18000,
+    "planId": "CP-0104",
+    "sessionNo": 3,
+    "practitionerId": "pr-rima",
+    "status": "done",
+    "field": {
+      "leftAt": "2026-11-16T15:35:00+03:00",
+      "etaAt": "2026-11-16T16:00:00+03:00",
+      "etaMin": null,
+      "km": null,
+      "lateMin": 0,
+      "pin": {
+        "x": 40,
+        "y": 45
+      },
+      "at": "2026-11-16T17:00:00+03:00",
+      "arrivedAt": "2026-11-16T15:57:00+03:00",
+      "checkInBy": "location"
+    },
+    "suggest": null,
+    "substitution": null,
+    "code": "518432",
+    "confirmedAt": "2026-11-16T16:51:00+03:00",
+    "doneAt": "2026-11-16T16:58:00+03:00",
+    "cancelledAt": null,
+    "cancelReason": null,
+    "cancelledBy": null,
+    "refund": null,
+    "money": {
+      "status": "due",
+      "breakdown": {
+        "gross": 18000,
+        "net": 15652,
+        "vat": 2348,
+        "commission": 1800,
+        "paymentFee": 450,
+        "billedMonthly": false,
+        "earn": 15750
+      },
+      "weekStart": "2026-11-15",
+      "via": "settlement",
+      "paymentId": "NB-P-5406"
+    },
+    "note": null,
+    "trackingSentAt": null,
+    "activity": [
+      {
+        "at": "2026-11-09T11:00:00+03:00",
+        "type": "requested",
+        "by": null,
+        "channel": "plan"
+      },
+      {
+        "at": "2026-11-09T11:00:00+03:00",
+        "type": "assigned",
+        "by": "u-faisal-h",
+        "auto": false,
+        "practitionerId": "pr-rima"
+      },
+      {
+        "at": "2026-11-16T15:35:00+03:00",
+        "type": "left",
+        "by": "pr-rima"
+      },
+      {
+        "at": "2026-11-16T15:57:00+03:00",
+        "type": "arrived",
+        "by": "pr-rima",
+        "checkInBy": "location"
+      },
+      {
+        "at": "2026-11-16T16:51:00+03:00",
+        "type": "confirmed",
+        "by": "pr-rima"
+      },
+      {
+        "at": "2026-11-16T16:58:00+03:00",
+        "type": "done",
+        "by": "pr-rima"
+      }
+    ],
+    "createdAt": "2026-11-09T11:00:00+03:00",
+    "source": "plan",
+    "filled": true
+  },
+  {
+    "id": "NB-HV-4765",
+    "branchId": "aziziyah",
+    "patientId": "p-215015",
+    "serviceId": "svc-hhc-physio",
+    "districtId": "badr",
+    "date": "2026-11-14",
+    "time": "16:00",
+    "durationMin": 60,
+    "channel": "nabdi",
+    "payment": "online",
+    "paid": true,
+    "priceHalalas": 18000,
+    "planId": "CP-0097",
+    "sessionNo": 3,
+    "practitionerId": "pr-majed",
+    "status": "done",
+    "field": {
+      "leftAt": "2026-11-14T15:35:00+03:00",
+      "etaAt": "2026-11-14T16:00:00+03:00",
+      "etaMin": null,
+      "km": null,
+      "lateMin": 0,
+      "pin": {
+        "x": 72.7,
+        "y": 25
+      },
+      "at": "2026-11-14T17:00:00+03:00",
+      "arrivedAt": "2026-11-14T15:57:00+03:00",
+      "checkInBy": "location"
+    },
+    "suggest": null,
+    "substitution": null,
+    "code": "142656",
+    "confirmedAt": "2026-11-14T16:51:00+03:00",
+    "doneAt": "2026-11-14T16:58:00+03:00",
+    "cancelledAt": null,
+    "cancelReason": null,
+    "cancelledBy": null,
+    "refund": null,
+    "money": {
+      "status": "due",
+      "breakdown": {
+        "gross": 18000,
+        "net": 15652,
+        "vat": 2348,
+        "commission": 1800,
+        "paymentFee": 450,
+        "billedMonthly": false,
+        "earn": 15750
+      },
+      "weekStart": "2026-11-08",
+      "via": "settlement",
+      "paymentId": "NB-P-5405"
+    },
+    "note": null,
+    "trackingSentAt": null,
+    "activity": [
+      {
+        "at": "2026-11-05T11:00:00+03:00",
+        "type": "requested",
+        "by": null,
+        "channel": "plan"
+      },
+      {
+        "at": "2026-11-05T11:00:00+03:00",
+        "type": "assigned",
+        "by": "u-faisal-h",
+        "auto": false,
+        "practitionerId": "pr-majed"
+      },
+      {
+        "at": "2026-11-14T15:35:00+03:00",
+        "type": "left",
+        "by": "pr-majed"
+      },
+      {
+        "at": "2026-11-14T15:57:00+03:00",
+        "type": "arrived",
+        "by": "pr-majed",
+        "checkInBy": "location"
+      },
+      {
+        "at": "2026-11-14T16:51:00+03:00",
+        "type": "confirmed",
+        "by": "pr-majed"
+      },
+      {
+        "at": "2026-11-14T16:58:00+03:00",
+        "type": "done",
+        "by": "pr-majed"
+      }
+    ],
+    "createdAt": "2026-11-05T11:00:00+03:00",
+    "source": "plan",
+    "filled": true
+  },
+  {
+    "id": "NB-HV-4764",
+    "branchId": "aziziyah",
+    "patientId": "p-215012",
+    "serviceId": "svc-hhc-physio",
+    "districtId": "aziziyah",
+    "date": "2026-11-13",
+    "time": "16:00",
+    "durationMin": 60,
+    "channel": "nabdi",
+    "payment": "online",
+    "paid": true,
+    "priceHalalas": 18000,
+    "planId": "CP-0104",
+    "sessionNo": 2,
+    "practitionerId": "pr-rima",
+    "status": "done",
+    "field": {
+      "leftAt": "2026-11-13T15:35:00+03:00",
+      "etaAt": "2026-11-13T16:00:00+03:00",
+      "etaMin": null,
+      "km": null,
+      "lateMin": 0,
+      "pin": {
+        "x": 40,
+        "y": 45
+      },
+      "at": "2026-11-13T17:00:00+03:00",
+      "arrivedAt": "2026-11-13T15:57:00+03:00",
+      "checkInBy": "location"
+    },
+    "suggest": null,
+    "substitution": null,
+    "code": "299744",
+    "confirmedAt": "2026-11-13T16:51:00+03:00",
+    "doneAt": "2026-11-13T16:58:00+03:00",
+    "cancelledAt": null,
+    "cancelReason": null,
+    "cancelledBy": null,
+    "refund": null,
+    "money": {
+      "status": "due",
+      "breakdown": {
+        "gross": 18000,
+        "net": 15652,
+        "vat": 2348,
+        "commission": 1800,
+        "paymentFee": 450,
+        "billedMonthly": false,
+        "earn": 15750
+      },
+      "weekStart": "2026-11-08",
+      "via": "settlement",
+      "paymentId": "NB-P-5404"
+    },
+    "note": null,
+    "trackingSentAt": null,
+    "activity": [
+      {
+        "at": "2026-11-09T11:00:00+03:00",
+        "type": "requested",
+        "by": null,
+        "channel": "plan"
+      },
+      {
+        "at": "2026-11-09T11:00:00+03:00",
+        "type": "assigned",
+        "by": "u-faisal-h",
+        "auto": false,
+        "practitionerId": "pr-rima"
+      },
+      {
+        "at": "2026-11-13T15:35:00+03:00",
+        "type": "left",
+        "by": "pr-rima"
+      },
+      {
+        "at": "2026-11-13T15:57:00+03:00",
+        "type": "arrived",
+        "by": "pr-rima",
+        "checkInBy": "location"
+      },
+      {
+        "at": "2026-11-13T16:51:00+03:00",
+        "type": "confirmed",
+        "by": "pr-rima"
+      },
+      {
+        "at": "2026-11-13T16:58:00+03:00",
+        "type": "done",
+        "by": "pr-rima"
+      }
+    ],
+    "createdAt": "2026-11-09T11:00:00+03:00",
+    "source": "plan",
+    "filled": true
+  },
+  {
+    "id": "NB-HV-4763",
+    "branchId": "aziziyah",
+    "patientId": "p-215012",
+    "serviceId": "svc-hhc-physio",
+    "districtId": "aziziyah",
+    "date": "2026-11-11",
+    "time": "16:00",
+    "durationMin": 60,
+    "channel": "nabdi",
+    "payment": "online",
+    "paid": true,
+    "priceHalalas": 18000,
+    "planId": "CP-0104",
+    "sessionNo": 1,
+    "practitionerId": "pr-rima",
+    "status": "done",
+    "field": {
+      "leftAt": "2026-11-11T15:35:00+03:00",
+      "etaAt": "2026-11-11T16:00:00+03:00",
+      "etaMin": null,
+      "km": null,
+      "lateMin": 0,
+      "pin": {
+        "x": 40,
+        "y": 45
+      },
+      "at": "2026-11-11T17:00:00+03:00",
+      "arrivedAt": "2026-11-11T15:57:00+03:00",
+      "checkInBy": "location"
+    },
+    "suggest": null,
+    "substitution": null,
+    "code": "896160",
+    "confirmedAt": "2026-11-11T16:51:00+03:00",
+    "doneAt": "2026-11-11T16:58:00+03:00",
+    "cancelledAt": null,
+    "cancelReason": null,
+    "cancelledBy": null,
+    "refund": null,
+    "money": {
+      "status": "due",
+      "breakdown": {
+        "gross": 18000,
+        "net": 15652,
+        "vat": 2348,
+        "commission": 1800,
+        "paymentFee": 450,
+        "billedMonthly": false,
+        "earn": 15750
+      },
+      "weekStart": "2026-11-08",
+      "via": "settlement",
+      "paymentId": "NB-P-5403"
+    },
+    "note": null,
+    "trackingSentAt": null,
+    "activity": [
+      {
+        "at": "2026-11-09T11:00:00+03:00",
+        "type": "requested",
+        "by": null,
+        "channel": "plan"
+      },
+      {
+        "at": "2026-11-09T11:00:00+03:00",
+        "type": "assigned",
+        "by": "u-faisal-h",
+        "auto": false,
+        "practitionerId": "pr-rima"
+      },
+      {
+        "at": "2026-11-11T15:35:00+03:00",
+        "type": "left",
+        "by": "pr-rima"
+      },
+      {
+        "at": "2026-11-11T15:57:00+03:00",
+        "type": "arrived",
+        "by": "pr-rima",
+        "checkInBy": "location"
+      },
+      {
+        "at": "2026-11-11T16:51:00+03:00",
+        "type": "confirmed",
+        "by": "pr-rima"
+      },
+      {
+        "at": "2026-11-11T16:58:00+03:00",
+        "type": "done",
+        "by": "pr-rima"
+      }
+    ],
+    "createdAt": "2026-11-09T11:00:00+03:00",
+    "source": "plan",
+    "filled": true
+  },
+  {
+    "id": "NB-HV-4762",
+    "branchId": "aziziyah",
+    "patientId": "p-215015",
+    "serviceId": "svc-hhc-physio",
+    "districtId": "badr",
+    "date": "2026-11-10",
+    "time": "16:00",
+    "durationMin": 60,
+    "channel": "nabdi",
+    "payment": "online",
+    "paid": true,
+    "priceHalalas": 18000,
+    "planId": "CP-0097",
+    "sessionNo": 2,
+    "practitionerId": "pr-majed",
+    "status": "done",
+    "field": {
+      "leftAt": "2026-11-10T15:35:00+03:00",
+      "etaAt": "2026-11-10T16:00:00+03:00",
+      "etaMin": null,
+      "km": null,
+      "lateMin": 0,
+      "pin": {
+        "x": 72.7,
+        "y": 25
+      },
+      "at": "2026-11-10T17:00:00+03:00",
+      "arrivedAt": "2026-11-10T15:57:00+03:00",
+      "checkInBy": "location"
+    },
+    "suggest": null,
+    "substitution": null,
+    "code": "150016",
+    "confirmedAt": "2026-11-10T16:51:00+03:00",
+    "doneAt": "2026-11-10T16:58:00+03:00",
+    "cancelledAt": null,
+    "cancelReason": null,
+    "cancelledBy": null,
+    "refund": null,
+    "money": {
+      "status": "due",
+      "breakdown": {
+        "gross": 18000,
+        "net": 15652,
+        "vat": 2348,
+        "commission": 1800,
+        "paymentFee": 450,
+        "billedMonthly": false,
+        "earn": 15750
+      },
+      "weekStart": "2026-11-08",
+      "via": "settlement",
+      "paymentId": "NB-P-5402"
+    },
+    "note": null,
+    "trackingSentAt": null,
+    "activity": [
+      {
+        "at": "2026-11-05T11:00:00+03:00",
+        "type": "requested",
+        "by": null,
+        "channel": "plan"
+      },
+      {
+        "at": "2026-11-05T11:00:00+03:00",
+        "type": "assigned",
+        "by": "u-faisal-h",
+        "auto": false,
+        "practitionerId": "pr-majed"
+      },
+      {
+        "at": "2026-11-10T15:35:00+03:00",
+        "type": "left",
+        "by": "pr-majed"
+      },
+      {
+        "at": "2026-11-10T15:57:00+03:00",
+        "type": "arrived",
+        "by": "pr-majed",
+        "checkInBy": "location"
+      },
+      {
+        "at": "2026-11-10T16:51:00+03:00",
+        "type": "confirmed",
+        "by": "pr-majed"
+      },
+      {
+        "at": "2026-11-10T16:58:00+03:00",
+        "type": "done",
+        "by": "pr-majed"
+      }
+    ],
+    "createdAt": "2026-11-05T11:00:00+03:00",
+    "source": "plan",
+    "filled": true
+  },
+  {
+    "id": "NB-HV-4761",
+    "branchId": "aziziyah",
+    "patientId": "p-215015",
+    "serviceId": "svc-hhc-physio",
+    "districtId": "badr",
+    "date": "2026-11-07",
+    "time": "16:00",
+    "durationMin": 60,
+    "channel": "nabdi",
+    "payment": "online",
+    "paid": true,
+    "priceHalalas": 18000,
+    "planId": "CP-0097",
+    "sessionNo": 1,
+    "practitionerId": "pr-majed",
+    "status": "done",
+    "field": {
+      "leftAt": "2026-11-07T15:35:00+03:00",
+      "etaAt": "2026-11-07T16:00:00+03:00",
+      "etaMin": null,
+      "km": null,
+      "lateMin": 0,
+      "pin": {
+        "x": 72.7,
+        "y": 25
+      },
+      "at": "2026-11-07T17:00:00+03:00",
+      "arrivedAt": "2026-11-07T15:57:00+03:00",
+      "checkInBy": "location"
+    },
+    "suggest": null,
+    "substitution": null,
+    "code": "839904",
+    "confirmedAt": "2026-11-07T16:51:00+03:00",
+    "doneAt": "2026-11-07T16:58:00+03:00",
+    "cancelledAt": null,
+    "cancelReason": null,
+    "cancelledBy": null,
+    "refund": null,
+    "money": {
+      "status": "due",
+      "breakdown": {
+        "gross": 18000,
+        "net": 15652,
+        "vat": 2348,
+        "commission": 1800,
+        "paymentFee": 450,
+        "billedMonthly": false,
+        "earn": 15750
+      },
+      "weekStart": "2026-11-01",
+      "via": "settlement",
+      "paymentId": "NB-P-5401"
+    },
+    "note": null,
+    "trackingSentAt": null,
+    "activity": [
+      {
+        "at": "2026-11-05T11:00:00+03:00",
+        "type": "requested",
+        "by": null,
+        "channel": "plan"
+      },
+      {
+        "at": "2026-11-05T11:00:00+03:00",
+        "type": "assigned",
+        "by": "u-faisal-h",
+        "auto": false,
+        "practitionerId": "pr-majed"
+      },
+      {
+        "at": "2026-11-07T15:35:00+03:00",
+        "type": "left",
+        "by": "pr-majed"
+      },
+      {
+        "at": "2026-11-07T15:57:00+03:00",
+        "type": "arrived",
+        "by": "pr-majed",
+        "checkInBy": "location"
+      },
+      {
+        "at": "2026-11-07T16:51:00+03:00",
+        "type": "confirmed",
+        "by": "pr-majed"
+      },
+      {
+        "at": "2026-11-07T16:58:00+03:00",
+        "type": "done",
+        "by": "pr-majed"
+      }
+    ],
+    "createdAt": "2026-11-05T11:00:00+03:00",
     "source": "plan",
     "filled": true
   }

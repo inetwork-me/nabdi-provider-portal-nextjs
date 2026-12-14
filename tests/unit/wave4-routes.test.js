@@ -227,7 +227,170 @@ describe('export', () => {
     expect(lines).toHaveLength(17)
     expect(lines[0]).toContain('Date (Hijri)')
     expect(text).toContain('12 min late')
+    // N7: the Arabic file writes the Gregorian date Latin-only («13 Dec 2026»).
+    const ar = new TextDecoder().decode(new Uint8Array(await (await exportGET(new Request(`http://${HOST}/api/actions/home-care/export?locale=ar&range=today`))).arrayBuffer()))
+    expect(ar).toContain('13 Dec 2026')
+    expect(ar).not.toContain('ديسمبر')
     env.role = 'field'
     expect((await exportGET(new Request(`http://${HOST}/api/actions/home-care/export`))).status).toBe(403)
+  })
+})
+
+describe('Wave 4 review fixes', () => {
+  const outboxOf = async (kind, ref) => (await readCollection('outbox')).filter((r) => r.kind === kind && (!ref || r.ref === ref))
+  async function runToDone(id) {
+    expect((await call('field-event', { id, event: 'left' })).json.visit.status).toBe('on-the-way')
+    expect((await call('field-event', { id, event: 'arrived' })).json.visit.status).toBe('in-session')
+    const code = (await visit(id)).code
+    expect((await call('field-event', { id, event: 'confirm', code })).json.ok).toBe(true)
+    return call('field-event', { id, event: 'done' })
+  }
+
+  it('B1 repro: request → arrive → confirm → done → accept ⇒ visit stays done (Nawaf), money stays due, payment row kept', async () => {
+    const sub = await call('substitute-request', { id: 'NB-HV-4814', practitionerId: 'pr-turki', reason: 'load', channels: ['sms'] })
+    expect(sub.json.visit.substitution).toMatchObject({ status: 'pending', to: 'pr-turki' })
+    await call('field-event', { id: 'NB-HV-4814', event: 'left' })
+    const arr = await call('field-event', { id: 'NB-HV-4814', event: 'arrived' })
+    expect(arr.json.visit.substitution.status).toBe('withdrawn')
+    expect(await outboxOf('substitute-withdrawn', 'NB-HV-4814')).toHaveLength(1)
+    await call('field-event', { id: 'NB-HV-4814', event: 'confirm', code: (await visit('NB-HV-4814')).code })
+    expect((await call('field-event', { id: 'NB-HV-4814', event: 'done' })).json.visit.status).toBe('done')
+    const acc = await call('substitute-reply', { id: 'NB-HV-4814', answer: 'accept' })
+    expect(acc.json.error).toBe('notPending')
+    expect(await visit('NB-HV-4814')).toMatchObject({ status: 'done', practitionerId: 'pr-nawaf', money: { status: 'due', weekStart: '2026-12-13' } })
+  })
+  it('B1: a late yes after the visit started (or the substitute became unavailable) → expired, nothing on the visit changes', async () => {
+    await call('substitute-request', { id: 'NB-HV-4814', practitionerId: 'pr-turki', reason: 'load', channels: ['sms'] })
+    // A race the webhook can still see: the request is pending while the visit is already in session.
+    await updateCollection('visits', (rows) => rows.map((v) => (v.id === 'NB-HV-4814' ? { ...v, status: 'in-session' } : v)))
+    const r = await call('substitute-reply', { id: 'NB-HV-4814', answer: 'accept' })
+    expect(r.json).toMatchObject({ ok: true, outcome: 'expired', reason: 'visit-started', visit: { status: 'in-session', practitionerId: 'pr-nawaf', substitution: { status: 'expired' } } })
+    expect((await visit('NB-HV-4814')).money.status).toBe('held')
+    expect((await outboxOf('substitute-expired', 'NB-HV-4814'))[0]).toMatchObject({ reason: 'visit-started', channels: expect.arrayContaining(['sms']) })
+
+    await call('substitute-request', { id: 'NB-HV-4816', practitionerId: 'pr-rima', reason: 'emergency', channels: ['sms'] })
+    await call('pause-practitioner', { id: 'pr-rima' })
+    const u = await call('substitute-reply', { id: 'NB-HV-4816', answer: 'accept' })
+    expect(u.json).toMatchObject({ outcome: 'expired', reason: 'unavailable', visit: { status: 'assigned', practitionerId: 'pr-majed' } })
+  })
+
+  it('S1: pause cancels only not-started visits (refund, money released), one message; resume re-creates them', async () => {
+    const before = await plan('CP-0112')
+    const s6 = before.sessions.find((x) => x.no === 6)
+    await updateCollection('visits', (rows) => rows.map((v) => (v.id === s6.visitId ? { ...v, status: 'on-the-way' } : v)))
+    const p = await call('pause-plan', { id: 'CP-0112' })
+    expect(p.json.cancelledVisits).toHaveLength(6) // sessions 7–12
+    expect(p.json.refundHalalas).toBe(6 * 18000)
+    for (const id of p.json.cancelledVisits) expect(await visit(id)).toMatchObject({ status: 'cancelled', cancelReason: 'plan-paused', money: { status: 'refunded' }, refund: { amountHalalas: 18000 } })
+    expect(await visit(s6.visitId)).toMatchObject({ status: 'on-the-way' })
+    const paused = await plan('CP-0112')
+    expect(paused.sessions.find((x) => x.no === 6)).toMatchObject({ status: 'scheduled', visitId: s6.visitId })
+    expect(paused.sessions.filter((x) => x.status === 'on-hold').every((x) => x.visitId === null)).toBe(true)
+    expect(await outboxOf('plan-paused', 'CP-0112')).toHaveLength(1)
+    expect(await outboxOf('visit-cancelled')).toHaveLength(0)
+
+    const r = await call('resume-plan', { id: 'CP-0112' })
+    expect(r.json.createdVisits).toHaveLength(6)
+    expect(r.json.requestedHalalas).toBe(6 * 18000)
+    for (const sx of r.json.plan.sessions.filter((x) => x.status === 'scheduled')) {
+      const v = await visit(sx.visitId)
+      expect(v).toMatchObject({ planId: 'CP-0112', date: sx.date, time: sx.time, priceHalalas: 18000 })
+      expect(['assigned', 'awaiting-assignment', 'on-the-way']).toContain(v.status)
+    }
+  })
+
+  it('S2: arrived → session in-session (progress, current row, edit lock); done → done; not-home → missed', async () => {
+    const cp = await plan('CP-0108')
+    const [a, b] = cp.sessions.filter((x) => x.status === 'scheduled')
+    await call('field-event', { id: a.visitId, event: 'left' })
+    await call('field-event', { id: a.visitId, event: 'arrived' })
+    const mid = await plan('CP-0108')
+    expect(mid.sessions.find((x) => x.no === a.no).status).toBe('in-session')
+    const d = await HC.planDetail(await sessionAs('admin'), 'CP-0108')
+    expect(d.stats.progress.n).toBe(9)
+    expect(d.sessions.find((x) => x.no === a.no).current).toBe(true)
+    expect((await call('edit-plan', { id: 'CP-0108', sessionsTotal: 8, frequency: cp.frequency, practitionerId: cp.practitionerId, startDate: cp.startDate, priceHalalas: cp.priceHalalas })).json).toMatchObject({ error: 'doneLocked', min: 9 })
+    await call('field-event', { id: a.visitId, event: 'confirm', code: (await visit(a.visitId)).code })
+    await call('field-event', { id: a.visitId, event: 'done' })
+    expect((await plan('CP-0108')).sessions.find((x) => x.no === a.no).status).toBe('done')
+    await call('field-event', { id: b.visitId, event: 'left' })
+    await call('field-event', { id: b.visitId, event: 'not-home' })
+    expect((await plan('CP-0108')).sessions.find((x) => x.no === b.no).status).toBe('missed')
+  })
+
+  it('S3: an app-only patient is still told by SMS (assign, cancel, tracking link); never app-only', async () => {
+    const noura = 'p-215005'
+    await updateCollection('patients', (rows) => rows.map((p) => (p.id === noura ? { ...p, channels: { sms: false, whatsapp: false, email: false, app: true } } : p)))
+    await call('cancel-visit', { id: 'NB-HV-4821' })
+    expect((await outboxOf('visit-cancelled', 'NB-HV-4821'))[0].channels).toEqual(['sms', 'app'])
+    const d = await HC.visitDetail(await sessionAs('admin'), 'NB-HV-4821')
+    expect(d.patient.channels).toMatchObject({ sms: true, app: true })
+    for (const row of await readCollection('outbox')) {
+      if (row.to?.patientId) expect(row.channels.some((k) => k !== 'app')).toBe(true)
+    }
+  })
+
+  it('S4 + S10: Branch column label (Turki / Hind → naseem), no raw mobile in the sheet; edit keeps the stored mobile', async () => {
+    const list = await HC.practitionersFor(await sessionAs('admin'))
+    expect(Object.fromEntries(list.rows.map((r) => [r.id, r.branchLabelId]))).toMatchObject({ 'pr-turki': 'naseem', 'pr-hind': 'naseem', 'pr-mona': 'aziziyah' })
+    expect(list.rows.every((r) => r.branchId === 'aziziyah')).toBe(true)
+    const sheet = await HC.practitionerSheet(await sessionAs('admin'), 'pr-mona')
+    expect(sheet.form.mobile).toBeUndefined()
+    expect(sheet.practitioner.mobileLast4).toBe('6614')
+    expect(JSON.stringify(sheet)).not.toMatch(/238 6614|2386614/)
+    const mona = (await readCollection('practitioners')).find((p) => p.id === 'pr-mona')
+    const edit = { id: 'pr-mona', name: mona.name, sex: 'f', profession: 'nurse', scfhs: mona.scfhs, branchId: 'aziziyah', dailyLimit: 5, areas: mona.areas, serviceIds: mona.serviceIds }
+    expect((await call('edit-practitioner', edit)).json.ok).toBe(true)
+    expect((await readCollection('practitioners')).find((p) => p.id === 'pr-mona').mobile).toBe('+966 50 238 6614')
+    await call('edit-practitioner', { ...edit, mobile: '0551112233' })
+    expect((await readCollection('practitioners')).find((p) => p.id === 'pr-mona').mobile).toBe('+966 55 111 2233')
+  })
+
+  it('S5: «كل الفروع» drops branches where Home care is off (reads, Dashboard, badge)', async () => {
+    const extra = { ...(await visit('NB-HV-4823')), id: 'NB-HV-9001', branchId: 'naseem' }
+    await updateCollection('visits', (rows) => [...rows, extra])
+    await updateCollection('users', (us) => us.map((u) => (u.id === 'u-sarah' ? { ...u, prefs: { ...(u.prefs ?? {}), currentBranchId: 'all' } } : u)))
+    const s = await sessionAs('admin')
+    expect(s.allBranches).toBe(true)
+    const t = await HC.homeCareToday(s)
+    expect(t.kpis.awaiting).toBe(3)
+    expect(t.awaiting.map((v) => v.id)).not.toContain('NB-HV-9001')
+    expect((await HC.visitsPage(s, { range: 'all', q: '9001' })).total).toBe(0)
+    expect(s.counts['home-care']).toBe(3)
+  })
+
+  it('S6: done writes a Wave 2-shape payment row; a new plan makes one visit per session', async () => {
+    const r = await runToDone('NB-HV-4818')
+    const pay = (await readCollection('payments')).find((x) => x.visitId === 'NB-HV-4818')
+    expect(pay).toMatchObject({ id: r.json.visit.money.paymentId, source: 'home-care', amountHalalas: 30000, channel: 'nabdi', payment: 'online', status: 'paid', weekStart: '2026-12-13', via: 'settlement', prepaidByPlan: false, breakdown: { gross: 30000, commission: 3000, paymentFee: 750, earn: 26250 } })
+    expect((await visit('NB-HV-4818')).money).toMatchObject({ status: 'due', paymentId: pay.id })
+
+    const body = { patientId: 'p-215003', type: 'chronic-follow-up', sessionsTotal: 4, frequency: 'weekly', practitionerId: 'pr-mona', startDate: '2026-12-15', priceHalalas: 15000, goals: [] }
+    const np = await call('new-plan', body)
+    expect(np.json.createdVisits).toHaveLength(4)
+    for (const sx of np.json.plan.sessions) expect(await visit(sx.visitId)).toMatchObject({ planId: 'CP-0118', status: 'assigned', practitionerId: 'pr-mona', priceHalalas: 15000, paid: false, source: 'plan', money: { status: 'held' } })
+    // Edit: fewer sessions → the spare visit is cancelled; add-session → a new visit.
+    const e = await call('edit-plan', { id: 'CP-0118', ...body, sessionsTotal: 3 })
+    expect(e.json.visits.cancelled).toHaveLength(1)
+    const add = await call('add-session', { id: 'CP-0118', date: '2027-01-20', time: '10:00' })
+    expect(await visit(add.json.visitId)).toMatchObject({ planId: 'CP-0118', date: '2027-01-20', time: '10:00', paid: false })
+  })
+
+  it('S7: substitute candidates use live state (Turki busy on 4822 until 11:25)', async () => {
+    const chk = await call('substitute-request', { id: 'NB-HV-4821', check: true })
+    expect(chk.json.candidates.find((c) => c.practitionerId === 'pr-turki')).toMatchObject({ ok: false, reason: 'busy', busyWith: { visitId: 'NB-HV-4822', freeAt: '11:25' } })
+    expect((await call('substitute-request', { id: 'NB-HV-4821', practitionerId: 'pr-turki', reason: 'late', channels: ['sms'] })).json).toMatchObject({ error: 'unavailable', reason: 'busy' })
+  })
+
+  it('nits: N8 past time today refused; N10 no badge for field; N12 stale auto-assign preview refused', async () => {
+    expect((await call('add-session', { id: 'CP-0112', date: '2026-12-13', time: '09:00' })).json.error).toBe('pastDate')
+    expect((await call('add-session', { id: 'CP-0112', date: '2026-12-13', time: '18:00' })).json.ok).toBe(true)
+    expect((await sessionAs('field')).counts['home-care']).toBeUndefined()
+    expect((await sessionAs('admin')).counts['home-care']).toBe(3)
+    const stale = await call('auto-assign', { pairs: [{ id: 'NB-HV-4823', practitionerId: 'pr-turki' }] })
+    expect(stale.json).toMatchObject({ error: 'previewChanged', preview: { count: 3 } })
+    const pre = await call('auto-assign', { check: true })
+    const run = await call('auto-assign', { pairs: pre.json.assigned.map(({ id, practitionerId }) => ({ id, practitionerId })) })
+    expect(run.json.count).toBe(3)
   })
 })

@@ -51,7 +51,8 @@ export async function GET(request) {
     practitionerId: u.searchParams.get('practitioner') ?? 'all', page: 1, perPage: 100000,
   })
   const lines = rows.map((r) => [
-    formatHijri(r.date, locale), formatGregorian(r.date, locale), time12(r.time, locale), r.id,
+    // §6a / N7: the Gregorian date is Latin-only, also in the Arabic file («13 Dec 2026»).
+    formatHijri(r.date, locale), formatGregorian(r.date, 'en'), time12(r.time, locale), r.id,
     pick(r.patient?.name, locale), pick(r.district?.name, locale), SERVICE[locale][r.serviceKey] ?? pick(r.serviceName, locale),
     r.practitioner ? pick(r.practitioner.name, locale) : UNASSIGNED[locale], statusText(r, locale), (r.priceHalalas / 100).toFixed(2),
   ])

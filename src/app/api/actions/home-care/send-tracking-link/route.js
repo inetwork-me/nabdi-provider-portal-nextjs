@@ -12,8 +12,9 @@ export const POST = actionRoute('track-visit', async ({ body, s, now, branchIds,
   const v = await findVisit(body.id, { s, branchIds, access })
   check(['assigned', 'on-the-way'].includes(v.status), 'wrongStatus')
   const ctx = await readCtx()
-  const channels = pickChannels(body.channels ?? null, ctx.patients.find((p) => p.id === v.patientId))
+  const patient = ctx.patients.find((p) => p.id === v.patientId) ?? { id: v.patientId }
+  const channels = pickChannels(body.channels ?? null, patient)
   await patchRow('visits', v.id, (x) => ({ ...x, trackingSentAt: now, activity: [...(x.activity ?? []), act('tracking-sent', now, user.id, { channels })] }))
-  await notifyPatient('tracking-link', v.patientId, channels, { at: now, ref: v.id })
+  await notifyPatient('tracking-link', patient, { at: now, ref: v.id, channels })
   return { sent: channels, at: now }
 }, { module: 'home-care', need: 'write' })

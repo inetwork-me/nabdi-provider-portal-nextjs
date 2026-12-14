@@ -5,7 +5,7 @@ import path from 'node:path'
 import {
   autoAssignPlan, candidatesFor, eligibility, initialsOf, kmBetween, lateNotesFor, maskMobile, moneyDue, moneyHeld, newestFirst,
   normalizeMobile, pageOf, planAttendance, planProgress, planTotal, rangeDates, rebuildSessions, sessionDates, suggestFor,
-  timelineSteps, visitBreakdown, visitDisplayStatus, nextPlanNo, nextVisitNo, lockedSessions,
+  timelineSteps, visitBreakdown, visitDisplayStatus, nextPlanNo, nextVisitNo, lockedSessions, liveBusy, visitPayment,
 } from '@/lib/domain/homecare'
 
 const seed = (name) => JSON.parse(readFileSync(path.join(process.cwd(), 'data', 'seed', `${name}.json`), 'utf8'))
@@ -118,12 +118,56 @@ describe('lists, ids and formatting', () => {
     expect([...rows].sort(newestFirst).map((r) => r.id)).toEqual(['B', 'A', 'C'])
   })
   it('ids, initials (first + last letter), masked mobiles', () => {
-    expect(nextVisitNo(visits)).toBe('NB-HV-4826')
+    // S6: plan sessions became visits (history NB-HV-4761…4789, upcoming NB-HV-4826…4859).
+    expect(nextVisitNo(visits)).toBe('NB-HV-4860')
     expect(nextPlanNo(plans)).toBe('CP-0118')
     expect(initialsOf('تركي الدوسري')).toBe('تد')
     expect(initialsOf('Turki Al-Dosari')).toBe('TD')
     expect(normalizeMobile('0502386614')).toBe('+966 50 238 6614')
     expect(normalizeMobile('12345')).toBeNull()
     expect(maskMobile('+966 50 238 6614')).toBe('+966 5• ••• 6614')
+  })
+})
+
+describe('Wave 4 review (S3, S6, S7)', () => {
+  it('S6 seed: every live plan session has its visit; every done visit has one home-care payment row (Wave 2 shape)', () => {
+    const payments = seed('payments')
+    expect(visits).toHaveLength(99)
+    for (const p of plans) {
+      for (const s of p.sessions) {
+        if (s.status === 'on-hold') expect(s.visitId).toBeNull()
+        else expect(V(s.visitId)).toMatchObject({ planId: p.id, sessionNo: s.no, date: s.date, priceHalalas: s.priceHalalas })
+      }
+    }
+    const done = visits.filter((v) => v.status === 'done')
+    const hc = payments.filter((x) => x.source === 'home-care')
+    expect(hc).toHaveLength(done.length)
+    expect(payments[0].id).toBe('NB-P-5531')
+    for (const v of done) {
+      const row = hc.find((x) => x.visitId === v.id)
+      expect(row).toMatchObject({ id: v.money.paymentId, amountHalalas: v.priceHalalas, channel: v.channel, status: 'paid', weekStart: v.money.weekStart, caseId: null })
+      expect(row.breakdown).toMatchObject({ gross: v.priceHalalas, commission: expect.any(Number), paymentFee: expect.any(Number), vat: expect.any(Number), earn: expect.any(Number) })
+      expect(row.prepaidByPlan).toBe(Boolean(v.planId))
+    }
+  })
+  it('S6 visitPayment: online prepaid → paid (mada), pay at home → cash collected by the practitioner, unpaid → pending', () => {
+    const v = { ...V('NB-HV-4819'), status: 'done' }
+    expect(visitPayment(v, { id: 'NB-P-9', now: '2026-12-13T10:40:00+03:00' })).toMatchObject({ status: 'paid', method: 'mada', payment: 'online', source: 'home-care', weekStart: '2026-12-13', via: 'settlement', prepaidByPlan: false })
+    expect(visitPayment({ ...v, payment: 'clinic', paid: false }, { id: 'x', now: v.doneAt })).toMatchObject({ status: 'paid', method: 'cash', receivedBy: 'pr-mona', via: 'monthly-invoice' })
+    expect(visitPayment({ ...v, paid: false }, { id: 'x', now: v.doneAt })).toMatchObject({ status: 'pending', method: null, paidAt: null })
+  })
+  it('S7 live state: Turki (on the way to 4822, wound 45 min) is busy now for 4821 until 11:25; fine for 14:30', () => {
+    const turki = practitioners.find((p) => p.id === 'pr-turki')
+    const now = '2026-12-13T10:40:00+03:00'
+    expect(liveBusy(turki, visits, V('NB-HV-4821'), now)).toEqual({ visitId: 'NB-HV-4822', freeAt: '11:25' })
+    expect(eligibility(turki, V('NB-HV-4821'), { ...ctx, now })).toMatchObject({ ok: false, reason: 'busy', busyWith: { visitId: 'NB-HV-4822' } })
+    expect(liveBusy(turki, visits, V('NB-HV-4814'), now)).toBeNull()
+    expect(liveBusy(turki, visits, V('NB-HV-4821'), null)).toBeNull()
+  })
+  it('S3 seed: every patient has a verified mobile (SMS channel + masked phone)', () => {
+    for (const p of seed('patients')) {
+      expect(p.channels.sms).toBe(true)
+      expect(p.phoneMasked).toMatch(/\d{4}$/)
+    }
   })
 })

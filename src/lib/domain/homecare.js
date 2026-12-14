@@ -192,9 +192,42 @@ export function freeFrom(prac, visits, visit) {
   return fromMin(Math.max(...before.map((v) => visitEndMin(v))) + TRAVEL_MIN)
 }
 
+/** A visit the practitioner is on right now (live, S7): on the way, in session, or assigned and running late. */
+export const isLiveVisit = (v) => v.status === 'on-the-way' || v.status === 'in-session' || (v.status === 'assigned' && lateMinOf(v) > 0)
 /**
- * One practitioner against one visit → { practitionerId, ok, reason (INELIGIBLE key | null), km, inArea, load, freeFrom }.
- * ctx: { visits, districts (array or map by id), excludeVisitId? }.
+ * Expected end (minute of the day) of a live visit at `nowMin`: in session → arrival + duration (never before now);
+ * on the way → max(now, ETA) + duration; assigned and late → max(now, time + lateMin) + duration.
+ */
+export function liveEndMin(v, nowMin) {
+  const dur = v.durationMin ?? 60
+  if (v.status === 'in-session') return Math.max(nowMin, (v.field?.arrivedAt ? toMin(hhmmOf(v.field.arrivedAt)) : toMin(v.time)) + dur)
+  if (v.status === 'on-the-way') {
+    const eta = v.field?.etaAt ? toMin(hhmmOf(v.field.etaAt)) : nowMin + (v.field?.etaMin ?? 0)
+    return Math.max(nowMin, eta) + dur
+  }
+  return Math.max(nowMin, toMin(v.time) + lateMinOf(v)) + dur
+}
+/**
+ * Live busy check (S7): on `now`'s date, a practitioner whose live visit (isLiveVisit) ends after the moment this visit
+ * needs them (max(now, visit time)) is busy now, whatever the drawn slots say. → { visitId, freeAt (HH:MM) } | null.
+ * Other dates (or no `now`) → null.
+ */
+export function liveBusy(prac, visits, visit, now) {
+  if (!now || visit.date !== String(now).slice(0, 10)) return null
+  const nowMin = toMin(hhmmOf(now))
+  const needed = Math.max(nowMin, toMin(visit.time))
+  const live = visits
+    .filter((v) => v.id !== visit.id && v.practitionerId === prac.id && v.date === visit.date && isLiveVisit(v))
+    .map((v) => ({ visitId: v.id, end: liveEndMin(v, nowMin) }))
+    .filter((x) => x.end > needed)
+    .sort((a, b) => b.end - a.end)[0]
+  return live ? { visitId: live.visitId, freeAt: fromMin(live.end) } : null
+}
+
+/**
+ * One practitioner against one visit → { practitionerId, ok, reason (INELIGIBLE key | null), km, inArea, load, freeFrom,
+ * busyWith? { visitId, freeAt } }. ctx: { visits, districts (array or map by id), now? }. With `now` (server reads and
+ * actions) a practitioner on a live visit that runs past the needed time is `busy` (S7, liveBusy).
  */
 export function eligibility(prac, visit, ctx) {
   const visits = ctx.visits ?? []
@@ -211,7 +244,9 @@ export function eligibility(prac, visit, ctx) {
   else if (!(prac.serviceIds ?? []).includes(visit.serviceId)) reason = 'service'
   else if (load.count >= (prac.dailyLimit || 1)) reason = 'limit'
   else if (pracVisitsOn(others, prac.id, visit.date).some((v) => v.status !== 'done' && v.status !== 'not-home' && visitsOverlap(v, visit))) reason = 'busy'
-  return { ...base, ok: !reason, reason }
+  const busyWith = ctx.now ? liveBusy(prac, others, visit, ctx.now) : null
+  if (!reason && busyWith) reason = 'busy'
+  return { ...base, ok: !reason, reason, ...(busyWith ? { busyWith } : {}) }
 }
 
 /** Rank: eligible first → in-area first → nearest → lighter load → id (deterministic). */
@@ -230,10 +265,10 @@ export function rankCandidates(rows) {
  * Every practitioner for `visit`, ranked (Assign / Substitute lists). excludeId: the current practitioner (Substitute).
  * A seeded `suggest` row (drawn km / free-from) wins for that practitioner, so the dialog and the suggestion agree.
  */
-export function candidatesFor(visit, { practitioners, visits, districts, excludeId = null }) {
+export function candidatesFor(visit, { practitioners, visits, districts, excludeId = null, now = null }) {
   return rankCandidates(
     practitioners.filter((p) => p.id !== excludeId).map((p) => {
-      const e = eligibility(p, visit, { visits, districts })
+      const e = eligibility(p, visit, { visits, districts, now })
       const seeded = visit.suggest?.find((x) => x.practitionerId === p.id)
       return seeded ? { ...e, km: seeded.km ?? e.km, freeFrom: seeded.freeFrom ?? e.freeFrom } : e
     }),
@@ -255,12 +290,12 @@ export function suggestFor(visit, ctx) {
  * Auto-assign preview (map §7.2): greedy over the awaiting visits by time; each pick updates the loads before the next.
  * → { assigned[{ id, practitionerId, km }], unplaced[{ id, reason }], lateNotes[{ practitionerId, lateMin, visitId }] }
  */
-export function autoAssignPlan(awaiting, { practitioners, visits, districts }) {
+export function autoAssignPlan(awaiting, { practitioners, visits, districts, now = null }) {
   const work = visits.map((v) => ({ ...v }))
   const assigned = []
   const unplaced = []
   for (const visit of [...awaiting].sort((a, b) => toMin(a.time) - toMin(b.time) || a.id.localeCompare(b.id))) {
-    const ranked = candidatesFor(visit, { practitioners, visits: work, districts })
+    const ranked = candidatesFor(visit, { practitioners, visits: work, districts, now })
     const best = ranked.find((c) => c.ok)
     if (!best) {
       unplaced.push({ id: visit.id, reason: ranked[0]?.reason ?? 'none' })
@@ -341,6 +376,27 @@ export const moneyHeld = (v) => ({ status: 'held', breakdown: visitBreakdown(v),
 export const moneyDue = (v, confirmedAt) => ({ status: 'due', breakdown: visitBreakdown(v), weekStart: weekStart(confirmedAt), via: moneyVia(v) })
 /** Cancelled / not home: refunded when prepaid online, nothing otherwise. */
 export const moneyClosed = (v) => ({ status: v.paid && v.payment !== 'clinic' ? 'refunded' : 'none', breakdown: visitBreakdown(v), weekStart: null, via: moneyVia(v) })
+/**
+ * The `payments` row of a done visit (S6 / lead Q2: one money shape for Wave 5 Finance). Same collection and fields as
+ * Wave 2 (id NB-P-####, branchId, caseId null, patientId, amountHalalas, channel, payment online|clinic, method, code null,
+ * status, receivedBy, paidAt, invoiceId, breakdown{ gross, net, vat, commission, paymentFee, billedMonthly, earn }) plus
+ * the home-care refs: source 'home-care', visitId, planId, sessionNo, weekStart (settlement week of the code
+ * confirmation, Sun–Sat), via (settlement | monthly-invoice) and prepaidByPlan (the plan's prepayment, split per session).
+ * status: 'paid' when prepaid online or collected at home (cash, receivedBy = the practitioner); 'pending' for an unpaid
+ * online amount (an extra session billed by payment-request) — Wave 5 settles 'paid' rows only.
+ */
+export function visitPayment(v, { id, now, plan = null }) {
+  const clinic = v.payment === 'clinic'
+  const paid = clinic || Boolean(v.paid)
+  return {
+    id, branchId: v.branchId, caseId: null, patientId: v.patientId, amountHalalas: v.priceHalalas, channel: v.channel ?? 'nabdi',
+    payment: clinic ? 'clinic' : 'online', method: clinic ? 'cash' : paid ? 'mada' : null, code: null, status: paid ? 'paid' : 'pending',
+    receivedBy: clinic ? v.practitionerId : null, paidAt: paid ? (clinic ? (v.doneAt ?? now) : (v.createdAt ?? now)) : null,
+    invoiceId: null, breakdown: visitBreakdown(v), createdAt: now,
+    source: 'home-care', visitId: v.id, planId: v.planId ?? null, sessionNo: v.sessionNo ?? null,
+    weekStart: weekStart(v.confirmedAt ?? now), via: moneyVia(v), prepaidByPlan: Boolean(v.planId && v.paid && plan?.payment?.paid),
+  }
+}
 /** Full automatic refund of a prepaid visit (reason 'provider-caused' | 'patient-not-home' | 'patient-cancelled'), else null. */
 export const refundFor = (v, reason, now) => (v.paid && v.payment !== 'clinic' ? { auto: true, reason, amountHalalas: v.priceHalalas, status: 'done', at: now } : null)
 

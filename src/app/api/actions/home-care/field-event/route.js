@@ -17,6 +17,6 @@ export const POST = actionRoute('track-visit', async ({ body, s, now, branchIds,
   const v = await findVisit(body.id, { s, branchIds, access })
   check(v.practitionerId, 'wrongStatus')
   const ctx = await readCtx()
-  const visit = await fieldEvent(v, body, { now, by: v.practitionerId, userId: user.id, districts: ctx.districts, practitioners: ctx.practitioners })
+  const visit = await fieldEvent(v, body, { now, by: v.practitionerId, userId: user.id, districts: ctx.districts, practitioners: ctx.practitioners, patients: ctx.patients })
   return { visit: clientVisit(visit) }
 }, { module: 'home-care', need: 'write' })

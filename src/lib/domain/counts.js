@@ -5,11 +5,13 @@
  * so this stays testable.
  *
  *   bookings       new Nabdi requests awaiting a reply (status 'awaiting-reply') in the branch
- *   home-care      today's visits awaiting assignment in the branch (`today` = the session's demo date; Wave 4)
+ *   home-care      today's visits awaiting assignment in the branch (`today` = the session's demo date; Wave 4). Only for
+ *                  roles that dispatch (`homeCare.show`, N10); with «كل الفروع» only branches where Home care is on
+ *                  (`homeCare.branchIds`, S5).
  *   reviews        reviews awaiting a reply
  *   notifications  unread notifications
  */
-export async function shellCounts({ readCollection, hiddenModules = [], branchId, today = null, fallback = {} }) {
+export async function shellCounts({ readCollection, hiddenModules = [], branchId, today = null, fallback = {}, homeCare = { show: true, branchIds: null } }) {
   const hidden = new Set(hiddenModules)
   const safe = async (name) => {
     try {
@@ -23,7 +25,9 @@ export async function shellCounts({ readCollection, hiddenModules = [], branchId
   const [requests, visits, reviews, notes] = await Promise.all([safe('requests'), safe('visits'), safe('reviews'), safe('notifications')])
   const counts = {
     bookings: requests ? requests.filter((r) => r.status === 'awaiting-reply' && inBranch(r)).length : fallback.bookings,
-    'home-care': visits ? visits.filter((v) => v.status === 'awaiting-assignment' && inBranch(v) && (!today || v.date === today)).length : fallback['home-care'],
+    'home-care': !homeCare.show ? 0 : visits
+      ? visits.filter((v) => v.status === 'awaiting-assignment' && inBranch(v) && (!homeCare.branchIds || homeCare.branchIds.includes(v.branchId)) && (!today || v.date === today)).length
+      : fallback['home-care'],
     reviews: reviews ? reviews.filter((r) => r.status === 'awaiting-reply').length : fallback.reviews,
     notifications: notes ? notes.filter((n) => !n.read).length : fallback.notifications,
   }

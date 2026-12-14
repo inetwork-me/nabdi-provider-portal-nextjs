@@ -388,6 +388,60 @@ hist.forEach((h, i) => {
   if (h.session) h.session.visitId = id
 })
 
+// S6 (lead Q2): every plan session is a visit, so each one runs visit → done → payment → settlement. Sessions without a
+// visit yet: done ones older than the settlement week get history visits NB-HV-47xx (chronological, ending at 4789);
+// scheduled ones (all after today) get assigned visits NB-HV-4826+ with the plan's practitioner. On-hold sessions
+// (paused CP-0117) have none: pause cancels them, resume re-creates them. Today's dispatch counts don't change.
+const olderDone = []
+const upcoming = []
+for (const p of plans) {
+  for (const s of p.sessions) {
+    if (s.visitId) continue
+    if (s.status === 'done') olderDone.push({ p, s })
+    else if (s.status === 'scheduled') upcoming.push({ p, s })
+  }
+}
+const chrono = (a, b) => (a.s.date + a.s.time).localeCompare(b.s.date + b.s.time) || a.p.id.localeCompare(b.p.id)
+olderDone.sort(chrono)
+upcoming.sort(chrono)
+const keyOfPatient = (patientId) => Object.keys(PB).find((k) => PB[k].id === patientId)
+olderDone.forEach(({ p, s }, i) => {
+  const id = `NB-HV-${4790 - olderDone.length + i}`
+  const svcKey = PLAN_SERVICE[p.type]
+  const f = finished(s.date, s.time, s.practitionerId, svcKey)
+  s.confirmedAt = f.confirmedAt
+  V({ id, date: s.date, time: s.time, patient: keyOfPatient(p.patientId), svc: svcKey, pr: s.practitionerId, price: s.priceHalalas, planId: p.id, sessionNo: s.no,
+    source: 'plan', createdAt: p.createdAt, assignedAt: p.createdAt, ...f, filled: true })
+  s.visitId = id
+})
+upcoming.forEach(({ p, s }, i) => {
+  const id = `NB-HV-${4826 + i}`
+  V({ id, date: s.date, time: s.time, patient: keyOfPatient(p.patientId), svc: PLAN_SERVICE[p.type], pr: s.practitionerId, price: s.priceHalalas, planId: p.id, sessionNo: s.no,
+    source: 'plan', status: 'assigned', createdAt: p.createdAt, assignedAt: p.createdAt, filled: true })
+  s.visitId = id
+})
+
+// S6: one `payments` row per done visit, same collection and shape as Wave 2 (mirror of visitPayment in
+// src/lib/domain/homecare.js). NB-P-5401… by confirmation time (below Wave 2's NB-P-5531, so its numbering is untouched).
+const payments = read('payments').filter((r) => r.source !== 'home-care')
+const doneVisits = visits.filter((v) => v.status === 'done').sort((a, b) => a.confirmedAt.localeCompare(b.confirmedAt) || a.id.localeCompare(b.id))
+if (doneVisits.length > 130) throw new Error('home-care payment ids would reach NB-P-5531')
+doneVisits.forEach((v, i) => {
+  const id = `NB-P-${5401 + i}`
+  const clinic = v.payment === 'clinic'
+  const paid = clinic || v.paid
+  payments.push({
+    id, branchId: v.branchId, caseId: null, patientId: v.patientId, amountHalalas: v.priceHalalas, channel: v.channel,
+    payment: clinic ? 'clinic' : 'online', method: clinic ? 'cash' : paid ? 'mada' : null, code: null, status: paid ? 'paid' : 'pending',
+    receivedBy: clinic ? v.practitionerId : null, paidAt: paid ? (clinic ? v.doneAt : v.createdAt) : null, invoiceId: null,
+    breakdown: v.money.breakdown, createdAt: v.doneAt,
+    source: 'home-care', visitId: v.id, planId: v.planId, sessionNo: v.sessionNo, weekStart: v.money.weekStart, via: v.money.via,
+    prepaidByPlan: Boolean(v.planId && v.paid),
+  })
+  v.money.paymentId = id
+})
+out('payments', payments)
+
 // Newest first (D8): date + time descending, then id.
 visits.sort((a, b) => (b.date + b.time).localeCompare(a.date + a.time) || b.id.localeCompare(a.id))
 out('visits', visits)
@@ -405,4 +459,5 @@ const today = visits.filter((v) => v.date === TODAY)
 const by = (s) => today.filter((v) => v.status === s).length
 console.log(`homecare seed written: ${practitioners.length} practitioners · ${visits.length} visits (today ${today.length}: ` +
   `${by('done')} done, ${by('in-session')} in session, ${by('on-the-way')} on the way, ${by('assigned')} assigned, ${by('awaiting-assignment')} awaiting) · ` +
-  `${plans.length} plans · ${districts.length} districts · ${patients.filter((p) => p.homeCare).length} home-care patients`)
+  `${plans.length} plans · ${districts.length} districts · ${patients.filter((p) => p.homeCare).length} home-care patients · ` +
+  `${doneVisits.length} home-care payments`)

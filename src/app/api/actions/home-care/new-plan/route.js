@@ -1,6 +1,6 @@
 import { actionRoute } from '@/lib/server/actions'
 import { check, insertRow } from '@/lib/server/booking-actions'
-import { goalsOf, homeCareBranchIds, notifyPatient, planFields, planLog, profileChannels, readCtx } from '@/lib/server/homecare-actions'
+import { goalsOf, homeCareBranchIds, notifyPatient, planFields, planLog, readCtx, syncPlanVisits } from '@/lib/server/homecare-actions'
 import { nextPlanNo, planTotal, rebuildSessions } from '@/lib/domain/homecare'
 
 const isTitle = (v) => v == null || (typeof v === 'string' && v.trim().length <= 120) || (v && typeof v === 'object' && ['ar', 'en'].every((k) => typeof v[k] === 'string' && v[k].length <= 120))
@@ -10,8 +10,10 @@ const isTitle = (v) => v == null || (typeof v === 'string' && v.trim().length <=
  *        goals[] (strings or {ar,en}), time? ('09:30' default, 30-min steps), title? } (flow care-plans) — Sheet «احفظ الخطة».
  * Sessions are generated from the start date and frequency (sessionDates). The practitioner must deliver the plan's
  * service (409 unavailable { reason }). The plan waits for the patient's payment on Nabdi (payment.paid false,
- * requestedHalalas = total); each session's amount is released after its code. Outbox plan-created on the patient's
- * profile channels. Errors: 404 notFound (patient / practitioner) · 422 pastDate · 400 invalidBody. → { plan }
+ * requestedHalalas = total); each session's amount is released after its code. Every session becomes a visit (S6,
+ * syncPlanVisits: the plan practitioner when free, else awaiting assignment; priced at the plan's per-session price), so
+ * it runs visit → done → payment row → settlement. Outbox plan-created (patientChannels, never app-only).
+ * Errors: 404 notFound (patient / practitioner) · 422 pastDate · 400 invalidBody. → { plan, createdVisits: [ids] }
  */
 export const POST = actionRoute('care-plans', async ({ body, s, now, branchIds, user }) => {
   const ctx = await readCtx()
@@ -32,6 +34,7 @@ export const POST = actionRoute('care-plans', async ({ body, s, now, branchIds, 
   }
   row.payment.requestedHalalas = planTotal(row)
   await insertRow('carePlans', row)
-  await notifyPatient('plan-created', patient.id, profileChannels(patient), { at: now, ref: row.id, sessions: sessions.length, totalHalalas: row.payment.requestedHalalas })
-  return { plan: row }
+  const sync = await syncPlanVisits(row.id, { now, by: user.id })
+  await notifyPatient('plan-created', patient, { at: now, ref: row.id, sessions: sessions.length, totalHalalas: row.payment.requestedHalalas })
+  return { plan: sync.plan, createdVisits: sync.created }
 }, { module: 'home-care' })

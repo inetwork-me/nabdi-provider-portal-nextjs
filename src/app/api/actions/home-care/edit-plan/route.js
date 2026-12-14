@@ -1,7 +1,7 @@
 import { actionRoute } from '@/lib/server/actions'
 import { check, patchRow } from '@/lib/server/booking-actions'
 import { ActionError } from '@/lib/server/http'
-import { findPlan, goalsOf, homeCareBranchIds, notifyPatient, planFields, planLog, profileChannels, readCtx } from '@/lib/server/homecare-actions'
+import { findPlan, goalsOf, homeCareBranchIds, notifyPatient, planFields, planLog, readCtx, syncPlanVisits } from '@/lib/server/homecare-actions'
 import { lockedSessions, planTotal, rebuildSessions } from '@/lib/domain/homecare'
 
 /**
@@ -11,7 +11,9 @@ import { lockedSessions, planTotal, rebuildSessions } from '@/lib/domain/homecar
  * A new start date must be ≥ today (422 pastDate; the unchanged original start is fine). Upcoming sessions follow the
  * edit (same rhythm and start → dates kept). A paused plan keeps its upcoming sessions on hold. Done plans: 409
  * wrongStatus. Total up → outbox payment-request for the difference (extra sessions at the plan's per-session price);
- * total down → the difference is refunded when paid. Outbox plan-updated. → { plan, deltaHalalas }
+ * total down → the difference is refunded when paid. The session visits follow (S6, syncPlanVisits): open visits are
+ * re-dated / re-priced / re-assigned, new sessions get visits, dropped ones are cancelled ('plan-edited'). Outbox
+ * plan-updated (one message). → { plan, deltaHalalas, visits: { created, updated, cancelled } }
  */
 export const POST = actionRoute('care-plans', async ({ body, s, now, branchIds, user }) => {
   const p = await findPlan(body.id, { s, branchIds })
@@ -32,9 +34,10 @@ export const POST = actionRoute('care-plans', async ({ body, s, now, branchIds, 
   const payment = { ...(p.payment ?? {}) }
   if (deltaHalalas > 0) payment.requestedHalalas = (payment.requestedHalalas ?? 0) + deltaHalalas
   if (deltaHalalas < 0 && payment.paid) payment.refundedHalalas = (payment.refundedHalalas ?? 0) - deltaHalalas
-  const plan = await patchRow('carePlans', p.id, (x) => ({ ...next, payment, log: [...(x.log ?? []), planLog('edited', now, user.id, { deltaHalalas })] }))
-  const channels = profileChannels(ctx.patients.find((x) => x.id === p.patientId))
-  await notifyPatient('plan-updated', p.patientId, channels, { at: now, ref: p.id })
-  if (deltaHalalas > 0) await notifyPatient('payment-request', p.patientId, channels, { at: now, ref: p.id, amountHalalas: deltaHalalas })
-  return { plan, deltaHalalas }
+  await patchRow('carePlans', p.id, (x) => ({ ...next, payment, log: [...(x.log ?? []), planLog('edited', now, user.id, { deltaHalalas })] }))
+  const sync = await syncPlanVisits(p.id, { now, by: user.id, cancelReason: 'plan-edited' })
+  const patient = ctx.patients.find((x) => x.id === p.patientId) ?? { id: p.patientId }
+  await notifyPatient('plan-updated', patient, { at: now, ref: p.id })
+  if (deltaHalalas > 0) await notifyPatient('payment-request', patient, { at: now, ref: p.id, amountHalalas: deltaHalalas })
+  return { plan: sync.plan, deltaHalalas, visits: { created: sync.created, updated: sync.updated, cancelled: sync.cancelled.map((c) => c.id) } }
 }, { module: 'home-care' })

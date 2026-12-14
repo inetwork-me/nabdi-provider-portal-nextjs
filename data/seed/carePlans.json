@@ -84,12 +84,12 @@
         "time": "09:30",
         "practitionerId": "pr-majed",
         "status": "done",
-        "confirmedAt": "2026-11-28T10:15:00+03:00",
+        "confirmedAt": "2026-11-28T10:21:00+03:00",
         "caption": {
           "ar": "ثني الركبة 70°",
           "en": "Knee flexion 70°"
         },
-        "visitId": null,
+        "visitId": "NB-HV-4777",
         "priceHalalas": 18000
       },
       {
@@ -98,12 +98,12 @@
         "time": "09:30",
         "practitionerId": "pr-majed",
         "status": "done",
-        "confirmedAt": "2026-12-01T10:15:00+03:00",
+        "confirmedAt": "2026-12-01T10:21:00+03:00",
         "caption": {
           "ar": "ثني 78° · ألم 6 من 10",
           "en": "Flexion 78° · pain 6/10"
         },
-        "visitId": null,
+        "visitId": "NB-HV-4781",
         "priceHalalas": 18000
       },
       {
@@ -112,12 +112,12 @@
         "time": "09:30",
         "practitionerId": "pr-majed",
         "status": "done",
-        "confirmedAt": "2026-12-05T10:15:00+03:00",
+        "confirmedAt": "2026-12-05T10:21:00+03:00",
         "caption": {
           "ar": "ثني 85° · بدأ تمارين التوازن",
           "en": "Flexion 85° · balance work started"
         },
-        "visitId": null,
+        "visitId": "NB-HV-4788",
         "priceHalalas": 18000
       },
       {
@@ -153,7 +153,7 @@
         "status": "scheduled",
         "confirmedAt": null,
         "caption": null,
-        "visitId": null,
+        "visitId": "NB-HV-4828",
         "priceHalalas": 18000
       },
       {
@@ -164,7 +164,7 @@
         "status": "scheduled",
         "confirmedAt": null,
         "caption": null,
-        "visitId": null,
+        "visitId": "NB-HV-4835",
         "priceHalalas": 18000
       },
       {
@@ -175,7 +175,7 @@
         "status": "scheduled",
         "confirmedAt": null,
         "caption": null,
-        "visitId": null,
+        "visitId": "NB-HV-4838",
         "priceHalalas": 18000
       },
       {
@@ -186,7 +186,7 @@
         "status": "scheduled",
         "confirmedAt": null,
         "caption": null,
-        "visitId": null,
+        "visitId": "NB-HV-4844",
         "priceHalalas": 18000
       },
       {
@@ -197,7 +197,7 @@
         "status": "scheduled",
         "confirmedAt": null,
         "caption": null,
-        "visitId": null,
+        "visitId": "NB-HV-4847",
         "priceHalalas": 18000
       },
       {
@@ -208,7 +208,7 @@
         "status": "scheduled",
         "confirmedAt": null,
         "caption": null,
-        "visitId": null,
+        "visitId": "NB-HV-4854",
         "priceHalalas": 18000
       },
       {
@@ -219,7 +219,7 @@
         "status": "scheduled",
         "confirmedAt": null,
         "caption": null,
-        "visitId": null,
+        "visitId": "NB-HV-4857",
         "priceHalalas": 18000
       }
     ],
@@ -292,9 +292,9 @@
         "time": "08:00",
         "practitionerId": "pr-mona",
         "status": "done",
-        "confirmedAt": "2026-11-28T08:45:00+03:00",
+        "confirmedAt": "2026-11-28T08:38:00+03:00",
         "caption": null,
-        "visitId": null,
+        "visitId": "NB-HV-4776",
         "priceHalalas": 15000
       },
       {
@@ -303,9 +303,9 @@
         "time": "08:00",
         "practitionerId": "pr-mona",
         "status": "done",
-        "confirmedAt": "2026-11-30T08:45:00+03:00",
+        "confirmedAt": "2026-11-30T08:38:00+03:00",
         "caption": null,
-        "visitId": null,
+        "visitId": "NB-HV-4779",
         "priceHalalas": 15000
       },
       {
@@ -314,9 +314,9 @@
         "time": "08:00",
         "practitionerId": "pr-mona",
         "status": "done",
-        "confirmedAt": "2026-12-02T08:45:00+03:00",
+        "confirmedAt": "2026-12-02T08:38:00+03:00",
         "caption": null,
-        "visitId": null,
+        "visitId": "NB-HV-4783",
         "priceHalalas": 15000
       },
       {
@@ -325,9 +325,9 @@
         "time": "08:00",
         "practitionerId": "pr-mona",
         "status": "done",
-        "confirmedAt": "2026-12-04T08:45:00+03:00",
+        "confirmedAt": "2026-12-04T08:38:00+03:00",
         "caption": null,
-        "visitId": null,
+        "visitId": "NB-HV-4786",
         "priceHalalas": 15000
       },
       {
@@ -382,7 +382,7 @@
         "status": "scheduled",
         "confirmedAt": null,
         "caption": null,
-        "visitId": null,
+        "visitId": "NB-HV-4826",
         "priceHalalas": 15000
       },
       {
@@ -393,7 +393,7 @@
         "status": "scheduled",
         "confirmedAt": null,
         "caption": null,
-        "visitId": null,
+        "visitId": "NB-HV-4829",
         "priceHalalas": 15000
       },
       {
@@ -404,7 +404,7 @@
         "status": "scheduled",
         "confirmedAt": null,
         "caption": null,
-        "visitId": null,
+        "visitId": "NB-HV-4832",
         "priceHalalas": 15000
       },
       {
@@ -415,7 +415,7 @@
         "status": "scheduled",
         "confirmedAt": null,
         "caption": null,
-        "visitId": null,
+        "visitId": "NB-HV-4834",
         "priceHalalas": 15000
       },
       {
@@ -426,7 +426,7 @@
         "status": "scheduled",
         "confirmedAt": null,
         "caption": null,
-        "visitId": null,
+        "visitId": "NB-HV-4837",
         "priceHalalas": 15000
       },
       {
@@ -437,7 +437,7 @@
         "status": "scheduled",
         "confirmedAt": null,
         "caption": null,
-        "visitId": null,
+        "visitId": "NB-HV-4840",
         "priceHalalas": 15000
       },
       {
@@ -448,7 +448,7 @@
         "status": "scheduled",
         "confirmedAt": null,
         "caption": null,
-        "visitId": null,
+        "visitId": "NB-HV-4843",
         "priceHalalas": 15000
       },
       {
@@ -459,7 +459,7 @@
         "status": "scheduled",
         "confirmedAt": null,
         "caption": null,
-        "visitId": null,
+        "visitId": "NB-HV-4845",
         "priceHalalas": 15000
       },
       {
@@ -470,7 +470,7 @@
         "status": "scheduled",
         "confirmedAt": null,
         "caption": null,
-        "visitId": null,
+        "visitId": "NB-HV-4848",
         "priceHalalas": 15000
       },
       {
@@ -481,7 +481,7 @@
         "status": "scheduled",
         "confirmedAt": null,
         "caption": null,
-        "visitId": null,
+        "visitId": "NB-HV-4851",
         "priceHalalas": 15000
       },
       {
@@ -492,7 +492,7 @@
         "status": "scheduled",
         "confirmedAt": null,
         "caption": null,
-        "visitId": null,
+        "visitId": "NB-HV-4853",
         "priceHalalas": 15000
       },
       {
@@ -503,7 +503,7 @@
         "status": "scheduled",
         "confirmedAt": null,
         "caption": null,
-        "visitId": null,
+        "visitId": "NB-HV-4856",
         "priceHalalas": 15000
       }
     ],
@@ -581,9 +581,9 @@
         "time": "16:00",
         "practitionerId": "pr-rima",
         "status": "done",
-        "confirmedAt": "2026-11-11T16:45:00+03:00",
+        "confirmedAt": "2026-11-11T16:51:00+03:00",
         "caption": null,
-        "visitId": null,
+        "visitId": "NB-HV-4763",
         "priceHalalas": 18000
       },
       {
@@ -592,9 +592,9 @@
         "time": "16:00",
         "practitionerId": "pr-rima",
         "status": "done",
-        "confirmedAt": "2026-11-13T16:45:00+03:00",
+        "confirmedAt": "2026-11-13T16:51:00+03:00",
         "caption": null,
-        "visitId": null,
+        "visitId": "NB-HV-4764",
         "priceHalalas": 18000
       },
       {
@@ -603,9 +603,9 @@
         "time": "16:00",
         "practitionerId": "pr-rima",
         "status": "done",
-        "confirmedAt": "2026-11-16T16:45:00+03:00",
+        "confirmedAt": "2026-11-16T16:51:00+03:00",
         "caption": null,
-        "visitId": null,
+        "visitId": "NB-HV-4766",
         "priceHalalas": 18000
       },
       {
@@ -614,9 +614,9 @@
         "time": "16:00",
         "practitionerId": "pr-rima",
         "status": "done",
-        "confirmedAt": "2026-11-18T16:45:00+03:00",
+        "confirmedAt": "2026-11-18T16:51:00+03:00",
         "caption": null,
-        "visitId": null,
+        "visitId": "NB-HV-4768",
         "priceHalalas": 18000
       },
       {
@@ -625,9 +625,9 @@
         "time": "16:00",
         "practitionerId": "pr-rima",
         "status": "done",
-        "confirmedAt": "2026-11-20T16:45:00+03:00",
+        "confirmedAt": "2026-11-20T16:51:00+03:00",
         "caption": null,
-        "visitId": null,
+        "visitId": "NB-HV-4769",
         "priceHalalas": 18000
       },
       {
@@ -636,9 +636,9 @@
         "time": "16:00",
         "practitionerId": "pr-rima",
         "status": "done",
-        "confirmedAt": "2026-11-23T16:45:00+03:00",
+        "confirmedAt": "2026-11-23T16:51:00+03:00",
         "caption": null,
-        "visitId": null,
+        "visitId": "NB-HV-4771",
         "priceHalalas": 18000
       },
       {
@@ -647,9 +647,9 @@
         "time": "16:00",
         "practitionerId": "pr-rima",
         "status": "done",
-        "confirmedAt": "2026-11-25T16:45:00+03:00",
+        "confirmedAt": "2026-11-25T16:51:00+03:00",
         "caption": null,
-        "visitId": null,
+        "visitId": "NB-HV-4773",
         "priceHalalas": 18000
       },
       {
@@ -658,9 +658,9 @@
         "time": "16:00",
         "practitionerId": "pr-rima",
         "status": "done",
-        "confirmedAt": "2026-11-27T16:45:00+03:00",
+        "confirmedAt": "2026-11-27T16:51:00+03:00",
         "caption": null,
-        "visitId": null,
+        "visitId": "NB-HV-4775",
         "priceHalalas": 18000
       },
       {
@@ -669,9 +669,9 @@
         "time": "16:00",
         "practitionerId": "pr-rima",
         "status": "done",
-        "confirmedAt": "2026-11-30T16:45:00+03:00",
+        "confirmedAt": "2026-11-30T16:51:00+03:00",
         "caption": null,
-        "visitId": null,
+        "visitId": "NB-HV-4780",
         "priceHalalas": 18000
       },
       {
@@ -680,9 +680,9 @@
         "time": "16:00",
         "practitionerId": "pr-rima",
         "status": "done",
-        "confirmedAt": "2026-12-02T16:45:00+03:00",
+        "confirmedAt": "2026-12-02T16:51:00+03:00",
         "caption": null,
-        "visitId": null,
+        "visitId": "NB-HV-4784",
         "priceHalalas": 18000
       },
       {
@@ -691,9 +691,9 @@
         "time": "16:00",
         "practitionerId": "pr-rima",
         "status": "done",
-        "confirmedAt": "2026-12-04T16:45:00+03:00",
+        "confirmedAt": "2026-12-04T16:51:00+03:00",
         "caption": null,
-        "visitId": null,
+        "visitId": "NB-HV-4787",
         "priceHalalas": 18000
       },
       {
@@ -737,7 +737,7 @@
         "status": "scheduled",
         "confirmedAt": null,
         "caption": null,
-        "visitId": null,
+        "visitId": "NB-HV-4827",
         "priceHalalas": 18000
       },
       {
@@ -748,7 +748,7 @@
         "status": "scheduled",
         "confirmedAt": null,
         "caption": null,
-        "visitId": null,
+        "visitId": "NB-HV-4830",
         "priceHalalas": 18000
       },
       {
@@ -759,7 +759,7 @@
         "status": "scheduled",
         "confirmedAt": null,
         "caption": null,
-        "visitId": null,
+        "visitId": "NB-HV-4833",
         "priceHalalas": 18000
       },
       {
@@ -770,7 +770,7 @@
         "status": "scheduled",
         "confirmedAt": null,
         "caption": null,
-        "visitId": null,
+        "visitId": "NB-HV-4836",
         "priceHalalas": 18000
       },
       {
@@ -781,7 +781,7 @@
         "status": "scheduled",
         "confirmedAt": null,
         "caption": null,
-        "visitId": null,
+        "visitId": "NB-HV-4839",
         "priceHalalas": 18000
       },
       {
@@ -792,7 +792,7 @@
         "status": "scheduled",
         "confirmedAt": null,
         "caption": null,
-        "visitId": null,
+        "visitId": "NB-HV-4842",
         "priceHalalas": 18000
       },
       {
@@ -803,7 +803,7 @@
         "status": "scheduled",
         "confirmedAt": null,
         "caption": null,
-        "visitId": null,
+        "visitId": "NB-HV-4846",
         "priceHalalas": 18000
       },
       {
@@ -814,7 +814,7 @@
         "status": "scheduled",
         "confirmedAt": null,
         "caption": null,
-        "visitId": null,
+        "visitId": "NB-HV-4849",
         "priceHalalas": 18000
       },
       {
@@ -825,7 +825,7 @@
         "status": "scheduled",
         "confirmedAt": null,
         "caption": null,
-        "visitId": null,
+        "visitId": "NB-HV-4852",
         "priceHalalas": 18000
       },
       {
@@ -836,7 +836,7 @@
         "status": "scheduled",
         "confirmedAt": null,
         "caption": null,
-        "visitId": null,
+        "visitId": "NB-HV-4855",
         "priceHalalas": 18000
       }
     ],
@@ -901,9 +901,9 @@
         "time": "10:00",
         "practitionerId": "pr-turki",
         "status": "done",
-        "confirmedAt": "2026-11-26T10:45:00+03:00",
+        "confirmedAt": "2026-11-26T10:51:00+03:00",
         "caption": null,
-        "visitId": null,
+        "visitId": "NB-HV-4774",
         "priceHalalas": 20000
       },
       {
@@ -912,9 +912,9 @@
         "time": "10:00",
         "practitionerId": "pr-turki",
         "status": "done",
-        "confirmedAt": "2026-12-03T10:45:00+03:00",
+        "confirmedAt": "2026-12-03T10:51:00+03:00",
         "caption": null,
-        "visitId": null,
+        "visitId": "NB-HV-4785",
         "priceHalalas": 20000
       },
       {
@@ -936,7 +936,7 @@
         "status": "scheduled",
         "confirmedAt": null,
         "caption": null,
-        "visitId": null,
+        "visitId": "NB-HV-4831",
         "priceHalalas": 20000
       },
       {
@@ -947,7 +947,7 @@
         "status": "scheduled",
         "confirmedAt": null,
         "caption": null,
-        "visitId": null,
+        "visitId": "NB-HV-4841",
         "priceHalalas": 20000
       },
       {
@@ -958,7 +958,7 @@
         "status": "scheduled",
         "confirmedAt": null,
         "caption": null,
-        "visitId": null,
+        "visitId": "NB-HV-4850",
         "priceHalalas": 20000
       },
       {
@@ -969,7 +969,7 @@
         "status": "scheduled",
         "confirmedAt": null,
         "caption": null,
-        "visitId": null,
+        "visitId": "NB-HV-4858",
         "priceHalalas": 20000
       },
       {
@@ -980,7 +980,7 @@
         "status": "scheduled",
         "confirmedAt": null,
         "caption": null,
-        "visitId": null,
+        "visitId": "NB-HV-4859",
         "priceHalalas": 20000
       }
     ],
@@ -1181,9 +1181,9 @@
         "time": "16:00",
         "practitionerId": "pr-majed",
         "status": "done",
-        "confirmedAt": "2026-11-07T16:45:00+03:00",
+        "confirmedAt": "2026-11-07T16:51:00+03:00",
         "caption": null,
-        "visitId": null,
+        "visitId": "NB-HV-4761",
         "priceHalalas": 18000
       },
       {
@@ -1192,9 +1192,9 @@
         "time": "16:00",
         "practitionerId": "pr-majed",
         "status": "done",
-        "confirmedAt": "2026-11-10T16:45:00+03:00",
+        "confirmedAt": "2026-11-10T16:51:00+03:00",
         "caption": null,
-        "visitId": null,
+        "visitId": "NB-HV-4762",
         "priceHalalas": 18000
       },
       {
@@ -1203,9 +1203,9 @@
         "time": "16:00",
         "practitionerId": "pr-majed",
         "status": "done",
-        "confirmedAt": "2026-11-14T16:45:00+03:00",
+        "confirmedAt": "2026-11-14T16:51:00+03:00",
         "caption": null,
-        "visitId": null,
+        "visitId": "NB-HV-4765",
         "priceHalalas": 18000
       },
       {
@@ -1214,9 +1214,9 @@
         "time": "16:00",
         "practitionerId": "pr-majed",
         "status": "done",
-        "confirmedAt": "2026-11-17T16:45:00+03:00",
+        "confirmedAt": "2026-11-17T16:51:00+03:00",
         "caption": null,
-        "visitId": null,
+        "visitId": "NB-HV-4767",
         "priceHalalas": 18000
       },
       {
@@ -1225,9 +1225,9 @@
         "time": "16:00",
         "practitionerId": "pr-majed",
         "status": "done",
-        "confirmedAt": "2026-11-21T16:45:00+03:00",
+        "confirmedAt": "2026-11-21T16:51:00+03:00",
         "caption": null,
-        "visitId": null,
+        "visitId": "NB-HV-4770",
         "priceHalalas": 18000
       },
       {
@@ -1236,9 +1236,9 @@
         "time": "16:00",
         "practitionerId": "pr-majed",
         "status": "done",
-        "confirmedAt": "2026-11-24T16:45:00+03:00",
+        "confirmedAt": "2026-11-24T16:51:00+03:00",
         "caption": null,
-        "visitId": null,
+        "visitId": "NB-HV-4772",
         "priceHalalas": 18000
       },
       {
@@ -1247,9 +1247,9 @@
         "time": "16:00",
         "practitionerId": "pr-majed",
         "status": "done",
-        "confirmedAt": "2026-11-28T16:45:00+03:00",
+        "confirmedAt": "2026-11-28T16:51:00+03:00",
         "caption": null,
-        "visitId": null,
+        "visitId": "NB-HV-4778",
         "priceHalalas": 18000
       },
       {
@@ -1258,9 +1258,9 @@
         "time": "16:00",
         "practitionerId": "pr-majed",
         "status": "done",
-        "confirmedAt": "2026-12-01T16:45:00+03:00",
+        "confirmedAt": "2026-12-01T16:51:00+03:00",
         "caption": null,
-        "visitId": null,
+        "visitId": "NB-HV-4782",
         "priceHalalas": 18000
       },
       {
@@ -1269,9 +1269,9 @@
         "time": "16:00",
         "practitionerId": "pr-majed",
         "status": "done",
-        "confirmedAt": "2026-12-05T16:45:00+03:00",
+        "confirmedAt": "2026-12-05T16:51:00+03:00",
         "caption": null,
-        "visitId": null,
+        "visitId": "NB-HV-4789",
         "priceHalalas": 18000
       },
       {
