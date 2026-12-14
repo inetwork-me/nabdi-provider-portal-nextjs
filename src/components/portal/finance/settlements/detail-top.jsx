@@ -10,6 +10,7 @@ import * as React from 'react'
 import { useLocale, useTranslations } from 'next-intl'
 import { Icon } from '@/components/icons'
 import { primaryRightmost } from '@/lib/reading-order'
+import { formatHijri } from '@/lib/dates'
 import { Button } from '@/components/ui/button'
 import { SimpleTooltip } from '@/components/ui/tooltip'
 import { ResponsiveMenu } from '@/components/nabdi/responsive-dialog'
@@ -41,6 +42,12 @@ export function SettlementDetailTop({ crumbLabel }) {
   const ctx = useSettlementDetail()
   const top = useRouteTop({ crumbLabel: crumbLabel ?? ctx?.crumbLabel })
   if (!top) return null
+  // Loading fallback (no provider yet): the week id → «تسوية 26 جمادى الآخرة» as the page will show it.
+  const id = top.params?.id
+  const crumbs =
+    crumbLabel ?? ctx?.crumbLabel
+      ? top.crumbs
+      : top.crumbs.map((c, i, all) => (i === all.length - 1 && /^\d{4}-\d{2}-\d{2}$/.test(id ?? '') ? { label: t('crumbs.settlement', { date: formatHijri(id, locale, { year: false }) }) } : c))
   const week = ctx?.week
   const open = week?.status === 'collecting'
   const issue = {
@@ -81,7 +88,7 @@ export function SettlementDetailTop({ crumbLabel }) {
   )
   return (
     <>
-      <PageCrumbs items={top.crumbs} />
+      <PageCrumbs items={crumbs} />
       <div data-slot="tabs-row" className="flex min-w-0 items-center justify-end gap-4">
         <PageActions actions={{ secondary: issue, primary: pdf }} collapse={false} className="max-lg:hidden" />
         <div className="flex items-center gap-2 lg:hidden">{primaryRightmost([menu, round], locale)}</div>

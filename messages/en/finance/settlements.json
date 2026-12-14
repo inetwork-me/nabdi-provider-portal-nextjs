@@ -240,6 +240,7 @@
     "week": "Week of {range}",
     "issuedAt": "Issued",
     "vat": "VAT number",
+    "vatAmount": "VAT",
     "cr": "CR",
     "bank": "Bank account",
     "transfer": "Transfer",
