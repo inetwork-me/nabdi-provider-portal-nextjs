@@ -1,1 +1,31 @@
-{}
+{
+  "title": "Bookings",
+  "tabs": {
+    "requests": "New requests",
+    "calendar": "Calendar",
+    "list": "List",
+    "checkIns": "Today's check-ins"
+  },
+  "actions": {
+    "newBooking": "New booking",
+    "export": "Export",
+    "checkIn": "Check in",
+    "reschedule": "Reschedule",
+    "sendPlan": "Send plan to patient",
+    "saveDraft": "Save draft"
+  },
+  "crumbs": {
+    "new": "New booking",
+    "case": "Case {id}",
+    "pay": "Pay at clinic"
+  },
+  "empty": {
+    "title": "No new requests",
+    "body": "Bookings from Nabdi land here. You have 15 minutes to accept.",
+    "action": "Open calendar"
+  },
+  "error": {
+    "title": "We couldn't load bookings",
+    "body": "There's a connection problem. Check your internet and try again."
+  }
+}

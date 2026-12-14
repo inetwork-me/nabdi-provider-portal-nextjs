@@ -1,1 +1,27 @@
-{}
+{
+  "title": "Schedule & availability",
+  "tabs": {
+    "workingDays": "Working days",
+    "staff": "Staff schedules",
+    "rules": "Booking rules",
+    "leave": "Leave & holidays"
+  },
+  "actions": {
+    "saveChanges": "Save changes",
+    "addShift": "Add shift",
+    "copyLastWeek": "Copy last week",
+    "saveRules": "Save rules",
+    "addLeave": "Add leave",
+    "addHoliday": "Add holiday",
+    "editShifts": "Edit shifts"
+  },
+  "empty": {
+    "title": "No shifts this week",
+    "body": "Bookings only open once staff have shifts. Copy last week or add a shift.",
+    "action": "Copy last week"
+  },
+  "error": {
+    "title": "We couldn't load working hours",
+    "body": "A connection problem. Try again; if it keeps happening, contact support."
+  }
+}

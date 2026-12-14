@@ -9,6 +9,8 @@
 //   Below 1024 (768 frame 17:6451): only the primary, as a round Icon Button (aria-label + tooltip = its label).
 // GreetingRow (Dashboard only, 64:26474 / EN 61:6721): ~52 high; greeting (Title) + date line (Caption muted) at the
 //   start, page actions at the end (same rules).
+// Role-only actions (brief §6g): `disabledReason` keeps the action visible but disabled, with the reason as a tooltip
+//   (a focusable wrapper carries the tooltip, since a disabled button gets no pointer or focus events).
 import * as React from 'react'
 import { useLocale } from 'next-intl'
 import { cn } from '@/lib/utils'
@@ -19,15 +21,35 @@ import { Button } from '@/components/ui/button'
 import { SimpleTooltip } from '@/components/ui/tooltip'
 import { Tabs, TabsList, TabsTrigger } from '@/components/ui/tabs'
 
-/** One action: { label, icon, onClick, href, disabled, loading }. */
+/** Disabled with a reason: the tooltip sits on a focusable wrapper (disabled buttons get no events). */
+function Blocked({ reason, label, children }) {
+  return (
+    <SimpleTooltip label={reason}>
+      <span tabIndex={0} role="button" aria-disabled="true" aria-label={label} data-disabled-reason={reason} className="inline-flex rounded-md outline-none focus-visible:ring-2 focus-visible:ring-ring">
+        {children}
+      </span>
+    </SimpleTooltip>
+  )
+}
+
+/** One action: { label, icon, compactIcon, onClick, href, disabled, disabledReason, loading }. */
 function ActionButton({ action, variant }) {
-  const { label, icon, onClick, href, disabled, loading } = action
+  const { label, icon, onClick, href, disabled, disabledReason, loading } = action
   const content = (
     <>
       {icon && <Icon name={icon} size={16} />}
       {label}
     </>
   )
+  if (disabledReason) {
+    return (
+      <Blocked reason={disabledReason} label={label}>
+        <Button variant={variant} disabled tabIndex={-1}>
+          {content}
+        </Button>
+      </Blocked>
+    )
+  }
   if (href) {
     return (
       <Button variant={variant} asChild>
@@ -44,7 +66,18 @@ function ActionButton({ action, variant }) {
 
 /** Round primary Icon Button for < 1024 (FIGMA 768: `add` 36 round). */
 function CompactPrimary({ action }) {
-  const { label, icon = 'add', onClick, href, disabled } = action
+  const { label, onClick, href, disabled, disabledReason } = action
+  // compactIcon: the round button's icon when the full button has none (e.g. «احفظ التغييرات»).
+  const icon = action.compactIcon ?? action.icon ?? 'add'
+  if (disabledReason) {
+    return (
+      <Blocked reason={disabledReason} label={label}>
+        <Button size="icon" shape="round" aria-label={label} disabled tabIndex={-1}>
+          <Icon name={icon} size={16} />
+        </Button>
+      </Blocked>
+    )
+  }
   const btn = href ? (
     <Button size="icon" shape="round" aria-label={label} asChild>
       <Link href={href}>
@@ -62,8 +95,9 @@ function CompactPrimary({ action }) {
 /**
  * actions = { export, secondary, primary } (any can be missing). Export defaults to the `export` icon.
  * Full row ≥ 1024; below it only the primary (round) — or, without a primary, the other buttons as they are.
+ * collapse={false} keeps the full row at every width (in-content section heads).
  */
-export function PageActions({ actions, className }) {
+export function PageActions({ actions, collapse = true, className }) {
   const locale = useLocale()
   if (!actions) return null
   const { export: exp, secondary, primary } = actions
@@ -75,8 +109,8 @@ export function PageActions({ actions, className }) {
   ].filter(Boolean)
   return (
     <div data-slot="page-actions" className={cn('flex shrink-0 items-center gap-2', className)}>
-      <div className={cn('flex items-center gap-2', primary && 'max-lg:hidden')}>{primaryRightmost(full, locale)}</div>
-      {primary && (
+      <div className={cn('flex items-center gap-2', primary && collapse && 'max-lg:hidden')}>{primaryRightmost(full, locale)}</div>
+      {primary && collapse && (
         <div className="lg:hidden">
           <CompactPrimary action={primary} />
         </div>

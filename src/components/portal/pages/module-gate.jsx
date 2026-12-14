@@ -1,0 +1,30 @@
+import { Suspense } from 'react'
+import { connection } from 'next/server'
+import { redirect } from '@/i18n/navigation'
+import { getSession } from '@/lib/server/session'
+import { PageContextProvider } from './page-context'
+
+/**
+ * Module visibility (brief §6g, WAVE1_MAP §5): a module in session.hiddenModules (switched off for the branch, or no
+ * flow for the role) can't be reached — a direct URL goes to the Dashboard. Figma draws no "module off" state.
+ * cacheComponents: the session (cookies + store) is read inside <Suspense>; `fallback` = the module's loading state.
+ * Also hands the role / hidden modules / counts to the page's client parts.
+ */
+export function ModuleGate({ module, params, fallback = null, children }) {
+  return (
+    <Suspense fallback={fallback}>
+      <Gate module={module} params={params}>
+        {children}
+      </Gate>
+    </Suspense>
+  )
+}
+
+async function Gate({ module, params, children }) {
+  await connection()
+  const [{ locale }, s] = await Promise.all([params, getSession()])
+  if (s.hiddenModules.includes(module)) redirect({ href: '/', locale })
+  return (
+    <PageContextProvider value={{ role: s.role, hiddenModules: s.hiddenModules, counts: s.counts }}>{children}</PageContextProvider>
+  )
+}

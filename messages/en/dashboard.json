@@ -1,1 +1,11 @@
-{}
+{
+  "greeting": "Good morning, {name}",
+  "actions": {
+    "checkIn": "Check in a patient",
+    "newBooking": "New booking"
+  },
+  "error": {
+    "title": "We couldn't load today's summary",
+    "body": "Bookings and requests still come in as usual; only the summary failed to load. Try again, and if it keeps happening, contact support."
+  }
+}

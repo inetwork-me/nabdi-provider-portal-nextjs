@@ -1,1 +1,24 @@
-{}
+{
+  "title": "Services & prices",
+  "tabs": {
+    "mine": "My services",
+    "pending": "Pending review",
+    "log": "Change log"
+  },
+  "actions": {
+    "addService": "Add service",
+    "exportList": "Export list",
+    "exportLog": "Export log",
+    "editService": "Edit service",
+    "hideService": "Hide service"
+  },
+  "empty": {
+    "title": "No services yet",
+    "body": "Add your services with prices and durations. Nabdi reviews them within 2 working days, then patients can book.",
+    "action": "Add your first service"
+  },
+  "error": {
+    "title": "We couldn't load your services",
+    "body": "A connection problem. Try again; if it keeps happening, contact support."
+  }
+}

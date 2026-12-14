@@ -1,0 +1,134 @@
+'use client'
+
+// Compact page top for the current route (brief §5b, WAVE1_MAP §2): declares the header crumbs (<PageCrumbs>) and
+// renders the tabs row (tabs at the start, page actions at the end) or the actions-only row. Driven by routes.js, so
+// the page, its loading.jsx and its error.jsx all show the same top.
+// Role-only actions stay visible, disabled, with the tooltip «ما عندك صلاحية لهالإجراء.» (brief §6g).
+// A link into a hidden module is disabled the same way (hiding never breaks a flow; WAVE1_MAP §5).
+import * as React from 'react'
+import { useTranslations } from 'next-intl'
+import { useSearchParams } from 'next/navigation'
+import { usePathname } from '@/i18n/navigation'
+import { access } from '@/lib/domain/roles'
+import { notify } from '@/components/nabdi/notify'
+import { PageCrumbs } from '@/components/portal/app-shell/page-crumbs'
+import { TabsRow } from '@/components/portal/page-top'
+import { usePageContext } from './page-context'
+import { MODULES, matchRoute, fillPath, moduleOfHref } from './routes'
+
+/** Role check for one action spec. role undefined (no session yet) = not gated. */
+export function allowed(role, spec) {
+  if (role === undefined || !spec?.flow) return true
+  const a = access(role, spec.flow)
+  return spec.need === 'any' ? a !== 'none' : a === 'full'
+}
+
+/** spec → page-top action ({ label, icon, href | onClick, disabledReason }). */
+export function useResolveAction(ns) {
+  const t = useTranslations()
+  const { role, hiddenModules = [] } = usePageContext()
+  return React.useCallback(
+    (spec, params = {}) => {
+      if (!spec) return undefined
+      const href = spec.href ? fillPath(spec.href, params) : undefined
+      const intoHidden = href && hiddenModules.includes(moduleOfHref(href))
+      const ok = allowed(role, spec) && !intoHidden
+      return {
+        label: t(`${ns}.${spec.label}`),
+        icon: spec.icon,
+        compactIcon: spec.compactIcon,
+        href: ok ? href : undefined,
+        // Wave 1: the dialogs / flows behind these buttons arrive with their module wave.
+        onClick: href ? undefined : () => notify.info(t('common.comingSoon')),
+        disabledReason: ok ? undefined : t('common.errors.forbidden'),
+      }
+    },
+    [t, ns, role, hiddenModules],
+  )
+}
+
+/** Everything the current route's top needs. crumbLabel replaces a { param } crumb (record name). */
+export function useRouteTop({ crumbLabel } = {}) {
+  const pathname = usePathname()
+  const t = useTranslations()
+  const resolve = useResolveAction(useMatchNs(pathname))
+  const m = matchRoute(pathname)
+  if (!m) return null
+  const { route, params } = m
+  const mod = MODULES[route.module]
+  const ns = mod.ns
+
+  const trail = [{ label: t('common.home'), href: '/' }, { label: t(`${ns}.title`), href: mod.href }]
+  for (const c of route.crumbs ?? []) {
+    if (c.param) trail.push({ label: crumbLabel ?? params[c.param] })
+    else {
+      const values = Object.fromEntries((c.values ?? []).map((k) => [k, params[k]]))
+      trail.push({ label: t(`${ns}.${c.label}`, values), href: c.href && fillPath(c.href, params) })
+    }
+  }
+  const crumbs = trail.map((c, i) => (i === trail.length - 1 ? { label: c.label } : c))
+
+  const actions = route.actions && {
+    export: route.actions.export && { icon: 'export', ...resolve(route.actions.export, params) },
+    secondary: resolve(route.actions.secondary, params),
+    primary: resolve(route.actions.primary, params),
+  }
+  return { route, params, module: mod, ns, crumbs, actions, tabLabel: t(`${ns}.title`) }
+}
+
+function useMatchNs(pathname) {
+  const m = matchRoute(pathname)
+  return m ? MODULES[m.route.module].ns : 'common'
+}
+
+function useTabs(mod) {
+  const t = useTranslations(mod.ns)
+  const { counts = {} } = usePageContext()
+  return (mod.tabs ?? []).map((tab) => ({
+    value: tab.value,
+    label: t(tab.label),
+    href: tab.href,
+    count: tab.count && counts[tab.count] > 0 ? counts[tab.count] : undefined,
+  }))
+}
+
+/** `?tab=` tabs (Reviews, Notifications): reads the query, so it sits in its own Suspense boundary. */
+function QueryTabsRow({ mod, fallbackValue, ...rest }) {
+  const search = useSearchParams()
+  const tabs = useTabs(mod)
+  const value = search.get('tab')
+  const current = tabs.some((x) => x.value === value) ? value : fallbackValue
+  return <TabsRow tabs={tabs} value={current} {...rest} />
+}
+
+function RouteTabsRow({ mod, value, ...rest }) {
+  const tabs = useTabs(mod)
+  return <TabsRow tabs={tabs} value={value} {...rest} />
+}
+
+/**
+ * The page top. primaryOnly: the state frames of Schedule (Staff) and Services show only the primary.
+ */
+export function RouteTop({ crumbLabel, primaryOnly = false }) {
+  const top = useRouteTop({ crumbLabel })
+  if (!top) return null
+  const { route, module: mod, crumbs, tabLabel } = top
+  let { actions } = top
+  if (primaryOnly && actions) actions = { primary: actions.primary }
+  return (
+    <>
+      <PageCrumbs items={crumbs} />
+      {route.tab && mod.tabs ? (
+        mod.query ? (
+          <React.Suspense fallback={<RouteTabsRow mod={mod} value={route.tab} label={tabLabel} actions={actions} />}>
+            <QueryTabsRow mod={mod} fallbackValue={route.tab} label={tabLabel} actions={actions} />
+          </React.Suspense>
+        ) : (
+          <RouteTabsRow mod={mod} value={route.tab} label={tabLabel} actions={actions} />
+        )
+      ) : (
+        <TabsRow actions={actions} />
+      )}
+    </>
+  )
+}

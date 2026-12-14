@@ -1,1 +1,67 @@
-{}
+{
+  "title": "Settings",
+  "sectionLabel": "Section",
+  "sections": {
+    "facility": "Facility info",
+    "branches": "Branches",
+    "clinics": "Clinics & specialties",
+    "users": "Users & permissions",
+    "contract": "Contract & commission",
+    "bank": "Bank & collection",
+    "notifications": "Notifications",
+    "channels": "Booking channels"
+  },
+  "crumbs": {
+    "permissions": "Permissions"
+  },
+  "heads": {
+    "facility": {
+      "title": "Facility info",
+      "description": "What you enter here shows to patients on your Nabdi profile"
+    },
+    "branches": {
+      "title": "Branches",
+      "description": "3 branches · each with its own hours, clinics and modules"
+    },
+    "clinics": {
+      "title": "Clinics & specialties",
+      "description": "27 clinics in 3 branches · names from the Nabdi specialty list"
+    },
+    "users": {
+      "title": "Users & permissions",
+      "description": "Your team on the portal, each with just what their role needs"
+    },
+    "permissions": {
+      "title": "Permissions by role",
+      "description": "What each role can do. The admin has full access, which can't be changed."
+    },
+    "contract": {
+      "title": "Contract & commission",
+      "description": "Your terms with Nabdi. Any change goes through your account manager."
+    },
+    "bank": {
+      "title": "Bank & collection",
+      "description": "Where your settlements go, and how patients pay"
+    },
+    "notifications": {
+      "title": "Notifications"
+    },
+    "channels": {
+      "title": "Booking channels",
+      "description": "Where patients book with you, per branch"
+    }
+  },
+  "actions": {
+    "addBranch": "Add a branch",
+    "addClinic": "Add a clinic",
+    "inviteUser": "Invite a user",
+    "permissions": "Permissions",
+    "save": "Save",
+    "resetDefault": "Reset to default",
+    "downloadContract": "Download contract"
+  },
+  "error": {
+    "title": "We couldn't load your facility details",
+    "body": "A connection problem; your details are safe. Try again, and if it keeps happening, contact support."
+  }
+}

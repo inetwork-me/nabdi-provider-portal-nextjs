@@ -1,1 +1,17 @@
-{}
+{
+  "title": "Reviews",
+  "tabs": {
+    "all": "All",
+    "awaiting": "Awaiting reply",
+    "reported": "Reported"
+  },
+  "empty": {
+    "title": "No reviews yet",
+    "body": "After every visit through Nabdi, we ask the patient to rate it. As soon as a review comes in, it shows here and you can reply.",
+    "action": "View your Nabdi profile"
+  },
+  "error": {
+    "title": "We couldn't load your reviews",
+    "body": "A connection problem; reviews and replies are safe. Try again, and if it keeps happening, contact support."
+  }
+}

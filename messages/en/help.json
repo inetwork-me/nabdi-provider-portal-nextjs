@@ -1,1 +1,10 @@
-{}
+{
+  "title": "Help",
+  "actions": {
+    "contactSupport": "Contact support"
+  },
+  "error": {
+    "title": "We couldn't load help",
+    "body": "A connection problem. Try again; if it keeps happening, contact support."
+  }
+}

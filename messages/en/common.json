@@ -8,5 +8,11 @@
     "storeBusy": "The system is busy. Try again in a few seconds.",
     "forbidden": "You don't have permission for this."
   },
-  "comingSoon": "This step arrives in a later wave."
+  "comingSoon": "This step arrives in a later wave.",
+  "home": "Home",
+  "states": {
+    "tryAgain": "Try again",
+    "contactSupport": "Contact support",
+    "loading": "Loading…"
+  }
 }

@@ -1,1 +1,28 @@
-{}
+{
+  "title": "Finance & settlements",
+  "tabs": {
+    "settlements": "Settlements",
+    "invoices": "Invoices",
+    "payments": "Payments & refunds",
+    "statements": "Statements & reports"
+  },
+  "actions": {
+    "downloadStatement": "Download statement",
+    "downloadPdf": "Download PDF",
+    "reportIssue": "Report an issue",
+    "sendToPatient": "Send to patient",
+    "refund": "Refund"
+  },
+  "crumbs": {
+    "settlement": "Settlement {date}"
+  },
+  "empty": {
+    "title": "No settlements yet",
+    "body": "Once a patient confirms a session with their code, it joins the week's settlement and is paid to your account on Sunday.",
+    "action": "View invoices"
+  },
+  "error": {
+    "title": "We couldn't load your settlements",
+    "body": "A connection problem; your transfers aren't affected. Try again, and if it keeps happening, contact support."
+  }
+}

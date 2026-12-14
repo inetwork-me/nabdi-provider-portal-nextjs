@@ -1,1 +1,28 @@
-{}
+{
+  "title": "Home care",
+  "tabs": {
+    "dispatch": "Daily dispatch",
+    "visits": "Visits",
+    "plans": "Care plans",
+    "practitioners": "Practitioners"
+  },
+  "actions": {
+    "autoAssign": "Auto-assign",
+    "export": "Export",
+    "newPlan": "New plan",
+    "addPractitioner": "Add practitioner",
+    "changePractitioner": "Change practitioner",
+    "cancelVisit": "Cancel visit",
+    "editPlan": "Edit plan",
+    "pausePlan": "Pause plan"
+  },
+  "empty": {
+    "title": "No home visits today",
+    "body": "When a patient books a home visit on Nabdi or you add one, it shows here so you can assign it.",
+    "action": "View care plans"
+  },
+  "error": {
+    "title": "We couldn't load today's visits",
+    "body": "A connection problem. Practitioners can carry on from their app. Try again; if it keeps happening, contact support."
+  }
+}

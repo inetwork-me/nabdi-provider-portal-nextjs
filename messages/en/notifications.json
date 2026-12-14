@@ -1,1 +1,20 @@
-{}
+{
+  "title": "Notifications",
+  "tabs": {
+    "all": "All",
+    "unread": "Unread"
+  },
+  "actions": {
+    "markAllRead": "Mark all as read",
+    "settings": "Notification settings"
+  },
+  "empty": {
+    "title": "You're all caught up",
+    "body": "When a Nabdi booking, review or settlement comes in, it shows here and on the bell above.",
+    "action": "Notification settings"
+  },
+  "error": {
+    "title": "We couldn't load your notifications",
+    "body": "A connection problem. Try again; if it keeps happening, contact support."
+  }
+}
