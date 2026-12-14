@@ -1,3 +1,12 @@
 {
-  "today": "2026-12-13"
+  "today": "2026-12-13",
+  "now": "2026-12-13T09:40:00+03:00",
+  "currentUserId": "u-sarah",
+  "currentBranchId": "aziziyah",
+  "demoCounts": {
+    "bookings": 4,
+    "home-care": 3,
+    "reviews": 2,
+    "notifications": 5
+  }
 }

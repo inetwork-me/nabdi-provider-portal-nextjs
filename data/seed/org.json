@@ -4,5 +4,102 @@
   "name": {
     "ar": "مستشفى طيبة",
     "en": "Taiba Hospital"
+  },
+  "initial": {
+    "ar": "ط",
+    "en": "T"
+  },
+  "type": {
+    "ar": "مستشفى عام",
+    "en": "General hospital"
+  },
+  "rating": {
+    "value": 4.6,
+    "count": 1284
+  },
+  "verified": true,
+  "mohLicence": "1448-RYD-20417",
+  "cr": "1010458821",
+  "vat": "300458821700003",
+  "unifiedNumber": "920012345",
+  "email": "care@taiba.sa",
+  "website": "taiba.sa",
+  "address": {
+    "ar": "الرياض، حي العزيزية، طريق ديراب",
+    "en": "Riyadh, Al Aziziyah, Dirab Rd"
+  },
+  "about": {
+    "ar": "مستشفى طيبة يخدم الرياض من 1427، فيه 27 عيادة وزيارات منزلية في أحياء الجنوب والغرب.",
+    "en": "Taiba Hospital has served Riyadh since 2006, with 27 clinics and home visits across the south and west."
+  },
+  "contract": {
+    "no": "NB-CT-1447-0381",
+    "start": "1447-01-01H",
+    "renews": "1449-01-01H",
+    "noticeDays": 60,
+    "settlement": "weekly-sunday",
+    "accountManager": {
+      "name": {
+        "ar": "عبدالله الشهري",
+        "en": "Abdullah Al-Shehri"
+      },
+      "initials": {
+        "ar": "عش",
+        "en": "AS"
+      },
+      "title": {
+        "ar": "مدير حسابات المستشفيات · نبضي",
+        "en": "Hospital accounts manager · Nabdi"
+      }
+    }
+  },
+  "commission": {
+    "nabdi": 0.1,
+    "nabdiPayAtClinic": 0.1,
+    "online": 0,
+    "walkin": 0,
+    "paymentFee": 0.025
+  },
+  "bank": {
+    "name": {
+      "ar": "مصرف الراجحي",
+      "en": "Al Rajhi Bank"
+    },
+    "holder": {
+      "ar": "شركة طيبة للخدمات الطبية",
+      "en": "Taiba Medical Services Co."
+    },
+    "ibanMasked": "SA•• •••• •••• •••• 4417",
+    "last4": "4417",
+    "verified": true
+  },
+  "paymentMethods": {
+    "mada": true,
+    "cards": true,
+    "applePay": true,
+    "tamara": true,
+    "payAtClinic": true,
+    "bankTransfer": {
+      "on": false,
+      "locked": true
+    }
+  },
+  "channels": {
+    "nabdi": {
+      "on": true,
+      "bookings30d": 1912,
+      "share": 58
+    },
+    "online": {
+      "on": true,
+      "bookings30d": 890,
+      "share": 27,
+      "embed": "nabdi.sa/w/taiba"
+    },
+    "walkin": {
+      "on": true,
+      "bookings30d": 495,
+      "share": 15
+    }
   }
 }

@@ -1,0 +1,87 @@
+[
+  {
+    "id": "aziziyah",
+    "main": true,
+    "name": {
+      "ar": "فرع العزيزية",
+      "en": "Al Aziziyah branch"
+    },
+    "short": {
+      "ar": "فرع العزيزية",
+      "en": "Aziziyah branch"
+    },
+    "city": {
+      "ar": "الرياض",
+      "en": "Riyadh"
+    },
+    "address": {
+      "ar": "الرياض، حي العزيزية، طريق ديراب",
+      "en": "Riyadh, Al Aziziyah, Dirab Rd"
+    },
+    "phone": "011 456 2200",
+    "modulesOff": [],
+    "channelsOff": [],
+    "bookingsStatus": {
+      "status": "accepting"
+    }
+  },
+  {
+    "id": "naseem",
+    "name": {
+      "ar": "فرع النسيم",
+      "en": "Al Naseem branch"
+    },
+    "short": {
+      "ar": "فرع النسيم",
+      "en": "Al Naseem branch"
+    },
+    "city": {
+      "ar": "الرياض",
+      "en": "Riyadh"
+    },
+    "address": {
+      "ar": "الرياض، حي النسيم، شارع حسان بن ثابت",
+      "en": "Riyadh, Al Naseem, Hassan bin Thabit St"
+    },
+    "phone": "011 456 2300",
+    "modulesOff": [
+      "home-care"
+    ],
+    "channelsOff": [],
+    "bookingsStatus": {
+      "status": "accepting"
+    }
+  },
+  {
+    "id": "sharaie",
+    "name": {
+      "ar": "فرع الشرائع",
+      "en": "Al Sharaie branch"
+    },
+    "short": {
+      "ar": "فرع الشرائع",
+      "en": "Al Sharaie branch"
+    },
+    "city": {
+      "ar": "مكة",
+      "en": "Makkah"
+    },
+    "address": {
+      "ar": "مكة، حي الشرائع، طريق الشرائع",
+      "en": "Makkah, Al Sharaie, Al Sharaie Rd"
+    },
+    "phone": "012 530 7700",
+    "modulesOff": [
+      "home-care"
+    ],
+    "channelsOff": [
+      "nabdi"
+    ],
+    "pausedUntil": "2026-12-19",
+    "bookingsStatus": {
+      "status": "paused",
+      "until": "date",
+      "resumeAt": "2026-12-19T00:00:00+03:00"
+    }
+  }
+]

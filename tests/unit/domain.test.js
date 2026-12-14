@@ -127,6 +127,8 @@ describe('roles and module visibility', () => {
   })
   it('a module switched off for the branch is hidden; so is one the role has no flow in', () => {
     expect(hiddenModulesFor({ branch: { modulesOff: ['home-care'] }, role: 'admin' })).toEqual(['home-care'])
+    // Bookings & cases is core per branch: a stray modulesOff entry cannot hide it.
+    expect(hiddenModulesFor({ branch: { modulesOff: ['bookings', 'services'] }, role: 'admin' })).toEqual(['services'])
     expect(hiddenModulesFor({ branch: {}, role: 'field' })).toEqual(['bookings', 'services', 'finance', 'reviews'])
     expect(roleModules('accountant').has('finance')).toBe(true)
     expect(hiddenModulesFor({ branch: {}, role: null })).toEqual(['bookings', 'schedule', 'home-care', 'services', 'finance', 'reviews'])

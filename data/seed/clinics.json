@@ -1,0 +1,458 @@
+[
+  {
+    "id": "cl-az-int",
+    "branchId": "aziziyah",
+    "name": {
+      "ar": "عيادة الباطنة العامة",
+      "en": "General Internal Medicine Clinic"
+    },
+    "specialty": {
+      "ar": "الباطنة",
+      "en": "Internal Medicine"
+    },
+    "doctors": 3,
+    "services": 14,
+    "onNabdi": true,
+    "staff": {
+      "ar": "د. ماجد العتيبي وطبيبين",
+      "en": "Dr. Majed Al-Otaibi + 2"
+    }
+  },
+  {
+    "id": "cl-az-ortho",
+    "branchId": "aziziyah",
+    "name": {
+      "ar": "عيادة العظام والمفاصل",
+      "en": "Bone & Joint Clinic"
+    },
+    "specialty": {
+      "ar": "جراحة العظام",
+      "en": "Orthopedics"
+    },
+    "doctors": 2,
+    "services": 11,
+    "onNabdi": true,
+    "staff": {
+      "ar": "د. خالد المطيري وطبيب",
+      "en": "Dr. Khalid Al-Mutairi + 1"
+    }
+  },
+  {
+    "id": "cl-az-dent",
+    "branchId": "aziziyah",
+    "name": {
+      "ar": "عيادة الأسنان",
+      "en": "Dental Clinic"
+    },
+    "specialty": {
+      "ar": "طب الأسنان",
+      "en": "Dentistry"
+    },
+    "doctors": 4,
+    "services": 22,
+    "onNabdi": true,
+    "staff": {
+      "ar": "د. نوف الشهري و3 أطباء",
+      "en": "Dr. Nouf Al-Shehri + 3"
+    }
+  },
+  {
+    "id": "cl-az-derm",
+    "branchId": "aziziyah",
+    "name": {
+      "ar": "عيادة الجلدية",
+      "en": "Skin Clinic"
+    },
+    "specialty": {
+      "ar": "الجلدية",
+      "en": "Dermatology"
+    },
+    "doctors": 1,
+    "services": 9,
+    "onNabdi": true,
+    "staff": {
+      "ar": "د. ريم الشهري",
+      "en": "Dr. Rim Al-Shehri"
+    }
+  },
+  {
+    "id": "cl-az-peds",
+    "branchId": "aziziyah",
+    "name": {
+      "ar": "عيادة الأطفال",
+      "en": "Children's Clinic"
+    },
+    "specialty": {
+      "ar": "طب الأطفال",
+      "en": "Pediatrics"
+    },
+    "doctors": 2,
+    "services": 8,
+    "onNabdi": true,
+    "staff": {
+      "ar": "د. فيصل العمري وطبيب",
+      "en": "Dr. Faisal Al-Omari + 1"
+    }
+  },
+  {
+    "id": "cl-az-obgyn",
+    "branchId": "aziziyah",
+    "name": {
+      "ar": "عيادة النساء والولادة",
+      "en": "Women's Health Clinic"
+    },
+    "specialty": {
+      "ar": "النساء والولادة",
+      "en": "Obstetrics & Gynecology"
+    },
+    "doctors": 2,
+    "services": 12,
+    "onNabdi": true,
+    "staff": {
+      "ar": "د. هيفاء الدوسري وطبيبة",
+      "en": "Dr. Haifa Al-Dossari + 1"
+    }
+  },
+  {
+    "id": "cl-az-pt",
+    "branchId": "aziziyah",
+    "name": {
+      "ar": "وحدة العلاج الطبيعي",
+      "en": "Physiotherapy Unit"
+    },
+    "specialty": {
+      "ar": "العلاج الطبيعي",
+      "en": "Physiotherapy"
+    },
+    "doctors": 2,
+    "services": 6,
+    "onNabdi": true,
+    "staff": {
+      "ar": "أخصائيين اثنين",
+      "en": "2 therapists"
+    }
+  },
+  {
+    "id": "cl-az-rad",
+    "branchId": "aziziyah",
+    "name": {
+      "ar": "قسم الأشعة",
+      "en": "Radiology Department"
+    },
+    "specialty": {
+      "ar": "الأشعة",
+      "en": "Radiology"
+    },
+    "doctors": 0,
+    "services": 5,
+    "onNabdi": false,
+    "staff": {
+      "ar": "بالتحويل من الأطباء فقط",
+      "en": "Referral from doctors only"
+    }
+  },
+  {
+    "id": "cl-az-ent",
+    "branchId": "aziziyah",
+    "name": {
+      "ar": "عيادة الأنف والأذن والحنجرة",
+      "en": "ENT Clinic"
+    },
+    "specialty": {
+      "ar": "الأنف والأذن والحنجرة",
+      "en": "Ear, Nose & Throat"
+    },
+    "doctors": 1,
+    "services": 7,
+    "onNabdi": true,
+    "filled": true
+  },
+  {
+    "id": "cl-az-eye",
+    "branchId": "aziziyah",
+    "name": {
+      "ar": "عيادة العيون",
+      "en": "Eye Clinic"
+    },
+    "specialty": {
+      "ar": "طب وجراحة العيون",
+      "en": "Ophthalmology"
+    },
+    "doctors": 1,
+    "services": 6,
+    "onNabdi": true,
+    "filled": true
+  },
+  {
+    "id": "cl-az-card",
+    "branchId": "aziziyah",
+    "name": {
+      "ar": "عيادة القلب",
+      "en": "Heart Clinic"
+    },
+    "specialty": {
+      "ar": "القلب والأوعية الدموية",
+      "en": "Cardiology"
+    },
+    "doctors": 1,
+    "services": 8,
+    "onNabdi": true,
+    "filled": true
+  },
+  {
+    "id": "cl-az-hhc",
+    "branchId": "aziziyah",
+    "name": {
+      "ar": "وحدة الرعاية المنزلية",
+      "en": "Home Care Unit"
+    },
+    "specialty": {
+      "ar": "الرعاية الصحية المنزلية",
+      "en": "Home healthcare"
+    },
+    "doctors": 0,
+    "services": 9,
+    "onNabdi": true,
+    "filled": true
+  },
+  {
+    "id": "cl-na-int",
+    "branchId": "naseem",
+    "name": {
+      "ar": "عيادة الباطنة",
+      "en": "Internal Medicine Clinic"
+    },
+    "specialty": {
+      "ar": "الباطنة",
+      "en": "Internal Medicine"
+    },
+    "doctors": 1,
+    "services": 6,
+    "onNabdi": true,
+    "filled": true
+  },
+  {
+    "id": "cl-na-peds",
+    "branchId": "naseem",
+    "name": {
+      "ar": "عيادة الأطفال",
+      "en": "Children's Clinic"
+    },
+    "specialty": {
+      "ar": "طب الأطفال",
+      "en": "Pediatrics"
+    },
+    "doctors": 1,
+    "services": 6,
+    "onNabdi": true,
+    "filled": true
+  },
+  {
+    "id": "cl-na-dent",
+    "branchId": "naseem",
+    "name": {
+      "ar": "عيادة الأسنان",
+      "en": "Dental Clinic"
+    },
+    "specialty": {
+      "ar": "طب الأسنان",
+      "en": "Dentistry"
+    },
+    "doctors": 1,
+    "services": 6,
+    "onNabdi": true,
+    "filled": true
+  },
+  {
+    "id": "cl-na-derm",
+    "branchId": "naseem",
+    "name": {
+      "ar": "عيادة الجلدية",
+      "en": "Skin Clinic"
+    },
+    "specialty": {
+      "ar": "الجلدية",
+      "en": "Dermatology"
+    },
+    "doctors": 1,
+    "services": 6,
+    "onNabdi": true,
+    "filled": true
+  },
+  {
+    "id": "cl-na-obgyn",
+    "branchId": "naseem",
+    "name": {
+      "ar": "عيادة النساء والولادة",
+      "en": "Women's Health Clinic"
+    },
+    "specialty": {
+      "ar": "النساء والولادة",
+      "en": "Obstetrics & Gynecology"
+    },
+    "doctors": 1,
+    "services": 6,
+    "onNabdi": true,
+    "filled": true
+  },
+  {
+    "id": "cl-na-fm",
+    "branchId": "naseem",
+    "name": {
+      "ar": "عيادة طب الأسرة",
+      "en": "Family Medicine Clinic"
+    },
+    "specialty": {
+      "ar": "طب الأسرة",
+      "en": "Family Medicine"
+    },
+    "doctors": 1,
+    "services": 6,
+    "onNabdi": true,
+    "filled": true
+  },
+  {
+    "id": "cl-na-eye",
+    "branchId": "naseem",
+    "name": {
+      "ar": "عيادة العيون",
+      "en": "Eye Clinic"
+    },
+    "specialty": {
+      "ar": "طب وجراحة العيون",
+      "en": "Ophthalmology"
+    },
+    "doctors": 1,
+    "services": 6,
+    "onNabdi": true,
+    "filled": true
+  },
+  {
+    "id": "cl-na-ent",
+    "branchId": "naseem",
+    "name": {
+      "ar": "عيادة الأنف والأذن والحنجرة",
+      "en": "ENT Clinic"
+    },
+    "specialty": {
+      "ar": "الأنف والأذن والحنجرة",
+      "en": "Ear, Nose & Throat"
+    },
+    "doctors": 1,
+    "services": 6,
+    "onNabdi": true,
+    "filled": true
+  },
+  {
+    "id": "cl-na-pt",
+    "branchId": "naseem",
+    "name": {
+      "ar": "وحدة العلاج الطبيعي",
+      "en": "Physiotherapy Unit"
+    },
+    "specialty": {
+      "ar": "العلاج الطبيعي",
+      "en": "Physiotherapy"
+    },
+    "doctors": 2,
+    "services": 6,
+    "onNabdi": true,
+    "filled": true
+  },
+  {
+    "id": "cl-sh-int",
+    "branchId": "sharaie",
+    "name": {
+      "ar": "عيادة الباطنة",
+      "en": "Internal Medicine Clinic"
+    },
+    "specialty": {
+      "ar": "الباطنة",
+      "en": "Internal Medicine"
+    },
+    "doctors": 1,
+    "services": 5,
+    "onNabdi": true,
+    "filled": true
+  },
+  {
+    "id": "cl-sh-peds",
+    "branchId": "sharaie",
+    "name": {
+      "ar": "عيادة الأطفال",
+      "en": "Children's Clinic"
+    },
+    "specialty": {
+      "ar": "طب الأطفال",
+      "en": "Pediatrics"
+    },
+    "doctors": 1,
+    "services": 5,
+    "onNabdi": true,
+    "filled": true
+  },
+  {
+    "id": "cl-sh-dent",
+    "branchId": "sharaie",
+    "name": {
+      "ar": "عيادة الأسنان",
+      "en": "Dental Clinic"
+    },
+    "specialty": {
+      "ar": "طب الأسنان",
+      "en": "Dentistry"
+    },
+    "doctors": 1,
+    "services": 5,
+    "onNabdi": true,
+    "filled": true
+  },
+  {
+    "id": "cl-sh-fm",
+    "branchId": "sharaie",
+    "name": {
+      "ar": "عيادة طب الأسرة",
+      "en": "Family Medicine Clinic"
+    },
+    "specialty": {
+      "ar": "طب الأسرة",
+      "en": "Family Medicine"
+    },
+    "doctors": 1,
+    "services": 5,
+    "onNabdi": true,
+    "filled": true
+  },
+  {
+    "id": "cl-sh-obgyn",
+    "branchId": "sharaie",
+    "name": {
+      "ar": "عيادة النساء والولادة",
+      "en": "Women's Health Clinic"
+    },
+    "specialty": {
+      "ar": "النساء والولادة",
+      "en": "Obstetrics & Gynecology"
+    },
+    "doctors": 1,
+    "services": 5,
+    "onNabdi": true,
+    "filled": true
+  },
+  {
+    "id": "cl-sh-derm",
+    "branchId": "sharaie",
+    "name": {
+      "ar": "عيادة الجلدية",
+      "en": "Skin Clinic"
+    },
+    "specialty": {
+      "ar": "الجلدية",
+      "en": "Dermatology"
+    },
+    "doctors": 1,
+    "services": 5,
+    "onNabdi": true,
+    "filled": true
+  }
+]

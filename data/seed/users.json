@@ -1,0 +1,536 @@
+[
+  {
+    "id": "u-sarah",
+    "role": "admin",
+    "name": {
+      "ar": "سارة العتيبي",
+      "en": "Sarah Al-Otaibi"
+    },
+    "initials": {
+      "ar": "سع",
+      "en": "SA"
+    },
+    "email": "sarah@taiba.sa",
+    "branchIds": "all",
+    "status": "active",
+    "twoStep": true,
+    "prefs": {
+      "sidebarCollapsed": false
+    },
+    "title": {
+      "ar": "مديرة النظام",
+      "en": "System admin"
+    }
+  },
+  {
+    "id": "u-noura",
+    "role": "receptionist",
+    "name": {
+      "ar": "نورة القحطاني",
+      "en": "Noura Al-Qahtani"
+    },
+    "initials": {
+      "ar": "نق",
+      "en": "NQ"
+    },
+    "email": "noura.q@taiba.sa",
+    "branchIds": [
+      "aziziyah"
+    ],
+    "status": "active",
+    "twoStep": true,
+    "prefs": {
+      "sidebarCollapsed": false
+    }
+  },
+  {
+    "id": "u-khalid",
+    "role": "doctor",
+    "name": {
+      "ar": "د. خالد المطيري",
+      "en": "Dr. Khalid Al-Mutairi"
+    },
+    "initials": {
+      "ar": "خم",
+      "en": "KM"
+    },
+    "email": "k.mutairi@taiba.sa",
+    "branchIds": [
+      "aziziyah",
+      "naseem"
+    ],
+    "status": "active",
+    "twoStep": true,
+    "prefs": {
+      "sidebarCollapsed": false
+    },
+    "clinicId": "cl-az-ortho"
+  },
+  {
+    "id": "u-faisal-h",
+    "role": "coordinator",
+    "name": {
+      "ar": "فيصل الحربي",
+      "en": "Faisal Al-Harbi"
+    },
+    "initials": {
+      "ar": "فح",
+      "en": "FH"
+    },
+    "email": "f.harbi@taiba.sa",
+    "branchIds": [
+      "aziziyah"
+    ],
+    "status": "active",
+    "twoStep": true,
+    "prefs": {
+      "sidebarCollapsed": false
+    }
+  },
+  {
+    "id": "u-mona",
+    "role": "field",
+    "name": {
+      "ar": "منى القحطاني",
+      "en": "Mona Al-Qahtani"
+    },
+    "initials": {
+      "ar": "مق",
+      "en": "MQ"
+    },
+    "email": "mona.q@taiba.sa",
+    "branchIds": [
+      "aziziyah"
+    ],
+    "status": "active",
+    "twoStep": true,
+    "prefs": {
+      "sidebarCollapsed": false
+    }
+  },
+  {
+    "id": "u-abdulaziz",
+    "role": "accountant",
+    "name": {
+      "ar": "عبدالعزيز السبيعي",
+      "en": "Abdulaziz Al-Subaie"
+    },
+    "initials": {
+      "ar": "عس",
+      "en": "AS"
+    },
+    "email": "a.subaie@taiba.sa",
+    "branchIds": "all",
+    "status": "active",
+    "twoStep": true,
+    "prefs": {
+      "sidebarCollapsed": false
+    }
+  },
+  {
+    "id": "u-hind",
+    "role": "receptionist",
+    "name": {
+      "ar": "هند الشمري",
+      "en": "Hind Al-Shammari"
+    },
+    "initials": {
+      "ar": "هش",
+      "en": "HS"
+    },
+    "email": "hind.s@taiba.sa",
+    "branchIds": [
+      "naseem"
+    ],
+    "status": "invited",
+    "twoStep": true,
+    "prefs": {
+      "sidebarCollapsed": false
+    }
+  },
+  {
+    "id": "u-bandar",
+    "role": "doctor",
+    "name": {
+      "ar": "د. بندر الغامدي",
+      "en": "Dr. Bandar Al-Ghamdi"
+    },
+    "initials": {
+      "ar": "بغ",
+      "en": "BG"
+    },
+    "email": "b.ghamdi@taiba.sa",
+    "branchIds": [
+      "sharaie"
+    ],
+    "status": "paused",
+    "twoStep": true,
+    "prefs": {
+      "sidebarCollapsed": false
+    }
+  },
+  {
+    "id": "u-turki",
+    "role": "admin",
+    "name": {
+      "ar": "تركي الراشد",
+      "en": "Turki Al-Rashed"
+    },
+    "initials": {
+      "ar": "تر",
+      "en": "TR"
+    },
+    "email": "t.rashed@taiba.sa",
+    "branchIds": [
+      "naseem"
+    ],
+    "status": "active",
+    "twoStep": true,
+    "prefs": {
+      "sidebarCollapsed": false
+    },
+    "title": {
+      "ar": "مدير فرع النسيم",
+      "en": "Al Naseem branch manager"
+    },
+    "filled": true
+  },
+  {
+    "id": "u-amal",
+    "role": "admin",
+    "name": {
+      "ar": "أمل الزهراني",
+      "en": "Amal Al-Zahrani"
+    },
+    "initials": {
+      "ar": "أز",
+      "en": "AZ"
+    },
+    "email": "amal.z@taiba.sa",
+    "branchIds": [
+      "sharaie"
+    ],
+    "status": "active",
+    "twoStep": true,
+    "prefs": {
+      "sidebarCollapsed": false
+    },
+    "title": {
+      "ar": "مديرة فرع الشرائع",
+      "en": "Al Sharaie branch manager"
+    },
+    "filled": true
+  },
+  {
+    "id": "u-majed",
+    "role": "doctor",
+    "name": {
+      "ar": "د. ماجد العتيبي",
+      "en": "Dr. Majed Al-Otaibi"
+    },
+    "initials": {
+      "ar": "مع",
+      "en": "MO"
+    },
+    "email": "m.otaibi@taiba.sa",
+    "branchIds": [
+      "aziziyah"
+    ],
+    "status": "active",
+    "twoStep": true,
+    "prefs": {
+      "sidebarCollapsed": false
+    },
+    "clinicId": "cl-az-int",
+    "filled": true
+  },
+  {
+    "id": "u-nouf",
+    "role": "doctor",
+    "name": {
+      "ar": "د. نوف الشهري",
+      "en": "Dr. Nouf Al-Shehri"
+    },
+    "initials": {
+      "ar": "نش",
+      "en": "NS"
+    },
+    "email": "n.shehri@taiba.sa",
+    "branchIds": [
+      "aziziyah"
+    ],
+    "status": "active",
+    "twoStep": true,
+    "prefs": {
+      "sidebarCollapsed": false
+    },
+    "clinicId": "cl-az-dent",
+    "filled": true
+  },
+  {
+    "id": "u-rim",
+    "role": "doctor",
+    "name": {
+      "ar": "د. ريم الشهري",
+      "en": "Dr. Rim Al-Shehri"
+    },
+    "initials": {
+      "ar": "رش",
+      "en": "RS"
+    },
+    "email": "r.shehri@taiba.sa",
+    "branchIds": [
+      "aziziyah"
+    ],
+    "status": "active",
+    "twoStep": true,
+    "prefs": {
+      "sidebarCollapsed": false
+    },
+    "clinicId": "cl-az-derm",
+    "filled": true
+  },
+  {
+    "id": "u-faisal-o",
+    "role": "doctor",
+    "name": {
+      "ar": "د. فيصل العمري",
+      "en": "Dr. Faisal Al-Omari"
+    },
+    "initials": {
+      "ar": "فع",
+      "en": "FO"
+    },
+    "email": "f.omari@taiba.sa",
+    "branchIds": [
+      "aziziyah"
+    ],
+    "status": "active",
+    "twoStep": true,
+    "prefs": {
+      "sidebarCollapsed": false
+    },
+    "clinicId": "cl-az-peds",
+    "filled": true
+  },
+  {
+    "id": "u-haifa",
+    "role": "doctor",
+    "name": {
+      "ar": "د. هيفاء الدوسري",
+      "en": "Dr. Haifa Al-Dossari"
+    },
+    "initials": {
+      "ar": "هد",
+      "en": "HD"
+    },
+    "email": "h.dossari@taiba.sa",
+    "branchIds": [
+      "aziziyah"
+    ],
+    "status": "active",
+    "twoStep": true,
+    "prefs": {
+      "sidebarCollapsed": false
+    },
+    "clinicId": "cl-az-obgyn",
+    "filled": true
+  },
+  {
+    "id": "u-sultan",
+    "role": "doctor",
+    "name": {
+      "ar": "د. سلطان الدوسري",
+      "en": "Dr. Sultan Al-Dossari"
+    },
+    "initials": {
+      "ar": "سد",
+      "en": "SD"
+    },
+    "email": "s.dossari@taiba.sa",
+    "branchIds": [
+      "naseem"
+    ],
+    "status": "active",
+    "twoStep": true,
+    "prefs": {
+      "sidebarCollapsed": false
+    },
+    "clinicId": "cl-na-fm",
+    "filled": true
+  },
+  {
+    "id": "u-yousef",
+    "role": "receptionist",
+    "name": {
+      "ar": "يوسف المالكي",
+      "en": "Yousef Al-Malki"
+    },
+    "initials": {
+      "ar": "يم",
+      "en": "YM"
+    },
+    "email": "y.malki@taiba.sa",
+    "branchIds": [
+      "aziziyah"
+    ],
+    "status": "active",
+    "twoStep": true,
+    "prefs": {
+      "sidebarCollapsed": false
+    },
+    "filled": true
+  },
+  {
+    "id": "u-maha",
+    "role": "receptionist",
+    "name": {
+      "ar": "مها العتيبي",
+      "en": "Maha Al-Otaibi"
+    },
+    "initials": {
+      "ar": "مع",
+      "en": "MO"
+    },
+    "email": "maha.o@taiba.sa",
+    "branchIds": [
+      "sharaie"
+    ],
+    "status": "active",
+    "twoStep": true,
+    "prefs": {
+      "sidebarCollapsed": false
+    },
+    "filled": true
+  },
+  {
+    "id": "u-abeer",
+    "role": "coordinator",
+    "name": {
+      "ar": "عبير المطلق",
+      "en": "Abeer Al-Mutlaq"
+    },
+    "initials": {
+      "ar": "عم",
+      "en": "AM"
+    },
+    "email": "a.mutlaq@taiba.sa",
+    "branchIds": [
+      "aziziyah"
+    ],
+    "status": "active",
+    "twoStep": true,
+    "prefs": {
+      "sidebarCollapsed": false
+    },
+    "filled": true
+  },
+  {
+    "id": "u-nawaf",
+    "role": "field",
+    "name": {
+      "ar": "نواف الزهراني",
+      "en": "Nawaf Al-Zahrani"
+    },
+    "initials": {
+      "ar": "نز",
+      "en": "NZ"
+    },
+    "email": "n.zahrani@taiba.sa",
+    "branchIds": [
+      "aziziyah"
+    ],
+    "status": "active",
+    "twoStep": true,
+    "prefs": {
+      "sidebarCollapsed": false
+    },
+    "filled": true
+  },
+  {
+    "id": "u-rima",
+    "role": "field",
+    "name": {
+      "ar": "ريما العنزي",
+      "en": "Rima Al-Anazi"
+    },
+    "initials": {
+      "ar": "رع",
+      "en": "RA"
+    },
+    "email": "rima.a@taiba.sa",
+    "branchIds": [
+      "aziziyah"
+    ],
+    "status": "active",
+    "twoStep": true,
+    "prefs": {
+      "sidebarCollapsed": false
+    },
+    "filled": true
+  },
+  {
+    "id": "u-ahmed",
+    "role": "field",
+    "name": {
+      "ar": "أحمد الشهراني",
+      "en": "Ahmed Al-Shahrani"
+    },
+    "initials": {
+      "ar": "أش",
+      "en": "AS"
+    },
+    "email": "a.shahrani@taiba.sa",
+    "branchIds": [
+      "aziziyah"
+    ],
+    "status": "active",
+    "twoStep": true,
+    "prefs": {
+      "sidebarCollapsed": false
+    },
+    "filled": true
+  },
+  {
+    "id": "u-lama",
+    "role": "field",
+    "name": {
+      "ar": "لمى الحارثي",
+      "en": "Lama Al-Harthi"
+    },
+    "initials": {
+      "ar": "لح",
+      "en": "LH"
+    },
+    "email": "l.harthi@taiba.sa",
+    "branchIds": [
+      "aziziyah"
+    ],
+    "status": "active",
+    "twoStep": true,
+    "prefs": {
+      "sidebarCollapsed": false
+    },
+    "filled": true
+  },
+  {
+    "id": "u-reem",
+    "role": "accountant",
+    "name": {
+      "ar": "ريم الجهني",
+      "en": "Reem Al-Juhani"
+    },
+    "initials": {
+      "ar": "رج",
+      "en": "RJ"
+    },
+    "email": "r.juhani@taiba.sa",
+    "branchIds": "all",
+    "status": "active",
+    "twoStep": true,
+    "prefs": {
+      "sidebarCollapsed": false
+    },
+    "filled": true
+  }
+]

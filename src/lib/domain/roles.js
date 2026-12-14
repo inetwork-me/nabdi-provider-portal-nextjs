@@ -76,8 +76,13 @@ export const flowRoles = (flowKey) => {
 
 /** Modules every role keeps (the shell needs them). */
 export const ALWAYS_ON = ['dashboard', 'notifications', 'settings', 'help']
-/** Modules that can be switched off per branch (Settings › Branches). */
-export const SWITCHABLE = ['bookings', 'schedule', 'home-care', 'services', 'finance', 'reviews']
+/** Modules a role can lose (no flow in them); the shell modules above always stay. */
+export const ROLE_MODULES = ['bookings', 'schedule', 'home-care', 'services', 'finance', 'reviews']
+/**
+ * Modules that can be switched off per branch: the Add branch sheet (C 2029:7524) draws only Home care and
+ * Services & prices as checkboxes; Bookings & cases is «أساسية · ما تنقفل» (checked + disabled).
+ */
+export const SWITCHABLE = ['home-care', 'services']
 
 /** Modules a role has at least one flow in (plus the always-on ones). */
 export function roleModules(role) {
@@ -93,5 +98,5 @@ export function roleModules(role) {
 export function hiddenModulesFor({ branch, role }) {
   const visible = role ? roleModules(role) : new Set(ALWAYS_ON)
   const off = new Set((branch?.modulesOff ?? []).filter((m) => SWITCHABLE.includes(m)))
-  return SWITCHABLE.filter((m) => off.has(m) || !visible.has(m))
+  return ROLE_MODULES.filter((m) => off.has(m) || !visible.has(m))
 }

@@ -1,0 +1,258 @@
+[
+  {
+    "group": "bookings",
+    "key": "reply-requests",
+    "label": {
+      "ar": "قبول ورفض حجوزات نبضي",
+      "en": "Accept or decline Nabdi bookings"
+    },
+    "values": {
+      "admin": "can",
+      "receptionist": "can",
+      "doctor": "none",
+      "coordinator": "none",
+      "field": "none",
+      "accountant": "none"
+    }
+  },
+  {
+    "group": "bookings",
+    "key": "book-change-cancel",
+    "label": {
+      "ar": "حجز وتعديل وإلغاء المواعيد",
+      "en": "Book, change and cancel"
+    },
+    "values": {
+      "admin": "can",
+      "receptionist": "can",
+      "doctor": "view",
+      "coordinator": "none",
+      "field": "none",
+      "accountant": "none"
+    }
+  },
+  {
+    "group": "bookings",
+    "key": "check-in-no-show",
+    "label": {
+      "ar": "تسجيل الحضور وعدم الحضور",
+      "en": "Check-in and no-show"
+    },
+    "values": {
+      "admin": "can",
+      "receptionist": "can",
+      "doctor": "can",
+      "coordinator": "none",
+      "field": "none",
+      "accountant": "none"
+    }
+  },
+  {
+    "group": "bookings",
+    "key": "case-plan",
+    "label": {
+      "ar": "فتح حالة وخطة علاج",
+      "en": "Open a case and treatment plan"
+    },
+    "values": {
+      "admin": "can",
+      "receptionist": "view",
+      "doctor": "can",
+      "coordinator": "none",
+      "field": "none",
+      "accountant": "none"
+    }
+  },
+  {
+    "group": "schedule",
+    "key": "working-days-rules",
+    "label": {
+      "ar": "أيام العمل وقواعد المواعيد",
+      "en": "Working days and booking rules"
+    },
+    "values": {
+      "admin": "can",
+      "receptionist": "none",
+      "doctor": "view",
+      "coordinator": "none",
+      "field": "none",
+      "accountant": "none"
+    }
+  },
+  {
+    "group": "schedule",
+    "key": "request-leave",
+    "label": {
+      "ar": "طلب إجازة",
+      "en": "Request leave"
+    },
+    "values": {
+      "admin": "can",
+      "receptionist": "can",
+      "doctor": "can",
+      "coordinator": "can",
+      "field": "can",
+      "accountant": "can"
+    }
+  },
+  {
+    "group": "schedule",
+    "key": "approve-leave",
+    "label": {
+      "ar": "اعتماد الإجازات والعطل",
+      "en": "Approve leave and holidays"
+    },
+    "values": {
+      "admin": "can",
+      "receptionist": "none",
+      "doctor": "none",
+      "coordinator": "none",
+      "field": "none",
+      "accountant": "none"
+    }
+  },
+  {
+    "group": "services-home-care",
+    "key": "services-prices",
+    "label": {
+      "ar": "إضافة الخدمات وتعديل الأسعار",
+      "en": "Add services and edit prices"
+    },
+    "values": {
+      "admin": "can",
+      "receptionist": "none",
+      "doctor": "view",
+      "coordinator": "can",
+      "field": "none",
+      "accountant": "view"
+    }
+  },
+  {
+    "group": "services-home-care",
+    "key": "dispatch",
+    "label": {
+      "ar": "توزيع الزيارات المنزلية",
+      "en": "Dispatch home visits"
+    },
+    "values": {
+      "admin": "can",
+      "receptionist": "none",
+      "doctor": "none",
+      "coordinator": "can",
+      "field": "none",
+      "accountant": "none"
+    }
+  },
+  {
+    "group": "services-home-care",
+    "key": "visit-status",
+    "label": {
+      "ar": "تحديث حالة الزيارة",
+      "en": "Update visit status"
+    },
+    "values": {
+      "admin": "can",
+      "receptionist": "none",
+      "doctor": "none",
+      "coordinator": "can",
+      "field": "can",
+      "accountant": "none"
+    }
+  },
+  {
+    "group": "finance-reviews",
+    "key": "settlements",
+    "label": {
+      "ar": "التسويات والكشوف",
+      "en": "Settlements and statements"
+    },
+    "values": {
+      "admin": "can",
+      "receptionist": "none",
+      "doctor": "none",
+      "coordinator": "none",
+      "field": "none",
+      "accountant": "can"
+    }
+  },
+  {
+    "group": "finance-reviews",
+    "key": "refunds",
+    "label": {
+      "ar": "الاسترداد",
+      "en": "Refunds"
+    },
+    "values": {
+      "admin": "can",
+      "receptionist": "none",
+      "doctor": "none",
+      "coordinator": "none",
+      "field": "none",
+      "accountant": "can"
+    }
+  },
+  {
+    "group": "finance-reviews",
+    "key": "invoices",
+    "label": {
+      "ar": "الفواتير وإرسالها للمريض",
+      "en": "Invoices and sending them"
+    },
+    "values": {
+      "admin": "can",
+      "receptionist": "can",
+      "doctor": "none",
+      "coordinator": "none",
+      "field": "none",
+      "accountant": "can"
+    }
+  },
+  {
+    "group": "finance-reviews",
+    "key": "reply-reviews",
+    "label": {
+      "ar": "الرد على التقييمات",
+      "en": "Reply to reviews"
+    },
+    "values": {
+      "admin": "can",
+      "receptionist": "none",
+      "doctor": "view",
+      "coordinator": "none",
+      "field": "none",
+      "accountant": "none"
+    }
+  },
+  {
+    "group": "settings",
+    "key": "users-permissions",
+    "label": {
+      "ar": "المستخدمين والصلاحيات",
+      "en": "Users and permissions"
+    },
+    "values": {
+      "admin": "can",
+      "receptionist": "none",
+      "doctor": "none",
+      "coordinator": "none",
+      "field": "none",
+      "accountant": "none"
+    }
+  },
+  {
+    "group": "settings",
+    "key": "contract-bank",
+    "label": {
+      "ar": "العقد والحساب البنكي",
+      "en": "Contract and bank account"
+    },
+    "values": {
+      "admin": "can",
+      "receptionist": "none",
+      "doctor": "none",
+      "coordinator": "none",
+      "field": "none",
+      "accountant": "view"
+    }
+  }
+]
