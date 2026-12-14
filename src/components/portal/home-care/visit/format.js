@@ -37,11 +37,18 @@ export const availableKeys = (patient) => LINK_CHANNELS.filter((k) => patient?.c
 /** «رسالة نصية · واتساب · تطبيق نبضي» for the link toast. */
 export function useChannelList() {
   const tc = useTranslations('homeCare.channels')
-  return (keys = []) => LINK_CHANNELS.filter((k) => keys.includes(k)).map((k) => tc(k)).join(' · ')
+  return (keys = []) =>
+    LINK_CHANNELS.filter((k) => keys.includes(k))
+      .map((k) => tc(k))
+      .join(' · ')
 }
 
 /** Names in the current locale. */
 export function useNames() {
   const locale = useLocale()
-  return { full: (n) => pick(n, locale), first: (n) => firstName(n, locale), locale }
+  return {
+    full: (n) => pick(n, locale),
+    first: (n) => firstName(n, locale),
+    locale,
+  }
 }

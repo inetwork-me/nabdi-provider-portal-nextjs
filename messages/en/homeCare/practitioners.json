@@ -1,1 +1,104 @@
-{}
+{
+  "practitioners": {
+    "search": "Search practitioners",
+    "roleAll": "All roles",
+    "roleLabel": "Role",
+    "caption": "Practitioners",
+    "cols": {
+      "practitioner": "Practitioner",
+      "branch": "Branch",
+      "load": "Visits today",
+      "rating": "Rating",
+      "status": "Status",
+      "actions": "Actions"
+    },
+    "noRating": "No rating",
+    "rowMenu": "Actions for {name}",
+    "menu": {
+      "open": "Open profile",
+      "edit": "Edit details",
+      "schedule": "View schedule",
+      "pause": "Pause visits",
+      "resume": "Resume visits"
+    },
+    "scheduleAppOnly": "No schedule in the portal",
+    "noResults": {
+      "title": "No practitioner matches",
+      "body": "Try another name or change the role.",
+      "action": "Clear search"
+    },
+    "empty": {
+      "title": "No practitioners yet",
+      "body": "Add the nurses and physiotherapists who visit patients at home; we check their licences with SCFHS."
+    }
+  },
+  "dialogs": {
+    "pracSheet": {
+      "title": "Practitioner profile",
+      "desc": "{branch} branch · starts {time}",
+      "descNoShift": "{branch} branch",
+      "rating": "Rating {value} · {count} reviews",
+      "scfhs": "SCFHS number",
+      "areas": "{sex, select, f {Areas she covers} other {Areas he covers}}",
+      "dailyLimit": "Daily limit",
+      "visits": "{n, plural, one {# visit} other {# visits}}",
+      "load": "Visits today",
+      "loadValue": "{count} of {limit}",
+      "todayVisits": "{sex, select, f {Her visits today} other {His visits today}}",
+      "noVisits": "No visits today",
+      "visitRow": "{patient} · {district} · {time}",
+      "edit": "Edit details",
+      "assign": "{sex, select, f {Assign her a visit} other {Assign him a visit}}",
+      "assignUnavailable": "{sex, select, f {She can’t take visits right now} other {He can’t take visits right now}}",
+      "licencePending": "Licence check with SCFHS pending · due {date}",
+      "licenceRejected": "SCFHS didn’t accept the licence; {sex, select, f {she gets} other {he gets}} no visits.",
+      "paused": "{sex, select, f {Visits paused; her assigned visits stay with her.} other {Visits paused; his assigned visits stay with him.}}",
+      "resume": "Resume visits",
+      "loading": "Loading the profile…",
+      "error": "We couldn’t load the profile. Try again.",
+      "serviceShort": {
+        "nursing": "home nursing",
+        "wound": "wound care",
+        "sample": "blood samples",
+        "physio": "home physiotherapy"
+      }
+    },
+    "pracForm": {
+      "addTitle": "Add practitioner",
+      "addDesc": "We verify the licence with SCFHS before they get visits.",
+      "editTitle": "Edit {name}’s details",
+      "editDesc": "{sex, select, f {Changes apply to her upcoming visits.} other {Changes apply to his upcoming visits.}}",
+      "name": "Name",
+      "nameOther": "Name in Arabic",
+      "sex": "Sex",
+      "sexM": "Male",
+      "sexF": "Female",
+      "role": "Role",
+      "scfhs": "SCFHS number",
+      "scfhsLocked": "The SCFHS number can’t be changed once verified.",
+      "mobile": "Mobile",
+      "branch": "Branch",
+      "dailyLimit": "Daily limit",
+      "areas": "{mode, select, edit {{sex, select, f {Areas she covers} other {Areas he covers}}} other {Areas covered}}",
+      "areasPlaceholder": "Choose districts",
+      "areasSearch": "Search districts",
+      "areasEmpty": "No district found",
+      "services": "{mode, select, edit {{sex, select, f {Services she offers} other {Services he offers}}} other {Services offered}}",
+      "cancel": "Cancel",
+      "addSubmit": "Add practitioner",
+      "editSubmit": "Save changes",
+      "errors": {
+        "name": "Enter the name.",
+        "nameOther": "Enter the name in Arabic.",
+        "areas": "Choose at least one district.",
+        "services": "Choose at least one service."
+      }
+    },
+    "pausePrac": {
+      "title": "Pause visits for {name}?",
+      "desc": "{sex, select, f {We won’t assign her new visits until you resume. Her visits already assigned today stay with her.} other {We won’t assign him new visits until you resume. His visits already assigned today stay with him.}}",
+      "back": "Back",
+      "confirm": "Pause visits"
+    }
+  }
+}

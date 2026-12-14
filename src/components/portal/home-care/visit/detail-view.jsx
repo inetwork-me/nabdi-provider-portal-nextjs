@@ -1,0 +1,462 @@
+'use client'
+
+// Visit detail (AR 1440 2027:2910 / 768 2027:3486 · EN 2037:12389 / 2037:13155; map §2.3, §7.3–7.6).
+// Compact top: crumbs «الرئيسية › الرعاية المنزلية › NB-HV-4821» + actions row «ألغِ الزيارة» (Outline) · «بدّل الممارس»
+// (Default). Below lg (768, D10): icon primary + ⋯ menu holding «ألغِ الزيارة» (not drawn at 768; reported).
+// Body 1440: main column (Map card «وين وصل» 280 + ETA row, Timeline card «مراحل الزيارة») | side 380 (Patient,
+// Practitioner, Send tracking link). 768: one column in that order. A pending substitute request shows an Info Alert
+// above the body (not drawn, map §7.3 builder copy). Role-only / status-blocked actions stay visible, disabled + tooltip.
+// Privacy: no phone, address or e-mail of the patient anywhere (only channel availability).
+import * as React from 'react'
+import { useLocale, useTranslations } from 'next-intl'
+import { cn } from '@/lib/utils'
+import { pick, formatTime } from '@/lib/format'
+import { formatHijri } from '@/lib/dates'
+import { formatMoney } from '@/lib/money'
+import { Icon } from '@/components/icons'
+import { Link } from '@/i18n/navigation'
+import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert'
+import { Avatar, AvatarFallback } from '@/components/ui/avatar'
+import { Button } from '@/components/ui/button'
+import { Card } from '@/components/ui/card'
+import { Skeleton } from '@/components/ui/skeleton'
+import { SimpleTooltip } from '@/components/ui/tooltip'
+import { ResponsiveMenu } from '@/components/nabdi/responsive-dialog'
+import { PageCrumbs } from '@/components/portal/app-shell/page-crumbs'
+import { PageActions } from '@/components/portal/page-top'
+import { useRouteTop } from '@/components/portal/pages/route-top'
+import { SendToPatient } from '@/components/portal/send-to-patient'
+import { VisitTimeline } from '@/components/portal/visit-timeline'
+import { MapPlaceholder, PractitionerAvatar, VisitStatusBadge } from '@/components/portal/home-care/shared'
+import { CancelVisitAlert, MessageDialog, SubstituteDialog, useCallPractitioner, useSendTrackingLink } from './overlays'
+import { useChannelList, useChannelRows, useNames } from './format'
+
+const sexOf = (x) => x?.sex ?? 'm'
+
+/** Disabled with a reason (focusable wrapper carries the tooltip; brief §6g). */
+function Blocked({ reason, label, className, children }) {
+  return (
+    <SimpleTooltip label={reason}>
+      <span
+        tabIndex={0}
+        role="button"
+        aria-disabled="true"
+        aria-label={`${label}. ${reason}`}
+        data-disabled-reason={reason}
+        className={cn('inline-flex rounded-md outline-none focus-visible:ring-2 focus-visible:ring-ring', className)}
+      >
+        {children}
+      </span>
+    </SimpleTooltip>
+  )
+}
+
+function useReasonText(patientSex) {
+  const tc = useTranslations('common.errors')
+  const t = useTranslations('homeCare.detail.reasons')
+  return {
+    cancel: (r) => (r === 'role' ? tc('forbidden') : r === 'status' ? t('cancelStatus') : undefined),
+    substitute: (r) =>
+      r === 'role'
+        ? tc('forbidden')
+        : r === 'status'
+          ? t('substituteStatus')
+          : r === 'pending'
+            ? t('substitutePending', { sex: patientSex })
+            : undefined,
+    sendLink: (r) => (r === 'role' ? tc('forbidden') : r === 'status' ? t('linkStatus') : undefined),
+  }
+}
+
+/* ---------------- Page top ---------------- */
+
+function VisitTop({ visit, reasons, onCancel, onSubstitute }) {
+  const t = useTranslations('homeCare.detail')
+  const locale = useLocale()
+  const top = useRouteTop({ crumbLabel: visit.id })
+  const why = useReasonText(sexOf(visit.patient))
+  if (!top) return null
+  const base = top.actions ?? {}
+  const secondary = base.secondary && {
+    ...base.secondary,
+    href: undefined,
+    onClick: onCancel,
+    disabledReason: why.cancel(reasons.cancel),
+  }
+  const primary = base.primary && {
+    ...base.primary,
+    href: undefined,
+    onClick: onSubstitute,
+    disabledReason: why.substitute(reasons.substitute),
+  }
+  // D10: at 768 only the round primary is drawn; the secondary moves into a ⋯ menu (Arabic: primary rightmost).
+  const more = secondary && (
+    <div key="more" className="lg:hidden">
+      <ResponsiveMenu
+        title={t('more')}
+        trigger={
+          <Button variant="outline" size="icon" shape="round" aria-label={t('more')}>
+            <Icon name="more" size={16} />
+          </Button>
+        }
+        items={[
+          {
+            key: 'cancel',
+            label: secondary.disabledReason ? <MenuReason label={secondary.label} reason={secondary.disabledReason} /> : secondary.label,
+            icon: 'close-circle',
+            variant: secondary.disabledReason ? undefined : 'destructive',
+            disabled: Boolean(secondary.disabledReason),
+            onSelect: onCancel,
+          },
+        ]}
+      />
+    </div>
+  )
+  const actions = <PageActions key="actions" actions={{ secondary, primary }} />
+  return (
+    <>
+      <PageCrumbs items={top.crumbs} />
+      <div data-slot="tabs-row" className="flex min-w-0 items-center justify-end gap-2">
+        {locale === 'ar' ? [actions, more] : [more, actions]}
+      </div>
+    </>
+  )
+}
+
+function MenuReason({ label, reason }) {
+  return (
+    <span className="flex flex-col">
+      <span>{label}</span>
+      <span className="type-caption text-muted-foreground">{reason}</span>
+    </span>
+  )
+}
+
+/* ---------------- Map ---------------- */
+
+function MapCard({ detail }) {
+  const t = useTranslations('homeCare.detail.map')
+  const locale = useLocale()
+  const { visit, map } = detail
+  const sex = sexOf(visit.patient)
+  const pins = map.pins.map((p) => ({
+    ...p,
+    label: p.kind === 'home' ? t('home', { sex }) : typeof p.label === 'object' && p.label ? pick(p.label, locale) : p.label,
+  }))
+  const eta = map.eta
+  const stats = eta
+    ? [
+        eta.leftAt && {
+          icon: 'timer-1',
+          text: t('left', { time: formatTime(eta.leftAt, locale) }),
+        },
+        eta.km != null && {
+          icon: 'routing-2',
+          text: t('km', { km: String(eta.km) }),
+        },
+        eta.etaMin != null && {
+          icon: 'clock',
+          text: t('arrivesIn', { n: eta.etaMin }),
+        },
+      ].filter(Boolean)
+    : undefined
+  return (
+    <Card className="gap-4 md:p-6">
+      <div className="flex items-center justify-between gap-3">
+        <h2 className="type-title text-foreground">{t('title')}</h2>
+        <VisitStatusBadge row={visit} />
+      </div>
+      <MapPlaceholder pins={pins} height={280} stats={stats} />
+      {!eta && <p className="type-caption text-muted-foreground">{t('noLive')}</p>}
+    </Card>
+  )
+}
+
+/* ---------------- Timeline ---------------- */
+
+function TimelineCard({ detail }) {
+  const t = useTranslations('homeCare.detail.timeline')
+  const locale = useLocale()
+  const n = useNames()
+  const { visit, timeline } = detail
+  const prac = visit.practitioner
+  const sex = sexOf(visit.patient)
+  const ps = sexOf(prac)
+  const time = (iso) => (iso ? formatTime(iso, locale) : null)
+  const dated = (iso) => (iso ? `${formatHijri(iso.slice(0, 10), locale, { year: false })} · ${time(iso)}` : null)
+  const steps = timeline.map((s) => {
+    let title
+    let sub = null
+    switch (s.key) {
+      case 'booked':
+        title = visit.source === 'portal' ? t('bookedPortal') : t('booked')
+        sub = dated(s.at)
+        break
+      case 'assigned':
+        title = prac && s.state !== 'current' ? t('assigned', { name: n.full(prac.name) }) : t('assignedPending')
+        sub = s.at ? [dated(s.at), s.auto ? t('auto') : null].filter(Boolean).join(' · ') : null
+        break
+      case 'left':
+        title = t('left', { prac: ps, sex })
+        sub = time(s.at)
+        break
+      case 'on-the-way':
+        title = t('onTheWay')
+        sub = s.etaAt ? t('eta', { time: time(s.etaAt) }) : null
+        break
+      case 'arrived':
+        title = t('arrived', { prac: ps })
+        sub = s.at ? `${time(s.at)} · ${t('byLocation')}` : t('byLocation')
+        break
+      case 'confirmed':
+        title = t('confirmed', { sex })
+        sub = s.at ? time(s.at) : t('codeHint')
+        break
+      case 'done':
+        title = t('done', { prac: ps })
+        sub = s.at ? `${time(s.at)} · ${t('settlement')}` : t('settlement')
+        break
+      case 'cancelled':
+        title = t('cancelled')
+        sub = time(s.at)
+        break
+      case 'not-home':
+        title = t('notHome', { sex })
+        sub = [time(s.at), s.timeLoggedMin != null ? t('timeLogged', { n: s.timeLoggedMin }) : null].filter(Boolean).join(' · ')
+        break
+      default:
+        title = s.key
+    }
+    return { key: s.key, state: s.state, title, sub }
+  })
+  return (
+    <Card className="gap-4 md:p-6">
+      <h2 className="type-title text-foreground">{t('title')}</h2>
+      <VisitTimeline steps={steps} label={t('title')} />
+    </Card>
+  )
+}
+
+/* ---------------- Side cards ---------------- */
+
+function Row({ label, children }) {
+  return (
+    <div className="flex items-start justify-between gap-4">
+      <dt className="shrink-0 type-body-sm text-muted-foreground">{label}</dt>
+      <dd className="min-w-0 text-end type-label-sm text-foreground">{children}</dd>
+    </div>
+  )
+}
+
+function PatientCard({ detail }) {
+  const t = useTranslations('homeCare')
+  const tp = useTranslations('homeCare.detail.patient')
+  const locale = useLocale()
+  const { visit, patient, plan } = detail
+  const sex = sexOf(patient)
+  const amount = formatMoney(visit.priceHalalas, locale)
+  const payment =
+    visit.money?.status === 'refunded'
+      ? tp('refunded', { sex, amount })
+      : visit.payment === 'clinic'
+        ? tp('payAtHome', { amount })
+        : tp('paidNabdi', { amount })
+  const note = visit.note ? pick(visit.note, locale) : null
+  return (
+    <Card className="gap-4 md:p-6">
+      <h2 className="type-title text-foreground">{tp('title', { sex })}</h2>
+      <div className="flex min-w-0 items-center gap-3">
+        <Avatar className="size-10 text-sm" aria-hidden="true">
+          <AvatarFallback className="bg-primary/10 font-medium text-primary">{pick(patient?.initials, locale)}</AvatarFallback>
+        </Avatar>
+        <div className="flex min-w-0 flex-col">
+          <span className="truncate type-label text-foreground">{pick(patient?.name, locale)}</span>
+          {patient?.age != null && <span className="type-caption text-muted-foreground">{tp('meta', { sex, age: patient.age })}</span>}
+        </div>
+      </div>
+      <dl className="flex flex-col gap-3">
+        <Row label={tp('district')}>{pick(visit.district?.name ?? patient?.district?.name, locale)}</Row>
+        <Row label={tp('service')}>{visit.serviceKey ? t(`services.${visit.serviceKey}`) : pick(visit.serviceName, locale)}</Row>
+        <Row label={tp('payment')}>
+          <span className="tabular-nums">{payment}</span>
+        </Row>
+        {plan && (
+          <Row label={tp('plan')}>
+            <Link
+              href={`/home-care/plans/${plan.id}`}
+              className="rounded-sm text-primary underline-offset-4 outline-none hover:underline focus-visible:ring-2 focus-visible:ring-ring"
+            >
+              {tp('planValue', {
+                n: plan.sessionNo ?? '—',
+                total: plan.total ?? '—',
+              })}
+            </Link>
+          </Row>
+        )}
+      </dl>
+      {note && (
+        <Alert variant="warning">
+          <AlertTitle>{tp('note', { sex, note })}</AlertTitle>
+        </Alert>
+      )}
+      <p className="type-caption text-muted-foreground">{tp('privacy')}</p>
+    </Card>
+  )
+}
+
+function PractitionerCard({ detail, onMessage }) {
+  const t = useTranslations('homeCare')
+  const tp = useTranslations('homeCare.detail.practitioner')
+  const tc = useTranslations('common.errors')
+  const n = useNames()
+  const { call, pending } = useCallPractitioner()
+  const { visit, practitioner: prac, rights } = detail
+  if (!prac) {
+    return (
+      <Card className="gap-4 md:p-6">
+        <h2 className="type-title text-foreground">{tp('title')}</h2>
+        <p className="type-body-sm text-muted-foreground">{tp('none')}</p>
+      </Card>
+    )
+  }
+  const sex = sexOf(prac)
+  const role = t(`profession.${prac.profession}`, { sex })
+  const meta = prac.rating ? tp('meta', { role, sex, rating: Number(prac.rating.value).toFixed(1) }) : tp('metaNoRating', { role })
+  const btn = (key, icon, label, onClick, ok) => {
+    const b = (
+      <Button
+        key={key}
+        variant="outline"
+        size="sm"
+        onClick={ok ? onClick : undefined}
+        disabled={!ok || (key === 'call' && pending)}
+        tabIndex={ok ? undefined : -1}
+        aria-hidden={ok ? undefined : 'true'}
+      >
+        <Icon name={icon} size={16} />
+        {label}
+      </Button>
+    )
+    return ok ? (
+      b
+    ) : (
+      <Blocked key={key} reason={tc('forbidden')} label={label}>
+        {b}
+      </Blocked>
+    )
+  }
+  return (
+    <Card className="gap-4 md:p-6">
+      <h2 className="type-title text-foreground">{tp('title')}</h2>
+      <div className="flex min-w-0 items-center gap-3">
+        <PractitionerAvatar practitioner={prac} />
+        <div className="flex min-w-0 flex-col">
+          <span className="truncate type-label text-foreground">{n.full(prac.name)}</span>
+          <span className="truncate type-caption text-muted-foreground">
+            <bdi>{meta}</bdi>
+          </span>
+        </div>
+      </div>
+      <div className="flex flex-wrap items-center gap-2">
+        {btn('call', 'call', tp('call', { sex }), () => call(visit), rights.call)}
+        {btn('message', 'message', tp('message', { sex }), onMessage, rights.message)}
+      </div>
+    </Card>
+  )
+}
+
+function SendLinkCard({ detail }) {
+  const t = useTranslations('homeCare.detail.send')
+  const { visit, patient, reasons } = detail
+  const sex = sexOf(patient)
+  const rows = useChannelRows(patient)
+  const why = useReasonText(sex)
+  const { send } = useSendTrackingLink()
+  return (
+    <SendToPatient
+      title={t('title', { sex })}
+      description={t('desc', { sex })}
+      channels={rows}
+      sendLabel={t('submit')}
+      layout="start"
+      onSend={(keys) => send(visit, keys)}
+      sendDisabledReason={why.sendLink(reasons.sendLink)}
+      className="h-auto"
+    />
+  )
+}
+
+function PendingAlert({ detail }) {
+  const t = useTranslations('homeCare.detail.pending')
+  const locale = useLocale()
+  const n = useNames()
+  const list = useChannelList()
+  const sub = detail.visit.substitution
+  if (sub?.status !== 'pending') return null
+  return (
+    <Alert variant="info" live>
+      <AlertTitle>
+        {t('title', {
+          sex: sexOf(detail.patient),
+          name: n.full(sub.toPractitioner?.name),
+        })}
+      </AlertTitle>
+      <AlertDescription>
+        {t('body', {
+          time: formatTime(sub.requestedAt, locale),
+          channels: list(sub.channels),
+        })}
+      </AlertDescription>
+    </Alert>
+  )
+}
+
+/* ---------------- View ---------------- */
+
+export function VisitDetailView({ detail }) {
+  const [open, setOpen] = React.useState(null) // 'cancel' | 'substitute' | 'message'
+  const visit = {
+    ...detail.visit,
+    patient: detail.patient ?? detail.visit.patient,
+  }
+  const set = (k) => (o) => setOpen(o ? k : null)
+  return (
+    <>
+      <VisitTop visit={visit} reasons={detail.reasons} onCancel={() => setOpen('cancel')} onSubstitute={() => setOpen('substitute')} />
+      <PendingAlert detail={detail} />
+      <div className="flex min-w-0 flex-col gap-4 lg:flex-row lg:items-start">
+        <div className="flex min-w-0 flex-1 flex-col gap-4">
+          <MapCard detail={detail} />
+          <TimelineCard detail={detail} />
+        </div>
+        <div className="flex w-full min-w-0 flex-col gap-4 lg:w-[380px] lg:shrink-0">
+          <PatientCard detail={detail} />
+          <PractitionerCard detail={detail} onMessage={() => setOpen('message')} />
+          <SendLinkCard detail={detail} />
+        </div>
+      </div>
+      <SubstituteDialog visit={visit} open={open === 'substitute'} onOpenChange={set('substitute')} />
+      <CancelVisitAlert visit={visit} open={open === 'cancel'} onOpenChange={set('cancel')} />
+      <MessageDialog visit={visit} open={open === 'message'} onOpenChange={set('message')} />
+    </>
+  )
+}
+
+/* ---------------- Loading ---------------- */
+
+export function VisitDetailSkeleton() {
+  const block = (h) => <Skeleton className={cn('w-full rounded-xl', h)} />
+  return (
+    <div className="flex min-w-0 flex-col gap-4 lg:flex-row lg:items-start" aria-busy="true">
+      <div className="flex min-w-0 flex-1 flex-col gap-4">
+        {block('h-[408px]')}
+        {block('h-[470px]')}
+      </div>
+      <div className="flex w-full flex-col gap-4 lg:w-[380px] lg:shrink-0">
+        {block('h-[340px]')}
+        {block('h-[180px]')}
+        {block('h-[400px]')}
+      </div>
+    </div>
+  )
+}

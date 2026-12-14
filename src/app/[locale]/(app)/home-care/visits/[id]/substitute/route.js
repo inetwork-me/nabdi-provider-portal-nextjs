@@ -25,7 +25,14 @@ export async function GET(request, { params }) {
   const now = nowFor(s.settings)
   const candidates = d.substituteCandidates.map((c) => {
     const p = practitioners.find((x) => x.id === c.practitionerId)
-    return { ...c, eta: c.ok && p && raw ? substituteEta(p, raw, districts, now) : null }
+    return {
+      ...c,
+      eta: c.ok && p && raw ? substituteEta(p, raw, districts, now) : null,
+    }
   })
-  return ok({ candidates, reason: d.reasons.substitute, reasons: d.substituteReasons })
+  return ok({
+    candidates,
+    reason: d.reasons.substitute,
+    reasons: d.substituteReasons,
+  })
 }

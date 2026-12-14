@@ -110,7 +110,12 @@ export function SubstituteDialog({ visit, open, onOpenChange, onDone }) {
       .then((r) => r.json())
       .then((res) => {
         if (!alive) return
-        if (!res?.ok) return setData({ error: res?.error ?? 'server', candidates: [], reasons: [] })
+        if (!res?.ok)
+          return setData({
+            error: res?.error ?? 'server',
+            candidates: [],
+            reasons: [],
+          })
         setData(res)
         setPracId((cur) => cur ?? res.candidates.find((c) => c.ok)?.practitionerId)
       })
@@ -130,7 +135,10 @@ export function SubstituteDialog({ visit, open, onOpenChange, onDone }) {
     value: c.practitionerId,
     disabled: !c.ok,
     label: c.ok
-      ? td('option', { name: n.full(c.practitioner?.name), role: role(c.practitioner ?? {}) })
+      ? td('option', {
+          name: n.full(c.practitioner?.name),
+          role: role(c.practitioner ?? {}),
+        })
       : `${td('option', { name: n.full(c.practitioner?.name), role: role(c.practitioner ?? {}) })} · ${t(`reason.${c.reason}`, { sex: sexOf(c.practitioner) })}`,
   }))
   const reasons = data?.reasons?.length ? data.reasons : ['late', 'emergency', 'load']
@@ -143,7 +151,10 @@ export function SubstituteDialog({ visit, open, onOpenChange, onDone }) {
     const res = await run(
       'substitute-request',
       { id: visit.id, practitionerId: pracId, reason, channels },
-      { success: [t('toasts.substitute'), t('toasts.substituteDesc', { sex: patientSex })], tone: 'info' },
+      {
+        success: [t('toasts.substitute'), t('toasts.substituteDesc', { sex: patientSex })],
+        tone: 'info',
+      },
     )
     if (res) {
       onOpenChange?.(false)
@@ -196,7 +207,10 @@ export function SubstituteDialog({ visit, open, onOpenChange, onDone }) {
                   setReason(v)
                   setErr(null)
                 }}
-                options={reasons.map((r) => ({ value: r, label: t(`substituteReason.${r}`) }))}
+                options={reasons.map((r) => ({
+                  value: r,
+                  label: t(`substituteReason.${r}`),
+                }))}
                 invalid={err === 'reason'}
               />
             </Field>
@@ -218,7 +232,12 @@ export function SubstituteDialog({ visit, open, onOpenChange, onDone }) {
             </span>
           </div>
           <Alert variant="warning">
-            <AlertTitle>{td('approval', { sex: patientSex, name: cur ? n.first(cur.name) : '' })}</AlertTitle>
+            <AlertTitle>
+              {td('approval', {
+                sex: patientSex,
+                name: cur ? n.first(cur.name) : '',
+              })}
+            </AlertTitle>
           </Alert>
           <ChannelChoices legend={td('channels', { sex: patientSex })} patient={visit.patient} value={channels} onChange={setChannels} />
         </ResponsiveDialogBody>
@@ -249,7 +268,13 @@ export function CancelVisitAlert({ visit, open, onOpenChange, onDone }) {
   const prac = visit.practitioner
   const confirm = async (e) => {
     e.preventDefault()
-    const res = await run('cancel-visit', { id: visit.id }, { success: [t('toasts.cancelled'), t('toasts.cancelledDesc', { id: visit.id, sex })] })
+    const res = await run(
+      'cancel-visit',
+      { id: visit.id },
+      {
+        success: [t('toasts.cancelled'), t('toasts.cancelledDesc', { id: visit.id, sex })],
+      },
+    )
     if (res) {
       onOpenChange?.(false)
       onDone?.(res)
@@ -261,7 +286,12 @@ export function CancelVisitAlert({ visit, open, onOpenChange, onDone }) {
         <AlertDialogHeader>
           <AlertDialogTitle>{td('title', { id: visit.id })}</AlertDialogTitle>
           <AlertDialogDescription>
-            {td('desc', { sex, hasPrac: prac ? 'yes' : 'no', name: prac ? n.first(prac.name) : '', prac: sexOf(prac) })}
+            {td('desc', {
+              sex,
+              hasPrac: prac ? 'yes' : 'no',
+              name: prac ? n.first(prac.name) : '',
+              prac: sexOf(prac),
+            })}
           </AlertDialogDescription>
         </AlertDialogHeader>
         <AlertDialogFooter>
@@ -283,7 +313,10 @@ export function useSendTrackingLink() {
   const list = useChannelList()
   const { run, pending } = useModuleAction('homeCare')
   const send = React.useCallback(
-    (visit, channels) => run('send-tracking-link', channels ? { id: visit.id, channels } : { id: visit.id }, { success: (res) => [t('toasts.link'), list(res.sent)] }),
+    (visit, channels) =>
+      run('send-tracking-link', channels ? { id: visit.id, channels } : { id: visit.id }, {
+        success: (res) => [t('toasts.link'), list(res.sent)],
+      }),
     [run, t, list],
   )
   return { send, pending }
@@ -351,7 +384,11 @@ export function MessageDialog({ visit, open, onOpenChange, onDone }) {
   const submit = async () => {
     const v = text.trim()
     if (!v) return setErr(true)
-    const res = await run('message', { id: visit.id, text: v.slice(0, 500) }, { success: [t('toasts.msg'), n.full(prac.name)], refresh: false })
+    const res = await run(
+      'message',
+      { id: visit.id, text: v.slice(0, 500) },
+      { success: [t('toasts.msg'), n.full(prac.name)], refresh: false },
+    )
     if (res) {
       onOpenChange?.(false)
       onDone?.(res)
@@ -407,7 +444,16 @@ export function useCallPractitioner() {
   const n = useNames()
   const { run, pending } = useModuleAction('homeCare')
   const call = React.useCallback(
-    (visit) => run('call', { id: visit.id }, { success: [t('toasts.call'), t('toasts.callDesc', { name: n.first(visit.practitioner?.name) })], tone: 'info', refresh: false }),
+    (visit) =>
+      run(
+        'call',
+        { id: visit.id },
+        {
+          success: [t('toasts.call'), t('toasts.callDesc', { name: n.first(visit.practitioner?.name) })],
+          tone: 'info',
+          refresh: false,
+        },
+      ),
     [run, t, n],
   )
   return { call, pending }
