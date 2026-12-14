@@ -60,7 +60,9 @@ export function hijriMonthLength(year, month) {
 
 export function hijriMonthName(month, locale = 'ar', style = 'long') {
   const iso = fromHijri(1448, month, 15)
-  return fmt(`${locale}-u-ca-${CAL}-nu-latn`, { month: style }).format(parseISO(iso))
+  const name = fmt(`${locale}-u-ca-${CAL}-nu-latn`, { month: style }).format(parseISO(iso))
+  // Figma spells the last two months 'Dhu al-Qadah' / 'Dhu al-Hijjah' (ICU: 'Dhuʻl-…').
+  return locale === 'en' ? name.replace(/^Dhuʻl-Qiʻdah$/, 'Dhu al-Qadah').replace(/^Dhuʻl-Hijjah$/, 'Dhu al-Hijjah') : name
 }
 export function gregorianMonthName(month, locale = 'ar', style = 'long') {
   return fmt(`${locale}-u-nu-latn`, { month: style }).format(new Date(Date.UTC(2026, month - 1, 15, 12)))
