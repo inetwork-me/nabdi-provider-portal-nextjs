@@ -1,1 +1,275 @@
-{}
+{
+  "top": {
+    "more": "More actions"
+  },
+  "range": "{from} to {to}",
+  "settlements": {
+    "stats": {
+      "payingToday": {
+        "label": "Paying today",
+        "sub": "SAR · week of {range}",
+        "none": "No transfer today"
+      },
+      "collecting": {
+        "label": "Collecting this week",
+        "sub": "SAR · paid Sun {date}",
+        "subInvoice": "SAR · paid Sun {date} · after the {amount} Nabdi invoice"
+      },
+      "held": {
+        "label": "Held for upcoming sessions",
+        "sub": "SAR · released once the patient confirms"
+      },
+      "refunds": {
+        "label": "Refunds, last 30 days",
+        "sub": "SAR · {count, plural, =0 {no request awaiting you} one {1 request awaiting you} other {# requests awaiting you}}"
+      }
+    },
+    "bank": {
+      "title": "Bank account",
+      "verified": "Verified",
+      "pending": "Being verified",
+      "bank": "Bank",
+      "iban": "IBAN",
+      "holder": "Account name",
+      "note": "Change it in Settings › Bank & collection; we verify it before the first transfer.",
+      "none": "No bank account yet. Add one in Settings › Bank & collection."
+    },
+    "collect": {
+      "title": "How patients pay",
+      "myfatoorah": "MyFatoorah",
+      "myfatoorahSub": "mada · cards · Apple Pay",
+      "tamara": "Tamara",
+      "tamaraSub": "Split in 4, interest-free",
+      "cash": "Cash at clinic",
+      "cashSub": "Its commission goes on the monthly Nabdi invoice",
+      "active": "Active",
+      "allowed": "Allowed",
+      "off": "Off"
+    },
+    "table": {
+      "title": "Weekly settlements",
+      "titleAll": "All settlements",
+      "note": "Amounts in SAR incl. VAT",
+      "orgWide": "Whole-hospital settlement: one transfer a week for every branch",
+      "caption": "Weekly settlements, newest first"
+    },
+    "cols": {
+      "week": "Week",
+      "sessions": "Sessions",
+      "value": "Sessions value",
+      "comm": "Nabdi {rate}",
+      "fees": "Payment {rate}",
+      "refunds": "Refunds",
+      "net": "Net",
+      "status": "Status",
+      "pdf": "PDF"
+    },
+    "row": {
+      "meta": "{count} sessions · value {value}",
+      "netCaption": "Net",
+      "open": "Open the settlement {range}",
+      "pdf": "Download PDF · Settlement {date}"
+    },
+    "foot": {
+      "showing": "Showing the last 6 weeks",
+      "showingAll": "Showing {count} of {total} weeks",
+      "all": "All settlements",
+      "recent": "Last 6 weeks"
+    }
+  },
+  "detail": {
+    "stats": {
+      "value": {
+        "label": "Sessions value",
+        "sub": "SAR · {count, plural, =0 {no confirmed sessions} one {# confirmed session} other {# confirmed sessions}}"
+      },
+      "commFees": {
+        "label": "Commission and fees",
+        "sub": "SAR · Nabdi {rate} and payment {fee}"
+      },
+      "refunds": {
+        "label": "Refunds",
+        "sub": "SAR · {count, plural, =0 {no refunds} one {1 request} other {# requests}}"
+      },
+      "net": {
+        "label": "Your net",
+        "today": "SAR · paid today",
+        "paid": "SAR · paid {date}",
+        "later": "SAR · paid Sun {date}"
+      }
+    },
+    "lines": {
+      "title": "Sessions in this settlement",
+      "note": "SAR incl. VAT",
+      "caption": "Settlement sessions",
+      "patient": "Patient and service",
+      "value": "Value",
+      "comm": "Nabdi",
+      "fees": "Payment",
+      "net": "Net",
+      "status": "Status",
+      "session": "session {n}",
+      "home": "home",
+      "meta768": "{date} · value {value}",
+      "showing": "Showing {count} of {total} sessions",
+      "branch": "Branch",
+      "allBranches": "All branches",
+      "openInvoice": "Open {patient}'s invoice",
+      "empty": "No confirmed sessions in this settlement yet."
+    },
+    "breakdown": {
+      "title": "How your net is worked out",
+      "value": "Sessions value",
+      "comm": "Nabdi {rate}",
+      "fees": "Payment {rate}",
+      "refunds": "Refunds",
+      "nabdiInvoice": "Monthly Nabdi invoice",
+      "net": "Your net",
+      "cashNote": "Cash-payment commission ({amount}) isn’t deducted here; it comes on the monthly Nabdi invoice.",
+      "invoiceNote": "The monthly Nabdi invoice {id} ({amount}) is deducted here."
+    },
+    "transfer": {
+      "title": "Transfer",
+      "closed": "Settlement closed",
+      "closedNext": "Settlement closes",
+      "checked": "Checked by Nabdi",
+      "checkedNext": "Checked by Nabdi",
+      "sent": "Sent to the bank",
+      "sentNext": "Sent to the bank",
+      "reached": "Reached your account",
+      "reachedNext": "Reaches your account",
+      "withinDay": "Within 1 working day",
+      "steps": "Transfer steps"
+    },
+    "issues": {
+      "open": "We have your issue ({type}) · reply by {date}",
+      "answered": "Nabdi answered your issue ({type})"
+    }
+  },
+  "statements": {
+    "docs": {
+      "weekly": {
+        "title": "Weekly settlement statement",
+        "period": "Last week: {range}"
+      },
+      "monthly": {
+        "title": "Monthly account statement",
+        "period": "{month} · all settlements and invoices"
+      },
+      "nabdi-invoice": {
+        "title": "Monthly Nabdi invoice",
+        "period": "Cash-payment commission · {month} · {amount}",
+        "periodNone": "Cash-payment commission · {month} · no invoice",
+        "badge": "Deducted from the {date} settlement"
+      },
+      "vat": {
+        "title": "VAT report",
+        "period": "Q{q} {year} · for your VAT return"
+      },
+      "annual": {
+        "title": "Annual statement",
+        "period": "{year} · for your auditor"
+      },
+      "refunds": {
+        "title": "Refunds report",
+        "period": "Last 3 months · with reasons"
+      }
+    },
+    "download": "Download",
+    "downloadAria": "Download {title}",
+    "formats": "Formats",
+    "charts": {
+      "byService": "Revenue by service",
+      "byChannel": "Revenue by booking channel",
+      "period": "Period",
+      "empty": "No revenue in this month."
+    },
+    "services": {
+      "physio": "Physiotherapy sessions",
+      "homeNursing": "Home nursing visits",
+      "clinic": "Clinic consultations",
+      "lab": "Lab tests and samples",
+      "imaging": "Imaging"
+    },
+    "channels": {
+      "nabdi": "Booked through Nabdi",
+      "online": "Online booking",
+      "walkin": "Walk-in"
+    }
+  },
+  "dialogs": {
+    "statement": {
+      "title": "Download statement",
+      "desc": "Choose the statement type and period",
+      "type": "Statement type",
+      "from": "From date",
+      "to": "To date",
+      "branch": "Branch",
+      "allBranches": "All branches",
+      "format": "Format",
+      "pdf": "PDF",
+      "pdfSub": "For printing and records",
+      "excel": "Excel",
+      "excelSub": "For your accountant",
+      "only": "This statement comes as {format} only",
+      "cancel": "Cancel",
+      "submit": "Download"
+    },
+    "issue": {
+      "title": "Report an issue with this settlement",
+      "desc": "Week of {range} · {amount}",
+      "type": "What’s the issue?",
+      "typePlaceholder": "Choose the issue",
+      "types": {
+        "missing-session": "A session is missing",
+        "wrong-amount": "Wrong amount",
+        "refund": "A refund wasn’t deducted right",
+        "other": "Something else"
+      },
+      "details": "Details",
+      "detailsPlaceholder": "e.g. Salma Al-Shehri’s session on 2 Rajab was code-confirmed but isn’t in the statement.",
+      "counter": "{n} of 500",
+      "note": "We reply within 1 working day and the transfer isn’t held. Any difference is added to the next settlement.",
+      "typeRequired": "Choose the issue.",
+      "cancel": "Cancel",
+      "send": "Send"
+    }
+  },
+  "print": {
+    "settlementTitle": "Weekly settlement statement",
+    "week": "Week of {range}",
+    "issuedAt": "Issued",
+    "vat": "VAT number",
+    "cr": "CR",
+    "bank": "Bank account",
+    "transfer": "Transfer",
+    "status": "Status",
+    "lines": "Sessions ({count})",
+    "refunds": "Refunds this week",
+    "patient": "Patient",
+    "service": "Service",
+    "date": "Date",
+    "invoice": "Invoice",
+    "amount": "Amount",
+    "providerCost": "Off your net",
+    "print": "Print or save as PDF",
+    "footer": "Statement from the Nabdi provider portal · amounts in SAR incl. VAT",
+    "period": "Period",
+    "branch": "Branch",
+    "total": "Total",
+    "weeks": "Settlements",
+    "invoices": "Invoices ({count})",
+    "month": "Month",
+    "nabdiInvoiceRow": "{rate} commission on Nabdi bookings paid at the clinic ({count} payments)",
+    "noRows": "Nothing in this period.",
+    "sales": "Sales",
+    "salesVat": "VAT on sales",
+    "credit": "Credit notes",
+    "creditVat": "VAT on credit notes",
+    "creditNotes": "Credit notes ({count})",
+    "reason": "Reason",
+    "auto": "Automatic",
+    "yes": "Yes",
+    "no": "No"
+  }
+}
