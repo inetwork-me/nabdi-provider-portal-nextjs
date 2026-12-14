@@ -1,1 +1,131 @@
-{}
+{
+  "invoices": {
+    "zatcaNote": "An invoice is issued automatically with every payment, as a ZATCA simplified tax invoice.",
+    "search": "Search by invoice number or patient",
+    "rangeLabel": "Period",
+    "statusLabel": "Status",
+    "methodLabel": "Payment method",
+    "range": {
+      "7d": "Last 7 days",
+      "30d": "Last 30 days",
+      "90d": "Last 90 days",
+      "all": "All time"
+    },
+    "statusAll": "All statuses",
+    "methodAll": "All methods",
+    "cols": {
+      "id": "Invoice no.",
+      "patient": "Patient",
+      "date": "Date",
+      "amount": "Amount (SAR)",
+      "method": "Payment",
+      "status": "Status",
+      "sent": "Sent to patient",
+      "actions": "Actions"
+    },
+    "caption": "Invoices",
+    "services": "{n} services",
+    "notSent": "Not sent",
+    "showing": "Showing {shown} of {total} invoices",
+    "rowSend": "Send {id} to the patient",
+    "rowMore": "Options for {id}",
+    "noResults": {
+      "title": "No invoices found",
+      "body": "Try another word or change the period and status.",
+      "action": "Reset filters"
+    },
+    "empty": {
+      "title": "No invoices yet",
+      "body": "As soon as a patient pays, their invoice shows up here automatically."
+    }
+  },
+  "rowMenu": {
+    "open": "Open invoice",
+    "send": "Send to patient",
+    "pdf": "Download PDF",
+    "refund": "Refund"
+  },
+  "invoice": {
+    "more": "More actions",
+    "doc": {
+      "title": "Simplified tax invoice",
+      "print": "Print",
+      "downloadPdf": "Download PDF",
+      "issuer": "{org} · {branch}",
+      "vatNo": "VAT no. {vat}",
+      "cr": "CR {cr} · {city}",
+      "qr": "ZATCA QR",
+      "qrLabel": "ZATCA QR for invoice {id}",
+      "meta": {
+        "invoiceNo": "Invoice no.",
+        "date": "Date",
+        "gregorian": "Gregorian date",
+        "patient": "Patient",
+        "case": "Case",
+        "booking": "Booking",
+        "visit": "Home visit"
+      },
+      "lines": {
+        "caption": "Invoice services",
+        "service": "Service",
+        "qty": "Qty",
+        "unit": "Unit price",
+        "total": "Total"
+      },
+      "subtotal": "Subtotal excl. VAT",
+      "vat": "VAT 15%",
+      "total": "Total",
+      "creditNote": "Credit note {id} · {date}",
+      "netAfterRefunds": "Net after refunds"
+    },
+    "pay": {
+      "title": "Payment",
+      "method": "Method",
+      "methodInstalments": "{method} · {n} instalments",
+      "txn": "Transaction",
+      "nabdiFee": "Nabdi {rate}",
+      "processingFee": "Payment {rate}",
+      "refunded": "Refunded",
+      "youReceive": "You receive",
+      "note": {
+        "tamara": "Tamara pays you in full and the patient pays them in instalments. Released as each session is confirmed with the patient’s code.",
+        "online": "Paid out in the weekly settlement once the patient confirms the session with their code.",
+        "clinic": "Taken at the clinic; not part of the weekly settlement.",
+        "clinicNabdi": "Taken at the clinic. Nabdi’s commission on it comes on the monthly Nabdi invoice."
+      }
+    },
+    "send": {
+      "title": "Send the invoice to the patient",
+      "sub": "Channels from the patient’s profile",
+      "now": "Send now"
+    }
+  },
+  "channelRows": {
+    "sms": "{sex, select, f {To her registered mobile} other {To his registered mobile}}",
+    "whatsapp": "Same number",
+    "app": "App notification",
+    "email": "{sex, select, f {To her email on file} other {To his email on file}}",
+    "print": "Print and hand it over at the clinic",
+    "sent": "Sent {date} · {time}",
+    "none": {
+      "sms": "No mobile on file",
+      "whatsapp": "No WhatsApp on file",
+      "app": "{sex, select, f {She doesn’t use the Nabdi app} other {He doesn’t use the Nabdi app}}",
+      "email": "No email on file"
+    }
+  },
+  "dialogs": {
+    "sendInvoice": {
+      "title": "Send the invoice to the patient",
+      "group": "Channels from the patient’s profile",
+      "privacy": "We send a secure link to the invoice; contact numbers stay hidden from you.",
+      "cancel": "Cancel",
+      "send": "Send"
+    }
+  },
+  "print": {
+    "toolbar": "Print tools",
+    "print": "Print",
+    "hint": "To download it as a PDF, choose “Save as PDF” in the print window."
+  }
+}

@@ -1,1 +1,120 @@
-{}
+{
+  "payments": {
+    "title": "عمليات الدفع",
+    "periodLabel": "الفترة",
+    "range": {
+      "7d": "آخر 7 أيام",
+      "30d": "آخر 30 يوم",
+      "90d": "آخر 90 يوم",
+      "all": "كل الفترات"
+    },
+    "cols": {
+      "id": "رقم العملية",
+      "patient": "المريض",
+      "invoice": "الفاتورة",
+      "amount": "المبلغ (ر.س)",
+      "method": "الطريقة",
+      "gateway": "البوابة",
+      "status": "الحالة",
+      "time": "الوقت"
+    },
+    "caption": "عمليات الدفع",
+    "showing": "يعرض {shown} من {total} عملية",
+    "openInvoice": "افتح الفاتورة {id}",
+    "empty": {
+      "title": "ما فيه عمليات بهالفترة",
+      "body": "جرّب فترة أطول."
+    }
+  },
+  "refunds": {
+    "title": "طلبات الاسترداد",
+    "note": "عمولة نبضي ترجع لك بنفس نسبة المبلغ المسترد، ورسوم الدفع ما ترجع.",
+    "list": "طلبات الاسترداد من المرضى",
+    "reason": "«{text}»",
+    "dest": "{method, select, mada {لمدى} card {{sex, select, f {لبطاقتها} other {لبطاقته}}} applePay {لـApple Pay} tamara {لتمارا} cash {نقد} other {لطريقة الدفع}}",
+    "eta": "{key, select, tamara {خلال 3 أيام عمل} cash {بالعيادة} other {خلال 5 إلى 10 أيام عمل}}",
+    "when": {
+      "awaiting": "طلبته {date} · {time} · ردّ خلال 48 ساعة",
+      "refunding": "وافقت {date} · يرجع {dest} {eta}",
+      "refunded": "رجعت {dest} {date}",
+      "auto": " · تلقائي لأن الإلغاء منكم",
+      "declined": "رفضتها {date} · {reason}",
+      "overdue": "عدّت 48 ساعة بدون رد، والطلب الحين عند نبضي",
+      "disputed": "{sex, select, f {اعترضت على الرفض} other {اعترض على الرفض}}، ونبضي يرد خلال يومين عمل"
+    },
+    "decline": "ارفض",
+    "approve": "وافق واسترد",
+    "openInvoice": "افتح الفاتورة",
+    "empty": {
+      "title": "ما فيه طلبات استرداد",
+      "body": "لما يطلب مريض استرداد من تطبيق نبضي، يطلع طلبه هنا وترد عليه خلال 48 ساعة."
+    }
+  },
+  "dialogs": {
+    "refund": {
+      "title": "استرداد",
+      "sub": "{id} · {name} · {amount}",
+      "kind": "وش تسترد؟",
+      "partial": "جزء من المبلغ",
+      "full": "المبلغ كامل",
+      "amount": "المبلغ (ر.س)",
+      "upTo": "لين {max}",
+      "reason": "السبب",
+      "reasonPlaceholder": "اختر السبب",
+      "reasons": {
+        "not-done": "جلسة ما انعملت",
+        "cancelled-by-us": "انلغت من عندنا",
+        "partly-delivered": "الخدمة ما اكتملت",
+        "other": "سبب ثاني"
+      },
+      "note": "اكتب السبب",
+      "notePlaceholder": "وش صار بالضبط؟",
+      "toPatient": "يرجع للمريض",
+      "commission": "ترجع لك عمولة نبضي",
+      "net": "ينقص من صافيك",
+      "loading": "نحسب المبلغ…",
+      "feeNote": {
+        "tamara": "يرجع لتمارا وهي تعدّل أقساط المريض خلال 3 أيام عمل. رسوم الدفع {fee} ما ترجع.",
+        "card": "يرجع {dest} خلال 5 إلى 10 أيام عمل. رسوم الدفع {fee} ما ترجع.",
+        "cash": "تسلّم المبلغ للمريض نقد بالعيادة، وما عليه رسوم دفع."
+      },
+      "cancel": "إلغاء",
+      "confirm": "أكّد الاسترداد"
+    },
+    "approve": {
+      "title": "توافق على استرداد {amount} ل{name}؟",
+      "body": "يرجع {dest} {eta}، وينقص صافيك {cost}. {sex, select, f {نبلغها بالقنوات اللي في ملفها} other {نبلغه بالقنوات اللي في ملفه}}.",
+      "bodyHeld": "يرجع {dest} {eta}، وما ينقص من صافيك شي لأن المبلغ لسا ما انصرف لك. {sex, select, f {نبلغها بالقنوات اللي في ملفها} other {نبلغه بالقنوات اللي في ملفه}}.",
+      "dest": "{method, select, mada {لمدى} card {{sex, select, f {لبطاقتها} other {لبطاقته}}} applePay {لـApple Pay} tamara {لتمارا} cash {نقد} other {لطريقة الدفع}}",
+      "loading": "نحسب المبلغ…",
+      "back": "تراجع",
+      "confirm": "وافق واسترد"
+    },
+    "decline": {
+      "title": "ارفض طلب الاسترداد",
+      "sub": "{name} · {amount}",
+      "reason": "السبب",
+      "reasonPlaceholder": "اختر السبب",
+      "message": "{sex, select, f {رسالة للمريضة} other {رسالة للمريض}}",
+      "messagePlaceholder": "{sex, select, f {وضّح لها ليش رفضت الطلب} other {وضّح له ليش رفضت الطلب}}",
+      "dispute": "{sex, select, f {لو اعترضت} other {لو اعترض}}، نبضي يراجع الطلب ويرد خلال يومين عمل.",
+      "cancel": "إلغاء",
+      "confirm": "ارفض الطلب",
+      "reasons": {
+        "fully-delivered": "الخدمة انقدمت كاملة",
+        "after-deadline": "الطلب جا بعد المهلة",
+        "other": "سبب ثاني"
+      }
+    }
+  },
+  "toastsB": {
+    "refunded": {
+      "title": "انرسل الاسترداد",
+      "body": "{amount} ل{name} {gateway, select, tamara {عن طريق تمارا} myfatoorah {عن طريق ماي فاتورة} other {نقد بالعيادة}}"
+    },
+    "approved": {
+      "title": "وافقت على الاسترداد",
+      "body": "{name} · {amount} · {sex, select, f {بلّغناها} other {بلّغناه}}"
+    }
+  }
+}

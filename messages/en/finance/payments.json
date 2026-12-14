@@ -1,1 +1,120 @@
-{}
+{
+  "payments": {
+    "title": "Payment transactions",
+    "periodLabel": "Period",
+    "range": {
+      "7d": "Last 7 days",
+      "30d": "Last 30 days",
+      "90d": "Last 90 days",
+      "all": "All time"
+    },
+    "cols": {
+      "id": "Transaction",
+      "patient": "Patient",
+      "invoice": "Invoice",
+      "amount": "Amount (SAR)",
+      "method": "Method",
+      "gateway": "Gateway",
+      "status": "Status",
+      "time": "Time"
+    },
+    "caption": "Payment transactions",
+    "showing": "Showing {shown} of {total} transactions",
+    "openInvoice": "Open invoice {id}",
+    "empty": {
+      "title": "No transactions in this period",
+      "body": "Try a longer period."
+    }
+  },
+  "refunds": {
+    "title": "Refund requests",
+    "note": "Nabdi’s commission is returned in proportion; payment fees aren’t.",
+    "list": "Refund requests from patients",
+    "reason": "“{text}”",
+    "dest": "{method, select, mada {to mada} card {to the card} applePay {to Apple Pay} tamara {to Tamara} cash {in cash} other {to the payment method}}",
+    "eta": "{key, select, tamara {in 3 working days} cash {at the clinic} other {in 5 to 10 working days}}",
+    "when": {
+      "awaiting": "Requested {date} · {time} · reply within 48 h",
+      "refunding": "Approved {date} · back {dest} {eta}",
+      "refunded": "Back {dest} {date}",
+      "auto": " · automatic, cancelled by you",
+      "declined": "Declined {date} · {reason}",
+      "overdue": "48 hours passed without a reply; the request is now with Nabdi",
+      "disputed": "{sex, select, f {She disputed the decline} other {He disputed the decline}}; Nabdi replies within 2 working days"
+    },
+    "decline": "Decline",
+    "approve": "Approve & refund",
+    "openInvoice": "Open invoice",
+    "empty": {
+      "title": "No refund requests",
+      "body": "When a patient asks for a refund in the Nabdi app, it shows up here and you reply within 48 hours."
+    }
+  },
+  "dialogs": {
+    "refund": {
+      "title": "Refund",
+      "sub": "{id} · {name} · {amount}",
+      "kind": "What are you refunding?",
+      "partial": "Part of the amount",
+      "full": "The full amount",
+      "amount": "Amount (SAR)",
+      "upTo": "Up to {max}",
+      "reason": "Reason",
+      "reasonPlaceholder": "Choose a reason",
+      "reasons": {
+        "not-done": "Session not done",
+        "cancelled-by-us": "Cancelled by us",
+        "partly-delivered": "Service not fully delivered",
+        "other": "Other reason"
+      },
+      "note": "Write the reason",
+      "notePlaceholder": "What happened exactly?",
+      "toPatient": "Back to the patient",
+      "commission": "Nabdi commission returned",
+      "net": "Taken from your net",
+      "loading": "Working out the amounts…",
+      "feeNote": {
+        "tamara": "It goes back to Tamara, who adjusts the patient’s instalments within 3 working days. The {fee} payment fee isn’t returned.",
+        "card": "It goes back {dest} within 5 to 10 working days. The {fee} payment fee isn’t returned.",
+        "cash": "Hand the amount back to the patient in cash at the clinic; there’s no payment fee."
+      },
+      "cancel": "Cancel",
+      "confirm": "Confirm refund"
+    },
+    "approve": {
+      "title": "Approve a {amount} refund?",
+      "body": "{name} gets it back {dest} {eta} and {cost} comes off your net. {sex, select, f {We tell her on the channels in her profile} other {We tell him on the channels in his profile}}.",
+      "bodyHeld": "{name} gets it back {dest} {eta}; nothing comes off your net because the money hasn’t been paid out to you yet. {sex, select, f {We tell her on the channels in her profile} other {We tell him on the channels in his profile}}.",
+      "dest": "{method, select, mada {on mada} card {on the card} applePay {on Apple Pay} tamara {through Tamara} cash {in cash} other {on the payment method}}",
+      "loading": "Working out the amounts…",
+      "back": "Back",
+      "confirm": "Approve & refund"
+    },
+    "decline": {
+      "title": "Decline the refund request",
+      "sub": "{name} · {amount}",
+      "reason": "Reason",
+      "reasonPlaceholder": "Choose a reason",
+      "message": "Message to the patient",
+      "messagePlaceholder": "{sex, select, f {Explain to her why you declined} other {Explain to him why you declined}}",
+      "dispute": "{sex, select, f {If she disputes it} other {If he disputes it}}, Nabdi reviews the request and replies within 2 working days.",
+      "cancel": "Cancel",
+      "confirm": "Decline request",
+      "reasons": {
+        "fully-delivered": "The service was fully delivered",
+        "after-deadline": "The request came after the deadline",
+        "other": "Other reason"
+      }
+    }
+  },
+  "toastsB": {
+    "refunded": {
+      "title": "Refund sent",
+      "body": "{amount} to {name} {gateway, select, tamara {via Tamara} myfatoorah {via MyFatoorah} other {in cash at the clinic}}"
+    },
+    "approved": {
+      "title": "Refund approved",
+      "body": "{name} · {amount} · {sex, select, f {she’s been told} other {he’s been told}}"
+    }
+  }
+}
