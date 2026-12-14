@@ -120,7 +120,7 @@ out('permissions', [
 
 out('settings', {
   today: '2026-12-13', // Sunday 4 Rajab 1448 (DEMO_TODAY)
-  now: '2026-12-13T09:40:00+03:00', // demo clock for timers (morning: «صباح الخير»; settlement sent 8:05 AM)
+  now: '2026-12-13T10:40:00+03:00', // demo clock = Figma's pause dialog (now 10:40, «لساعة» → 11:40 AM); still morning («صباح الخير»)
   currentUserId: 'u-sarah',
   currentBranchId: 'aziziyah',
   demoCounts: { bookings: 4, 'home-care': 3, reviews: 2, notifications: 5 }, // Wave 1 stand-in until module seeds exist

@@ -12,7 +12,7 @@
 //   Branch switcher → branch action, then router.refresh() (sub-line, counts and data scope come back from the server).
 import * as React from 'react'
 import { useTranslations } from 'next-intl'
-import { useRouter } from '@/i18n/navigation'
+import { usePathname, useRouter } from '@/i18n/navigation'
 import { postAction } from '@/lib/client/api'
 import { addDays } from '@/lib/dates'
 import { notify } from '@/components/nabdi/notify'
@@ -68,6 +68,13 @@ export function AppShell({ shell, children }) {
   /* ---------- sidebar ⇄ rail (≥1024), overlay (<1024) ---------- */
   const [collapsed, setCollapsed] = React.useState(shell.sidebarCollapsed)
   const [overlay, setOverlay] = React.useState(false)
+  // Any route change (nav link, «إدارة الفروع» via router.push) closes the overlay.
+  const pathname = usePathname()
+  const [overlayPath, setOverlayPath] = React.useState(pathname)
+  if (pathname !== overlayPath) {
+    setOverlayPath(pathname)
+    setOverlay(false)
+  }
 
   const focusIn = (selector) => requestAnimationFrame(() => rootRef.current?.querySelector(selector)?.focus())
   const persistCollapsed = (next) => {
