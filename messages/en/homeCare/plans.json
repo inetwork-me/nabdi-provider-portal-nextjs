@@ -1,1 +1,131 @@
-{}
+{
+  "plans": {
+    "list": {
+      "gridLabel": "Care plans",
+      "search": "Search by patient",
+      "statusLabel": "Plan status",
+      "progress": "Session {n} of {total}",
+      "frequency": "Frequency",
+      "practitioner": "Practitioner",
+      "next": "Next session",
+      "finished": "Finished",
+      "open": "Open plan",
+      "openLabel": "Open {name}'s plan · {plan}",
+      "today": "Today",
+      "tomorrow": "Tomorrow",
+      "noNext": "No upcoming sessions",
+      "pausedSince": "Paused since {date}",
+      "noResults": {
+        "title": "No plans match",
+        "body": "Try another name or change the plan status.",
+        "action": "Clear search"
+      },
+      "empty": {
+        "title": "No care plans yet",
+        "body": "Create a plan for a patient who needs sessions at home; we send them the dates on the channels in their profile.",
+        "action": "New plan"
+      }
+    },
+    "detail": {
+      "stats": {
+        "sessions": "Sessions",
+        "sessionsNow": "Session {n} in progress",
+        "sessionsDone": "{done, plural, =0 {Not started yet} one {# session done} other {# sessions done}}",
+        "next": "Next session",
+        "nextPaused": "On hold",
+        "nextFinished": "Finished",
+        "nextNone": "None",
+        "nextNoneSub": "No sessions scheduled",
+        "attendance": "Attendance",
+        "attendanceNone": "No missed sessions",
+        "attendanceMissed": "{missed, plural, one {# missed session} other {# missed sessions}}",
+        "value": "Plan total",
+        "valueSub": "SAR · {count} × {price}"
+      },
+      "sessions": {
+        "title": "Sessions",
+        "listLabel": "Plan sessions",
+        "add": "Add session",
+        "withNow": "{sex, select, f {{name} is with her now} other {{name} is with him now}}"
+      },
+      "goals": {
+        "title": "Plan goals",
+        "empty": "No goals recorded for this plan."
+      },
+      "patient": {
+        "title": "Patient",
+        "sex": "{sex, select, f {Female} other {Male}}",
+        "age": "{n} yrs",
+        "referrer": "Referring doctor",
+        "surgery": "Surgery",
+        "payment": "Payment",
+        "paid": "Paid on Nabdi · released per session",
+        "due": "Awaiting payment on Nabdi · released per session",
+        "releaseNote": "Each session is confirmed with the patient’s code; its amount then joins the weekly settlement."
+      },
+      "reasons": {
+        "done": "This plan is finished; it can't be changed.",
+        "paused": "The plan is paused. Resume it first."
+      },
+      "more": "More actions"
+    },
+    "sheet": {
+      "newTitle": "New care plan",
+      "newDesc": "We send the patient the plan and dates on the channels in his profile.",
+      "editTitle": "Edit plan",
+      "editDesc": "Done sessions stay as they are; changes apply to upcoming ones.",
+      "patient": "Patient",
+      "patientPlaceholder": "Choose a patient",
+      "type": "Plan type",
+      "typePlaceholder": "Choose a plan type",
+      "sessions": "Sessions",
+      "frequency": "Frequency",
+      "practitioner": "Practitioner",
+      "practitionerPlaceholder": "Choose…",
+      "practitionerOff": "{name} · {reason}",
+      "starts": "Starts",
+      "price": "Price per session incl. VAT (SAR)",
+      "total": "Plan total {total}",
+      "goals": "Goals",
+      "goalsPlaceholder": "e.g. Walk without a crutch · Pain from 7 to 3",
+      "goalsHint": "Separate goals with “·”",
+      "locked": "{n, plural, one {# session is locked (started or done)} other {# sessions are locked (started or done)}}",
+      "cancel": "Cancel",
+      "newSubmit": "Save plan",
+      "editSubmit": "Save changes",
+      "errors": {
+        "patient": "Choose a patient.",
+        "type": "Choose a plan type.",
+        "sessions": "Enter a number from 1 to 60.",
+        "sessionsMin": "Must be {min} or more.",
+        "practitioner": "Choose a practitioner.",
+        "starts": "Pick today or a later date.",
+        "price": "Enter a valid price, e.g. 180.00.",
+        "goals": "Each goal needs at least 2 characters."
+      }
+    },
+    "addSession": {
+      "title": "Add session",
+      "desc": "{plan} · {patient}",
+      "date": "Date",
+      "time": "Time",
+      "practitioner": "Practitioner",
+      "price": "Session price",
+      "note": "It becomes session {n} at the plan price.",
+      "cancel": "Cancel",
+      "submit": "Add session",
+      "dateError": "Pick today or a later date."
+    },
+    "pause": {
+      "title": "Pause the plan?",
+      "desc": "Upcoming sessions are on hold until you resume, and we notify the patient. Done sessions aren’t affected.",
+      "back": "Back",
+      "confirm": "Pause plan"
+    },
+    "errors": {
+      "wrongStatus": "The plan's status doesn't allow this.",
+      "unavailable": "{name} · {reason}",
+      "notFound": "We couldn't find the patient or practitioner. Refresh and try again."
+    }
+  }
+}
