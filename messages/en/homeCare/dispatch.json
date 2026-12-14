@@ -1,1 +1,121 @@
-{}
+{
+  "top": {
+    "more": "More actions"
+  },
+  "dispatch": {
+    "stats": {
+      "visitsToday": "Visits today",
+      "visitsTodaySub": "{n, plural, =0 {No practitioners on shift} one {# practitioner on shift} other {# practitioners on shift}}",
+      "awaiting": "Awaiting assignment",
+      "awaitingSub": "Next at {time}",
+      "awaitingNone": "Nothing waiting",
+      "onTheWay": "On the way",
+      "onTheWaySub": "Avg. arrival {n} min",
+      "onTheWayNone": "No one on the way",
+      "late": "Late",
+      "lateSub": "{name} · {n} min",
+      "lateNone": "All visits on time"
+    },
+    "awaiting": {
+      "title": "Awaiting assignment",
+      "count": "{n, plural, one {# visit} other {# visits}}",
+      "suggest": "Nearest: {name}",
+      "suggestMeta": "{km} km · free from {time}",
+      "noSuggestion": "No practitioner free for this visit right now",
+      "assign": "Assign",
+      "choose": "Choose practitioner",
+      "none": "All of today's visits are assigned"
+    },
+    "assigned": {
+      "title": "Assigned visits today",
+      "all": "All visits",
+      "session": "session {n} of {total}",
+      "eta": "On the way · {n} min",
+      "none": "No visits assigned today"
+    },
+    "map": {
+      "title": "On the map",
+      "live": "Live"
+    },
+    "practitioners": {
+      "title": "Practitioners today",
+      "open": "Open {name}'s profile",
+      "none": "No practitioners on shift today"
+    }
+  },
+  "visits": {
+    "search": "Search by visit ID or patient",
+    "rangeLabel": "Period",
+    "statusLabel": "Status",
+    "practitionerLabel": "Practitioner",
+    "range": {
+      "today-yesterday": "Today and yesterday",
+      "today": "Today",
+      "7d": "Last 7 days",
+      "30d": "Last 30 days",
+      "all": "All time"
+    },
+    "statusAll": "All statuses",
+    "statusFilter": {
+      "awaiting": "Awaiting assignment",
+      "upcoming": "Upcoming",
+      "on-the-way": "On the way",
+      "late": "Late",
+      "in-session": "In session",
+      "done": "Done",
+      "cancelled": "Cancelled",
+      "not-home": "Patient not home"
+    },
+    "practitionerAll": "All practitioners",
+    "cols": {
+      "id": "Visit ID",
+      "when": "When",
+      "patient": "Patient",
+      "service": "Service",
+      "practitioner": "Practitioner",
+      "status": "Status",
+      "actions": "Actions"
+    },
+    "caption": "Home care visits",
+    "today": "Today",
+    "unassigned": "Not assigned",
+    "showing": "Showing {shown} of {total, plural, one {# visit} other {# visits}}",
+    "rowMenu": "Options for visit {id}",
+    "menu": {
+      "open": "Open visit",
+      "changePractitioner": "Change practitioner",
+      "sendTracking": "Send tracking link",
+      "cancel": "Cancel visit"
+    },
+    "noResults": {
+      "title": "No visits found",
+      "body": "Try a different search, period or status.",
+      "action": "Clear filters"
+    },
+    "ownEmpty": {
+      "title": "No visits in this period",
+      "body": "Once a visit is assigned to you, it shows here."
+    }
+  },
+  "dialogs": {
+    "assign": {
+      "title": "Assign visit",
+      "suggest": "We suggest {name}: closest to the patient and free from {time}.",
+      "noSuggestion": "No practitioner is free for this visit right now.",
+      "choose": "Choose practitioner",
+      "meta": "{km} km · {count} of {limit} visits today",
+      "closest": "Closest",
+      "notify": "{sex, select, f {We tell the patient the practitioner name and arrival time on the channels in her profile.} other {We tell the patient the practitioner name and arrival time on the channels in his profile.}}",
+      "submit": "Assign"
+    },
+    "auto": {
+      "title": "Auto-assign",
+      "desc": "{n, plural, one {We assign # waiting visit} other {We assign # waiting visits}} by distance and each practitioner’s load",
+      "listLabel": "Proposed assignments",
+      "unplaced": "No practitioner found: {reason}",
+      "change": "You can change any assignment later from the visit page.",
+      "none": "No visits are waiting for assignment right now.",
+      "submit": "Assign all"
+    }
+  }
+}

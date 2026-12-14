@@ -1,7 +1,8 @@
 'use client'
 
-import { ModuleErrorView } from '@/components/portal/pages/module-page'
+import { HomeCareError } from '@/components/portal/home-care/states/route-states'
 
+// Error state (2034:5342 / EN 2037:16673): the page top stays (Auto-assign disabled) + Try again · Contact support.
 export default function Error({ retry }) {
-  return <ModuleErrorView retry={retry} />
+  return <HomeCareError retry={retry} />
 }
