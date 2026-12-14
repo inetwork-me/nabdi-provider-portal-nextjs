@@ -74,7 +74,7 @@ function CaseBody({ c, services, receivers = [], role }) {
   const [notes, setNotes] = React.useState(() => ({ complaint: pick(c.notes?.complaint, locale), diagnosis: pick(c.notes?.diagnosis, locale) }))
   const [lines, setLines] = React.useState(() => c.lines.map(toLocal))
   const mask = c.patient?.channels ?? {}
-  const [channels, setChannels] = React.useState(() => [...checkedChannels(c.channels)])
+  const [channels, setChannels] = React.useState(() => [...checkedChannels(c.channels), ...(c.channels?.print ? ['print'] : [])])
   const [addOpen, setAddOpen] = React.useState(false)
   const [removing, setRemoving] = React.useState(null)
   const [sendOpen, setSendOpen] = React.useState(false)
@@ -103,7 +103,7 @@ function CaseBody({ c, services, receivers = [], role }) {
     id: c.id,
     notes,
     lines: nextLines.map((l) => ({ id: l.id, serviceId: l.serviceId, qty: l.qty, priceHalalas: l.priceHalalas })),
-    channels: Object.fromEntries(['app', 'sms', 'whatsapp', 'email'].map((k) => [k, sendKeys.includes(k)])),
+    channels: { ...Object.fromEntries(['app', 'sms', 'whatsapp', 'email'].map((k) => [k, sendKeys.includes(k)])), print: channels.includes('print') },
   })
 
   const saveDraft = () =>

@@ -256,11 +256,10 @@ export function ConfirmStep({ patient, service, doctor, date, time, channel, not
     <div className="flex flex-col gap-5">
       <StepTitle>{t('confirm.title')}</StepTitle>
       <SummaryBox lines={lines} />
-      {/* The booking is confirmed by the page footer, so SendToPatient shows no button row (hideActions; the class is a
-          fallback until that prop is in every checkout). */}
+      {/* The booking is confirmed by the page footer, so SendToPatient shows no button row (hideActions). */}
       <SendToPatient
         hideActions
-        className="shadow-none [&>div:last-child]:hidden"
+        className="shadow-none"
         title={t('confirm.sendTitle')}
         description={t('confirm.sendDescription')}
         channels={channels}

@@ -33,7 +33,7 @@ export const POST = bookingRoute('case-plan', async ({ body, now, branchIds, use
   }
   const mask = patients.find((p) => p.id === c.patientId)?.channels ?? {}
   const channels = body.channels
-    ? Object.fromEntries(SEND_CHANNEL_KEYS.map((k) => [k, Boolean(body.channels[k] && mask[k])]))
+    ? { ...Object.fromEntries(SEND_CHANNEL_KEYS.map((k) => [k, Boolean(body.channels[k] && mask[k])])), print: Boolean(body.channels.print) } // printed needs no contact
     : c.channels
   const notes = body.notes ? { complaint: body.notes.complaint ?? '', diagnosis: body.notes.diagnosis ?? '' } : c.notes
   const next = await patchRow('cases', c.id, (x) => ({ ...x, notes, lines, channels, updatedAt: now, updatedBy: user.id }))
