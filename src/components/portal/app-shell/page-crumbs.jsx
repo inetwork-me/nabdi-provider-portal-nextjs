@@ -24,8 +24,11 @@ export function PageCrumbs({ items }) {
   const { setCrumbs } = React.useContext(CrumbsContext)
   const key = JSON.stringify(items ?? null)
   React.useEffect(() => {
-    setCrumbs(JSON.parse(key))
-    return () => setCrumbs(null)
+    // Each declaration is its own array; on unmount clear only if the header still shows OURS, so a loading
+    // fallback unmounting after the page has set its crumbs cannot wipe them.
+    const mine = JSON.parse(key)
+    setCrumbs(mine)
+    return () => setCrumbs((current) => (current === mine ? null : current))
   }, [key, setCrumbs])
   return null
 }
