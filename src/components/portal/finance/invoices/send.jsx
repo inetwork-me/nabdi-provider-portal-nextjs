@@ -56,11 +56,16 @@ export function useInvoiceChannelRows(patient, sentChannels = {}) {
 }
 
 /**
- * Default selection of the rows above (N1, as drawn): channels already used start unchecked, even when that leaves the
- * app alone; the never-app-only rule then keeps Send disabled with its reason until the user picks another channel.
+ * Default selection of the rows above (N1, as drawn): channels already used start unchecked. If that would leave the app
+ * alone, SMS (always available) is checked too, so Send is never disabled by the default (never app-only).
  */
 export function defaultKeys(rows) {
-  return rows.filter((r) => r.checked && !r.disabledReason).map((r) => r.key)
+  const keys = rows.filter((r) => r.checked && !r.disabledReason).map((r) => r.key)
+  if (appOnly(keys)) {
+    const sms = rows.find((r) => r.key === 'sms' && !r.disabledReason)
+    if (sms) keys.push('sms')
+  }
+  return keys
 }
 /** Never app-only (D19): the app alone is refused, also client-side. */
 export const appOnly = (keys) => keys.length > 0 && keys.every((k) => k === 'app')
