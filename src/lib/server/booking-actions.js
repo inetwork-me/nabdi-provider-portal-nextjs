@@ -7,6 +7,7 @@ import { getSession } from './session'
 import { nowFor } from './clock'
 import { scopeIds } from './bookings'
 import { access } from '@/lib/domain/roles'
+import { planTotals } from '@/lib/domain/bookings'
 
 /**
  * Shared plumbing of POST /api/actions/bookings/<name> (Wave 2). One route file per action calls
@@ -18,7 +19,8 @@ import { access } from '@/lib/domain/roles'
  * Error keys (messages bookings.errors.<key>, else common.errors.<key>): invalidBody 400 · forbidden 403 ·
  * notFound 404 · wrongStatus 409 · requestExpired 409 · slotTaken 409 · tooEarly 409 · notToday 409 ·
  * wrongCode 422 · slotPast 422 · closedDay 422 · outOfRange 422 · planEmpty 422 · amountMismatch 422 ·
- * noChannel 422 · codeExpired 410.
+ * noChannel 422 · codeExpired 410 · slotUnavailable 422 (not on the working-hours grid) · tooManyAttempts 429
+ * (5 wrong check-in / patient codes in 10 min → locked 10 min, per user).
  */
 export function bookingRoute(flow, handler, { need = 'full' } = {}) {
   return action(async (request) => {
@@ -42,6 +44,7 @@ export function check(cond, code = 'invalidBody', status) {
 const STATUS = {
   invalidBody: 400, forbidden: 403, notFound: 404, wrongStatus: 409, requestExpired: 409, slotTaken: 409, tooEarly: 409, notToday: 409,
   wrongCode: 422, slotPast: 422, closedDay: 422, outOfRange: 422, planEmpty: 422, amountMismatch: 422, noChannel: 422, codeExpired: 410,
+  slotUnavailable: 422, tooManyAttempts: 429,
 }
 
 /** The row `id` of `collection`, in the session's branches; throws notFound (also for another branch's row). */
@@ -105,4 +108,85 @@ export function bookingRow(o) {
     note: { patient: o.note?.patient ?? null, doctor: o.note?.doctor ?? null }, caseId: null,
     createdAt: o.createdAt, requestedAt: o.requestedAt ?? null, activity: o.activity ?? [],
   }
+}
+
+// ── Code attempts (review S2) ──────────────────────────────────────────────────────────────────────────────────────
+/**
+ * Wrong 6-digit codes (check-in booking codes, case-open patient codes) are throttled per user and per kind:
+ * ATTEMPT_LIMIT wrong codes within ATTEMPT_WINDOW_MS lock that user out of that kind for ATTEMPT_LOCK_MS
+ * (429 tooManyAttempts, also on the attempt that hits the limit). Kept in the store (collection 'attempts', not served
+ * by /api/<collection>; cleared by the dev reset) so every module instance and process sees the same counter.
+ * Real wall-clock time, never the fixed demo clock (it would never unlock). A right code clears the counter.
+ * Call these inside the action handler (under withStoreLock).
+ */
+export const ATTEMPT_LIMIT = 5
+export const ATTEMPT_WINDOW_MS = 10 * 60 * 1000
+export const ATTEMPT_LOCK_MS = 10 * 60 * 1000
+const attemptKey = (kind, userId) => `${kind}:${userId ?? 'anon'}`
+
+/** Throw 429 tooManyAttempts while the user is locked out of `kind`. */
+export async function assertNotLocked(kind, userId, at = Date.now()) {
+  const rows = await readCollection('attempts')
+  const row = rows.find((r) => r.id === attemptKey(kind, userId))
+  if (row?.lockedUntil && row.lockedUntil > at) throw new ActionError('tooManyAttempts', 429)
+}
+
+/** Record one wrong code; returns true when this attempt reached the limit (the caller answers 429). */
+export async function recordWrongCode(kind, userId, at = Date.now()) {
+  const id = attemptKey(kind, userId)
+  let locked = false
+  await updateCollection('attempts', (rows) => {
+    const prev = rows.find((r) => r.id === id) ?? { id, fails: [], lockedUntil: null }
+    const fails = [...prev.fails.filter((t) => at - t < ATTEMPT_WINDOW_MS), at]
+    locked = fails.length >= ATTEMPT_LIMIT
+    const next = locked ? { id, fails: [], lockedUntil: at + ATTEMPT_LOCK_MS } : { id, fails, lockedUntil: prev.lockedUntil ?? null }
+    return [...rows.filter((r) => r.id !== id), next]
+  })
+  return locked
+}
+
+/** Forget the user's wrong codes of `kind` (after a right code). */
+export async function clearWrongCodes(kind, userId) {
+  const id = attemptKey(kind, userId)
+  const rows = await readCollection('attempts')
+  if (rows.some((r) => r.id === id)) await updateCollection('attempts', (all) => all.filter((r) => r.id !== id))
+}
+
+/**
+ * check() for a submitted code: on `ok` clears the counter; otherwise records the wrong code and throws 422
+ * wrongCode (429 tooManyAttempts when this one reached the limit).
+ */
+export async function checkCode(ok, kind, userId) {
+  if (ok) return clearWrongCodes(kind, userId)
+  const locked = await recordWrongCode(kind, userId)
+  throw locked ? new ActionError('tooManyAttempts', 429) : new ActionError('wrongCode', 422)
+}
+
+// ── Plan money + payment codes (review B2, nit 2) ─────────────────────────────────────────────────────────────────
+/**
+ * Totals for an action response with the booking's real channel and payment (the UI used to get the nabdi/online
+ * default): planTotals(lines, { channel: booking.channel, payment: booking.payment }). Plus `online` / `clinic`, the
+ * same pair caseById returns.
+ */
+export function caseTotals(lines, booking) {
+  const channel = booking?.channel ?? 'nabdi'
+  return {
+    ...planTotals(lines, { channel, payment: booking?.payment === 'clinic' ? 'clinic' : 'online' }),
+    online: planTotals(lines, { channel, payment: 'online' }),
+    clinic: planTotals(lines, { channel, payment: 'clinic' }),
+  }
+}
+
+/**
+ * Void the case's pending payment code (status 'void', code null, voidedAt) and unlink it from the case
+ * (case.paymentId → null), so the Pay page issues a NEW code (pay-code-new, new NB-P number) at the current plan
+ * total. Call when the plan's lines / total change or the plan goes back to draft. Returns the voided row or null.
+ * Does not touch the case row: the caller writes `paymentId: null` in its own patchRow.
+ */
+export async function voidPendingPayment(c, now) {
+  if (!c.paymentId) return null
+  const payments = await readCollection('payments')
+  const p = payments.find((x) => x.id === c.paymentId)
+  if (!p || p.status !== 'pending') return null
+  return patchRow('payments', p.id, (x) => ({ ...x, status: 'void', code: null, voidedAt: now }))
 }

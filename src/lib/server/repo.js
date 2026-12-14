@@ -14,6 +14,18 @@ export const COLLECTIONS = [
 ]
 const ALLOWED = new Set(COLLECTIONS)
 
+/**
+ * Secrets never served raw, even to admins (Wave 2 review): the patient's own Nabdi code (opens a case) and the
+ * booking / request check-in codes. The UI reads them only through the bookings helpers (demoCode in dev).
+ */
+const SECRET_FIELDS = ['nabdiCode', 'checkInCode']
+const scrub = (row) => {
+  if (!row || typeof row !== 'object' || !SECRET_FIELDS.some((k) => k in row)) return row
+  const out = { ...row }
+  for (const k of SECRET_FIELDS) delete out[k]
+  return out
+}
+
 export function isCollection(name) {
   return ALLOWED.has(name)
 }
@@ -52,14 +64,16 @@ export async function list(name, { filter = {}, sort } = {}) {
   if (!isCollection(name)) throw new Error(`repo: unknown collection ${name}`)
   const data = await readCollection(name)
   if (!Array.isArray(data)) return data
-  let rows = Object.keys(filter).length ? data.filter((r) => matches(r, filter)) : data
+  // No filtering on a secret either (it would make /api/<collection>?checkInCode=… a code oracle).
+  const safe = Object.fromEntries(Object.entries(filter).filter(([k]) => !SECRET_FIELDS.includes(k.split('.')[0])))
+  let rows = Object.keys(safe).length ? data.filter((r) => matches(r, safe)) : data
   if (sort) rows = [...rows].sort(sorter(sort))
-  return rows
+  return rows.map(scrub)
 }
 
 export async function getById(name, id) {
   if (!isCollection(name)) return null
   const data = await readCollection(name)
   if (!Array.isArray(data)) return null
-  return data.find((r) => r.id === id) ?? null
+  return scrub(data.find((r) => r.id === id) ?? null)
 }

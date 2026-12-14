@@ -7,7 +7,9 @@ import { nextPaymentNo } from '@/lib/domain/ids'
 /**
  * POST { caseId } → issue the pay-at-clinic QR code (flow pay-at-clinic). Opening the Pay page with no payment yet,
  * and «رمز جديد». The case's pending payment keeps its number (NB-P-5531) with a new token + issuedAt = now (the old
- * code stops working); with none, a new NB-P number (nextPaymentNo). Amount = the plan total now. → { payment }
+ * code stops working); with none, a new NB-P number (nextPaymentNo). Amount = the plan total now, always (also when
+ * re-issuing a pending row whose amount was set by an older plan). A voided row (review B2) is never revived.
+ * → { payment }
  */
 export const POST = bookingRoute('pay-at-clinic', async ({ body, now, branchIds }) => {
   const c = await findScoped('cases', body.caseId, branchIds)
@@ -18,9 +20,9 @@ export const POST = bookingRoute('pay-at-clinic', async ({ body, now, branchIds 
   const amountHalalas = planTotals(c.lines).gross
   const code = { token: `nbp-${randomBytes(6).toString('hex')}`, issuedAt: now }
   const payments = await readCollection('payments')
-  const live = payments.find((p) => p.id === c.paymentId && p.status !== 'paid')
+  const live = payments.find((p) => p.id === c.paymentId && ['pending', 'expired'].includes(p.status))
   let payment
-  if (live) payment = await patchRow('payments', live.id, (p) => ({ ...p, amountHalalas, code, status: 'pending' }))
+  if (live) payment = await patchRow('payments', live.id, (p) => ({ ...p, amountHalalas, channel, code, status: 'pending' }))
   else {
     payment = await insertRow('payments', {
       id: nextPaymentNo(payments), branchId: c.branchId, caseId: c.id, patientId: c.patientId, amountHalalas, channel,

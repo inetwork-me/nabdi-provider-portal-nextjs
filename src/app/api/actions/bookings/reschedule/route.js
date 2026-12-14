@@ -1,12 +1,14 @@
 import { readCollection } from '@/lib/server/store'
 import { bookingRoute, check, findScoped, patchRow, clientRow, isIsoDateTime } from '@/lib/server/booking-actions'
-import { isClosedDay } from '@/lib/server/bookings'
+import { isClosedDay, offeredSlot } from '@/lib/server/bookings'
 import { activity, allowedChannels, dayOf, slotTaken } from '@/lib/domain/bookings'
 
 /**
  * POST { id, startsAt, notify = true } → move a booking (flow reschedule-cancel; Reschedule dialog 31:10635).
  * Status becomes 'rescheduled', rescheduledFrom = the old time; with notify the new time goes out on the patient's
  * channels (activity row lists them). Refuses past slots, Fridays and taken slots. → { booking, channels }
+ * Review S1: the new time must be a slot the grid offers for that doctor / day / the booking's duration (slotsFor),
+ * else 422 slotUnavailable.
  */
 export const POST = bookingRoute('reschedule-cancel', async ({ body, now, branchIds, user }) => {
   check(isIsoDateTime(body.startsAt) && (body.notify == null || typeof body.notify === 'boolean'))
@@ -15,7 +17,11 @@ export const POST = bookingRoute('reschedule-cancel', async ({ body, now, branch
   check(Date.parse(body.startsAt) > Date.parse(now), 'slotPast')
   check(!isClosedDay(dayOf(body.startsAt)), 'closedDay')
   const [bookings, requests, patients] = await Promise.all([readCollection('bookings'), readCollection('requests'), readCollection('patients')])
-  check(!slotTaken([...bookings, ...requests], { doctorId: b.doctorId, startsAt: body.startsAt, durationMin: b.durationMin, ignoreId: b.id }), 'slotTaken')
+  const want = { doctorId: b.doctorId, startsAt: body.startsAt, durationMin: b.durationMin ?? 30, ignoreId: b.id }
+  const slot = offeredSlot([...bookings, ...requests], now, want)
+  check(slot, 'slotUnavailable')
+  check(!slotTaken([...bookings, ...requests], want), 'slotTaken')
+  check(!slot.disabled, 'slotUnavailable')
   const channels = body.notify === false ? [] : allowedChannels(['sms', 'whatsapp', 'email', 'app'], patients.find((p) => p.id === b.patientId)?.channels)
   const booking = await patchRow('bookings', b.id, (x) => ({
     ...x, status: 'rescheduled', rescheduledFrom: x.startsAt, startsAt: body.startsAt,

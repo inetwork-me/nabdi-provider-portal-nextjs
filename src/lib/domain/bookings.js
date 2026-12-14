@@ -15,7 +15,8 @@ const ms = (t) => (typeof t === 'number' ? t : t instanceof Date ? t.getTime() :
 export const REQUEST_STATUSES = ['awaiting-reply', 'accepted', 'declined', 'expired']
 export const BOOKING_STATUSES = ['confirmed', 'waiting', 'in-session', 'done', 'no-show', 'cancelled', 'rescheduled']
 export const CASE_STATUSES = ['draft', 'sent', 'paid']
-export const PAYMENT_STATUSES = ['pending', 'paid', 'expired']
+/** 'void' = a pending code cancelled because the plan changed (case-save / case-edit); the case gets a new one. */
+export const PAYMENT_STATUSES = ['pending', 'paid', 'expired', 'void']
 export const PAYMENT_METHODS = ['mada', 'card', 'applepay', 'tamara', 'cash']
 export const DECLINE_REASONS = ['no-slot', 'doctor-leave', 'not-offered', 'other']
 export const SEND_CHANNEL_KEYS = ['sms', 'whatsapp', 'email', 'app']

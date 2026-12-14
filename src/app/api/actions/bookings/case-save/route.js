@@ -1,13 +1,21 @@
 import { readCollection } from '@/lib/server/store'
-import { bookingRoute, check, findScoped, patchRow, shortText } from '@/lib/server/booking-actions'
-import { planTotals, withinLineRange, SEND_CHANNEL_KEYS } from '@/lib/domain/bookings'
+import { bookingRoute, caseTotals, check, findScoped, patchRow, shortText, voidPendingPayment } from '@/lib/server/booking-actions'
+import { withinLineRange, SEND_CHANNEL_KEYS } from '@/lib/domain/bookings'
 
 /**
  * POST { id, notes?: { complaint, diagnosis }, lines?: [{ id?, serviceId, qty, priceHalalas }], channels?: { app, sms,
  * whatsapp, email } } → save the draft (flow case-plan; «احفظ مسودة», Add / Remove service, inline edits).
  * Only a draft can change (409 wrongStatus). Each line's name, sub-line and allowed range come from the approved
  * catalog (services.json), never from the client; a price outside min–max (or qty not 1–99) → 422 outOfRange.
- * A channel the patient has no contact for stays off. → { case, totals } (totals = planTotals online)
+ * A channel the patient has no contact for stays off. → { case, totals, voidedPaymentId }
+ *
+ * Wave 2 review changes (contract-compatible):
+ *   - notes merge: { notes: { complaint } } keeps the saved diagnosis (and the other way round); before, the field
+ *     not sent was wiped to ''.
+ *   - totals use the booking's real channel / payment (caseTotals; + totals.online / totals.clinic), not nabdi/online.
+ *   - when the lines change (service, qty or price) a pending payment code is voided (status 'void', code null) and
+ *     unlinked (case.paymentId null), so the Pay page issues a new code at the new total (B2). voidedPaymentId says
+ *     which one (null when none).
  */
 export const POST = bookingRoute('case-plan', async ({ body, now, branchIds, user }) => {
   const c = await findScoped('cases', body.id, branchIds)
@@ -35,7 +43,17 @@ export const POST = bookingRoute('case-plan', async ({ body, now, branchIds, use
   const channels = body.channels
     ? { ...Object.fromEntries(SEND_CHANNEL_KEYS.map((k) => [k, Boolean(body.channels[k] && mask[k])])), print: Boolean(body.channels.print) } // printed needs no contact
     : c.channels
-  const notes = body.notes ? { complaint: body.notes.complaint ?? '', diagnosis: body.notes.diagnosis ?? '' } : c.notes
-  const next = await patchRow('cases', c.id, (x) => ({ ...x, notes, lines, channels, updatedAt: now, updatedBy: user.id }))
-  return { case: next, totals: planTotals(next.lines) }
+  const notes = body.notes
+    ? {
+        complaint: body.notes.complaint !== undefined ? (body.notes.complaint ?? '') : (c.notes?.complaint ?? ''),
+        diagnosis: body.notes.diagnosis !== undefined ? (body.notes.diagnosis ?? '') : (c.notes?.diagnosis ?? ''),
+      }
+    : c.notes
+  const sig = (ls) => JSON.stringify(ls.map((l) => [l.serviceId, l.qty, l.priceHalalas]))
+  const voided = sig(lines) !== sig(c.lines) ? await voidPendingPayment(c, now) : null
+  const next = await patchRow('cases', c.id, (x) => ({
+    ...x, notes, lines, channels, updatedAt: now, updatedBy: user.id, ...(voided ? { paymentId: null } : {}),
+  }))
+  const booking = (await readCollection('bookings')).find((b) => b.id === c.bookingId)
+  return { case: next, totals: caseTotals(next.lines, booking), voidedPaymentId: voided?.id ?? null }
 })

@@ -11,10 +11,14 @@ import { riyadhIso } from '@/lib/domain/pause'
  *   settings.clock === 'real' → the wall clock (Riyadh ISO). Use it to watch the 15-min reply window or the
  *     10-min payment code run out server-side.
  *
+ * PRODUCTION = REAL TIME (Wave 2 review S3): the fixed clock is a demo / development aid only. When
+ * process.env.NODE_ENV === 'production' the settings are ignored and every rule uses the wall clock, so requests
+ * expire, payment codes run out and no-show timing moves (same guard as demoCode, pay-simulate and DevState).
+ *
  * Moving countdowns on screen are a client concern: pass `serverNow` (this value) to useDemoNow()
  * (src/hooks/use-demo-now.js), which ticks from it with the real elapsed time. The server never trusts a client time.
  */
 export function nowFor(settings) {
-  if (settings?.clock === 'real' || !settings?.now) return riyadhIso(Date.now())
+  if (process.env.NODE_ENV === 'production' || settings?.clock === 'real' || !settings?.now) return riyadhIso(Date.now())
   return settings.now
 }

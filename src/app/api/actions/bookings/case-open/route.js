@@ -1,5 +1,5 @@
 import { readCollection } from '@/lib/server/store'
-import { bookingRoute, check, findScoped, patchRow, insertRow, isCode6 } from '@/lib/server/booking-actions'
+import { assertNotLocked, bookingRoute, check, checkCode, findScoped, patchRow, insertRow, isCode6 } from '@/lib/server/booking-actions'
 import { dayOf } from '@/lib/domain/bookings'
 import { nextCaseNo } from '@/lib/domain/ids'
 
@@ -8,18 +8,20 @@ import { nextCaseNo } from '@/lib/domain/ids'
  * open, only admin / doctor edit; Open-case dialog 38:19609). `code` = the patient's 6-digit Nabdi code: it finds
  * that patient's booking today in the branch (in session first, then waiting). A booking that already has a case
  * returns it (created: false). → { case, created }
+ * Review S2: wrong patient codes are throttled per user (5 wrong in 10 min → 429 tooManyAttempts for 10 min).
  */
 export const POST = bookingRoute('case-plan', async ({ body, now, branchIds, user }) => {
   let b
   if (body.bookingId) b = await findScoped('bookings', body.bookingId, branchIds)
   else {
     check(isCode6(body.code))
+    await assertNotLocked('case-open', user?.id)
     const [patients, bookings] = await Promise.all([readCollection('patients'), readCollection('bookings')])
     const p = patients.find((x) => x.nabdiCode === body.code)
-    check(p, 'wrongCode')
-    const today = bookings.filter((x) => x.patientId === p.id && branchIds.includes(x.branchId) && dayOf(x.startsAt) === dayOf(now))
+    const today = p ? bookings.filter((x) => x.patientId === p.id && branchIds.includes(x.branchId) && dayOf(x.startsAt) === dayOf(now)) : []
     b = today.find((x) => x.status === 'in-session') ?? today.find((x) => x.status === 'waiting')
-    check(b, 'wrongCode')
+    // Unknown code and "no booking in session / waiting today" answer the same, and both count as a wrong attempt.
+    await checkCode(Boolean(b), 'case-open', user?.id)
   }
   check(['waiting', 'in-session', 'done'].includes(b.status), 'wrongStatus')
   const cases = await readCollection('cases')

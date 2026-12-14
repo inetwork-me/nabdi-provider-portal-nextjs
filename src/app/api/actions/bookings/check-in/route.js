@@ -1,5 +1,5 @@
 import { readCollection } from '@/lib/server/store'
-import { bookingRoute, check, findScoped, patchRow, clientRow, isCode6 } from '@/lib/server/booking-actions'
+import { assertNotLocked, bookingRoute, check, checkCode, findScoped, patchRow, clientRow, isCode6 } from '@/lib/server/booking-actions'
 import { activity, dayOf } from '@/lib/domain/bookings'
 
 /**
@@ -7,17 +7,19 @@ import { activity, dayOf } from '@/lib/domain/bookings'
  * With `id` (a card / the detail page) the code must be that booking's; without it the code finds today's booking
  * in the branch. The booking moves to 'waiting' (checkedInAt). 422 wrongCode · 409 notToday / wrongStatus.
  * → { booking }
+ * Review S2: wrong codes are throttled per user (5 wrong in 10 min → 429 tooManyAttempts for 10 min).
  */
 export const POST = bookingRoute('check-in', async ({ body, now, branchIds, user }) => {
   check(isCode6(body.code))
+  await assertNotLocked('check-in', user?.id)
   let b
   if (body.id) {
     b = await findScoped('bookings', body.id, branchIds)
-    check(b.checkInCode === body.code, 'wrongCode')
+    await checkCode(b.checkInCode === body.code, 'check-in', user?.id)
   } else {
     const rows = await readCollection('bookings')
     b = rows.find((r) => branchIds.includes(r.branchId) && r.checkInCode === body.code && ['confirmed', 'rescheduled'].includes(r.status) && dayOf(r.startsAt) === dayOf(now))
-    check(b, 'wrongCode')
+    await checkCode(Boolean(b), 'check-in', user?.id)
   }
   check(['confirmed', 'rescheduled'].includes(b.status) && !b.checkedInAt, 'wrongStatus')
   check(dayOf(b.startsAt) === dayOf(now), 'notToday')

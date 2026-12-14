@@ -10,6 +10,8 @@ import { nextPaymentNo } from '@/lib/domain/ids'
  * amountHalalas must equal the plan total (422 amountMismatch); receivedBy = a user of the branch with pay-at-clinic
  * rights. The payment row becomes method 'cash', payment 'clinic', breakdown(gross, { channel, payment: 'clinic' })
  * → fee 0, Nabdi commission billedMonthly. The case is 'paid'. → { case, payment }
+ * The amount is always checked against the CURRENT plan total (a pending QR row at an older amount is overwritten
+ * with the cash payment at the current total; a voided row is never reused).
  */
 export const POST = bookingRoute('pay-at-clinic', async ({ body, now, branchIds, user }) => {
   check(Number.isInteger(body.amountHalalas) && typeof body.receivedBy === 'string')
@@ -26,7 +28,7 @@ export const POST = bookingRoute('pay-at-clinic', async ({ body, now, branchIds,
     amountHalalas: gross, channel, payment: 'clinic', method: 'cash', code: null, status: 'paid', receivedBy: receiver.id, recordedBy: user.id,
     paidAt: now, breakdown: breakdown(gross, { channel, payment: 'clinic' }),
   }
-  const live = payments.find((p) => p.id === c.paymentId && p.status !== 'paid')
+  const live = payments.find((p) => p.id === c.paymentId && ['pending', 'expired'].includes(p.status))
   const payment = live
     ? await patchRow('payments', live.id, (p) => ({ ...p, ...paid }))
     : await insertRow('payments', { id: nextPaymentNo(payments), branchId: c.branchId, caseId: c.id, patientId: c.patientId, invoiceId: null, createdAt: now, ...paid })

@@ -1,6 +1,6 @@
 import { readCollection } from '@/lib/server/store'
 import { bookingRoute, check, insertRow, bookingRow, clientRow, newCode, isIsoDateTime, shortText } from '@/lib/server/booking-actions'
-import { isClosedDay } from '@/lib/server/bookings'
+import { isClosedDay, offeredSlot } from '@/lib/server/bookings'
 import { activity, dayOf, slotTaken } from '@/lib/domain/bookings'
 import { CHANNELS } from '@/lib/domain/commission'
 import { nextBookingNo } from '@/lib/domain/ids'
@@ -10,6 +10,8 @@ import { nextBookingNo } from '@/lib/domain/ids'
  * front desk (flow new-booking; New booking step 5 «أكّد الحجز»). Price = the service's approved price; the number is
  * nextBookingNo over requests + bookings. Refuses a past slot (slotPast), a Friday (closedDay) or a taken slot
  * (slotTaken). payment defaults to 'clinic' for walk-in, 'online' otherwise. → { booking }
+ * Review S1: the time must be a slot the grid offers for that doctor / day / service duration (slotsFor: 9:00–11:30
+ * and 16:00–18:30, 30-min steps), else 422 slotUnavailable.
  */
 export const POST = bookingRoute('new-booking', async ({ body, now, branchIds, user }) => {
   const channel = body.channel ?? 'walkin'
@@ -25,7 +27,10 @@ export const POST = bookingRoute('new-booking', async ({ body, now, branchIds, u
   check(doctor.branchIds === 'all' || doctor.branchIds.includes(service.branchId), 'invalidBody')
   check(Date.parse(body.startsAt) > Date.parse(now), 'slotPast')
   check(!isClosedDay(dayOf(body.startsAt)), 'closedDay')
+  const slot = offeredSlot([...bookings, ...requests], now, { doctorId: doctor.id, startsAt: body.startsAt, durationMin: service.durationMin })
+  check(slot, 'slotUnavailable')
   check(!slotTaken([...bookings, ...requests], { doctorId: doctor.id, startsAt: body.startsAt, durationMin: service.durationMin }), 'slotTaken')
+  check(!slot.disabled, 'slotUnavailable')
   const booking = await insertRow('bookings', bookingRow({
     id: nextBookingNo([...requests, ...bookings]),
     branchId: service.branchId,

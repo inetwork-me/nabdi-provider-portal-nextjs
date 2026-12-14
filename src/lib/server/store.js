@@ -9,8 +9,10 @@ import path from 'node:path'
  * - The first-read seeding of a collection runs once even under parallel requests.
  * - Reads and writes wait for a running reset.
  */
-const DATA_DIR = path.join(process.cwd(), 'data')
-const SEED_DIR = path.join(DATA_DIR, 'seed')
+// PP_DATA_DIR (tests only): a scratch folder for the working copy + lock file, so route tests never touch the dev
+// server's data/db. The seed is always the repo's data/seed.
+const DATA_DIR = process.env.PP_DATA_DIR || path.join(process.cwd(), 'data')
+const SEED_DIR = path.join(process.cwd(), 'data', 'seed')
 const DB_DIR = path.join(DATA_DIR, 'db')
 const locks = new Map()
 const ensuring = new Map()
