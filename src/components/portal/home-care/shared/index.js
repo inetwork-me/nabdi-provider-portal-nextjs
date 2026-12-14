@@ -4,7 +4,7 @@
 // (portal/rating, star text-warning, never gold), MultiSelect (portal/multi-select).
 export { VisitStatusBadge, LateBadge, PracStatusBadge, PlanStatusBadge, SessionStatusBadge } from './badges'
 export { PractitionerAvatar, PractitionerCell } from './practitioner-cell'
-export { SessionRow, time12 } from './session-row'
+export { SessionRow, Time12, time12 } from './session-row'
 export { HomeVisitTimeline } from './visit-steps'
 export { LoadBar, LoadTrack } from '@/components/portal/load-bar'
 export { MapPlaceholder, PIN_KINDS } from '@/components/portal/map-placeholder'

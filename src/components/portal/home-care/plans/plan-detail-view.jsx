@@ -53,6 +53,7 @@ function SessionsCard({ detail, today }) {
   const td = useTranslations('homeCare.plans.detail')
   const tc = useTranslations('common.errors')
   const tr = useTranslations('homeCare.plans.detail.reasons')
+  const tl = useTranslations('homeCare.plans.list')
   const f = usePlanFormat(today)
   const plans = usePlans()
   const sex = detail.patient?.sex ?? 'm'
@@ -91,7 +92,13 @@ function SessionsCard({ detail, today }) {
           } else if (s.status === 'done' || s.status === 'missed') showPractitioner = !s.caption
           return (
             <li key={`${s.no}-${s.date}`} className={cn(current && 'bg-primary-soft')}>
-              <SessionRow session={session} showPractitioner={showPractitioner} className="px-5" />
+              <SessionRow
+                session={session}
+                showPractitioner={showPractitioner}
+                timeInCaption={s.status === 'scheduled'}
+                dateLabel={s.date === today ? tl('today') : undefined}
+                className="px-5"
+              />
             </li>
           )
         })}

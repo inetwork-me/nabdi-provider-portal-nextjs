@@ -17,7 +17,7 @@ const CIRCLE = {
   muted: 'bg-muted text-muted-foreground',
 }
 
-/** 12-h time «9:30 ص» / "9:30 AM" from 'HH:MM' (Latin digits, LTR). */
+/** 12-h time «9:30 ص» / "9:30 AM" from 'HH:MM' (Latin digits). */
 export function time12(hhmm, locale) {
   if (!hhmm) return ''
   const [h, m] = String(hhmm).split(':').map(Number)
@@ -28,8 +28,21 @@ export function time12(hhmm, locale) {
 /**
  * session: planDetail().sessions[i] ({ no, date, time, status, confirmedAt, caption, practitioner }).
  * showPractitioner (default true) · trailing: node after the badge (e.g. a ⋯ menu).
+ * timeInCaption: put the time in the caption instead of the date line (Figma: upcoming rows).
+ * dateLabel: replaces the Hijri date on the date line (e.g. «اليوم»).
  */
-export function SessionRow({ session, showPractitioner = true, trailing, className }) {
+/** Only the digits are LTR, so «ص/م» stays after the number in Arabic. */
+export function Time12({ hhmm, locale }) {
+  const [num, suffix] = time12(hhmm, locale).split(' ')
+  if (!num) return null
+  return (
+    <>
+      <span dir="ltr" className="tabular-nums">{num}</span> {suffix}
+    </>
+  )
+}
+
+export function SessionRow({ session, showPractitioner = true, timeInCaption = false, dateLabel, trailing, className }) {
   const locale = useLocale()
   const tone = SESSION_TONE[session.status] ?? 'muted'
   const caption = pick(session.caption, locale)
@@ -40,10 +53,12 @@ export function SessionRow({ session, showPractitioner = true, trailing, classNa
       </span>
       <div className="flex min-w-0 flex-1 flex-col">
         <span className="type-label-sm text-foreground">
-          {formatHijri(session.date, locale, { year: false })} · <span dir="ltr">{time12(session.time, locale)}</span>
+          {dateLabel ?? formatHijri(session.date, locale, { year: false })}
+          {!timeInCaption && session.time ? <> · <Time12 hhmm={session.time} locale={locale} /></> : null}
         </span>
-        {(caption || (showPractitioner && session.practitioner)) && (
+        {(caption || (showPractitioner && session.practitioner) || (timeInCaption && session.time)) && (
           <span className="truncate type-caption text-muted-foreground">
+            {timeInCaption && session.time ? <><Time12 hhmm={session.time} locale={locale} />{caption || session.practitioner ? ' · ' : ''}</> : null}
             {[caption, showPractitioner ? pick(session.practitioner?.name, locale) : null].filter(Boolean).join(' · ')}
           </span>
         )}
