@@ -133,5 +133,19 @@
       "whatsapp",
       "app"
     ]
+  },
+  {
+    "id": "OB-0010",
+    "at": "2026-12-13T10:05:00+03:00",
+    "kind": "tracking-link",
+    "ref": "NB-HV-4821",
+    "to": {
+      "patientId": "p-215005"
+    },
+    "channels": [
+      "sms",
+      "whatsapp",
+      "app"
+    ]
   }
 ]

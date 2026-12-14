@@ -66,7 +66,7 @@ describe('seed (Wave 3)', () => {
     expect(lv.rows.find((r) => r.id === 'LV-5').displayStatus).toBe('ended')
     const wd = await SCH.workingDaysFor(s)
     expect(wd.summary).toMatchObject({ openDays: 6, hours: 68, slots: 190 })
-    expect(await SVC.serviceStats(s)).toMatchObject({ total: 32, categories: 6, visible: 27, hidden: 5, waiting: 2, declined: 1 })
+    expect(await SVC.serviceStats(s)).toMatchObject({ total: 33, categories: 6, visible: 28, hidden: 5, waiting: 2, declined: 1 })
     const week = await SCH.staffWeekFor(s, { weekStart: '2026-12-13' })
     expect(week.conflicts).toHaveLength(1)
     expect(week.conflicts[0]).toMatchObject({ date: '2026-12-15', otherBranch: { id: 'naseem' } })

@@ -14,7 +14,18 @@
     "changePractitioner": "Change practitioner",
     "cancelVisit": "Cancel visit",
     "editPlan": "Edit plan",
-    "pausePlan": "Pause plan"
+    "pausePlan": "Pause plan",
+    "resumePlan": "Resume plan",
+    "addSession": "Add session",
+    "assign": "Assign",
+    "sendTrackingLink": "Send tracking link",
+    "message": "Message",
+    "call": "Call",
+    "pausePractitioner": "Pause visits",
+    "resumePractitioner": "Resume visits",
+    "editPractitioner": "Edit details",
+    "cancel": "Cancel",
+    "back": "Back"
   },
   "empty": {
     "title": "No home visits today",
@@ -24,5 +35,177 @@
   "error": {
     "title": "We couldn't load today's visits",
     "body": "A connection problem. Practitioners can carry on from their app. Try again; if it keeps happening, contact support."
+  },
+  "status": {
+    "awaiting": "Awaiting assignment",
+    "upcoming": "Upcoming",
+    "on-the-way": "On the way",
+    "late": "{n} min late",
+    "in-session": "In session",
+    "done": "Done",
+    "cancelled": "Cancelled",
+    "not-home": "Patient not home"
+  },
+  "pracStatus": {
+    "available": "Available",
+    "on-visit": "On a visit",
+    "on-the-way": "On the way",
+    "late": "Late",
+    "on-leave": "On leave until {date}",
+    "paused": "Visits paused",
+    "licence-pending": "Licence check pending",
+    "licence-rejected": "Licence not accepted"
+  },
+  "planStatus": {
+    "active": "Active",
+    "paused": "Paused",
+    "done": "Finished"
+  },
+  "planFilter": {
+    "all": "All plans",
+    "active": "Active",
+    "paused": "Paused",
+    "done": "Finished"
+  },
+  "sessionStatus": {
+    "done": "Done",
+    "doneConfirmed": "Done · code confirmed",
+    "in-session": "In session",
+    "scheduled": "Scheduled",
+    "on-hold": "On hold",
+    "missed": "Patient not home",
+    "cancelled": "Cancelled"
+  },
+  "profession": {
+    "nurse": "Nurse",
+    "physio": "Physiotherapist",
+    "phlebotomist": "Phlebotomist"
+  },
+  "services": {
+    "nursing": "Home nursing visit",
+    "wound": "Wound dressing",
+    "sample": "Blood sample",
+    "physio": "Physiotherapy session"
+  },
+  "servicesOffered": {
+    "nursing": "Home nursing visit",
+    "wound": "Wound dressing",
+    "sample": "Blood sample",
+    "physio": "Home physiotherapy"
+  },
+  "frequency": {
+    "daily": "Daily",
+    "every-other-day": "Every other day",
+    "three-week": "3 times a week",
+    "twice-week": "Twice a week",
+    "weekly": "Weekly"
+  },
+  "planType": {
+    "post-surgery-physio": "Post-surgery physiotherapy",
+    "back-physio": "Back physiotherapy",
+    "stroke-rehab": "Stroke rehabilitation",
+    "wound-care": "Wound care",
+    "chronic-follow-up": "Chronic condition follow-up",
+    "iv-therapy": "IV therapy"
+  },
+  "substituteReason": {
+    "late": "Practitioner running late",
+    "emergency": "Practitioner emergency",
+    "load": "Too many visits"
+  },
+  "reason": {
+    "branch": "Another branch",
+    "licence": "Licence check pending",
+    "paused": "Visits paused",
+    "leave": "On leave today",
+    "service": "Doesn't offer this service",
+    "limit": "Daily limit reached",
+    "busy": "Has a visit at the same time"
+  },
+  "load": {
+    "count": "{count} of {limit} visits",
+    "none": "No visits"
+  },
+  "channels": {
+    "sms": "SMS",
+    "whatsapp": "WhatsApp",
+    "app": "Nabdi app",
+    "email": "Email",
+    "missing": {
+      "sms": "No mobile on file",
+      "whatsapp": "No WhatsApp on file",
+      "app": "Doesn't use the Nabdi app",
+      "email": "No email on file"
+    }
+  },
+  "timeline": {
+    "booked": "Booked on Nabdi",
+    "assigned": "Assigned to {name}",
+    "auto": "· auto",
+    "left": "Left for the patient",
+    "onTheWay": "On the way",
+    "eta": "ETA {eta}",
+    "arrived": "Arrived and checked in",
+    "byLocation": "By location",
+    "confirmed": "Patient confirmed with her code",
+    "codeHint": "6 digits from the Nabdi app or a message",
+    "done": "Finished and checked out",
+    "settlement": "The amount joins this week's settlement",
+    "cancelled": "Visit cancelled",
+    "notHome": "Patient not home"
+  },
+  "lateNote": "{name} is running {n} min late; if it gets worse we'll suggest a substitute.",
+  "toasts": {
+    "assigned": "Visit assigned",
+    "assignedDesc": "{patient} · with {practitioner} at {time}",
+    "auto": "{count, plural, one {# visit assigned} other {# visits assigned}}",
+    "autoDesc": "Patients and practitioners notified",
+    "substitute": "Approval request sent",
+    "substituteDesc": "We'll tell you once the patient replies",
+    "link": "Tracking link sent",
+    "cancelled": "Visit cancelled",
+    "cancelledDesc": "{id} · Patient notified",
+    "prac": "Practitioner added",
+    "pracDesc": "{name} · awaiting licence check",
+    "plan": "Plan saved",
+    "planDesc": "Patient notified of the dates",
+    "session": "Session added",
+    "sessionDesc": "Session {n} · {date}",
+    "paused": "Plan paused",
+    "pausedDesc": "Upcoming sessions on hold",
+    "resumed": "Plan resumed",
+    "resumedDesc": "Upcoming sessions rescheduled from tomorrow",
+    "exported": "File downloaded",
+    "exportedDesc": "{count} visits in a CSV file",
+    "call": "Calling you now",
+    "callDesc": "We connect you to {name} without sharing numbers",
+    "msg": "Message sent",
+    "pracSaved": "Changes saved",
+    "pracPaused": "Visits paused",
+    "pracPausedDesc": "{name} gets no new visits",
+    "pracResumed": "Visits resumed",
+    "pracResumedDesc": "{name} gets new visits again"
+  },
+  "errors": {
+    "wrongStatus": "The visit's status doesn't allow this.",
+    "unavailable": "This practitioner can't take it right now.",
+    "pendingApproval": "A change request is waiting for the patient's reply.",
+    "notPending": "Nothing is waiting for a reply.",
+    "codeRequired": "The patient has to confirm the session with their code first.",
+    "invalidCode": "Wrong code. Check the six digits.",
+    "tooManyAttempts": "Too many tries. Try again in 10 minutes.",
+    "nothingToAssign": "No visits are waiting to be assigned.",
+    "duplicateLicence": "This SCFHS number belongs to another practitioner.",
+    "invalidLicence": "The SCFHS number should look like 12-RN-45821.",
+    "invalidMobile": "Enter a Saudi mobile number starting with 05.",
+    "licenceLocked": "The SCFHS number can't change once verified.",
+    "doneLocked": "{min} sessions are already done; you can't go below that.",
+    "pastDate": "Pick today or a later date.",
+    "reasonRequired": "Choose a reason.",
+    "noChannel": "Choose at least one available channel.",
+    "appOnly": "We don't send through the app alone; add another channel.",
+    "noChange": "Nothing changed.",
+    "moduleOff": "Home care is off at this branch.",
+    "devOnly": "Only available in development."
   }
 }

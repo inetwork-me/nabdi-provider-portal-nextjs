@@ -49,6 +49,9 @@ export const STATUS = {
   conflict: 409, overlap: 409, coverBusy: 409, notPending: 409, noChange: 422, reasonRequired: 422, invalidTime: 422, devOnly: 403,
   // Wave 3 review (server fixes)
   pastDate: 422, channelOff: 422, serviceClinicMismatch: 422,
+  // Wave 4 (home care actions)
+  unavailable: 409, pendingApproval: 409, codeRequired: 409, nothingToAssign: 409, duplicateLicence: 409, moduleOff: 409,
+  appOnly: 422, invalidCode: 422, doneLocked: 422, invalidLicence: 422, invalidMobile: 422, licenceLocked: 422,
 }
 
 /** The row `id` of `collection`, in the session's branches; throws notFound (also for another branch's row). */

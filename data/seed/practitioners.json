@@ -1,0 +1,357 @@
+[
+  {
+    "id": "pr-mona",
+    "userId": "u-mona",
+    "branchId": "aziziyah",
+    "name": {
+      "ar": "منى القحطاني",
+      "en": "Mona Al-Qahtani"
+    },
+    "initials": {
+      "ar": "مق",
+      "en": "MQ"
+    },
+    "sex": "f",
+    "profession": "nurse",
+    "scfhs": "12-RN-45821",
+    "licence": {
+      "status": "verified",
+      "sentAt": "2026-09-01T09:00:00+03:00",
+      "dueBy": "2026-09-02",
+      "verifiedAt": "2026-09-02T11:00:00+03:00"
+    },
+    "mobile": "+966 50 238 6614",
+    "mobileMasked": "+966 5• ••• 6614",
+    "areas": [
+      "shifa",
+      "badr",
+      "namar"
+    ],
+    "serviceIds": [
+      "svc-hhc-nursing",
+      "svc-hhc-wound"
+    ],
+    "dailyLimit": 5,
+    "shiftStart": "07:00",
+    "rating": {
+      "value": 4.9,
+      "count": 126
+    },
+    "paused": null,
+    "leave": null,
+    "location": {
+      "grid": {
+        "x": -3,
+        "y": 3
+      },
+      "pin": {
+        "x": 88,
+        "y": 58
+      },
+      "at": "2026-12-13T10:30:00+03:00"
+    },
+    "appLinkSentAt": "2026-09-01T09:00:00+03:00",
+    "createdAt": "2026-09-01T09:00:00+03:00",
+    "createdBy": "u-sarah",
+    "order": 1
+  },
+  {
+    "id": "pr-majed",
+    "userId": "u-majed-s",
+    "branchId": "aziziyah",
+    "name": {
+      "ar": "ماجد السبيعي",
+      "en": "Majed Al-Subaie"
+    },
+    "initials": {
+      "ar": "مس",
+      "en": "MS"
+    },
+    "sex": "m",
+    "profession": "physio",
+    "scfhs": "13-PT-20514",
+    "licence": {
+      "status": "verified",
+      "sentAt": "2026-09-01T09:00:00+03:00",
+      "dueBy": "2026-09-02",
+      "verifiedAt": "2026-09-02T11:00:00+03:00"
+    },
+    "mobile": "+966 54 771 3302",
+    "mobileMasked": "+966 5• ••• 3302",
+    "areas": [
+      "badr",
+      "aziziyah"
+    ],
+    "serviceIds": [
+      "svc-hhc-physio"
+    ],
+    "dailyLimit": 4,
+    "shiftStart": "07:00",
+    "rating": {
+      "value": 4.8,
+      "count": 94
+    },
+    "paused": null,
+    "leave": null,
+    "location": {
+      "grid": {
+        "x": 5,
+        "y": -3
+      },
+      "pin": {
+        "x": 72.7,
+        "y": 25
+      },
+      "at": "2026-12-13T10:35:00+03:00"
+    },
+    "appLinkSentAt": "2026-09-01T09:00:00+03:00",
+    "createdAt": "2026-09-01T09:00:00+03:00",
+    "createdBy": "u-sarah",
+    "order": 2,
+    "filled": [
+      "scfhs",
+      "mobile",
+      "rating.count"
+    ]
+  },
+  {
+    "id": "pr-nawaf",
+    "userId": "u-nawaf",
+    "branchId": "aziziyah",
+    "name": {
+      "ar": "نواف الزهراني",
+      "en": "Nawaf Al-Zahrani"
+    },
+    "initials": {
+      "ar": "نز",
+      "en": "NZ"
+    },
+    "sex": "m",
+    "profession": "phlebotomist",
+    "scfhs": "15-LT-33702",
+    "licence": {
+      "status": "verified",
+      "sentAt": "2026-09-01T09:00:00+03:00",
+      "dueBy": "2026-09-02",
+      "verifiedAt": "2026-09-02T11:00:00+03:00"
+    },
+    "mobile": "+966 56 140 2219",
+    "mobileMasked": "+966 5• ••• 2219",
+    "areas": [
+      "aziziyah",
+      "shifa"
+    ],
+    "serviceIds": [
+      "svc-hhc-sample"
+    ],
+    "dailyLimit": 6,
+    "shiftStart": "07:00",
+    "rating": {
+      "value": 4.7,
+      "count": 81
+    },
+    "paused": null,
+    "leave": null,
+    "location": {
+      "grid": {
+        "x": -1.45,
+        "y": -4.37
+      },
+      "pin": {
+        "x": 29.1,
+        "y": 30
+      },
+      "at": "2026-12-13T10:00:00+03:00"
+    },
+    "appLinkSentAt": "2026-09-01T09:00:00+03:00",
+    "createdAt": "2026-09-01T09:00:00+03:00",
+    "createdBy": "u-sarah",
+    "order": 3,
+    "filled": [
+      "scfhs",
+      "mobile",
+      "rating.count"
+    ]
+  },
+  {
+    "id": "pr-turki",
+    "userId": null,
+    "branchId": "aziziyah",
+    "homeBranchId": "naseem",
+    "name": {
+      "ar": "تركي الدوسري",
+      "en": "Turki Al-Dosari"
+    },
+    "initials": {
+      "ar": "تد",
+      "en": "TD"
+    },
+    "sex": "m",
+    "profession": "nurse",
+    "scfhs": "11-RN-58213",
+    "licence": {
+      "status": "verified",
+      "sentAt": "2026-09-01T09:00:00+03:00",
+      "dueBy": "2026-09-02",
+      "verifiedAt": "2026-09-02T11:00:00+03:00"
+    },
+    "mobile": "+966 55 903 4410",
+    "mobileMasked": "+966 5• ••• 4410",
+    "areas": [
+      "dar-baida",
+      "mansuriyah"
+    ],
+    "serviceIds": [
+      "svc-hhc-nursing",
+      "svc-hhc-wound",
+      "svc-hhc-sample"
+    ],
+    "dailyLimit": 5,
+    "shiftStart": "07:00",
+    "rating": {
+      "value": 4.6,
+      "count": 57
+    },
+    "paused": null,
+    "leave": null,
+    "location": {
+      "grid": {
+        "x": 1,
+        "y": 2.6
+      },
+      "pin": {
+        "x": 19.4,
+        "y": 78
+      },
+      "at": "2026-12-13T10:16:00+03:00"
+    },
+    "appLinkSentAt": "2026-09-01T09:00:00+03:00",
+    "createdAt": "2026-09-01T09:00:00+03:00",
+    "createdBy": "u-sarah",
+    "order": 4,
+    "filled": [
+      "scfhs",
+      "mobile",
+      "rating.count"
+    ]
+  },
+  {
+    "id": "pr-rima",
+    "userId": "u-rima",
+    "branchId": "aziziyah",
+    "name": {
+      "ar": "ريما الحارثي",
+      "en": "Rima Al-Harthi"
+    },
+    "initials": {
+      "ar": "رح",
+      "en": "RH"
+    },
+    "sex": "f",
+    "profession": "physio",
+    "scfhs": "14-PT-41190",
+    "licence": {
+      "status": "verified",
+      "sentAt": "2026-09-01T09:00:00+03:00",
+      "dueBy": "2026-09-02",
+      "verifiedAt": "2026-09-02T11:00:00+03:00"
+    },
+    "mobile": "+966 53 227 8051",
+    "mobileMasked": "+966 5• ••• 8051",
+    "areas": [
+      "mansuriyah",
+      "aziziyah"
+    ],
+    "serviceIds": [
+      "svc-hhc-physio"
+    ],
+    "dailyLimit": 4,
+    "shiftStart": "07:00",
+    "rating": {
+      "value": 4.9,
+      "count": 63
+    },
+    "paused": null,
+    "leave": null,
+    "location": {
+      "grid": {
+        "x": 0.5,
+        "y": -2.75
+      },
+      "pin": {
+        "x": 40,
+        "y": 45
+      },
+      "at": "2026-12-13T10:30:00+03:00"
+    },
+    "appLinkSentAt": "2026-09-01T09:00:00+03:00",
+    "createdAt": "2026-09-01T09:00:00+03:00",
+    "createdBy": "u-sarah",
+    "order": 5,
+    "filled": [
+      "scfhs",
+      "mobile",
+      "rating.count"
+    ]
+  },
+  {
+    "id": "pr-hind",
+    "userId": null,
+    "branchId": "aziziyah",
+    "homeBranchId": "naseem",
+    "name": {
+      "ar": "هند العمري",
+      "en": "Hind Al-Omari"
+    },
+    "initials": {
+      "ar": "هع",
+      "en": "HO"
+    },
+    "sex": "f",
+    "profession": "nurse",
+    "scfhs": "12-RN-67045",
+    "licence": {
+      "status": "verified",
+      "sentAt": "2026-09-01T09:00:00+03:00",
+      "dueBy": "2026-09-02",
+      "verifiedAt": "2026-09-02T11:00:00+03:00"
+    },
+    "mobile": "+966 50 618 9923",
+    "mobileMasked": "+966 5• ••• 9923",
+    "areas": [
+      "namar"
+    ],
+    "serviceIds": [
+      "svc-hhc-nursing",
+      "svc-hhc-wound"
+    ],
+    "dailyLimit": 5,
+    "shiftStart": "07:00",
+    "rating": {
+      "value": 4.8,
+      "count": 72
+    },
+    "paused": null,
+    "leave": {
+      "from": "2026-12-13",
+      "to": "2026-12-15"
+    },
+    "location": {
+      "grid": {
+        "x": 9,
+        "y": 7
+      },
+      "pin": null,
+      "at": "2026-12-12T18:00:00+03:00"
+    },
+    "appLinkSentAt": "2026-09-01T09:00:00+03:00",
+    "createdAt": "2026-09-01T09:00:00+03:00",
+    "createdBy": "u-sarah",
+    "order": 6,
+    "filled": [
+      "scfhs",
+      "mobile",
+      "rating.count"
+    ]
+  }
+]

@@ -8,7 +8,7 @@ import { notify } from '@/components/nabdi/notify'
 
 /**
  * Client side of POST /api/actions/<module>/<name> (Wave 3; useBookingAction is the same for 'bookings').
- *   const { run, pending } = useModuleAction('schedule')
+ *   const { run, pending } = useModuleAction('schedule')   // 'homeCare' posts to /api/actions/home-care/*
  *   const res = await run('approve-leave', { id, handling: 'move' }, { success: (r) => [t('toasts.approved'), …] })
  * - success: [title, description?] or (res) => [title, description]; tone 'success' (default) | 'info' | 'warning'.
  * - refresh (default true): router.refresh() after success (and after a failure) so server pages re-read the store.
@@ -18,7 +18,11 @@ import { notify } from '@/components/nabdi/notify'
  * - check(name, body): the dry runs (save-shift / resolve-conflict / approve-leave / edit-price with check: true,
  *   leave-impact, holiday-impact): no toast, no refresh, throws on error.
  */
+// Message namespace → route folder when they differ (Wave 4: homeCare messages, /api/actions/home-care/*).
+const ROUTE_DIR = { homeCare: 'home-care' }
+
 export function useModuleAction(module) {
+  const dir = ROUTE_DIR[module] ?? module
   const router = useRouter()
   const tm = useTranslations(`${module}.errors`)
   const tc = useTranslations('common.errors')
@@ -30,7 +34,7 @@ export function useModuleAction(module) {
     async (name, body = {}, { success, tone = 'success', refresh = true, silent = false } = {}) => {
       setPending(true)
       try {
-        const res = await postAction(`/api/actions/${module}/${name}`, body)
+        const res = await postAction(`/api/actions/${dir}/${name}`, body)
         const msg = typeof success === 'function' ? success(res) : success
         if (msg) notify[tone](msg[0], msg[1] ? { description: msg[1] } : undefined)
         if (refresh) router.refresh()
@@ -44,10 +48,10 @@ export function useModuleAction(module) {
         setPending(false)
       }
     },
-    [module, router, errorText],
+    [dir, router, errorText],
   )
 
-  const check = React.useCallback((name, body = {}) => postAction(`/api/actions/${module}/${name}`, body), [module])
+  const check = React.useCallback((name, body = {}) => postAction(`/api/actions/${dir}/${name}`, body), [dir])
 
   return { run, check, pending, errorText }
 }

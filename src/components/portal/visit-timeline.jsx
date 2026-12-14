@@ -12,10 +12,11 @@ const DOT = {
   primary: 'bg-primary',
   muted: 'bg-muted-foreground',
   warning: 'bg-warning', // pending step (Case «بانتظار موافقته والدفع», amber dot 37:19930)
+  destructive: 'bg-destructive', // terminal step of a cancelled / not-home visit (Wave 4, builder copy)
 }
 
 /**
- * steps: [{ key, title, sub, state: 'done'|'current'|'upcoming'|'primary'|'muted'|'warning' }].
+ * steps: [{ key, title, sub, state: 'done'|'current'|'upcoming'|'primary'|'muted'|'warning'|'destructive' }].
  * connector: draw the 1 px line between dots (activity log style, 8 px dots, gap 20); default visit style (10 px dots, gap 16).
  * label: aria-label of the list.
  */

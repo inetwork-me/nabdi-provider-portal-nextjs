@@ -1,0 +1,1299 @@
+[
+  {
+    "id": "CP-0112",
+    "branchId": "aziziyah",
+    "patientId": "p-215006",
+    "practitionerId": "pr-majed",
+    "type": "post-surgery-physio",
+    "serviceId": "svc-hhc-physio",
+    "title": {
+      "ar": "علاج طبيعي بعد عملية الركبة",
+      "en": "Physio after knee surgery"
+    },
+    "frequency": "twice-week",
+    "sessionsTotal": 12,
+    "priceHalalas": 18000,
+    "startDate": "2026-11-28",
+    "time": "09:30",
+    "status": "active",
+    "pausedAt": null,
+    "pauseNote": null,
+    "finishedAt": null,
+    "goals": [
+      {
+        "id": "g1",
+        "name": {
+          "ar": "ثني الركبة لين 120°",
+          "en": "Knee flexion to 120°"
+        },
+        "now": {
+          "ar": "الحين 95°",
+          "en": "Now 95°"
+        },
+        "ratio": 0.79,
+        "reached": false
+      },
+      {
+        "id": "g2",
+        "name": {
+          "ar": "المشي بدون عكاز",
+          "en": "Walk without a crutch"
+        },
+        "now": {
+          "ar": "تحقق بالجلسة 4",
+          "en": "Reached in session 4"
+        },
+        "ratio": 1,
+        "reached": true
+      },
+      {
+        "id": "g3",
+        "name": {
+          "ar": "الألم من 7 إلى 3",
+          "en": "Pain from 7 to 3"
+        },
+        "now": {
+          "ar": "الحين 4 من 10",
+          "en": "Now 4 of 10"
+        },
+        "ratio": 0.75,
+        "reached": false
+      }
+    ],
+    "referrer": {
+      "doctorId": "u-khalid"
+    },
+    "surgery": {
+      "name": {
+        "ar": "تبديل مفصل الركبة",
+        "en": "Knee replacement"
+      },
+      "date": "2026-11-20"
+    },
+    "payment": {
+      "paid": true,
+      "channel": "nabdi",
+      "payment": "online",
+      "releasedPerSession": true,
+      "paidHalalas": 216000
+    },
+    "sessions": [
+      {
+        "no": 1,
+        "date": "2026-11-28",
+        "time": "09:30",
+        "practitionerId": "pr-majed",
+        "status": "done",
+        "confirmedAt": "2026-11-28T10:15:00+03:00",
+        "caption": {
+          "ar": "ثني الركبة 70°",
+          "en": "Knee flexion 70°"
+        },
+        "visitId": null,
+        "priceHalalas": 18000
+      },
+      {
+        "no": 2,
+        "date": "2026-12-01",
+        "time": "09:30",
+        "practitionerId": "pr-majed",
+        "status": "done",
+        "confirmedAt": "2026-12-01T10:15:00+03:00",
+        "caption": {
+          "ar": "ثني 78° · ألم 6 من 10",
+          "en": "Flexion 78° · pain 6/10"
+        },
+        "visitId": null,
+        "priceHalalas": 18000
+      },
+      {
+        "no": 3,
+        "date": "2026-12-05",
+        "time": "09:30",
+        "practitionerId": "pr-majed",
+        "status": "done",
+        "confirmedAt": "2026-12-05T10:15:00+03:00",
+        "caption": {
+          "ar": "ثني 85° · بدأ تمارين التوازن",
+          "en": "Flexion 85° · balance work started"
+        },
+        "visitId": null,
+        "priceHalalas": 18000
+      },
+      {
+        "no": 4,
+        "date": "2026-12-08",
+        "time": "09:30",
+        "practitionerId": "pr-majed",
+        "status": "done",
+        "confirmedAt": "2026-12-08T10:21:00+03:00",
+        "caption": {
+          "ar": "ثني 95° · يمشي بدون عكاز",
+          "en": "Flexion 95° · walking without crutch"
+        },
+        "visitId": "NB-HV-4795",
+        "priceHalalas": 18000
+      },
+      {
+        "no": 5,
+        "date": "2026-12-13",
+        "time": "09:30",
+        "practitionerId": "pr-majed",
+        "status": "in-session",
+        "confirmedAt": null,
+        "caption": null,
+        "visitId": "NB-HV-4820",
+        "priceHalalas": 18000
+      },
+      {
+        "no": 6,
+        "date": "2026-12-15",
+        "time": "09:30",
+        "practitionerId": "pr-majed",
+        "status": "scheduled",
+        "confirmedAt": null,
+        "caption": null,
+        "visitId": null,
+        "priceHalalas": 18000
+      },
+      {
+        "no": 7,
+        "date": "2026-12-20",
+        "time": "09:30",
+        "practitionerId": "pr-majed",
+        "status": "scheduled",
+        "confirmedAt": null,
+        "caption": null,
+        "visitId": null,
+        "priceHalalas": 18000
+      },
+      {
+        "no": 8,
+        "date": "2026-12-22",
+        "time": "09:30",
+        "practitionerId": "pr-majed",
+        "status": "scheduled",
+        "confirmedAt": null,
+        "caption": null,
+        "visitId": null,
+        "priceHalalas": 18000
+      },
+      {
+        "no": 9,
+        "date": "2026-12-27",
+        "time": "09:30",
+        "practitionerId": "pr-majed",
+        "status": "scheduled",
+        "confirmedAt": null,
+        "caption": null,
+        "visitId": null,
+        "priceHalalas": 18000
+      },
+      {
+        "no": 10,
+        "date": "2026-12-29",
+        "time": "09:30",
+        "practitionerId": "pr-majed",
+        "status": "scheduled",
+        "confirmedAt": null,
+        "caption": null,
+        "visitId": null,
+        "priceHalalas": 18000
+      },
+      {
+        "no": 11,
+        "date": "2027-01-03",
+        "time": "09:30",
+        "practitionerId": "pr-majed",
+        "status": "scheduled",
+        "confirmedAt": null,
+        "caption": null,
+        "visitId": null,
+        "priceHalalas": 18000
+      },
+      {
+        "no": 12,
+        "date": "2027-01-05",
+        "time": "09:30",
+        "practitionerId": "pr-majed",
+        "status": "scheduled",
+        "confirmedAt": null,
+        "caption": null,
+        "visitId": null,
+        "priceHalalas": 18000
+      }
+    ],
+    "createdAt": "2026-11-26T11:00:00+03:00",
+    "createdBy": "u-faisal-h",
+    "updatedAt": "2026-11-26T11:00:00+03:00",
+    "log": []
+  },
+  {
+    "id": "CP-0108",
+    "branchId": "aziziyah",
+    "patientId": "p-215007",
+    "practitionerId": "pr-mona",
+    "type": "wound-care",
+    "serviceId": "svc-hhc-wound",
+    "title": {
+      "ar": "رعاية جرح سكري",
+      "en": "Diabetic wound care"
+    },
+    "frequency": "every-other-day",
+    "sessionsTotal": 20,
+    "priceHalalas": 15000,
+    "startDate": "2026-11-28",
+    "time": "08:00",
+    "status": "active",
+    "pausedAt": null,
+    "pauseNote": null,
+    "finishedAt": null,
+    "goals": [
+      {
+        "id": "g1",
+        "name": {
+          "ar": "يقفل الجرح",
+          "en": "Wound closes"
+        },
+        "now": {
+          "ar": "الحين 60%",
+          "en": "Now 60%"
+        },
+        "ratio": 0.6,
+        "reached": false
+      },
+      {
+        "id": "g2",
+        "name": {
+          "ar": "السكر الصايم تحت 130",
+          "en": "Fasting sugar under 130"
+        },
+        "now": {
+          "ar": "الحين 142",
+          "en": "Now 142"
+        },
+        "ratio": 0.5,
+        "reached": false
+      }
+    ],
+    "referrer": null,
+    "surgery": null,
+    "payment": {
+      "paid": true,
+      "channel": "nabdi",
+      "payment": "online",
+      "releasedPerSession": true,
+      "paidHalalas": 300000
+    },
+    "sessions": [
+      {
+        "no": 1,
+        "date": "2026-11-28",
+        "time": "08:00",
+        "practitionerId": "pr-mona",
+        "status": "done",
+        "confirmedAt": "2026-11-28T08:45:00+03:00",
+        "caption": null,
+        "visitId": null,
+        "priceHalalas": 15000
+      },
+      {
+        "no": 2,
+        "date": "2026-11-30",
+        "time": "08:00",
+        "practitionerId": "pr-mona",
+        "status": "done",
+        "confirmedAt": "2026-11-30T08:45:00+03:00",
+        "caption": null,
+        "visitId": null,
+        "priceHalalas": 15000
+      },
+      {
+        "no": 3,
+        "date": "2026-12-02",
+        "time": "08:00",
+        "practitionerId": "pr-mona",
+        "status": "done",
+        "confirmedAt": "2026-12-02T08:45:00+03:00",
+        "caption": null,
+        "visitId": null,
+        "priceHalalas": 15000
+      },
+      {
+        "no": 4,
+        "date": "2026-12-04",
+        "time": "08:00",
+        "practitionerId": "pr-mona",
+        "status": "done",
+        "confirmedAt": "2026-12-04T08:45:00+03:00",
+        "caption": null,
+        "visitId": null,
+        "priceHalalas": 15000
+      },
+      {
+        "no": 5,
+        "date": "2026-12-06",
+        "time": "08:00",
+        "practitionerId": "pr-mona",
+        "status": "done",
+        "confirmedAt": "2026-12-06T08:38:00+03:00",
+        "caption": null,
+        "visitId": "NB-HV-4790",
+        "priceHalalas": 15000
+      },
+      {
+        "no": 6,
+        "date": "2026-12-08",
+        "time": "08:00",
+        "practitionerId": "pr-mona",
+        "status": "done",
+        "confirmedAt": "2026-12-08T08:38:00+03:00",
+        "caption": null,
+        "visitId": "NB-HV-4794",
+        "priceHalalas": 15000
+      },
+      {
+        "no": 7,
+        "date": "2026-12-10",
+        "time": "08:00",
+        "practitionerId": "pr-mona",
+        "status": "done",
+        "confirmedAt": "2026-12-10T08:38:00+03:00",
+        "caption": null,
+        "visitId": "NB-HV-4799",
+        "priceHalalas": 15000
+      },
+      {
+        "no": 8,
+        "date": "2026-12-12",
+        "time": "08:00",
+        "practitionerId": "pr-mona",
+        "status": "done",
+        "confirmedAt": "2026-12-12T08:38:00+03:00",
+        "caption": null,
+        "visitId": "NB-HV-4803",
+        "priceHalalas": 15000
+      },
+      {
+        "no": 9,
+        "date": "2026-12-14",
+        "time": "08:00",
+        "practitionerId": "pr-mona",
+        "status": "scheduled",
+        "confirmedAt": null,
+        "caption": null,
+        "visitId": null,
+        "priceHalalas": 15000
+      },
+      {
+        "no": 10,
+        "date": "2026-12-16",
+        "time": "08:00",
+        "practitionerId": "pr-mona",
+        "status": "scheduled",
+        "confirmedAt": null,
+        "caption": null,
+        "visitId": null,
+        "priceHalalas": 15000
+      },
+      {
+        "no": 11,
+        "date": "2026-12-18",
+        "time": "08:00",
+        "practitionerId": "pr-mona",
+        "status": "scheduled",
+        "confirmedAt": null,
+        "caption": null,
+        "visitId": null,
+        "priceHalalas": 15000
+      },
+      {
+        "no": 12,
+        "date": "2026-12-20",
+        "time": "08:00",
+        "practitionerId": "pr-mona",
+        "status": "scheduled",
+        "confirmedAt": null,
+        "caption": null,
+        "visitId": null,
+        "priceHalalas": 15000
+      },
+      {
+        "no": 13,
+        "date": "2026-12-22",
+        "time": "08:00",
+        "practitionerId": "pr-mona",
+        "status": "scheduled",
+        "confirmedAt": null,
+        "caption": null,
+        "visitId": null,
+        "priceHalalas": 15000
+      },
+      {
+        "no": 14,
+        "date": "2026-12-24",
+        "time": "08:00",
+        "practitionerId": "pr-mona",
+        "status": "scheduled",
+        "confirmedAt": null,
+        "caption": null,
+        "visitId": null,
+        "priceHalalas": 15000
+      },
+      {
+        "no": 15,
+        "date": "2026-12-26",
+        "time": "08:00",
+        "practitionerId": "pr-mona",
+        "status": "scheduled",
+        "confirmedAt": null,
+        "caption": null,
+        "visitId": null,
+        "priceHalalas": 15000
+      },
+      {
+        "no": 16,
+        "date": "2026-12-28",
+        "time": "08:00",
+        "practitionerId": "pr-mona",
+        "status": "scheduled",
+        "confirmedAt": null,
+        "caption": null,
+        "visitId": null,
+        "priceHalalas": 15000
+      },
+      {
+        "no": 17,
+        "date": "2026-12-30",
+        "time": "08:00",
+        "practitionerId": "pr-mona",
+        "status": "scheduled",
+        "confirmedAt": null,
+        "caption": null,
+        "visitId": null,
+        "priceHalalas": 15000
+      },
+      {
+        "no": 18,
+        "date": "2027-01-01",
+        "time": "08:00",
+        "practitionerId": "pr-mona",
+        "status": "scheduled",
+        "confirmedAt": null,
+        "caption": null,
+        "visitId": null,
+        "priceHalalas": 15000
+      },
+      {
+        "no": 19,
+        "date": "2027-01-03",
+        "time": "08:00",
+        "practitionerId": "pr-mona",
+        "status": "scheduled",
+        "confirmedAt": null,
+        "caption": null,
+        "visitId": null,
+        "priceHalalas": 15000
+      },
+      {
+        "no": 20,
+        "date": "2027-01-05",
+        "time": "08:00",
+        "practitionerId": "pr-mona",
+        "status": "scheduled",
+        "confirmedAt": null,
+        "caption": null,
+        "visitId": null,
+        "priceHalalas": 15000
+      }
+    ],
+    "createdAt": "2026-11-25T11:00:00+03:00",
+    "createdBy": "u-faisal-h",
+    "updatedAt": "2026-11-25T11:00:00+03:00",
+    "log": [],
+    "filled": [
+      "priceHalalas",
+      "goals",
+      "dates"
+    ]
+  },
+  {
+    "id": "CP-0104",
+    "branchId": "aziziyah",
+    "patientId": "p-215012",
+    "practitionerId": "pr-rima",
+    "type": "stroke-rehab",
+    "serviceId": "svc-hhc-physio",
+    "title": {
+      "ar": "تأهيل بعد جلطة",
+      "en": "Stroke rehabilitation"
+    },
+    "frequency": "three-week",
+    "sessionsTotal": 24,
+    "priceHalalas": 18000,
+    "startDate": "2026-11-11",
+    "time": "16:00",
+    "status": "active",
+    "pausedAt": null,
+    "pauseNote": null,
+    "finishedAt": null,
+    "goals": [
+      {
+        "id": "g1",
+        "name": {
+          "ar": "تمشي 50 متر بمساعدة",
+          "en": "Walk 50 m with help"
+        },
+        "now": {
+          "ar": "الحين 30 متر",
+          "en": "Now 30 m"
+        },
+        "ratio": 0.6,
+        "reached": false
+      },
+      {
+        "id": "g2",
+        "name": {
+          "ar": "تمسك الكوب باليد اليمين",
+          "en": "Hold a cup in the right hand"
+        },
+        "now": {
+          "ar": "تحقق بالجلسة 11",
+          "en": "Reached in session 11"
+        },
+        "ratio": 1,
+        "reached": true
+      }
+    ],
+    "referrer": null,
+    "surgery": null,
+    "payment": {
+      "paid": true,
+      "channel": "nabdi",
+      "payment": "online",
+      "releasedPerSession": true,
+      "paidHalalas": 432000
+    },
+    "sessions": [
+      {
+        "no": 1,
+        "date": "2026-11-11",
+        "time": "16:00",
+        "practitionerId": "pr-rima",
+        "status": "done",
+        "confirmedAt": "2026-11-11T16:45:00+03:00",
+        "caption": null,
+        "visitId": null,
+        "priceHalalas": 18000
+      },
+      {
+        "no": 2,
+        "date": "2026-11-13",
+        "time": "16:00",
+        "practitionerId": "pr-rima",
+        "status": "done",
+        "confirmedAt": "2026-11-13T16:45:00+03:00",
+        "caption": null,
+        "visitId": null,
+        "priceHalalas": 18000
+      },
+      {
+        "no": 3,
+        "date": "2026-11-16",
+        "time": "16:00",
+        "practitionerId": "pr-rima",
+        "status": "done",
+        "confirmedAt": "2026-11-16T16:45:00+03:00",
+        "caption": null,
+        "visitId": null,
+        "priceHalalas": 18000
+      },
+      {
+        "no": 4,
+        "date": "2026-11-18",
+        "time": "16:00",
+        "practitionerId": "pr-rima",
+        "status": "done",
+        "confirmedAt": "2026-11-18T16:45:00+03:00",
+        "caption": null,
+        "visitId": null,
+        "priceHalalas": 18000
+      },
+      {
+        "no": 5,
+        "date": "2026-11-20",
+        "time": "16:00",
+        "practitionerId": "pr-rima",
+        "status": "done",
+        "confirmedAt": "2026-11-20T16:45:00+03:00",
+        "caption": null,
+        "visitId": null,
+        "priceHalalas": 18000
+      },
+      {
+        "no": 6,
+        "date": "2026-11-23",
+        "time": "16:00",
+        "practitionerId": "pr-rima",
+        "status": "done",
+        "confirmedAt": "2026-11-23T16:45:00+03:00",
+        "caption": null,
+        "visitId": null,
+        "priceHalalas": 18000
+      },
+      {
+        "no": 7,
+        "date": "2026-11-25",
+        "time": "16:00",
+        "practitionerId": "pr-rima",
+        "status": "done",
+        "confirmedAt": "2026-11-25T16:45:00+03:00",
+        "caption": null,
+        "visitId": null,
+        "priceHalalas": 18000
+      },
+      {
+        "no": 8,
+        "date": "2026-11-27",
+        "time": "16:00",
+        "practitionerId": "pr-rima",
+        "status": "done",
+        "confirmedAt": "2026-11-27T16:45:00+03:00",
+        "caption": null,
+        "visitId": null,
+        "priceHalalas": 18000
+      },
+      {
+        "no": 9,
+        "date": "2026-11-30",
+        "time": "16:00",
+        "practitionerId": "pr-rima",
+        "status": "done",
+        "confirmedAt": "2026-11-30T16:45:00+03:00",
+        "caption": null,
+        "visitId": null,
+        "priceHalalas": 18000
+      },
+      {
+        "no": 10,
+        "date": "2026-12-02",
+        "time": "16:00",
+        "practitionerId": "pr-rima",
+        "status": "done",
+        "confirmedAt": "2026-12-02T16:45:00+03:00",
+        "caption": null,
+        "visitId": null,
+        "priceHalalas": 18000
+      },
+      {
+        "no": 11,
+        "date": "2026-12-04",
+        "time": "16:00",
+        "practitionerId": "pr-rima",
+        "status": "done",
+        "confirmedAt": "2026-12-04T16:45:00+03:00",
+        "caption": null,
+        "visitId": null,
+        "priceHalalas": 18000
+      },
+      {
+        "no": 12,
+        "date": "2026-12-07",
+        "time": "16:00",
+        "practitionerId": "pr-rima",
+        "status": "done",
+        "confirmedAt": "2026-12-07T16:51:00+03:00",
+        "caption": null,
+        "visitId": "NB-HV-4793",
+        "priceHalalas": 18000
+      },
+      {
+        "no": 13,
+        "date": "2026-12-09",
+        "time": "16:00",
+        "practitionerId": "pr-rima",
+        "status": "done",
+        "confirmedAt": "2026-12-09T16:51:00+03:00",
+        "caption": null,
+        "visitId": "NB-HV-4798",
+        "priceHalalas": 18000
+      },
+      {
+        "no": 14,
+        "date": "2026-12-11",
+        "time": "16:00",
+        "practitionerId": "pr-rima",
+        "status": "done",
+        "confirmedAt": "2026-12-11T16:51:00+03:00",
+        "caption": null,
+        "visitId": "NB-HV-4802",
+        "priceHalalas": 18000
+      },
+      {
+        "no": 15,
+        "date": "2026-12-14",
+        "time": "16:00",
+        "practitionerId": "pr-rima",
+        "status": "scheduled",
+        "confirmedAt": null,
+        "caption": null,
+        "visitId": null,
+        "priceHalalas": 18000
+      },
+      {
+        "no": 16,
+        "date": "2026-12-16",
+        "time": "16:00",
+        "practitionerId": "pr-rima",
+        "status": "scheduled",
+        "confirmedAt": null,
+        "caption": null,
+        "visitId": null,
+        "priceHalalas": 18000
+      },
+      {
+        "no": 17,
+        "date": "2026-12-18",
+        "time": "16:00",
+        "practitionerId": "pr-rima",
+        "status": "scheduled",
+        "confirmedAt": null,
+        "caption": null,
+        "visitId": null,
+        "priceHalalas": 18000
+      },
+      {
+        "no": 18,
+        "date": "2026-12-21",
+        "time": "16:00",
+        "practitionerId": "pr-rima",
+        "status": "scheduled",
+        "confirmedAt": null,
+        "caption": null,
+        "visitId": null,
+        "priceHalalas": 18000
+      },
+      {
+        "no": 19,
+        "date": "2026-12-23",
+        "time": "16:00",
+        "practitionerId": "pr-rima",
+        "status": "scheduled",
+        "confirmedAt": null,
+        "caption": null,
+        "visitId": null,
+        "priceHalalas": 18000
+      },
+      {
+        "no": 20,
+        "date": "2026-12-25",
+        "time": "16:00",
+        "practitionerId": "pr-rima",
+        "status": "scheduled",
+        "confirmedAt": null,
+        "caption": null,
+        "visitId": null,
+        "priceHalalas": 18000
+      },
+      {
+        "no": 21,
+        "date": "2026-12-28",
+        "time": "16:00",
+        "practitionerId": "pr-rima",
+        "status": "scheduled",
+        "confirmedAt": null,
+        "caption": null,
+        "visitId": null,
+        "priceHalalas": 18000
+      },
+      {
+        "no": 22,
+        "date": "2026-12-30",
+        "time": "16:00",
+        "practitionerId": "pr-rima",
+        "status": "scheduled",
+        "confirmedAt": null,
+        "caption": null,
+        "visitId": null,
+        "priceHalalas": 18000
+      },
+      {
+        "no": 23,
+        "date": "2027-01-01",
+        "time": "16:00",
+        "practitionerId": "pr-rima",
+        "status": "scheduled",
+        "confirmedAt": null,
+        "caption": null,
+        "visitId": null,
+        "priceHalalas": 18000
+      },
+      {
+        "no": 24,
+        "date": "2027-01-04",
+        "time": "16:00",
+        "practitionerId": "pr-rima",
+        "status": "scheduled",
+        "confirmedAt": null,
+        "caption": null,
+        "visitId": null,
+        "priceHalalas": 18000
+      }
+    ],
+    "createdAt": "2026-11-09T11:00:00+03:00",
+    "createdBy": "u-faisal-h",
+    "updatedAt": "2026-11-09T11:00:00+03:00",
+    "log": [],
+    "filled": [
+      "priceHalalas",
+      "goals",
+      "dates"
+    ]
+  },
+  {
+    "id": "CP-0115",
+    "branchId": "aziziyah",
+    "patientId": "p-215013",
+    "practitionerId": "pr-turki",
+    "type": "chronic-follow-up",
+    "serviceId": "svc-hhc-nursing",
+    "title": {
+      "ar": "متابعة ضغط وسكر",
+      "en": "BP and diabetes follow-up"
+    },
+    "frequency": "weekly",
+    "sessionsTotal": 8,
+    "priceHalalas": 20000,
+    "startDate": "2026-11-26",
+    "time": "10:00",
+    "status": "active",
+    "pausedAt": null,
+    "pauseNote": null,
+    "finishedAt": null,
+    "goals": [
+      {
+        "id": "g1",
+        "name": {
+          "ar": "الضغط تحت 130/80",
+          "en": "BP under 130/80"
+        },
+        "now": {
+          "ar": "الحين 138/85",
+          "en": "Now 138/85"
+        },
+        "ratio": 0.55,
+        "reached": false
+      }
+    ],
+    "referrer": null,
+    "surgery": null,
+    "payment": {
+      "paid": true,
+      "channel": "nabdi",
+      "payment": "online",
+      "releasedPerSession": true,
+      "paidHalalas": 160000
+    },
+    "sessions": [
+      {
+        "no": 1,
+        "date": "2026-11-26",
+        "time": "10:00",
+        "practitionerId": "pr-turki",
+        "status": "done",
+        "confirmedAt": "2026-11-26T10:45:00+03:00",
+        "caption": null,
+        "visitId": null,
+        "priceHalalas": 20000
+      },
+      {
+        "no": 2,
+        "date": "2026-12-03",
+        "time": "10:00",
+        "practitionerId": "pr-turki",
+        "status": "done",
+        "confirmedAt": "2026-12-03T10:45:00+03:00",
+        "caption": null,
+        "visitId": null,
+        "priceHalalas": 20000
+      },
+      {
+        "no": 3,
+        "date": "2026-12-10",
+        "time": "10:00",
+        "practitionerId": "pr-turki",
+        "status": "done",
+        "confirmedAt": "2026-12-10T10:51:00+03:00",
+        "caption": null,
+        "visitId": "NB-HV-4800",
+        "priceHalalas": 20000
+      },
+      {
+        "no": 4,
+        "date": "2026-12-17",
+        "time": "10:00",
+        "practitionerId": "pr-turki",
+        "status": "scheduled",
+        "confirmedAt": null,
+        "caption": null,
+        "visitId": null,
+        "priceHalalas": 20000
+      },
+      {
+        "no": 5,
+        "date": "2026-12-24",
+        "time": "10:00",
+        "practitionerId": "pr-turki",
+        "status": "scheduled",
+        "confirmedAt": null,
+        "caption": null,
+        "visitId": null,
+        "priceHalalas": 20000
+      },
+      {
+        "no": 6,
+        "date": "2026-12-31",
+        "time": "10:00",
+        "practitionerId": "pr-turki",
+        "status": "scheduled",
+        "confirmedAt": null,
+        "caption": null,
+        "visitId": null,
+        "priceHalalas": 20000
+      },
+      {
+        "no": 7,
+        "date": "2027-01-07",
+        "time": "10:00",
+        "practitionerId": "pr-turki",
+        "status": "scheduled",
+        "confirmedAt": null,
+        "caption": null,
+        "visitId": null,
+        "priceHalalas": 20000
+      },
+      {
+        "no": 8,
+        "date": "2027-01-14",
+        "time": "10:00",
+        "practitionerId": "pr-turki",
+        "status": "scheduled",
+        "confirmedAt": null,
+        "caption": null,
+        "visitId": null,
+        "priceHalalas": 20000
+      }
+    ],
+    "createdAt": "2026-11-08T11:00:00+03:00",
+    "createdBy": "u-faisal-h",
+    "updatedAt": "2026-11-08T11:00:00+03:00",
+    "log": [],
+    "filled": [
+      "priceHalalas",
+      "goals",
+      "dates"
+    ]
+  },
+  {
+    "id": "CP-0117",
+    "branchId": "aziziyah",
+    "patientId": "p-215014",
+    "practitionerId": "pr-turki",
+    "type": "iv-therapy",
+    "serviceId": "svc-hhc-nursing",
+    "title": {
+      "ar": "مضاد حيوي وريدي",
+      "en": "IV antibiotics"
+    },
+    "frequency": "daily",
+    "sessionsTotal": 7,
+    "priceHalalas": 22000,
+    "startDate": "2026-12-06",
+    "time": "09:00",
+    "status": "paused",
+    "pausedAt": "2026-12-08T08:10:00+03:00",
+    "pauseNote": {
+      "ar": "موقفة لين يطلع من المستشفى",
+      "en": "Paused until discharged"
+    },
+    "finishedAt": null,
+    "goals": [
+      {
+        "id": "g1",
+        "name": {
+          "ar": "تخلص جرعات المضاد",
+          "en": "Finish the antibiotic course"
+        },
+        "now": {
+          "ar": "الحين 2 من 7",
+          "en": "Now 2 of 7"
+        },
+        "ratio": 0.29,
+        "reached": false
+      }
+    ],
+    "referrer": null,
+    "surgery": null,
+    "payment": {
+      "paid": true,
+      "channel": "nabdi",
+      "payment": "online",
+      "releasedPerSession": true,
+      "paidHalalas": 154000
+    },
+    "sessions": [
+      {
+        "no": 1,
+        "date": "2026-12-06",
+        "time": "09:00",
+        "practitionerId": "pr-turki",
+        "status": "done",
+        "confirmedAt": "2026-12-06T09:51:00+03:00",
+        "caption": null,
+        "visitId": "NB-HV-4791",
+        "priceHalalas": 22000
+      },
+      {
+        "no": 2,
+        "date": "2026-12-07",
+        "time": "09:00",
+        "practitionerId": "pr-turki",
+        "status": "done",
+        "confirmedAt": "2026-12-07T09:51:00+03:00",
+        "caption": null,
+        "visitId": "NB-HV-4792",
+        "priceHalalas": 22000
+      },
+      {
+        "no": 3,
+        "date": "2026-12-08",
+        "time": "09:00",
+        "practitionerId": "pr-turki",
+        "status": "on-hold",
+        "confirmedAt": null,
+        "caption": null,
+        "visitId": null,
+        "priceHalalas": 22000
+      },
+      {
+        "no": 4,
+        "date": "2026-12-09",
+        "time": "09:00",
+        "practitionerId": "pr-turki",
+        "status": "on-hold",
+        "confirmedAt": null,
+        "caption": null,
+        "visitId": null,
+        "priceHalalas": 22000
+      },
+      {
+        "no": 5,
+        "date": "2026-12-10",
+        "time": "09:00",
+        "practitionerId": "pr-turki",
+        "status": "on-hold",
+        "confirmedAt": null,
+        "caption": null,
+        "visitId": null,
+        "priceHalalas": 22000
+      },
+      {
+        "no": 6,
+        "date": "2026-12-11",
+        "time": "09:00",
+        "practitionerId": "pr-turki",
+        "status": "on-hold",
+        "confirmedAt": null,
+        "caption": null,
+        "visitId": null,
+        "priceHalalas": 22000
+      },
+      {
+        "no": 7,
+        "date": "2026-12-12",
+        "time": "09:00",
+        "practitionerId": "pr-turki",
+        "status": "on-hold",
+        "confirmedAt": null,
+        "caption": null,
+        "visitId": null,
+        "priceHalalas": 22000
+      }
+    ],
+    "createdAt": "2026-12-05T11:00:00+03:00",
+    "createdBy": "u-faisal-h",
+    "updatedAt": "2026-12-05T11:00:00+03:00",
+    "log": [],
+    "filled": [
+      "priceHalalas",
+      "goals",
+      "dates"
+    ]
+  },
+  {
+    "id": "CP-0097",
+    "branchId": "aziziyah",
+    "patientId": "p-215015",
+    "practitionerId": "pr-majed",
+    "type": "back-physio",
+    "serviceId": "svc-hhc-physio",
+    "title": {
+      "ar": "علاج طبيعي للظهر",
+      "en": "Back physiotherapy"
+    },
+    "frequency": "twice-week",
+    "sessionsTotal": 10,
+    "priceHalalas": 18000,
+    "startDate": "2026-11-07",
+    "time": "16:00",
+    "status": "done",
+    "pausedAt": null,
+    "pauseNote": null,
+    "finishedAt": "2026-12-08T16:45:00+03:00",
+    "goals": [
+      {
+        "id": "g1",
+        "name": {
+          "ar": "ينزل الألم تحت 3",
+          "en": "Pain under 3"
+        },
+        "now": {
+          "ar": "تحقق بالجلسة 9",
+          "en": "Reached in session 9"
+        },
+        "ratio": 1,
+        "reached": true
+      }
+    ],
+    "referrer": null,
+    "surgery": null,
+    "payment": {
+      "paid": true,
+      "channel": "nabdi",
+      "payment": "online",
+      "releasedPerSession": true,
+      "paidHalalas": 180000
+    },
+    "sessions": [
+      {
+        "no": 1,
+        "date": "2026-11-07",
+        "time": "16:00",
+        "practitionerId": "pr-majed",
+        "status": "done",
+        "confirmedAt": "2026-11-07T16:45:00+03:00",
+        "caption": null,
+        "visitId": null,
+        "priceHalalas": 18000
+      },
+      {
+        "no": 2,
+        "date": "2026-11-10",
+        "time": "16:00",
+        "practitionerId": "pr-majed",
+        "status": "done",
+        "confirmedAt": "2026-11-10T16:45:00+03:00",
+        "caption": null,
+        "visitId": null,
+        "priceHalalas": 18000
+      },
+      {
+        "no": 3,
+        "date": "2026-11-14",
+        "time": "16:00",
+        "practitionerId": "pr-majed",
+        "status": "done",
+        "confirmedAt": "2026-11-14T16:45:00+03:00",
+        "caption": null,
+        "visitId": null,
+        "priceHalalas": 18000
+      },
+      {
+        "no": 4,
+        "date": "2026-11-17",
+        "time": "16:00",
+        "practitionerId": "pr-majed",
+        "status": "done",
+        "confirmedAt": "2026-11-17T16:45:00+03:00",
+        "caption": null,
+        "visitId": null,
+        "priceHalalas": 18000
+      },
+      {
+        "no": 5,
+        "date": "2026-11-21",
+        "time": "16:00",
+        "practitionerId": "pr-majed",
+        "status": "done",
+        "confirmedAt": "2026-11-21T16:45:00+03:00",
+        "caption": null,
+        "visitId": null,
+        "priceHalalas": 18000
+      },
+      {
+        "no": 6,
+        "date": "2026-11-24",
+        "time": "16:00",
+        "practitionerId": "pr-majed",
+        "status": "done",
+        "confirmedAt": "2026-11-24T16:45:00+03:00",
+        "caption": null,
+        "visitId": null,
+        "priceHalalas": 18000
+      },
+      {
+        "no": 7,
+        "date": "2026-11-28",
+        "time": "16:00",
+        "practitionerId": "pr-majed",
+        "status": "done",
+        "confirmedAt": "2026-11-28T16:45:00+03:00",
+        "caption": null,
+        "visitId": null,
+        "priceHalalas": 18000
+      },
+      {
+        "no": 8,
+        "date": "2026-12-01",
+        "time": "16:00",
+        "practitionerId": "pr-majed",
+        "status": "done",
+        "confirmedAt": "2026-12-01T16:45:00+03:00",
+        "caption": null,
+        "visitId": null,
+        "priceHalalas": 18000
+      },
+      {
+        "no": 9,
+        "date": "2026-12-05",
+        "time": "16:00",
+        "practitionerId": "pr-majed",
+        "status": "done",
+        "confirmedAt": "2026-12-05T16:45:00+03:00",
+        "caption": null,
+        "visitId": null,
+        "priceHalalas": 18000
+      },
+      {
+        "no": 10,
+        "date": "2026-12-08",
+        "time": "16:00",
+        "practitionerId": "pr-majed",
+        "status": "done",
+        "confirmedAt": "2026-12-08T16:51:00+03:00",
+        "caption": null,
+        "visitId": "NB-HV-4796",
+        "priceHalalas": 18000
+      }
+    ],
+    "createdAt": "2026-11-05T11:00:00+03:00",
+    "createdBy": "u-faisal-h",
+    "updatedAt": "2026-11-05T11:00:00+03:00",
+    "log": [],
+    "filled": [
+      "priceHalalas",
+      "goals",
+      "dates"
+    ]
+  }
+]

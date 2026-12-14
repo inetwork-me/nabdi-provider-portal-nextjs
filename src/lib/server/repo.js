@@ -14,6 +14,8 @@ export const COLLECTIONS = [
   // Wave 3: Schedule & availability (scripts/seed/schedule.mjs) + Services & prices (scripts/seed/bookings.mjs).
   // breaks.json is gone (breaks come from the schedule). 'outbox' (mock sent messages) is never served.
   'schedules', 'specialHours', 'shifts', 'bookingRules', 'leaves', 'holidays', 'serviceRequests', 'serviceLog',
+  // Wave 4: Home care (scripts/seed/homecare.mjs). Visit confirmation codes are secret (below).
+  'visits', 'carePlans', 'practitioners', 'districts',
 ]
 const ALLOWED = new Set(COLLECTIONS)
 
@@ -22,10 +24,14 @@ const ALLOWED = new Set(COLLECTIONS)
  * booking / request check-in codes. The UI reads them only through the bookings helpers (demoCode in dev).
  */
 const SECRET_FIELDS = ['nabdiCode', 'checkInCode']
-const scrub = (row) => {
-  if (!row || typeof row !== 'object' || !SECRET_FIELDS.some((k) => k in row)) return row
+/** Per-collection secrets (Wave 4): a visit's 6-digit confirmation code (`code`) is checked by the practitioner app only. */
+const SECRET_BY_COLLECTION = { visits: ['code'], practitioners: ['mobile'] }
+const secretsOf = (name) => [...SECRET_FIELDS, ...(SECRET_BY_COLLECTION[name] ?? [])]
+const scrub = (row, name) => {
+  const keys = secretsOf(name)
+  if (!row || typeof row !== 'object' || !keys.some((k) => k in row)) return row
   const out = { ...row }
-  for (const k of SECRET_FIELDS) delete out[k]
+  for (const k of keys) delete out[k]
   return out
 }
 
@@ -68,15 +74,15 @@ export async function list(name, { filter = {}, sort } = {}) {
   const data = await readCollection(name)
   if (!Array.isArray(data)) return data
   // No filtering on a secret either (it would make /api/<collection>?checkInCode=… a code oracle).
-  const safe = Object.fromEntries(Object.entries(filter).filter(([k]) => !SECRET_FIELDS.includes(k.split('.')[0])))
+  const safe = Object.fromEntries(Object.entries(filter).filter(([k]) => !secretsOf(name).includes(k.split('.')[0])))
   let rows = Object.keys(safe).length ? data.filter((r) => matches(r, safe)) : data
   if (sort) rows = [...rows].sort(sorter(sort))
-  return rows.map(scrub)
+  return rows.map((r) => scrub(r, name))
 }
 
 export async function getById(name, id) {
   if (!isCollection(name)) return null
   const data = await readCollection(name)
   if (!Array.isArray(data)) return null
-  return scrub(data.find((r) => r.id === id) ?? null)
+  return scrub(data.find((r) => r.id === id) ?? null, name)
 }

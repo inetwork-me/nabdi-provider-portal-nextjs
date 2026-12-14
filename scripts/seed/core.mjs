@@ -73,7 +73,7 @@ out('clinics', [
 ].map((c) => (LOCATION[c.id] ? { ...c, location: LOCATION[c.id] } : c)))
 
 // Wave 3 review: `sex` ('m'|'f') on every user (Arabic copy agrees with it: «اعتمدت» / «اعتمد», «د. نوف» …).
-const FEMALE = new Set(['u-sarah', 'u-noura', 'u-mona', 'u-hind', 'u-haifa', 'u-nouf', 'u-rim', 'u-amal', 'u-maha', 'u-abeer', 'u-rima', 'u-lama'])
+const FEMALE = new Set(['u-sarah', 'u-noura', 'u-mona', 'u-hind', 'u-haifa', 'u-nouf', 'u-rim', 'u-amal', 'u-maha', 'u-abeer', 'u-rima'])
 const U = (id, role, ar, en, iar, ien, email, branchIds, status = 'active', extra = {}) =>
   ({ id, role, name: t(ar, en), initials: t(iar, ien), sex: FEMALE.has(id) ? 'f' : 'm', email, branchIds, status, twoStep: true, prefs: { sidebarCollapsed: false }, ...extra })
 out('users', [
@@ -101,10 +101,12 @@ out('users', [
     ['u-maha', 'receptionist', 'مها العتيبي', 'Maha Al-Otaibi', 'مع', 'MO', 'maha.o@taiba.sa', ['sharaie'], {}],
     ['u-abeer', 'coordinator', 'عبير المطلق', 'Abeer Al-Mutlaq', 'عم', 'AM', 'a.mutlaq@taiba.sa', ['aziziyah'], {}],
     ['u-nawaf', 'field', 'نواف الزهراني', 'Nawaf Al-Zahrani', 'نز', 'NZ', 'n.zahrani@taiba.sa', ['aziziyah'], {}],
-    ['u-rima', 'field', 'ريما العنزي', 'Rima Al-Anazi', 'رع', 'RA', 'rima.a@taiba.sa', ['aziziyah'], {}],
+    // Wave 4 D1: u-rima renamed to the Figma B practitioner «ريما الحارثي» (pr-rima links here)
+    ['u-rima', 'field', 'ريما الحارثي', 'Rima Al-Harthi', 'رح', 'RH', 'rima.h@taiba.sa', ['aziziyah'], {}],
     // Wave 3: the 2nd dentist at Aziziyah (cl-az-dent claims 4 doctors; LV-1 needs a same-clinic cover for Dr. Nouf)
     ['u-ahmed', 'doctor', 'د. أحمد الشهراني', 'Dr. Ahmed Al-Shahrani', 'أش', 'AS', 'a.shahrani@taiba.sa', ['aziziyah'], { clinicId: 'cl-az-dent', room: '5' }],
-    ['u-lama', 'field', 'لمى الحارثي', 'Lama Al-Harthi', 'لح', 'LH', 'l.harthi@taiba.sa', ['aziziyah'], {}],
+    // Wave 4 D1: u-lama re-identified as Majed Al-Subaie (Figma B physiotherapist; pr-majed links here). Users stay 24.
+    ['u-majed-s', 'field', 'ماجد السبيعي', 'Majed Al-Subaie', 'مس', 'MS', 'm.subaie@taiba.sa', ['aziziyah'], {}],
     // Wave 3 D3: u-asma (2nd accountant) → Dr. Sultan Al-Nufaie, dermatology (Figma B Service detail, Sat 4–10 PM)
     ['u-sultan', 'doctor', 'د. سلطان النفيعي', 'Dr. Sultan Al-Nufaie', 'سن', 'SN', 's.nufaie@taiba.sa', ['aziziyah'], { clinicId: 'cl-az-derm' }],
   ].map(([id, role, ar, en, iar, ien, email, b, extra]) => U(id, role, ar, en, iar, ien, email, b, 'active', { ...extra, filled: true })),

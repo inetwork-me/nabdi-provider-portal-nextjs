@@ -5,11 +5,11 @@
  * so this stays testable.
  *
  *   bookings       new Nabdi requests awaiting a reply (status 'awaiting-reply') in the branch
- *   home-care      today's visits awaiting assignment in the branch
+ *   home-care      today's visits awaiting assignment in the branch (`today` = the session's demo date; Wave 4)
  *   reviews        reviews awaiting a reply
  *   notifications  unread notifications
  */
-export async function shellCounts({ readCollection, hiddenModules = [], branchId, fallback = {} }) {
+export async function shellCounts({ readCollection, hiddenModules = [], branchId, today = null, fallback = {} }) {
   const hidden = new Set(hiddenModules)
   const safe = async (name) => {
     try {
@@ -23,7 +23,7 @@ export async function shellCounts({ readCollection, hiddenModules = [], branchId
   const [requests, visits, reviews, notes] = await Promise.all([safe('requests'), safe('visits'), safe('reviews'), safe('notifications')])
   const counts = {
     bookings: requests ? requests.filter((r) => r.status === 'awaiting-reply' && inBranch(r)).length : fallback.bookings,
-    'home-care': visits ? visits.filter((v) => v.status === 'awaiting-assignment' && inBranch(v)).length : fallback['home-care'],
+    'home-care': visits ? visits.filter((v) => v.status === 'awaiting-assignment' && inBranch(v) && (!today || v.date === today)).length : fallback['home-care'],
     reviews: reviews ? reviews.filter((r) => r.status === 'awaiting-reply').length : fallback.reviews,
     notifications: notes ? notes.filter((n) => !n.read).length : fallback.notifications,
   }

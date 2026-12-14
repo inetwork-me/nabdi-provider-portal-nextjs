@@ -1,0 +1,40 @@
+import { actionRoute } from '@/lib/server/actions'
+import { check, patchRow } from '@/lib/server/booking-actions'
+import { ActionError } from '@/lib/server/http'
+import { findPlan, goalsOf, homeCareBranchIds, notifyPatient, planFields, planLog, profileChannels, readCtx } from '@/lib/server/homecare-actions'
+import { lockedSessions, planTotal, rebuildSessions } from '@/lib/domain/homecare'
+
+/**
+ * POST { id, type?, sessionsTotal, frequency, practitionerId, startDate, priceHalalas, goals?, time? } (flow care-plans)
+ * — Sheet «احفظ التعديل» (map §7.8). Done / in-session / missed sessions are locked (date, practitioner, price);
+ * sessionsTotal can't go below them (422 doneLocked { min }); the patient is read-only (a different patientId → 400).
+ * A new start date must be ≥ today (422 pastDate; the unchanged original start is fine). Upcoming sessions follow the
+ * edit (same rhythm and start → dates kept). A paused plan keeps its upcoming sessions on hold. Done plans: 409
+ * wrongStatus. Total up → outbox payment-request for the difference (extra sessions at the plan's per-session price);
+ * total down → the difference is refunded when paid. Outbox plan-updated. → { plan, deltaHalalas }
+ */
+export const POST = actionRoute('care-plans', async ({ body, s, now, branchIds, user }) => {
+  const p = await findPlan(body.id, { s, branchIds })
+  check(p.status !== 'done', 'wrongStatus')
+  check(body.patientId == null || body.patientId === p.patientId)
+  const ctx = await readCtx()
+  const ids = homeCareBranchIds(s, branchIds)
+  const today = now.slice(0, 10)
+  const f = planFields(body, { practitioners: ctx.practitioners.filter((x) => ids.includes(x.branchId)), today, edit: p })
+  const min = lockedSessions(p).length
+  if (f.sessionsTotal < min) throw new ActionError('doneLocked', 422, { min })
+  const sessions = rebuildSessions(p, { ...f, practitionerId: f.practitioner.id, today })
+    .map((x) => (p.status === 'paused' && x.status === 'scheduled' && !x.visitId ? { ...x, status: 'on-hold' } : x))
+  const goals = body.goals != null ? goalsOf(body.goals, p.goals ?? []) : p.goals
+  const before = planTotal(p)
+  const next = { ...p, type: f.type, serviceId: f.serviceId, frequency: f.frequency, sessionsTotal: f.sessionsTotal, priceHalalas: f.priceHalalas, startDate: f.startDate, time: f.time, practitionerId: f.practitioner.id, goals, sessions, updatedAt: now }
+  const deltaHalalas = planTotal(next) - before
+  const payment = { ...(p.payment ?? {}) }
+  if (deltaHalalas > 0) payment.requestedHalalas = (payment.requestedHalalas ?? 0) + deltaHalalas
+  if (deltaHalalas < 0 && payment.paid) payment.refundedHalalas = (payment.refundedHalalas ?? 0) - deltaHalalas
+  const plan = await patchRow('carePlans', p.id, (x) => ({ ...next, payment, log: [...(x.log ?? []), planLog('edited', now, user.id, { deltaHalalas })] }))
+  const channels = profileChannels(ctx.patients.find((x) => x.id === p.patientId))
+  await notifyPatient('plan-updated', p.patientId, channels, { at: now, ref: p.id })
+  if (deltaHalalas > 0) await notifyPatient('payment-request', p.patientId, channels, { at: now, ref: p.id, amountHalalas: deltaHalalas })
+  return { plan, deltaHalalas }
+}, { module: 'home-care' })

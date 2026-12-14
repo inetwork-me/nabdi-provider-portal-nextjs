@@ -59,11 +59,13 @@ export const MODULES = {
     ns: 'homeCare',
     href: '/home-care',
     icon: 'routing-2',
+    // Tab visibility (Wave 4 map §9): admin / coordinator all · field Visits (own visits only) · doctor Care plans.
+    // The routes of hidden tabs redirect to the first allowed tab (requireHomeCareTab in src/lib/server/homecare.js).
     tabs: [
-      { value: 'dispatch', label: 'tabs.dispatch', href: '/home-care' },
-      { value: 'visits', label: 'tabs.visits', href: '/home-care/visits' },
-      { value: 'plans', label: 'tabs.plans', href: '/home-care/plans' },
-      { value: 'practitioners', label: 'tabs.practitioners', href: '/home-care/practitioners' },
+      { value: 'dispatch', label: 'tabs.dispatch', href: '/home-care', flow: 'dispatch' },
+      { value: 'visits', label: 'tabs.visits', href: '/home-care/visits', flow: 'track-visit', need: 'any' },
+      { value: 'plans', label: 'tabs.plans', href: '/home-care/plans', flow: 'care-plans', need: 'any' },
+      { value: 'practitioners', label: 'tabs.practitioners', href: '/home-care/practitioners', flow: 'practitioners' },
     ],
     empty: { icon: 'home-2', href: '/home-care/plans' },
     skeleton: 'homeCare',
@@ -208,7 +210,7 @@ export const ROUTES = [
 
   // Home care (B 2003:4)
   { path: '/home-care', module: 'home-care', tab: 'dispatch', actions: { primary: A.autoAssign } },
-  { path: '/home-care/visits', module: 'home-care', tab: 'visits', actions: { export: { label: 'actions.export' }, primary: A.autoAssign } },
+  { path: '/home-care/visits', module: 'home-care', tab: 'visits', actions: { export: { label: 'actions.export', flow: 'track-visit' }, primary: A.autoAssign } },
   { path: '/home-care/plans', module: 'home-care', tab: 'plans', actions: { primary: { label: 'actions.newPlan', icon: 'add', flow: 'care-plans' } } },
   {
     path: '/home-care/practitioners',
@@ -230,8 +232,10 @@ export const ROUTES = [
     module: 'home-care',
     crumbs: [{ param: 'id' }],
     actions: {
-      secondary: { label: 'actions.pausePlan', icon: 'timer', flow: 'care-plans' },
-      primary: { label: 'actions.editPlan', compactIcon: 'edit-2', flow: 'care-plans' },
+      // Wave 4 map §1.1: Pause = timer-1; Edit plan carries edit-2 at 1440 too. A paused plan's page swaps the
+      // secondary for «رجّع الخطة» (actions.resumePlan, builder C, client side).
+      secondary: { label: 'actions.pausePlan', icon: 'timer-1', flow: 'care-plans' },
+      primary: { label: 'actions.editPlan', icon: 'edit-2', compactIcon: 'edit-2', flow: 'care-plans' },
     },
   },
 

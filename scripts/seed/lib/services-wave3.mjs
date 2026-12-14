@@ -123,7 +123,7 @@ export function wave3Catalog(wave2) {
       group: t('الأسنان', 'Dental'), w3: { status: 'declined', visible: false, order: 9, createdAt: at(H.j28, '12:00'), updatedAt: at(H.r1, '14:40') },
     }),
   )
-  // 10 filled rows (not drawn) → 32 services in 6 categories, 27 visible + 5 hidden (map §6.2).
+  // 11 filled rows (not drawn) → 33 services in 6 categories, 28 visible + 5 hidden (map §6.2 + Wave 4 D6 wound dressing).
   const F = (id, clinicId, ar, en, d, p, mn, mx, o = {}) => S(id, clinicId, ar, en, d, p, mn, mx, { ...o, w3: { filled: true, ...(o.w3 ?? {}) } })
   services.push(
     F('svc-ent-consult', 'cl-az-ent', 'كشف أنف وأذن وحنجرة', 'ENT consultation', 20, 200, 180, 220, { group: t('الأنف والأذن والحنجرة', 'ENT') }),
@@ -136,6 +136,8 @@ export function wave3Catalog(wave2) {
     F('svc-lab-lipid', null, 'تحليل الدهون', 'Lipid profile', 10, 110, 100, 120, { kind: 'once', group: t('مختبر', 'Lab'), w3: { visible: false } }),
     F('svc-hhc-physio', 'cl-az-hhc', 'علاج طبيعي بالبيت', 'Home physiotherapy', 60, 350, 320, 380, { group: t('رعاية منزلية', 'Home care'), w3: home }),
     F('svc-hhc-sample', 'cl-az-hhc', 'سحب عينة بالبيت', 'Home sample collection', 30, 150, 130, 170, { kind: 'once', group: t('رعاية منزلية', 'Home care'), w3: home }),
+    // Wave 4 D6: wound dressing (Figma B visit 4822 «تغيير ضماد جرح»; practitioner form «غيار جروح») → 33 services, 28 visible.
+    F('svc-hhc-wound', 'cl-az-hhc', 'تغيير ضماد جرح', 'Wound dressing', 45, 120, 100, 140, { group: t('رعاية منزلية', 'Home care'), w3: home }),
   )
   void byId
 

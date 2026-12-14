@@ -50,7 +50,7 @@ export async function getSession() {
   const scope = allBranches ? ALL_BRANCHES : (branch?.id ?? null)
   // Requests past their 15-min window drop out of the Bookings badge (lazy expiry; never writes with the fixed clock).
   await expireStaleRequests(now)
-  const counts = await shellCounts({ readCollection, hiddenModules, branchId: allBranches ? null : branch?.id, fallback: settings.demoCounts })
+  const counts = await shellCounts({ readCollection, hiddenModules, branchId: allBranches ? null : branch?.id, today: now.slice(0, 10), fallback: settings.demoCounts })
   return {
     org,
     branches: mine,

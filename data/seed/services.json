@@ -1235,5 +1235,43 @@
     "filled": true,
     "approved": true,
     "approvedPriceHalalas": 15000
+  },
+  {
+    "id": "svc-hhc-wound",
+    "branchId": "aziziyah",
+    "clinicId": "cl-az-hhc",
+    "name": {
+      "ar": "تغيير ضماد جرح",
+      "en": "Wound dressing"
+    },
+    "durationMin": 45,
+    "priceHalalas": 12000,
+    "minHalalas": 10000,
+    "maxHalalas": 14000,
+    "kind": "session",
+    "group": {
+      "ar": "رعاية منزلية",
+      "en": "Home care"
+    },
+    "sub": null,
+    "branchIds": [
+      "aziziyah"
+    ],
+    "category": "home-care",
+    "nabdiSpecialty": {
+      "ar": "التمريض",
+      "en": "Nursing"
+    },
+    "visitType": "home",
+    "description": null,
+    "status": "live",
+    "visible": true,
+    "pendingRequestId": null,
+    "createdAt": "2026-09-01T09:00:00+03:00",
+    "updatedAt": "2026-09-01T09:00:00+03:00",
+    "deletedAt": null,
+    "filled": true,
+    "approved": true,
+    "approvedPriceHalalas": 12000
   }
 ]

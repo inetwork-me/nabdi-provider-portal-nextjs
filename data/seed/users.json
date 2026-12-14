@@ -485,15 +485,15 @@
     "id": "u-rima",
     "role": "field",
     "name": {
-      "ar": "ريما العنزي",
-      "en": "Rima Al-Anazi"
+      "ar": "ريما الحارثي",
+      "en": "Rima Al-Harthi"
     },
     "initials": {
-      "ar": "رع",
-      "en": "RA"
+      "ar": "رح",
+      "en": "RH"
     },
     "sex": "f",
-    "email": "rima.a@taiba.sa",
+    "email": "rima.h@taiba.sa",
     "branchIds": [
       "aziziyah"
     ],
@@ -530,18 +530,18 @@
     "filled": true
   },
   {
-    "id": "u-lama",
+    "id": "u-majed-s",
     "role": "field",
     "name": {
-      "ar": "لمى الحارثي",
-      "en": "Lama Al-Harthi"
+      "ar": "ماجد السبيعي",
+      "en": "Majed Al-Subaie"
     },
     "initials": {
-      "ar": "لح",
-      "en": "LH"
+      "ar": "مس",
+      "en": "MS"
     },
-    "sex": "f",
-    "email": "l.harthi@taiba.sa",
+    "sex": "m",
+    "email": "m.subaie@taiba.sa",
     "branchIds": [
       "aziziyah"
     ],

@@ -14,7 +14,18 @@
     "changePractitioner": "بدّل الممارس",
     "cancelVisit": "ألغِ الزيارة",
     "editPlan": "عدّل الخطة",
-    "pausePlan": "وقّف الخطة"
+    "pausePlan": "وقّف الخطة",
+    "resumePlan": "رجّع الخطة",
+    "addSession": "أضف جلسة",
+    "assign": "عيّنها",
+    "sendTrackingLink": "أرسل رابط التتبع",
+    "message": "راسل",
+    "call": "اتصل فيه",
+    "pausePractitioner": "وقّف الاستقبال",
+    "resumePractitioner": "رجّع الاستقبال",
+    "editPractitioner": "عدّل البيانات",
+    "cancel": "إلغاء",
+    "back": "تراجع"
   },
   "empty": {
     "title": "ما فيه زيارات منزلية اليوم",
@@ -24,5 +35,177 @@
   "error": {
     "title": "ما قدرنا نجيب زيارات اليوم",
     "body": "صار خلل بالاتصال. الممارسين يقدرون يكملون زياراتهم من تطبيقهم. جرّب مرة ثانية، وإذا تكرر كلّم الدعم."
+  },
+  "status": {
+    "awaiting": "بانتظار التوزيع",
+    "upcoming": "جاية",
+    "on-the-way": "في الطريق",
+    "late": "متأخر {n} دقايق",
+    "in-session": "في الجلسة",
+    "done": "خلصت",
+    "cancelled": "انلغت",
+    "not-home": "{sex, select, f {المريضة ما كانت موجودة} other {المريض ما كان موجود}}"
+  },
+  "pracStatus": {
+    "available": "{sex, select, f {متاحة} other {متاح}}",
+    "on-visit": "في زيارة",
+    "on-the-way": "في الطريق",
+    "late": "متأخر",
+    "on-leave": "إجازة لين {date}",
+    "paused": "موقف الاستقبال",
+    "licence-pending": "ننتظر التحقق من الترخيص",
+    "licence-rejected": "الترخيص ما انقبل"
+  },
+  "planStatus": {
+    "active": "نشطة",
+    "paused": "موقفة مؤقتًا",
+    "done": "خلصت"
+  },
+  "planFilter": {
+    "all": "كل الخطط",
+    "active": "نشطة",
+    "paused": "موقفة مؤقتًا",
+    "done": "خلصت"
+  },
+  "sessionStatus": {
+    "done": "خلصت",
+    "doneConfirmed": "خلصت · مؤكدة بالرمز",
+    "in-session": "في الجلسة",
+    "scheduled": "مجدولة",
+    "on-hold": "معلّقة",
+    "missed": "المريض ما كان موجود",
+    "cancelled": "انلغت"
+  },
+  "profession": {
+    "nurse": "{sex, select, f {ممرضة} other {ممرض}}",
+    "physio": "{sex, select, f {أخصائية علاج طبيعي} other {أخصائي علاج طبيعي}}",
+    "phlebotomist": "سحب عينات"
+  },
+  "services": {
+    "nursing": "زيارة تمريض منزلية",
+    "wound": "تغيير ضماد جرح",
+    "sample": "سحب عينة دم",
+    "physio": "جلسة علاج طبيعي"
+  },
+  "servicesOffered": {
+    "nursing": "زيارة تمريض منزلية",
+    "wound": "غيار جروح",
+    "sample": "سحب عينة دم",
+    "physio": "علاج طبيعي بالبيت"
+  },
+  "frequency": {
+    "daily": "كل يوم",
+    "every-other-day": "يوم بعد يوم",
+    "three-week": "3 مرات بالأسبوع",
+    "twice-week": "مرتين بالأسبوع",
+    "weekly": "مرة بالأسبوع"
+  },
+  "planType": {
+    "post-surgery-physio": "علاج طبيعي بعد عملية",
+    "back-physio": "علاج طبيعي للظهر",
+    "stroke-rehab": "تأهيل بعد جلطة",
+    "wound-care": "عناية بالجروح",
+    "chronic-follow-up": "متابعة أمراض مزمنة",
+    "iv-therapy": "علاج وريدي"
+  },
+  "substituteReason": {
+    "late": "الممارس متأخر",
+    "emergency": "ظرف طارئ للممارس",
+    "load": "ضغط زيارات"
+  },
+  "reason": {
+    "branch": "من فرع ثاني",
+    "licence": "ننتظر التحقق من الترخيص",
+    "paused": "موقف الاستقبال",
+    "leave": "إجازة اليوم",
+    "service": "{sex, select, f {ما تقدم هالخدمة} other {ما يقدم هالخدمة}}",
+    "limit": "{sex, select, f {وصلت حدها اليومي} other {وصل حده اليومي}}",
+    "busy": "{sex, select, f {عندها زيارة بنفس الوقت} other {عنده زيارة بنفس الوقت}}"
+  },
+  "load": {
+    "count": "{count} من {limit} زيارات",
+    "none": "{sex, select, f {ما عندها زيارات} other {ما عنده زيارات}}"
+  },
+  "channels": {
+    "sms": "رسالة نصية",
+    "whatsapp": "واتساب",
+    "app": "تطبيق نبضي",
+    "email": "البريد",
+    "missing": {
+      "sms": "{sex, select, f {ما عندنا جوالها} other {ما عندنا جواله}}",
+      "whatsapp": "{sex, select, f {ما عندنا واتسابها} other {ما عندنا واتسابه}}",
+      "app": "{sex, select, f {ما عندها تطبيق نبضي} other {ما عنده تطبيق نبضي}}",
+      "email": "{sex, select, f {ما عندنا بريدها} other {ما عندنا بريده}}"
+    }
+  },
+  "timeline": {
+    "booked": "انطلبت من نبضي",
+    "assigned": "توزّعت على {name}",
+    "auto": "· تلقائي",
+    "left": "{sex, select, f {طلعت للمريضة} other {طلع للمريضة}}",
+    "onTheWay": "في الطريق",
+    "eta": "يوصل تقريبًا {eta}",
+    "arrived": "{sex, select, f {وصلت وسجّلت دخول} other {وصل وسجّل دخول}}",
+    "byLocation": "بالموقع",
+    "confirmed": "المريضة أكدت الجلسة برمزها",
+    "codeHint": "6 أرقام من تطبيق نبضي أو رسالة",
+    "done": "{sex, select, f {خلصت وسجّلت خروج} other {خلص وسجّل خروج}}",
+    "settlement": "المبلغ يدخل تسوية الأسبوع",
+    "cancelled": "انلغت الزيارة",
+    "notHome": "المريض ما كان موجود"
+  },
+  "lateNote": "{sex, select, f {{name} متأخرة الحين {n} دقيقة، لو تأخرت أكثر نقترح بديل.} other {{name} متأخر الحين {n} دقيقة، لو تأخر أكثر نقترح بديل.}}",
+  "toasts": {
+    "assigned": "توزّعت الزيارة",
+    "assignedDesc": "{patient} · مع {practitioner} {time}",
+    "auto": "{count, plural, one {توزّعت زيارة} two {توزّعت زيارتين} other {توزّعت {count} زيارات}}",
+    "autoDesc": "بلّغنا المرضى والممارسين",
+    "substitute": "انرسل طلب الموافقة",
+    "substituteDesc": "{sex, select, f {نبلغك أول ما ترد المريضة} other {نبلغك أول ما يرد المريض}}",
+    "link": "انرسل رابط التتبع",
+    "cancelled": "انلغت الزيارة",
+    "cancelledDesc": "{id} · {sex, select, f {بلّغنا المريضة} other {بلّغنا المريض}}",
+    "prac": "انضاف الممارس",
+    "pracDesc": "{name} · ننتظر التحقق من الترخيص",
+    "plan": "انحفظت الخطة",
+    "planDesc": "{sex, select, f {بلّغنا المريضة بالمواعيد} other {بلّغنا المريض بالمواعيد}}",
+    "session": "انضافت الجلسة",
+    "sessionDesc": "الجلسة {n} · {date}",
+    "paused": "توقّفت الخطة",
+    "pausedDesc": "الجلسات الجاية معلّقة",
+    "resumed": "رجعت الخطة",
+    "resumedDesc": "الجلسات الجاية انجدولت من بكرة",
+    "exported": "نزّلنا الملف",
+    "exportedDesc": "{count} زيارة بملف CSV",
+    "call": "نتصل فيك الحين",
+    "callDesc": "نوصلك ب{name} بدون ما تنكشف الأرقام",
+    "msg": "انرسلت الرسالة",
+    "pracSaved": "انحفظ التعديل",
+    "pracPaused": "توقّف الاستقبال",
+    "pracPausedDesc": "{sex, select, f {{name} ما تستلم زيارات جديدة} other {{name} ما يستلم زيارات جديدة}}",
+    "pracResumed": "رجع الاستقبال",
+    "pracResumedDesc": "{sex, select, f {{name} تستلم زيارات جديدة} other {{name} يستلم زيارات جديدة}}"
+  },
+  "errors": {
+    "wrongStatus": "حالة الزيارة ما تسمح بهالإجراء.",
+    "unavailable": "الممارس هذا ما يقدر يستلمها الحين.",
+    "pendingApproval": "فيه طلب تبديل ينتظر رد المريض.",
+    "notPending": "ما فيه طلب ينتظر رد.",
+    "codeRequired": "لازم المريض يأكد الجلسة برمزه أول.",
+    "invalidCode": "الرمز غلط. تأكد من الأرقام الستة.",
+    "tooManyAttempts": "محاولات كثير. جرّب بعد 10 دقايق.",
+    "nothingToAssign": "ما فيه زيارات تنتظر التوزيع.",
+    "duplicateLicence": "رقم التصنيف هذا مسجّل لممارس ثاني.",
+    "invalidLicence": "رقم التصنيف لازم يكون مثل 12-RN-45821.",
+    "invalidMobile": "رقم الجوال لازم يكون سعودي ويبدأ بـ 05.",
+    "licenceLocked": "رقم التصنيف ما يتعدّل بعد التحقق منه.",
+    "doneLocked": "فيه {min} جلسات خلصت، ما تقدر تنزل عنها.",
+    "pastDate": "التاريخ لازم يكون من اليوم وطالع.",
+    "reasonRequired": "اختر السبب.",
+    "noChannel": "اختر طريقة وحدة متاحة على الأقل.",
+    "appOnly": "ما نرسل على التطبيق بس، اختر طريقة ثانية معه.",
+    "noChange": "ما فيه تغيير.",
+    "moduleOff": "الرعاية المنزلية مقفلة بهالفرع.",
+    "devOnly": "هذا متاح بس في بيئة التطوير."
   }
 }

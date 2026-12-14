@@ -1,0 +1,142 @@
+[
+  {
+    "id": "aziziyah",
+    "name": {
+      "ar": "العزيزية",
+      "en": "Aziziyah"
+    },
+    "pin": {
+      "x": 48.5,
+      "y": 50
+    },
+    "grid": {
+      "x": 0,
+      "y": 0
+    }
+  },
+  {
+    "id": "shifa",
+    "name": {
+      "ar": "الشفا",
+      "en": "Al Shifa"
+    },
+    "pin": {
+      "x": 58.2,
+      "y": 85
+    },
+    "grid": {
+      "x": 2,
+      "y": -5
+    }
+  },
+  {
+    "id": "badr",
+    "name": {
+      "ar": "بدر",
+      "en": "Badr"
+    },
+    "pin": {
+      "x": 72.7,
+      "y": 25
+    },
+    "grid": {
+      "x": 5,
+      "y": -3
+    }
+  },
+  {
+    "id": "namar",
+    "name": {
+      "ar": "نمار",
+      "en": "Namar"
+    },
+    "pin": {
+      "x": 79.5,
+      "y": 72
+    },
+    "grid": {
+      "x": -5,
+      "y": 1
+    }
+  },
+  {
+    "id": "mansuriyah",
+    "name": {
+      "ar": "المنصورية",
+      "en": "Al Mansuriyah"
+    },
+    "pin": {
+      "x": 33,
+      "y": 62
+    },
+    "grid": {
+      "x": -2,
+      "y": -6
+    },
+    "filled": true
+  },
+  {
+    "id": "dar-baida",
+    "name": {
+      "ar": "الدار البيضاء",
+      "en": "Ad Dar Al Baida"
+    },
+    "pin": {
+      "x": 8,
+      "y": 90
+    },
+    "grid": {
+      "x": 6,
+      "y": 2
+    },
+    "filled": true
+  },
+  {
+    "id": "naseem",
+    "name": {
+      "ar": "النسيم",
+      "en": "Al Naseem"
+    },
+    "pin": {
+      "x": 92,
+      "y": 12
+    },
+    "grid": {
+      "x": 9,
+      "y": 7
+    },
+    "filled": true
+  },
+  {
+    "id": "rawdah",
+    "name": {
+      "ar": "الروضة",
+      "en": "Al Rawdah"
+    },
+    "pin": {
+      "x": 88,
+      "y": 40
+    },
+    "grid": {
+      "x": 8,
+      "y": 9
+    },
+    "filled": true
+  },
+  {
+    "id": "manar",
+    "name": {
+      "ar": "المنار",
+      "en": "Al Manar"
+    },
+    "pin": {
+      "x": 95,
+      "y": 55
+    },
+    "grid": {
+      "x": 10,
+      "y": 5
+    },
+    "filled": true
+  }
+]
