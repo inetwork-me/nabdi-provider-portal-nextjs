@@ -28,7 +28,7 @@ export const FLOWS = [
   { id: 4, key: 'reschedule-cancel', module: 'bookings', roles: ['admin', 'receptionist'] },
   { id: 5, key: 'check-in', module: 'bookings', roles: ['admin', 'receptionist'] },
   { id: 6, key: 'no-show', module: 'bookings', roles: ['admin', 'receptionist', 'doctor'] },
-  { id: 7, key: 'case-plan', module: 'bookings', roles: ['doctor'], partial: { receptionist: 'open-case-only' } },
+  { id: 7, key: 'case-plan', module: 'bookings', roles: ['admin', 'doctor'], partial: { receptionist: 'open-case-only' } },
   { id: 8, key: 'pay-at-clinic', module: 'bookings', roles: ['admin', 'receptionist', 'accountant'] },
   { id: 9, key: 'working-days', module: 'schedule', roles: ['admin'] },
   { id: 10, key: 'staff-schedules', module: 'schedule', roles: ['admin'] },

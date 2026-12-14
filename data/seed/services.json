@@ -1,0 +1,343 @@
+[
+  {
+    "id": "svc-int-visit",
+    "branchId": "aziziyah",
+    "clinicId": "cl-az-int",
+    "name": {
+      "ar": "كشف باطنة",
+      "en": "Internal medicine visit"
+    },
+    "durationMin": 30,
+    "priceHalalas": 15000,
+    "minHalalas": 13000,
+    "maxHalalas": 17000,
+    "kind": "session",
+    "group": {
+      "ar": "الباطنة",
+      "en": "Internal medicine"
+    },
+    "sub": null,
+    "approved": true
+  },
+  {
+    "id": "svc-int-follow",
+    "branchId": "aziziyah",
+    "clinicId": "cl-az-int",
+    "name": {
+      "ar": "مراجعة باطنة",
+      "en": "Internal med. follow-up"
+    },
+    "durationMin": 30,
+    "priceHalalas": 25000,
+    "minHalalas": 22000,
+    "maxHalalas": 28000,
+    "kind": "session",
+    "group": {
+      "ar": "الباطنة",
+      "en": "Internal medicine"
+    },
+    "sub": null,
+    "approved": true,
+    "filled": true
+  },
+  {
+    "id": "svc-ortho-visit",
+    "branchId": "aziziyah",
+    "clinicId": "cl-az-ortho",
+    "name": {
+      "ar": "كشف عظام",
+      "en": "Orthopaedics visit"
+    },
+    "durationMin": 45,
+    "priceHalalas": 20000,
+    "minHalalas": 18000,
+    "maxHalalas": 22000,
+    "kind": "session",
+    "group": {
+      "ar": "العظام",
+      "en": "Orthopaedics"
+    },
+    "sub": null,
+    "approved": true
+  },
+  {
+    "id": "svc-ortho-follow",
+    "branchId": "aziziyah",
+    "clinicId": "cl-az-ortho",
+    "name": {
+      "ar": "مراجعة عظام",
+      "en": "Orthopaedic follow-up"
+    },
+    "durationMin": 20,
+    "priceHalalas": 15000,
+    "minHalalas": 14000,
+    "maxHalalas": 17000,
+    "kind": "session",
+    "group": {
+      "ar": "العظام",
+      "en": "Orthopaedics"
+    },
+    "sub": {
+      "ar": "د. خالد المطيري · 20 دقيقة",
+      "en": "Dr. Khalid Al-Mutairi · 20 min"
+    },
+    "approved": true
+  },
+  {
+    "id": "svc-peds-visit",
+    "branchId": "aziziyah",
+    "clinicId": "cl-az-peds",
+    "name": {
+      "ar": "كشف أطفال",
+      "en": "Paediatrics visit"
+    },
+    "durationMin": 30,
+    "priceHalalas": 18000,
+    "minHalalas": 16000,
+    "maxHalalas": 20000,
+    "kind": "session",
+    "group": {
+      "ar": "الأطفال",
+      "en": "Paediatrics"
+    },
+    "sub": null,
+    "approved": true
+  },
+  {
+    "id": "svc-peds-vacc",
+    "branchId": "aziziyah",
+    "clinicId": "cl-az-peds",
+    "name": {
+      "ar": "تطعيم أطفال",
+      "en": "Child vaccination"
+    },
+    "durationMin": 30,
+    "priceHalalas": 12000,
+    "minHalalas": 10000,
+    "maxHalalas": 13000,
+    "kind": "once",
+    "group": {
+      "ar": "الأطفال",
+      "en": "Paediatrics"
+    },
+    "sub": null,
+    "approved": true,
+    "filled": true
+  },
+  {
+    "id": "svc-dent-check",
+    "branchId": "aziziyah",
+    "clinicId": "cl-az-dent",
+    "name": {
+      "ar": "كشف أسنان",
+      "en": "Dental check-up"
+    },
+    "durationMin": 45,
+    "priceHalalas": 15000,
+    "minHalalas": 13000,
+    "maxHalalas": 17000,
+    "kind": "session",
+    "group": {
+      "ar": "الأسنان",
+      "en": "Dental"
+    },
+    "sub": null,
+    "approved": true,
+    "filled": true
+  },
+  {
+    "id": "svc-dent-clean",
+    "branchId": "aziziyah",
+    "clinicId": "cl-az-dent",
+    "name": {
+      "ar": "تنظيف أسنان",
+      "en": "Teeth cleaning"
+    },
+    "durationMin": 45,
+    "priceHalalas": 25000,
+    "minHalalas": 22000,
+    "maxHalalas": 28000,
+    "kind": "session",
+    "group": {
+      "ar": "الأسنان",
+      "en": "Dental"
+    },
+    "sub": null,
+    "approved": true
+  },
+  {
+    "id": "svc-dent-filling",
+    "branchId": "aziziyah",
+    "clinicId": "cl-az-dent",
+    "name": {
+      "ar": "حشو أسنان",
+      "en": "Dental filling"
+    },
+    "durationMin": 45,
+    "priceHalalas": 40000,
+    "minHalalas": 35000,
+    "maxHalalas": 45000,
+    "kind": "session",
+    "group": {
+      "ar": "الأسنان",
+      "en": "Dental"
+    },
+    "sub": null,
+    "approved": true
+  },
+  {
+    "id": "svc-dent-ortho",
+    "branchId": "aziziyah",
+    "clinicId": "cl-az-dent",
+    "name": {
+      "ar": "تقويم",
+      "en": "Orthodontics"
+    },
+    "durationMin": 60,
+    "priceHalalas": 35000,
+    "minHalalas": 30000,
+    "maxHalalas": 40000,
+    "kind": "session",
+    "group": {
+      "ar": "الأسنان",
+      "en": "Dental"
+    },
+    "sub": null,
+    "approved": true,
+    "filled": true
+  },
+  {
+    "id": "svc-obgyn-visit",
+    "branchId": "aziziyah",
+    "clinicId": "cl-az-obgyn",
+    "name": {
+      "ar": "كشف نساء وولادة",
+      "en": "Women's health visit"
+    },
+    "durationMin": 30,
+    "priceHalalas": 22000,
+    "minHalalas": 19000,
+    "maxHalalas": 25000,
+    "kind": "session",
+    "group": {
+      "ar": "النساء والولادة",
+      "en": "Women's health"
+    },
+    "sub": null,
+    "approved": true,
+    "filled": true
+  },
+  {
+    "id": "svc-obgyn-preg",
+    "branchId": "aziziyah",
+    "clinicId": "cl-az-obgyn",
+    "name": {
+      "ar": "متابعة حمل",
+      "en": "Pregnancy follow-up"
+    },
+    "durationMin": 30,
+    "priceHalalas": 20000,
+    "minHalalas": 18000,
+    "maxHalalas": 22000,
+    "kind": "session",
+    "group": {
+      "ar": "النساء والولادة",
+      "en": "Women's health"
+    },
+    "sub": null,
+    "approved": true,
+    "filled": true
+  },
+  {
+    "id": "svc-pt-knee",
+    "branchId": "aziziyah",
+    "clinicId": "cl-az-pt",
+    "name": {
+      "ar": "جلسة علاج طبيعي للركبة",
+      "en": "Knee physiotherapy session"
+    },
+    "durationMin": 45,
+    "priceHalalas": 18000,
+    "minHalalas": 16000,
+    "maxHalalas": 20000,
+    "kind": "session",
+    "group": {
+      "ar": "علاج طبيعي",
+      "en": "Physiotherapy"
+    },
+    "sub": {
+      "ar": "علاج طبيعي · 45 دقيقة",
+      "en": "Physiotherapy · 45 min"
+    },
+    "approved": true
+  },
+  {
+    "id": "svc-pt-back",
+    "branchId": "aziziyah",
+    "clinicId": "cl-az-pt",
+    "name": {
+      "ar": "جلسة علاج طبيعي للظهر",
+      "en": "Back physiotherapy session"
+    },
+    "durationMin": 45,
+    "priceHalalas": 18000,
+    "minHalalas": 16000,
+    "maxHalalas": 20000,
+    "kind": "session",
+    "group": {
+      "ar": "علاج طبيعي",
+      "en": "Physiotherapy"
+    },
+    "sub": {
+      "ar": "علاج طبيعي · 45 دقيقة",
+      "en": "Physiotherapy · 45 min"
+    },
+    "approved": true
+  },
+  {
+    "id": "svc-pt-rehab",
+    "branchId": "aziziyah",
+    "clinicId": "cl-az-pt",
+    "name": {
+      "ar": "تأهيل بعد العمليات",
+      "en": "Post-surgery rehab"
+    },
+    "durationMin": 60,
+    "priceHalalas": 24000,
+    "minHalalas": 21000,
+    "maxHalalas": 27000,
+    "kind": "session",
+    "group": {
+      "ar": "علاج طبيعي",
+      "en": "Physiotherapy"
+    },
+    "sub": {
+      "ar": "علاج طبيعي · 60 دقيقة",
+      "en": "Physiotherapy · 60 min"
+    },
+    "approved": true
+  },
+  {
+    "id": "svc-rad-knee-mri",
+    "branchId": "aziziyah",
+    "clinicId": "cl-az-rad",
+    "name": {
+      "ar": "رنين مغناطيسي للركبة",
+      "en": "Knee MRI"
+    },
+    "durationMin": 30,
+    "priceHalalas": 85000,
+    "minHalalas": 80000,
+    "maxHalalas": 90000,
+    "kind": "once",
+    "group": {
+      "ar": "أشعة",
+      "en": "Imaging"
+    },
+    "sub": {
+      "ar": "أشعة · مرة وحدة",
+      "en": "Imaging · once"
+    },
+    "approved": true
+  }
+]

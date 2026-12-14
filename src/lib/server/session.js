@@ -4,6 +4,8 @@ import { readCollection } from './store'
 import { ROLES, hiddenModulesFor } from '@/lib/domain/roles'
 import { shellCounts } from '@/lib/domain/counts'
 import { combinedStatus, effectiveStatus } from '@/lib/domain/pause'
+import { nowFor } from './clock'
+import { expireStaleRequests } from './bookings'
 
 /**
  * The signed-in context (no login screens in this build: the seeded Sarah Al-Otaibi, brief §9).
@@ -34,7 +36,7 @@ export async function getSession() {
   // A user with an unknown role gets null → only the always-on modules (fail closed).
   const role = ROLES.includes(user?.role) ? user.role : null
   const allowed = (b) => !user || user.branchIds === 'all' || (Array.isArray(user.branchIds) && user.branchIds.includes(b.id))
-  const now = settings.now ?? new Date().toISOString()
+  const now = nowFor(settings)
   // A timed pause that has run out reads as accepting (auto-resume without a job).
   const mine = branches.filter(allowed).map((b) => ({ ...b, bookingsStatus: effectiveStatus(b.bookingsStatus, now) }))
   // The working branch is per user (prefs), falling back to the org default.
@@ -46,6 +48,8 @@ export async function getSession() {
     ? mine.map((b) => hiddenModulesFor({ branch: b, role })).reduce((acc, h) => acc.filter((m) => h.includes(m)))
     : hiddenModulesFor({ branch, role })
   const scope = allBranches ? ALL_BRANCHES : (branch?.id ?? null)
+  // Requests past their 15-min window drop out of the Bookings badge (lazy expiry; never writes with the fixed clock).
+  await expireStaleRequests(now)
   const counts = await shellCounts({ readCollection, hiddenModules, branchId: allBranches ? null : branch?.id, fallback: settings.demoCounts })
   return {
     org,

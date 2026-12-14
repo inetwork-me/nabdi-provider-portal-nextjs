@@ -1,0 +1,22 @@
+[
+  {
+    "id": "NB-P-5531",
+    "branchId": "aziziyah",
+    "caseId": "NB-C-2207",
+    "patientId": "p-211507",
+    "amountHalalas": 259000,
+    "channel": "nabdi",
+    "payment": "online",
+    "method": null,
+    "code": {
+      "token": "nbp-5531-7f3k2q",
+      "issuedAt": "2026-12-13T10:39:42+03:00"
+    },
+    "status": "pending",
+    "receivedBy": null,
+    "paidAt": null,
+    "invoiceId": null,
+    "breakdown": null,
+    "createdAt": "2026-12-13T10:39:42+03:00"
+  }
+]

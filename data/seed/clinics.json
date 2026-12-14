@@ -16,6 +16,10 @@
     "staff": {
       "ar": "د. ماجد العتيبي وطبيبين",
       "en": "Dr. Majed Al-Otaibi + 2"
+    },
+    "location": {
+      "ar": "الدور الثاني",
+      "en": "2nd floor"
     }
   },
   {
@@ -35,6 +39,10 @@
     "staff": {
       "ar": "د. خالد المطيري وطبيب",
       "en": "Dr. Khalid Al-Mutairi + 1"
+    },
+    "location": {
+      "ar": "الدور الأول",
+      "en": "1st floor"
     }
   },
   {
@@ -54,6 +62,10 @@
     "staff": {
       "ar": "د. نوف الشهري و3 أطباء",
       "en": "Dr. Nouf Al-Shehri + 3"
+    },
+    "location": {
+      "ar": "الدور الأرضي",
+      "en": "Ground floor"
     }
   },
   {
@@ -71,8 +83,8 @@
     "services": 9,
     "onNabdi": true,
     "staff": {
-      "ar": "د. ريم الشهري",
-      "en": "Dr. Rim Al-Shehri"
+      "ar": "د. ريم الزهراني",
+      "en": "Dr. Rim Al-Zahrani"
     }
   },
   {
@@ -92,6 +104,10 @@
     "staff": {
       "ar": "د. فيصل العمري وطبيب",
       "en": "Dr. Faisal Al-Omari + 1"
+    },
+    "location": {
+      "ar": "الدور الأول",
+      "en": "1st floor"
     }
   },
   {
@@ -130,6 +146,10 @@
     "staff": {
       "ar": "أخصائيين اثنين",
       "en": "2 therapists"
+    },
+    "location": {
+      "ar": "الدور الأرضي",
+      "en": "Ground floor"
     }
   },
   {
@@ -149,6 +169,10 @@
     "staff": {
       "ar": "بالتحويل من الأطباء فقط",
       "en": "Referral from doctors only"
+    },
+    "location": {
+      "ar": "الدور الأرضي",
+      "en": "Ground floor"
     }
   },
   {

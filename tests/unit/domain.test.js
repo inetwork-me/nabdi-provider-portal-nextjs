@@ -123,7 +123,10 @@ describe('roles and module visibility', () => {
     expect(access('accountant', 'contract-bank')).toBe('read')
     expect(access('field', 'track-visit')).toBe('own')
     expect(can('field', 'visit-status')).toBe(true)
-    expect(flowRoles('case-plan')).toEqual(['doctor', 'receptionist'])
+    expect(flowRoles('case-plan')).toEqual(['admin', 'doctor', 'receptionist'])
+    // Wave 2 lead decision: Figma shows Sarah (admin) sending the plan.
+    expect(can('admin', 'case-plan')).toBe(true)
+    expect(can('receptionist', 'case-plan')).toBe(false)
   })
   it('a module switched off for the branch is hidden; so is one the role has no flow in', () => {
     expect(hiddenModulesFor({ branch: { modulesOff: ['home-care'] }, role: 'admin' })).toEqual(['home-care'])

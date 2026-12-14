@@ -55,3 +55,22 @@ export function ltr(text) {
   if (!s || (s.startsWith(LRI) && s.endsWith(PDI))) return s
   return `${LRI}${s}${PDI}`
 }
+
+/**
+ * Nabdi reference numbers (Wave 2): NB-B-#### bookings and requests (one number space: an accepted request keeps its
+ * number as the booking), NB-C-#### cases, NB-P-#### pay-at-clinic payments. No Hijri year. Next = highest existing
+ * number of that kind + 1 (rows or ids; other kinds ignored), padded to 4 digits.
+ */
+function nextNabdiNo(kind, rows = []) {
+  const re = new RegExp(`^NB-${kind}-(\\d+)$`)
+  let max = 0
+  for (const r of rows ?? []) {
+    const m = re.exec(String(typeof r === 'string' ? r : r?.id))
+    if (m) max = Math.max(max, Number(m[1]))
+  }
+  return `NB-${kind}-${String(max + 1).padStart(4, '0')}`
+}
+/** nextBookingNo([...requests, ...bookings]) → 'NB-B-4825'. Pass BOTH collections. */
+export const nextBookingNo = (rows) => nextNabdiNo('B', rows)
+export const nextCaseNo = (rows) => nextNabdiNo('C', rows)
+export const nextPaymentNo = (rows) => nextNabdiNo('P', rows)

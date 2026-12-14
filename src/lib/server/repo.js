@@ -7,7 +7,11 @@ import { readCollection } from './store'
  * Module waves add their collections here (and to data/seed).
  * Patient contact details are never stored in provider-facing records (brief §7.10): only masked channel info.
  */
-export const COLLECTIONS = ['org', 'settings', 'branches', 'users', 'clinics', 'permissions']
+export const COLLECTIONS = [
+  'org', 'settings', 'branches', 'users', 'clinics', 'permissions',
+  // Wave 2: Bookings + Cases + Pay at clinic (scripts/seed/bookings.mjs)
+  'patients', 'requests', 'bookings', 'cases', 'payments', 'services', 'breaks',
+]
 const ALLOWED = new Set(COLLECTIONS)
 
 export function isCollection(name) {

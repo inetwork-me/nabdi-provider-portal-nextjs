@@ -37,12 +37,21 @@ out('branches', [
 
 const C = (id, branchId, ar, en, specAr, specEn, doctors, services, onNabdi = true, staff, filled = false) =>
   ({ id, branchId, name: t(ar, en), specialty: t(specAr, specEn), doctors, services, onNabdi, ...(staff ? { staff } : {}), ...(filled ? { filled } : {}) })
+// Where the clinic is in the building (Booking detail «الباطنة · الدور الثاني»; the others filled).
+const LOCATION = {
+  'cl-az-int': t('الدور الثاني', '2nd floor'),
+  'cl-az-ortho': t('الدور الأول', '1st floor'),
+  'cl-az-dent': t('الدور الأرضي', 'Ground floor'),
+  'cl-az-peds': t('الدور الأول', '1st floor'),
+  'cl-az-pt': t('الدور الأرضي', 'Ground floor'),
+  'cl-az-rad': t('الدور الأرضي', 'Ground floor'),
+}
 out('clinics', [
   // Al Aziziyah · 12 (8 drawn, 2020:1902)
   C('cl-az-int', 'aziziyah', 'عيادة الباطنة العامة', 'General Internal Medicine Clinic', 'الباطنة', 'Internal Medicine', 3, 14, true, t('د. ماجد العتيبي وطبيبين', 'Dr. Majed Al-Otaibi + 2')),
   C('cl-az-ortho', 'aziziyah', 'عيادة العظام والمفاصل', 'Bone & Joint Clinic', 'جراحة العظام', 'Orthopedics', 2, 11, true, t('د. خالد المطيري وطبيب', 'Dr. Khalid Al-Mutairi + 1')),
   C('cl-az-dent', 'aziziyah', 'عيادة الأسنان', 'Dental Clinic', 'طب الأسنان', 'Dentistry', 4, 22, true, t('د. نوف الشهري و3 أطباء', 'Dr. Nouf Al-Shehri + 3')),
-  C('cl-az-derm', 'aziziyah', 'عيادة الجلدية', 'Skin Clinic', 'الجلدية', 'Dermatology', 1, 9, true, t('د. ريم الشهري', 'Dr. Rim Al-Shehri')),
+  C('cl-az-derm', 'aziziyah', 'عيادة الجلدية', 'Skin Clinic', 'الجلدية', 'Dermatology', 1, 9, true, t('د. ريم الزهراني', 'Dr. Rim Al-Zahrani')),
   C('cl-az-peds', 'aziziyah', 'عيادة الأطفال', "Children's Clinic", 'طب الأطفال', 'Pediatrics', 2, 8, true, t('د. فيصل العمري وطبيب', 'Dr. Faisal Al-Omari + 1')),
   C('cl-az-obgyn', 'aziziyah', 'عيادة النساء والولادة', "Women's Health Clinic", 'النساء والولادة', 'Obstetrics & Gynecology', 2, 12, true, t('د. هيفاء الدوسري وطبيبة', 'Dr. Haifa Al-Dossari + 1')),
   C('cl-az-pt', 'aziziyah', 'وحدة العلاج الطبيعي', 'Physiotherapy Unit', 'العلاج الطبيعي', 'Physiotherapy', 2, 6, true, t('أخصائيين اثنين', '2 therapists')),
@@ -61,7 +70,7 @@ out('clinics', [
   ...[['int', 'عيادة الباطنة', 'Internal Medicine Clinic', 'الباطنة', 'Internal Medicine'], ['peds', 'عيادة الأطفال', "Children's Clinic", 'طب الأطفال', 'Pediatrics'],
     ['dent', 'عيادة الأسنان', 'Dental Clinic', 'طب الأسنان', 'Dentistry'], ['fm', 'عيادة طب الأسرة', 'Family Medicine Clinic', 'طب الأسرة', 'Family Medicine'],
     ['obgyn', 'عيادة النساء والولادة', "Women's Health Clinic", 'النساء والولادة', 'Obstetrics & Gynecology'], ['derm', 'عيادة الجلدية', 'Skin Clinic', 'الجلدية', 'Dermatology']].map(([k, ar, en, sa, se]) => C(`cl-sh-${k}`, 'sharaie', ar, en, sa, se, 1, 5, true, null, true)),
-])
+].map((c) => (LOCATION[c.id] ? { ...c, location: LOCATION[c.id] } : c)))
 
 const U = (id, role, ar, en, iar, ien, email, branchIds, status = 'active', extra = {}) =>
   ({ id, role, name: t(ar, en), initials: t(iar, ien), email, branchIds, status, twoStep: true, prefs: { sidebarCollapsed: false }, ...extra })
@@ -69,7 +78,7 @@ out('users', [
   // drawn (2023:2083)
   U('u-sarah', 'admin', 'سارة العتيبي', 'Sarah Al-Otaibi', 'سع', 'SA', 'sarah@taiba.sa', 'all', 'active', { title: t('مديرة النظام', 'System admin') }),
   U('u-noura', 'receptionist', 'نورة القحطاني', 'Noura Al-Qahtani', 'نق', 'NQ', 'noura.q@taiba.sa', ['aziziyah']),
-  U('u-khalid', 'doctor', 'د. خالد المطيري', 'Dr. Khalid Al-Mutairi', 'خم', 'KM', 'k.mutairi@taiba.sa', ['aziziyah', 'naseem'], 'active', { clinicId: 'cl-az-ortho' }),
+  U('u-khalid', 'doctor', 'د. خالد المطيري', 'Dr. Khalid Al-Mutairi', 'خم', 'KM', 'k.mutairi@taiba.sa', ['aziziyah', 'naseem'], 'active', { clinicId: 'cl-az-ortho', room: '4' }),
   U('u-faisal-h', 'coordinator', 'فيصل الحربي', 'Faisal Al-Harbi', 'فح', 'FH', 'f.harbi@taiba.sa', ['aziziyah']),
   U('u-mona', 'field', 'منى القحطاني', 'Mona Al-Qahtani', 'مق', 'MQ', 'mona.q@taiba.sa', ['aziziyah'], 'active', { title: t('ممارسة ميدانية', 'Field practitioner') }),
   U('u-abdulaziz', 'accountant', 'عبدالعزيز السبيعي', 'Abdulaziz Al-Subaie', 'عس', 'AS', 'a.subaie@taiba.sa', 'all'),
@@ -80,11 +89,11 @@ out('users', [
     ['u-turki', 'admin', 'تركي الراشد', 'Turki Al-Rashed', 'تر', 'TR', 't.rashed@taiba.sa', ['naseem'], { title: t('مدير فرع النسيم', 'Al Naseem branch manager') }],
     ['u-amal', 'admin', 'أمل الزهراني', 'Amal Al-Zahrani', 'أز', 'AZ', 'amal.z@taiba.sa', ['sharaie'], { title: t('مديرة فرع الشرائع', 'Al Sharaie branch manager') }],
     ['u-majed', 'doctor', 'د. ماجد العتيبي', 'Dr. Majed Al-Otaibi', 'مع', 'MO', 'm.otaibi@taiba.sa', ['aziziyah'], { clinicId: 'cl-az-int' }],
-    ['u-nouf', 'doctor', 'د. نوف الشهري', 'Dr. Nouf Al-Shehri', 'نش', 'NS', 'n.shehri@taiba.sa', ['aziziyah'], { clinicId: 'cl-az-dent' }],
-    ['u-rim', 'doctor', 'د. ريم الشهري', 'Dr. Rim Al-Shehri', 'رش', 'RS', 'r.shehri@taiba.sa', ['aziziyah'], { clinicId: 'cl-az-derm' }],
+    ['u-nouf', 'doctor', 'د. نوف الدوسري', 'Dr. Nouf Al-Dosari', 'ند', 'ND', 'n.dosari@taiba.sa', ['aziziyah'], { clinicId: 'cl-az-dent', room: '2' }],
+    ['u-rim', 'doctor', 'د. ريم الشهري', 'Dr. Reem Al-Shehri', 'رش', 'RS', 'r.shehri@taiba.sa', ['aziziyah'], { clinicId: 'cl-az-int', room: '1' }],
     ['u-faisal-o', 'doctor', 'د. فيصل العمري', 'Dr. Faisal Al-Omari', 'فع', 'FO', 'f.omari@taiba.sa', ['aziziyah'], { clinicId: 'cl-az-peds' }],
     ['u-haifa', 'doctor', 'د. هيفاء الدوسري', 'Dr. Haifa Al-Dossari', 'هد', 'HD', 'h.dossari@taiba.sa', ['aziziyah'], { clinicId: 'cl-az-obgyn' }],
-    ['u-sultan', 'doctor', 'د. سلطان الدوسري', 'Dr. Sultan Al-Dossari', 'سد', 'SD', 's.dossari@taiba.sa', ['naseem'], { clinicId: 'cl-na-fm' }],
+    ['u-fahad', 'doctor', 'د. فهد العنزي', 'Dr. Fahad Al-Anazi', 'فع', 'FA', 'f.anazi@taiba.sa', ['aziziyah'], { clinicId: 'cl-az-peds', room: '3' }],
     ['u-yousef', 'receptionist', 'يوسف المالكي', 'Yousef Al-Malki', 'يم', 'YM', 'y.malki@taiba.sa', ['aziziyah'], {}],
     ['u-maha', 'receptionist', 'مها العتيبي', 'Maha Al-Otaibi', 'مع', 'MO', 'maha.o@taiba.sa', ['sharaie'], {}],
     ['u-abeer', 'coordinator', 'عبير المطلق', 'Abeer Al-Mutlaq', 'عم', 'AM', 'a.mutlaq@taiba.sa', ['aziziyah'], {}],
@@ -92,7 +101,7 @@ out('users', [
     ['u-rima', 'field', 'ريما العنزي', 'Rima Al-Anazi', 'رع', 'RA', 'rima.a@taiba.sa', ['aziziyah'], {}],
     ['u-ahmed', 'field', 'أحمد الشهراني', 'Ahmed Al-Shahrani', 'أش', 'AS', 'a.shahrani@taiba.sa', ['aziziyah'], {}],
     ['u-lama', 'field', 'لمى الحارثي', 'Lama Al-Harthi', 'لح', 'LH', 'l.harthi@taiba.sa', ['aziziyah'], {}],
-    ['u-reem', 'accountant', 'ريم الجهني', 'Reem Al-Juhani', 'رج', 'RJ', 'r.juhani@taiba.sa', 'all', {}],
+    ['u-asma', 'accountant', 'أسماء الجهني', 'Asma Al-Juhani', 'أج', 'AJ', 'a.juhani@taiba.sa', 'all', {}],
   ].map(([id, role, ar, en, iar, ien, email, b, extra]) => U(id, role, ar, en, iar, ien, email, b, 'active', { ...extra, filled: true })),
 ])
 
@@ -123,6 +132,12 @@ out('settings', {
   now: '2026-12-13T10:40:00+03:00', // demo clock = Figma's pause dialog (now 10:40, «لساعة» → 11:40 AM); still morning («صباح الخير»)
   currentUserId: 'u-sarah',
   currentBranchId: 'aziziyah',
-  demoCounts: { bookings: 4, 'home-care': 3, reviews: 2, notifications: 5 }, // Wave 1 stand-in until module seeds exist
+  // Demo clock (src/lib/server/clock.js): 'fixed' → every server rule and stamp uses `now`; 'real' → the wall clock.
+  clock: 'fixed',
+  // Wave 1 stand-ins until module seeds exist. Bookings is computed from data/seed/requests.json (Wave 2).
+  demoCounts: { 'home-care': 3, reviews: 2, notifications: 5 },
+  // New requests KPIs (Bookings 17:5975) that history rows can't back cheaply. src/lib/server/bookings.js
+  // requestStats() adds the replies made since `asOf` (accept / decline actions) on top of these.
+  bookingStats: { asOf: '2026-12-13T10:40:00+03:00', acceptancePct: 96, acceptanceDeltaPct: 2, avgReplyMin: 6, acceptedToday: 11, receivedToday: 12, declinedWeek: 2, declinedLastWeek: 5 },
 })
 console.log('core seed written')

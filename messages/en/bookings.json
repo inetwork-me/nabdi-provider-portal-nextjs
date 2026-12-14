@@ -27,5 +27,69 @@
   "error": {
     "title": "We couldn't load bookings",
     "body": "There's a connection problem. Check your internet and try again."
-  }
+  },
+  "status": {
+    "confirmed": "Confirmed",
+    "checked-in": "Checked in",
+    "waiting": "Waiting",
+    "no-show": "No-show",
+    "cancelled": "Cancelled",
+    "rescheduled": "Rescheduled",
+    "awaiting-reply": "Awaiting reply",
+    "case": {
+      "draft": "Draft",
+      "sent": "Awaiting patient approval",
+      "paid": "Paid"
+    }
+  },
+  "channel": {
+    "nabdi": "Nabdi",
+    "online": "Online",
+    "walkin": "Walk-in",
+    "via": {
+      "nabdi": "via Nabdi",
+      "online": "online",
+      "walkin": "walk-in"
+    },
+    "bookedThrough": {
+      "nabdi": "Nabdi app",
+      "online": "Online booking",
+      "walkin": "Walk-in"
+    },
+    "payment": {
+      "online": "paid via Nabdi",
+      "clinic": "pay at clinic"
+    }
+  },
+  "scan": {
+    "hint": "Point the camera at the code",
+    "or": "or",
+    "codeLabel": "Booking code (6 digits)"
+  },
+  "errors": {
+    "wrongStatus": "This booking has changed. Refresh and try again.",
+    "requestExpired": "The reply window ran out and the request went to another provider.",
+    "slotTaken": "That time is taken. Pick another one.",
+    "slotPast": "That time has passed. Pick a later one.",
+    "closedDay": "The branch is closed that day.",
+    "tooEarly": "You can mark a no-show 15 minutes after the slot.",
+    "notToday": "This booking isn't for today.",
+    "wrongCode": "That code doesn't match. Check it and try again.",
+    "outOfRange": "The price must stay within the allowed range.",
+    "planEmpty": "Add at least one service.",
+    "amountMismatch": "The amount must match the plan total.",
+    "noChannel": "Pick at least one way to send it.",
+    "codeExpired": "The code expired. Make a new one."
+  },
+  "requests": {},
+  "list": {},
+  "checkIns": {},
+  "detail": {},
+  "calendar": {},
+  "newBooking": {},
+  "case": {},
+  "plan": {},
+  "pay": {},
+  "dialogs": {},
+  "toasts": {}
 }

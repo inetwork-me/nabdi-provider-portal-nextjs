@@ -64,7 +64,8 @@
     "prefs": {
       "sidebarCollapsed": false
     },
-    "clinicId": "cl-az-ortho"
+    "clinicId": "cl-az-ortho",
+    "room": "4"
   },
   {
     "id": "u-faisal-h",
@@ -252,14 +253,14 @@
     "id": "u-nouf",
     "role": "doctor",
     "name": {
-      "ar": "د. نوف الشهري",
-      "en": "Dr. Nouf Al-Shehri"
+      "ar": "د. نوف الدوسري",
+      "en": "Dr. Nouf Al-Dosari"
     },
     "initials": {
-      "ar": "نش",
-      "en": "NS"
+      "ar": "ند",
+      "en": "ND"
     },
-    "email": "n.shehri@taiba.sa",
+    "email": "n.dosari@taiba.sa",
     "branchIds": [
       "aziziyah"
     ],
@@ -269,6 +270,7 @@
       "sidebarCollapsed": false
     },
     "clinicId": "cl-az-dent",
+    "room": "2",
     "filled": true
   },
   {
@@ -276,7 +278,7 @@
     "role": "doctor",
     "name": {
       "ar": "د. ريم الشهري",
-      "en": "Dr. Rim Al-Shehri"
+      "en": "Dr. Reem Al-Shehri"
     },
     "initials": {
       "ar": "رش",
@@ -291,7 +293,8 @@
     "prefs": {
       "sidebarCollapsed": false
     },
-    "clinicId": "cl-az-derm",
+    "clinicId": "cl-az-int",
+    "room": "1",
     "filled": true
   },
   {
@@ -341,26 +344,27 @@
     "filled": true
   },
   {
-    "id": "u-sultan",
+    "id": "u-fahad",
     "role": "doctor",
     "name": {
-      "ar": "د. سلطان الدوسري",
-      "en": "Dr. Sultan Al-Dossari"
+      "ar": "د. فهد العنزي",
+      "en": "Dr. Fahad Al-Anazi"
     },
     "initials": {
-      "ar": "سد",
-      "en": "SD"
+      "ar": "فع",
+      "en": "FA"
     },
-    "email": "s.dossari@taiba.sa",
+    "email": "f.anazi@taiba.sa",
     "branchIds": [
-      "naseem"
+      "aziziyah"
     ],
     "status": "active",
     "twoStep": true,
     "prefs": {
       "sidebarCollapsed": false
     },
-    "clinicId": "cl-na-fm",
+    "clinicId": "cl-az-peds",
+    "room": "3",
     "filled": true
   },
   {
@@ -518,17 +522,17 @@
     "filled": true
   },
   {
-    "id": "u-reem",
+    "id": "u-asma",
     "role": "accountant",
     "name": {
-      "ar": "ريم الجهني",
-      "en": "Reem Al-Juhani"
+      "ar": "أسماء الجهني",
+      "en": "Asma Al-Juhani"
     },
     "initials": {
-      "ar": "رج",
-      "en": "RJ"
+      "ar": "أج",
+      "en": "AJ"
     },
-    "email": "r.juhani@taiba.sa",
+    "email": "a.juhani@taiba.sa",
     "branchIds": "all",
     "status": "active",
     "twoStep": true,

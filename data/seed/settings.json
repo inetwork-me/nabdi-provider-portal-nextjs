@@ -3,10 +3,20 @@
   "now": "2026-12-13T10:40:00+03:00",
   "currentUserId": "u-sarah",
   "currentBranchId": "aziziyah",
+  "clock": "fixed",
   "demoCounts": {
-    "bookings": 4,
     "home-care": 3,
     "reviews": 2,
     "notifications": 5
+  },
+  "bookingStats": {
+    "asOf": "2026-12-13T10:40:00+03:00",
+    "acceptancePct": 96,
+    "acceptanceDeltaPct": 2,
+    "avgReplyMin": 6,
+    "acceptedToday": 11,
+    "receivedToday": 12,
+    "declinedWeek": 2,
+    "declinedLastWeek": 5
   }
 }

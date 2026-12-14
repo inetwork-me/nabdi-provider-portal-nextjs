@@ -1,0 +1,87 @@
+[
+  {
+    "id": "NB-C-2207",
+    "branchId": "aziziyah",
+    "bookingId": "NB-B-4790",
+    "patientId": "p-211507",
+    "doctorId": "u-khalid",
+    "clinicId": "cl-az-ortho",
+    "openedAt": "2026-12-13T10:34:00+03:00",
+    "openedBy": "u-khalid",
+    "consultationPaidVia": "nabdi",
+    "status": "draft",
+    "version": 1,
+    "notes": {
+      "complaint": {
+        "ar": "ألم في الركبة اليمين من 3 أسابيع، يزيد مع الدرج والجلوس الطويل.",
+        "en": "Right knee pain for 3 weeks, worse on stairs and after long sitting."
+      },
+      "diagnosis": {
+        "ar": "التهاب خفيف في وتر الرضفة، ونحتاج رنين نتأكد ما فيه تمزق.",
+        "en": "Mild patellar tendinitis; MRI to rule out a tear."
+      }
+    },
+    "lines": [
+      {
+        "id": "l1",
+        "serviceId": "svc-pt-knee",
+        "name": {
+          "ar": "جلسة علاج طبيعي للركبة",
+          "en": "Knee physiotherapy session"
+        },
+        "sub": {
+          "ar": "علاج طبيعي · 45 دقيقة",
+          "en": "Physiotherapy · 45 min"
+        },
+        "qty": 8,
+        "priceHalalas": 18000,
+        "minHalalas": 16000,
+        "maxHalalas": 20000
+      },
+      {
+        "id": "l2",
+        "serviceId": "svc-rad-knee-mri",
+        "name": {
+          "ar": "رنين مغناطيسي للركبة",
+          "en": "Knee MRI"
+        },
+        "sub": {
+          "ar": "أشعة · مرة وحدة",
+          "en": "Imaging · once"
+        },
+        "qty": 1,
+        "priceHalalas": 85000,
+        "minHalalas": 80000,
+        "maxHalalas": 90000
+      },
+      {
+        "id": "l3",
+        "serviceId": "svc-ortho-follow",
+        "name": {
+          "ar": "مراجعة عظام",
+          "en": "Orthopaedic follow-up"
+        },
+        "sub": {
+          "ar": "د. خالد المطيري · 20 دقيقة",
+          "en": "Dr. Khalid Al-Mutairi · 20 min"
+        },
+        "qty": 2,
+        "priceHalalas": 15000,
+        "minHalalas": 14000,
+        "maxHalalas": 17000
+      }
+    ],
+    "channels": {
+      "app": true,
+      "sms": true,
+      "whatsapp": true,
+      "email": false
+    },
+    "timeline": [],
+    "sentAt": null,
+    "paidAt": null,
+    "paymentId": "NB-P-5531",
+    "updatedAt": "2026-12-13T10:38:00+03:00",
+    "updatedBy": "u-khalid"
+  }
+]
