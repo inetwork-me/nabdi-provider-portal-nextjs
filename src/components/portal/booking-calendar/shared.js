@@ -72,3 +72,35 @@ export const CAL_T = {
   views: { day: { ar: 'يوم', en: 'Day' }, week: { ar: 'أسبوع', en: 'Week' }, month: { ar: 'شهر', en: 'Month' } },
   groupBy: { ar: 'اعرض حسب', en: 'Group by' },
 }
+
+/**
+ * Side-by-side lanes for blocks that overlap in one column (Wave 2: two doctors of one clinic in the Week view, or a
+ * walk-in squeezed between two slots). Returns a new array with `lane` (0-based) and `lanes` (lanes in its cluster) on
+ * every block; blocks that overlap nothing get lanes 1 (full width, as drawn).
+ */
+export function layoutLanes(blocks = []) {
+  const end = (b) => toMinutes(b.start) + (b.minutes ?? toMinutes(b.end) - toMinutes(b.start))
+  const sorted = [...blocks].sort((a, b) => toMinutes(a.start) - toMinutes(b.start) || end(b) - end(a))
+  const out = []
+  let cluster = []
+  let clusterEnd = -1
+  const flush = () => {
+    const laneEnds = []
+    const placed = cluster.map((b) => {
+      let lane = laneEnds.findIndex((e) => e <= toMinutes(b.start))
+      if (lane < 0) lane = laneEnds.length
+      laneEnds[lane] = end(b)
+      return { ...b, lane }
+    })
+    for (const b of placed) out.push({ ...b, lanes: laneEnds.length })
+    cluster = []
+    clusterEnd = -1
+  }
+  for (const b of sorted) {
+    if (cluster.length && toMinutes(b.start) >= clusterEnd) flush()
+    cluster.push(b)
+    clusterEnd = Math.max(clusterEnd, end(b))
+  }
+  if (cluster.length) flush()
+  return out
+}

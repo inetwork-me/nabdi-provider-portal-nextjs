@@ -16,7 +16,7 @@ import { CAL_T } from './shared'
 const T = {
   footnote: {
     ar: 'الشريط تحت الرقم يوضّح زحمة اليوم · البرتقالي يعني قرّب يمتلي',
-    en: "The bar shows how busy the day is · amber means it's nearly full",
+    en: 'The bar shows how full the day is · amber means nearly full', // EN 35:16168, word for word
   },
 }
 
@@ -24,6 +24,27 @@ const T = {
  * year, month (Hijri), today (ISO), days: { [iso]: { count, awaiting? } }, capacity (bar = count / capacity, default 28),
  * nearFullAt (default 16), closedWeekdays ([5]), onSelectDay(iso), footnote (node | false).
  */
+/** Arrow keys move between open days (Left/Right mirrored in RTL, Up/Down = a week), Home/End = first/last open day. */
+function onGridKeys(e, rtl) {
+  const cells = [...e.currentTarget.querySelectorAll('[role="gridcell"] > *')]
+  const i = cells.indexOf(document.activeElement)
+  if (i < 0) return
+  const fwd = rtl ? 'ArrowLeft' : 'ArrowRight'
+  const back = rtl ? 'ArrowRight' : 'ArrowLeft'
+  const step = { [fwd]: 1, [back]: -1, ArrowDown: 7, ArrowUp: -7 }[e.key]
+  const open = (c) => c?.tagName === 'BUTTON'
+  let target = null
+  if (step) {
+    for (let j = i + step; j >= 0 && j < cells.length; j += step) if (open(cells[j])) { target = cells[j]; break }
+    // a closed Friday under the cursor: try the next open day in the same direction instead
+    if (!target && Math.abs(step) === 7) for (let j = i + Math.sign(step); j >= 0 && j < cells.length; j += Math.sign(step)) if (open(cells[j])) { target = cells[j]; break }
+  } else if (e.key === 'Home') target = cells.find(open)
+  else if (e.key === 'End') target = cells.findLast(open)
+  if (!target) return
+  e.preventDefault()
+  target.focus()
+}
+
 export function MonthGrid({ year, month, today, days = {}, capacity = 28, nearFullAt = 16, closedWeekdays = [5], onSelectDay, footnote, className }) {
   const locale = useLocale()
   const { weeks } = monthGrid('hijri', year, month)
@@ -32,7 +53,7 @@ export function MonthGrid({ year, month, today, days = {}, capacity = 28, nearFu
   return (
     <div data-slot="month-grid" className={cn('flex flex-col gap-3', className)}>
       <div className="overflow-hidden rounded-xl border border-border bg-card">
-        <div role="grid" aria-label={formatHijri(weeks[1][0].iso, locale, { year: true }).replace(/^\d+\s/, '')}>
+        <div role="grid" onKeyDown={onSelectDay ? (e) => onGridKeys(e, locale === 'ar') : undefined} aria-label={formatHijri(weeks[1][0].iso, locale, { year: true }).replace(/^\d+\s/, '')}>
           <div role="row" className="grid h-10 grid-cols-7 border-b border-border">
             {headDays.map((d) => (
               <div key={d} role="columnheader" className="flex items-center justify-center type-caption text-muted-foreground">
@@ -88,7 +109,7 @@ export function MonthGrid({ year, month, today, days = {}, capacity = 28, nearFu
                         </span>
                       )}
                       {info?.awaiting > 0 && (
-                        <span aria-hidden="true" className="w-fit rounded-full bg-warning-soft px-2.5 py-0.5 type-caption text-warning-soft-foreground">
+                        <span aria-hidden="true" className="w-fit max-w-full truncate rounded-full bg-warning-soft px-2.5 py-0.5 type-caption whitespace-nowrap text-warning-soft-foreground">
                           {CAL_T.awaiting[locale](info.awaiting)}
                         </span>
                       )}

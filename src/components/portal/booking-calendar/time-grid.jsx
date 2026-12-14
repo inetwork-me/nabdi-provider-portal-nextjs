@@ -8,7 +8,7 @@
 import * as React from 'react'
 import { useLocale } from 'next-intl'
 import { cn } from '@/lib/utils'
-import { BODY_PX, HOURS, HOUR_PX, CAL_T, formatClock, yOf, toMinutes, DAY_START, DAY_END } from './shared'
+import { BODY_PX, HOURS, HOUR_PX, CAL_T, formatClock, yOf, toMinutes, DAY_START, DAY_END, layoutLanes } from './shared'
 import { BookingBlock } from './booking-block'
 
 // Static class names (Tailwind must see them): N columns visible in a narrow container.
@@ -68,7 +68,7 @@ export function TimeGrid({ columns = [], bookings = {}, now, nowColumn, compactB
                     {c.closedLabel ?? CAL_T.closed[locale]}
                   </div>
                 ) : (
-                  (bookings[c.key] ?? []).map((b) => (
+                  layoutLanes(bookings[c.key] ?? []).map((b) => (
                     <BookingBlock key={b.id} booking={b} compact={compactBlocks} onSelect={onSelect ? (bk) => onSelect(bk, c.key) : undefined} />
                   ))
                 )}

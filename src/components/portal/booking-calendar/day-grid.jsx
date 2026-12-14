@@ -10,18 +10,20 @@ import { TimeGrid } from './time-grid'
 /**
  * doctors: [{ id, name, specialty, count? }]. bookings: { [doctorId]: booking[] } (count defaults to the non-break ones).
  * now ("10:40"), swipeHint (default built from the first hidden doctor), onSelect(booking, doctorId), label.
+ * closed: the branch is closed that day (Friday) → every column is the muted «مغلق» panel, heads show «مغلق».
  */
-export function DayGrid({ doctors = [], bookings = {}, now, swipeHint, narrowVisible = 3, onSelect, label, className }) {
+export function DayGrid({ doctors = [], bookings = {}, now, swipeHint, narrowVisible = 3, closed = false, onSelect, label, className }) {
   const locale = useLocale()
   const columns = doctors.map((d) => {
     const n = d.count ?? (bookings[d.id] ?? []).filter((b) => b.status !== 'break').length
     return {
       key: d.id,
+      closed,
       head: (
         <>
           <span className="truncate type-label-sm text-foreground">{d.name}</span>
           <span className="truncate type-caption text-muted-foreground">
-            {d.specialty} · {CAL_T.bookingsHead[locale](n)}
+            {closed ? CAL_T.closed[locale] : [d.specialty, CAL_T.bookingsHead[locale](n)].filter(Boolean).join(' · ')}
           </span>
         </>
       ),

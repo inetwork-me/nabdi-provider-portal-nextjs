@@ -1,1 +1,94 @@
-{}
+{
+  "calendar": {
+    "gridLabel": "Bookings calendar",
+    "groupBy": {
+      "doctor": "By doctor",
+      "all": "All clinics"
+    },
+    "title": {
+      "day": "{hijri} · {gregorian}",
+      "week": "{from} – {to} · {gFrom} – {gTo}",
+      "month": "{hijri} · {gFrom} – {gTo}"
+    },
+    "loading": "Loading the calendar…",
+    "emptyDay": "No bookings on this day"
+  },
+  "newBooking": {
+    "stepsLabel": "Booking steps",
+    "steps": {
+      "patient": "Patient",
+      "service": "Service",
+      "doctor": "Doctor",
+      "time": "Time",
+      "confirm": "Confirm"
+    },
+    "patient": {
+      "title": "Who's the patient?",
+      "search": "Search by name or file number",
+      "newPatient": "New patient",
+      "newPatientHint": "New patient files open in the hospital system, then show up here.",
+      "noResults": "No patient matches that name or number",
+      "fileNo": "File {no}",
+      "age": "{n} yrs",
+      "results": "Search results"
+    },
+    "service": {
+      "title": "Which service?",
+      "search": "Search services",
+      "noResults": "No service matches that name",
+      "minutes": "{n} min",
+      "list": "Services"
+    },
+    "doctor": {
+      "title": "Which doctor?",
+      "nextFree": "Next free time: {when}",
+      "noFree": "No free time in the next two weeks",
+      "room": "Room {room}",
+      "list": "Doctors"
+    },
+    "time": {
+      "title": "Which time works?",
+      "locked": "Booked times and leave days are locked automatically",
+      "pickWith": "Pick a time with {doctor}",
+      "noSlots": "No free times on this day",
+      "loading": "Loading free times…"
+    },
+    "summary": {
+      "title": "Booking summary",
+      "service": "Service",
+      "doctor": "Doctor",
+      "time": "Time",
+      "price": "Price",
+      "channel": "Booked through",
+      "note": "Note for the doctor (optional)",
+      "notePlaceholder": "Anything the doctor should know",
+      "serviceLine": "{service} · {minutes} min",
+      "patient": "Patient",
+      "noPatient": "Pick the patient"
+    },
+    "confirm": {
+      "title": "Review and confirm",
+      "sendTitle": "Send to patient",
+      "sendDescription": "We'll send the booking details as soon as you confirm.",
+      "onMobile": "To their registered mobile",
+      "onEmail": "To their registered email",
+      "onApp": "In the Nabdi app",
+      "noMobile": "We don't have their mobile",
+      "noEmail": "We don't have their email",
+      "noApp": "Not on the Nabdi app"
+    },
+    "actions": {
+      "back": "Back",
+      "next": "Continue",
+      "toConfirm": "Continue to confirm",
+      "confirm": "Confirm booking"
+    }
+  },
+  "toasts": {
+    "created": {
+      "title": "Booking created",
+      "body": "We sent the details to {name}.",
+      "bodyNoSend": "The booking is now on the calendar."
+    }
+  }
+}

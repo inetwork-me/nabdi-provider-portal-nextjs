@@ -1,1 +1,94 @@
-{}
+{
+  "calendar": {
+    "gridLabel": "تقويم الحجوزات",
+    "groupBy": {
+      "doctor": "حسب الطبيب",
+      "all": "كل العيادات"
+    },
+    "title": {
+      "day": "{hijri} · {gregorian}",
+      "week": "من {from} إلى {to} · {gFrom} إلى {gTo}",
+      "month": "{hijri} · {gFrom} إلى {gTo}"
+    },
+    "loading": "نجيب التقويم…",
+    "emptyDay": "ما فيه حجوزات هاليوم"
+  },
+  "newBooking": {
+    "stepsLabel": "خطوات الحجز",
+    "steps": {
+      "patient": "المريض",
+      "service": "الخدمة",
+      "doctor": "الطبيب",
+      "time": "الموعد",
+      "confirm": "التأكيد"
+    },
+    "patient": {
+      "title": "مين المريض؟",
+      "search": "دوّر بالاسم أو رقم الملف",
+      "newPatient": "مريض جديد",
+      "newPatientHint": "ملف المريض الجديد ينفتح من نظام المستشفى، وبعدها تلقاه هنا.",
+      "noResults": "ما لقينا مريض بهالاسم أو الرقم",
+      "fileNo": "رقم الملف {no}",
+      "age": "{n} سنة",
+      "results": "نتائج البحث"
+    },
+    "service": {
+      "title": "وش الخدمة؟",
+      "search": "دوّر على خدمة",
+      "noResults": "ما لقينا خدمة بهالاسم",
+      "minutes": "{n} دقيقة",
+      "list": "الخدمات"
+    },
+    "doctor": {
+      "title": "مين الطبيب؟",
+      "nextFree": "أقرب وقت فاضي: {when}",
+      "noFree": "ما فيه وقت فاضي خلال الأسبوعين الجايين",
+      "room": "غرفة {room}",
+      "list": "الأطباء"
+    },
+    "time": {
+      "title": "وش الوقت المناسب؟",
+      "locked": "الأوقات المحجوزة والإجازات مقفلة تلقائيًا",
+      "pickWith": "اختر الوقت مع {doctor}",
+      "noSlots": "ما فيه أوقات فاضية هاليوم",
+      "loading": "نجيب الأوقات الفاضية…"
+    },
+    "summary": {
+      "title": "ملخص الحجز",
+      "service": "الخدمة",
+      "doctor": "الطبيب",
+      "time": "الموعد",
+      "price": "السعر",
+      "channel": "طريقة الحجز",
+      "note": "ملاحظة للطبيب (اختياري)",
+      "notePlaceholder": "اكتب أي شي يحتاج الطبيب يعرفه",
+      "serviceLine": "{service} · {minutes} دقيقة",
+      "patient": "المريض",
+      "noPatient": "اختر المريض"
+    },
+    "confirm": {
+      "title": "راجع الحجز وأكّده",
+      "sendTitle": "أرسل للمريض",
+      "sendDescription": "نرسل له تفاصيل الموعد أول ما تأكّد الحجز.",
+      "onMobile": "على جواله المسجّل",
+      "onEmail": "على بريده المسجّل",
+      "onApp": "في تطبيق نبضي",
+      "noMobile": "ما عندنا جواله",
+      "noEmail": "ما عندنا بريده",
+      "noApp": "ما عنده تطبيق نبضي"
+    },
+    "actions": {
+      "back": "رجوع",
+      "next": "كمّل",
+      "toConfirm": "كمّل للتأكيد",
+      "confirm": "أكّد الحجز"
+    }
+  },
+  "toasts": {
+    "created": {
+      "title": "انحجز الموعد",
+      "body": "أرسلنا التفاصيل ل{name}.",
+      "bodyNoSend": "الموعد صار في التقويم."
+    }
+  }
+}
