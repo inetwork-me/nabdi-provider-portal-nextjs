@@ -363,6 +363,8 @@ function TourRunner({ run, set, end, start, noteAt }) {
   const steps = run.steps
   const step = steps[run.i]
   const [rect, setRect] = React.useState(null)
+  // On the way to the step's page: the card waits (hidden, no «التالي») until the page is there.
+  const [moving, setMoving] = React.useState(false)
   const [filled, setFilled] = React.useState(false)
   const [aside, setAside] = React.useState(false)
   const [avoid, setAvoid] = React.useState([])
@@ -395,7 +397,14 @@ function TourRunner({ run, set, end, start, noteAt }) {
   const routed = React.useRef(null)
   const active = run.status === 'active'
 
-  const go = React.useCallback((by) => set(advanceRun(live.current.run, by)), [set])
+  const go = React.useCallback(
+    (by) => {
+      // Not before the step's page is there (a press on the old page would skip a step nobody saw).
+      if (routing.current && routing.current.i === live.current.run.i) return
+      set(advanceRun(live.current.run, by))
+    },
+    [set],
+  )
   // Next on an explained step: a step that would have changed the page opens that page, then the tour moves on.
   const nextExplained = React.useCallback(() => {
     const s = live.current.run.steps[live.current.run.i]
@@ -426,6 +435,7 @@ function TourRunner({ run, set, end, start, noteAt }) {
     routed.current = id
     if (!matchRoute(pathname, window.location.search, step.route)) {
       routing.current = { i: run.i, route: step.route, at: Date.now() }
+      queueMicrotask(() => setMoving(routing.current?.i === run.i))
       router.push(step.route)
     }
   }, [run.i, active, step?.route, pathname, router])
@@ -452,9 +462,14 @@ function TourRunner({ run, set, end, start, noteAt }) {
     const avoidSel = step.avoid ? targetSelector(step.avoid) : null
     const tick = () => {
       const rt = routing.current
+      if (rt && rt.i !== run.i) {
+        routing.current = null
+        setMoving(false)
+      }
       if (rt && rt.i === run.i) {
         if (matchRoute(live.current.pathname, window.location.search, rt.route) || Date.now() - rt.at > 15000) {
           routing.current = null
+          setMoving(false)
           started = Date.now() // the wait for the target starts on the new page
         }
         else {
@@ -850,6 +865,7 @@ function TourRunner({ run, set, end, start, noteAt }) {
         'pointer-events-auto absolute border border-border bg-popover text-popover-foreground shadow-lg outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50',
         pill ? 'flex max-w-[calc(100vw-24px)] items-center gap-2 rounded-full py-1.5 ps-3 pe-1.5' : 'flex flex-col gap-3 rounded-xl p-5',
         place,
+        moving && 'invisible',
       )}
       style={style}
     >
