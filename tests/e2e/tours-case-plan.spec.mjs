@@ -40,6 +40,7 @@ for (const { locale, role, shots } of RUNS) {
 
     await atStep(page, TOUR, 'plan')
     const rows = page.locator('[data-tour="plan-table"] tr[data-line]')
+    await expect(rows.first()).toBeVisible() // count() doesn't wait: let the plan load first
     const before = await rows.count()
     await next(page)
 

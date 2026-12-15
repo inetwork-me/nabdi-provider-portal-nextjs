@@ -208,9 +208,9 @@ describe('dashboardFor (map §1.3, §6.1) — never redirects', () => {
 })
 
 describe('tour registry (map §2.9, Q18–Q21)', () => {
-  it('33 tours, ids 0–32, keys = flow keys (tours v2: firstDay 7 steps, reply-request 7; 150 in all)', () => {
+  it('33 tours, ids 0–32, keys = flow keys (tours v2: all 33 re-authored; 210 steps in all)', () => {
     expect(T.TOURS).toHaveLength(33)
-    expect(T.STEP_COUNT).toBe(150)
+    expect(T.STEP_COUNT).toBe(210)
     expect(T.TOURS.map((t) => t.id)).toEqual(Array.from({ length: 33 }, (_, i) => i))
   })
   it('Q18: full or doing partials, never read', () => {
@@ -221,7 +221,7 @@ describe('tour registry (map §2.9, Q18–Q21)', () => {
     expect(keys('receptionist')).toContain('case-plan')
     expect(keys('coordinator')).toContain('edit-service')
     expect(keys('doctor')).toContain('reply-review')
-    expect(T.stepsFor(T.TOUR_BY_KEY['case-plan'], 'receptionist').map((s) => s.key)).toEqual(['1', '2'])
+    expect(T.stepsFor(T.TOUR_BY_KEY['case-plan'], 'receptionist').map((s) => s.key)).toEqual(['case', 'plan'])
     expect(T.stepsFor(T.TOUR_BY_KEY.firstDay, 'doctor').map((s) => s.key)).toEqual(['nav', 'branch', 'bell', 'account', 'help', 'tours'])
     expect(T.tourRoles('reply-review')).toEqual([{ role: 'admin', scope: null }, { role: 'doctor', scope: 'own' }])
     for (const r of ROLES) expect(T.suggestedFor(r)).toHaveLength(4)
@@ -236,9 +236,9 @@ describe('tour registry (map §2.9, Q18–Q21)', () => {
 describe('help/tour-* actions (Q22)', () => {
   it('start resolves live routes; step / end store progress per user', async () => {
     const r = await call('tour-start', { tour: 'pay-at-clinic' })
-    expect(r.json).toMatchObject({ ok: true, tour: 'pay-at-clinic', href: '/bookings/cases/NB-C-2207/pay', missing: [] })
-    expect(r.json.steps.map((s) => s.target)).toEqual(['pay-code', 'pay-newcode', 'pay-cash', 'cash-amount'])
-    expect(r.json.steps.every((s) => s.route === '/bookings/cases/NB-C-2207/pay')).toBe(true)
+    expect(r.json).toMatchObject({ ok: true, tour: 'pay-at-clinic', href: '/bookings/cases/NB-C-2207', missing: [] })
+    expect(r.json.steps.map((s) => s.target)).toEqual(['case-pay', 'pay-code', 'pay-cash', 'cash-confirm'])
+    expect(r.json.steps.map((s) => s.route)).toEqual(['/bookings/cases/NB-C-2207', '/bookings/cases/NB-C-2207/pay', null, null])
     expect((await user('u-sarah')).prefs.tours).toMatchObject({ pending: 'pay-at-clinic', step: 0 })
     expect((await call('tour-step', { tour: 'pay-at-clinic', step: 2 })).json).toMatchObject({ ok: true, step: 2 })
     expect((await call('tour-step', { tour: 'pay-at-clinic', step: 9 })).json.error).toBe('invalidStep')
@@ -254,12 +254,12 @@ describe('help/tour-* actions (Q22)', () => {
   })
   it('tokens: conflict week, assigned visit, field own visit; Wave 6 keys; role refusals', async () => {
     expect((await call('tour-start', { tour: 'schedule-conflict' })).json.href).toBe('/schedule/staff?week=2026-12-13')
-    expect((await call('tour-start', { tour: 'substitute' })).json.href).toBe('/home-care/visits/NB-HV-4810') // first of today's assigned (12:30)
+    expect((await call('tour-start', { tour: 'substitute' })).json.href).toBe('/home-care/visits') // v2: starts on the visits list
     expect((await call('tour-start', { tour: 'acceptBooking' })).json.tour).toBe('reply-request')
     const f = await call('tour-start', { tour: 'visit-status' }, { role: 'field' })
-    expect(f.json.steps.at(-1)).toMatchObject({ key: '5', advanceOn: 'manual' })
+    expect(f.json.steps.at(-1)).toMatchObject({ key: 'code', advanceOn: 'manual' })
     expect(f.json.steps.at(-1).target).toBeUndefined()
-    expect(f.json.steps[2].route).toMatch(/^\/home-care\/visits\/NB-HV-/)
+    expect(f.json.steps[0].route).toBe('/home-care/visits')
     expect((await call('tour-start', { tour: 'dispatch' }, { role: 'field' })).status).toBe(403)
     expect((await call('tour-start', { tour: 'contract-bank' }, { role: 'accountant' })).status).toBe(403)
     expect((await call('tour-start', { tour: 'nope' })).json.error).toBe('invalidBody')
