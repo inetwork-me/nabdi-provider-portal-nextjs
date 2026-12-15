@@ -359,6 +359,12 @@ function TourRunner({ run, set, end, start }) {
     return () => el.dispatchEvent(new Event('radix-aria-hidden-exclude-unmount', { bubbles: true, composed: true }))
   }, [])
   const live = React.useRef({ run, filled, pathname })
+  // A press on the NEXT step's `gone` button made from a manual / filled-input step moves the tour on first; the gone
+  // step's own listener isn't there yet, so the press is remembered here (step index) and the gone step starts pressed.
+  const prePressed = React.useRef(null)
+  // The page the runner is taking the user to for this step: until the URL matches, the step must not ring (or count as
+  // missing) a control with the same data-tour on the page being left (Help's own page-primary while router.push runs).
+  const routing = React.useRef(null)
   React.useLayoutEffect(() => {
     live.current = { run, filled, pathname }
   })
@@ -394,14 +400,17 @@ function TourRunner({ run, set, end, start }) {
     // Marked even when the user is already there: leaving the page as part of the step (a click that opens another
     // page) must not send them back.
     routed.current = id
-    if (!matchRoute(pathname, window.location.search, step.route)) router.push(step.route)
+    if (!matchRoute(pathname, window.location.search, step.route)) {
+      routing.current = { i: run.i, route: step.route, at: Date.now() }
+      router.push(step.route)
+    }
   }, [run.i, active, step?.route, pathname, router])
 
   // Follow the target: find it, track its box, and watch for the step being done.
   React.useEffect(() => {
     if (!active || !step) return
     const sel = step.target ? targetSelector(step.target) : null
-    const started = Date.now()
+    let started = Date.now()
     // Right after an explained step (its data wasn't there) the next ones don't make the user wait the full time.
     const wait = live.current.run.quick ? Math.min(1500, step.waitFor ?? 6000) : step.waitFor ?? 6000
     let seen = false
@@ -417,6 +426,20 @@ function TourRunner({ run, set, end, start }) {
     const next = steps[run.i + 1]
     const avoidSel = step.avoid ? targetSelector(step.avoid) : null
     const tick = () => {
+      const rt = routing.current
+      if (rt && rt.i === run.i) {
+        if (matchRoute(live.current.pathname, window.location.search, rt.route) || Date.now() - rt.at > 15000) {
+          routing.current = null
+          started = Date.now() // the wait for the target starts on the new page
+        }
+        else {
+          if (last !== null) {
+            last = null
+            setRect(null)
+          }
+          return
+        }
+      }
       if (step.advanceOn === 'route' && step.path && matchRoute(live.current.pathname, window.location.search, step.path)) return go(1)
       if (step.advanceOn === 'open' && findSel(step.selector)) return go(1)
       const el = step.target ? findTarget(step.target) : null
@@ -514,7 +537,8 @@ function TourRunner({ run, set, end, start }) {
       }
     }
     // A `gone` step is done only when its button was pressed (or its form sent): a closed dialog alone is not a save.
-    let pressed = false
+    let pressed = prePressed.current === run.i
+    prePressed.current = null
     const onPress = (e) => {
       if (!sel || !(e.target instanceof Element)) return
       if (e.type === 'submit' ? e.target.querySelector(sel) : e.target.closest(sel)) pressed = true
@@ -547,6 +571,10 @@ function TourRunner({ run, set, end, start }) {
       })
       const n = clickCompletes(r.steps, r.i, hits, ok)
       if (!n) return
+      const cur = r.steps[r.i]
+      const nxt = r.steps[r.i + 1]
+      const onCur = cur?.advanceOn === 'click' && cur.target && hits(cur.target)
+      if (!onCur && nxt?.advanceOn === 'gone' && nxt.target && hits(nxt.target)) prePressed.current = r.i + 1
       handled = { i: r.i, at: Date.now() }
       // Let the app handle the click first (open the dialog, send the action), then move on.
       window.setTimeout(() => go(n), 80)
