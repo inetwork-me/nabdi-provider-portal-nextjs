@@ -42,6 +42,7 @@ for (const locale of ['ar', 'en']) {
     test.setTimeout(150000)
     await start(page, locale, 'admin')
     await atStep(page, TOUR, 'services')
+    await expect(page).toHaveURL(/\/services\/?(\?|$)/)
     await shot(page, info, locale, 'admin-1-first')
     await next(page)
 
@@ -59,7 +60,9 @@ for (const locale of ['ar', 'en']) {
 
     await atStep(page, TOUR, 'newPrice')
     await page.locator('[data-tour="price-field"] input').fill('270')
+    await next(page)
 
+    await atStep(page, TOUR, 'priceSave')
     await page.locator('[data-tour="price-save"]').click()
     await atStep(page, TOUR, 'pending')
     await shot(page, info, locale, 'admin-3-last')
@@ -73,6 +76,7 @@ for (const locale of ['ar', 'en']) {
     test.setTimeout(150000)
     await start(page, locale, 'coordinator')
     await atStep(page, TOUR, 'services')
+    await expect(page).toHaveURL(/\/services\/?(\?|$)/)
     await shot(page, info, locale, 'coordinator-1-first')
     await next(page)
     await addService(page, locale)

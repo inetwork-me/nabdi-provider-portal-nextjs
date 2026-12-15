@@ -88,6 +88,7 @@ for (const locale of ['ar', 'en']) {
     await start(page, locale, 'doctor')
 
     await atStep(page, TOUR, 'leave')
+    await expect(page).toHaveURL(/\/schedule\/leave/)
     const rows = page.locator('[data-tour="leave-table"] tbody tr')
     const before = await rows.count()
     await shot(page, info, locale, 'doctor-1-first')

@@ -28,6 +28,8 @@ for (const locale of ['ar', 'en']) {
 
     await atStep(page, TOUR, 'grid')
     await expect(page).toHaveURL(/\/schedule\/staff/)
+    // count() doesn't wait: let the grid rows load first.
+    await expect(page.locator(OFF).first()).toBeVisible()
     const offBefore = await page.locator(OFF).count()
     await shot(page, info, locale, '1-first')
     await next(page)
@@ -52,6 +54,7 @@ for (const locale of ['ar', 'en']) {
     await shot(page, info, locale, '4-done')
 
     await page.goto(url(locale, '/schedule/staff'))
+    await expect(page.locator(OFF).first()).toBeVisible()
     await expect(page.locator(OFF)).toHaveCount(offBefore - 1)
   })
 }

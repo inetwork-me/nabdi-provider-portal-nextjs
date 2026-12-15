@@ -35,19 +35,24 @@ for (const locale of ['ar', 'en']) {
     await shot(page, info, locale, '1-first')
     await next(page)
 
+    // A prefilled Select: the card offers «التالي» and moves on once the user picks another length.
     await atStep(page, TOUR, 'slot')
-    await waiting(page)
-    await shot(page, info, locale, '2-waiting')
     await pick(page, 'rule-slot-length', 0)
 
     await atStep(page, TOUR, 'save')
+    // Mark the form: the save's refresh remounts it (key = rules.updatedAt), and the mark is gone once it has.
+    await page.locator('[data-tour="rule-card"]').evaluate((el) => { el.dataset.e2eOld = '1' })
     await page.locator('[data-tour="page-primary"]:visible').first().click()
 
     await atStep(page, TOUR, 'clinic')
     // The save refreshes and remounts the form (key = rules.updatedAt): let it land before opening the dialog.
     await expect(page.getByText(/انحفظت القواعد|Rules saved/).first()).toBeVisible()
-    const edits = page.locator('[data-tour="rule-card"] li, [data-tour="rule-card"] .bg-muted')
+    await expect(page.locator('[data-tour="rule-card"][data-e2e-old]')).toHaveCount(0)
+    // One «عدّل» per clinic with its own length.
+    const edits = page.locator('[data-tour="rule-card"] button[data-slot="button"][aria-label]:not([data-tour])')
     const before = await edits.count()
+    await waiting(page)
+    await shot(page, info, locale, '2-waiting')
     await page.locator('[data-tour="rule-slot-add"]').click()
 
     await atStep(page, TOUR, 'pick')
