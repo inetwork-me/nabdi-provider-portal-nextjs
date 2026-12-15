@@ -2,7 +2,8 @@
   "prefs": {
     "scope": {
       "mine": "Mine",
-      "facility": "Whole facility"
+      "facility": "Whole facility",
+      "label": "Notification scope"
     },
     "col": {
       "event": "Notification",
@@ -78,7 +79,8 @@
       "walkIn": "Walk-in",
       "pausedNote": "Paused on Nabdi until {date}"
     },
-    "note": "Turning a channel off keeps its existing bookings; it just stops new ones."
+    "note": "Turning a channel off keeps its existing bookings; it just stops new ones.",
+    "switchLabel": "{channel} · {branch}"
   },
   "toasts": {
     "copied": {

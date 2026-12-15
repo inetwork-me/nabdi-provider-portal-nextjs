@@ -1,0 +1,103 @@
+'use client'
+
+// Contract & commission (AR 2024:3482 / EN 2031:16680; 768 2024:4000 / 2031:17379; WAVE6_MAP Pass B, §7.10, Q36).
+// Read-only: 2 equal cards (Contract · Account manager, actions pinned bottom), the commission card (rates from the org
+// contract, never hard-coded) and the worked example (breakdown of 250.00, Nabdi online) in a default Alert.
+// «اطلب تعديل» / «راسله» open the Help Support dialog (`/help?support=1`, builder C; Q36 / Q39).
+import { useLocale, useTranslations } from 'next-intl'
+import { pick } from '@/lib/format'
+import { formatMoney } from '@/lib/money'
+import { primaryRightmost } from '@/lib/reading-order'
+import { Link } from '@/i18n/navigation'
+import { Icon } from '@/components/icons'
+import { Alert, AlertTitle } from '@/components/ui/alert'
+import { Avatar } from '@/components/ui/avatar'
+import { Badge } from '@/components/ui/badge'
+import { Button } from '@/components/ui/button'
+import { Card } from '@/components/ui/card'
+import { InfoRow } from '@/components/portal/settings/shared/settings-card'
+import { CardHead } from './section-frame'
+import { commissionRows, hijriText, rateText } from './format'
+
+export function ContractView({ data }) {
+  const t = useTranslations('settings.contract')
+  const locale = useLocale()
+  const { contract, manager, rates, example } = data
+  const num = (h) => formatMoney(h, locale, { currency: false })
+  const actions = primaryRightmost(
+    [
+      <Button key="msg" variant="outline" size="sm" asChild>
+        <Link href="/help?support=1&to=manager">
+          <Icon name="message-text" size={16} />
+          {t('manager.message')}
+        </Link>
+      </Button>,
+      <Button key="req" size="sm" asChild>
+        <Link href="/help?support=1&topic=account">
+          <Icon name="edit-2" size={16} />
+          {t('manager.request')}
+        </Link>
+      </Button>,
+    ],
+    locale,
+  )
+  return (
+    <div className="flex min-w-0 flex-col gap-4">
+      <div className="grid gap-4 xl:grid-cols-2">
+        <Card className="h-full gap-2">
+          <CardHead
+            title={t('card.title')}
+            badge={
+              contract.status === 'active' ? (
+                <Badge variant="success" tone="soft">
+                  {t('card.active')}
+                </Badge>
+              ) : null
+            }
+            className="mb-2"
+          />
+          <InfoRow label={t('card.no')} value={<span dir="ltr">{contract.no}</span>} />
+          <InfoRow label={t('card.start')} value={hijriText(contract.startHijri, locale)} />
+          <InfoRow label={t('card.renew')} value={hijriText(contract.renewsHijri, locale)} />
+          <InfoRow label={t('card.settlement')} value={t('card.settlementValue')} />
+          <InfoRow label={t('card.notice')} value={t('card.noticeValue', { days: contract.noticeDays ?? 60 })} />
+        </Card>
+        <Card className="h-full gap-4">
+          <CardHead title={t('manager.title')} />
+          {manager && (
+            <div className="flex items-center gap-3">
+              <Avatar initials={pick(manager.initials, locale)} />
+              <div className="flex min-w-0 flex-col">
+                <span className="type-label text-foreground">{pick(manager.name, locale)}</span>
+                <span className="type-caption text-muted-foreground">{pick(manager.title, locale)}</span>
+              </div>
+            </div>
+          )}
+          <p className="type-body-sm text-muted-foreground">{t('manager.body')}</p>
+          <div className="mt-auto flex flex-wrap items-center gap-2">{actions}</div>
+        </Card>
+      </div>
+
+      <Card className="gap-0 overflow-hidden p-0 md:p-0">
+        <h2 className="px-5 py-5 type-title text-foreground md:px-6">{t('commission.title')}</h2>
+        <ul>
+          {commissionRows(rates).map((r) => (
+            <li key={r.key} className="flex min-h-11 items-center gap-4 border-t border-border px-5 py-3">
+              <div className="flex min-w-0 flex-1 flex-col gap-0.5">
+                <span className="type-label-sm text-foreground">{t(`commission.${r.key}.name`)}</span>
+                <span className="type-caption text-muted-foreground">{t(`commission.${r.key}.note`)}</span>
+              </div>
+              <span className="shrink-0 type-label text-primary tabular-nums">{t('commission.rate', { rate: rateText(r.rate) })}</span>
+            </li>
+          ))}
+        </ul>
+      </Card>
+
+      <Alert icon="info-circle">
+        <AlertTitle className="text-foreground">
+          {t('example', { price: num(example.gross), commission: num(example.commission), fee: num(example.paymentFee), net: num(example.earn) })}
+        </AlertTitle>
+      </Alert>
+    </div>
+  )
+}

@@ -42,7 +42,18 @@
         "note": "mada · cards · Apple Pay · Tamara · not returned on refunds"
       }
     },
-    "example": "Example: a SAR {price} consultation booked through Nabdi has {commission} commission and a {fee} payment fee taken off, so you receive SAR {net}."
+    "example": "Example: a SAR {price} consultation booked through Nabdi has {commission} commission and a {fee} payment fee taken off, so you receive SAR {net}.",
+    "print": {
+      "print": "Print",
+      "parties": "Parties",
+      "nabdi": "Nabdi",
+      "facility": "Facility",
+      "manager": "Account manager",
+      "vat": "VAT no.",
+      "cr": "CR no.",
+      "licence": "MOH licence",
+      "footer": "For reference only; the signed contract is the binding copy."
+    }
   },
   "bank": {
     "account": {
@@ -109,7 +120,11 @@
       "resendIn": "{seconds, plural, one {You can ask for a new code in # second} other {You can ask for a new code in # seconds}}",
       "warning": "The {payday} settlement goes to the current account. The new one starts after Nabdi verifies it.",
       "cancel": "Cancel",
-      "submit": "Submit for review"
+      "submit": "Submit for review",
+      "ibanPlaceholder": "SA00 0000 0000 0000 0000 0000",
+      "letterHint": "PDF, JPG or PNG · up to 5 MB",
+      "demoCode": "Demo code: <c>{code}</c>",
+      "close": "Close"
     }
   },
   "toasts": {
