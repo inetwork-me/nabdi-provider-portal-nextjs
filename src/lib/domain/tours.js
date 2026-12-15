@@ -34,7 +34,7 @@ export const TOURS = [
     S(1, 'page-primary'), S(2, 'booking-patient', { route: '/bookings/new' }), S(3, 'booking-service'), S(4, 'booking-doctor'), S(5, 'booking-time'), S(6, 'booking-confirm'),
   ] },
   { id: 4, key: 'reschedule-cancel', module: 'bookings', start: '/bookings/list', steps: [
-    S(1, 'tab-list'), S(2, 'booking-row'), S(3, 'page-secondary', { route: '/bookings/:booking' }), S(4, 'booking-cancel'), S(5, 'cancel-reason', { optional: true }),
+    S(1, 'tab-list'), S(2, 'booking-row'), S(3, 'page-secondary', { route: '/bookings/:booking' }), S(4, 'booking-cancel'), S(5, 'cancel-confirm', { optional: true }),
   ] },
   { id: 5, key: 'check-in', module: 'bookings', start: '/bookings/check-ins', steps: [
     S(1, 'tab-checkIns'), S(2, 'board-expected'), S(3, 'board-checkin'), S(4, 'checkin-code', { optional: true }), S(5, 'board-waiting'),

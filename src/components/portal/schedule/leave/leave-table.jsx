@@ -60,7 +60,7 @@ function Bookings({ row, f }) {
   return <span className={cn('type-body-sm', b.warn ? 'font-medium text-warning-soft-foreground' : 'text-muted-foreground')}>{b.text}</span>
 }
 
-function RowActions({ row, f, onApprove, onDecline }) {
+function RowActions({ row, f, tour = false, onApprove, onDecline }) {
   const t = useTranslations('schedule.leave.table')
   const name = f.name(row.staff)
   if (row.status === 'pending')
@@ -69,7 +69,7 @@ function RowActions({ row, f, onApprove, onDecline }) {
         <GatedButton flow="leave-holidays" variant="outline" size="sm" aria-label={t('declineAria', { name })} onClick={() => onDecline(row)}>
           {t('decline')}
         </GatedButton>
-        <GatedButton flow="leave-holidays" size="sm" aria-label={t('approveAria', { name })} onClick={() => onApprove(row)}>
+        <GatedButton data-tour={tour ? 'leave-approve' : undefined} flow="leave-holidays" size="sm" aria-label={t('approveAria', { name })} onClick={() => onApprove(row)}>
           {t('approve')}
         </GatedButton>
       </ActionGroup>
@@ -88,8 +88,10 @@ export function LeaveTable({ rows, status, onStatus, onApprove, onDecline, filte
   const ts = useTranslations('schedule.leaveStatus')
   const f = useLeaveFormat()
   const options = STATUS_FILTERS.map((v) => ({ value: v, label: v === 'all' ? t('table.statusAll') : ts(v) }))
+  // Wave 7 tour «leave-holidays»: the first pending row's approve button (both layouts; the engine takes the visible one).
+  const firstPending = rows.find((r) => r.status === 'pending')?.id
   return (
-    <Card className="gap-0 overflow-hidden p-0 md:p-0">
+    <Card data-tour="leave-table" className="gap-0 overflow-hidden p-0 md:p-0">
       <div className="flex items-center justify-between gap-4 px-5 py-4">
         <h2 className="type-title text-foreground">{t('table.title')}</h2>
         <ResponsiveSelect value={status} onValueChange={onStatus} options={options} title={t('table.statusLabel')} aria-label={t('table.statusLabel')} className="w-[170px]" />
@@ -134,7 +136,7 @@ export function LeaveTable({ rows, status, onStatus, onApprove, onDecline, filte
                     </TableCell>
                     <TableCell className="pe-5">
                       <div className="flex justify-end">
-                        <RowActions row={row} f={f} onApprove={onApprove} onDecline={onDecline} />
+                        <RowActions row={row} f={f} tour={row.id === firstPending} onApprove={onApprove} onDecline={onDecline} />
                       </div>
                     </TableCell>
                   </TableRow>
@@ -155,7 +157,7 @@ export function LeaveTable({ rows, status, onStatus, onApprove, onDecline, filte
                 </div>
                 <div className="flex shrink-0 flex-col items-end gap-2">
                   <LeaveStatusBadge status={row.displayStatus} />
-                  <RowActions row={row} f={f} onApprove={onApprove} onDecline={onDecline} />
+                  <RowActions row={row} f={f} tour={row.id === firstPending} onApprove={onApprove} onDecline={onDecline} />
                 </div>
               </li>
             ))}

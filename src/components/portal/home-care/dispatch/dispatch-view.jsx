@@ -60,7 +60,7 @@ function CardHead({ title, children, className }) {
   )
 }
 
-function AwaitingVisit({ row, canDispatch }) {
+function AwaitingVisit({ row, canDispatch, tour = false }) {
   const t = useTranslations('homeCare')
   const ta = useTranslations('homeCare.dispatch.awaiting')
   const tc = useTranslations('common.errors')
@@ -102,7 +102,7 @@ function AwaitingVisit({ row, canDispatch }) {
         </div>
       )}
       {/* Primary «عيّنها» rightmost in Arabic; in English the primary goes last (portal rule over the drawn EN order). */}
-      <div className="flex flex-wrap items-center gap-2 ltr:+flex-row-reverse ltr:justify-end">
+      <div data-tour={tour ? 'dispatch-assign' : undefined} className="flex flex-wrap items-center gap-2 ltr:+flex-row-reverse ltr:justify-end">
         <Gate reason={assignReason} label={`${ta('assign')} · ${patient}`}>
           <Button size="sm" onClick={assign} loading={pending} aria-label={`${ta('assign')} · ${patient}`} disabled={Boolean(assignReason)}>
             {ta('assign')}
@@ -133,7 +133,7 @@ function Gate({ reason, label, children }) {
 function AwaitingCard({ rows, count, canDispatch, className }) {
   const t = useTranslations('homeCare.dispatch.awaiting')
   return (
-    <Card className={cn('gap-3 md:p-6', className)}>
+    <Card data-tour="dispatch-awaiting" className={cn('gap-3 md:p-6', className)}>
       <CardHead title={t('title')}>
         {count > 0 && (
           <Badge variant="warning" tone="soft">
@@ -143,8 +143,8 @@ function AwaitingCard({ rows, count, canDispatch, className }) {
       </CardHead>
       {rows.length ? (
         <ul className="flex flex-col gap-3">
-          {rows.map((r) => (
-            <AwaitingVisit key={r.id} row={r} canDispatch={canDispatch} />
+          {rows.map((r, i) => (
+            <AwaitingVisit key={r.id} row={r} canDispatch={canDispatch} tour={i === 0} />
           ))}
         </ul>
       ) : (
@@ -209,7 +209,7 @@ function MapCard({ map, className }) {
   const t = useTranslations('homeCare.dispatch.map')
   const pins = map.pins.map(({ key, kind, x, y, label }) => ({ key, kind, x, y, label }))
   return (
-    <Card className={cn('gap-4 md:p-6', className)}>
+    <Card data-tour="dispatch-map" className={cn('gap-4 md:p-6', className)}>
       <CardHead title={t('title')}>
         <Badge variant="success" tone="soft">
           {t('live')}
@@ -226,7 +226,7 @@ function PractitionersCard({ rows, className }) {
   const { role } = usePageContext()
   const canOpen = allowed(role, { flow: 'practitioners' })
   return (
-    <Card className={cn('gap-4 md:p-6', className)}>
+    <Card data-tour="dispatch-practitioners" className={cn('gap-4 md:p-6', className)}>
       <CardHead title={t('title')} />
       {rows.length ? (
         <ul className="flex flex-col gap-1">

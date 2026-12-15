@@ -116,11 +116,11 @@ export function WorkingDaysView({ data, today }) {
             <span>{t('head.capacity')}</span>
           </div>
           <ul>
-            {rows.map((r) => {
+            {rows.map((r, i) => {
               const day = dayName(r.weekday)
               const invalid = tried && !rowOk(r)
               return (
-                <li key={r.weekday} data-weekday={r.weekday} className={cn(grid, 'border-t border-border px-5 py-3', r.open ? 'min-h-[61px]' : 'min-h-12 bg-muted')}>
+                <li key={r.weekday} data-weekday={r.weekday} data-tour={i === 0 ? 'hours-day' : undefined} className={cn(grid, 'border-t border-border px-5 py-3', r.open ? 'min-h-[61px]' : 'min-h-12 bg-muted')}>
                   <span className={cn('type-label-sm', r.open ? 'text-foreground' : 'text-muted-foreground')}>{day}</span>
                   {/* Figma 2005:55: the Open switch sits at the END of its cell, next to the From select. */}
                   <span className="flex items-center justify-end">
@@ -209,7 +209,7 @@ export function WorkingDaysView({ data, today }) {
             </Alert>
           </Card>
 
-          <Card className="gap-3">
+          <Card data-tour="hours-special" className="gap-3">
             <div className="flex items-center justify-between gap-3">
               <h2 className="type-title text-foreground">{t('special.title')}</h2>
               <GatedButton flow="working-days" variant="outline" size="sm" onClick={() => setPeriod({})}>

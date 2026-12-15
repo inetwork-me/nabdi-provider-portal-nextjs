@@ -219,7 +219,7 @@ function AddServiceSheet({ open, mode = 'add', service, options, homeOnly, onClo
           <ResponsiveDialogTitle>{title}</ResponsiveDialogTitle>
           <ResponsiveDialogDescription>{td('description')}</ResponsiveDialogDescription>
         </ResponsiveDialogHeader>
-        <ResponsiveDialogBody className="gap-4">
+        <ResponsiveDialogBody data-tour="service-sheet" className="gap-4">
           <Field data-invalid={errors.name ? true : undefined}>
             <FieldLabel htmlFor={`${id}-name`}>{td('name')}</FieldLabel>
             <Input

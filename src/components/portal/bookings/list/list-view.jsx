@@ -99,7 +99,7 @@ export function ListView({ data, filters, serverNow }) {
       header: tl('cols.patient'),
       mobile: 'title',
       cell: (r) => (
-        <div className="flex min-w-0 items-center gap-3">
+        <div data-tour={r.id === rows[0]?.id ? 'booking-row' : undefined} className="flex min-w-0 items-center gap-3">
           <Avatar size="sm" initials={initialsOf(r.patient, locale)} />
           <TwoLine value={nameOf(r.patient, locale)} caption={`${pick(r.service, locale)} · ${t(`channel.via.${r.channel}`)}`} />
         </div>

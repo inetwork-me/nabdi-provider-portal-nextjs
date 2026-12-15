@@ -63,7 +63,7 @@ export function DeclineDialog({ request, onOpenChange, onDone }) {
           <ResponsiveDialogDescription>{t('description', { sex })}</ResponsiveDialogDescription>
         </ResponsiveDialogHeader>
         <ResponsiveDialogBody className="gap-5">
-          <FieldSet>
+          <FieldSet data-tour="decline-reasons">
             <FieldLegend variant="label">{t('reason')}</FieldLegend>
             <RadioGroup value={reason} onValueChange={setReason}>
               {DECLINE_REASONS.map((k) => (

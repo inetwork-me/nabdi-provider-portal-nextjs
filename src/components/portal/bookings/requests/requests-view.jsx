@@ -83,9 +83,10 @@ export function RequestsView({ requests, stats, serverNow }) {
       </div>
 
       <section aria-label={t('requests.listLabel')} className="grid gap-4 lg:grid-cols-2">
-        {visible.map((r) => (
+        {visible.map((r, i) => (
           <RequestCard
             key={r.id}
+            tour={i === 0}
             request={r}
             serverNow={serverNow}
             now={now}

@@ -44,7 +44,7 @@ export function CancelDialog({ booking, onOpenChange }) {
         </AlertDialogHeader>
         <AlertDialogFooter>
           <AlertDialogCancel disabled={pending}>{t('keep')}</AlertDialogCancel>
-          <AlertDialogAction onClick={confirm} disabled={pending}>
+          <AlertDialogAction data-tour="cancel-confirm" onClick={confirm} disabled={pending}>
             {t('confirm')}
           </AlertDialogAction>
         </AlertDialogFooter>

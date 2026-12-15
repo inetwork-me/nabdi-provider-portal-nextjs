@@ -51,9 +51,9 @@ function initial(rules, channels, locale) {
   }
 }
 
-function RuleCard({ title, description, children }) {
+function RuleCard({ title, description, tour, children }) {
   return (
-    <Card className="h-full gap-4">
+    <Card data-tour={tour} className="h-full gap-4">
       <div className="flex flex-col gap-1">
         <h2 className="type-title text-foreground">{title}</h2>
         <p className="type-body-sm text-muted-foreground">{description}</p>
@@ -150,7 +150,7 @@ export function RulesView({ data, branches }) {
       </div>
       <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
         {/* 1 · Slot length */}
-        <RuleCard title={t('slot.title')} description={t('slot.description')}>
+        <RuleCard tour="rule-card" title={t('slot.title')} description={t('slot.description')}>
           <div className="grid grid-cols-2 gap-3">
             {select('slotMin', minutes, t('slot.slotMin'))}
             {select('bufferMin', (n) => (n ? minutes(n) : t('options.noBuffer')), t('slot.bufferMin'))}
@@ -172,7 +172,7 @@ export function RulesView({ data, branches }) {
               )
             })}
             <div>
-              <GatedButton flow="slot-rules" variant="outline" size="sm" onClick={() => setSlotTarget({})}>
+              <GatedButton data-tour="rule-slot-add" flow="slot-rules" variant="outline" size="sm" onClick={() => setSlotTarget({})}>
                 <Icon name="add" size={16} />
                 {t('slot.addClinic')}
               </GatedButton>

@@ -135,7 +135,7 @@ export function PayView({ data, serverNow, receivers = [], userId }) {
               <h2 className="type-title text-foreground">{t('pay.voided.title')}</h2>
               <p className="type-body-sm text-muted-foreground">{t('pay.voided.body')}</p>
             </div>
-            <Button onClick={newCode} loading={pending}>
+            <Button data-tour="pay-newcode" onClick={newCode} loading={pending}>
               <Icon name="refresh-2" />
               {t('pay.voided.newCode')}
             </Button>
@@ -170,7 +170,7 @@ export function PayView({ data, serverNow, receivers = [], userId }) {
               <h2 className="type-title text-foreground">{t('pay.cash.title')}</h2>
               <p className="type-body-sm text-muted-foreground">{t('pay.cash.body')}</p>
             </div>
-            <Button variant="outline" size="sm" className="w-full" onClick={() => setCashOpen(true)} disabled={c.status === 'paid'}>
+            <Button data-tour="pay-cash" variant="outline" size="sm" className="w-full" onClick={() => setCashOpen(true)} disabled={c.status === 'paid'}>
               <Icon name="money" />
               {t('pay.cash.button')}
             </Button>
@@ -220,17 +220,21 @@ function CodeCard({ payment, serverNow, serverExpired, onNewCode, labels }) {
   const now = useDemoNow(serverNow)
   const expiresAt = paymentCodeExpiry(payment.code.issuedAt)
   const expired = serverExpired || now.getTime() >= expiresAt
+  // Wave 7 tour «pay-at-clinic»: the code card; its «رمز جديد» button lives inside the shared card, so the card
+  // also stands in for pay-newcode (engine fallback anchor).
   return (
-    <PaymentCodeCard
-      code={payment.id}
-      url={`https://pay.nabdi.sa/c/${payment.code.token}`}
-      amount={payment.amountHalalas}
-      expiresAt={expiresAt}
-      now={now.getTime()}
-      expired={expired}
-      onNewCode={onNewCode}
-      onPrint={() => window.print()}
-      labels={labels}
-    />
+    <div data-tour="pay-code" data-tour-fallback="pay-newcode" className="flex min-w-0 flex-col">
+      <PaymentCodeCard
+        code={payment.id}
+        url={`https://pay.nabdi.sa/c/${payment.code.token}`}
+        amount={payment.amountHalalas}
+        expiresAt={expiresAt}
+        now={now.getTime()}
+        expired={expired}
+        onNewCode={onNewCode}
+        onPrint={() => window.print()}
+        labels={labels}
+      />
+    </div>
   )
 }

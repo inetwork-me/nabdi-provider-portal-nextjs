@@ -138,7 +138,7 @@ export function NewBookingView({ data }) {
   const primary =
     !canConfirm ? (
       <Blocked key="primary" reason={tErr('forbidden')} label={primaryLabel}>
-        <Button disabled tabIndex={-1} aria-hidden="true">
+        <Button data-tour="booking-confirm" disabled tabIndex={-1} aria-hidden="true">
           {step === 4 && <Icon name="tick-circle" />}
           {primaryLabel}
           {step < 4 && <Icon name="arrow-right-2" />}
@@ -147,6 +147,7 @@ export function NewBookingView({ data }) {
     ) : (
       <Button
         key="primary"
+        data-tour="booking-confirm"
         disabled={!canNext}
         loading={step === 4 && pending}
         onClick={() => (step === 4 ? confirm() : goTo(step + 1))}
@@ -172,7 +173,8 @@ export function NewBookingView({ data }) {
           <AlertDescription>{t('noAccess.body')}</AlertDescription>
         </Alert>
       )}
-      <Card className="py-5 md:px-6 md:py-5">
+      {/* Wave 7 tour «new-booking»: the steps bar stands in for a step that isn't open yet (engine fallback anchor). */}
+      <Card data-tour-fallback="booking-service booking-doctor booking-time" className="py-5 md:px-6 md:py-5">
         <Stepper
           variant="horizontal"
           align="edges"

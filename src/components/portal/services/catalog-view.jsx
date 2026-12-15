@@ -77,7 +77,7 @@ export function ServiceStats({ stats }) {
 }
 
 /** Visible Switch with the role / status gate. */
-export function VisibleSwitch({ row, className }) {
+export function VisibleSwitch({ row, className, tour }) {
   const t = useTranslations('services.catalog')
   const tc = useTranslations('common.errors')
   const svc = useServices()
@@ -100,7 +100,7 @@ export function VisibleSwitch({ row, className }) {
   )
   return (
     // flex + items-center: the sm Switch (28×16, 2017:839) sits on the row's vertical centre, not the text baseline.
-    <span className={cn('relative z-10 flex items-center', className)}>
+    <span data-tour={tour} className={cn('relative z-10 flex items-center', className)}>
       {reason ? (
         <SimpleTooltip label={reason}>
           <span tabIndex={0} role="img" aria-label={`${t('visibleLabel', { name })}. ${reason}`} className="inline-flex min-h-11 items-center rounded-md outline-none focus-visible:ring-2 focus-visible:ring-ring lg:min-h-0">
@@ -115,7 +115,7 @@ export function VisibleSwitch({ row, className }) {
 }
 
 /** The row ⋯ menu (3.16): Open details · Edit price · Hide (or Show) · View log. */
-export function ServiceRowMenu({ row }) {
+export function ServiceRowMenu({ row, tour }) {
   const t = useTranslations('services')
   const router = useRouter()
   const svc = useServices()
@@ -127,7 +127,7 @@ export function ServiceRowMenu({ row }) {
     <ResponsiveMenu
       title={t('catalog.rowMenu', { name })}
       trigger={
-        <Button variant="outline" size="icon-sm" aria-label={t('catalog.rowMenu', { name })} className="relative z-10">
+        <Button data-tour={tour} variant="outline" size="icon-sm" aria-label={t('catalog.rowMenu', { name })} className="relative z-10">
           <Icon name="more" size={16} />
         </Button>
       }
@@ -197,7 +197,7 @@ export function CatalogView({ data, filters }) {
     { key: 'duration', header: tl('cols.duration'), width: 110, hideBelow: 'lg', mobile: 'meta', cell: (r) => <span className="whitespace-nowrap type-body-sm text-foreground">{f.minutes(r.durationMin)}</span> },
     { key: 'price', header: tl('cols.price'), width: 130, mobile: 'amount', cell: (r) => <span className="whitespace-nowrap type-label-sm text-foreground tabular-nums">{f.money(r.priceHalalas)}</span> },
     { key: 'status', header: tl('cols.status'), width: 170, mobile: 'status', cell: (r) => <ServiceStatusBadge status={r.status} /> },
-    { key: 'visible', header: tl('cols.visible'), width: 64, align: 'center', cell: (r) => <VisibleSwitch row={r} className="justify-center" /> },
+    { key: 'visible', header: tl('cols.visible'), width: 64, align: 'center', cell: (r) => <VisibleSwitch row={r} className="justify-center" tour={r.id === rows[0]?.id ? 'service-visible' : undefined} /> },
   ]
 
   return (
@@ -230,7 +230,7 @@ export function CatalogView({ data, filters }) {
         rows={rows}
         rowHref={(r) => `/services/${r.id}`}
         rowLabel={(r) => f.name(r.name)}
-        rowActions={(r) => <ServiceRowMenu row={r} />}
+        rowActions={(r) => <ServiceRowMenu row={r} tour={r.id === rows[0]?.id ? 'service-menu' : undefined} />}
         actionsHeader={tl('cols.actions')}
         caption={tl('caption')}
         empty={

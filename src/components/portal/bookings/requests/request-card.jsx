@@ -29,7 +29,8 @@ function Line({ icon, children }) {
 }
 
 /** request: joined row from requestsFor (patient, doctor, deadline). serverNow: ISO (chip ticks from it); now: demo Date. */
-export function RequestCard({ request, serverNow, now, pending, expired = false, focused = false, onAccept, onDecline, onExpire }) {
+// tour: the first card carries the reply-request tour anchors (Wave 7, data-tour only).
+export function RequestCard({ request, serverNow, now, pending, expired = false, focused = false, tour = false, onAccept, onDecline, onExpire }) {
   const t = useTranslations('bookings')
   // Window ran out on screen: the card stays (the server, sidebar badge and KPIs still count it until the next read)
   // with the chip «خلصت المهلة» and both replies disabled with the reason.
@@ -51,7 +52,7 @@ export function RequestCard({ request, serverNow, now, pending, expired = false,
         {t('requests.accept')}
       </GatedButton>,
     ].map((b) => (
-      <div key={b.key} className="flex min-w-0 flex-1 *:flex-1">
+      <div key={b.key} data-tour={tour ? (b.key === 'a' ? 'request-accept' : 'request-decline') : undefined} className="flex min-w-0 flex-1 *:flex-1">
         {b}
       </div>
     )),
@@ -75,7 +76,9 @@ export function RequestCard({ request, serverNow, now, pending, expired = false,
           <span className="truncate type-label text-foreground">{name}</span>
           <span className="truncate type-caption text-muted-foreground">{meta}</span>
         </div>
-        <CountdownChip deadline={request.deadline} now={serverNow} urgentBelowSec={300} onExpire={onExpire} />
+        <span data-tour={tour ? 'request-countdown' : undefined} className="flex shrink-0">
+          <CountdownChip deadline={request.deadline} now={serverNow} urgentBelowSec={300} onExpire={onExpire} />
+        </span>
       </div>
       <Separator />
       <div className="flex flex-col gap-2.5">

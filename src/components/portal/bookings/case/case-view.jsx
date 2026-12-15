@@ -197,7 +197,7 @@ function CaseBody({ c, services, receivers = [], role }) {
 
   const addButton = (variant = 'outline', size = 'sm', icon = true) => (
     <Blocked reason={canEdit ? undefined : forbidden} label={t('plan.add')}>
-      <Button variant={variant} size={size} onClick={() => setAddOpen(true)} disabled={!canEdit || pending} aria-hidden={canEdit ? undefined : true} tabIndex={canEdit ? undefined : -1}>
+      <Button data-tour="plan-add" variant={variant} size={size} onClick={() => setAddOpen(true)} disabled={!canEdit || pending} aria-hidden={canEdit ? undefined : true} tabIndex={canEdit ? undefined : -1}>
         {icon && <Icon name="add" />}
         {t('plan.add')}
       </Button>
@@ -216,7 +216,7 @@ function CaseBody({ c, services, receivers = [], role }) {
         </p>
       </div>
       {empty ? (
-        <div className="rounded-lg border border-dashed border-border" data-slot="plan-empty">
+        <div className="rounded-lg border border-dashed border-border" data-slot="plan-empty" data-tour="plan-table">
           <Empty
             className="max-w-[420px] py-12"
             icon="clipboard-text"

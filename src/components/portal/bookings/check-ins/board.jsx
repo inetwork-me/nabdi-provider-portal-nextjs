@@ -31,9 +31,9 @@ export function TimeChip({ tone, children }) {
   )
 }
 
-function Column({ id, title, sub, count, children, empty }) {
+function Column({ id, tour, title, sub, count, children, empty }) {
   return (
-    <section aria-labelledby={id} className="flex min-w-0 flex-col gap-3 rounded-xl border border-border bg-background p-4">
+    <section aria-labelledby={id} data-tour={tour} className="flex min-w-0 flex-col gap-3 rounded-xl border border-border bg-background p-4">
       <div className="flex flex-col gap-1">
         <div className="flex items-center gap-2">
           <h2 id={id} className="type-title text-foreground">
@@ -86,11 +86,16 @@ export function Board({ board, now, pendingId, onCheckIn, onNoShow, onSendIn, on
   const doc = (b) => pick(b.doctor?.name, locale)
   const order = (nodes) => primaryRightmost(nodes.filter(Boolean), locale)
   const full = 'w-full'
+  // Wave 7 tour anchors: the first card that shows each button (data-tour only).
+  const firstCheckIn = board.expected[0]?.id
+  const firstNoShow = board.expected.find((b) => noShowAllowed(b, now))?.id
+  const sessions = [...board.inSession].sort((a, b) => String(b.sessionStartedAt ?? '').localeCompare(String(a.sessionStartedAt ?? '')))
+  const firstCase = sessions.find((b) => b.caseId)?.id
 
   return (
     // Columns stretch to the tallest one (equal-height rule, 23:8535); stacked below lg.
     <div className="grid gap-4 lg:grid-cols-3">
-      <Column id="col-expected" title={t('columns.expected.title')} sub={t('columns.expected.sub')} count={board.expected.length} empty={t('emptyColumn')}>
+      <Column id="col-expected" tour="board-expected" title={t('columns.expected.title')} sub={t('columns.expected.sub')} count={board.expected.length} empty={t('emptyColumn')}>
         {board.expected.map((b) => {
           const late = lateMinutes(b, now)
           const soon = soonMinutes(b, now)
@@ -104,11 +109,11 @@ export function Board({ board, now, pendingId, onCheckIn, onNoShow, onSendIn, on
               chip={late > 0 ? <TimeChip tone="destructive">{t('late', { time: f.minutes(late) })}</TimeChip> : soon ? <TimeChip tone="info">{t('soon', { time: f.minutes(soon) })}</TimeChip> : null}
               actions={order([
                 canNoShow && (
-                  <GatedButton key="ns" flow="no-show" variant="outline" className={full} wrapperClassName="flex" onClick={() => onNoShow(b, late)}>
+                  <GatedButton key="ns" data-tour={b.id === firstNoShow ? 'board-noshow' : undefined} flow="no-show" variant="outline" className={full} wrapperClassName="flex" onClick={() => onNoShow(b, late)}>
                     {t('noShow')}
                   </GatedButton>
                 ),
-                <GatedButton key="ci" flow="check-in" className={full} wrapperClassName="flex" onClick={() => onCheckIn(b)}>
+                <GatedButton key="ci" data-tour={b.id === firstCheckIn ? 'board-checkin' : undefined} flow="check-in" className={full} wrapperClassName="flex" onClick={() => onCheckIn(b)}>
                   {t('checkIn', { sex })}
                 </GatedButton>,
               ])}
@@ -117,7 +122,7 @@ export function Board({ board, now, pendingId, onCheckIn, onNoShow, onSendIn, on
         })}
       </Column>
 
-      <Column id="col-waiting" title={t('columns.waiting.title')} sub={t('columns.waiting.sub')} count={board.waiting.length} empty={t('emptyColumn')}>
+      <Column id="col-waiting" tour="board-waiting" title={t('columns.waiting.title')} sub={t('columns.waiting.sub')} count={board.waiting.length} empty={t('emptyColumn')}>
         {board.waiting.map((b) => {
           const w = waitingMinutes(b, now)
           const sex = sexOf(b.patient)
@@ -138,9 +143,9 @@ export function Board({ board, now, pendingId, onCheckIn, onNoShow, onSendIn, on
         })}
       </Column>
 
-      <Column id="col-session" title={t('columns.inSession.title')} sub={t('columns.inSession.sub')} count={board.inSession.length} empty={t('emptyColumn')}>
+      <Column id="col-session" tour="board-insession" title={t('columns.inSession.title')} sub={t('columns.inSession.sub')} count={board.inSession.length} empty={t('emptyColumn')}>
         {/* Latest session first, as drawn (Mohammed 10:32 above Rahaf 10:05). */}
-        {[...board.inSession].sort((a, b) => String(b.sessionStartedAt ?? '').localeCompare(String(a.sessionStartedAt ?? ''))).map((b) => {
+        {sessions.map((b) => {
           const m = sessionMinutes(b, now)
           return (
             <PatientCard
@@ -153,7 +158,7 @@ export function Board({ board, now, pendingId, onCheckIn, onNoShow, onSendIn, on
                   {t('finish')}
                 </GatedButton>,
                 b.caseId && (
-                  <Button key="case" asChild className={cn(full)}>
+                  <Button key="case" asChild data-tour={b.id === firstCase ? 'board-case' : undefined} className={cn(full)}>
                     <Link href={`/bookings/cases/${b.caseId}`}>
                       <Icon name="document-text" size={16} />
                       {t('case')}

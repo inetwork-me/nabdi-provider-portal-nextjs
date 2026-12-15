@@ -68,7 +68,7 @@ export function PatientStep({ patients, value, onChange }) {
   const chosen = hits.find((p) => p.id === value)
   const shown = [...(chosen ? [chosen] : []), ...hits.filter((p) => p.id !== value)].slice(0, MAX_RESULTS)
   return (
-    <div className="flex flex-col gap-5">
+    <div data-tour="booking-patient" className="flex flex-col gap-5">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <StepTitle>{t('title')}</StepTitle>
         <Blocked reason={t('newPatientHint')} label={t('newPatient')}>
@@ -107,7 +107,7 @@ export function ServiceStep({ services, value, onChange }) {
   const needle = norm(q)
   const hits = services.filter((x) => !needle || [x.name, x.group].some((n) => norm(n?.ar).includes(needle) || norm(n?.en).includes(needle)))
   return (
-    <div className="flex flex-col gap-5">
+    <div data-tour="booking-service" className="flex flex-col gap-5">
       <StepTitle>{t('title')}</StepTitle>
       <SearchInput shortcut={false} value={q} onChange={(e) => setQ(e.target.value)} placeholder={t('search')} aria-label={t('search')} />
       {hits.length ? (
@@ -136,7 +136,7 @@ export function DoctorStep({ doctors, nextFree, loading, value, onChange }) {
   const t = useTranslations('bookings.newBooking.doctor')
   const tl = useTranslations('bookings.newBooking.time')
   return (
-    <div className="flex flex-col gap-5">
+    <div data-tour="booking-doctor" className="flex flex-col gap-5">
       <StepTitle>{t('title')}</StepTitle>
       {loading ? (
         <ListSkeleton rows={Math.max(1, doctors.length)} label={tl('loading')} />
@@ -174,7 +174,7 @@ export function TimeStep({ doctor, slots, loading, today, windowEnd, date, onDat
     [slots, today],
   )
   return (
-    <div className="flex flex-col gap-5">
+    <div data-tour="booking-time" className="flex flex-col gap-5">
       <StepTitle>{t('title')}</StepTitle>
       <Alert variant="info">
         <AlertDescription>{t('locked')}</AlertDescription>

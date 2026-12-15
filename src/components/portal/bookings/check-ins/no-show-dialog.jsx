@@ -44,7 +44,7 @@ export function NoShowDialog({ booking, lateMin = 0, onOpenChange }) {
         </AlertDialogHeader>
         <AlertDialogFooter>
           <AlertDialogCancel disabled={pending}>{t('keep', { sex })}</AlertDialogCancel>
-          <AlertDialogAction onClick={confirm} disabled={pending}>
+          <AlertDialogAction data-tour="noshow-confirm" onClick={confirm} disabled={pending}>
             {t('confirm', { sex })}
           </AlertDialogAction>
         </AlertDialogFooter>

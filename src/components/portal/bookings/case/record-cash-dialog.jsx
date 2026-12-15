@@ -65,7 +65,7 @@ export function RecordCashDialog({ open, onOpenChange, caseId, patientName, tota
           </ResponsiveDialogDescription>
         </ResponsiveDialogHeader>
         <ResponsiveDialogBody>
-          <Field data-invalid={error ? true : undefined}>
+          <Field data-tour="cash-amount" data-invalid={error ? true : undefined}>
             <FieldLabel htmlFor={`${id}-amount`}>{t('amount')}</FieldLabel>
             {/* As drawn (Record cash): a plain DS Input at the logical start, no «ر.س» add-on (the label names the unit). */}
             <Input

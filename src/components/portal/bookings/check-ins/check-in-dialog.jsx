@@ -72,6 +72,7 @@ export function CheckInDialog({ open, onOpenChange, booking, lookup }) {
         <ResponsiveDialogBody>
           <form
             id="check-in-form"
+            data-tour="checkin-code"
             onSubmit={(e) => {
               e.preventDefault()
               submit()

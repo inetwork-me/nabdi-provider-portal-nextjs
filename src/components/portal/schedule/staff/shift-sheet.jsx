@@ -135,7 +135,7 @@ export function ShiftSheet({ draft, onOpenChange, staffOptions = [], branch, bra
           <ResponsiveDialogTitle>{edit ? t('editTitle') : t('title')}</ResponsiveDialogTitle>
           <ResponsiveDialogDescription>{t('description', { branch: branchShort(branch, locale) })}</ResponsiveDialogDescription>
         </ResponsiveDialogHeader>
-        <ResponsiveDialogBody>
+        <ResponsiveDialogBody data-tour="shift-form">
           <Field>
             <FieldLabel htmlFor={`${id}-staff`}>{t('staff')}</FieldLabel>
             <ResponsiveSelect

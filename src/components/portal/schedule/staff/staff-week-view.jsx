@@ -146,17 +146,20 @@ export function StaffWeekView({ data, staffOptions, branches }) {
         <ShiftLegend />
       </div>
 
-      {first &&
-        (canResolve ? (
-          <button type="button" onClick={() => setConflict(first)} className="block w-full rounded-xl text-start outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50">
-            {alert}
-          </button>
-        ) : (
-          alert
-        ))}
+      {first && (
+        <div data-tour="staff-conflict">
+          {canResolve ? (
+            <button type="button" onClick={() => setConflict(first)} className="block w-full rounded-xl text-start outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50">
+              {alert}
+            </button>
+          ) : (
+            alert
+          )}
+        </div>
+      )}
 
       {data.empty ? (
-        <Card className="items-center px-6 py-16 md:py-16">
+        <Card data-tour="staff-grid" className="items-center px-6 py-16 md:py-16">
           <Empty
             icon="calendar-2"
             title={tb('empty.title')}
@@ -169,16 +172,18 @@ export function StaffWeekView({ data, staffOptions, branches }) {
           />
         </Card>
       ) : (
-        <StaffWeekGrid
-          weekStart={data.weekStart}
-          today={data.today}
-          days={data.days}
-          staff={staff}
-          label={t('gridLabel')}
-          footer={footer}
-          staffHref={(s) => `/schedule/staff/${s.id}`}
-          onShiftClick={onShiftClick}
-        />
+        <div data-tour="staff-grid" className="min-w-0">
+          <StaffWeekGrid
+            weekStart={data.weekStart}
+            today={data.today}
+            days={data.days}
+            staff={staff}
+            label={t('gridLabel')}
+            footer={footer}
+            staffHref={(s) => `/schedule/staff/${s.id}`}
+            onShiftClick={onShiftClick}
+          />
+        </div>
       )}
 
       <ShiftSheet

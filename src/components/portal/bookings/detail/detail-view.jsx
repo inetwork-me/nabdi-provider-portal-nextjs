@@ -197,7 +197,7 @@ export function BookingDetailView({ booking: b, users, serverNow }) {
             )}
             <div className="flex flex-wrap items-center justify-start gap-2">
               {open && (
-                <GatedButton flow="reschedule-cancel" variant="outline" size="sm" onClick={() => setDialog('cancel')}>
+                <GatedButton data-tour="booking-cancel" flow="reschedule-cancel" variant="outline" size="sm" onClick={() => setDialog('cancel')}>
                   <Icon name="close-circle" size={16} />
                   {td('details.cancel')}
                 </GatedButton>

@@ -120,7 +120,7 @@ export function ResolveConflictDialog({ conflict, onOpenChange, branch }) {
             <span id={`${id}-q`} className="type-label-sm text-foreground">
               {t('question')}
             </span>
-            <RadioGroup aria-labelledby={`${id}-q`} value={choice} onValueChange={setOption} className="gap-1">
+            <RadioGroup data-tour="conflict-options" aria-labelledby={`${id}-q`} value={choice} onValueChange={setOption} className="gap-1">
               {trim && <ChoiceRow control="radio" value="trim" label={trimLabel} description={trimDesc} disabled={!canTrim} />}
               <ChoiceRow control="radio" value="cancel-other" label={t('cancelOther', { branch: there })} description={t('cancelOtherDesc', { branch: there })} />
             </RadioGroup>
@@ -132,7 +132,7 @@ export function ResolveConflictDialog({ conflict, onOpenChange, branch }) {
               {t('back')}
             </Button>
           </ResponsiveDialogClose>
-          <Button onClick={resolve} disabled={pending || (choice === 'trim' && !canTrim)} loading={pending}>
+          <Button data-tour="conflict-confirm" onClick={resolve} disabled={pending || (choice === 'trim' && !canTrim)} loading={pending}>
             {t('resolve')}
           </Button>
         </ResponsiveDialogFooter>

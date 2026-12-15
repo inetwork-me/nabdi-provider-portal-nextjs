@@ -34,7 +34,7 @@ export function PlanTable({ lines, editable, onChangeLine, onRemove, total, coun
   const locale = useLocale()
   const id = React.useId()
   return (
-    <div className="overflow-hidden rounded-lg border border-border">
+    <div data-tour="plan-table" className="overflow-hidden rounded-lg border border-border">
       <Table className="table-fixed">
         <colgroup>
           <col />

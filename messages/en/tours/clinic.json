@@ -10,74 +10,418 @@
       "title": "Tour finished",
       "body": "You can replay it from Help any time."
     },
-    "scope": {}
+    "scope": {
+      "open-case-only": "open case only",
+      "request-only": "request only",
+      "own": "own",
+      "home-services": "home services"
+    },
+    "everyone": "Everyone",
+    "rolesLabel": "Who this tour is for"
   },
   "firstDay": {
     "title": "Your first day in the portal",
-    "steps": {}
+    "steps": {
+      "1": {
+        "title": "Menu",
+        "body": "Move between the portal's sections from here: bookings, schedule, services and more."
+      },
+      "2": {
+        "title": "Branch",
+        "body": "Tap here to switch branches; every number follows the branch you pick."
+      },
+      "3": {
+        "title": "Bookings status",
+        "body": "See whether the branch is taking Nabdi bookings, and pause or resume them here."
+      },
+      "4": {
+        "title": "Notifications",
+        "body": "Tap here to see new requests and alerts that need you."
+      },
+      "5": {
+        "title": "Your account",
+        "body": "Your profile, settings and sign-out are here."
+      },
+      "6": {
+        "title": "Help",
+        "body": "Need something? Articles, tours and support are all here."
+      }
+    }
   },
   "pause-bookings": {
     "title": "Pause bookings",
-    "steps": {}
+    "steps": {
+      "1": {
+        "title": "Bookings status",
+        "body": "Tap here to pause Nabdi bookings for a while."
+      },
+      "2": {
+        "title": "How long",
+        "body": "Pick how long: one hour, until the end of the day, or until you turn it back on."
+      },
+      "3": {
+        "title": "Confirm",
+        "body": "Tap here to pause. Bookings already made stay as they are."
+      },
+      "4": {
+        "title": "Bookings paused",
+        "body": "While bookings are paused this bar stays on top; resume from it in one tap."
+      }
+    }
   },
   "reply-request": {
     "title": "Accept or decline a Nabdi request",
-    "steps": {}
+    "steps": {
+      "1": {
+        "title": "New requests",
+        "body": "Nabdi booking requests land here; reply to each one within 15 minutes."
+      },
+      "2": {
+        "title": "Time left",
+        "body": "This timer shows how long you have to reply. Once it runs out you can't reply."
+      },
+      "3": {
+        "title": "Accept",
+        "body": "Tap here to accept before time runs out; the appointment is confirmed straight away."
+      },
+      "4": {
+        "title": "Decline",
+        "body": "If the slot doesn't work for you, tap here and pick a reason."
+      },
+      "5": {
+        "title": "Reason",
+        "body": "Pick a reason so the patient knows; you can add a note too."
+      }
+    }
   },
   "new-booking": {
     "title": "Book a new appointment",
-    "steps": {}
+    "steps": {
+      "1": {
+        "title": "New booking",
+        "body": "Tap here to book an appointment yourself, by phone or at the desk."
+      },
+      "2": {
+        "title": "Pick the patient",
+        "body": "Search by name or file number and pick the patient."
+      },
+      "3": {
+        "title": "Pick the service",
+        "body": "Next you choose the service; its price shows in the summary."
+      },
+      "4": {
+        "title": "Pick the doctor",
+        "body": "You see the doctors who offer it and each one's next free time."
+      },
+      "5": {
+        "title": "Pick the time",
+        "body": "Choose a day and time from the free slots only."
+      },
+      "6": {
+        "title": "Confirm",
+        "body": "Press here after each step; on the last one it confirms the booking."
+      }
+    }
   },
   "reschedule-cancel": {
     "title": "Reschedule or cancel",
-    "steps": {}
+    "steps": {
+      "1": {
+        "title": "Bookings list",
+        "body": "Every booking is here; filter by date, status and clinic."
+      },
+      "2": {
+        "title": "Open a booking",
+        "body": "Tap a booking to see its details."
+      },
+      "3": {
+        "title": "Reschedule",
+        "body": "Tap here to move the appointment to another free time."
+      },
+      "4": {
+        "title": "Cancel",
+        "body": "If the patient no longer wants it, tap here to cancel."
+      },
+      "5": {
+        "title": "Confirm cancelling",
+        "body": "Check the appointment, then tap here to confirm."
+      }
+    }
   },
   "check-in": {
     "title": "Check a patient in",
-    "steps": {}
+    "steps": {
+      "1": {
+        "title": "Today's check-ins",
+        "body": "Follow today's patients from arrival until they're done."
+      },
+      "2": {
+        "title": "Expected",
+        "body": "Patients booked today who haven't arrived yet."
+      },
+      "3": {
+        "title": "Check in",
+        "body": "When the patient arrives, tap here to check them in."
+      },
+      "4": {
+        "title": "Check-in code",
+        "body": "Ask for the patient's code or scan it, then enter it here."
+      },
+      "5": {
+        "title": "Waiting",
+        "body": "Checked-in patients move here; send them in from this column."
+      }
+    }
   },
   "no-show": {
     "title": "Mark a no-show",
-    "steps": {}
+    "steps": {
+      "1": {
+        "title": "Expected",
+        "body": "Patients due today who haven't arrived."
+      },
+      "2": {
+        "title": "No-show",
+        "body": "Once a patient is 15 minutes late this button shows; tap it to mark a no-show."
+      },
+      "3": {
+        "title": "Confirm",
+        "body": "Tap here to confirm; the booking closes as a no-show."
+      }
+    }
   },
   "case-plan": {
     "title": "Open a case and build a plan",
-    "steps": {}
+    "steps": {
+      "1": {
+        "title": "In session",
+        "body": "Patients with the doctor right now."
+      },
+      "2": {
+        "title": "Open the case",
+        "body": "Tap here to open the patient's case and write the plan."
+      },
+      "3": {
+        "title": "Add a service",
+        "body": "Tap here to add services and sessions to the plan."
+      },
+      "4": {
+        "title": "Treatment plan",
+        "body": "Review the services, sessions and price before you send it."
+      },
+      "5": {
+        "title": "Save draft",
+        "body": "Not done yet? Tap here and finish later."
+      },
+      "6": {
+        "title": "Send the plan",
+        "body": "Tap here to send the plan to the patient to approve and pay."
+      }
+    }
   },
   "pay-at-clinic": {
     "title": "Pay at the clinic",
-    "steps": {}
+    "steps": {
+      "1": {
+        "title": "Payment code",
+        "body": "The patient scans this code or enters it on their phone to pay."
+      },
+      "2": {
+        "title": "New code",
+        "body": "A code expires after 10 minutes; get a new one here."
+      },
+      "3": {
+        "title": "Cash",
+        "body": "If the patient pays cash, tap here to record it."
+      },
+      "4": {
+        "title": "Amount",
+        "body": "Enter the amount you received; it must match the plan total."
+      }
+    }
   },
   "working-days": {
     "title": "Working days and hours",
-    "steps": {}
+    "steps": {
+      "1": {
+        "title": "Working days",
+        "body": "Set the branch's days and hours here."
+      },
+      "2": {
+        "title": "Day hours",
+        "body": "For each day: open or closed, from and to, and the break."
+      },
+      "3": {
+        "title": "Special hours",
+        "body": "For Ramadan, Eid and the like, add special hours for a set period."
+      },
+      "4": {
+        "title": "Save",
+        "body": "Tap here to save; the changes apply to upcoming slots."
+      }
+    }
   },
   "staff-schedules": {
     "title": "Staff schedules and shifts",
-    "steps": {}
+    "steps": {
+      "1": {
+        "title": "Staff schedules",
+        "body": "See everyone's shifts for the week."
+      },
+      "2": {
+        "title": "The week",
+        "body": "One row per person, one column per day; tap a shift to edit it."
+      },
+      "3": {
+        "title": "Add a shift",
+        "body": "Tap here to add a shift for someone."
+      },
+      "4": {
+        "title": "Shift details",
+        "body": "Pick the person, day and hours; you can repeat it every week."
+      },
+      "5": {
+        "title": "Copy last week",
+        "body": "Tap here to copy last week instead of starting over."
+      }
+    }
   },
   "slot-rules": {
     "title": "Booking rules",
-    "steps": {}
+    "steps": {
+      "1": {
+        "title": "Booking rules",
+        "body": "Set the slot length and when patients can book and cancel."
+      },
+      "2": {
+        "title": "Slot length",
+        "body": "Choose the slot length and the gap between slots."
+      },
+      "3": {
+        "title": "Per clinic",
+        "body": "If a clinic needs a different length, tap here to give it its own."
+      },
+      "4": {
+        "title": "Save rules",
+        "body": "Tap here to save the rules."
+      }
+    }
   },
   "leave-holidays": {
     "title": "Leave and holidays",
-    "steps": {}
+    "steps": {
+      "1": {
+        "title": "Leave",
+        "body": "Leave requests and public holidays live here."
+      },
+      "2": {
+        "title": "Add leave",
+        "body": "Tap here to add or request leave."
+      },
+      "3": {
+        "title": "Leave requests",
+        "body": "Every request, its status and how many bookings it affects."
+      },
+      "4": {
+        "title": "Approve",
+        "body": "Tap here to approve and choose what happens to affected bookings."
+      },
+      "5": {
+        "title": "Add a holiday",
+        "body": "Tap here to add a public holiday for your branches."
+      },
+      "6": {
+        "title": "Holidays",
+        "body": "This year's holidays; booking closes on them for the branches."
+      }
+    }
   },
   "schedule-conflict": {
     "title": "Resolve a schedule conflict",
-    "steps": {}
+    "steps": {
+      "1": {
+        "title": "A conflict",
+        "body": "This means someone has two shifts at the same time in two branches. Tap it to fix it."
+      },
+      "2": {
+        "title": "How to fix it",
+        "body": "Choose: shorten the shift or cancel the one at the other branch."
+      },
+      "3": {
+        "title": "Resolve",
+        "body": "Tap here to apply it."
+      }
+    }
   },
   "edit-service": {
     "title": "Add or edit a service",
-    "steps": {}
+    "steps": {
+      "1": {
+        "title": "Our services",
+        "body": "All your services and their prices."
+      },
+      "2": {
+        "title": "Add a service",
+        "body": "Tap here to add a new service."
+      },
+      "3": {
+        "title": "Service details",
+        "body": "Fill in the name, price, duration and visit type."
+      },
+      "4": {
+        "title": "Edit the price",
+        "body": "Edit the price or open the service from this menu."
+      },
+      "5": {
+        "title": "Pending review",
+        "body": "Nabdi reviews new services and price changes within 2 working days."
+      }
+    }
   },
   "hide-service": {
     "title": "Hide or show a service",
-    "steps": {}
+    "steps": {
+      "1": {
+        "title": "Shown on Nabdi",
+        "body": "Tap here to hide the service from patients or show it again."
+      },
+      "2": {
+        "title": "Service menu",
+        "body": "You can hide it from here too, and see its log."
+      },
+      "3": {
+        "title": "Log",
+        "body": "Every change to your services: who made it and when."
+      }
+    }
   },
   "dispatch": {
     "title": "Dispatch today's visits",
-    "steps": {}
+    "steps": {
+      "1": {
+        "title": "Dispatch",
+        "body": "Assign today's home visits to practitioners here."
+      },
+      "2": {
+        "title": "Awaiting",
+        "body": "Visits without a practitioner yet, soonest first."
+      },
+      "3": {
+        "title": "Assign",
+        "body": "Tap Assign for the suggested practitioner, or Choose practitioner to pick someone else."
+      },
+      "4": {
+        "title": "Auto-assign",
+        "body": "Tap here to assign every visit by distance and free time."
+      },
+      "5": {
+        "title": "Map",
+        "body": "See where the visits and practitioners are on the map."
+      },
+      "6": {
+        "title": "Practitioners",
+        "body": "Each practitioner's load today: who's free and who's busy."
+      }
+    }
   }
 }
