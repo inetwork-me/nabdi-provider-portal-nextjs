@@ -107,7 +107,7 @@ describe('guards and Q28 rights', () => {
 })
 
 describe('Q3: switching Home care off stops only NEW items', () => {
-  it('Aziziyah off → sidebar hides it; NB-HV-4821 still finishes and settles; assign → 403; on again', async () => {
+  it('Aziziyah off → «closing down»; NB-HV-4821 still finishes and settles; assign still works (v1.1); on again', async () => {
     const az = await row('branches', 'aziziyah')
     const body = { id: 'aziziyah', name: az.name, cityKey: az.cityKey, district: az.district, phone: az.phone, licence: az.licence, modules: { homeCare: false, services: true } }
     const r = await call('settings/branch-save', body)
@@ -122,8 +122,9 @@ describe('Q3: switching Home care off stops only NEW items', () => {
     expect((await call('home-care/field-event', { id: 'NB-HV-4821', event: 'confirm', code })).json.ok).toBe(true)
     const done = await call('home-care/field-event', { id: 'NB-HV-4821', event: 'done' })
     expect(done.json.visit).toMatchObject({ status: 'done', money: { status: 'due', weekStart: '2026-12-13', via: 'settlement' } })
-    // create paths stop
-    expect((await call('home-care/assign', { id: 'NB-HV-4825', practitionerId: 'pr-nawaf' })).status).toBe(403)
+    // v1.1 decision 5: assigning an open visit carries on; create paths stop
+    expect((await call('home-care/assign', { id: 'NB-HV-4825', practitionerId: 'pr-nawaf' })).status).toBe(200)
+    expect((await sessionAs('admin')).closingBranches['home-care']).toEqual([expect.objectContaining({ id: 'aziziyah' })])
     // the branch sheet shows how many open items carry on
     const page = await SET.branchesPage(await sessionAs('admin'))
     expect(page.rows.find((b) => b.id === 'aziziyah')).toMatchObject({ modulesLabel: 'noHomeCare', modules: { homeCare: false, bookings: true } })

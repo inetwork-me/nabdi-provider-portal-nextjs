@@ -4,7 +4,7 @@ import { readCollection } from './store'
 import { ROLES, access, can, hiddenModulesFor, overridesFrom, setAccessOverrides } from '@/lib/domain/roles'
 import { shellCounts } from '@/lib/domain/counts'
 import { combinedStatus, effectiveStatus } from '@/lib/domain/pause'
-import { closingModulesOf, isActiveUser } from '@/lib/domain/settings'
+import { closingModulesOf, isActiveUser, openHomeCareItems } from '@/lib/domain/settings'
 import { nowFor } from './clock'
 import { expireStaleRequests } from './bookings'
 import { isDemo } from '@/lib/demo'
@@ -23,9 +23,12 @@ import { isDemo } from '@/lib/demo'
  * Wave 6 review M3: `closingModules` = switched-off modules that stay in «closing down» mode for the scope (open items
  * left, no branch in scope with the module on): visible in nav / pages, finishing actions work, creates are refused.
  * Each branch carries its own `closingModules`; `closingBranchIds` = { [module]: ids in scope still closing }.
+ * v1.1 #10: `closingBranches` = { [module]: [{ id, name, openVisits }] } — the closing branches in scope with their open
+ * home-care items (open visits + active / paused plans, the same count as the Branch sheet alert) for the Home care
+ * «مقفلة بفرع …» alert. Present even when only some in-scope branches close («كل الفروع»), unlike closingModules.
  *
  * Returns { org, branches, branch, allBranches, scope, user, role, blocked, settings, hiddenModules, closingModules,
- *   closingBranchIds, counts, unread, bookingsStatus, prefs }.
+ *   closingBranchIds, closingBranches, counts, unread, bookingsStatus, prefs }.
  */
 export const AS_COOKIE = 'pp_as'
 export const ALL_BRANCHES = 'all'
@@ -70,6 +73,9 @@ export async function getSession() {
   for (const b of inScope) for (const m of b.closingModules) (closingBranchIds[m] ??= []).push(b.id)
   // Closing for the scope: not hidden, and no branch in scope has the module fully on.
   const closingModules = Object.keys(closingBranchIds).filter((m) => !hiddenModules.includes(m) && inScope.every((b) => (b.modulesOff ?? []).includes(m)))
+  const closingBranches = Object.fromEntries(
+    Object.entries(closingBranchIds).map(([m, ids]) => [m, ids.map((id) => ({ id, name: inScope.find((b) => b.id === id)?.name ?? null, openVisits: openHomeCareItems(id, visits, plans) }))]),
+  )
   // Requests past their 15-min window drop out of the Bookings badge (lazy expiry; never writes with the fixed clock).
   await expireStaleRequests(now)
   // Home care badge (awaiting today): dispatching roles only (N10), branches with Home care on (S5).
@@ -93,6 +99,7 @@ export async function getSession() {
     hiddenModules,
     closingModules,
     closingBranchIds,
+    closingBranches,
     counts,
     unread: (counts.notifications ?? 0) > 0,
     bookingsStatus: allBranches ? combinedStatus(mine, now) : (branch?.bookingsStatus ?? { status: 'accepting' }),

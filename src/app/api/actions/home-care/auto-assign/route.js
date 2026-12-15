@@ -1,7 +1,7 @@
 import { actionRoute } from '@/lib/server/actions'
 import { check } from '@/lib/server/booking-actions'
 import { ActionError } from '@/lib/server/http'
-import { assignVisit, homeCareBranchIds, readCtx } from '@/lib/server/homecare-actions'
+import { assignVisit, homeCareReadIds, readCtx } from '@/lib/server/homecare-actions'
 import { autoAssignPlan, eligibility } from '@/lib/domain/homecare'
 
 /**
@@ -16,7 +16,8 @@ import { autoAssignPlan, eligibility } from '@/lib/domain/homecare'
  *     unplaced[{ id, reason }], lateNotes[{ practitionerId, lateMin, visitId }] (D5: ≥ 10 min late → note only), count }
  */
 export const POST = actionRoute('dispatch', async ({ body, s, now, branchIds, user }) => {
-  const ids = homeCareBranchIds(s, branchIds)
+  // v1.1 decision 5: branches with Home care on, and those «closing down» (their open visits still get assigned).
+  const ids = homeCareReadIds(s, branchIds)
   const ctx = await readCtx()
   const today = now.slice(0, 10)
   let awaiting = ctx.visits.filter((v) => ids.includes(v.branchId) && v.status === 'awaiting-assignment' && v.date === today)

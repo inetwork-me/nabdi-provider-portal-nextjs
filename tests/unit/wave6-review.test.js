@@ -214,25 +214,33 @@ describe('M3: Home care off with open visits = «closing down»', () => {
     const az = await row('branches', 'aziziyah')
     return call('settings/branch-save', { id: 'aziziyah', name: az.name, cityKey: az.cityKey, district: az.district, phone: az.phone, licence: az.licence, modules: { homeCare: false, services: true } })
   }
-  it('pages load for coordinator / field / admin; creates refused and marked; finishing actions work; hides once nothing is open', async () => {
+  it('pages load for coordinator / field / admin; creates refused and marked; finishing + assigning work; hides once nothing is open', async () => {
     await offAziziyah()
     for (const role of ['coordinator', 'field', 'admin']) {
       const s = await sessionAs(role)
       expect(s.hiddenModules, role).not.toContain('home-care')
       expect(s.closingModules, role).toEqual(['home-care'])
     }
+    // v1.1 #10: the closing branch with its open items (same count as the Branch sheet) for the Home care alert
+    const sheet = (await SET.branchesPage(await sessionAs('admin'))).rows.find((b) => b.id === 'aziziyah')
+    const closing = (await sessionAs('admin')).closingBranches['home-care']
+    expect(closing).toEqual([{ id: 'aziziyah', name: expect.objectContaining({ ar: expect.any(String) }), openVisits: sheet.openVisits }])
+    expect(closing[0].openVisits).toBeGreaterThan(0)
     const coord = await sessionAs('coordinator')
     expect((await HC.visitDetail(coord, 'NB-HV-4821')).visit.id).toBe('NB-HV-4821')
     expect((await HC.visitsPage(coord, { range: 'all' })).total).toBeGreaterThan(0)
     const today = await HC.homeCareToday(coord)
     expect(today.awaiting.every((v) => v.closing)).toBe(true)
-    expect(today.canAutoAssign).toBe(false)
+    expect(today.canAutoAssign).toBe(true) // v1.1 decision 5: a closing branch keeps assigning
     const admin = await sessionAs('admin')
     const plan = (await HC.plansFor(admin, {})).rows.find((p) => p.status === 'active')
     expect((await HC.planDetail(admin, plan.id)).reasons.addSession).toBe('closing')
-    expect((await HC.practitionerSheet(admin, 'pr-nawaf')).reasons.assign).toMatch(/closing|unavailable/)
+    expect((await HC.practitionerSheet(admin, 'pr-nawaf')).reasons.assign).not.toBe('closing')
+    // v1.1 decision 5: assigning an open visit still works (Figma 2046:11104 «عيّنها» enabled)
+    const assigned = await call('home-care/assign', { id: 'NB-HV-4825', practitionerId: 'pr-nawaf' }, { role: 'coordinator' })
+    expect(assigned.status).toBe(200)
+    expect(assigned.json.visit.status).toBe('assigned')
     // creates: refused server-side
-    expect((await call('home-care/assign', { id: 'NB-HV-4825', practitionerId: 'pr-nawaf' }, { role: 'coordinator' })).status).toBe(403)
     expect((await call('home-care/add-session', { id: plan.id, date: '2026-12-30', time: '10:00' })).status).toBe(403)
     // finishing: cancel works
     expect((await call('home-care/cancel-visit', { id: 'NB-HV-4825' }, { role: 'coordinator' })).json.visit.status).toBe('cancelled')
@@ -245,6 +253,7 @@ describe('M3: Home care off with open visits = «closing down»', () => {
     const after = await sessionAs('admin')
     expect(after.hiddenModules).toContain('home-care')
     expect(after.closingModules).toEqual([])
+    expect(after.closingBranches).toEqual({})
     expect(ids(await NOTE.notificationsPage(after))).not.toContain('NT-0002')
   })
   it('closingModulesOf (pure)', () => {

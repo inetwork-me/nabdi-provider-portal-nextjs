@@ -5,7 +5,8 @@
 // Dashboard. Outside a provider (e.g. a loading fallback before the session arrives) role is undefined = no gating yet.
 import * as React from 'react'
 
-const PageCtx = React.createContext({ role: undefined, hiddenModules: [], closingModules: [], counts: {} })
+const PageCtx = React.createContext({ role: undefined, hiddenModules: [], closingModules: [], closingBranches: {}, counts: {} })
+const NONE = []
 
 export function PageContextProvider({ value, children }) {
   return <PageCtx.Provider value={value}>{children}</PageCtx.Provider>
@@ -22,4 +23,14 @@ export function usePageContext() {
 export function useModuleClosing(module) {
   const { closingModules = [] } = React.useContext(PageCtx)
   return closingModules.includes(module)
+}
+
+/**
+ * v1.1 #10: the branches in the session scope where `module` is closing down → [{ id, name: { ar, en }, openVisits }]
+ * (openVisits = open home-care items, as the Branch sheet counts them). [] when none. Feeds the Home care alert
+ * «الرعاية المنزلية مقفلة بفرع {branch}» + the plural body.
+ */
+export function useClosingBranches(module) {
+  const { closingBranches } = React.useContext(PageCtx)
+  return closingBranches?.[module] ?? NONE
 }

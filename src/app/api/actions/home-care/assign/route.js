@@ -1,6 +1,6 @@
 import { actionRoute } from '@/lib/server/actions'
 import { check } from '@/lib/server/booking-actions'
-import { assertEligible, assertHomeCareOn, assignVisit, clientVisit, findVisit, readCtx } from '@/lib/server/homecare-actions'
+import { assertEligible, assignVisit, clientVisit, findVisit, homeCareReadIds, readCtx } from '@/lib/server/homecare-actions'
 import { candidatesFor, suggestFor } from '@/lib/domain/homecare'
 
 /**
@@ -15,7 +15,9 @@ import { candidatesFor, suggestFor } from '@/lib/domain/homecare'
  */
 export const POST = actionRoute('dispatch', async ({ body, s, now, branchIds, user, access }) => {
   const v = await findVisit(body.id, { s, branchIds, access })
-  assertHomeCareOn(s, v.branchId) // Q3: no new assignments in a branch with Home care off
+  // Q3 + v1.1 decision 5: a branch with Home care off refuses assigning, except while it is «closing down» (open visits
+  // left still need a practitioner to finish).
+  check(homeCareReadIds(s, [v.branchId]).length === 1, 'forbidden', 403)
   check(v.status === 'awaiting-assignment', 'wrongStatus')
   const ctx = await readCtx()
   const c = { practitioners: ctx.practitioners.filter((p) => p.branchId === v.branchId), visits: ctx.visits, districts: ctx.districts, now }

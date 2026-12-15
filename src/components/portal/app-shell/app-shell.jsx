@@ -144,6 +144,7 @@ export function AppShell({ shell, children }) {
   const nav = {
     counts: countsHidden ? {} : shell.counts,
     hiddenModules: shell.hiddenModules,
+    closingModules: shell.closingModules ?? [], // v1.1 #10: sidebar badge «مقفلة» / rail dot (PortalSidebar / PortalRail)
     provider,
     branch,
     branches: shell.branches,

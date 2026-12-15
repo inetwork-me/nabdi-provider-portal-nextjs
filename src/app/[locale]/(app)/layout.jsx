@@ -52,6 +52,8 @@ function toShellProps(s) {
       : null,
     canPause: can(s.role, 'pause-bookings'),
     hiddenModules: s.hiddenModules,
+    // v1.1 #10: modules in «closing down» mode for the scope (sidebar badge «مقفلة» / rail dot).
+    closingModules: s.closingModules ?? [],
     counts: s.counts,
     unread: s.unread,
     bookingsStatus: s.bookingsStatus,
