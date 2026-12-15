@@ -18,6 +18,7 @@ export function PausedBanner({ onResume, resumeDisabledReason, className }) {
   return (
     <div
       data-slot="paused-banner"
+      data-tour="paused-banner"
       className={cn('flex items-center gap-4 rounded-xl bg-warning-soft p-4 max-md:flex-col max-md:items-stretch', className)}
     >
       <Alert variant="warning" className="flex-1 border-transparent bg-transparent">

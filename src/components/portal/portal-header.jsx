@@ -49,6 +49,7 @@ export function PortalHeader({
           trigger={
             <button
               type="button"
+              data-tour="user-menu"
               aria-label={`${t('user.menu')} · ${pick(user.name, locale)}`}
               className="shrink-0 rounded-full outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50 max-md:p-1.5"
             >

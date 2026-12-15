@@ -56,6 +56,7 @@ function PortalNavItem({ item, label, count, active }) {
       href={item.href}
       data-slot="sidebar-item"
       data-module={item.module}
+      data-tour={`nav-${item.module}`}
       data-active={active}
       aria-current={active ? 'page' : undefined}
       className={sidebarItemClass}
@@ -113,6 +114,7 @@ export function PortalSidebar({
           trigger={
             <button
               type="button"
+              data-tour="branch-switcher"
               className="-my-1 flex min-w-0 flex-1 items-center gap-2 rounded-md py-1 text-start outline-none transition-colors hover:bg-sidebar-accent/60 focus-visible:ring-[3px] focus-visible:ring-sidebar-ring/50"
             >
               <ProviderTile logo={providerLogo} />
@@ -132,7 +134,7 @@ export function PortalSidebar({
         )}
       </div>
 
-      <nav aria-label={t('main')} className="-mx-3 flex min-h-0 flex-1 flex-col gap-4 overflow-y-auto px-3">
+      <nav aria-label={t('main')} data-tour="nav" className="-mx-3 flex min-h-0 flex-1 flex-col gap-4 overflow-y-auto px-3">
         {groups.map((g) => (
           <div key={g.key} role="group" aria-labelledby={`portal-nav-${g.key}`} className="flex flex-col gap-0.5">
             <div id={`portal-nav-${g.key}`} className="p-2 type-label-xs text-muted-foreground">
@@ -153,6 +155,7 @@ export function PortalSidebar({
         trigger={
           <button
             type="button"
+            data-tour="user-menu"
             className="flex w-full items-center gap-2.5 rounded-md border border-sidebar-border p-2 text-start outline-none transition-colors hover:bg-sidebar-accent/60 focus-visible:ring-[3px] focus-visible:ring-sidebar-ring/50"
           >
             <Avatar size="sm">

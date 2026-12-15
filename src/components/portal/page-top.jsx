@@ -12,6 +12,9 @@
 //   start, page actions at the end (same rules).
 // Role-only actions (brief §6g): `disabledReason` keeps the action visible but disabled, with the reason as a tooltip
 //   (a focusable wrapper carries the tooltip, since a disabled button gets no pointer or focus events).
+// Tour anchors (Wave 7, WAVE7_PLUMBING §5): every tab trigger is `data-tour="tab-<value>"`; page actions are
+//   `<prefix>-export|secondary|primary` (prefix 'page'; GreetingRow 'greeting'; the round compact primary carries the
+//   same id — the engine takes the first VISIBLE match). A disabled action puts the id on its tooltip wrapper.
 import * as React from 'react'
 import { useLocale } from 'next-intl'
 import { cn } from '@/lib/utils'
@@ -26,10 +29,10 @@ import { Tabs, TabsList, TabsTrigger } from '@/components/ui/tabs'
  * Disabled with a reason: the tooltip sits on a focusable wrapper (disabled buttons get no events). The wrapper is the
  * one control screen readers meet (role=button, aria-disabled, label + reason); the visual Button inside is aria-hidden.
  */
-function Blocked({ reason, label, children }) {
+function Blocked({ reason, label, tour, children }) {
   return (
     <SimpleTooltip label={reason}>
-      <span tabIndex={0} role="button" aria-disabled="true" aria-label={`${label}. ${reason}`} data-disabled-reason={reason} className="inline-flex rounded-md outline-none focus-visible:ring-2 focus-visible:ring-ring">
+      <span tabIndex={0} role="button" aria-disabled="true" aria-label={`${label}. ${reason}`} data-disabled-reason={reason} data-tour={tour} className="inline-flex rounded-md outline-none focus-visible:ring-2 focus-visible:ring-ring">
         {children}
       </span>
     </SimpleTooltip>
@@ -37,7 +40,7 @@ function Blocked({ reason, label, children }) {
 }
 
 /** One action: { label, icon, compactIcon, onClick, href, disabled, disabledReason, loading }. */
-function ActionButton({ action, variant }) {
+function ActionButton({ action, variant, tour }) {
   const { label, icon, onClick, href, disabled, disabledReason, loading } = action
   const content = (
     <>
@@ -47,7 +50,7 @@ function ActionButton({ action, variant }) {
   )
   if (disabledReason) {
     return (
-      <Blocked reason={disabledReason} label={label}>
+      <Blocked reason={disabledReason} label={label} tour={tour}>
         <Button variant={variant} disabled tabIndex={-1} aria-hidden="true">
           {content}
         </Button>
@@ -57,25 +60,27 @@ function ActionButton({ action, variant }) {
   if (href) {
     return (
       <Button variant={variant} asChild>
-        <Link href={href}>{content}</Link>
+        <Link href={href} data-tour={tour}>
+          {content}
+        </Link>
       </Button>
     )
   }
   return (
-    <Button variant={variant} onClick={onClick} disabled={disabled} loading={loading}>
+    <Button variant={variant} onClick={onClick} disabled={disabled} loading={loading} data-tour={tour}>
       {content}
     </Button>
   )
 }
 
 /** Round primary Icon Button for < 1024 (FIGMA 768: `add` 36 round). */
-function CompactPrimary({ action }) {
+function CompactPrimary({ action, tour }) {
   const { label, onClick, href, disabled, disabledReason } = action
   // compactIcon: the round button's icon when the full button has none (e.g. «احفظ التغييرات»).
   const icon = action.compactIcon ?? action.icon ?? 'add'
   if (disabledReason) {
     return (
-      <Blocked reason={disabledReason} label={label}>
+      <Blocked reason={disabledReason} label={label} tour={tour}>
         <Button size="icon" shape="round" disabled tabIndex={-1} aria-hidden="true">
           <Icon name={icon} size={16} />
         </Button>
@@ -84,12 +89,12 @@ function CompactPrimary({ action }) {
   }
   const btn = href ? (
     <Button size="icon" shape="round" aria-label={label} asChild>
-      <Link href={href}>
+      <Link href={href} data-tour={tour}>
         <Icon name={icon} size={16} />
       </Link>
     </Button>
   ) : (
-    <Button size="icon" shape="round" aria-label={label} onClick={onClick} disabled={disabled}>
+    <Button size="icon" shape="round" aria-label={label} onClick={onClick} disabled={disabled} data-tour={tour}>
       <Icon name={icon} size={16} />
     </Button>
   )
@@ -100,23 +105,24 @@ function CompactPrimary({ action }) {
  * actions = { export, secondary, primary } (any can be missing). Export defaults to the `export` icon.
  * Full row ≥ 1024; below it only the primary (round) — or, without a primary, the other buttons as they are.
  * collapse={false} keeps the full row at every width (in-content section heads).
+ * tour: data-tour prefix of the buttons ('page' → page-export / page-secondary / page-primary; null = none).
  */
-export function PageActions({ actions, collapse = true, className }) {
+export function PageActions({ actions, collapse = true, tour = 'page', className }) {
   const locale = useLocale()
   if (!actions) return null
   const { export: exp, secondary, primary } = actions
   if (!exp && !secondary && !primary) return null
   const full = [
-    exp && <ActionButton key="export" variant="outline" action={{ ...exp, icon: exp.icon ?? 'export' }} />,
-    secondary && <ActionButton key="secondary" variant="outline" action={secondary} />,
-    primary && <ActionButton key="primary" variant="default" action={primary} />,
+    exp && <ActionButton key="export" variant="outline" action={{ ...exp, icon: exp.icon ?? 'export' }} tour={tour ? `${tour}-export` : undefined} />,
+    secondary && <ActionButton key="secondary" variant="outline" action={secondary} tour={tour ? `${tour}-secondary` : undefined} />,
+    primary && <ActionButton key="primary" variant="default" action={primary} tour={tour ? `${tour}-primary` : undefined} />,
   ].filter(Boolean)
   return (
     <div data-slot="page-actions" className={cn('flex shrink-0 items-center gap-2', className)}>
       <div className={cn('flex items-center gap-2', primary && collapse && 'max-lg:hidden')}>{primaryRightmost(full, locale)}</div>
       {primary && collapse && (
         <div className="lg:hidden">
-          <CompactPrimary action={primary} />
+          <CompactPrimary action={primary} tour={tour ? `${tour}-primary` : undefined} />
         </div>
       )}
     </div>
@@ -143,7 +149,7 @@ export function TabsRow({ tabs, value, onValueChange, label, actions, className 
         <Tabs value={value} onValueChange={change} className="min-w-0">
           <TabsList aria-label={label}>
             {tabs.map((tab) => (
-              <TabsTrigger key={tab.value} value={tab.value} icon={tab.icon} count={tab.count} className="max-lg:h-11 max-lg:px-3.5">
+              <TabsTrigger key={tab.value} value={tab.value} icon={tab.icon} count={tab.count} data-tour={`tab-${tab.value}`} className="max-lg:h-11 max-lg:px-3.5">
                 {tab.label}
               </TabsTrigger>
             ))}
@@ -168,7 +174,7 @@ export function GreetingRow({ title, caption, actions, className }) {
         <h1 className="type-title text-foreground">{title}</h1>
         {caption && <p className="type-caption text-muted-foreground">{caption}</p>}
       </div>
-      <PageActions actions={actions} />
+      <PageActions actions={actions} tour="greeting" />
     </div>
   )
 }

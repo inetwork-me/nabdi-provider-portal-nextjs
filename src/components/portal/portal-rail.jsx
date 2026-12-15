@@ -70,6 +70,7 @@ export function PortalRail({
           trigger={
             <button
               type="button"
+              data-tour="branch-switcher"
               aria-label={providerLabel}
               className="rounded-md outline-none focus-visible:ring-[3px] focus-visible:ring-sidebar-ring/50 max-md:p-1.5"
             >
@@ -86,7 +87,7 @@ export function PortalRail({
         )}
       </div>
 
-      <nav aria-label={t('main')} className="-mx-3 flex min-h-0 flex-1 flex-col items-center gap-4 overflow-y-auto px-3">
+      <nav aria-label={t('main')} data-tour="nav" className="-mx-3 flex min-h-0 flex-1 flex-col items-center gap-4 overflow-y-auto px-3">
         {groups.map((g, gi) => (
           <React.Fragment key={g.key}>
             {gi > 0 && <Separator className="w-10 shrink-0" />}
@@ -99,6 +100,7 @@ export function PortalRail({
                   label={railLabel(i.module, i.label[locale], counts[i.module])}
                   active={isActive(current, i.href)}
                   data-module={i.module}
+                  data-tour={`nav-${i.module}`}
                 />
               ))}
             </div>
@@ -115,6 +117,7 @@ export function PortalRail({
           trigger={
             <button
               type="button"
+              data-tour="user-menu"
               aria-label={`${pick(user.name, locale)} · ${pick(user.role, locale)}`}
               className="rounded-full outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50 max-md:p-1.5"
             >

@@ -140,7 +140,7 @@ export function DashboardHeader({
 
       <SimpleTooltip label={t('notifications')}>
         <Button variant="ghost" size="icon" asChild className="relative max-lg:size-11">
-          <Link href="/notifications" aria-label={unread ? `${t('notifications')} · ${t('unread')}` : t('notifications')}>
+          <Link href="/notifications" data-tour="notifications-bell" aria-label={unread ? `${t('notifications')} · ${t('unread')}` : t('notifications')}>
             <Icon name="notification" size={16} />
             {unread && <span aria-hidden="true" className="absolute top-2 size-2 ltr:end-2 rtl:start-2 rounded-full bg-destructive ring-2 ring-card" />}
           </Link>

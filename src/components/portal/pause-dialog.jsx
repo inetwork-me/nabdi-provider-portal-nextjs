@@ -58,7 +58,7 @@ export function PauseDialog({ open, onOpenChange, onConfirm, hourAt = DEMO_HOUR_
           <ResponsiveDialogDescription>{t('description')}</ResponsiveDialogDescription>
         </ResponsiveDialogHeader>
         <ResponsiveDialogBody>
-          <RadioGroup value={until} onValueChange={setUntil} className="gap-4">
+          <RadioGroup value={until} onValueChange={setUntil} className="gap-4" data-tour="pause-options">
             <ChoiceRow control="radio" value={PAUSE_UNTIL.manual} label={t('untilResume')} description={t('untilResumeDesc')} />
             <ChoiceRow control="radio" value={PAUSE_UNTIL.hour} label={t('hour')} description={t.rich('hourDesc', time(hourAt))} />
             <ChoiceRow control="radio" value={PAUSE_UNTIL.endOfDay} label={t('endOfDay')} description={t.rich('endOfDayDesc', time(tomorrowAt))} />
@@ -68,7 +68,9 @@ export function PauseDialog({ open, onOpenChange, onConfirm, hourAt = DEMO_HOUR_
           <ResponsiveDialogClose asChild>
             <Button variant="outline">{t('cancel')}</Button>
           </ResponsiveDialogClose>
-          <Button onClick={confirm}>{t('confirm')}</Button>
+          <Button onClick={confirm} data-tour="pause-confirm">
+            {t('confirm')}
+          </Button>
         </ResponsiveDialogFooter>
       </ResponsiveDialogContent>
     </ResponsiveDialog>

@@ -59,6 +59,7 @@ export function BookingsStatusPill({ status = BOOKINGS_STATUS.accepting, onCheck
     <label
       htmlFor={id}
       data-slot="bookings-status"
+      data-tour="bookings-status"
       data-status={status}
       data-disabled={disabled || undefined}
       tabIndex={disabled ? 0 : undefined}
