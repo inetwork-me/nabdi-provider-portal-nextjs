@@ -17,7 +17,10 @@
 //                 dialog's. Caught on window in the capture phase, ahead of Radix's document listener.
 //   Progress    → counted over the steps that show: an optional step that was skipped (dialog never opened) and one
 //                 still ahead whose anchor isn't on the page don't count.
+//   Asleep      → no observer, interval or timer runs: only a route change (pathname / search) can wake the tour. Anchor
+//                 watching starts when the step's page is on screen and is torn down on sleep, step change and unmount.
 import * as React from 'react'
+import { useSearchParams } from 'next/navigation'
 import { useTranslations } from 'next-intl'
 import { usePathname, useRouter } from '@/i18n/navigation'
 import { useModuleAction } from '@/hooks/use-module-action'
@@ -31,6 +34,20 @@ export const useTour = () => React.useContext(TourContext)
 
 const styleOf = (el) => window.getComputedStyle(el)
 const here = () => window.location.search
+
+// Page dialogs / sheets / drawers that trap focus (Radix FocusScope). The popover is re-mounted when one opens under a
+// step, so its own focus scope stacks above the dialog's (pausing that trap) and focus moves onto «التالي»: keyboard
+// users can reach the tour with a dialog open. Each dialog element gets a small id (layer) for the popover key.
+const MODAL = ['dialog-content', 'alert-dialog-content', 'sheet-content', 'drawer-content'].map((s) => `[data-slot="${s}"][data-state="open"]`).join(', ')
+const layerIds = new WeakMap()
+let nextLayer = 1
+function topLayer() {
+  const all = document.querySelectorAll(MODAL)
+  const el = all[all.length - 1]
+  if (!el) return 0
+  if (!layerIds.has(el)) layerIds.set(el, nextLayer++)
+  return layerIds.get(el)
+}
 
 function inView(el) {
   const r = el.getBoundingClientRect()
@@ -58,6 +75,10 @@ export function TourProvider({ initial = null, children }) {
   const steps = React.useMemo(() => tour?.steps ?? [], [tour])
   const step = tour ? steps[index] ?? null : null
   const stepKey = tour ? `${key}:${index}` : null
+  // Asleep: wake only when the route (pathname + search) lands on the step's own page. Derived from the route, so a
+  // sleeping tour needs no watcher at all (a step with no route waits for «كمّل»).
+  const search = useSearchParams()?.toString() ?? ''
+  const live = Boolean(tour && step && (awake || (step.route != null && routeMatches(step.route, pathname, search))))
 
   React.useEffect(() => {
     pathRef.current = pathname
@@ -78,7 +99,11 @@ export function TourProvider({ initial = null, children }) {
       if (outcome === 'done') notify.success(t('finished.title'), { description: t('finished.body') })
       const back = returnFocus.current
       returnFocus.current = null
-      if (back?.isConnected) back.focus?.({ preventScroll: true })
+      // A page dialog still open under the step keeps focus (its trap resumes): land inside it, not behind it.
+      const all = document.querySelectorAll(MODAL)
+      const dialog = all[all.length - 1]
+      if (dialog) dialog.focus?.({ preventScroll: true })
+      else if (back?.isConnected) back.focus?.({ preventScroll: true })
     },
     [key, post, t],
   )
@@ -122,9 +147,10 @@ export function TourProvider({ initial = null, children }) {
   )
 
   // Find the step's anchor: on every DOM change (dialogs opening, Suspense content landing) and on a slow interval
-  // (layout shifts without mutations). State is only set from these callbacks.
+  // (layout shifts without mutations). State is only set from these callbacks. Runs only while the tour is live (awake,
+  // or its step's route is on screen); asleep, nothing is observed.
   React.useEffect(() => {
-    if (!tour || !step) return undefined
+    if (!live) return undefined
     const began = Date.now()
     let routeAt = null
     let seen = false
@@ -136,11 +162,8 @@ export function TourProvider({ initial = null, children }) {
     const tick = () => {
       raf = 0
       const onRoute = routeMatches(step.route, pathRef.current, here())
-      if (!awake) {
-        // Resumed from the server: wake only on the step's own route (a step with no route waits for «كمّل»).
-        if (step.route != null && onRoute) setAwake(true)
-        return
-      }
+      // Woken by the route (resumed from the server): keep it awake until the user leaves the step's page.
+      if (!awake) setAwake(true)
       if (routeAt != null && step.route != null && !routeMatches(step.route.split('?')[0], pathRef.current)) {
         // The user left the step's page. Onto the next step's page (they pressed the row the step points at): move on.
         // Anywhere else (sidebar, a link): sleep, don't follow them around.
@@ -162,7 +185,9 @@ export function TourProvider({ initial = null, children }) {
       // Progress over the steps that show (optional ones count once seen, or when their anchor is up ahead).
       const pos = steps.slice(0, index).filter((s, j) => !s.optional || shownRef.current.has(j)).length + 1
       const total = pos + steps.slice(index + 1).filter((s) => !s.optional || (s.anchor && present(s.anchor))).length
-      const same = (f, e, status) => f.stepKey === stepKey && f.el === e && f.status === status && f.last === last && f.pos === pos && f.total === total
+      const layer = topLayer()
+      const same = (f, e, status) =>
+        f.stepKey === stepKey && f.el === e && f.status === status && f.last === last && f.pos === pos && f.total === total && f.layer === layer
       if (el) {
         seen = true
         if (!scrolled) {
@@ -173,7 +198,7 @@ export function TourProvider({ initial = null, children }) {
           }
         }
         shownRef.current.add(index)
-        setFound((f) => (same(f, el, 'found') ? f : { stepKey, el, status: 'found', last, pos, total }))
+        setFound((f) => (same(f, el, 'found') ? f : { stepKey, el, status: 'found', last, pos, total, layer }))
         return
       }
       // A text step (anchor null) or a token with no live row (route null): centred right away.
@@ -188,7 +213,7 @@ export function TourProvider({ initial = null, children }) {
         return
       }
       shownRef.current.add(index)
-      setFound((f) => (same(f, null, 'missing') ? f : { stepKey, el: null, status: 'missing', last, pos, total }))
+      setFound((f) => (same(f, null, 'missing') ? f : { stepKey, el: null, status: 'missing', last, pos, total, layer }))
     }
     const schedule = () => {
       if (!raf) raf = requestAnimationFrame(tick)
@@ -203,11 +228,11 @@ export function TourProvider({ initial = null, children }) {
       if (raf) cancelAnimationFrame(raf)
       observer.disconnect()
     }
-  }, [tour, step, steps, index, stepKey, go, awake])
+  }, [live, step, steps, index, stepKey, go, awake])
 
   // Esc (Q24, final pass): the first Esc closes the tour only. Radix dialogs listen on document in the capture phase;
   // window's capture phase runs first, so the dialog under the step stays open and the next Esc is its own.
-  const showing = Boolean(tour && awake && found.stepKey === stepKey && found.status !== 'searching')
+  const showing = Boolean(live && found.stepKey === stepKey && found.status !== 'searching')
   React.useEffect(() => {
     if (!showing) return undefined
     const onKey = (e) => {
@@ -220,7 +245,7 @@ export function TourProvider({ initial = null, children }) {
     return () => window.removeEventListener('keydown', onKey, true)
   }, [showing, finish])
 
-  const current = awake && found.stepKey === stepKey ? found : null
+  const current = live && found.stepKey === stepKey ? found : null
   const value = React.useMemo(
     () => ({ start, pending: starting, active: tour ? { tour: tour.tour, step: tour.step, total: tour.steps.length } : null }),
     [start, starting, tour],
@@ -231,7 +256,8 @@ export function TourProvider({ initial = null, children }) {
       {children}
       {tour && step && current && current.status !== 'searching' && (
         <TourPopover
-          key={stepKey}
+          // A dialog opening under the step re-mounts the popover (focus scope above the dialog's, focus on «التالي»).
+          key={current.layer ? `${stepKey}:d${current.layer}` : stepKey}
           tourKey={key}
           index={current.pos - 1}
           total={current.total}
