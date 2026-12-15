@@ -280,11 +280,16 @@ export const ROUTES = [
     module: 'notifications',
     tab: 'all',
     actions: {
-      secondary: { label: 'actions.settings', icon: 'setting', href: '/settings/notifications' },
+      secondary: { label: 'actions.settings', icon: 'setting-2', href: '/settings/notifications' },
       primary: { label: 'actions.markAllRead', icon: 'tick-circle' },
     },
   },
-  { path: '/help', module: 'help', actions: { primary: { label: 'actions.contactSupport', icon: 'headphone' } } },
+  {
+    path: '/help',
+    module: 'help',
+    // Q19: «جولة سريعة» starts the first-day tour (help/tour-start; Wave 7 runs it), wired by builder C.
+    actions: { secondary: { label: 'actions.quickTour', icon: 'video' }, primary: { label: 'actions.contactSupport', icon: 'headphone' } },
+  },
 ]
 
 /** pathname (locale stripped) → { route, params } or null. */

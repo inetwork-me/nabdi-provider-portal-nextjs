@@ -16,7 +16,7 @@ export const SETTINGS_SECTIONS = [
     view: 'users-permissions',
     icon: 'profile-2-user',
     actions: {
-      secondary: { label: 'actions.permissions', icon: 'shield', href: '/settings/users/permissions', flow: 'users-permissions' },
+      secondary: { label: 'actions.permissions', icon: 'shield-tick', href: '/settings/users/permissions', flow: 'users-permissions' },
       primary: { label: 'actions.inviteUser', icon: 'user-add', flow: 'users-permissions' },
     },
   },
@@ -25,7 +25,8 @@ export const SETTINGS_SECTIONS = [
     href: '/settings/contract',
     view: 'contract-bank',
     icon: 'document-text',
-    actions: { primary: { label: 'actions.downloadContract', flow: 'contract-bank', need: 'any' } },
+    // Map §8.1-8: «حمّل العقد» is drawn Outline (secondary) → the print view (Q36).
+    actions: { secondary: { label: 'actions.downloadContract', icon: 'document-download', flow: 'contract-bank', need: 'any' } },
   },
   { key: 'bank', href: '/settings/bank', icon: 'wallet-money', view: 'contract-bank' },
   { key: 'notifications', href: '/settings/notifications', icon: 'notification' },

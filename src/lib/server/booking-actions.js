@@ -59,6 +59,16 @@ export const STATUS = {
   tooLong: 422, personalData: 422,
   // Wave 5 review (server fixes)
   nothingLeft: 409,
+  // Wave 6 (settings + notifications + help actions)
+  orgOnly: 403, branchNotYours: 403, notYours: 403,
+  duplicate: 409, emailTaken: 409, lastAdmin: 409, self: 409, notInvited: 409, inviteExpired: 409, alreadyPaused: 409, notPaused: 409,
+  methodLocked: 409, locked: 409, pendingExists: 409, noPending: 409, alreadyEnded: 409, alreadyVoted: 409,
+  otpExpired: 410, tooManyTries: 429, resendTooSoon: 429,
+  nameRequired: 422, nameEnRequired: 422, cityRequired: 422, phoneInvalid: 422, licenceInvalid: 422, crInvalid: 422, vatInvalid: 422,
+  unifiedInvalid: 422, emailInvalid: 422, websiteInvalid: 422, aboutTooLong: 422, specialtyRequired: 422, mobileInvalid: 422, roleRequired: 422,
+  branchRequired: 422, lastChannel: 422, lastMethod: 422, sameTime: 422, timeInvalid: 422, ibanInvalid: 422, notSaudi: 422, sameAccount: 422,
+  holderRequired: 422, letterRequired: 422, letterType: 422, letterTooBig: 422, otpWrong: 422, notOnNabdi: 422, noLiveService: 422,
+  fileTooBig: 422, fileType: 422, topicRequired: 422, tooShort: 422, imageType: 422, imageTooBig: 422,
 }
 
 /** The row `id` of `collection`, in the session's branches; throws notFound (also for another branch's row). */

@@ -101,7 +101,7 @@ export function ErrorWithIcon({ ns, retryOnly = false, onRetry }) {
           ) : (
             <ActionGroup className="justify-center">
               <Button variant="outline" asChild>
-                <Link href="/help">
+                <Link href="/help?support=1">
                   <Icon name="headphone" size={16} />
                   {tc('contactSupport')}
                 </Link>

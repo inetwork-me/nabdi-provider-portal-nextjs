@@ -3,6 +3,8 @@ import { check, insertRow, patchRow } from '@/lib/server/booking-actions'
 import { readCollection } from '@/lib/server/store'
 import { settlementWeek, weekStart } from '@/lib/domain/settlement'
 import { transferRef } from '@/lib/domain/finance'
+import { payoutBankFor } from '@/lib/domain/settings'
+import { addNotification } from '@/lib/server/notifications'
 
 const STEPS = ['close', 'check', 'send', 'reach']
 const FIELD = { close: 'closedAt', check: 'checkedAt', send: 'sentAt', reach: 'reachedAt' }
@@ -20,12 +22,15 @@ export const POST = actionRoute('settlement', async ({ body, now }) => {
   const i = STEPS.indexOf(body.step)
   if (!t) {
     check(i === 0, 'wrongStatus')
-    const org = await readCollection('org')
-    t = await insertRow('transfers', { id: body.week, weekStart: body.week, closedAt: settlementWeek(body.week).closesAt, checkedAt: null, sentAt: null, ref: null, reachedAt: null, bank: { name: org.bank?.name ?? null, last4: org.bank?.last4 ?? null }, issues: [] })
+    // Wave 6 Q29: the payout account is the one fixed when the week opened (a bank change verified later pays from its fromWeek).
+    const bank = payoutBankFor(await readCollection('org'), body.week)
+    t = await insertRow('transfers', { id: body.week, weekStart: body.week, closedAt: settlementWeek(body.week).closesAt, checkedAt: null, sentAt: null, ref: null, reachedAt: null, bank: { name: bank?.name ?? null, last4: bank?.last4 ?? null }, issues: [] })
     return { transfer: t }
   }
   check(!t[FIELD[body.step]] && STEPS.slice(0, i).every((k) => t[FIELD[k]]), 'wrongStatus')
   const seq = 7731 + transfers.filter((x) => x.ref).length
   const transfer = await patchRow('transfers', t.id, (x) => ({ ...x, [FIELD[body.step]]: now, ...(body.step === 'send' ? { ref: transferRef(body.week, seq) } : {}) }))
+  // Wave 6 (Q16): «انصرفت تسوية …» for the finance roles.
+  if (body.step === 'send') await addNotification({ kind: 'settlement-sent', ref: body.week }, { now })
   return { transfer }
 }, { module: 'finance' })
