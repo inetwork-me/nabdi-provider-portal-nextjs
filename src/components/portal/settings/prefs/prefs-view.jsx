@@ -83,11 +83,12 @@ function Matrix({ data }) {
   const { run } = useModuleAction('settings')
   const [events, setEvents] = useSynced(data.events)
   const isLocked = (e, c) => Boolean(data.locked[e]?.includes(c))
+  // Functional updates: two quick switches each change only their own cell (and roll back only their own cell).
+  const setCell = (event, channel, on) => setEvents((s) => ({ ...s, [event]: { ...s[event], [channel]: on } }))
   const toggle = async (event, channel, on) => {
-    const prev = events
-    setEvents({ ...events, [event]: { ...events[event], [channel]: on } })
+    setCell(event, channel, on)
     const res = await run('notification-prefs', { scope: data.scope, event, channel, on }, { refresh: false })
-    if (!res) setEvents(prev)
+    if (!res) setCell(event, channel, !on)
   }
   return (
     <div className="flex flex-col gap-3">
@@ -147,16 +148,31 @@ function QuietCard({ data }) {
   const id = React.useId()
   const { run } = useModuleAction('settings')
   const [quiet, setQuiet] = useSynced(data.quiet)
+  // Saves are serialized and each one sends the latest full value, so «من» then «إلى» changed quickly both land.
+  const latest = React.useRef(quiet)
+  const saved = React.useRef(quiet)
+  const queue = React.useRef(Promise.resolve())
+  React.useEffect(() => {
+    latest.current = quiet
+  }, [quiet])
   const options = React.useMemo(
     () => data.quietTimes.map((v) => ({ value: v, label: formatTime(`2026-12-13T${v}:00+03:00`, locale) })),
     [data.quietTimes, locale],
   )
-  const save = async (patch) => {
-    const prev = quiet
-    const next = { ...quiet, ...patch }
+  const save = (patch) => {
+    const next = { ...latest.current, ...patch }
+    latest.current = next
     setQuiet(next)
-    const res = await run('quiet-hours', { scope: data.scope, ...next }, { refresh: false })
-    if (!res) setQuiet(prev)
+    queue.current = queue.current.then(async () => {
+      const body = latest.current
+      if (body.on === saved.current.on && body.from === saved.current.from && body.to === saved.current.to) return
+      const res = await run('quiet-hours', { scope: data.scope, ...body }, { refresh: false })
+      if (res) saved.current = body
+      else {
+        latest.current = saved.current
+        setQuiet(saved.current)
+      }
+    })
   }
   return (
     <Card className="h-full gap-4">

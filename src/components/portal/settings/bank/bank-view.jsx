@@ -1,7 +1,7 @@
 'use client'
 
 // Bank & collection (AR 2024:4369 / EN 2031:17922; 768 2024:4839 / 2031:18645; WAVE6_MAP Pass B, §7.2, Q29–Q31, Q45).
-// Two equal cards: «حساب التسويات» (masked IBAN only, last / next settlement, change steps, «غيّر الحساب» pinned bottom)
+// Two equal-height cards (account 440 / methods 392 wide, as drawn): «حساب التسويات» (masked IBAN only, last / next settlement, change steps, «غيّر الحساب» pinned bottom)
 // and «طرق الدفع للمرضى» (6 method switches that save at once; bank transfer locked; at least one online method stays on).
 // A pending change shows a warning note and disables «غيّر الحساب»; a rejected one shows the destructive note.
 // Org-wide controls are disabled with «هذي لمدير النظام بس» for everyone but an admin on every branch (Q28).
@@ -99,7 +99,7 @@ function AccountCard({ data, onChange }) {
       <div className="mt-auto flex flex-col gap-3 pt-3">
         <div className="flex flex-col gap-3 rounded-lg bg-muted px-3.5 py-3">
           <span className="type-label-sm text-foreground">{t('steps.title')}</span>
-          <StepList steps={[t('steps.s1'), t('steps.s2'), t('steps.s3')]} />
+          <StepList size="caption" steps={[t('steps.s1'), t('steps.s2'), t('steps.s3')]} />
         </div>
         <div className="flex">
           {reason ? (
@@ -188,7 +188,8 @@ export function BankView({ data }) {
   const [open, setOpen] = React.useState(false)
   return (
     <div className="flex min-w-0 flex-col gap-4">
-      <div className="grid gap-4 xl:grid-cols-2">
+      {/* Figma 2024:4369: account card 440 · methods card 392 (of 848). */}
+      <div className="grid gap-4 xl:grid-cols-[minmax(0,55fr)_minmax(0,49fr)]">
         <AccountCard data={data} onChange={() => setOpen(true)} />
         <MethodsCard data={data} />
       </div>

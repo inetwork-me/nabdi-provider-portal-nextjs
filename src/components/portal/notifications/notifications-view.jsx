@@ -13,6 +13,7 @@
 //   «أرسلها مرة ثانية» → settings/resend-invite → toast resent (settings.toasts.resent).
 import * as React from 'react'
 import { useTranslations } from 'next-intl'
+import { useRouter } from 'next/navigation'
 import { cn } from '@/lib/utils'
 import { Link } from '@/i18n/navigation'
 import { postAction } from '@/lib/client/api'
@@ -39,17 +40,26 @@ import { useNotificationText } from './row-text'
 
 const TILE_TONE = { accent: 'primary', warning: 'warning', success: 'success', destructive: 'destructive' }
 
-/** Fire-and-forget mark read (the page re-reads when the user comes back). */
-function markRead(row) {
-  if (row.read) return
-  postAction('/api/actions/notifications/read', { ids: [row.id] }).catch(() => {})
+/** Mark read, then router.refresh() so the persisted layout (sidebar badge, bell dot) and this list re-read the store. */
+function useMarkRead() {
+  const router = useRouter()
+  return React.useCallback(
+    (row) => {
+      if (row.read) return
+      postAction('/api/actions/notifications/read', { ids: [row.id] })
+        .then(() => router.refresh())
+        .catch(() => {})
+    },
+    [router],
+  )
 }
 
 function NotificationsTop({ data }) {
   const t = useTranslations('notifications')
   const top = useRouteTop()
   const { run, pending } = useModuleAction('notifications')
-  if (!top) return null
+  // cacheComponents keeps this page mounted (hidden) after leaving it; don't render another route's top with our keys.
+  if (!top || top.route.module !== 'notifications') return null
   const { module: mod, crumbs, actions: base, tabLabel } = top
   const markAll = () =>
     run('read', { all: true }, { success: (r) => [t('toasts.allRead.title'), t('toasts.allRead.body', { count: r?.marked ?? data.unread })] })
@@ -57,7 +67,8 @@ function NotificationsTop({ data }) {
     secondary: base.secondary,
     primary: data.unread > 0 && base.primary ? { ...base.primary, href: undefined, onClick: markAll, disabled: pending, loading: pending } : undefined,
   }
-  const tabs = mod.tabs.map((x) => ({ value: x.value, label: t(x.label), href: x.href, count: x.count && data.unread > 0 ? data.unread : undefined }))
+  // Figma 2026:6667 draws the unread count as text in the label («غير المقروءة · 5»), not a count badge.
+  const tabs = mod.tabs.map((x) => ({ value: x.value, label: x.count && data.unread > 0 ? `${t(x.label)} · ${data.unread}` : t(x.label), href: x.href }))
   return (
     <>
       <PageCrumbs items={crumbs} />
@@ -66,11 +77,11 @@ function NotificationsTop({ data }) {
   )
 }
 
-function RowAction({ row, label, onNotMe, onResend, busy }) {
+function RowAction({ row, label, onNotMe, onResend, busy, markRead }) {
   const a = row.action
   if (!a || !label) return null
   const variant = row.kind === 'booking-request' ? 'default' : 'outline'
-  const cls = 'relative z-10'
+  const cls = 'relative z-10 min-w-11'
   if (a.disabled) {
     return (
       <Button size="sm" variant="outline" disabled className={cls}>
@@ -95,7 +106,7 @@ function RowAction({ row, label, onNotMe, onResend, busy }) {
   )
 }
 
-function NotificationRow({ row, fmt, onNotMe, onResend, busy }) {
+function NotificationRow({ row, fmt, onNotMe, onResend, busy, markRead }) {
   const { title, meta } = fmt.text(row)
   const label = fmt.actionLabel(row)
   const titleCls = cn('text-foreground', row.read ? 'type-body' : 'type-label')
@@ -119,7 +130,7 @@ function NotificationRow({ row, fmt, onNotMe, onResend, busy }) {
       </div>
       <div className="flex shrink-0 items-center gap-3">
         <span aria-hidden="true" className={cn('size-2 shrink-0 rounded-full', row.read ? 'bg-transparent' : 'bg-primary')} />
-        <RowAction row={row} label={label} onNotMe={onNotMe} onResend={onResend} busy={busy} />
+        <RowAction row={row} label={label} onNotMe={onNotMe} onResend={onResend} busy={busy} markRead={markRead} />
       </div>
     </div>
   )
@@ -156,6 +167,7 @@ export function NotificationsView({ data }) {
   const t = useTranslations('notifications')
   const tr = useTranslations('settings.toasts.resent')
   const fmt = useNotificationText(data.now)
+  const markRead = useMarkRead()
   const settings = useModuleAction('settings')
   const [notMe, setNotMe] = React.useState({ row: null, open: false })
   const [resending, setResending] = React.useState(null)
@@ -183,7 +195,7 @@ export function NotificationsView({ data }) {
                 {g.rows.map((row, i) => (
                   <React.Fragment key={row.id}>
                     {i > 0 && <Separator />}
-                    <NotificationRow row={row} fmt={fmt} busy={resending === row.id} onNotMe={(r) => setNotMe({ row: r, open: true })} onResend={resend} />
+                    <NotificationRow row={row} fmt={fmt} busy={resending === row.id} markRead={markRead} onNotMe={(r) => setNotMe({ row: r, open: true })} onResend={resend} />
                   </React.Fragment>
                 ))}
               </Card>

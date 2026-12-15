@@ -75,7 +75,11 @@ function SupportParam() {
 
 function SearchCard({ chips, onSearch, onArticle }) {
   const t = useTranslations('help.search')
+  const locale = useLocale()
   const [q, setQ] = React.useState('')
+  // Chip order as drawn: EN 2031:24751 Accept · Check in · Refunds · Add a user; AR 2027:6668 from the start
+  // «إضافة مستخدم · استرداد · تسجيل حضور · قبول حجز نبضي» (the AR frame wins for Arabic).
+  const ordered = locale === 'ar' ? [...chips].reverse() : chips
   return (
     <Card className="gap-4">
       <h2 className="type-h4 text-foreground">{t('title')}</h2>
@@ -90,7 +94,7 @@ function SearchCard({ chips, onSearch, onArticle }) {
       </form>
       <div className="flex flex-wrap items-center gap-2">
         <span className="type-caption text-muted-foreground">{t('popular')}</span>
-        {chips.map((c) => (
+        {ordered.map((c) => (
           <Button key={c.key} variant="outline" size="sm" className={cn(c.key === 'checkIn' && 'max-lg:hidden')} onClick={() => onArticle(c.articleId)}>
             {t(`chips.${c.key}`)}
           </Button>

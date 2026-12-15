@@ -14,6 +14,21 @@ function formatSize(bytes) {
   return `${Math.max(1, Math.round(bytes / 1024))} KB`
 }
 
+/**
+ * The one hidden file input of the portal (agreed fallback until the DS has an uploader). Returns the visually hidden
+ * input to render and open() for the trigger; onPick gets metadata only ({ name, size, type }).
+ */
+export function useFilePick({ accept, onPick }) {
+  const ref = React.useRef(null)
+  const pick = (e) => {
+    const f = e.target.files?.[0]
+    e.target.value = ''
+    if (f) onPick?.({ name: f.name, size: f.size, type: f.type })
+  }
+  const input = <input ref={ref} type="file" accept={accept} className="sr-only" tabIndex={-1} aria-hidden="true" onChange={pick} />
+  return { input, open: () => ref.current?.click() }
+}
+
 export function FilePickButton({
   label,
   accept,
@@ -27,15 +42,10 @@ export function FilePickButton({
   ...props
 }) {
   const t = useTranslations('common')
-  const ref = React.useRef(null)
-  const pick = (e) => {
-    const f = e.target.files?.[0]
-    if (f) onChange?.({ name: f.name, size: f.size, type: f.type })
-    e.target.value = ''
-  }
+  const picker = useFilePick({ accept, onPick: onChange })
   return (
     <div data-slot="file-pick" className={cn('flex flex-col gap-2', className)}>
-      <input ref={ref} type="file" accept={accept} className="sr-only" tabIndex={-1} aria-hidden="true" onChange={pick} />
+      {picker.input}
       {value ? (
         <div className="flex min-h-11 items-center gap-3 rounded-lg border border-border px-3 py-2">
           <IconTile icon="document-text" size={32} />
@@ -66,7 +76,7 @@ export function FilePickButton({
           variant="outline"
           aria-invalid={invalid || undefined}
           disabled={disabled}
-          onClick={() => ref.current?.click()}
+          onClick={picker.open}
           className="self-start"
           {...props}
         >

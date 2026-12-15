@@ -47,14 +47,15 @@ function CopyLink({ url }) {
     }
   }
   return (
+    // Figma 2025:5723 / EN 2031:20786: «انسخ» / Copy at the start, the URL after it.
     <div className="flex items-center gap-2 rounded-md bg-muted px-2.5 py-2">
-      <span dir="ltr" className="min-w-0 flex-1 truncate text-start type-caption text-foreground select-all">
-        {shown}
-      </span>
       <Button variant="outline" size="sm" onClick={copy}>
         <Icon name="copy" size={16} />
         {t('channels.online.copy')}
       </Button>
+      <span dir="ltr" className="min-w-0 flex-1 truncate text-start type-caption text-foreground select-all">
+        {shown}
+      </span>
     </div>
   )
 }

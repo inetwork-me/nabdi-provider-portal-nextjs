@@ -214,7 +214,7 @@ export function BranchSheet({ open, onOpenChange, row, cities, mainName, readOnl
             </Button>
           </ResponsiveDialogClose>
           <ReadOnlyTip reason={readOnly ? ts('readOnlyTip') : null} label={edit ? t('editSubmit') : t('submit')} className="*:w-full">
-            <Button onClick={submit} disabled={off} loading={pending} {...(readOnly ? { tabIndex: -1, 'aria-hidden': true } : {})}>
+            <Button onClick={submit} disabled={off} loading={pending}>
               {edit ? t('editSubmit') : t('submit')}
             </Button>
           </ReadOnlyTip>

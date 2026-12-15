@@ -26,7 +26,7 @@ import { Input } from '@/components/ui/input'
 import { Textarea } from '@/components/ui/textarea'
 import { ResponsiveSelect } from '@/components/nabdi/responsive-select'
 import { ActionGroup } from '@/components/nabdi/page-header'
-import { FilePickButton } from '@/components/portal/file-pick-button'
+import { FilePickButton, useFilePick } from '@/components/portal/file-pick-button'
 import { ReadOnlyTip } from '@/components/portal/settings/shared/settings-card'
 import { hijriShort } from '@/components/portal/services/shared/format'
 import { SettingsHead } from './section-head'
@@ -148,15 +148,14 @@ export function FacilityView({ data }) {
     if (file.size > IMAGE_MAX_BYTES) return notify.error(te('fileTooBig'))
     upload.run('logo', { file }, { success: [t('toasts.saved.title'), t('toasts.saved.body')] })
   }
-  const photoInput = React.useRef(null)
-  const pickPhoto = (e) => {
-    const f = e.target.files?.[0]
-    e.target.value = ''
-    if (!f) return
-    if (!IMAGE_TYPES.includes(f.type)) return notify.error(te('fileType'))
-    if (f.size > IMAGE_MAX_BYTES) return notify.error(te('fileTooBig'))
-    upload.run('photo', { file: { name: f.name, size: f.size, type: f.type } }, { success: [t('toasts.saved.title'), t('toasts.saved.body')] })
-  }
+  const photoPick = useFilePick({
+    accept: PHOTO_ACCEPT,
+    onPick: (f) => {
+      if (!IMAGE_TYPES.includes(f.type)) return notify.error(te('fileType'))
+      if (f.size > IMAGE_MAX_BYTES) return notify.error(te('fileTooBig'))
+      upload.run('photo', { file: f }, { success: [t('toasts.saved.title'), t('toasts.saved.body')] })
+    },
+  })
 
   const field = (key, label, { help, ltr, input, className } = {}) => {
     const id = `${uid}-${key}`
@@ -317,12 +316,12 @@ export function FacilityView({ data }) {
           </div>
         </div>
         <div className="grid grid-cols-3 gap-3 md:grid-cols-5">
-          <input ref={photoInput} type="file" accept={PHOTO_ACCEPT} className="sr-only" tabIndex={-1} aria-hidden="true" onChange={pickPhoto} />
+          {photoPick.input}
           <ReadOnlyTip reason={readOnly} label={tf('photos.add')} className="w-full">
             <button
               type="button"
               disabled={addDisabled || upload.pending}
-              onClick={() => photoInput.current?.click()}
+              onClick={photoPick.open}
               className="flex h-20 w-full flex-col items-center justify-center gap-1 rounded-lg border border-dashed border-border text-primary outline-none transition-colors hover:bg-accent focus-visible:ring-[3px] focus-visible:ring-ring/50 disabled:pointer-events-none disabled:opacity-50"
               {...(readOnly ? { tabIndex: -1, 'aria-hidden': true } : {})}
             >
