@@ -155,7 +155,9 @@ export function TourProvider({ initial = null, children }) {
         return
       }
       if (onRoute && routeAt == null) routeAt = Date.now()
-      const el = step.route == null || !step.anchor ? null : findAnchor(document, step.anchor, styleOf)
+      // Only on the step's own route: the page being left can carry the same id (page-primary on a list and on its
+      // detail), and pointing at it would show the step on the wrong page.
+      const el = step.route == null || !step.anchor || !onRoute ? null : findAnchor(document, step.anchor, styleOf)
       const last = isEffectivelyLast(steps, index, present)
       // Progress over the steps that show (optional ones count once seen, or when their anchor is up ahead).
       const pos = steps.slice(0, index).filter((s, j) => !s.optional || shownRef.current.has(j)).length + 1
