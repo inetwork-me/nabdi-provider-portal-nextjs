@@ -39,6 +39,7 @@
     "signInNewDevice": {
       "title": "دخول من جهاز جديد",
       "meta": "{name} · {browser} على {os} · {place}",
+      "metaDevice": "{name} · {device} · {place}",
       "action": "مو أنا",
       "done": "انقفلت"
     },

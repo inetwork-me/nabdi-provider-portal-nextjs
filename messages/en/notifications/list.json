@@ -39,6 +39,7 @@
     "signInNewDevice": {
       "title": "Sign-in from a new device",
       "meta": "{name} · {browser} on {os} · {place}",
+      "metaDevice": "{name} · {device} · {place}",
       "action": "Not me",
       "done": "Ended"
     },
