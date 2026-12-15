@@ -125,7 +125,7 @@ export async function reviewById(s, id) {
 /**
  * Dashboard (Wave 7): { avg, count, awaiting, underReview, replyRatePct, avgReplyHours (reviewStats: the whole history,
  * as drawn 92 %), live: { replied, awaiting, late, replyRatePct, avgReplyHours } (the visible reviews; late replies count
- * as replied, Q3), newest: clientReview|null } or null. Never redirects. (Review S9.)
+ * as replied, Q3), newest: clientReview|null, nearestReplyHours (Wave 7) } or null. Never redirects. (Review S9.)
  */
 export async function reviewSummary(s) {
   if (!canReadReviews(s)) return null
@@ -140,5 +140,7 @@ export async function reviewSummary(s) {
     avg: avg.avg, count: avg.count, awaiting: c.awaiting, underReview: c.underReview,
     replyRatePct: st.replyRatePct ?? null, avgReplyHours: st.avgReplyHours ?? null, live: replyStats(mine),
     newest: newest ? clientReview(newest, d, s, now) : null,
+    // Wave 7 Dashboard alert «أقربها باقي له {n} ساعة»: hours left on the nearest reply deadline (awaiting, in time).
+    nearestReplyHours: mine.map((r) => replyHoursLeft(r, now)).filter((h) => h != null && h > 0).sort((a, b) => a - b)[0] ?? null,
   }
 }

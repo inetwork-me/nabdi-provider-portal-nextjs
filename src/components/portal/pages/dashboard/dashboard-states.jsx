@@ -1,7 +1,6 @@
 'use client'
 
 // Dashboard Loading (59:5749: 4 KPI skeleton cards, then 2 rows × 2 cards). Error = (dashboard)/error.jsx.
-// Body placeholder until Wave 7 builds the Dashboard from every module's live data.
 import { Suspense } from 'react'
 import { useSearchParams } from 'next/navigation'
 import { useTranslations } from 'next-intl'
@@ -24,18 +23,21 @@ export function DashboardLoading() {
   )
 }
 
-/** Body (Wave 1 placeholder). Dev only: `?state=loading|error` shows the designed states. */
-export function DashboardBody() {
+/**
+ * Body wrapper (page.jsx passes Home or Empty as children). Dev only: `?state=loading|error` shows the designed states
+ * (`?state=empty` is decided on the server: dashboardFor(s, { forceEmpty })).
+ */
+export function DashboardBody({ children }) {
   return (
-    <Suspense fallback={<DashboardPlaceholder />}>
-      <DevBody />
+    <Suspense fallback={children ?? <DashboardPlaceholder />}>
+      <DevBody>{children}</DevBody>
     </Suspense>
   )
 }
 
-function DevBody() {
+function DevBody({ children }) {
   const state = useSearchParams().get('state')
   if (process.env.NODE_ENV !== 'production' && state === 'loading') return <StateSkeleton kind="dashboard" />
   if (process.env.NODE_ENV !== 'production' && state === 'error') throw new Error('[dev] dashboard error state')
-  return <DashboardPlaceholder />
+  return children ?? <DashboardPlaceholder />
 }
