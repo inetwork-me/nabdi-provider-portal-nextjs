@@ -120,7 +120,24 @@ out('helpArticles', [
       t('توصله الدعوة بالجوال والبريد، وتظل صالحة 7 أيام', 'The invite reaches them by SMS and email and stays valid for 7 days')],
     t('التحقق بخطوتين إجباري للكل، فلازم يكون الجوال صحيح.', 'Two-step sign-in is required for everyone, so the mobile must be right.'),
     [], ['مستخدم', 'دعوة', 'إضافة مستخدم', 'invite', 'user']),
+  // Wave 7 (Q28, WAVE7_PLUMBING D14): the Dashboard Empty FAQ «كيف تنحسب عمولة نبضي؟». Rates from the org contract.
+  commissionArticle(read('org').commission),
 ])
+function commissionArticle(c) {
+  const pc = (r) => `${Math.round(r * 1000) / 10}%`
+  const gross = 25000
+  const earn = gross - Math.round(gross * c.nabdi) - Math.round(gross * c.paymentFee)
+  const sar = (h) => (h / 100).toFixed(2)
+  return A('commission', 'finance', 2,
+    t('كيف تنحسب عمولة نبضي؟', 'How is the Nabdi commission worked out?'),
+    t('العمولة نسبة من سعر الخدمة، وتختلف حسب القناة اللي جا منها الحجز. النسب مكتوبة في عقدكم مع نبضي.', 'The commission is a share of the service price, and it depends on the channel the booking came from. The rates are in your contract with Nabdi.'),
+    [t(`حجوزات نبضي: ${pc(c.nabdi)} من السعر، سواء دفع المريض أونلاين أو في العيادة`, `Nabdi bookings: ${pc(c.nabdi)} of the price, whether the patient pays online or at the clinic`),
+      t(`حجوزات موقعكم والحضور المباشر: ${c.online || c.walkin ? `${pc(c.online)} و${pc(c.walkin)}` : 'بدون عمولة'}`, `Your own website and walk-ins: ${c.online || c.walkin ? `${pc(c.online)} and ${pc(c.walkin)}` : 'no commission'}`),
+      t(`الدفع أونلاين عليه رسوم بوابة ${pc(c.paymentFee)}، وتنخصم مع العمولة من التسوية الأسبوعية`, `Online payments carry a ${pc(c.paymentFee)} gateway fee, taken off the weekly settlement with the commission`)],
+    t(`عمولة اللي دفعوا في العيادة تجيكم في فاتورة نبضي الشهرية وتنخصم من تسوية الأحد اللي بعدها. مثال: كشف بـ ${sar(gross)} ريال من نبضي مدفوع أونلاين يوصلكم منه ${sar(earn)} ريال.`,
+      `Commission on clinic payments comes on the monthly Nabdi invoice and is taken off the following Sunday's settlement. Example: a SAR ${sar(gross)} Nabdi visit paid online leaves you SAR ${sar(earn)}.`),
+    ['settlement'], ['عمولة', 'نسبة', 'رسوم', 'نبضي', 'commission', 'fee'])
+}
 out('helpFeedback', [])
 
-console.log('settings seed written: 10 notifications (5 unread for Sarah) · 2 tickets (next NB-T-30455) · 6 topics · 8 articles · 1 security event')
+console.log('settings seed written: 10 notifications (5 unread for Sarah) · 2 tickets (next NB-T-30455) · 6 topics · 9 articles · 1 security event')

@@ -313,5 +313,47 @@
       "invite",
       "user"
     ]
+  },
+  {
+    "id": "commission",
+    "topic": "finance",
+    "readMin": 2,
+    "title": {
+      "ar": "كيف تنحسب عمولة نبضي؟",
+      "en": "How is the Nabdi commission worked out?"
+    },
+    "lead": {
+      "ar": "العمولة نسبة من سعر الخدمة، وتختلف حسب القناة اللي جا منها الحجز. النسب مكتوبة في عقدكم مع نبضي.",
+      "en": "The commission is a share of the service price, and it depends on the channel the booking came from. The rates are in your contract with Nabdi."
+    },
+    "steps": [
+      {
+        "ar": "حجوزات نبضي: 10% من السعر، سواء دفع المريض أونلاين أو في العيادة",
+        "en": "Nabdi bookings: 10% of the price, whether the patient pays online or at the clinic"
+      },
+      {
+        "ar": "حجوزات موقعكم والحضور المباشر: بدون عمولة",
+        "en": "Your own website and walk-ins: no commission"
+      },
+      {
+        "ar": "الدفع أونلاين عليه رسوم بوابة 2.5%، وتنخصم مع العمولة من التسوية الأسبوعية",
+        "en": "Online payments carry a 2.5% gateway fee, taken off the weekly settlement with the commission"
+      }
+    ],
+    "note": {
+      "ar": "عمولة اللي دفعوا في العيادة تجيكم في فاتورة نبضي الشهرية وتنخصم من تسوية الأحد اللي بعدها. مثال: كشف بـ 250.00 ريال من نبضي مدفوع أونلاين يوصلكم منه 218.75 ريال.",
+      "en": "Commission on clinic payments comes on the monthly Nabdi invoice and is taken off the following Sunday's settlement. Example: a SAR 250.00 Nabdi visit paid online leaves you SAR 218.75."
+    },
+    "related": [
+      "settlement"
+    ],
+    "keywords": [
+      "عمولة",
+      "نسبة",
+      "رسوم",
+      "نبضي",
+      "commission",
+      "fee"
+    ]
   }
 ]

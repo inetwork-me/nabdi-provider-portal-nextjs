@@ -10,6 +10,7 @@
 // 4. «تواصل معنا»: 3 equal channel boxes, buttons pinned to the bottom (chat → «قريب» toast, Q23; call → tel:; ticket
 //    → Support dialog) + «تذاكركم» (status badges).
 // `?support=1` (Q39, the Error states' «كلّم الدعم») opens the Support dialog on load (`&topic=` presets it).
+// `?article=<id>` (Wave 7 Q28) opens that article in the Article sheet on load.
 import * as React from 'react'
 import { useLocale, useTranslations } from 'next-intl'
 import { useSearchParams } from 'next/navigation'
@@ -70,6 +71,20 @@ function SupportParam() {
     support.open(topic && HELP_TOPICS.includes(topic) ? { topic } : null)
     router.replace(pathname, { scroll: false })
   }, [want, topic, support, router, pathname])
+  return null
+}
+
+/** ?article=<id> (Wave 7 Q28: Dashboard Empty FAQ rows) → open that article once, then drop the param. Unknown id → nothing. */
+function ArticleParam({ articles, onOpen }) {
+  const params = useSearchParams()
+  const router = useRouter()
+  const pathname = usePathname()
+  const id = params.get('article')
+  React.useEffect(() => {
+    if (!id) return
+    if (articles[id]) onOpen(id)
+    router.replace(pathname, { scroll: false })
+  }, [id, articles, onOpen, router, pathname])
   return null
 }
 
@@ -310,8 +325,12 @@ function HelpBody({ data, articles }) {
     setSheet((s) => ({ ...s, open: false }))
     support?.open(topic ? { topic } : null)
   }
+  const openFromParam = React.useCallback((id) => setSheet({ open: true, view: { kind: 'article', id, back: null } }), [])
   return (
     <>
+      <React.Suspense fallback={null}>
+        <ArticleParam articles={articles} onOpen={openFromParam} />
+      </React.Suspense>
       <SearchCard chips={data.chips} onSearch={search} onArticle={openArticle} />
       <TopicCards topics={data.topics} onTopic={openTopic} />
       <div className="grid gap-6 lg:grid-cols-2">
