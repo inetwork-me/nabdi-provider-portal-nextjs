@@ -38,14 +38,15 @@ export function LanguageSwitch({ className, ...props }) {
       aria-busy={pending || undefined}
       data-slot="language-switch"
       className={cn(
-        'inline-flex h-[38px] shrink-0 items-center gap-1.5 rounded-md border border-input bg-card px-3 text-foreground shadow-xs outline-none transition-colors hover:bg-accent hover:text-accent-foreground focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50 disabled:opacity-50 max-lg:h-11',
+        'inline-flex h-[38px] shrink-0 items-center gap-1.5 rounded-md border border-input bg-card px-3 text-foreground shadow-xs outline-none transition-colors hover:bg-accent hover:text-accent-foreground focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50 disabled:opacity-50 max-lg:h-11 max-sm:w-11 max-sm:justify-center max-sm:px-0',
         className,
       )}
       {...props}
     >
       <Icon name="global" size={16} className="text-muted-foreground" />
       <span
-        className="type-label-sm"
+        // < 640: icon only (v1.1 #18 phone header); the button keeps its aria-label.
+        className="type-label-sm max-sm:hidden"
         dir={other.locale === 'ar' ? 'rtl' : 'ltr'}
         // The label is in the other script: Arabic label uses IBM Plex Sans Arabic, English uses Inter.
         style={{ fontFamily: other.locale === 'ar' ? 'var(--font-arabic)' : 'var(--font-inter), Inter, sans-serif' }}

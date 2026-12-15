@@ -14,7 +14,7 @@ import { ModuleEmpty, ModuleError, PagePlaceholder, StateSkeleton } from './stat
 
 /** Page column: top, then the body; 24 between them (Tabs row → content in the frames). */
 export function PageStack({ children }) {
-  return <div className="flex min-w-0 flex-col gap-6">{children}</div>
+  return <div className="flex min-w-0 flex-col gap-6 max-md:gap-4">{children}</div>
 }
 
 function useModuleKey() {

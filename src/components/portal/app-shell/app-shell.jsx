@@ -172,7 +172,7 @@ export function AppShell({ shell, children }) {
           user={user}
           onLogout={onLogout}
         />
-        <main id="main" data-slot="app-content" className="flex min-w-0 flex-1 flex-col gap-6 p-8 max-lg:p-6 max-md:p-4">
+        <main id="main" data-slot="app-content" className="flex min-w-0 flex-1 flex-col gap-6 p-8 max-lg:p-6 max-md:gap-4 max-md:p-4">
           {status === BOOKINGS_STATUS.paused && <PausedBanner onResume={resume} resumeDisabledReason={forbidden} />}
           {children}
         </main>

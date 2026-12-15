@@ -83,7 +83,7 @@ export function DashboardHeader({
   return (
     <header
       data-slot="dashboard-header"
-      className={cn('z-30 flex h-16 shrink-0 items-center gap-3 border-b border-border bg-card px-6 max-md:px-4', sticky && 'sticky top-0', className)}
+      className={cn('z-30 flex h-16 shrink-0 items-center gap-3 border-b border-border bg-card px-6 max-md:px-4 max-sm:gap-1', sticky && 'sticky top-0', className)}
     >
       <Breadcrumb className="min-w-0 flex-1">
         <BreadcrumbList className="flex-nowrap">

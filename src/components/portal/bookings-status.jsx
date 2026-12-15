@@ -64,14 +64,14 @@ export function BookingsStatusPill({ status = BOOKINGS_STATUS.accepting, onCheck
       data-disabled={disabled || undefined}
       tabIndex={disabled ? 0 : undefined}
       className={cn(
-        'inline-flex h-9 shrink-0 items-center gap-2 rounded-full px-3 py-1.5 outline-none',
+        'inline-flex h-9 shrink-0 items-center gap-2 rounded-full px-3 py-1.5 outline-none max-sm:gap-1.5 max-sm:px-2.5',
         disabled ? 'cursor-not-allowed focus-visible:ring-[3px] focus-visible:ring-ring/50' : 'cursor-pointer',
         tone.pill,
         className,
       )}
     >
       <span aria-hidden="true" className={cn('size-2 shrink-0 rounded-full', tone.dot)} />
-      <span className="type-label-sm whitespace-nowrap max-sm:sr-only">{accepting ? t('accepting') : t('paused')}</span>
+      <span className="type-label-sm whitespace-nowrap max-sm:ltr:sr-only">{accepting ? t('accepting') : t('paused')}</span>
       <Switch
         id={id}
         size="sm"

@@ -130,7 +130,8 @@ const A = {
   newBooking: { label: 'actions.newBooking', icon: 'add', href: '/bookings/new', flow: 'new-booking' },
   bookingsExport: { label: 'actions.export' },
   addService: { label: 'actions.addService', icon: 'add', flow: 'edit-service', need: 'any' },
-  autoAssign: { label: 'actions.autoAssign', icon: 'magic-star', flow: 'dispatch', create: 'home-care' },
+  // Not a create: assigning stays enabled while a branch closes down Home care (v1.1 decision 5).
+  autoAssign: { label: 'actions.autoAssign', icon: 'magic-star', flow: 'dispatch' },
   downloadStatement: { label: 'actions.downloadStatement', icon: 'document-download', flow: 'reports' },
 }
 const BOOKINGS_TABS = { export: A.bookingsExport, primary: A.newBooking }

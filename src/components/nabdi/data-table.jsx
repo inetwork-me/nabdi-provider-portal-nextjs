@@ -10,7 +10,7 @@ import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow, TableCap
  *             mobile: 'title'|'meta'|'status'|'amount', className }]
  *   - from md (768) up: a real <table> inside a rounded-lg bordered card;
  *   - below md: stacked list cards. Only columns with `mobile` show there:
- *       title (top start) · status (top end) · meta (lines under the title, muted) · amount (bottom end).
+ *       title (top start) · status (top end; under the title below sm) · meta (lines under the title, muted) · amount (bottom end).
  * rows, getRowKey(row) (default row.id), selectedKeys (Set|array) → selected row state.
  * rowHref(row) → whole row is a link (stretched over the row, focus ring); linkAs = Link component (default: locale-aware next-intl Link).
  * onRowClick(row) → clickable row without a URL (Enter/Space too).
@@ -184,9 +184,15 @@ export function DataTable({
                       )}
                     </Fragment>
                   ))}
+                  {/* < 640 (§6d): the status sits under the main text instead of squeezing it. */}
+                  {mob('status').map((c) => (
+                    <div key={c.key} className="mt-1.5 sm:hidden">
+                      {cell(c)}
+                    </div>
+                  ))}
                 </div>
                 {mob('status').map((c) => (
-                  <div key={c.key} className="shrink-0">
+                  <div key={c.key} className="hidden shrink-0 sm:block">
                     {cell(c)}
                   </div>
                 ))}

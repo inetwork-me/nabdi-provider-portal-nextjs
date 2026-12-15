@@ -39,9 +39,7 @@ export function HomeCareTop({ autoAssign = 'disabled', exportHref, exportCount =
 
   let primary
   if (base?.primary && autoAssign !== 'hidden') {
-    // The route spec marks auto-assign as a create (closingTip); decision 5 keeps it enabled while closing down.
-    const closingOnly = base.primary.disabledReason === t('closingTip')
-    primary = { ...base.primary, href: undefined, onClick: () => hc?.openAuto(), disabledReason: closingOnly ? undefined : base.primary.disabledReason }
+    primary = { ...base.primary, href: undefined, onClick: () => hc?.openAuto() }
     if (!primary.disabledReason) {
       if (autoAssign === 'none') primary.disabledReason = t('errors.nothingToAssign')
       else if (autoAssign !== 'ready' || !hc) primary.disabled = true
