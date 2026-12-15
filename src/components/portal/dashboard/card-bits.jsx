@@ -3,7 +3,7 @@
 // Shared pieces of the Dashboard cards (Wave 7 map §2.3–§2.7): the card head (Title + count / Badge at the end), the
 // inline card error («ما قدرنا نجيب هالجزء» + «جرّب مرة ثانية», map §2.7: one read failing never fails the page),
 // a role-gated link button (visible + disabled with the tooltip when the role lacks the flow, brief §6g), the
-// small formatting hook, and the 5-star row. DS parts only (Card, Button, Badge, Tooltip, Icon).
+// small formatting hook. The 5-star row is the shared RatingStars (reviews/shared). DS parts only (Card, Button, Badge, Tooltip, Icon).
 import * as React from 'react'
 import { useRouter } from 'next/navigation'
 import { useLocale, useTranslations } from 'next-intl'
@@ -123,17 +123,5 @@ export function useDashFormat() {
       },
     }),
     [locale],
-  )
-}
-
-/** 5 outline stars (amber, never gold), the first `value` (rounded) coloured. Decorative; label via `label`. */
-export function Stars({ value = 0, size = 16, label, className }) {
-  const n = Math.round(value)
-  return (
-    <span role={label ? 'img' : undefined} aria-label={label} aria-hidden={label ? undefined : true} className={cn('inline-flex items-center gap-0.5', className)}>
-      {Array.from({ length: 5 }, (_, i) => (
-        <Icon key={i} name="star-1" size={size} aria-hidden="true" className={cn('shrink-0', i < n ? 'text-warning' : 'text-muted-foreground/40')} />
-      ))}
-    </span>
   )
 }

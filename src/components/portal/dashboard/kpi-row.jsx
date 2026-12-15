@@ -2,7 +2,7 @@
 
 // KPI row (Stats 56:5478 / EN 61:6726; map §2.2): DS StatCard × up to 4 — AR from the start: today's bookings,
 // awaiting your reply, acceptance rate, settlement. A KPI the role can't read is absent; the rest keep their quarter
-// width from the start of the row (KPIs never stretch: Q7 full width is for cards in a pair only). Coordinator (D3): the 4 home-care minis instead. 768: 2 × 2. Live numbers (D1).
+// width from the start of the row (KPIs never stretch: Q7 full width is for cards in a pair only). Coordinator (D3): the 4 home-care minis instead. 768: 2 × 2; phones (< sm): one column, so «34,685.75» fits. Live numbers (D1).
 import { useTranslations } from 'next-intl'
 import { StatCard } from '@/components/nabdi/stat-card'
 import { useDashFormat } from './card-bits'
@@ -58,8 +58,8 @@ export function KpiRow({ kpis = {}, layout }) {
             key="r"
             label={t('acceptance.label')}
             icon="tick-circle"
-            value={k.acceptance.pct == null ? '—' : `${k.acceptance.pct}%`}
-            caption={k.acceptance.avgReplyMin == null ? undefined : t('acceptance.caption', { min: k.acceptance.avgReplyMin })}
+            value={Number.isFinite(k.acceptance.pct) ? `${k.acceptance.pct}%` : '—'}
+            caption={!Number.isFinite(k.acceptance.pct) || !Number.isFinite(k.acceptance.avgReplyMin) ? undefined : t('acceptance.caption', { min: k.acceptance.avgReplyMin })}
           />
         ),
       )
@@ -83,5 +83,5 @@ export function KpiRow({ kpis = {}, layout }) {
     }
   }
   if (!cards.length) return null
-  return <div className="grid grid-cols-2 gap-4 lg:grid-cols-4 lg:gap-6">{cards}</div>
+  return <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4 lg:gap-6">{cards}</div>
 }

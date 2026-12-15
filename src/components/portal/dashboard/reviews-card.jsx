@@ -8,7 +8,8 @@ import { formatNumber } from '@/lib/format'
 import { Link } from '@/i18n/navigation'
 import { Icon } from '@/components/icons'
 import { Button } from '@/components/ui/button'
-import { CardFoot, CardHead, DashCard, Stars, useDashFormat } from './card-bits'
+import { RatingStars } from '@/components/portal/reviews/shared'
+import { CardFoot, CardHead, DashCard, useDashFormat } from './card-bits'
 
 export function SummaryRow({ label, value }) {
   return (
@@ -34,7 +35,7 @@ export function ReviewsCard({ reviews }) {
           <bdi>{avg}</bdi>
         </span>
         <span className="flex flex-col gap-0.5">
-          <Stars value={reviews.avg} label={t('stars', { value: avg })} />
+          <RatingStars value={reviews.avg} label={t('stars', { value: avg })} />
           <span className="type-caption text-muted-foreground">{t('from', { count: formatNumber(reviews.count) })}</span>
         </span>
       </div>
@@ -42,7 +43,7 @@ export function ReviewsCard({ reviews }) {
         <div className="flex flex-col gap-1.5 rounded-lg bg-muted p-3">
           <div className="flex items-center justify-between gap-2">
             <span className="type-caption text-muted-foreground">{t('latest', { name: f.pick(r.reviewer?.name), date: f.dayShort(r.createdAt) })}</span>
-            <Stars value={r.rating} size={14} label={t('stars', { value: r.rating })} />
+            <RatingStars value={r.rating} size={14} label={t('stars', { value: r.rating })} />
           </div>
           <p className="line-clamp-3 type-body-sm text-foreground">{f.pick(r.text)}</p>
         </div>

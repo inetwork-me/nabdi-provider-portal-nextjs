@@ -81,6 +81,8 @@ export function ModuleError({ moduleKey, onRetry }) {
 
 /** The Help topic a module's «كلّم الدعم» presets in the Support dialog (Q39); other modules leave it empty. */
 const SUPPORT_TOPIC = { bookings: 'bookings', schedule: 'schedule', services: 'services', homeCare: 'homeCare', finance: 'finance', settings: 'settings' }
+// Error blocks drawn wider than the 360 Empty column: Dashboard 59:6790 / EN 61:10529 has the body on one line.
+const WIDE_ERROR = new Set(['dashboard'])
 
 /** ns = the module namespace (or 'dashboard'); retryOnly = Bookings (one outline Try again). */
 export function ErrorWithIcon({ ns, retryOnly = false, onRetry }) {
@@ -88,7 +90,7 @@ export function ErrorWithIcon({ ns, retryOnly = false, onRetry }) {
   const tc = useTranslations('common.states')
   return (
     <StateCard>
-      <div data-slot="empty" role="alert" className="mx-auto flex w-full max-w-[360px] flex-col items-center gap-3 px-6 py-8 text-center">
+      <div data-slot="empty" role="alert" className={cn('mx-auto flex w-full flex-col items-center gap-3 px-6 py-8 text-center', WIDE_ERROR.has(ns) ? 'max-w-[960px]' : 'max-w-[360px]')}>
         <div className="flex size-12 shrink-0 items-center justify-center rounded-full bg-destructive-soft p-3 text-destructive">
           <Icon name="danger" size={24} />
         </div>

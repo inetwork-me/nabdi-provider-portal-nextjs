@@ -53,7 +53,7 @@ export function TodayCard({ today }) {
                   aria-label={t('rowLabel', { time: f.time(r.startsAt), name, status })}
                   className="flex min-h-11 items-center gap-4 rounded-md py-3 outline-none transition-colors hover:bg-muted/50 focus-visible:ring-2 focus-visible:ring-ring"
                 >
-                  <span className="w-16 shrink-0 type-label-sm tabular-nums text-foreground">
+                  <span className="w-20 shrink-0 whitespace-nowrap type-label-sm tabular-nums text-foreground">
                     <bdi>{f.time(r.startsAt)}</bdi>
                   </span>
                   <span className="flex min-w-0 flex-1 flex-col">

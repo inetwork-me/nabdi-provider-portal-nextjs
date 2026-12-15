@@ -58,7 +58,7 @@ export function RequestsView({ requests, stats, serverNow }) {
           label={t('requests.kpi.awaiting')}
           icon="timer-1"
           value={String(visible.length)}
-          caption={t('requests.kpi.awaitingSub', { time: f.minutes(Math.floor(next / 60)) })}
+          caption={t('requests.kpi.awaitingSub', { time: f.minutes(Math.ceil(next / 60)) })}
         />
         <StatCard
           label={t('requests.kpi.acceptance')}

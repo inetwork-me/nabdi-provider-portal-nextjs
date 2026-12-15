@@ -4,7 +4,8 @@
 // note, the 3 nearest requests: Avatar · name · «{service} · {day} · {time}» · CountdownChip «باقي 3 د» (minutes;
 // red under 5 min, amber before, as on Bookings), then Decline (outline) + Accept (primary, tick-circle; rightmost in
 // Arabic). From 1024 the card is half width → the buttons sit under the row, two equal halves (as drawn); at 768 the
-// card is full width → inline at the row end (768 frame 56:5989); below 768 under the row again.
+// card is full width → inline: avatar · name · buttons · chip at the row end (768 frame 56:5989 / EN 61:7995; the
+// avatar/name group turns `contents` so the chip can take the last place); below 768 under the row again.
 // Accept = bookings/accept → toast «قبلت الحجز» «أرسلنا التأكيد للمريض.» (59:7175); Decline → the Bookings
 // DeclineDialog (59:7135) → toast info «رفضت الطلب» (59:7178). A row whose window runs out drops on the tick.
 // Foot outline «كل الطلبات الجديدة» → /bookings. 0 requests → Empty block (builder copy).
@@ -83,7 +84,7 @@ export function AwaitingCard({ data, now }) {
                 <li key={r.id} data-id={r.id}>
                   <Separator />
                   <div className="flex flex-col gap-3 py-4 md:max-lg:flex-row md:max-lg:items-center">
-                    <div className="flex min-w-0 flex-1 items-center gap-3">
+                    <div className="flex min-w-0 flex-1 items-center gap-3 md:max-lg:contents">
                       <Avatar initials={initialsOf(r.patient, f.locale)} />
                       <div className="flex min-w-0 flex-1 flex-col">
                         <span className="truncate type-label text-foreground">{name}</span>
@@ -91,7 +92,7 @@ export function AwaitingCard({ data, now }) {
                           {t('row', { service: f.pick(r.service), day: f.relDay(r.startsAt, now, t), time: f.time(r.startsAt) })}
                         </span>
                       </div>
-                      <CountdownChip deadline={r.deadline} now={now} format="minutes" onExpire={() => hide(r.id)} />
+                      <CountdownChip deadline={r.deadline} now={now} format="minutes" onExpire={() => hide(r.id)} className="md:max-lg:order-last" />
                     </div>
                     <div className="flex items-center gap-3 md:max-lg:shrink-0 md:max-lg:gap-2">
                       {buttons}
