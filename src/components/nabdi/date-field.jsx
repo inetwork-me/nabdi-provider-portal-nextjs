@@ -93,6 +93,7 @@ export function DateField({
         data-slot="date-field"
         data-display={long ? 'long' : 'short'}
         data-state={open ? 'open' : 'closed'}
+        data-placeholder={shown ? undefined : ''}
         className={cn(
           controlVariants({ size }),
           'justify-between text-start data-[state=open]:border-ring',
