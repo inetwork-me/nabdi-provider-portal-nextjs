@@ -36,7 +36,7 @@ const FIELD_OF = {
   ibanInvalid: 'iban', notSaudi: 'iban', sameAccount: 'iban',
   holderRequired: 'holder', nameRequired: 'holder', tooLong: 'holder',
   letterRequired: 'letter', letterType: 'letter', letterTooBig: 'letter',
-  otpWrong: 'otp', otpExpired: 'otp', tooManyTries: 'otp', otpNotSent: 'otp',
+  otpWrong: 'otp', otpExpired: 'otp', tooManyTries: 'otp', otpNotSent: 'otp', otpLocked: 'otp', tooManyCodes: 'otp',
 }
 
 /** Resend countdown in whole seconds (ticks once a second while > 0). */
@@ -83,7 +83,7 @@ export function ChangeBankDialog({ open, onOpenChange, data }) {
           notify.error(errorText(e.code))
           onOpenChange(false)
           router.refresh()
-        } else setErrors((x) => ({ ...x, otp: e.code === 'resendTooSoon' ? 'resendTooSoon' : 'otpNotSent' }))
+        } else setErrors((x) => ({ ...x, otp: ['resendTooSoon', 'otpLocked', 'tooManyCodes'].includes(e.code) ? e.code : 'otpNotSent' }))
       } finally {
         setSending(false)
       }

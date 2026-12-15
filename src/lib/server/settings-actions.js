@@ -12,8 +12,8 @@ import { validateIban, maskIban, last4Of, normalizeIban } from '@/lib/domain/iba
 import {
   ABOUT_MAX, BOOKING_CHANNELS, CITIES, CITY_NAMES, CR_RE, EMAIL_RE, FACILITY_TYPES, LANDLINE_RE, LETTER_MAX_BYTES, LETTER_TYPES, LICENCE_RE,
   ONLINE_METHODS, OTP_MAX_TRIES, PAYMENT_METHODS, PREF_CHANNELS, PREF_EVENTS, UNIFIED_RE, VAT_RE, WEBSITE_RE, appliesFromWeek, bankCheckDue,
-  formatLandline, inviteExpiry, isLastAdmin, isLocked, isOrgAdmin, keepsAChannel, modulesOffFrom, nabdiSwitch, normalizeUserMobile, otpState,
-  quietError, USER_MOBILE_RE, userStatus, withinBranches,
+  formatLandline, inviteExpiry, isLastAdmin, isLocked, isOrgAdmin, keepsAChannel, MANAGE_STATUS, manageError, modulesOffFrom, nabdiSwitch,
+  normalizeUserMobile, OTP_LOCK_MIN, OTP_MAX_SENDS, otpState, previousOnVerify, quietError, USER_MOBILE_RE, userStatus, withinBranches,
 } from '@/lib/domain/settings'
 import { IMAGE_MAX_BYTES, IMAGE_TYPES } from '@/lib/domain/help'
 
@@ -121,6 +121,7 @@ const sameName = (a, b) => ['ar', 'en'].some((k) => a?.[k] && b?.[k] && a[k].tri
  * New (no id): org admin only (403 orgOnly) → status 'pending-licence' (dev branch-verify makes it active).
  * Edit: org admin or an admin of that branch. Duplicate name → 409 duplicate. modules → branches[].modulesOff (Q3: only
  * NEW items stop; open visits / plans / money of the branch carry on). Bookings is core (never in modulesOff).
+ * `modules` left out (or a key of it left out) keeps the stored value (Wave 6 review m3); a new branch defaults to on.
  */
 export async function saveBranch({ body, s, now, user }) {
   const isNew = body.id == null
@@ -142,7 +143,8 @@ export async function saveBranch({ body, s, now, user }) {
   check(LICENCE_RE.test(licence), 'licenceInvalid', 422)
   const m = body.modules ?? {}
   check(isObj(m) && typeof (m.homeCare ?? true) === 'boolean' && typeof (m.services ?? true) === 'boolean', 'invalidBody')
-  const modulesOff = modulesOffFrom({ homeCare: m.homeCare ?? true, services: m.services ?? true })
+  const wasOff = old?.modulesOff ?? []
+  const modulesOff = modulesOffFrom({ homeCare: m.homeCare ?? !wasOff.includes('home-care'), services: m.services ?? !wasOff.includes('services') })
   const city = CITY_NAMES[body.cityKey]
   const address = { ar: [city.ar, district?.ar].filter(Boolean).join('، '), en: [city.en, district?.en].filter(Boolean).join(', ') }
   const fields = { name, short: name, cityKey: body.cityKey, city, district, phone: formatLandline(phone), licence, modulesOff, updatedAt: now, updatedBy: user.id }
@@ -200,8 +202,13 @@ export async function saveClinic({ body, s, now, user }) {
   let id = old?.id
   let clinic
   if (isNew) {
-    const n = clinics.filter((c) => c.branchId === branchId).length + 1
-    id = `cl-${branchId.slice(0, 2)}-${body.specialtyCode.toLowerCase()}-${n}`
+    // Wave 6 review M2: the whole branch id + the first free number, so two branches never share a clinic id.
+    const taken = new Set(clinics.map((c) => c.id))
+    const stem = `cl-${branchId}-${body.specialtyCode.toLowerCase()}`
+    let n = clinics.filter((c) => c.branchId === branchId).length + 1
+    while (taken.has(`${stem}-${n}`)) n++
+    id = `${stem}-${n}`
+    check(!taken.has(id), 'duplicate', 409)
     clinic = await insertRow('clinics', { id, branchId, ...fields, doctors: 0, onNabdi: body.onNabdi !== false, createdAt: now, createdBy: user.id })
   } else clinic = await patchRow('clinics', id, (c) => ({ ...c, ...fields }))
   if (doctorIds) {
@@ -241,10 +248,14 @@ export async function clinicVisibility({ body, s, now, user }) {
 // ── Users (§7.3, Q9, Q28, Q33, Q44) ────────────────────────────────────────────────────────────────────────────
 const initialsOf = (name) =>
   Object.fromEntries(['ar', 'en'].map((k) => [k, (name[k] ?? '').split(/\s+/).filter(Boolean).slice(0, 2).map((w) => (k === 'ar' ? w.replace(/^ال/, '') : w)[0] ?? '').join('').toUpperCase()]))
-/** The branch ids a user may hand out (Q28): org admin → 'all' or any; a branch admin → a subset of theirs (403 branchNotYours). */
+/**
+ * The branch ids a user may hand out (Q28): org admin → 'all' or any; a branch admin → a subset of theirs (403 branchNotYours).
+ * Wave 6 review B1: «كل الفروع» ('all') only from an all-branch admin — a non-admin on every branch gets 403 orgAdminOnly.
+ */
 function branchIdsFrom(s, v, branches) {
   if (v === 'all') {
     check(s.user?.branchIds === 'all', 'branchNotYours', 403)
+    check(isOrgAdmin(s.user, s.role), 'orgAdminOnly', 403)
     return 'all'
   }
   check(Array.isArray(v) && v.length > 0, 'branchRequired', 422)
@@ -260,15 +271,27 @@ const findUser = async (id) => {
   check(u, 'notFound')
   return { u, users }
 }
-/** A branch admin manages users whose branches are all theirs (Q28); else 403 forbidden. */
-const requireManage = (s, u) => check(withinBranches(s.user, u.branchIds), 'forbidden', 403)
+/**
+ * May the caller manage `u` (Q28 + Wave 6 review B1 / m5)? `manageError`: 409 owner (the org owner, for any change),
+ * 403 adminRoleOnly (a non-admin and an admin target), 403 orgAdminOnly (an all-branch admin target, caller not one),
+ * 403 forbidden (the target's branches aren't all the caller's). `change` false = resume / resend (owner allowed).
+ */
+async function requireManage(s, u, { change = true } = {}) {
+  const org = await readCollection('org')
+  const err = manageError({ actor: s.user, actorRole: s.role, target: u, ownerId: org.ownerUserId, change })
+  check(!err, err, MANAGE_STATUS[err])
+}
+/** B1: the admin role is given / removed by an admin only (403 adminRoleOnly). */
+const requireRole = (s, role) => check(role !== 'admin' || s.role === 'admin', 'adminRoleOnly', 403)
 const rowOf = async (s, now, id) => {
   const users = await readCollection('users')
   return userRow(users.find((u) => u.id === id), { s, now, users, rights: settingsRights(s) })
 }
 /**
  * invite { name {ar,en}|string, sex 'f'|'m', mobile 05xxxxxxxx (422 mobileInvalid), email (unique, 409 emailTaken),
- * role (422 roleRequired), branchIds 'all'|[ids] (≥ 1, own only for a branch admin), clinicId? (doctors) }
+ * role (422 roleRequired; admin only from an admin, 403 adminRoleOnly), branchIds 'all'|[ids] (≥ 1, own only for a
+ * branch admin; 'all' only from an all-branch admin), clinicId? (doctors: an existing clinic in one of the invite's
+ * branches, else 422 invalidBody — Wave 6 review m2) }
  * → a user 'invited' for 7 days (Q33), outbox invite SMS + email. → { user: UserRow }
  */
 export async function inviteUser({ body, s, now, user }) {
@@ -279,13 +302,19 @@ export async function inviteUser({ body, s, now, user }) {
   check(typeof body.email === 'string' && EMAIL_RE.test(body.email.trim()), 'emailInvalid', 422)
   const email = body.email.trim().toLowerCase()
   check(ROLES.includes(body.role), 'roleRequired', 422)
+  requireRole(s, body.role)
   const [users, branches] = await Promise.all([readCollection('users'), readCollection('branches')])
   check(!users.some((u) => u.email?.toLowerCase() === email), 'emailTaken', 409)
   const branchIds = branchIdsFrom(s, body.branchIds, branches)
+  const clinicId = body.role === 'doctor' && body.clinicId != null && body.clinicId !== '' ? body.clinicId : null
+  if (clinicId != null) {
+    const clinic = (await readCollection('clinics')).find((c) => c.id === clinicId)
+    check(typeof clinicId === 'string' && clinic && (branchIds === 'all' || branchIds.includes(clinic.branchId)), 'invalidBody', 422)
+  }
   const n = users.filter((u) => /^u-\d+$/.test(u.id)).length + 1
   const row = {
     id: `u-${n}`, role: body.role, name, initials: initialsOf(name), sex: body.sex ?? 'm', email, mobile, branchIds, status: 'invited', twoStep: true,
-    ...(body.role === 'doctor' && typeof body.clinicId === 'string' ? { clinicId: body.clinicId } : {}),
+    ...(clinicId ? { clinicId } : {}),
     invitedAt: now, inviteExpiresAt: inviteExpiry(now), invitedBy: user.id, pausedAt: null, pausedBy: null, lastSignInAt: null, devices: [],
     notificationPrefs: {}, prefs: { sidebarCollapsed: false },
   }
@@ -305,7 +334,7 @@ export async function acceptInvite({ body, s, now }) {
 /** resend-invite { id } — invited or expired → valid 7 more days from now (Q33), outbox again. */
 export async function resendInvite({ body, s, now }) {
   const { u } = await findUser(body.id)
-  requireManage(s, u)
+  await requireManage(s, u, { change: false })
   check(['invited', 'expired'].includes(userStatus(u, now)), 'notInvited', 409)
   await patchRow('users', u.id, (x) => ({ ...x, status: 'invited', inviteExpiresAt: inviteExpiry(now), resentAt: now }))
   await outbox([{ at: now, kind: 'invite', ref: u.id, to: { userId: u.id }, channels: ['sms', 'email'] }])
@@ -313,15 +342,19 @@ export async function resendInvite({ body, s, now }) {
 }
 /**
  * user-update { id, role?, branchIds?, title? } — not your own account (409 self); never leaves the org without an
- * all-branch active admin (409 lastAdmin). → { user }
+ * all-branch active admin (409 lastAdmin); not the owner (409 owner); admins / the admin role only by an admin (B1).
+ * → { user }
  */
 export async function updateUser({ body, s, now, user }) {
   const { u, users } = await findUser(body.id)
   check(u.id !== user.id, 'self', 409)
-  requireManage(s, u)
+  // A title-only edit isn't a demotion: the owner keeps it editable by whoever may manage them.
+  const scoping = ('role' in body && body.role !== u.role) || ('branchIds' in body && JSON.stringify(body.branchIds) !== JSON.stringify(u.branchIds))
+  await requireManage(s, u, { change: scoping })
   const f = {}
   if ('role' in body) {
     check(ROLES.includes(body.role), 'roleRequired', 422)
+    requireRole(s, body.role)
     f.role = body.role
   }
   if ('branchIds' in body) f.branchIds = branchIdsFrom(s, body.branchIds, await readCollection('branches'))
@@ -332,11 +365,11 @@ export async function updateUser({ body, s, now, user }) {
   await patchRow('users', u.id, (x) => ({ ...x, ...f, updatedAt: now, updatedBy: user.id }))
   return { user: await rowOf(s, now, u.id) }
 }
-/** user-pause { id } — active → paused (not self 409 self, not the last admin 409 lastAdmin, 409 alreadyPaused). */
+/** user-pause { id } — active → paused (not self 409 self, not the last admin 409 lastAdmin, not the owner 409 owner, 409 alreadyPaused). */
 export async function pauseUser({ body, s, now, user }) {
   const { u, users } = await findUser(body.id)
   check(u.id !== user.id, 'self', 409)
-  requireManage(s, u)
+  await requireManage(s, u)
   check(u.status !== 'paused', 'alreadyPaused', 409)
   check(userStatus(u, now) === 'active', 'wrongStatus', 409)
   check(!isLastAdmin(u, users), 'lastAdmin', 409)
@@ -346,7 +379,7 @@ export async function pauseUser({ body, s, now, user }) {
 /** user-resume { id } — paused → active (Q9, «رجّع الدخول»; 409 notPaused). */
 export async function resumeUser({ body, s, now, user }) {
   const { u } = await findUser(body.id)
-  requireManage(s, u)
+  await requireManage(s, u, { change: false })
   check(u.status === 'paused', 'notPaused', 409)
   await patchRow('users', u.id, (x) => ({ ...x, status: 'active', pausedAt: null, pausedBy: null, resumedAt: now, resumedBy: user.id }))
   return { user: await rowOf(s, now, u.id) }
@@ -398,15 +431,20 @@ export async function savePaymentMethod({ body, s }) {
 
 // ── Bank change (§7.2, Q29–Q31) ────────────────────────────────────────────────────────────────────────────────
 const devCode = (otp) => (process.env.NODE_ENV !== 'production' && otp?.code ? { demoCode: otp.code } : {})
-const otpView = (otp) => ({ ...otpState(otp, otp?.sentAtMs ? Date.now() - otp.sentAtMs : 0) })
+const otpView = (otp) => ({ ...otpState(otp, otp?.sentAtMs ? Date.now() - otp.sentAtMs : 0, Date.now()) })
+const LOCK_MS = OTP_LOCK_MIN * 60000
 /**
  * bank-change (org admin, flow contract-bank):
  *   { step: 'send-code' } — the dialog opened: a fresh 6-digit code to the owner's mobile (outbox bank-otp), valid 10 min,
  *     5 tries. 409 pendingExists while a change waits. → { otp: { state, resendIn, triesLeft }, ownerLast4, demoCode (dev) }
- *   { step: 'resend' } — same, 429 resendTooSoon within 60 s of the last code.
+ *     A live code is kept (no new SMS; the current state comes back) — reopening the dialog never resets the tries.
+ *   { step: 'resend' } — a new code; 429 resendTooSoon within 60 s of the last code (send-code too).
+ *   Wave 6 review M1: 5 wrong tries lock the change for 15 min (429 otpLocked, { lockedFor } minutes); at most 5 codes
+ *   per round — the 6th request locks it the same way (429 tooManyCodes); after the lock a new round starts.
  *   { step: 'submit', iban, holder {ar,en}|string, letter {name,size,type}, otp } — 422 ibanInvalid / notSaudi /
- *     sameAccount / holderRequired / letterRequired / letterType / letterTooBig; OTP: 410 otpExpired (none or ≥ 10 min),
- *     422 otpWrong (counts a try), 429 tooManyTries (5 wrong). → org.bankChange pending, dueAt +1 working day,
+ *     sameAccount / holderRequired / letterRequired / letterType / letterTooBig; OTP: 429 otpLocked (the 15-min lock),
+ *     410 otpExpired (none or ≥ 10 min), 422 otpWrong (counts a try; the 5th wrong one locks → 429 otpLocked).
+ *     → org.bankChange pending, dueAt +1 working day,
  *     appliesFromWeek (Q29, projected from dueAt; fixed again at verification). Outbox to owner + account manager.
  *     → { change }
  * The old account keeps every payout until verified (and until the first week that opens after it, Q29).
@@ -418,8 +456,18 @@ export async function bankChange({ body, s, now, user }) {
   const users = await readCollection('users')
   const owner = users.find((u) => u.id === org.ownerUserId)
   if (body.step === 'send-code' || body.step === 'resend') {
-    if (body.step === 'resend' && org.bankOtp?.sentAtMs) check(otpView(org.bankOtp).resendIn === 0, 'resendTooSoon', 429)
-    const bankOtp = { code: String(randomInt(100000, 1000000)), sentAt: now, sentAtMs: Date.now(), tries: 0, by: user.id }
+    const cur = otpView(org.bankOtp)
+    check(cur.state !== 'locked', 'otpLocked', 429, { lockedFor: cur.lockedFor ?? OTP_LOCK_MIN })
+    if (body.step === 'send-code' && cur.state === 'live') return { otp: cur, ownerLast4: owner?.mobile?.slice(-4) ?? null, ...devCode(org.bankOtp) }
+    if (org.bankOtp?.sentAtMs) check(cur.resendIn === 0, 'resendTooSoon', 429, { resendIn: cur.resendIn })
+    // A round = the codes since the last lock (or the last change). Past OTP_MAX_SENDS → lock + 429 tooManyCodes.
+    const prev = org.bankOtp?.lockedUntilMs ? null : org.bankOtp
+    const sends = (prev?.sends ?? (prev?.code ? 1 : 0)) + 1
+    if (sends > OTP_MAX_SENDS) {
+      await updateCollection('org', (o) => ({ ...o, bankOtp: { ...o.bankOtp, code: null, lockedUntilMs: Date.now() + LOCK_MS, sends: 0 } }))
+      check(false, 'tooManyCodes', 429, { lockedFor: OTP_LOCK_MIN })
+    }
+    const bankOtp = { code: String(randomInt(100000, 1000000)), sentAt: now, sentAtMs: Date.now(), tries: 0, sends, by: user.id }
     await updateCollection('org', (o) => ({ ...o, bankOtp }))
     await outbox([{ at: now, kind: 'bank-otp', to: { userId: owner?.id ?? null }, channels: ['sms'] }])
     return { otp: otpView(bankOtp), ownerLast4: owner?.mobile?.slice(-4) ?? null, ...devCode(bankOtp) }
@@ -433,13 +481,16 @@ export async function bankChange({ body, s, now, user }) {
   // OTP last: a wrong code counts a try (written before the error, outside the change).
   const otp = org.bankOtp
   const st = otpView(otp)
+  check(st.state !== 'locked', 'otpLocked', 429, { lockedFor: st.lockedFor ?? OTP_LOCK_MIN })
   check(st.state !== 'none' && st.state !== 'expired', 'otpExpired', 410)
-  check(st.state !== 'locked', 'tooManyTries', 429)
   check(typeof body.otp === 'string' && /^\d{6}$/.test(body.otp), 'otpWrong', 422)
   if (body.otp !== otp.code) {
     const tries = (otp.tries ?? 0) + 1
-    await updateCollection('org', (o) => ({ ...o, bankOtp: { ...o.bankOtp, tries } }))
-    check(false, tries >= OTP_MAX_TRIES ? 'tooManyTries' : 'otpWrong', tries >= OTP_MAX_TRIES ? 429 : 422, { triesLeft: Math.max(0, OTP_MAX_TRIES - tries) })
+    // M1: the 5th wrong try drops the code and locks the change for 15 min (a new code can't reset the tries).
+    const locked = tries >= OTP_MAX_TRIES
+    await updateCollection('org', (o) => ({ ...o, bankOtp: { ...o.bankOtp, tries, ...(locked ? { code: null, lockedUntilMs: Date.now() + LOCK_MS, sends: 0 } : {}) } }))
+    if (locked) check(false, 'otpLocked', 429, { lockedFor: OTP_LOCK_MIN, triesLeft: 0 })
+    check(false, 'otpWrong', 422, { triesLeft: Math.max(0, OTP_MAX_TRIES - tries) })
   }
   const dueAt = bankCheckDue(now)
   const change = {
@@ -459,6 +510,8 @@ export async function bankChange({ body, s, now, user }) {
  * Dev only: bank-verify { outcome: 'verified'|'rejected', note? } — Nabdi's check of the pending change.
  * verified → org.bank = the new account with fromWeek = the first week that opens after now (Q29), org.bankPrevious = the
  * old one (payoutBankFor pays earlier weeks there). rejected → bankChange.status rejected (the card shows it).
+ * Wave 6 review m4: a second change verified before the first one started keeps the first change's bankPrevious (the
+ * account this week opened with), so the week's payout account never moves (previousOnVerify).
  * Both write a `bank-change` notification. → { outcome, fromWeek }
  */
 export async function verifyBank({ body, s, now }) {
@@ -473,7 +526,7 @@ export async function verifyBank({ body, s, now }) {
     const decided = { ...o.bankChange, status: body.outcome, decidedAt: now, note: body.note ?? null, appliesFromWeek: fromWeek }
     if (body.outcome === 'rejected') return { ...o, bankChange: decided }
     const bank = { name: ch.bankName, holder: ch.holder, ibanMasked: ch.ibanMasked, last4: ch.last4, verified: true, iban: ch.iban, bankCode: ch.bankCode, verifiedAt: now, fromWeek }
-    return { ...o, bankPrevious: o.bank, bank, bankChange: decided }
+    return { ...o, bankPrevious: previousOnVerify(o, now), bank, bankChange: decided }
   })
   await addNotification({ kind: 'bank-change', ref: ch.id, data: { outcome: body.outcome, last4: ch.last4, fromWeek } }, { now })
   return { outcome: body.outcome, fromWeek }

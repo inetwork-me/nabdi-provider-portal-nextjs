@@ -125,6 +125,11 @@
     "notOnNabdi": "This specialty isn’t on Nabdi, so it can’t show there",
     "noLiveService": "It shows once it has at least one live service",
     "fileTooBig": "The file is too big",
-    "fileType": "This file type isn’t allowed"
+    "fileType": "This file type isn’t allowed",
+    "owner": "You can't change the account owner",
+    "adminRoleOnly": "Only an admin can change admins or give the admin role",
+    "orgAdminOnly": "Only an admin on all branches can do this",
+    "otpLocked": "Too many tries. Try again in 15 minutes",
+    "tooManyCodes": "Too many codes requested. Try again in 15 minutes"
   }
 }

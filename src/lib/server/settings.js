@@ -12,7 +12,8 @@ import { isBookable } from '@/lib/domain/services'
 import {
   BOOKING_CHANNELS, CITIES, CITY_NAMES, CLINICS_FIRST, FACILITY_TYPES, LOCKED, PAYMENT_METHODS, PREF_CHANNELS, PREF_GROUPS, QUIET_TIMES,
   USERS_PER_PAGE, assignableBranches, branchModulesLabel, branchStatus, channelOnAnywhere, doctorLine, facilityPrefs, inviteDaysLeft,
-  isLastAdmin, isOrgAdmin, maskUserMobile, methodOn, mobileLast4, modulesOf, nabdiSwitch, otpState, payoutNote, prefsFor, sortUsers, userStatus, withinBranches,
+  isLastAdmin, isOrgAdmin, manageError, maskUserMobile, methodOn, mobileLast4, modulesOf, nabdiSwitch, openHomeCareItems, otpState, payoutNote, prefsFor,
+  rolesAssignable, sortUsers, userStatus,
 } from '@/lib/domain/settings'
 import { effectiveStatus } from '@/lib/domain/pause'
 
@@ -89,14 +90,13 @@ export async function branchesPage(s) {
   const [branches, clinics, visits, plans] = await Promise.all(['branches', 'clinics', 'visits', 'carePlans'].map((c) => readCollection(c)))
   const rights = settingsRights(s)
   const mine = mineIds(s)
-  const OPEN = ['awaiting-assignment', 'assigned', 'on-the-way', 'in-session']
   return {
     rows: branches.map((b) => ({
       id: b.id, name: b.name, short: short(b), main: Boolean(b.main), address: b.address, phone: b.phone, cityKey: b.cityKey ?? null, city: b.city,
       district: b.district ?? null, licence: b.licence ?? null, status: branchStatus(b, effectiveStatus(b.bookingsStatus, now)),
       clinics: clinics.filter((c) => c.branchId === b.id).length, modulesOff: b.modulesOff ?? [], modules: modulesOf(b.modulesOff ?? []),
       modulesLabel: branchModulesLabel(b.modulesOff), channelsOff: b.channelsOff ?? [],
-      openVisits: visits.filter((v) => v.branchId === b.id && OPEN.includes(v.status)).length + plans.filter((p) => p.branchId === b.id && p.status === 'active').length,
+      openVisits: openHomeCareItems(b.id, visits, plans),
       canEdit: rights.branches && (rights.orgAdmin || mine.has(b.id)),
     })),
     cities: CITIES.map((k) => ({ key: k, name: CITY_NAMES[k] })),
@@ -150,6 +150,7 @@ export async function clinicsPage(s, { branch = null, status = 'all', all = fals
  * usersPage(s, { page = 1 }) → { stats: { users, branches, roles: 6, pending: { count, daysLeft (nearest, ceil) },
  *   twoStep: 'all' }, rows: UserRow[8], page, pages, total, from, to, perPage, roles, branches: [{ id, name, short }],
  *   assignable (branch ids this user may hand out), rights }
+ * `roles` = the roles this user may hand out (Wave 6 review B1: the admin role only by an admin).
  * UserRow = { id, name, initials, sex, email, mobileMasked («05•• ••• 2290», Q44), role, title (gendered {ar,en}|null),
  *   roleLabel (ROLE_LABELS), branchIds ('all'|[]), status: active|invited|expired|paused, daysLeft (invited), self,
  *   can: { edit, pause, resume, resend } }
@@ -167,26 +168,32 @@ export async function usersPage(s, { page = 1 } = {}) {
   const days = invited.map((u) => inviteDaysLeft(u, now)).filter((d) => d != null)
   return {
     stats: { users: total, branches: branches.length, roles: ROLES.length, pending: { count: invited.length, daysLeft: days.length ? Math.min(...days) : null }, twoStep: users.every((u) => u.twoStep !== false) ? 'all' : 'some' },
-    rows: slice.map((u) => userRow(u, { s, now, users, rights })),
+    rows: slice.map((u) => userRow(u, { s, now, users, rights, ownerId: s.org?.ownerUserId ?? null })),
     page: p, pages, total, perPage: USERS_PER_PAGE, from: total ? (p - 1) * USERS_PER_PAGE + 1 : 0, to: Math.min(p * USERS_PER_PAGE, total),
-    roles: ROLES.map((r) => ({ key: r, label: ROLE_LABELS[r] })),
+    roles: rolesAssignable(s.role, ROLES).map((r) => ({ key: r, label: ROLE_LABELS[r] })),
     branches: branches.map((b) => ({ id: b.id, name: b.name, short: short(b) })),
     assignable: assignableBranches(s.user, branches),
     rights,
   }
 }
-/** One users-table row (also returned by the user actions). */
-export function userRow(u, { s, now, users, rights = settingsRights(s) }) {
+/**
+ * One users-table row (also returned by the user actions). `can` follows the action rules (Wave 6 review B1 / m5):
+ * `manageError` — the owner is never paused / edited, a non-admin never manages an admin, only an all-branch admin
+ * manages another all-branch admin, and the target's branches must all be the caller's.
+ */
+export function userRow(u, { s, now, users, rights = settingsRights(s), ownerId = null }) {
   const st = userStatus(u, now)
   const self = u.id === s.user?.id
-  const manage = rights.users && withinBranches(s.user, u.branchIds)
+  const ctx = { actor: s.user, actorRole: s.role, target: u, ownerId }
+  const manage = rights.users && !manageError({ ...ctx, change: false })
+  const change = manage && !manageError(ctx)
   return {
     id: u.id, name: u.name, initials: u.initials, sex: u.sex ?? null, email: u.email, mobileMasked: maskUserMobile(u.mobile),
     role: u.role, title: u.title ?? null, roleLabel: ROLE_LABELS[u.role] ?? null, branchIds: u.branchIds, status: st,
     daysLeft: st === 'invited' ? inviteDaysLeft(u, now) : null, invitedAt: u.invitedAt ?? null, pausedAt: u.pausedAt ?? null, self,
     can: {
-      edit: manage && !self,
-      pause: manage && !self && st === 'active' && !isLastAdmin(u, users),
+      edit: change && !self,
+      pause: change && !self && st === 'active' && !isLastAdmin(u, users),
       resume: manage && st === 'paused',
       resend: manage && (st === 'invited' || st === 'expired'),
     },
@@ -261,6 +268,7 @@ export async function bankPage(s) {
   const owner = users.find((u) => u.id === org.ownerUserId)
   const ch = org.bankChange
   const elapsed = org.bankOtp?.sentAtMs ? Date.now() - org.bankOtp.sentAtMs : 0
+  // M1: the 15-min lock (5 wrong tries / too many codes) reads real time too.
   return {
     bank: orgView && b ? { name: b.name, holder: b.holder, ibanMasked: b.ibanMasked, last4: b.last4, verified: Boolean(b.verified), bankCode: b.bankCode ?? null } : null,
     last: orgView && sent ? { amountHalalas: lastW.net, at: sent.sentAt, week: sent.weekStart } : null,
@@ -269,7 +277,7 @@ export async function bankPage(s) {
     change: orgView && ch ? { id: ch.id, ibanMasked: ch.ibanMasked, last4: ch.last4, bankName: ch.bankName, holder: ch.holder, letter: ch.letter, requestedAt: ch.requestedAt, requestedBy: ch.requestedBy, status: ch.status, dueAt: ch.dueAt, appliesFromWeek: ch.appliesFromWeek, decidedAt: ch.decidedAt ?? null, note: ch.note ?? null } : null,
     currentPayday: settlementWeek(collecting).payday,
     owner: { last4: mobileLast4(owner?.mobile) },
-    otp: { ...otpState(org.bankOtp, elapsed) },
+    otp: { ...otpState(org.bankOtp, elapsed, Date.now()) },
     methods: { ...Object.fromEntries(PAYMENT_METHODS.map((k) => [k, methodOn(org.paymentMethods, k)])), bankTransferLocked: Boolean(org.paymentMethods?.bankTransfer?.locked), madaPct: org.paymentStats?.madaPct ?? null },
     gateway: 'myfatoorah',
     rights,

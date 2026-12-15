@@ -29,6 +29,20 @@ export function branchModulesLabel(modulesOff = []) {
 /** Sheet checkboxes ↔ modulesOff: { homeCare, services } (true = on). Bookings & cases is core (always on). */
 export const modulesOf = (modulesOff = []) => ({ bookings: true, homeCare: !modulesOff.includes('home-care'), services: !modulesOff.includes('services') })
 export const modulesOffFrom = ({ homeCare = true, services = true } = {}) => [...(homeCare ? [] : ['home-care']), ...(services ? [] : ['services'])]
+/**
+ * Home care items that keep a switched-off branch in «closing down» mode (Wave 6 review M3): visits not finished yet
+ * and care plans not done (active or paused). Also the Branch sheet alert count (branchesPage.openVisits).
+ */
+export const HC_OPEN_VISITS = ['awaiting-assignment', 'assigned', 'on-the-way', 'in-session']
+export const HC_OPEN_PLANS = ['active', 'paused']
+export const openHomeCareItems = (branchId, visits = [], plans = []) =>
+  visits.filter((v) => v.branchId === branchId && HC_OPEN_VISITS.includes(v.status)).length + plans.filter((p) => p.branchId === branchId && HC_OPEN_PLANS.includes(p.status)).length
+/**
+ * Modules a branch keeps in «closing down» mode (M3): switched off (modulesOff) but with open items → ['home-care'] or [].
+ * In this mode the module stays in the nav and its pages load, finishing actions work, and every create is refused.
+ */
+export const closingModulesOf = (branch, visits, plans) =>
+  (branch?.modulesOff ?? []).includes('home-care') && openHomeCareItems(branch.id, visits, plans) > 0 ? ['home-care'] : []
 
 /**
  * Branch status badge: a branch still waiting for Nabdi's licence check → 'pending-licence' (warning «بانتظار تحقق نبضي»);
@@ -124,18 +138,46 @@ export const assignableBranches = (user, branches) => (user?.branchIds === 'all'
 export const withinBranches = (user, ids) => user?.branchIds === 'all' || (ids !== 'all' && Array.isArray(ids) && ids.every((id) => user?.branchIds?.includes(id)))
 /** Q28: org-wide sections need an admin on every branch. */
 export const isOrgAdmin = (user, role) => role === 'admin' && user?.branchIds === 'all'
+/** A user who may act (sign in): not paused, not still invited (§7.3; Wave 6 review m1). */
+export const isActiveUser = (user) => Boolean(user) && (user.status ?? 'active') === 'active'
+/**
+ * Wave 6 review B1 / m5: why `actor` (role `actorRole`) may not manage `target` (edit role / branches, pause, resume,
+ * resend) → an error key, or null when allowed. Checked in this order:
+ *   'owner'         (409) the org owner (org.ownerUserId, the bank OTP recipient) can't be paused, demoted or re-scoped
+ *                         by anyone (`change` false = a harmless action such as resume, allowed);
+ *   'adminRoleOnly' (403) a non-admin (even with «المستخدمون والصلاحيات» = can) never manages an admin;
+ *   'orgAdminOnly'  (403) only an all-branch admin manages another all-branch admin;
+ *   'forbidden'     (403) the target's branches must all be the actor's (Q28).
+ */
+export function manageError({ actor, actorRole, target, ownerId, change = true }) {
+  if (!target) return 'notFound'
+  if (change && ownerId && target.id === ownerId) return 'owner'
+  if (target.role === 'admin' && actorRole !== 'admin') return 'adminRoleOnly'
+  if (isOrgAdmin(target, target.role) && !isOrgAdmin(actor, actorRole)) return 'orgAdminOnly'
+  if (!withinBranches(actor, target.branchIds)) return 'forbidden'
+  return null
+}
+export const MANAGE_STATUS = { owner: 409, adminRoleOnly: 403, orgAdminOnly: 403, forbidden: 403, notFound: 404 }
+/** B1: the admin role is given (or removed) by an admin only; 'all' branches by an all-branch admin only. */
+export const rolesAssignable = (actorRole, roles) => (actorRole === 'admin' ? roles : roles.filter((r) => r !== 'admin'))
 
 // ── Bank change (§7.2, Q29–Q31) ──────────────────────────────────────────────────────────────────────────────────
 export const OTP_TTL_MIN = 10
 export const OTP_MAX_TRIES = 5
 export const OTP_RESEND_SEC = 60
+/** Wave 6 review M1: 5 wrong tries (or 5 codes in one round) lock the change for 15 min. */
+export const OTP_LOCK_MIN = 15
+export const OTP_MAX_SENDS = 5
 export const LETTER_TYPES = ['application/pdf', 'image/jpeg', 'image/png']
 export const LETTER_MAX_BYTES = 5 * 1024 * 1024
 /**
  * The OTP's state from the REAL time elapsed since it was sent (OTP windows are real-time UX; the fixed demo clock
  * never moves): 'none' | 'expired' (≥ 10 min) | 'locked' (5 wrong tries) | 'live'. resendIn = seconds until a resend.
+ * `nowMs` (real time) reads the 15-min lock (`otp.lockedUntilMs`): while it runs → 'locked' + `lockedFor` (minutes left).
  */
-export function otpState(otp, elapsedMs) {
+export function otpState(otp, elapsedMs, nowMs = null) {
+  const lockLeft = otp?.lockedUntilMs && nowMs != null ? otp.lockedUntilMs - nowMs : 0
+  if (lockLeft > 0) return { state: 'locked', resendIn: Math.ceil(lockLeft / 1000), triesLeft: 0, lockedFor: Math.ceil(lockLeft / 60000) }
   if (!otp?.code) return { state: 'none', resendIn: 0, triesLeft: OTP_MAX_TRIES }
   const resendIn = Math.max(0, Math.ceil((OTP_RESEND_SEC * 1000 - elapsedMs) / 1000))
   const triesLeft = Math.max(0, OTP_MAX_TRIES - (otp.tries ?? 0))
@@ -157,6 +199,16 @@ export const appliesFromWeek = (at) => addDays(weekStart(at), 7)
 export function payoutBankFor(org, week) {
   const cur = org?.bank ?? null
   if (cur?.fromWeek && week < cur.fromWeek && org?.bankPrevious) return org.bankPrevious
+  return cur
+}
+/**
+ * Wave 6 review m4: the `bankPrevious` to keep when a new change is verified at `at`. While the current account hasn't
+ * started yet (its fromWeek is still ahead), the weeks before it stay on the account they opened with (the old
+ * bankPrevious); a second change in the same week replaces only the account that hadn't started.
+ */
+export function previousOnVerify(org, at) {
+  const cur = org?.bank ?? null
+  if (cur?.fromWeek && org?.bankPrevious && weekStart(at) < cur.fromWeek) return org.bankPrevious
   return cur
 }
 /**
