@@ -155,13 +155,18 @@ export async function requestsFor(s, { status = 'awaiting-reply' } = {}) {
  * KPI row of New requests: awaiting + nextExpirySec from data; the rest from settings.bookingStats (seeded, the
  * history isn't seeded) plus the replies made since bookingStats.asOf (accept → acceptedToday+1, decline →
  * declinedWeek+1). → { awaiting, nextExpiryMin, acceptancePct, acceptanceDeltaPct, avgReplyMin, acceptedToday,
- * receivedToday, declinedWeek, declinedFewerThanLastWeek }
+ * receivedToday, declinedWeek, declinedFewerThanLastWeek, noData }
+ *
+ * Wave 7 review m2: settings.bookingStats is org-wide, so only a user on every branch (branchIds 'all') reads it. A
+ * branch-scoped user gets numbers from the requests in their scope (branchStats); with none in the last 30 days the
+ * rate / average reply are null (UI «—») and noData is true.
  */
 export async function requestStats(s) {
   await requireBookings(s)
   const now = nowOf(s)
   const awaiting = await requestsFor(s)
   const all = (await readCollection('requests')).filter(inScope(s))
+  if (s.user?.branchIds !== 'all') return { awaiting: awaiting.length, ...nextExpiry(awaiting), ...branchStats(all, now) }
   const st = s.settings.bookingStats ?? {}
   const since = (r) => r.repliedAt && r.repliedBy && Date.parse(r.repliedAt) >= Date.parse(st.asOf ?? now)
   const acceptedLive = all.filter((r) => r.status === 'accepted' && since(r)).length
@@ -169,8 +174,8 @@ export async function requestStats(s) {
   const declinedWeek = (st.declinedWeek ?? 0) + declinedLive
   return {
     awaiting: awaiting.length,
-    nextExpirySec: awaiting[0]?.secondsLeft ?? null,
-    nextExpiryMin: awaiting.length ? Math.floor(awaiting[0].secondsLeft / 60) : null,
+    ...nextExpiry(awaiting),
+    noData: false,
     acceptancePct: st.acceptancePct ?? null,
     acceptanceDeltaPct: st.acceptanceDeltaPct ?? null,
     avgReplyMin: st.avgReplyMin ?? null,
@@ -178,6 +183,41 @@ export async function requestStats(s) {
     receivedToday: st.receivedToday ?? null,
     declinedWeek,
     declinedFewerThanLastWeek: Math.max(0, (st.declinedLastWeek ?? declinedWeek) - declinedWeek),
+  }
+}
+const nextExpiry = (awaiting) => ({
+  nextExpirySec: awaiting[0]?.secondsLeft ?? null,
+  nextExpiryMin: awaiting.length ? Math.floor(awaiting[0].secondsLeft / 60) : null,
+})
+const DAY_MS = 86_400_000
+const STATS_DAYS = 30
+/**
+ * The KPI numbers of a branch-scoped user, from the in-scope requests (m2). Rate = accepted ÷ (accepted + declined +
+ * expired) of the last 30 days; average reply = mean of repliedAt − createdAt (min 1). No request in 30 days → noData.
+ */
+function branchStats(rows, now) {
+  const t = Date.parse(now)
+  const today = dayOf(now)
+  const age = (iso) => (iso ? t - Date.parse(iso) : Infinity)
+  const recent = rows.filter((r) => age(r.createdAt) <= STATS_DAYS * DAY_MS)
+  const declinedIn = (from, to) => rows.filter((r) => r.status === 'declined' && age(r.repliedAt) >= from * DAY_MS && age(r.repliedAt) < to * DAY_MS).length
+  const declinedWeek = declinedIn(0, 7)
+  const base = {
+    acceptedToday: rows.filter((r) => r.status === 'accepted' && r.repliedAt && dayOf(r.repliedAt) === today).length,
+    receivedToday: rows.filter((r) => r.createdAt && dayOf(r.createdAt) === today).length,
+    declinedWeek,
+    declinedFewerThanLastWeek: Math.max(0, declinedIn(7, 14) - declinedWeek),
+    acceptanceDeltaPct: null,
+  }
+  if (!recent.length) return { ...base, noData: true, acceptancePct: null, avgReplyMin: null }
+  const decided = recent.filter((r) => ['accepted', 'declined', 'expired'].includes(r.status))
+  const accepted = decided.filter((r) => r.status === 'accepted').length
+  const replies = recent.filter((r) => ['accepted', 'declined'].includes(r.status) && r.repliedAt).map((r) => (Date.parse(r.repliedAt) - Date.parse(r.createdAt)) / 60_000)
+  return {
+    ...base,
+    noData: false,
+    acceptancePct: decided.length ? Math.round((100 * accepted) / decided.length) : null,
+    avgReplyMin: replies.length ? Math.max(1, Math.round(replies.reduce((a, b) => a + b, 0) / replies.length)) : null,
   }
 }
 

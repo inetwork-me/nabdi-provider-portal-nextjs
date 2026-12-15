@@ -33,7 +33,7 @@ import {
  *     buttons the role may press; the card itself shows by section presence),
  *   setup: setupState (Q16: { steps[5] { key, href, required, done }, done, total, complete, next }), empty (Show Empty:
  *     setup not complete, or dev `?state=empty` → forceEmpty), manager: { name{ar,en}, initials, … } | null (Q29),
- *   kpis: { today?: { count, nabdi, online, walkin }, awaiting?: { count, nearestMin }, acceptance?: { pct, avgReplyMin },
+ *   kpis: { today?: { count, nabdi, online, walkin }, awaiting?: { count, nearestMin }, acceptance?: { pct, avgReplyMin, noData } (pct / avgReplyMin null = «—»; m2),
  *     settlement?: { kind 'paying-today' | 'collecting', net, sentAt, payday }, homeCare?: { visitsToday, done, awaiting,
  *     late } (coordinator's KPI row, Q6) } — a missing key = hidden for the role,
  *   awaiting?: { total, nearestSec, rows: requestsFor rows (3 nearest; the Bookings request-card shape) },
@@ -100,8 +100,9 @@ export async function dashboardFor(s, { forceEmpty = false } = {}) {
     if (ok(requests)) {
       const { rows, stats } = requests
       out.awaiting = { total: rows.length, nearestSec: rows[0]?.secondsLeft ?? null, rows: rows.slice(0, 3) }
-      kpis.awaiting = { count: rows.length, nearestMin: stats.nextExpiryMin }
-      kpis.acceptance = { pct: stats.acceptancePct, avgReplyMin: stats.avgReplyMin }
+      // Rounded up like the card's CountdownChip, so KPI and chip agree (Wave 7 review m1; requestStats floors for Bookings).
+      kpis.awaiting = { count: rows.length, nearestMin: rows.length ? Math.ceil(rows[0].secondsLeft / 60) : null }
+      kpis.acceptance = { pct: stats.acceptancePct, avgReplyMin: stats.avgReplyMin, noData: stats.noData }
     } else out.awaiting = kpis.awaiting = kpis.acceptance = { error: true }
   }
   if (todayData) {

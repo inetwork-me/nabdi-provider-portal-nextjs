@@ -22,7 +22,7 @@ vi.mock('@/i18n/navigation', () => ({
   },
 }))
 
-const { resetStore, readCollection } = await import('@/lib/server/store')
+const { resetStore, readCollection, updateCollection } = await import('@/lib/server/store')
 const { getSession } = await import('@/lib/server/session')
 const DASH = await import('@/lib/server/dashboard')
 const HELP = await import('@/lib/server/help')
@@ -42,6 +42,11 @@ async function call(name, body, { role = 'admin' } = {}) {
 async function sessionAs(role) {
   env.role = role
   return getSession()
+}
+/** Sign in as a specific seeded user (no `pp_as` cookie: settings.currentUserId). */
+async function sessionOf(userId) {
+  await updateCollection('settings', (x) => ({ ...x, currentUserId: userId }))
+  return sessionAs(null)
 }
 const user = async (id) => (await readCollection('users')).find((u) => u.id === id)
 
@@ -80,8 +85,9 @@ describe('dashboardFor (map §1.3, §6.1) — never redirects', () => {
     expect(d.empty).toBe(false)
     expect(d.setup).toMatchObject({ done: 5, complete: true })
     expect(d.kpis.today).toEqual({ count: 24, nabdi: 15, online: 5, walkin: 4 })
-    expect(d.kpis.awaiting).toEqual({ count: 4, nearestMin: 3 })
-    expect(d.kpis.acceptance).toEqual({ pct: 96, avgReplyMin: 6 })
+    expect(d.kpis.awaiting).toEqual({ count: 4, nearestMin: 4 }) // 185 s left → «4 min», like the card's chip (m1)
+    expect(d.awaiting.nearestSec).toBe(185)
+    expect(d.kpis.acceptance).toEqual({ pct: 96, avgReplyMin: 6, noData: false }) // Sarah is on every branch: org stats
     expect(d.kpis.settlement).toMatchObject({ kind: 'paying-today', net: 3468575 })
     expect(d.awaiting.rows.map((r) => r.id)).toEqual(['NB-B-4823', 'NB-B-4822', 'NB-B-4821'])
     expect(d.awaiting.total).toBe(4)
@@ -148,6 +154,32 @@ describe('dashboardFor (map §1.3, §6.1) — never redirects', () => {
     expect(d.alerts.map((a) => a.kind)).toEqual(['paused', 'refund', 'service'])
     expect(d.rights.reports).toBe(true)
   })
+  it('m2: a branch admin with no requests in scope gets no rate / reply time (UI «—»), not the org-wide stats', async () => {
+    const s = await sessionOf('u-turki')
+    expect(s.branch.id).toBe('naseem')
+    const d = await DASH.dashboardFor(s)
+    expect(d.kpis.awaiting).toEqual({ count: 0, nearestMin: null })
+    expect(d.kpis.acceptance).toEqual({ pct: null, avgReplyMin: null, noData: true })
+    const { requestStats } = await import('@/lib/server/bookings')
+    expect(await requestStats(s)).toMatchObject({ acceptancePct: null, avgReplyMin: null, acceptedToday: 0, receivedToday: 0, declinedWeek: 0, noData: true })
+  })
+  it('m2: branch-scoped users get the rate / reply time of their own branch requests', async () => {
+    const base = (await readCollection('requests'))[0]
+    const req = (id, status, createdAt, repliedAt) => ({ ...base, id, branchId: 'naseem', status, createdAt, repliedAt, repliedBy: repliedAt ? 'u-hind' : null })
+    await updateCollection('requests', (rows) => [
+      ...rows,
+      req('NB-B-9001', 'accepted', '2026-12-13T09:00:00+03:00', '2026-12-13T09:04:00+03:00'),
+      req('NB-B-9002', 'accepted', '2026-12-12T09:00:00+03:00', '2026-12-12T09:06:00+03:00'),
+      req('NB-B-9003', 'declined', '2026-12-11T09:00:00+03:00', '2026-12-11T09:02:00+03:00'),
+      req('NB-B-9004', 'expired', '2026-12-10T09:00:00+03:00', null),
+    ])
+    const d = await DASH.dashboardFor(await sessionOf('u-turki'))
+    expect(d.kpis.acceptance).toEqual({ pct: 50, avgReplyMin: 4, noData: false }) // 2 of 4 decided; (4 + 6 + 2) / 3 min
+    const { requestStats } = await import('@/lib/server/bookings')
+    expect(await requestStats(await sessionOf('u-turki'))).toMatchObject({ acceptedToday: 1, receivedToday: 1, declinedWeek: 1, acceptanceDeltaPct: null })
+    // Noura (Aziziyah only): 4 awaiting, none answered yet → no rate, but there is data
+    expect((await DASH.dashboardFor(await sessionAs('receptionist'))).kpis.acceptance).toEqual({ pct: null, avgReplyMin: null, noData: false })
+  })
   it('Empty (Q16): forced in dev, or when a required step is missing', async () => {
     expect((await DASH.dashboardFor(await sessionAs('admin'), { forceEmpty: true })).empty).toBe(true)
     const st = D.setupState({ org: { name: 'x', logo: {}, mohLicence: '1', email: 'a@b', bank: null }, services: [], schedules: [], users: [{}] })
@@ -213,6 +245,40 @@ describe('help/tour-* actions (Q22)', () => {
     expect((await call('tour-start', { tour: 'dispatch' }, { role: 'field' })).status).toBe(403)
     expect((await call('tour-start', { tour: 'contract-bank' }, { role: 'accountant' })).status).toBe(403)
     expect((await call('tour-start', { tour: 'nope' })).json.error).toBe('invalidBody')
+  })
+  it('invalidBody is 422 on every tour action (WAVE7_PLUMBING §3; review N1)', async () => {
+    expect(await call('tour-start', { tour: 'nope' })).toMatchObject({ status: 422, json: { error: 'invalidBody' } })
+    await call('tour-start', { tour: 'firstDay' })
+    expect(await call('tour-step', { tour: 'nope', step: 0 })).toMatchObject({ status: 422, json: { error: 'invalidBody' } })
+    expect(await call('tour-end', { tour: 'firstDay', outcome: 'maybe' })).toMatchObject({ status: 422, json: { error: 'invalidBody' } })
+  })
+  it('M1: a `/` route resolves where `/` sends the user (field → /home-care/visits); other roles keep `/`', async () => {
+    const f = await call('tour-start', { tour: 'firstDay' }, { role: 'field' })
+    expect(f.status).toBe(200)
+    expect(f.json.href).toBe('/home-care/visits')
+    expect(f.json.steps.length).toBeGreaterThan(0)
+    for (const st of f.json.steps) expect(st.route).toBe('/home-care/visits')
+    expect((await user('u-mona')).prefs.tours.routes).toSatisfy((r) => Object.values(r).every((x) => x === '/home-care/visits'))
+    const active = await HELP.activeTourFor(await sessionAs('field'))
+    expect(active).toMatchObject({ tour: 'firstDay', step: 0, href: '/home-care/visits' })
+    expect(active.steps.every((st) => st.route === '/home-care/visits')).toBe(true)
+    // progress stored before the fix (routes = '/') reads as the landing page too
+    await updateCollection('users', (rows) => rows.map((u) => (u.id === 'u-mona' ? { ...u, prefs: { ...u.prefs, tours: { ...u.prefs.tours, routes: Object.fromEntries(Object.keys(u.prefs.tours.routes).map((n) => [n, '/'])) } } } : u)))
+    expect((await HELP.activeTourFor(await sessionAs('field'))).steps.map((st) => st.route)).toSatisfy((r) => r.every((x) => x === '/home-care/visits'))
+    const a = await call('tour-start', { tour: 'firstDay' }, { role: 'admin' })
+    expect(a.json.href).toBe('/')
+    expect(a.json.steps.every((st) => st.route === '/')).toBe(true)
+  })
+  it('M1: no tour × role starts or steps on `/` for a role that `/` redirects', async () => {
+    for (const role of ROLES) {
+      const s = await sessionAs(role)
+      const home = DASH.dashboardRedirect(s)
+      for (const t of T.toursFor(role, { hiddenModules: s.hiddenModules ?? [] })) {
+        const plan = await HELP.tourPlan(s, t)
+        const routes = [plan.href, ...plan.steps.map((st) => st.route)].filter(Boolean).map((r) => r.split('?')[0])
+        if (home) expect(routes, `${role} ${t.key}`).not.toContain('/')
+      }
+    }
   })
   it('helpPage().tourCard: 4 suggested + groups by module with role badges and done ticks', async () => {
     await call('tour-start', { tour: 'firstDay' })

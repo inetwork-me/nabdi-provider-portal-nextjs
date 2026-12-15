@@ -67,8 +67,9 @@ This is the lead plumbing for Wave 7 (map: `docs/WAVE7_MAP.md`). Builders A, B a
     rights: { newBooking, checkIn, reports, dispatch, reply, settlement },
     setup: { steps: [{ key, href, done, optional }], done, total, next }, empty: bool,
     manager: org.contract.accountManager ({ name{ar,en}, initials, … }) | null,
-    kpis: { today: { count, nabdi, online, walkin }, awaiting: { count, nearestMin },
-            acceptance: { pct, avgReplyMin }, settlement: { kind: 'paying-today'|'collecting', net, sentAt, payday },
+    kpis: { today: { count, nabdi, online, walkin }, awaiting: { count, nearestMin (rounded up, like the chip) },
+            acceptance: { pct, avgReplyMin, noData } (org stats only for branchIds 'all'; a branch-scoped user gets
+              their scope's requests, null = «—»; review m2), settlement: { kind: 'paying-today'|'collecting', net, sentAt, payday },
             homeCare?: { today, done, awaiting, late } },
     awaiting: { total, nearestSec, rows: [3 requestsFor rows] },
     chart: { days: [{ date, weekday, today, closed, nabdi, online, walkin, total }], total, shares, todayCount, closedNote: { branch, weekdays } },
@@ -87,7 +88,7 @@ This is the lead plumbing for Wave 7 (map: `docs/WAVE7_MAP.md`). Builders A, B a
 
 ### 2.3 Tours — `src/lib/server/help.js`
 - `helpPage(s)` keeps the legacy `tours` (Wave 6 card) and adds **`tourCard`** = `tourCardFor(s)` → `{ suggested: [TourRow], groups: [{ module, tours: [TourRow] }], total, pending }`; TourRow = `{ key, id, module, minutes, steps, roles: [{ role, scope }], scope, done, doneAt, pending }`.
-- `tourPlan(s, tour, user)` → `{ href, steps: [{ n, anchor, route, optional }], routes, missing }`.
+- `tourPlan(s, tour, user)` → `{ href, steps: [{ n, anchor, route, optional }], routes, missing }`. A `/` route resolves through `dashboardRedirect(s)` (field → `/home-care/visits`; review M1).
 - `activeTourFor(s)` → `{ tour, step, steps, href } | null` — feed it to the TourProvider from the app layout. Never redirects, never writes.
 
 ## 3. Actions

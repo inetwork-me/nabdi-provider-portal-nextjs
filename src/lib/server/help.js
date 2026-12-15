@@ -17,6 +17,7 @@ import { shiftConflicts } from '@/lib/domain/availability'
 import { weekStart } from '@/lib/domain/settlement'
 import { nowFor } from './clock'
 import { scopeIds } from './bookings'
+import { dashboardRedirect } from './dashboard'
 
 /**
  * Help centre reads + writes (Wave 6 map §6.8–§6.9, §7.7, Q18–Q23). Pages pass `await getSession()`.
@@ -191,23 +192,32 @@ const staticPart = (href) => href.split('?')[0].split('/:')[0] || '/'
 /**
  * tourPlan(s, tour, user) → { href (start), steps: [{ n, anchor, route (href | null = no row → centred), optional }],
  *   routes: { [n]: href|null }, missing: [token] } — the role's steps (stepsFor, Q18) with every route resolved.
+ * A `/` route goes where `/` sends this user (dashboardRedirect, the Dashboard page's own rule; Wave 7 review M1: a field
+ * user lands on /home-care/visits), so the engine never waits on a page the user can't be on.
  */
 export async function tourPlan(s, tour, user = s.user) {
   const steps = stepsFor(tour, s.role)
+  const land = landing(s)
   const raw = []
-  let prev = tour.start
+  let prev = land(tour.start)
   for (const st of tour.steps) {
-    prev = st.route ?? prev
+    prev = land(st.route) ?? prev
     if (steps.includes(st)) raw.push({ st, route: prev })
   }
-  const tokens = [...new Set([tour.start, ...raw.map((r) => r.route)].flatMap(tokensOf))]
+  const start = land(tour.start)
+  const tokens = [...new Set([start, ...raw.map((r) => r.route)].flatMap(tokensOf))]
   const values = await tokenValues(s, user, tokens)
   const routes = {}
   const out = raw.map(({ st, route }) => {
     routes[st.n] = fillRoute(route, values)
     return { n: st.n, anchor: st.anchor, route: routes[st.n], optional: Boolean(st.optional) }
   })
-  return { href: fillRoute(tour.start, values) ?? staticPart(tour.start), steps: out, routes, missing: tokens.filter((k) => values[k] == null) }
+  return { href: fillRoute(start, values) ?? staticPart(start), steps: out, routes, missing: tokens.filter((k) => values[k] == null) }
+}
+/** route → the page the user actually lands on: `/` (+ query) → dashboardRedirect(s) when it sends them away. */
+const landing = (s) => {
+  const home = dashboardRedirect(s)
+  return (route) => (home && route != null && route.split('?')[0] === '/' ? home : route)
 }
 
 /**
@@ -221,9 +231,10 @@ export async function activeTourFor(s) {
   const t = toursFor(s.role, { hiddenModules: s.hiddenModules ?? [] }).find((x) => x.key === p.pending)
   if (!t) return null
   const plan = p.routes ? null : await tourPlan(s, t)
-  const steps = plan ? plan.steps : stepsFor(t, s.role).map((st) => ({ n: st.n, anchor: st.anchor, route: p.routes[st.n] ?? null, optional: Boolean(st.optional) }))
+  const land = landing(s) // routes stored before the M1 fix may still say `/`
+  const steps = plan ? plan.steps : stepsFor(t, s.role).map((st) => ({ n: st.n, anchor: st.anchor, route: land(p.routes[st.n] ?? null), optional: Boolean(st.optional) }))
   const step = Math.min(Math.max(p.step ?? 0, 0), Math.max(steps.length - 1, 0))
-  return { tour: t.key, step, steps, href: plan?.href ?? steps[0]?.route ?? staticPart(t.start) }
+  return { tour: t.key, step, steps, href: plan?.href ?? steps[0]?.route ?? land(staticPart(t.start)) }
 }
 
 const patchTours = (user, fn) => patchRow('users', user.id, (u) => ({ ...u, prefs: { ...(u.prefs ?? {}), tours: fn(u.prefs?.tours ?? {}) } }))
@@ -237,7 +248,7 @@ const runningKey = async (user) => tourProgress((await readCollection('users')).
  */
 export async function startTour({ body, s, now, user }) {
   const key = normalizeTourKey(body?.tour)
-  check(key && TOUR_BY_KEY[key], 'invalidBody')
+  check(key && TOUR_BY_KEY[key], 'invalidBody', 422)
   const t = toursFor(s.role, { hiddenModules: s.hiddenModules ?? [] }).find((x) => x.key === key)
   check(t, 'forbidden', 403)
   const plan = await tourPlan(s, t, user)
@@ -250,7 +261,7 @@ export async function startTour({ body, s, now, user }) {
  */
 export async function stepTour({ body, s, user }) {
   const key = normalizeTourKey(body?.tour)
-  check(key && TOUR_BY_KEY[key], 'invalidBody')
+  check(key && TOUR_BY_KEY[key], 'invalidBody', 422)
   check((await runningKey(user)) === key, 'notRunning', 409)
   const n = stepsFor(TOUR_BY_KEY[key], s.role).length
   check(Number.isInteger(body.step) && body.step >= 0 && body.step < n, 'invalidStep', 422)
@@ -263,7 +274,7 @@ export async function stepTour({ body, s, user }) {
  */
 export async function endTour({ body, now, user }) {
   const key = normalizeTourKey(body?.tour)
-  check(key && TOUR_BY_KEY[key] && ['done', 'closed'].includes(body.outcome), 'invalidBody')
+  check(key && TOUR_BY_KEY[key] && ['done', 'closed'].includes(body.outcome), 'invalidBody', 422)
   check((await runningKey(user)) === key, 'notRunning', 409)
   const field = body.outcome === 'done' ? 'done' : 'dismissed'
   await patchTours(user, (tr) => ({ ...tr, pending: null, step: null, routes: null, [field]: { ...(tr[field] ?? {}), [key]: now } }))
