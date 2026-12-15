@@ -4,12 +4,15 @@ import * as React from 'react'
 import { Tabs as TabsPrimitive } from 'radix-ui'
 import { cn } from '@/lib/utils'
 import { Icon } from '@/components/icons'
+import { SimpleTooltip } from '@/components/ui/tooltip'
 
 /**
  * Nabdi Tabs (Figma 12:237 Tabs + 12:110 Tab Trigger).
  * variant on <TabsList>: "segmented" (default, glass track: page tabs) · "pill" (filter pills) · "underline" (module tabs).
  * size: "default" | "lg". Max 4 triggers per list (DS rule: Show tab 3/4) — merge extra filters into pills.
  * <TabsTrigger icon="box" count={12}> adds an optional icon and a count chip.
+ * <TabsTrigger disabledReason="…"> = Disabled look (50 %, muted) but still focusable (Tab key) with the reason in a
+ * Tooltip (role-only options, e.g. «هذي لمدير النظام بس»). It is aria-disabled and never activates; arrows skip it.
  * Rows of tabs sit at the logical start (right in Arabic) under the Page Header.
  */
 const TabsCtx = React.createContext({ variant: 'segmented', size: 'default' })
@@ -72,8 +75,39 @@ const triggerVariant = {
   },
 }
 
-function TabsTrigger({ className, icon, count, children, ...props }) {
+function TabsTrigger({ className, icon, count, children, disabledReason, ...props }) {
   const { variant, size } = React.useContext(TabsCtx)
+  if (disabledReason) {
+    const { value, id, 'aria-label': ariaLabel, ...rest } = props
+    delete rest.disabled // must stay focusable for the tooltip
+    return (
+      <SimpleTooltip label={disabledReason}>
+        <button
+          type="button"
+          role="tab"
+          id={id}
+          aria-label={ariaLabel}
+          aria-selected="false"
+          aria-disabled="true"
+          data-slot="tabs-trigger"
+          data-state="inactive"
+          data-disabled=""
+          data-value={value}
+          onClick={(e) => e.preventDefault()}
+          className={cn(
+            triggerBase,
+            triggerVariant[variant][size],
+            'cursor-not-allowed opacity-50 text-muted-foreground hover:text-muted-foreground',
+            className,
+          )}
+          {...rest}
+        >
+          {icon && <Icon name={icon} size={size === 'lg' ? 20 : 16} />}
+          {children}
+        </button>
+      </SimpleTooltip>
+    )
+  }
   return (
     <TabsPrimitive.Trigger
       data-slot="tabs-trigger"

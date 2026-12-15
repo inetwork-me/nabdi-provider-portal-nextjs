@@ -21,5 +21,53 @@
     "body": "The link may be old, the page may have been removed, or you don’t have access to it.",
     "action": "Back to home"
   },
-  "remove": "Remove file"
+  "remove": "Remove file",
+  "more": "More actions",
+  "copy": "Copy",
+  "copied": "Copied",
+  "upload": {
+    "dropTitle": "Drag a file here or choose one from your device",
+    "dropOver": "Drop the file here",
+    "pick": "Choose file",
+    "attach": "Attach file",
+    "hint": "PDF, JPG or PNG · up to 5 MB",
+    "errType": "This file type isn’t supported. Upload a PDF, JPG or PNG",
+    "errSize": "This file is over 5 MB",
+    "uploading": "Uploading… {pct}%",
+    "failed": "Upload failed. Try again",
+    "cancel": "Stop upload",
+    "retry": "Try again",
+    "remove": "Remove file",
+    "sizeKb": "{n} KB",
+    "sizeMb": "{n} MB"
+  },
+  "photo": {
+    "add": "Add photo",
+    "menu": "Photo options",
+    "remove": "Remove photo",
+    "main": "Make it the main photo"
+  },
+  "logo": {
+    "title": "Facility logo",
+    "hint": "Square PNG or SVG · up to 2 MB",
+    "change": "Change logo",
+    "remove": "Remove logo",
+    "upload": "Upload logo"
+  },
+  "rating": {
+    "aria": "{value} out of 5"
+  },
+  "multiSelect": {
+    "placeholder": "Choose branches",
+    "search": "Search branches",
+    "empty": "No branch matches that name",
+    "selected": "{n} selected",
+    "clear": "Clear selection",
+    "apply": "Apply ({n})",
+    "more": "+{n}"
+  },
+  "date": {
+    "hijriSuffix": "AH",
+    "gregorianSuffix": ""
+  }
 }

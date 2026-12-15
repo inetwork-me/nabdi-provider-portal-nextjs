@@ -5,6 +5,7 @@ import { ShowcaseC } from '@/components/ds-showcase/c-overlays-shell'
 import { ShowcaseD } from '@/components/ds-showcase/d-booking'
 import { ShowcaseE } from '@/components/ds-showcase/e-portal-shell'
 import { ShowcaseF } from '@/components/ds-showcase/f-compositions'
+import { ShowcaseG } from '@/components/ds-showcase/g-v11'
 
 export async function generateMetadata({ params }) {
   const { locale } = await params
@@ -28,6 +29,7 @@ export default async function DsPage({ params }) {
       <ShowcaseD />
       <ShowcaseE />
       <ShowcaseF />
+      <ShowcaseG />
     </main>
   )
 }

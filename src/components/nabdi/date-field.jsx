@@ -3,7 +3,7 @@
 import { useState } from 'react'
 import { useLocale } from 'next-intl'
 import { cn } from '@/lib/utils'
-import { formatGregorian, formatGregorianNumeric, formatHijri, formatHijriNumeric, formatReadout } from '@/lib/dates'
+import { formatGregorian, formatGregorianNumeric, formatHijri, formatHijriNumeric, formatReadout, weekdayName } from '@/lib/dates'
 import { Icon } from '@/components/icons'
 import { controlVariants } from '@/components/ui/input'
 import { DatePicker } from '@/components/nabdi/date-picker'
@@ -23,12 +23,24 @@ export function formatDateFieldValue(iso, calendar, locale) {
 }
 
 /**
+ * Display=Long (DS 10:174): weekday + day + month name + year + calendar suffix.
+ * «الأربعاء 15 جمادى الآخرة 1448 هـ» · "Wednesday 15 Jumada II 1448 AH" · «الخميس 26 نوفمبر 2026 م» · "Thursday 26 November 2026"
+ */
+export function formatDateFieldLong(iso, calendar, locale) {
+  const t = T[locale] ?? T.en
+  const day = calendar === 'gregorian' ? formatGregorian(iso, locale, { month: 'long' }) : formatHijri(iso, locale)
+  const suffix = t[calendar === 'gregorian' ? 'gregorian' : 'hijri']
+  return [weekdayName(iso, locale, 'long'), day, suffix].filter(Boolean).join(' ')
+}
+
+/**
  * Date Field (Figma 10:174): looks like Input — value dd/mm/yyyy (Hijri by default, Gregorian if the user picked it
  * in the switch) + calendar-1 16 muted at the end. Opens the shared Date Picker (Popover ≥ 768, Bottom Sheet below).
  * Never <input type="date">.
  * Props: { value (ISO 'YYYY-MM-DD'), onChange(iso), placeholder, disabled, invalid, id, size, 'aria-label',
- *          calendar (force 'hijri' | 'gregorian'), display ('numeric' default | 'long' → «1 جمادى الآخرة 1448» /
- *          "1 Jumada II 1448", month in words, no suffix), today, minDate, maxDate, isDateDisabled(iso), className }
+ *          calendar (force 'hijri' | 'gregorian'), display ('short' default — 'numeric' is an alias — | 'long' →
+ *          «الأربعاء 15 جمادى الآخرة 1448 هـ» / "Wednesday 15 Jumada II 1448 AH"; min width 280, xl 320, the value never
+ *          truncates the year: the field grows instead), today, minDate, maxDate, isDateDisabled(iso), className }
  */
 export function DateField({
   value,
@@ -40,7 +52,7 @@ export function DateField({
   size = 'default',
   'aria-label': ariaLabel,
   calendar: calendarProp,
-  display = 'numeric',
+  display = 'short',
   today,
   minDate,
   maxDate,
@@ -53,11 +65,8 @@ export function DateField({
   const [pref] = useCalendarPreference()
   const calendar = calendarProp ?? pref
   const [open, setOpen] = useState(false)
-  const shown = !value
-    ? null
-    : display === 'long'
-      ? { num: calendar === 'gregorian' ? formatGregorian(value, locale, { month: 'long' }) : formatHijri(value, locale), suffix: '', long: true }
-      : formatDateFieldValue(value, calendar, locale)
+  const long = display === 'long'
+  const shown = !value ? null : long ? { num: formatDateFieldLong(value, calendar, locale), suffix: '', long: true } : formatDateFieldValue(value, calendar, locale)
 
   return (
     <DatePicker
@@ -82,18 +91,20 @@ export function DateField({
         aria-expanded={open}
         aria-label={ariaLabel ? `${ariaLabel}${value ? `: ${formatReadout(value, locale)}` : ''}` : undefined}
         data-slot="date-field"
+        data-display={long ? 'long' : 'short'}
         data-state={open ? 'open' : 'closed'}
         className={cn(
           controlVariants({ size }),
           'justify-between text-start data-[state=open]:border-ring',
+          long && (size === 'xl' ? 'min-w-[320px]' : 'min-w-[280px]'),
           !shown && 'text-muted-foreground',
           className,
         )}
         {...props}
       >
         {shown ? (
-          <span className="flex min-w-0 items-center gap-1 truncate">
-            {shown.long ? <span className="truncate tabular-nums">{shown.num}</span> : <bdi className="tabular-nums">{shown.num}</bdi>}
+          <span className={cn('flex items-center gap-1', shown.long ? 'whitespace-nowrap' : 'min-w-0 truncate')}>
+            {shown.long ? <span className="tabular-nums">{shown.num}</span> : <bdi className="tabular-nums">{shown.num}</bdi>}
             {shown.suffix && <span>{shown.suffix}</span>}
           </span>
         ) : (
