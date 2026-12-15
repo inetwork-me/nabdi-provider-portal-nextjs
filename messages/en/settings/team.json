@@ -37,7 +37,8 @@
     "foot": {
       "count": "{count} of {total, plural, one {# user} other {# users}}",
       "range": "{from}–{to} of {total, plural, one {# user} other {# users}}"
-    }
+    },
+    "caption": "Portal users"
   },
   "permissions": {
     "legend": {
@@ -80,7 +81,8 @@
       "usersPermissions": "Users and permissions",
       "contractBank": "Contract and bank account"
     },
-    "note": "Permissions apply only to the branches the user belongs to. A branch manager is an admin for their branch only."
+    "note": "Permissions apply only to the branches the user belongs to. A branch manager is an admin for their branch only.",
+    "adminLocked": "The admin has full access, which can’t be changed"
   },
   "sheets": {
     "invite": {
@@ -97,7 +99,11 @@
       "note": "The invite lasts 7 days, and two-step sign-in is required on first login.",
       "cancel": "Cancel",
       "submit": "Send invite",
-      "editSubmit": "Save"
+      "editSubmit": "Save",
+      "roleHelpLink": "Sets what they can do · <link>see Permissions</link>",
+      "sex": "Sex",
+      "sexM": "Male",
+      "sexF": "Female"
     }
   },
   "menus": {

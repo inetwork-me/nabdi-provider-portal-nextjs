@@ -33,15 +33,18 @@ const T = {
   locked: { ar: 'صلاحيات المدير كاملة وما تتعدل', en: "Admin has full access and can't be changed" },
 }
 
-/** Key row: ما يقدر · يشوف بس · يقدر (Caption, icon 16). */
-export function PermissionKey({ className }) {
+/**
+ * Legend (Permissions 2023:3663): «يقدر · يشوف بس · ما يقدر» from the logical start in both languages (Wave 6 Q6: the
+ * AR drawing reverses it). labels: { can, view, none } (message copy); defaults to the built-in words.
+ */
+export function PermissionKey({ labels, className }) {
   const locale = useLocale()
   return (
     <ul className={cn('flex flex-wrap items-center gap-x-4 gap-y-1', className)}>
-      {['none', 'view', 'can'].map((k) => (
+      {['can', 'view', 'none'].map((k) => (
         <li key={k} className="flex items-center gap-1.5 type-caption text-muted-foreground">
-          <Icon name={PERMISSION_LEVELS[k].icon} size={16} className={PERMISSION_LEVELS[k].tone} />
-          {PERMISSION_LEVELS[k].label[locale]}
+          <Icon name={PERMISSION_LEVELS[k].icon} size={16} className={PERMISSION_LEVELS[k].tone} aria-hidden="true" />
+          {labels?.[k] ?? PERMISSION_LEVELS[k].label[locale]}
         </li>
       ))}
     </ul>
@@ -52,9 +55,13 @@ export function PermissionKey({ className }) {
  * groups: [{ key, label, rows: [{ key, label, values: { [roleKey]: 'can'|'view'|'none' } }] }].
  * roles (default PORTAL_ROLES, labels {ar,en}). value: { [rowKey]: { [roleKey]: level } } overrides (controlled),
  * onChange(nextValue). readOnly: no buttons. Locked roles always show their own value.
+ * labels (Wave 6, message copy): { action, locked, levels: { can, view, none }, cell(action, role, level) }; each falls
+ * back to the built-in words.
  */
-export function PermissionsMatrix({ groups = [], roles = PORTAL_ROLES, value, onChange, readOnly = false, className }) {
+export function PermissionsMatrix({ groups = [], roles = PORTAL_ROLES, value, onChange, readOnly = false, labels, className }) {
   const locale = useLocale()
+  const levelLabel = (lvl) => labels?.levels?.[lvl] ?? PERMISSION_LEVELS[lvl].label[locale]
+  const roleLabel = (r) => (typeof r.label === 'string' ? r.label : r.label[locale])
   const [inner, setInner] = React.useState({})
   const state = value ?? inner
   const levelOf = (row, role) => state[row.key]?.[role.key] ?? row.values?.[role.key] ?? 'none'
@@ -76,13 +83,13 @@ export function PermissionsMatrix({ groups = [], roles = PORTAL_ROLES, value, on
         <thead>
           <tr className="h-11 border-b border-border bg-muted/50">
             <th scope="col" className="px-4 text-start type-label-sm font-medium text-muted-foreground @max-3xl/perms:type-caption">
-              {T.action[locale]}
+              {labels?.action ?? T.action[locale]}
             </th>
             {roles.map((r) => (
               <th key={r.key} scope="col" className="px-1 text-center type-label-sm font-medium text-muted-foreground @max-3xl/perms:type-caption">
-                <span className="inline-flex items-center justify-center gap-1" title={r.locked ? T.locked[locale] : undefined}>
-                  {r.locked && <Icon name="lock" size={14} aria-label={T.locked[locale]} />}
-                  {r.label[locale] ?? r.label}
+                <span className="inline-flex items-center justify-center gap-1" title={r.locked ? (labels?.locked ?? T.locked[locale]) : undefined}>
+                  {r.locked && <Icon name="lock" size={14} aria-label={labels?.locked ?? T.locked[locale]} />}
+                  {roleLabel(r)}
                 </span>
               </th>
             ))}
@@ -103,7 +110,7 @@ export function PermissionsMatrix({ groups = [], roles = PORTAL_ROLES, value, on
                 {roles.map((r) => {
                   const lvl = levelOf(row, r)
                   const L = PERMISSION_LEVELS[lvl]
-                  const name = `${row.label} · ${r.label[locale] ?? r.label}: ${L.label[locale]}`
+                  const name = labels?.cell ? labels.cell(row.label, roleLabel(r), levelLabel(lvl)) : `${row.label} · ${roleLabel(r)}: ${levelLabel(lvl)}`
                   if (readOnly || r.locked)
                     return (
                       <td key={r.key} className="text-center">
