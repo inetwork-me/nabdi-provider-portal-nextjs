@@ -1,0 +1,142 @@
+{
+  "greetings": {
+    "morning": "صباح الخير يا {name}",
+    "evening": "مساء الخير يا {name}"
+  },
+  "kpis": {
+    "today": {
+      "label": "حجوزات اليوم",
+      "caption": "{nabdi} نبضي · {online} أونلاين · {walkin} حضوري"
+    },
+    "awaiting": {
+      "label": "بانتظار ردك",
+      "caption": "أقربها باقي له {min, plural, one {دقيقة} two {دقيقتين} few {# دقايق} other {# دقيقة}}",
+      "none": "ما فيه طلبات تنتظرك"
+    },
+    "acceptance": {
+      "label": "نسبة القبول",
+      "caption": "متوسط ردك {min, plural, one {دقيقة} two {دقيقتين} few {# دقايق} other {# دقيقة}}"
+    },
+    "settlement": {
+      "label": "تسوية اليوم",
+      "sent": "ر.س · انرسلت للبنك {time}",
+      "today": "ر.س · تنرسل اليوم",
+      "collectingLabel": "تسوية هالأسبوع",
+      "collecting": "ر.س · تنزل {date}"
+    }
+  },
+  "awaiting": {
+    "title": "بانتظار ردك",
+    "badge": "{count, plural, one {طلب واحد} two {طلبين} few {# طلبات} other {# طلب}}",
+    "note": "ردّ قبل ما تخلص المهلة، الطلب اللي ما ينرد عليه ينلغى ويأثر على ظهوركم في نبضي.",
+    "row": "{service} · {day} · {time}",
+    "left": "باقي {min} د",
+    "today": "اليوم",
+    "tomorrow": "بكرة",
+    "decline": "اعتذار",
+    "accept": "قبول",
+    "all": "كل الطلبات الجديدة",
+    "empty": {
+      "title": "ما فيه طلبات تنتظر ردك",
+      "body": "أول ما يوصل طلب جديد من نبضي بيطلع هنا."
+    }
+  },
+  "chart": {
+    "title": "الحجوزات آخر 7 أيام",
+    "total": "{count, plural, one {حجز واحد} two {حجزين} few {# حجوزات} other {# حجز}}",
+    "legend": {
+      "nabdi": "نبضي {pct}%",
+      "online": "أونلاين {pct}%",
+      "walkin": "حضوري {pct}%"
+    },
+    "today": "اليوم",
+    "closed": "مقفل",
+    "note": "{weekday} مقفل في {branch}. اليوم لين الحين {count, plural, one {حجز واحد} two {حجزين} few {# حجوزات} other {# حجز}}.",
+    "noteToday": "اليوم لين الحين {count, plural, one {حجز واحد} two {حجزين} few {# حجوزات} other {# حجز}}.",
+    "report": "تقرير القنوات"
+  },
+  "today": {
+    "title": "مواعيد اليوم",
+    "count": "{count, plural, one {موعد واحد} two {موعدين} few {# مواعيد} other {# موعد}}",
+    "row": "{service} · {doctor} · {channel}",
+    "channels": {
+      "nabdi": "نبضي",
+      "online": "أونلاين",
+      "walkin": "حضوري"
+    },
+    "calendar": "افتح التقويم",
+    "checkIns": "حضور اليوم",
+    "empty": "ما فيه مواعيد اليوم"
+  },
+  "homeCare": {
+    "title": "الرعاية المنزلية اليوم",
+    "minis": {
+      "visitsToday": "زيارة اليوم",
+      "done": "خلصت",
+      "awaiting": "بانتظار التوزيع",
+      "late": "متأخرة"
+    },
+    "late": {
+      "title": "{name} {sex, select, f {متأخرة} other {متأخر}} {min, plural, one {دقيقة} two {دقيقتين} few {# دقايق} other {# دقيقة}}",
+      "tracking": "زيارة {id} · وصّلنا للمريض رابط التتبع",
+      "noTracking": "زيارة {id} · ما وصله رابط التتبع"
+    },
+    "practitioners": "الممارسين اليوم",
+    "load": "{done} من {total, plural, one {زيارة وحدة} two {زيارتين} few {# زيارات} other {# زيارة}}",
+    "dispatch": "افتح التوزيع",
+    "auto": "وزّع تلقائي"
+  },
+  "alerts": {
+    "title": "يحتاج انتباهك",
+    "empty": "كل شي تمام، ما فيه شي يحتاجك الحين",
+    "conflict": {
+      "title": "تعارض في جدول {name}",
+      "sub": "{date} · مداوم في {branch} بنفس الوقت"
+    },
+    "paused": {
+      "title": "{branch} موقف الاستقبال",
+      "sub": "لين {date} · حجوزات نبضي مقفلة هناك",
+      "subManual": "لين ما ترجّعونه · حجوزات نبضي مقفلة هناك"
+    },
+    "refund": {
+      "title": "طلب استرجاع من {name}",
+      "sub": "{amount} ر.س · {service} · رد خلال {days, plural, one {يوم} two {يومين} few {# أيام} other {# يوم}}"
+    },
+    "reviews": {
+      "title": "{count, plural, one {تقييم واحد بانتظار ردك} two {تقييمين بانتظار ردك} few {# تقييمات بانتظار ردك} other {# تقييم بانتظار ردك}}",
+      "sub": "أقربها باقي له {hours, plural, one {ساعة} two {ساعتين} few {# ساعات} other {# ساعة}}"
+    },
+    "service": {
+      "title": "نبضي وافقت على خدمة جديدة",
+      "titlePrice": "نبضي وافقت على السعر الجديد",
+      "sub": "{service} · {price} ر.س · صارت ظاهرة",
+      "subPrice": "{service} · {price} ر.س · السعر الجديد مطبّق"
+    }
+  },
+  "reviews": {
+    "title": "التقييمات",
+    "from": "من {count} تقييم",
+    "latest": "{name} · {date}",
+    "replyRate": "نسبة الرد",
+    "awaiting": "بانتظار ردك",
+    "underReview": "تحت المراجعة بنبضي",
+    "reply": "ردّ على التقييمات"
+  },
+  "money": {
+    "title": "الفلوس",
+    "amount": "{amount} ر.س",
+    "week": "تسوية هالأسبوع · تنزل {date}",
+    "held": "محجوز لجلسات جاية",
+    "refunds30": "استرجاعات آخر 30 يوم",
+    "openRequests": "طلبات استرجاع مفتوحة",
+    "invoice": {
+      "title": "فاتورة نبضي الشهرية · {amount} ر.س",
+      "sub": "عمولة الدفع بالعيادة، تنخصم من تسوية {date}"
+    },
+    "open": "افتح التسويات"
+  },
+  "cardError": {
+    "title": "ما قدرنا نجيب هالجزء",
+    "retry": "جرّب مرة ثانية"
+  }
+}

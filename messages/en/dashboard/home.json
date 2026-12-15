@@ -1,0 +1,142 @@
+{
+  "greetings": {
+    "morning": "Good morning, {name}",
+    "evening": "Good evening, {name}"
+  },
+  "kpis": {
+    "today": {
+      "label": "Today's bookings",
+      "caption": "{nabdi} Nabdi · {online} Online · {walkin} Walk-in"
+    },
+    "awaiting": {
+      "label": "Awaiting your reply",
+      "caption": "The nearest has {min, plural, one {# minute} other {# minutes}} left",
+      "none": "No requests waiting"
+    },
+    "acceptance": {
+      "label": "Acceptance rate",
+      "caption": "Your average reply is {min, plural, one {# minute} other {# minutes}}"
+    },
+    "settlement": {
+      "label": "Today's settlement",
+      "sent": "SAR · sent to the bank {time}",
+      "today": "SAR · goes out today",
+      "collectingLabel": "This week's settlement",
+      "collecting": "SAR · paid {date}"
+    }
+  },
+  "awaiting": {
+    "title": "Awaiting your reply",
+    "badge": "{count, plural, one {# request} other {# requests}}",
+    "note": "Reply before time runs out. Unanswered requests are cancelled and lower your place in Nabdi.",
+    "row": "{service} · {day} · {time}",
+    "left": "{min} min left",
+    "today": "Today",
+    "tomorrow": "Tomorrow",
+    "decline": "Decline",
+    "accept": "Accept",
+    "all": "All new requests",
+    "empty": {
+      "title": "No requests waiting for you",
+      "body": "New Nabdi requests show up here as soon as they arrive."
+    }
+  },
+  "chart": {
+    "title": "Bookings, last 7 days",
+    "total": "{count, plural, one {# booking} other {# bookings}}",
+    "legend": {
+      "nabdi": "Nabdi {pct}%",
+      "online": "Online {pct}%",
+      "walkin": "Walk-in {pct}%"
+    },
+    "today": "Today",
+    "closed": "Closed",
+    "note": "{weekday} is closed at {branch}. Today so far: {count, plural, one {# booking} other {# bookings}}.",
+    "noteToday": "Today so far: {count, plural, one {# booking} other {# bookings}}.",
+    "report": "Channels report"
+  },
+  "today": {
+    "title": "Today's appointments",
+    "count": "{count, plural, one {# appointment} other {# appointments}}",
+    "row": "{service} · {doctor} · {channel}",
+    "channels": {
+      "nabdi": "Nabdi",
+      "online": "Online",
+      "walkin": "Walk-in"
+    },
+    "calendar": "Open the calendar",
+    "checkIns": "Today's check-ins",
+    "empty": "No appointments today"
+  },
+  "homeCare": {
+    "title": "Home care today",
+    "minis": {
+      "visitsToday": "Visits today",
+      "done": "Done",
+      "awaiting": "Awaiting assignment",
+      "late": "Late"
+    },
+    "late": {
+      "title": "{name} is {min, plural, one {# minute} other {# minutes}} late",
+      "tracking": "Visit {id} · the patient has the tracking link",
+      "noTracking": "Visit {id} · no tracking link sent yet"
+    },
+    "practitioners": "Practitioners today",
+    "load": "{done} of {total, plural, one {# visit} other {# visits}}",
+    "dispatch": "Open dispatch",
+    "auto": "Auto-assign"
+  },
+  "alerts": {
+    "title": "Needs your attention",
+    "empty": "All good, nothing needs you right now",
+    "conflict": {
+      "title": "Schedule conflict for {name}",
+      "sub": "{date} · on duty at {branch} at the same time"
+    },
+    "paused": {
+      "title": "{branch} is paused",
+      "sub": "Until {date} · Nabdi bookings are off there",
+      "subManual": "Until you turn it back on · Nabdi bookings are off there"
+    },
+    "refund": {
+      "title": "Refund request from {name}",
+      "sub": "SAR {amount} · {service} · reply within {days, plural, one {# day} other {# days}}"
+    },
+    "reviews": {
+      "title": "{count, plural, one {# review awaiting your reply} other {# reviews awaiting your reply}}",
+      "sub": "The nearest has {hours, plural, one {# hour} other {# hours}} left"
+    },
+    "service": {
+      "title": "Nabdi approved a new service",
+      "titlePrice": "Nabdi approved the new price",
+      "sub": "{service} · SAR {price} · now visible",
+      "subPrice": "{service} · SAR {price} · new price applied"
+    }
+  },
+  "reviews": {
+    "title": "Reviews",
+    "from": "from {count} reviews",
+    "latest": "{name} · {date}",
+    "replyRate": "Reply rate",
+    "awaiting": "Awaiting your reply",
+    "underReview": "Under Nabdi review",
+    "reply": "Reply to reviews"
+  },
+  "money": {
+    "title": "Money",
+    "amount": "SAR {amount}",
+    "week": "This week's settlement · paid {date}",
+    "held": "Held for upcoming sessions",
+    "refunds30": "Refunds, last 30 days",
+    "openRequests": "Open refund requests",
+    "invoice": {
+      "title": "Monthly Nabdi invoice · SAR {amount}",
+      "sub": "Pay-at-clinic commission, deducted from the {date} settlement"
+    },
+    "open": "Open settlements"
+  },
+  "cardError": {
+    "title": "We couldn't load this part",
+    "retry": "Try again"
+  }
+}

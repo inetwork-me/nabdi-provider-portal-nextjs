@@ -1,0 +1,66 @@
+{
+  "substitute": {
+    "title": "Assign a substitute",
+    "steps": {}
+  },
+  "track-visit": {
+    "title": "Track a visit live",
+    "steps": {}
+  },
+  "visit-status": {
+    "title": "Update your visit status",
+    "steps": {}
+  },
+  "care-plans": {
+    "title": "Care plans",
+    "steps": {}
+  },
+  "practitioners": {
+    "title": "Practitioners",
+    "steps": {}
+  },
+  "settlement": {
+    "title": "Review the weekly settlement",
+    "steps": {}
+  },
+  "invoices": {
+    "title": "Invoices and sending them",
+    "steps": {}
+  },
+  "refund": {
+    "title": "Refunds",
+    "steps": {}
+  },
+  "reports": {
+    "title": "Financial reports",
+    "steps": {}
+  },
+  "reply-review": {
+    "title": "Reply to a review",
+    "steps": {}
+  },
+  "report-review": {
+    "title": "Report a review",
+    "steps": {}
+  },
+  "facility": {
+    "title": "Facility, branches and clinics",
+    "steps": {}
+  },
+  "users-permissions": {
+    "title": "Invite a user and set permissions",
+    "steps": {}
+  },
+  "contract-bank": {
+    "title": "Contract and bank account",
+    "steps": {}
+  },
+  "booking-channels": {
+    "title": "Booking channels",
+    "steps": {}
+  },
+  "notification-prefs": {
+    "title": "Notification settings",
+    "steps": {}
+  }
+}

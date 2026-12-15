@@ -25,6 +25,8 @@
     "branchRequired": "Pick a branch",
     "alreadyVoted": "You’ve already rated this article",
     "imageType": "The image must be PNG or JPG",
-    "imageTooBig": "The image is over 5 MB"
+    "imageTooBig": "The image is over 5 MB",
+    "notRunning": "This tour isn't running right now",
+    "invalidStep": "That step isn't part of the tour"
   }
 }

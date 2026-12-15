@@ -1,0 +1,66 @@
+{
+  "substitute": {
+    "title": "بدّل الممارس",
+    "steps": {}
+  },
+  "track-visit": {
+    "title": "تابع الزيارة لحظة بلحظة",
+    "steps": {}
+  },
+  "visit-status": {
+    "title": "حدّث حالة زيارتك",
+    "steps": {}
+  },
+  "care-plans": {
+    "title": "خطط الرعاية",
+    "steps": {}
+  },
+  "practitioners": {
+    "title": "الممارسين",
+    "steps": {}
+  },
+  "settlement": {
+    "title": "راجع التسوية الأسبوعية",
+    "steps": {}
+  },
+  "invoices": {
+    "title": "الفواتير وإرسالها للمريض",
+    "steps": {}
+  },
+  "refund": {
+    "title": "طلبات الاسترجاع",
+    "steps": {}
+  },
+  "reports": {
+    "title": "التقارير المالية",
+    "steps": {}
+  },
+  "reply-review": {
+    "title": "ردّ على تقييم",
+    "steps": {}
+  },
+  "report-review": {
+    "title": "بلّغ عن تقييم",
+    "steps": {}
+  },
+  "facility": {
+    "title": "بيانات المنشأة والفروع والعيادات",
+    "steps": {}
+  },
+  "users-permissions": {
+    "title": "ادعُ مستخدم وحدد صلاحياته",
+    "steps": {}
+  },
+  "contract-bank": {
+    "title": "العقد والحساب البنكي",
+    "steps": {}
+  },
+  "booking-channels": {
+    "title": "قنوات الحجز",
+    "steps": {}
+  },
+  "notification-prefs": {
+    "title": "إعدادات التنبيهات",
+    "steps": {}
+  }
+}

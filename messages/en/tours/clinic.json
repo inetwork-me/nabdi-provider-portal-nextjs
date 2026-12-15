@@ -1,0 +1,83 @@
+{
+  "ui": {
+    "next": "Next",
+    "back": "Back",
+    "close": "Close tour",
+    "done": "Done",
+    "stepOf": "Step {n} of {total}",
+    "nothingHere": "Nothing here right now, but this is where it shows",
+    "finished": {
+      "title": "Tour finished",
+      "body": "You can replay it from Help any time."
+    },
+    "scope": {}
+  },
+  "firstDay": {
+    "title": "Your first day in the portal",
+    "steps": {}
+  },
+  "pause-bookings": {
+    "title": "Pause bookings",
+    "steps": {}
+  },
+  "reply-request": {
+    "title": "Accept or decline a Nabdi request",
+    "steps": {}
+  },
+  "new-booking": {
+    "title": "Book a new appointment",
+    "steps": {}
+  },
+  "reschedule-cancel": {
+    "title": "Reschedule or cancel",
+    "steps": {}
+  },
+  "check-in": {
+    "title": "Check a patient in",
+    "steps": {}
+  },
+  "no-show": {
+    "title": "Mark a no-show",
+    "steps": {}
+  },
+  "case-plan": {
+    "title": "Open a case and build a plan",
+    "steps": {}
+  },
+  "pay-at-clinic": {
+    "title": "Pay at the clinic",
+    "steps": {}
+  },
+  "working-days": {
+    "title": "Working days and hours",
+    "steps": {}
+  },
+  "staff-schedules": {
+    "title": "Staff schedules and shifts",
+    "steps": {}
+  },
+  "slot-rules": {
+    "title": "Booking rules",
+    "steps": {}
+  },
+  "leave-holidays": {
+    "title": "Leave and holidays",
+    "steps": {}
+  },
+  "schedule-conflict": {
+    "title": "Resolve a schedule conflict",
+    "steps": {}
+  },
+  "edit-service": {
+    "title": "Add or edit a service",
+    "steps": {}
+  },
+  "hide-service": {
+    "title": "Hide or show a service",
+    "steps": {}
+  },
+  "dispatch": {
+    "title": "Dispatch today's visits",
+    "steps": {}
+  }
+}

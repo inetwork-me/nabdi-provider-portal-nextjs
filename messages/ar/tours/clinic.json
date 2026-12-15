@@ -1,0 +1,83 @@
+{
+  "ui": {
+    "next": "التالي",
+    "back": "رجوع",
+    "close": "سكّر الجولة",
+    "done": "خلصت",
+    "stepOf": "خطوة {n} من {total}",
+    "nothingHere": "ما فيه شي هنا الحين، بس هنا بيطلع",
+    "finished": {
+      "title": "خلصت الجولة",
+      "body": "تقدر ترجع لها من المساعدة أي وقت."
+    },
+    "scope": {}
+  },
+  "firstDay": {
+    "title": "أول يوم في البوابة",
+    "steps": {}
+  },
+  "pause-bookings": {
+    "title": "وقّف استقبال الحجوزات",
+    "steps": {}
+  },
+  "reply-request": {
+    "title": "اقبل أو اعتذر عن طلب نبضي",
+    "steps": {}
+  },
+  "new-booking": {
+    "title": "احجز موعد جديد",
+    "steps": {}
+  },
+  "reschedule-cancel": {
+    "title": "غيّر الموعد أو ألغه",
+    "steps": {}
+  },
+  "check-in": {
+    "title": "سجّل حضور مريض",
+    "steps": {}
+  },
+  "no-show": {
+    "title": "سجّل إن المريض ما حضر",
+    "steps": {}
+  },
+  "case-plan": {
+    "title": "افتح حالة وسوّ خطة علاج",
+    "steps": {}
+  },
+  "pay-at-clinic": {
+    "title": "الدفع في العيادة",
+    "steps": {}
+  },
+  "working-days": {
+    "title": "أيام وساعات العمل",
+    "steps": {}
+  },
+  "staff-schedules": {
+    "title": "جداول الطاقم والمناوبات",
+    "steps": {}
+  },
+  "slot-rules": {
+    "title": "قواعد المواعيد",
+    "steps": {}
+  },
+  "leave-holidays": {
+    "title": "الإجازات والعطل",
+    "steps": {}
+  },
+  "schedule-conflict": {
+    "title": "حل تعارض في الجدول",
+    "steps": {}
+  },
+  "edit-service": {
+    "title": "أضف خدمة أو عدّل سعرها",
+    "steps": {}
+  },
+  "hide-service": {
+    "title": "اخفِ خدمة أو أظهرها",
+    "steps": {}
+  },
+  "dispatch": {
+    "title": "وزّع زيارات اليوم",
+    "steps": {}
+  }
+}

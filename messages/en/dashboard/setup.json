@@ -1,0 +1,54 @@
+{
+  "greeting": "Welcome, {name}",
+  "caption": "{facility} · your Nabdi account is new",
+  "setup": {
+    "title": "Get set up so patients can find you",
+    "badge": "{done} of {total}",
+    "body": "Finish the required steps and your facility appears in the Nabdi app and starts getting bookings. You can come back to them any time.",
+    "done": "Done",
+    "steps": {
+      "facility": {
+        "title": "Facility details",
+        "desc": "Name, logo, licence and contact details",
+        "action": "Finish details"
+      },
+      "services": {
+        "title": "Add your services and prices",
+        "desc": "Nabdi reviews new services within 2 working days",
+        "action": "Add a service"
+      },
+      "schedule": {
+        "title": "Set working days and hours",
+        "desc": "Per branch, with slot length and cancellation rules",
+        "action": "Set up the schedule"
+      },
+      "bank": {
+        "title": "Add your bank account",
+        "desc": "So settlements reach you every Sunday",
+        "action": "Add the account"
+      },
+      "team": {
+        "title": "Invite your team",
+        "desc": "Optional · front desk, doctors and accountant",
+        "action": "Invite a user"
+      }
+    }
+  },
+  "help": {
+    "title": "Need a hand?",
+    "managerRole": "Your Nabdi account manager",
+    "managerBody": "Helps you set up services and prices and replies during working hours.",
+    "tour": {
+      "title": "A quick tour of the portal",
+      "body": "Two minutes to find your way around."
+    },
+    "faqTitle": "Common first questions",
+    "faq": {
+      "addService": "How do I add a service and its price?",
+      "commission": "How is the Nabdi commission worked out?",
+      "settlement": "When do settlements reach my account?"
+    },
+    "contact": "Contact your manager",
+    "startTour": "Start the tour"
+  }
+}

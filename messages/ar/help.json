@@ -25,6 +25,8 @@
     "branchRequired": "اختر الفرع",
     "alreadyVoted": "قيّمت هالمقال من قبل",
     "imageType": "الصورة لازم تكون PNG أو JPG",
-    "imageTooBig": "الصورة أكبر من 5 ميجا"
+    "imageTooBig": "الصورة أكبر من 5 ميجا",
+    "notRunning": "هالجولة مو شغّالة الحين",
+    "invalidStep": "هالخطوة مو موجودة في الجولة"
   }
 }
