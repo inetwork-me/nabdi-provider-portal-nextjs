@@ -27,6 +27,8 @@ const SECTION = {
 async function goSection(page, locale, key) {
   const nav = page.locator('[data-tour="settings-nav"]')
   const link = nav.getByRole('link', { name: SECTION[locale][key], exact: true })
+  // Links ≥ 1024, a Select below: wait for whichever this width shows.
+  await expect(link.or(nav.getByRole('combobox')).first()).toBeVisible()
   if (await link.isVisible()) return link.click()
   await nav.getByRole('combobox').click()
   await page.getByRole('option', { name: SECTION[locale][key], exact: true }).click()

@@ -33,6 +33,8 @@ for (const locale of ['ar', 'en']) {
     await atStep(page, 'contract-bank', 'bank')
     const nav = page.locator('[data-tour="settings-nav"]')
     const link = nav.getByRole('link', { name: BANK[locale], exact: true })
+    // Links ≥ 1024, a Select below: wait for whichever this width shows.
+    await expect(link.or(nav.getByRole('combobox')).first()).toBeVisible()
     if (await link.isVisible()) await link.click()
     else {
       await nav.getByRole('combobox').click()
@@ -65,6 +67,8 @@ for (const locale of ['ar', 'en']) {
     await expect(otp.locator('bdi')).toHaveText(/^\d{6}$/)
     const code = (await otp.locator('bdi').textContent()).trim()
     await otp.locator('input').fill(code)
+    // Typed text waits for Next (or Enter).
+    await next(page)
 
     await atStep(page, 'contract-bank', 'submit')
     await waiting(page)
