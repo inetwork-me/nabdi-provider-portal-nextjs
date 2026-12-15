@@ -237,6 +237,9 @@ for (const [week, [sessions, value]] of Object.entries(TARGETS)) {
   const real = settledIn(realSoFar, week)
   const n = sessions - real.length
   const v = value - real.reduce((s, p) => s + p.amountHalalas, 0)
+  // Wave 7 (WAVE7_PLUMBING D2): once real bookings already reach the drawn week (6–12 Dec after the 7-day backfill),
+  // live wins: no filled lines, the week's numbers are whatever the real rows give.
+  if (n <= 0 || v <= 0) { console.log(`finance: week ${week} has ${real.length} real lines (drawn ${sessions}), no filled lines`); continue }
   const ids = fitServices(n, v)
   const days = lineDays(week)
   ids.forEach((sid, i) => {
@@ -259,7 +262,13 @@ const JII = { from: J(1), to: J(29) }
 const jiiDays = []
 for (let d = JII.from; d <= JII.to; d = addDays(d, 1)) if (weekday(d) !== 5) jiiDays.push(d)
 const CLINIC_MIX = [['nabdi', 1265000, 58], ['online', 1208000, 60], ['walkin', 795000, 40]]
-for (const [channel, total, n] of CLINIC_MIX) {
+// Wave 7 (D2): real Jumada II clinic money (the 7–9 Dec backfill's walk-ins) counts towards the drawn totals first.
+const jiiReal = [...bookingRows, ...named].filter((p) => p.status === 'paid' && p.payment === 'clinic' && riyadh(p.paidAt) >= JII.from && riyadh(p.paidAt) <= JII.to)
+for (const [channel, drawnTotal, drawnN] of CLINIC_MIX) {
+  const mine = jiiReal.filter((p) => p.channel === channel)
+  const n = drawnN - mine.length
+  const total = drawnTotal - mine.reduce((s, p) => s + p.amountHalalas, 0)
+  if (n <= 0 || total <= 0) continue
   fitServices(n, total).forEach((sid, i) => {
     const day = jiiDays[(i * 3 + channel.length) % jiiDays.length]
     const paidAt = at(day, hhmm(9 * 60 + ((i * 53 + channel.length * 7) % 690)))

@@ -193,7 +193,7 @@ describe('S4: CSV numbers stay numbers', () => {
   it('the VAT CSV writes credit notes as negative numbers (no quote, no apostrophe)', async () => {
     const res = await (env.role = 'admin', statementGET(new Request(`http://${HOST}/api/actions/finance/statement?locale=en&type=vat&format=csv`, { headers: { host: HOST } })))
     const text = await res.text()
-    expect(text).toMatch(/CN-1448-00001,INV-1448-01417,18 Nov 2026,-500,-65\.22/)
+    expect(text).toMatch(/CN-1448-00001,INV-1448-01361,18 Nov 2026,-500,-65\.22/)
     expect(text).not.toMatch(/'-\d/)
   })
 })
@@ -232,10 +232,10 @@ describe('S6 / Q4: branch-scoped admins see only their branches; the whole hospi
     await updateCollection('settings', (s) => ({ ...s, currentUserId: 'u-turki' }))
     return sessionAs(null)
   }
-  it('full admin and accountant: whole-hospital net 18,660.00 + bank; Naseem admin: their branch only, no bank, no other refunds', async () => {
+  it('full admin and accountant: whole-hospital net 34,685.75 + bank; Naseem admin: their branch only, no bank, no other refunds', async () => {
     for (const role of ['admin', 'accountant']) {
       const t = await FIN.settlementsTab(await sessionAs(role))
-      expect(t.kpis.payingToday).toMatchObject({ net: 1866000, scope: 'org' })
+      expect(t.kpis.payingToday).toMatchObject({ net: 3468575, scope: 'org' })
       expect(t.bank).not.toBeNull()
       expect(t.orgWide).toBe(true)
     }

@@ -67,8 +67,8 @@ describe('guards', () => {
     expect((await call('reviews/reply', { id: 'RV-1048', text: 'hi' }, { headers: { origin: 'https://evil.example' } })).status).toBe(403)
   })
   it('roles: receptionist can send invoices but not refund; doctor no finance; accountant no reviews; doctor no report', async () => {
-    expect((await call('finance/refund', { invoiceId: 'INV-1448-02323', check: true }, { role: 'receptionist' })).status).toBe(403)
-    expect((await call('finance/send-invoice', { id: 'INV-1448-02323', channels: ['sms'] }, { role: 'receptionist' })).status).toBe(200)
+    expect((await call('finance/refund', { invoiceId: 'INV-1448-02316', check: true }, { role: 'receptionist' })).status).toBe(403)
+    expect((await call('finance/send-invoice', { id: 'INV-1448-02316', channels: ['sms'] }, { role: 'receptionist' })).status).toBe(200)
     expect((await call('finance/report-issue', { week: '2026-12-06', type: 'other', details: 'x' }, { role: 'doctor' })).status).toBe(403)
     expect((await call('reviews/reply', { id: 'RV-1048', text: 'hi' }, { role: 'accountant' })).status).toBe(403)
     expect((await call('reviews/report', { id: 'RV-1047', reason: 'spam' }, { role: 'doctor' })).status).toBe(403)
@@ -85,9 +85,9 @@ describe('guards', () => {
 })
 
 describe('finance reads', () => {
-  it('settlements: paying today 18,660.00 (6–12 Dec), refunds 30 days 1,230.00, 1 request awaiting, held computed', async () => {
+  it('settlements: paying today 34,685.75 (6–12 Dec, W7 D2), refunds 30 days 1,230.00, 1 request awaiting, held computed', async () => {
     const t = await FIN.settlementsTab(await sessionAs('admin'))
-    expect(t.kpis.payingToday).toMatchObject({ week: '2026-12-06', sessions: 146, gross: 2156000, net: 1866000, status: 'paying-today' })
+    expect(t.kpis.payingToday).toMatchObject({ week: '2026-12-06', sessions: 195, gross: 3877000, net: 3468575, status: 'paying-today' })
     expect(t.kpis.payingToday.transfer).toMatchObject({ ref: 'TRF-1448-0704-7731', sentAt: '2026-12-13T08:05:00+03:00' })
     expect(t.kpis.collecting).toMatchObject({ week: '2026-12-13', status: 'collecting', nabdiInvoice: 126500 })
     expect(t.kpis.refunds30).toMatchObject({ amount: 123000, awaitingRequests: 1 })
@@ -95,9 +95,9 @@ describe('finance reads', () => {
     expect(t.weeks).toHaveLength(6)
     expect(t.bank).toMatchObject({ last4: '4417', verified: true })
   })
-  it('settlement detail: 146 lines, 8 a page, no contacts', async () => {
+  it('settlement detail: 195 lines, 8 a page, no contacts', async () => {
     const d = await FIN.settlementDetail(await sessionAs('admin'), '2026-12-06', { page: 1 })
-    expect(d.lines).toMatchObject({ total: 146, perPage: 8, pages: 19 })
+    expect(d.lines).toMatchObject({ total: 195, perPage: 8, pages: 25 })
     expect(d.refunds.map((r) => r.providerCost).sort((a, b) => a - b)).toEqual([9000, 23000])
     expect(JSON.stringify(d)).not.toMatch(/phoneMasked|nabdiCode|"email":"|mobile/)
     expect(await FIN.settlementDetail(await sessionAs('admin'), '2026-12-07')).toBeNull()
@@ -105,7 +105,7 @@ describe('finance reads', () => {
   it('invoices newest first; detail with seller (D8) and channel availability, no contacts', async () => {
     const p = await FIN.invoicesPage(await sessionAs('admin'), { range: '7d' })
     expect(p.rows[0].id).toBe('INV-1448-02417')
-    const d = await FIN.invoiceDetail(await sessionAs('admin'), 'INV-1448-02369')
+    const d = await FIN.invoiceDetail(await sessionAs('admin'), 'INV-1448-02366')
     expect(d.seller).toMatchObject({ vat: '300458821700003', cr: '1010458821' })
     expect(d.patient.channels).toMatchObject({ sms: true, email: false, app: false, print: true })
     expect(d.payment).toMatchObject({ method: 'cash', gateway: 'clinic', gatewayRef: 'CASH-0912' })
@@ -124,24 +124,24 @@ describe('finance reads', () => {
 
 describe('finance actions', () => {
   it('send-invoice: nothingSelected · noChannel { channel } · appOnly · ok', async () => {
-    expect((await call('finance/send-invoice', { id: 'INV-1448-02369', channels: [] })).json.error).toBe('nothingSelected')
-    expect((await call('finance/send-invoice', { id: 'INV-1448-02369', channels: ['email'] })).json).toMatchObject({ error: 'noChannel', channel: 'email' })
-    expect((await call('finance/send-invoice', { id: 'INV-1448-02323', channels: ['app'] })).json.error).toBe('appOnly')
-    const r = await call('finance/send-invoice', { id: 'INV-1448-02369', channels: ['sms', 'print'] })
+    expect((await call('finance/send-invoice', { id: 'INV-1448-02366', channels: [] })).json.error).toBe('nothingSelected')
+    expect((await call('finance/send-invoice', { id: 'INV-1448-02366', channels: ['email'] })).json).toMatchObject({ error: 'noChannel', channel: 'email' })
+    expect((await call('finance/send-invoice', { id: 'INV-1448-02316', channels: ['app'] })).json.error).toBe('appOnly')
+    const r = await call('finance/send-invoice', { id: 'INV-1448-02366', channels: ['sms', 'print'] })
     expect(r.json.sent.channels).toEqual(['sms', 'print'])
-    expect((await row('invoices', 'INV-1448-02369')).sends).toHaveLength(1)
+    expect((await row('invoices', 'INV-1448-02366')).sends).toHaveLength(1)
   })
   it('refund: check preview, amountRange { max }, partial refund writes RF + CN, invoice partly refunded', async () => {
-    const c = await call('finance/refund', { invoiceId: 'INV-1448-02323', check: true })
+    const c = await call('finance/refund', { invoiceId: 'INV-1448-02316', check: true })
     expect(c.json).toMatchObject({ refundable: 85000, gateway: 'myfatoorah' })
-    expect((await call('finance/refund', { invoiceId: 'INV-1448-02323', kind: 'partial', amountHalalas: 90000, reason: 'not-done' })).json).toMatchObject({ error: 'amountRange', max: 85000 })
-    expect((await call('finance/refund', { invoiceId: 'INV-1448-02323', kind: 'partial', amountHalalas: 1000, reason: 'other' })).json.error).toBe('noteRequired')
-    const r = await call('finance/refund', { invoiceId: 'INV-1448-02323', kind: 'partial', amountHalalas: 10000, reason: 'partly-delivered' })
+    expect((await call('finance/refund', { invoiceId: 'INV-1448-02316', kind: 'partial', amountHalalas: 90000, reason: 'not-done' })).json).toMatchObject({ error: 'amountRange', max: 85000 })
+    expect((await call('finance/refund', { invoiceId: 'INV-1448-02316', kind: 'partial', amountHalalas: 1000, reason: 'other' })).json.error).toBe('noteRequired')
+    const r = await call('finance/refund', { invoiceId: 'INV-1448-02316', kind: 'partial', amountHalalas: 10000, reason: 'partly-delivered' })
     expect(r.status).toBe(200)
     expect(r.json.refund).toMatchObject({ id: 'RF-0008', creditNoteId: 'CN-1448-00008', status: 'refunding' })
     expect(r.json.effect).toMatchObject({ settledPart: 10000, commissionReturned: 1000, providerCost: 9000 })
     expect(r.json.invoice).toMatchObject({ status: 'partly-refunded', refundedHalalas: 10000 })
-    expect((await call('finance/refund', { invoiceId: 'INV-1448-02339', kind: 'full', reason: 'not-done' })).json.error).toBe('fullyRefunded')
+    expect((await call('finance/refund', { invoiceId: 'INV-1448-02336', kind: 'full', reason: 'not-done' })).json.error).toBe('fullyRefunded')
   })
   it('approve / decline a request; a decided request is wrongStatus', async () => {
     const a = await call('finance/approve-refund', { requestId: 'RQ-0001' })

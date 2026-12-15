@@ -93,11 +93,11 @@ describe('held / due / refunded lines', () => {
 
 describe('seeded weeks (D2) and the monthly Nabdi invoice (D5)', () => {
   it('every drawn paid week holds: sessions + value', () => {
-    const want = { '2026-11-08': [109, 1648000], '2026-11-15': [118, 1732000], '2026-11-22': [124, 1820000], '2026-11-29': [131, 1984000], '2026-12-06': [146, 2156000] }
+    const want = { '2026-11-08': [109, 1648000], '2026-11-15': [118, 1732000], '2026-11-22': [124, 1820000], '2026-11-29': [131, 1984000], '2026-12-06': [195, 3877000] } // 6–12 Dec: live since Wave 7 D2 (real 7–12 Dec bookings, drawn 146 · 21,560.00)
     for (const [w, [n, v]] of Object.entries(want)) expect([totals(w).sessions, totals(w).gross]).toEqual([n, v])
   })
-  it('paying today (6–12 Dec): commission 2,041.00 (own website 0%), fee 539.00, refunds 320.00 (2), net 18,660.00', () => {
-    expect(totals('2026-12-06')).toMatchObject({ commission: 204100, paymentFee: 53900, refunds: 32000, refundCount: 2, nabdiInvoice: 0, net: 1866000 })
+  it('paying today (6–12 Dec, Wave 7 D2): commission 2,795.00 (own website 0%), fee 969.25, refunds 320.00 (2), net 34,685.75', () => {
+    expect(totals('2026-12-06')).toMatchObject({ commission: 279500, paymentFee: 96925, refunds: 32000, refundCount: 2, nabdiInvoice: 0, net: 3468575 })
   })
   it('refunds come off the week they were sent: 500.00 (15 Nov) and 410.00 (22 Nov)', () => {
     expect(totals('2026-11-15').refunds).toBe(50000)
@@ -129,8 +129,8 @@ describe('invoices, credit notes, ids', () => {
     expect(sorted.at(-1).id).toBe('INV-1448-02417')
     expect(invoices).toHaveLength(payments.filter((p) => p.status === 'paid').length)
     expect(nextDocNo(ids, 'INV', 1448, 5)).toBe('INV-1448-02418')
-    expect(invoices.find((i) => i.id === 'INV-1448-02367')).toMatchObject({ status: 'partly-refunded', refundedHalalas: 10000 }) // Fahd
-    expect(invoices.find((i) => i.id === 'INV-1448-02348').totalHalalas).toBe(15000) // Munira (RQ-0001)
+    expect(invoices.find((i) => i.id === 'INV-1448-02364')).toMatchObject({ status: 'partly-refunded', refundedHalalas: 10000 }) // Fahd
+    expect(invoices.find((i) => i.id === 'INV-1448-02345').totalHalalas).toBe(15000) // Munira (RQ-0001)
   })
   it('CN and RF ids', () => {
     expect(isDocNo('CN-1448-00007', 'CN')).toBe(true)

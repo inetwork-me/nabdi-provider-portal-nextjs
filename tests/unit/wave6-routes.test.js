@@ -314,7 +314,7 @@ describe('notifications (Q17, Q40–Q42) + help', () => {
     expect(p).toMatchObject({ unread: 5, total: 10 })
     expect(p.groups.map((g) => g.key)).toEqual(['today', 'yesterday', 'earlier'])
     const settle = p.groups[0].rows.find((r) => r.kind === 'settlement-sent')
-    expect(settle.data).toMatchObject({ amountHalalas: 1866000, last4: '4417' })
+    expect(settle.data).toMatchObject({ amountHalalas: 3468575, last4: '4417' })
     expect(s.counts.notifications).toBe(5)
     expect((await call('notifications/read', { ids: ['NT-0001'] })).json).toEqual({ ok: true, marked: 1, unread: 4 })
     expect((await call('notifications/read', { all: true })).json).toEqual({ ok: true, marked: 4, unread: 0 })

@@ -401,6 +401,104 @@ for (const b of lv3) {
 }
 bookings.sort((a, b) => a.startsAt.localeCompare(b.startsAt) || a.doctorId.localeCompare(b.doctorId))
 
+// ── Wave 7 (docs/WAVE7_PLUMBING.md D2, map Q2 (a)): real past bookings so the Dashboard «الحجوزات آخر 7 أيام» chart is
+// computed from `bookings`. Mon 7 – Wed 9 Dec (27–29 Jumada II) are new; Thu 10 and Sat 12 Dec are topped up; Fri 11 is
+// closed; today stays as Wave 2 drew it. Day totals (cancelled not counted) 44 · 46 · 41 · 38 · 36 · 24 = 229 (the
+// drawn total). Channels per day ≈ 58 / 27 / 15 %. Only Al Aziziyah takes them: Naseem / Sharaie have no services.
+// Every row is a finished past visit (done; 1 no-show and 1 cancelled walk-in a day on 7–9 Dec), inside the doctor's
+// shift (scripts/seed/schedule.mjs PATTERN) and the branch hours, never overlapping a row already there. Numbers come
+// BELOW the Wave 2 pool (…–NB-B-4559, in createdAt order), so NB-B-4825 stays the next new number. Appended at the
+// end so every earlier PRNG draw is unchanged. They flow into payments / invoices / settlements in finance.mjs.
+{
+  const BACKFILL = { '2026-12-07': 44, '2026-12-08': 46, '2026-12-09': 41, '2026-12-10': 38, '2026-12-12': 36 }
+  //            Sun  Mon  Tue  Wed  Thu  Fri  Sat   (mirror of schedule.mjs PATTERN for the 7 booking doctors)
+  const SHIFT = {
+    reem: 'MMMMM--', khalid: 'EEEEM-E', fahad: 'MEEEM-E', nouf: 'MMMMM-E', majed: 'MMMMM-E', faisal: 'MMMMM-E', haifa: 'MMMMM--',
+  }
+  const SVCS = {
+    reem: ['svc-int-visit', 'svc-int-follow'], majed: ['svc-int-visit', 'svc-int-follow'], khalid: ['svc-ortho-visit', 'svc-ortho-follow'],
+    fahad: ['svc-peds-visit', 'svc-peds-vacc'], faisal: ['svc-peds-visit', 'svc-peds-vacc'], nouf: ['svc-dent-check', 'svc-dent-clean', 'svc-dent-filling'],
+    haifa: ['svc-obgyn-visit', 'svc-obgyn-preg'],
+  }
+  const POOL_OF = { fahad: childPool, faisal: childPool, haifa: womenPool }
+  const toMin = (hhmm) => Number(hhmm.slice(0, 2)) * 60 + Number(hhmm.slice(3, 5))
+  const toHHMM = (n) => `${String(Math.floor(n / 60)).padStart(2, '0')}:${String(n % 60).padStart(2, '0')}`
+  const BRANCH_HOURS = { 0: [480, 1320], 1: [480, 1320], 2: [480, 1320], 3: [480, 1320], 4: [480, 960], 6: [960, 1320] }
+  const added = []
+  let k = 0
+  for (const [date, target] of Object.entries(BACKFILL)) {
+    const wd = new Date(`${date}T12:00:00Z`).getUTCDay()
+    const have = bookings.filter((b) => b.startsAt.startsWith(date) && b.status !== 'cancelled')
+    const n = target - have.length
+    // channels for the new rows so the whole day lands near 58 / 27 / 15
+    const want = { nabdi: Math.round(target * 0.58), online: Math.round(target * 0.27) }
+    want.walkin = target - want.nabdi - want.online
+    for (const b of have) want[b.channel]--
+    const channels = [...Array(Math.max(0, want.nabdi)).fill('nabdi'), ...Array(Math.max(0, want.online)).fill('online'), ...Array(Math.max(0, want.walkin)).fill('walkin')]
+    // interleave channels (stable, no PRNG): spread by index
+    const spread = channels.map((c, i) => ({ c, key: (i * 37) % channels.length })).sort((a, b) => a.key - b.key).map((x) => x.c)
+    // free 30-min slots per doctor on shift, in the branch hours, outside the 13:00–13:30 break and existing rows
+    const [open, close] = BRANCH_HOURS[wd]
+    const slots = []
+    for (const [doc, pattern] of Object.entries(SHIFT)) {
+      const sh = pattern[wd]
+      if (sh === '-') continue
+      const from = Math.max(open, sh === 'M' ? 480 : wd === 6 ? 960 : 840)
+      const to = Math.min(close, sh === 'M' ? 960 : 1320)
+      const busy = bookings.filter((b) => b.doctorId === DOC[doc].id && b.startsAt.startsWith(date) && b.status !== 'cancelled')
+        .map((b) => { const s = toMin(b.startsAt.slice(11, 16)); return [s, s + b.durationMin] })
+      let i = 0
+      for (let m = from; m + 30 <= to; m += 30) {
+        if (m < 810 && m + 30 > 780) continue // break 13:00–13:30
+        if (busy.some(([s, e]) => m < e && m + 30 > s)) continue
+        slots.push({ doc, m, order: i++ })
+      }
+    }
+    // fill round-robin across doctors (each doctor's earliest free slots first)
+    slots.sort((a, b) => a.order - b.order || a.doc.localeCompare(b.doc))
+    if (slots.length < n + 1) throw new Error(`Wave 7 backfill: ${date} has ${slots.length} free slots for ${n}`)
+    const past3 = date < '2026-12-10'
+    const noShowAt = past3 ? spread.indexOf('nabdi', 7) : -1
+    for (let i = 0; i < n; i++) {
+      const { doc, m } = slots[i]
+      const svcs = SVCS[doc]
+      const svc = svcs[(i + k) % svcs.length]
+      const pool = POOL_OF[doc] ?? adultPool
+      const p = pool[(k * 5 + i) % pool.length]
+      const channel = spread[i]
+      const time = toHHMM(m)
+      const o = { p, doc, date, time, svc, channel, dur: 30, filled: true }
+      if (i === noShowAt) {
+        const t0 = at(date, time)
+        added.push(B({ ...o, status: 'no-show', noShowAt: plusMin(t0, 20), disputeUntil: plusMin(t0, 20 + 48 * 60), extraActivity: [{ at: plusMin(t0, 20), type: 'no-show', by: 'u-noura' }] }))
+      } else added.push(B(withDone({ ...o, early: 5 + (i % 6), wait: 8 + ((i * 7) % 11), len: 20 }, null)))
+      k++
+    }
+    if (past3) {
+      // one cancelled walk-in a day (cancelled the evening before; holds no slot, takes no money)
+      const { doc, m } = slots[n]
+      const time = toHHMM(m)
+      const cancelledAt = plusMin(at(date, '00:00'), -(3 * 60))
+      added.push(B({ p: adultPool[(k * 3) % adultPool.length], doc, date, time, svc: SVCS[doc][0], channel: 'walkin', status: 'cancelled', dur: 30, cancelledAt,
+        createdAt: plusMin(cancelledAt, -2 * 24 * 60), extraActivity: [{ at: cancelledAt, type: 'cancelled', by: 'u-noura' }], filled: true }))
+      k++
+    }
+  }
+  // Renumber below the Wave 2 pool in createdAt order (the last one = NB-B-4559).
+  const first = 4560 - added.length
+  ;[...added].sort((a, b) => a.createdAt.localeCompare(b.createdAt) || a.startsAt.localeCompare(b.startsAt)).forEach((b, i) => {
+    b.id = `NB-B-${first + i}`
+    if (b.requestId) b.requestId = b.id
+  })
+  bookings.sort((a, b) => a.startsAt.localeCompare(b.startsAt) || a.doctorId.localeCompare(b.doctorId))
+  const days = ['2026-12-07', '2026-12-08', '2026-12-09', '2026-12-10', '2026-12-11', '2026-12-12', TODAY]
+  const per = days.map((d) => bookings.filter((b) => b.startsAt.startsWith(d) && b.status !== 'cancelled'))
+  const all = per.flat()
+  const share = (c) => Math.round((all.filter((b) => b.channel === c).length * 100) / all.length)
+  console.log(`Wave 7 backfill: +${added.length} bookings (NB-B-${first}…4559) · 7 days ${per.map((x) => x.length).join(' · ')} = ${all.length} · ` +
+    `nabdi ${share('nabdi')}% · online ${share('online')}% · walk-in ${share('walkin')}%`)
+}
+
 // Services & prices catalog (D7, D8): file B owns list prices / durations; stored booking prices are untouched.
 const catalog = wave3Catalog(services)
 
