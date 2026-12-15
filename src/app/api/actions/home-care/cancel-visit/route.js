@@ -30,4 +30,4 @@ export const POST = actionRoute('dispatch', async ({ body, s, now, branchIds, us
   await patchPlanSession(visit, (sx) => ({ ...sx, status: 'cancelled' }))
   const channels = await notifyPatient('visit-cancelled', patient ?? { id: v.patientId }, { at: now, ref: v.id, refundHalalas: refund?.amountHalalas ?? 0 })
   return { visit: clientVisit(visit), refund, channels }
-}, { module: 'home-care' })
+}) // Q3: finishing action, not module-gated (scope checked in the handler)

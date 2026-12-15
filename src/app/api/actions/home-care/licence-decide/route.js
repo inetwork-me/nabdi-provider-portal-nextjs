@@ -14,4 +14,4 @@ export const POST = actionRoute('practitioners', async ({ body, s, now, branchId
   const verified = body.decision === 'verify'
   const row = await patchRow('practitioners', p.id, (x) => ({ ...x, licence: { ...x.licence, status: verified ? 'verified' : 'rejected', verifiedAt: verified ? now : null, decidedAt: now } }))
   return { practitioner: clientPrac(row) }
-}, { module: 'home-care' })
+}) // Q3: finishing action, not module-gated (scope checked in the handler)

@@ -16,4 +16,4 @@ export const POST = actionRoute('practitioners', async ({ body, s, now, branchId
   check(!ctx.practitioners.some((x) => x.id !== p.id && x.scfhs === f.scfhs), 'duplicateLicence')
   const row = await patchRow('practitioners', p.id, (x) => ({ ...x, ...f, updatedAt: now, updatedBy: user.id }))
   return { practitioner: clientPrac(row) }
-}, { module: 'home-care' })
+}) // Q3: finishing action, not module-gated (scope checked in the handler)

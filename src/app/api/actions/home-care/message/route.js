@@ -16,4 +16,4 @@ export const POST = actionRoute('track-visit', async ({ body, s, now, branchIds,
   const [row] = await outbox([{ at: now, kind: 'practitioner-message', ref: v.id, to: { practitionerId: v.practitionerId }, from: user.id, text, channels: ['practitioner-app'] }])
   await patchRow('visits', v.id, (x) => ({ ...x, activity: [...(x.activity ?? []), act('message', now, user.id, { practitionerId: v.practitionerId })] }))
   return { id: row?.id ?? null, practitionerId: v.practitionerId }
-}, { module: 'home-care' })
+}) // Q3: finishing action, not module-gated (scope checked in the handler)

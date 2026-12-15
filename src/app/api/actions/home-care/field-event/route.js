@@ -19,4 +19,4 @@ export const POST = actionRoute('track-visit', async ({ body, s, now, branchIds,
   const ctx = await readCtx()
   const visit = await fieldEvent(v, body, { now, by: v.practitionerId, userId: user.id, districts: ctx.districts, practitioners: ctx.practitioners, patients: ctx.patients })
   return { visit: clientVisit(visit) }
-}, { module: 'home-care', need: 'write' })
+}, { need: 'write' }) // Q3: finishing action, not module-gated (scope checked by findVisit)

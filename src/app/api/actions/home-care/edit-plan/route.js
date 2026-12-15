@@ -1,7 +1,7 @@
 import { actionRoute } from '@/lib/server/actions'
 import { check, patchRow } from '@/lib/server/booking-actions'
 import { ActionError } from '@/lib/server/http'
-import { findPlan, goalsOf, homeCareBranchIds, notifyPatient, planFields, planLog, readCtx, syncPlanVisits } from '@/lib/server/homecare-actions'
+import { findPlan, goalsOf, notifyPatient, planFields, planLog, readCtx, syncPlanVisits } from '@/lib/server/homecare-actions'
 import { lockedSessions, planTotal, rebuildSessions } from '@/lib/domain/homecare'
 
 /**
@@ -20,7 +20,7 @@ export const POST = actionRoute('care-plans', async ({ body, s, now, branchIds, 
   check(p.status !== 'done', 'wrongStatus')
   check(body.patientId == null || body.patientId === p.patientId)
   const ctx = await readCtx()
-  const ids = homeCareBranchIds(s, branchIds)
+  const ids = branchIds // Q3: an open plan keeps running (and editable) after Home care is switched off
   const today = now.slice(0, 10)
   const f = planFields(body, { practitioners: ctx.practitioners.filter((x) => ids.includes(x.branchId)), today, edit: p })
   const min = lockedSessions(p).length
@@ -48,4 +48,4 @@ export const POST = actionRoute('care-plans', async ({ body, s, now, branchIds, 
   await notifyPatient('plan-updated', patient, { at: now, ref: p.id })
   if (deltaHalalas > 0) await notifyPatient('payment-request', patient, { at: now, ref: p.id, amountHalalas: deltaHalalas })
   return { plan: sync.plan, deltaHalalas, visits: { created: sync.created, updated: sync.updated, cancelled: sync.cancelled.map((c) => c.id) } }
-}, { module: 'home-care' })
+}) // Q3: finishing action, not module-gated (scope checked in the handler)

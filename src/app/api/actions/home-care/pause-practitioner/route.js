@@ -15,4 +15,4 @@ export const POST = actionRoute('practitioners', async ({ body, s, now, branchId
   const today = now.slice(0, 10)
   const keep = visits.filter((v) => v.practitionerId === p.id && v.date >= today && ['assigned', 'on-the-way'].includes(v.status)).map((v) => v.id)
   return { practitioner: clientPrac(row), keep }
-}, { module: 'home-care' })
+}) // Q3: finishing action, not module-gated (scope checked in the handler)

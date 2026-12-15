@@ -40,4 +40,4 @@ export const POST = actionRoute('care-plans', async ({ body, s, now, branchIds, 
   const cancelledVisits = sync.cancelled.map((c) => c.id)
   await notifyPatient('plan-paused', ctx.patients.find((x) => x.id === p.patientId) ?? { id: p.patientId }, { at: now, ref: p.id, cancelledVisits, refundHalalas })
   return { plan, cancelledVisits, refundHalalas }
-}, { module: 'home-care' })
+}) // Q3: finishing action, not module-gated (scope checked in the handler)

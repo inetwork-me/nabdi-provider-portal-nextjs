@@ -42,12 +42,23 @@ export async function readCtx() {
   return { visits, practitioners, districts, patients, plans }
 }
 
-/** Branch ids in scope where the home-care module is on (a branch with it off refuses the action: 403). */
+/**
+ * Branch ids in scope where the home-care module is on. Wave 6 Q3: ONLY the create paths use it (assign, auto-assign,
+ * new-plan, add-session, add-practitioner): switching Home care off for a branch stops new items there, while its open
+ * visits, care plans and their finishing actions (field status, code confirm, cancel, substitute, money) carry on.
+ */
 export const homeCareBranchIds = (s, branchIds) => branchIds.filter((id) => !(s.branches.find((b) => b.id === id)?.modulesOff ?? []).includes('home-care'))
+/** Create paths only (Q3): 403 forbidden when Home care is switched off for `branchId`. */
+export function assertHomeCareOn(s, branchId) {
+  check(homeCareBranchIds(s, [branchId]).length === 1, 'forbidden', 403)
+}
 
-/** The visit `id` in scope (404 otherwise). Field users ('own'): only their own visits (404 for others, no leak). */
+/**
+ * The visit `id` in scope (404 otherwise) — every branch in scope, Home care on or off (Q3 carry-on). Field users
+ * ('own'): only their own visits (404 for others, no leak).
+ */
 export async function findVisit(id, { s, branchIds, access: a }) {
-  const v = await findScoped('visits', id, homeCareBranchIds(s, branchIds))
+  const v = await findScoped('visits', id, branchIds)
   if (a === 'own') {
     const pracs = await readCollection('practitioners')
     const me = pracs.find((p) => p.userId && p.userId === s.user?.id)
@@ -55,11 +66,11 @@ export async function findVisit(id, { s, branchIds, access: a }) {
   }
   return v
 }
-export async function findPlan(id, { s, branchIds }) {
-  return findScoped('carePlans', id, homeCareBranchIds(s, branchIds))
+export async function findPlan(id, { branchIds }) {
+  return findScoped('carePlans', id, branchIds)
 }
-export async function findPrac(id, { s, branchIds }) {
-  return findScoped('practitioners', id, homeCareBranchIds(s, branchIds))
+export async function findPrac(id, { branchIds }) {
+  return findScoped('practitioners', id, branchIds)
 }
 
 /** Activity row helper. */
@@ -409,7 +420,8 @@ export function pracFields(body, { s, branchIds, districts, edit = null }) {
   const mobile = keep ? edit.mobile : normalizeMobile(body.mobile)
   check(mobile && MOBILE_RE.test(mobile), 'invalidMobile')
   const branchId = body.branchId ?? s.branch?.id
-  check(homeCareBranchIds(s, branchIds).includes(branchId), 'forbidden', 403)
+  // Q3: a new practitioner (or a move) needs Home care on in that branch; editing one in place keeps working after it is off.
+  check(edit && branchId === edit.branchId ? branchIds.includes(branchId) : homeCareBranchIds(s, branchIds).includes(branchId), 'forbidden', 403)
   check(DAILY_LIMITS.includes(body.dailyLimit))
   check(Array.isArray(body.areas) && body.areas.length > 0 && body.areas.every((a) => districts.some((d) => d.id === a)))
   check(Array.isArray(body.serviceIds) && body.serviceIds.length > 0 && body.serviceIds.every((x) => PRAC_SERVICES.includes(x)))

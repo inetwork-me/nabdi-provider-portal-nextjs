@@ -8,4 +8,4 @@ export const POST = actionRoute('practitioners', async ({ body, s, branchIds }) 
   check(p.paused, 'noChange')
   const row = await patchRow('practitioners', p.id, (x) => ({ ...x, paused: null }))
   return { practitioner: clientPrac(row) }
-}, { module: 'home-care' })
+}) // Q3: finishing action, not module-gated (scope checked in the handler)

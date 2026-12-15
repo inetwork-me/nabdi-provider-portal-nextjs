@@ -31,4 +31,4 @@ export const POST = actionRoute('care-plans', async ({ body, s, now, branchIds, 
   await notifyPatient('plan-resumed', patient, { at: now, ref: p.id, visits: sync.created.length })
   if (requestedHalalas) await notifyPatient('payment-request', patient, { at: now, ref: p.id, amountHalalas: requestedHalalas })
   return { plan, createdVisits: sync.created, requestedHalalas }
-}, { module: 'home-care' })
+}) // Q3: finishing action, not module-gated (scope checked in the handler)

@@ -54,4 +54,4 @@ export const POST = actionRoute('substitute', async ({ body, s, now, branchIds, 
   }))
   await patchPlanSession(visit, (sx) => ({ ...sx, practitionerId: to, visitId: visit.id }))
   return { visit: clientVisit(visit), outcome: 'accepted' }
-}, { module: 'home-care' })
+}) // Q3: finishing action, not module-gated (scope checked in the handler)

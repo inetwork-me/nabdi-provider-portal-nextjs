@@ -17,4 +17,4 @@ export const POST = actionRoute('track-visit', async ({ body, s, now, branchIds,
   await patchRow('visits', v.id, (x) => ({ ...x, trackingSentAt: now, activity: [...(x.activity ?? []), act('tracking-sent', now, user.id, { channels })] }))
   await notifyPatient('tracking-link', patient, { at: now, ref: v.id, channels })
   return { sent: channels, at: now }
-}, { module: 'home-care', need: 'write' })
+}, { need: 'write' }) // Q3: finishing action, not module-gated (scope checked by findVisit)

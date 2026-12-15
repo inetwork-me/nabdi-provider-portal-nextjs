@@ -2,7 +2,7 @@ import { actionRoute } from '@/lib/server/actions'
 import { check, patchRow } from '@/lib/server/booking-actions'
 import { ActionError } from '@/lib/server/http'
 import { readCollection } from '@/lib/server/store'
-import { findPlan, isDate, isTime30, notifyPatient, planLog, sessionBlock, syncPlanVisits } from '@/lib/server/homecare-actions'
+import { assertHomeCareOn, findPlan, isDate, isTime30, notifyPatient, planLog, sessionBlock, syncPlanVisits } from '@/lib/server/homecare-actions'
 
 /**
  * POST { id, date (≥ today), time (30-min steps), practitionerId? (default the plan's) } (flow care-plans) — Dialog
@@ -14,6 +14,7 @@ import { findPlan, isDate, isTime30, notifyPatient, planLog, sessionBlock, syncP
  */
 export const POST = actionRoute('care-plans', async ({ body, s, now, branchIds, user }) => {
   const p = await findPlan(body.id, { s, branchIds })
+  assertHomeCareOn(s, p.branchId) // Q3: no new sessions in a branch with Home care off
   check(p.status === 'active', 'wrongStatus')
   check(isDate(body.date) && isTime30(body.time))
   check(body.date > now.slice(0, 10) || (body.date === now.slice(0, 10) && body.time > now.slice(11, 16)), 'pastDate')

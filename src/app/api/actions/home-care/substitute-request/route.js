@@ -38,4 +38,4 @@ export const POST = actionRoute('substitute', async ({ body, s, now, branchIds, 
   }))
   await notifyPatient('substitute-approval', patient, { at: now, ref: v.id, practitionerId: prac.id, channels })
   return { visit: clientVisit(visit), eta }
-}, { module: 'home-care' })
+}) // Q3: finishing action, not module-gated (scope checked in the handler)
