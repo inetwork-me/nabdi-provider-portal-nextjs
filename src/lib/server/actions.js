@@ -8,7 +8,7 @@ import { access } from '@/lib/domain/roles'
 
 /**
  * Generalised action route (Wave 3; Wave 2's bookingRoute is the same pattern and stays as it is):
- *   actionRoute(flow, handler, { need = 'full', module })
+ *   actionRoute(flow, handler, { need = 'full', module })   (flow null → any signed-in role, Wave 6)
  *   - readJson (CSRF guard + JSON body) → getSession() → module visible for the session (else 403 forbidden) →
  *     role check on the roles.js flow:
  *       need 'full'  → full access only
@@ -26,7 +26,8 @@ export function actionRoute(flow, handler, { need = 'full', module = null, lock 
     if (bad) return bad
     const s = await getSession()
     if (module && (s.hiddenModules ?? []).includes(module)) throw new ActionError('forbidden', 403)
-    const a = access(s.role, flow)
+    // flow null (Wave 6: notifications / help actions every signed-in role may run) → any known role.
+    const a = flow ? access(s.role, flow) : s.role ? 'full' : 'none'
     const allowed = need === 'full' ? a === 'full' : need === 'write' ? a !== 'none' && a !== 'read' : a !== 'none'
     if (!allowed) throw new ActionError('forbidden', 403)
     const now = nowFor(s.settings)

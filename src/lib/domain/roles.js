@@ -66,9 +66,104 @@ export const FLOW_BY_KEY = Object.fromEntries(FLOWS.map((f) => [f.key, f]))
 export function access(role, flowKey) {
   const f = FLOW_BY_KEY[flowKey]
   if (!f || !role) return 'none'
+  const o = OVERRIDES?.[role]?.[flowKey]
+  if (o) return o
+  return baseAccess(role, flowKey)
+}
+/** roles.js alone (no saved matrix): the defaults the permissions matrix is seeded from. */
+export function baseAccess(role, flowKey) {
+  const f = FLOW_BY_KEY[flowKey]
+  if (!f || !role) return 'none'
   if (f.roles.includes(role)) return 'full'
   return f.partial?.[role] ?? 'none'
 }
+
+// ── Permissions matrix override layer (Wave 6 Q4) ─────────────────────────────────────────────────────────────────
+/**
+ * The 16 rows of Settings › Permissions (C 2023:3663) → the roles.js flows each one governs (map §6.5). Flows not in
+ * the matrix (pause-bookings, care-plans, notification-prefs) are never overridden. `leave` rows share leave-holidays:
+ * request-leave = the 'request-only' partial, approve-leave = full.
+ */
+export const PERMISSION_ROWS = [
+  { key: 'reply-requests', group: 'bookings', flows: ['reply-request'] },
+  { key: 'book-change-cancel', group: 'bookings', flows: ['new-booking', 'reschedule-cancel'] },
+  { key: 'check-in-no-show', group: 'bookings', flows: ['check-in', 'no-show'] },
+  { key: 'case-plan', group: 'bookings', flows: ['case-plan'] },
+  { key: 'working-days-rules', group: 'schedule', flows: ['working-days', 'slot-rules', 'staff-schedules'] },
+  { key: 'request-leave', group: 'schedule', flows: ['leave-holidays'], leave: 'request' },
+  { key: 'approve-leave', group: 'schedule', flows: ['leave-holidays'], leave: 'approve' },
+  { key: 'services-prices', group: 'services-home-care', flows: ['edit-service', 'hide-service'] },
+  { key: 'dispatch', group: 'services-home-care', flows: ['dispatch', 'substitute', 'practitioners'] },
+  { key: 'visit-status', group: 'services-home-care', flows: ['visit-status', 'track-visit'] },
+  { key: 'settlements', group: 'finance-reviews', flows: ['settlement', 'reports'] },
+  { key: 'refunds', group: 'finance-reviews', flows: ['refund'] },
+  { key: 'invoices', group: 'finance-reviews', flows: ['invoices', 'pay-at-clinic'] },
+  { key: 'reply-reviews', group: 'finance-reviews', flows: ['reply-review', 'report-review'] },
+  { key: 'users-permissions', group: 'settings', flows: ['users-permissions', 'facility', 'booking-channels'] },
+  { key: 'contract-bank', group: 'settings', flows: ['contract-bank'] },
+]
+export const PERMISSION_ROW_BY_KEY = Object.fromEntries(PERMISSION_ROWS.map((r) => [r.key, r]))
+export const PERMISSION_LEVELS = ['can', 'view', 'none']
+/** The admin column is locked to «يقدر» (perms.desc «صلاحيات المدير كاملة وما تتعدل»). */
+export const EDITABLE_ROLES = ROLES.filter((r) => r !== 'admin')
+const WRITE_PARTIALS = ['own', 'request-only', 'home-services', 'open-case-only']
+
+/**
+ * The matrix cell roles.js gives today (the seed and «رجّع الافتراضي»): none when every flow is none; can when any flow
+ * is full; else view. Leave rows: request = any access to leave-holidays; approve = full.
+ */
+export function defaultCell(role, rowKey) {
+  const row = PERMISSION_ROW_BY_KEY[rowKey]
+  if (!row) return 'none'
+  if (role === 'admin') return 'can'
+  const levels = row.flows.map((f) => baseAccess(role, f))
+  if (row.leave === 'request') return levels[0] !== 'none' ? 'can' : 'none'
+  if (row.leave === 'approve') return levels[0] === 'full' ? 'can' : 'none'
+  if (levels.every((l) => l === 'none')) return 'none'
+  return levels.includes('full') ? 'can' : 'view'
+}
+/** { [rowKey]: { [role]: level } } of the defaults. */
+export const defaultMatrix = () => Object.fromEntries(PERMISSION_ROWS.map((r) => [r.key, Object.fromEntries(ROLES.map((role) => [role, defaultCell(role, r.key)]))]))
+
+/** «يشوف بس» on a flow: the flow's write partial when it has one (own, request-only, home-services, open-case-only), else read. */
+function viewScope(flowKey) {
+  const p = Object.values(FLOW_BY_KEY[flowKey]?.partial ?? {}).find((x) => WRITE_PARTIALS.includes(x))
+  return p ?? 'read'
+}
+const levelAccess = (level, flowKey) => (level === 'can' ? 'full' : level === 'view' ? viewScope(flowKey) : 'none')
+
+/**
+ * The saved matrix (permissions rows `{ key, values: { role: level } }`) → the override table { [role]: { [flow]: access } }.
+ * Diff-based (Q4): a cell equal to its roles.js default changes nothing (roles.js wins where the drawing and the code
+ * disagree); a changed cell sets every flow of its row. The admin column is ignored (locked).
+ */
+export function overridesFrom(rows = []) {
+  const out = {}
+  const set = (role, flow, a) => {
+    if (a === baseAccess(role, flow)) return
+    ;(out[role] ??= {})[flow] = a
+  }
+  const byKey = Object.fromEntries((rows ?? []).map((r) => [r.key, r]))
+  for (const role of EDITABLE_ROLES) {
+    const cell = (k) => byKey[k]?.values?.[role] ?? defaultCell(role, k)
+    const changed = (k) => PERMISSION_LEVELS.includes(cell(k)) && cell(k) !== defaultCell(role, k)
+    for (const row of PERMISSION_ROWS) {
+      if (row.leave || !changed(row.key)) continue
+      for (const flow of row.flows) set(role, flow, levelAccess(cell(row.key), flow))
+    }
+    if (changed('request-leave') || changed('approve-leave')) {
+      const a = cell('approve-leave') === 'can' ? 'full' : cell('request-leave') !== 'none' ? 'request-only' : 'none'
+      set(role, 'leave-holidays', a)
+    }
+  }
+  return out
+}
+let OVERRIDES = null
+/** Install the saved matrix (server: getSession per request; client: the app layout). null → roles.js only. */
+export function setAccessOverrides(table) {
+  OVERRIDES = table && Object.keys(table).length ? table : null
+}
+export const accessOverrides = () => OVERRIDES
 export const can = (role, flowKey) => access(role, flowKey) === 'full'
 /** May write in the flow: full, or a partial scope other than 'read' (e.g. coordinator 'home-services'). */
 export const canWrite = (role, flowKey) => {

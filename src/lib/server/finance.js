@@ -110,6 +110,16 @@ function weekRow(week, d, lines, now, branchIds = null) {
 }
 
 /**
+ * Wave 6 (notifications «انصرفت تسوية {amount}»): the whole-hospital WeekRow of `week` (net, gross, transfer bank).
+ * Not role-gated: the caller (notifications) only builds it for rows the user may see (flow settlement).
+ */
+export async function weekSummary(week, now) {
+  const d = await readFinance(now)
+  const lines = settlementLines(d.payments, d.rates)
+  return weekRow(week, d, lines, now)
+}
+
+/**
  * settlementsTab(s, { page = 1 }) → {
  *   now, today,
  *   kpis: { payingToday: weekRow|null (the week whose transfer is sent today, «تنصرف اليوم»),

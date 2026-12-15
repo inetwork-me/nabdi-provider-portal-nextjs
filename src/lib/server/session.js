@@ -1,7 +1,7 @@
 import 'server-only'
 import { cookies } from 'next/headers'
 import { readCollection } from './store'
-import { ROLES, access, can, hiddenModulesFor } from '@/lib/domain/roles'
+import { ROLES, access, can, hiddenModulesFor, overridesFrom, setAccessOverrides } from '@/lib/domain/roles'
 import { shellCounts } from '@/lib/domain/counts'
 import { combinedStatus, effectiveStatus } from '@/lib/domain/pause'
 import { nowFor } from './clock'
@@ -22,12 +22,16 @@ export const AS_COOKIE = 'pp_as'
 export const ALL_BRANCHES = 'all'
 
 export async function getSession() {
-  const [org, branches, users, settings] = await Promise.all([
+  const [org, branches, users, settings, permissions] = await Promise.all([
     readCollection('org'),
     readCollection('branches'),
     readCollection('users'),
     readCollection('settings'),
+    readCollection('permissions'),
   ])
+  // Wave 6 Q4: the saved permissions matrix overrides roles.js (diff-based; the seed equals roles.js). One org → one
+  // table for every request; set before any access() below.
+  setAccessOverrides(overridesFrom(permissions))
   let user = users.find((u) => u.id === settings.currentUserId) ?? users[0]
   if (process.env.NODE_ENV !== 'production') {
     const as = (await cookies()).get(AS_COOKIE)?.value
@@ -53,7 +57,11 @@ export async function getSession() {
   // Home care badge (awaiting today): dispatching roles only (N10), branches with Home care on (S5).
   const homeCare = { show: Boolean(role) && (can(role, 'dispatch') || access(role, 'track-visit') === 'full'), branchIds: mine.filter((b) => !(b.modulesOff ?? []).includes('home-care')).map((b) => b.id) }
   const reviewsOwnUserId = role && access(role, 'reply-review') === 'own' ? user?.id ?? null : null
-  const counts = await shellCounts({ readCollection, hiddenModules, branchId: allBranches ? null : branch?.id, today: now.slice(0, 10), fallback: settings.demoCounts, homeCare, reviewsOwnUserId })
+  // Wave 6 Q40 / Q41: the notifications badge counts rows visible to THIS user (role flows, branches, hidden modules)
+  // that they haven't read. Loaded lazily (notifications.js → finance / outbox would otherwise import back into here).
+  const { unreadFilter } = await import('./notifications')
+  const notificationUnread = await unreadFilter({ role, user, branches: mine })
+  const counts = await shellCounts({ readCollection, hiddenModules, branchId: allBranches ? null : branch?.id, today: now.slice(0, 10), fallback: settings.demoCounts, homeCare, reviewsOwnUserId, notificationUnread })
   return {
     org,
     branches: mine,

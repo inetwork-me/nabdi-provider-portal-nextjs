@@ -25,6 +25,7 @@ import { BOOKINGS_STATUS, useBookingsStatusActions } from '@/components/portal/b
 import { PAUSE_UNTIL } from '@/components/portal/pause-dialog'
 import { ALL_BRANCHES } from '@/components/portal/branch-switcher'
 import { usePageCrumbs } from '@/components/portal/app-shell/page-crumbs'
+import { setAccessOverrides } from '@/lib/domain/roles'
 
 const DESKTOP = '(min-width: 1024px)'
 /** Pause dialog option → the action's `until`. */
@@ -50,6 +51,8 @@ function pauseTimes(now) {
 }
 
 export function AppShell({ shell, children }) {
+  // Wave 6 Q4: the saved permissions matrix (overrides over roles.js) for every client access() / can() below the shell.
+  setAccessOverrides(shell.accessOverrides ?? null)
   const t = useTranslations('shell')
   const tc = useTranslations('common')
   const router = useRouter()

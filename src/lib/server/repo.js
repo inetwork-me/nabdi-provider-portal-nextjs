@@ -18,6 +18,8 @@ export const COLLECTIONS = [
   'visits', 'carePlans', 'practitioners', 'districts',
   // Wave 5: Finance & settlements (scripts/seed/finance.mjs) + Reviews (scripts/seed/reviews.mjs).
   'invoices', 'creditNotes', 'refunds', 'refundRequests', 'transfers', 'nabdiInvoices', 'settlementIssues', 'reviews', 'reviewStats',
+  // Wave 6: Settings + Notifications + Help (scripts/seed/settings.mjs). Users' mobiles, the full IBANs and the bank OTP are secret.
+  'notifications', 'tickets', 'helpArticles', 'helpTopics', 'helpFeedback', 'securityEvents',
 ]
 const ALLOWED = new Set(COLLECTIONS)
 
@@ -27,7 +29,24 @@ const ALLOWED = new Set(COLLECTIONS)
  */
 const SECRET_FIELDS = ['nabdiCode', 'checkInCode']
 /** Per-collection secrets (Wave 4): a visit's 6-digit confirmation code (`code`) is checked by the practitioner app only. */
-const SECRET_BY_COLLECTION = { visits: ['code'], practitioners: ['mobile'] }
+const SECRET_BY_COLLECTION = { visits: ['code'], practitioners: ['mobile'], users: ['mobile'] }
+/**
+ * Wave 6 (map §6.10): org secrets never served raw — the bank OTP, the full IBAN of the current / previous account and of a
+ * pending change (only the masked form + last 4 leave the server).
+ */
+function scrubOrg(org) {
+  if (!org || typeof org !== 'object') return org
+  const out = { ...org }
+  delete out.bankOtp
+  for (const k of ['bank', 'bankPrevious', 'bankChange']) {
+    if (out[k] && typeof out[k] === 'object' && 'iban' in out[k]) {
+      const { iban, ...rest } = out[k]
+      void iban
+      out[k] = rest
+    }
+  }
+  return out
+}
 const secretsOf = (name) => [...SECRET_FIELDS, ...(SECRET_BY_COLLECTION[name] ?? [])]
 const scrub = (row, name) => {
   const keys = secretsOf(name)
@@ -74,7 +93,7 @@ function sorter(sort) {
 export async function list(name, { filter = {}, sort } = {}) {
   if (!isCollection(name)) throw new Error(`repo: unknown collection ${name}`)
   const data = await readCollection(name)
-  if (!Array.isArray(data)) return data
+  if (!Array.isArray(data)) return name === 'org' ? scrubOrg(data) : data
   // No filtering on a secret either (it would make /api/<collection>?checkInCode=… a code oracle).
   const safe = Object.fromEntries(Object.entries(filter).filter(([k]) => !secretsOf(name).includes(k.split('.')[0])))
   let rows = Object.keys(safe).length ? data.filter((r) => matches(r, safe)) : data

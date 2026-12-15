@@ -1,7 +1,7 @@
 import { Suspense } from 'react'
 import { connection } from 'next/server'
 import { getSession } from '@/lib/server/session'
-import { can, ROLE_LABELS } from '@/lib/domain/roles'
+import { accessOverrides, can, ROLE_LABELS } from '@/lib/domain/roles'
 import { CrumbsProvider } from '@/components/portal/app-shell/page-crumbs'
 import { AppShell } from '@/components/portal/app-shell/app-shell'
 import { ShellSkeleton } from '@/components/portal/app-shell/shell-skeleton'
@@ -45,5 +45,6 @@ function toShellProps(s) {
     bookingsStatus: s.bookingsStatus,
     sidebarCollapsed: Boolean(s.prefs?.sidebarCollapsed),
     now: s.settings?.now ?? null,
+    accessOverrides: accessOverrides(), // Q4: the saved permissions matrix (set by getSession)
   }
 }
