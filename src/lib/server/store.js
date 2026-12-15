@@ -150,9 +150,13 @@ export async function resetStore() {
   if (STATIC_EXPORT) return browserStore.resetStore()
   const run = async () => {
     await Promise.all([...locks.values()])
-    await fs.rm(DB_DIR, { recursive: true, force: true })
+    // Windows: a reader can hold a file open for a moment (ENOTEMPTY / EBUSY / EPERM): fs.rm retries those.
+    await fs.rm(DB_DIR, { recursive: true, force: true, maxRetries: 10, retryDelay: 100 })
     ensuring.clear()
   }
-  resetting = resetting.then(run)
-  return resetting
+  // A failed reset must not leave `resetting` rejected: every read and write awaits it (one ENOTEMPTY used to wedge the
+  // whole store until a restart). The caller still gets the error.
+  const job = resetting.then(run)
+  resetting = job.catch(() => {})
+  return job
 }
