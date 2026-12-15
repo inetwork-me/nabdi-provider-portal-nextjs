@@ -89,7 +89,7 @@ export function ApproveRefundAlert({ request, open, onOpenChange }) {
         </AlertDialogHeader>
         <AlertDialogFooter>
           <AlertDialogCancel disabled={pending}>{t('back')}</AlertDialogCancel>
-          <AlertDialogAction onClick={confirm} disabled={pending || !data || Boolean(error)}>
+          <AlertDialogAction data-tour="refund-approve-confirm" onClick={confirm} disabled={pending || !data || Boolean(error)}>
             {t('confirm')}
           </AlertDialogAction>
         </AlertDialogFooter>

@@ -166,7 +166,7 @@ export function ChannelsView({ data }) {
                     />
                   )
                   return (
-                    <span key={c} role="cell" className="flex items-center justify-center">
+                    <span key={c} role="cell" data-tour={i === 0 && c === 'online' ? 'channel-online' : undefined} className="flex items-center justify-center">
                       {reason ? (
                         <Blocked reason={reason} label={label}>
                           {sw}

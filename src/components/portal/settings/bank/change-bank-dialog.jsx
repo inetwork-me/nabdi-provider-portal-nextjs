@@ -179,7 +179,7 @@ export function ChangeBankDialog({ open, onOpenChange, data }) {
               submit()
             }}
           >
-            <Field data-invalid={ibanError ? true : undefined}>
+            <Field data-tour="bank-iban" data-invalid={ibanError ? true : undefined}>
               <FieldLabel htmlFor={`${id}-iban`}>{t('iban')}</FieldLabel>
               <Input
                 id={`${id}-iban`}
@@ -208,7 +208,7 @@ export function ChangeBankDialog({ open, onOpenChange, data }) {
               )}
             </Field>
 
-            <Field data-invalid={errors.holder ? true : undefined}>
+            <Field data-tour="bank-holder" data-invalid={errors.holder ? true : undefined}>
               <FieldLabel htmlFor={`${id}-holder`}>{t('holder')}</FieldLabel>
               <Input
                 id={`${id}-holder`}
@@ -223,7 +223,7 @@ export function ChangeBankDialog({ open, onOpenChange, data }) {
               {errors.holder ? err('holder') : <FieldDescription>{t('holderHint')}</FieldDescription>}
             </Field>
 
-            <Field data-invalid={errors.letter ? true : undefined}>
+            <Field data-tour="bank-letter" data-invalid={errors.letter ? true : undefined}>
               <FieldLabel id={`${id}-letter-l`}>{t('letter')}</FieldLabel>
               <FileUpload
                 variant="dropzone"
@@ -242,7 +242,7 @@ export function ChangeBankDialog({ open, onOpenChange, data }) {
               {letter && errors.letter && err('letter')}
             </Field>
 
-            <Field data-invalid={errors.otp ? true : undefined}>
+            <Field data-tour="bank-otp" data-invalid={errors.otp ? true : undefined}>
               <FieldLabel id={`${id}-otp-l`}>{t('otp')}</FieldLabel>
               <OtpField
                 value={otp}
@@ -290,7 +290,7 @@ export function ChangeBankDialog({ open, onOpenChange, data }) {
               {t('cancel')}
             </Button>
           </ResponsiveDialogClose>
-          <Button type="submit" form={`${id}-form`} loading={pending && !sending} disabled={pending || locked || otp.length < 6}>
+          <Button data-tour="bank-submit" type="submit" form={`${id}-form`} loading={pending && !sending} disabled={pending || locked || otp.length < 6}>
             {t('submit')}
           </Button>
         </ResponsiveDialogFooter>

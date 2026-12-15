@@ -149,7 +149,7 @@ function StatementDialog({ open, onOpenChange, preset, today, branches, run }) {
           <ResponsiveDialogDescription>{td('desc')}</ResponsiveDialogDescription>
         </ResponsiveDialogHeader>
         <ResponsiveDialogBody className="gap-4">
-          <Field>
+          <Field data-tour="statement-type">
             <FieldLabel htmlFor={`${id}-type`}>{td('type')}</FieldLabel>
             <ResponsiveSelect
               id={`${id}-type`}
@@ -232,7 +232,7 @@ function StatementDialog({ open, onOpenChange, preset, today, branches, run }) {
               {td('cancel')}
             </Button>
           </ResponsiveDialogClose>
-          <Button onClick={submit} loading={pending} disabled={pending}>
+          <Button data-tour="statement-submit" onClick={submit} loading={pending} disabled={pending}>
             {td('submit')}
           </Button>
         </ResponsiveDialogFooter>

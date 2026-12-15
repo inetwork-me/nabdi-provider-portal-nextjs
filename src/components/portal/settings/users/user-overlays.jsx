@@ -126,7 +126,7 @@ export function InviteSheet({ open, onOpenChange, row, roles, branches, assignab
           <ResponsiveDialogDescription>{edit ? <bdi>{row.email}</bdi> : t('description')}</ResponsiveDialogDescription>
         </ResponsiveDialogHeader>
         <ResponsiveDialogBody className="gap-4">
-          <Field data-invalid={errors.name ? true : undefined}>
+          <Field data-tour="invite-name" data-invalid={errors.name ? true : undefined}>
             <FieldLabel htmlFor={`${uid}-name`}>{t('name')}</FieldLabel>
             <Input
               id={`${uid}-name`}
@@ -140,7 +140,7 @@ export function InviteSheet({ open, onOpenChange, row, roles, branches, assignab
             {err('name')}
           </Field>
           <div className="grid grid-cols-2 gap-3">
-            <Field className="min-w-0" data-invalid={errors.mobile ? true : undefined}>
+            <Field data-tour="invite-mobile" className="min-w-0" data-invalid={errors.mobile ? true : undefined}>
               <FieldLabel htmlFor={`${uid}-mobile`}>{t('mobile')}</FieldLabel>
               <PhoneInput
                 id={`${uid}-mobile`}
@@ -153,7 +153,7 @@ export function InviteSheet({ open, onOpenChange, row, roles, branches, assignab
               />
               {err('mobile')}
             </Field>
-            <Field className="min-w-0" data-invalid={errors.email ? true : undefined}>
+            <Field data-tour="invite-email" className="min-w-0" data-invalid={errors.email ? true : undefined}>
               <FieldLabel htmlFor={`${uid}-email`}>{t('email')}</FieldLabel>
               <Input
                 id={`${uid}-email`}
@@ -172,7 +172,7 @@ export function InviteSheet({ open, onOpenChange, row, roles, branches, assignab
             </Field>
           </div>
           <div className="grid grid-cols-2 gap-3">
-            <Field className="min-w-0" data-invalid={errors.role ? true : undefined}>
+            <Field data-tour="invite-role" className="min-w-0" data-invalid={errors.role ? true : undefined}>
               <FieldLabel htmlFor={`${uid}-role`}>{t('role')}</FieldLabel>
               <ResponsiveSelect
                 id={`${uid}-role`}
@@ -206,7 +206,7 @@ export function InviteSheet({ open, onOpenChange, row, roles, branches, assignab
           <FieldDescription className="-mt-2 type-caption">
             {t.rich('roleHelpLink', { link: (c) => <Link href="/settings/users/permissions" className="text-muted-foreground underline underline-offset-4 hover:text-foreground">{c}</Link> })}
           </FieldDescription>
-          <FieldSet className="gap-3" aria-invalid={errors.branchIds ? true : undefined}>
+          <FieldSet data-tour="invite-branches" className="gap-3" aria-invalid={errors.branchIds ? true : undefined}>
             <FieldLegend>{t('branches')}</FieldLegend>
             {branches.map((b) => (
               <ChoiceRow
@@ -231,7 +231,7 @@ export function InviteSheet({ open, onOpenChange, row, roles, branches, assignab
               {t('cancel')}
             </Button>
           </ResponsiveDialogClose>
-          <Button onClick={submit} disabled={pending} loading={pending}>
+          <Button data-tour={edit ? undefined : 'invite-submit'} onClick={submit} disabled={pending} loading={pending}>
             {edit ? t('editSubmit') : t('submit')}
           </Button>
         </ResponsiveDialogFooter>

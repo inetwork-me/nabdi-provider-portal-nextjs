@@ -360,7 +360,7 @@ export function FacilityView({ data }) {
           ['aboutAr', 'ar', 'rtl'],
           ['aboutEn', 'en', 'ltr'],
         ].map(([key, lang, dir]) => (
-          <Field key={key} data-invalid={errors[key] ? true : undefined}>
+          <Field key={key} data-tour={lang === locale ? 'facility-about' : undefined} data-invalid={errors[key] ? true : undefined}>
             <FieldLabel htmlFor={`${uid}-${key}`}>{tf(`about.${lang}`)}</FieldLabel>
             <Textarea
               id={`${uid}-${key}`}
@@ -393,7 +393,7 @@ export function FacilityView({ data }) {
             <Button variant="outline" disabled={!can || !dirty || pending} onClick={() => (setForm(initial), setErrors({}))} {...(readOnly ? { tabIndex: -1 } : {})}>
               {tf('save.undo')}
             </Button>
-            <Button disabled={!can || !dirty || pending} loading={pending} onClick={save} {...(readOnly ? { tabIndex: -1 } : {})}>
+            <Button data-tour="facility-save" disabled={!can || !dirty || pending} loading={pending} onClick={save} {...(readOnly ? { tabIndex: -1 } : {})}>
               <Icon name="tick-circle" size={16} />
               {tf('save.save')}
             </Button>

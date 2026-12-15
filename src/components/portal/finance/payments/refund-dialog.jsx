@@ -168,7 +168,7 @@ export function RefundDialog({ invoice, open, onOpenChange, onDone }) {
               </FieldSet>
 
               <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
-                <Field className="min-w-0" data-invalid={err === 'amount' ? true : undefined}>
+                <Field data-tour="refund-amount" className="min-w-0" data-invalid={err === 'amount' ? true : undefined}>
                   <FieldLabel htmlFor={`${id}-amount`}>{t('amount')}</FieldLabel>
                   <CurrencyInput
                     id={`${id}-amount`}
@@ -185,7 +185,7 @@ export function RefundDialog({ invoice, open, onOpenChange, onDone }) {
                     {err === 'amount' ? te('amountRange', { max: f.money(rest, { inline: true }) }) : t('upTo', { max: f.money(rest, { currency: false }) })}
                   </FieldDescription>
                 </Field>
-                <Field className="min-w-0" data-invalid={err === 'reason' ? true : undefined}>
+                <Field data-tour="refund-reason" className="min-w-0" data-invalid={err === 'reason' ? true : undefined}>
                   <FieldLabel htmlFor={`${id}-reason`}>{t('reason')}</FieldLabel>
                   <ResponsiveSelect
                     id={`${id}-reason`}
@@ -241,7 +241,7 @@ export function RefundDialog({ invoice, open, onOpenChange, onDone }) {
               {t('cancel')}
             </Button>
           </ResponsiveDialogClose>
-          <Button onClick={submit} disabled={pending || !data || Boolean(error)} loading={pending}>
+          <Button data-tour="refund-confirm" onClick={submit} disabled={pending || !data || Boolean(error)} loading={pending}>
             {t('confirm')}
           </Button>
         </ResponsiveDialogFooter>

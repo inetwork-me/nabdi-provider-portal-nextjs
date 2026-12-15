@@ -72,6 +72,8 @@ function Matrix({ data }) {
   const { run } = useModuleAction('settings')
   const [events, setEvents] = useSynced(data.events)
   const isLocked = (e, c) => Boolean(data.locked[e]?.includes(c))
+  // Tour 32 anchor (prefs-cell): the first switch the user can change.
+  const tourCell = data.groups.flatMap((g) => g.events).flatMap((e) => data.channels.map((c) => `${e}|${c}`)).find((k) => !isLocked(...k.split('|')))
   // Functional updates: two quick switches each change only their own cell (and roll back only their own cell).
   const setCell = (event, channel, on) => setEvents((s) => ({ ...s, [event]: { ...s[event], [channel]: on } }))
   const toggle = async (event, channel, on) => {
@@ -109,7 +111,7 @@ function Matrix({ data }) {
                     const label = t('cellLabel', { event: t(`events.${e}`), channel: t(`col.${c}`) })
                     const locked = isLocked(e, c)
                     return (
-                      <span key={c} role="cell" className="flex items-center justify-center">
+                      <span key={c} role="cell" data-tour={tourCell === `${e}|${c}` ? 'prefs-cell' : undefined} className="flex items-center justify-center">
                         {locked ? (
                           <Blocked reason={t('lockedNote')} label={label}>
                             <Switch size="sm" checked disabled tabIndex={-1} aria-hidden="true" />
@@ -165,11 +167,11 @@ function QuietCard({ data }) {
   }
   return (
     <Card data-tour="prefs-quiet" className="h-full gap-4">
-      <CardHead title={t('title')} actions={<Switch size="sm" checked={quiet.on} onCheckedChange={(on) => save({ on })} aria-label={t('title')} />} />
+      <CardHead title={t('title')} actions={<Switch data-tour="prefs-quiet-on" size="sm" checked={quiet.on} onCheckedChange={(on) => save({ on })} aria-label={t('title')} />} />
       <p className="type-body-sm text-muted-foreground">{t('desc')}</p>
       <div className="grid grid-cols-2 gap-3">
         {['from', 'to'].map((k) => (
-          <div key={k} className="flex min-w-0 flex-col gap-2">
+          <div key={k} data-tour={k === 'from' ? 'prefs-quiet-from' : undefined} className="flex min-w-0 flex-col gap-2">
             <label htmlFor={`${id}-${k}`} className="type-label-sm text-foreground">
               {t(k)}
             </label>

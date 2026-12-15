@@ -1,194 +1,336 @@
 {
   "settlement": {
     "title": "Review the weekly settlement",
+    "summary": "Download a week's statement and send Nabdi a note on a settlement. The note is really sent on the demo data.",
+    "done": "You downloaded a week's PDF and sent Nabdi a note on a settlement. We reply within one working day; the transfer keeps its date.",
     "steps": {
-      "1": {
-        "title": "Settlements",
-        "text": "Tap here to see what Nabdi pays you each week."
+      "weeks": {
+        "title": "Weekly settlements",
+        "text": "Each row is a week: sessions, commission, fees and the net you get. This tour really sends a note on the demo data. Press Next."
       },
-      "2": {
-        "title": "Weeks",
-        "text": "Each week shows sessions, commission, fees and your net."
+      "bank": {
+        "title": "Bank account",
+        "text": "Settlements land in this account every Sunday. You change it in Settings. Press Next."
       },
-      "3": {
-        "title": "Payout account",
-        "text": "Settlements land in this account every Sunday."
+      "pdf": {
+        "title": "The week's statement",
+        "text": "Click the download button to open this week's PDF.",
+        "missing": "There are no weeks here yet, but the download button on each row opens the week's PDF. Press Next to carry on."
       },
-      "4": {
-        "title": "Week statement",
-        "text": "Tap here to download the week's statement as a PDF."
+      "week": {
+        "title": "Open a closed week",
+        "text": "Click this week to see its details: the sessions and the transfer steps.",
+        "missing": "No week is closed yet, but this is where you open a week's details. Press Next to carry on."
       },
-      "5": {
-        "title": "Something off?",
-        "text": "If anything in a settlement looks wrong, tap here to tell Nabdi."
+      "issue": {
+        "title": "Something wrong?",
+        "text": "Click \"Report an issue\" to tell Nabdi what doesn't look right in this settlement.",
+        "missing": "You can't send a note on this week right now, but \"Report an issue\" tells Nabdi. Press Next to carry on."
+      },
+      "type": {
+        "title": "What's the issue?",
+        "text": "Pick the kind of issue, for example \"A session is missing\"."
+      },
+      "details": {
+        "title": "Details",
+        "text": "Write what's wrong, like the patient's name or the session date. Then press Next."
+      },
+      "send": {
+        "title": "Send it",
+        "text": "Click \"Send\". Nabdi replies within one working day, and the transfer isn't held."
       }
     }
   },
   "invoices": {
-    "title": "Invoices and sending them",
+    "title": "Send an invoice to the patient",
+    "summary": "Open the newest invoice and send it to the patient. It is really sent on the demo data.",
+    "done": "You sent the invoice to the patient on the channels you picked; the send now shows on the invoice.",
     "steps": {
-      "1": {
-        "title": "Invoices",
-        "text": "Tap here to see all patient invoices."
+      "open": {
+        "title": "Open the invoice",
+        "text": "Click the first invoice to open it. This tour really sends it to the patient on the demo data.",
+        "missing": "There are no invoices here yet, but this is where you open one and send it. Press Next to carry on."
       },
-      "2": {
-        "title": "An invoice",
-        "text": "Tap an invoice to open it in full."
+      "channels": {
+        "title": "How it's sent",
+        "text": "Pick how the invoice reaches the patient: SMS, WhatsApp, email or printed, never the app alone. Channels come from the patient's profile; we never show their numbers. Press Next."
       },
-      "3": {
-        "title": "Quick actions",
-        "text": "Send it, download a PDF or refund it from here."
-      },
-      "4": {
-        "title": "Send to patient",
-        "text": "Tap here to send the invoice to the patient."
-      },
-      "5": {
-        "title": "Channels",
-        "text": "Pick SMS, WhatsApp, email or print, not the app alone."
+      "send": {
+        "title": "Send it",
+        "text": "Click \"Send now\" to send the invoice to the patient.",
+        "missing": "You can't send this invoice right now, but \"Send now\" sends it to the patient. Press Next to carry on."
       }
     }
   },
   "refund": {
-    "title": "Refunds",
+    "title": "Refund requests",
+    "summary": "Approve a patient's refund request and refund part of an invoice. Money is really refunded on the demo data.",
+    "done": "You approved a refund request, so the money goes back the way the patient paid, and refunded part of an invoice. Your net went down by those amounts, and the patients were told.",
     "steps": {
-      "1": {
-        "title": "Payments and refunds",
-        "text": "Tap here to see payments and refund requests."
+      "requests": {
+        "title": "A refund request",
+        "text": "Each request shows the patient, the amount and why; reply before it runs out. This tour really refunds on the demo data. Press Next.",
+        "missing": "There are no refund requests right now. When a patient asks for one, it shows here. Press Next to carry on."
       },
-      "2": {
-        "title": "Refund request",
-        "text": "Each request shows the patient, the amount and their reason."
+      "approve": {
+        "title": "Approve the request",
+        "text": "Click \"Approve & refund\" to approve this request.",
+        "missing": "No request is waiting for you right now, but this is where you click \"Approve & refund\". Press Next to carry on."
       },
-      "3": {
-        "title": "Approve",
-        "text": "Tap here to approve. The money goes back the way the patient paid."
+      "approveConfirm": {
+        "title": "Confirm",
+        "text": "Check what comes off your net, then click \"Approve & refund\". The money goes back the way they paid and we tell the patient."
       },
-      "4": {
+      "invoices": {
         "title": "Refund from an invoice",
-        "text": "You can also refund from the invoice itself: set the amount and reason."
+        "text": "You can also refund from any invoice yourself. Click \"Invoices\"."
+      },
+      "open": {
+        "title": "Open the invoice",
+        "text": "Click the first invoice to open it.",
+        "missing": "There are no invoices here yet, but this is where you open one and refund from it. Press Next to carry on."
+      },
+      "refund": {
+        "title": "Refund",
+        "text": "Click \"Refund\" to open the refund window.",
+        "missing": "Nothing is left to refund on this invoice, but \"Refund\" is where you give money back. Press Next to carry on."
+      },
+      "amount": {
+        "title": "Amount",
+        "text": "Type how much to refund, for example 50, or pick \"The full amount\". Then press Next."
+      },
+      "reason": {
+        "title": "Reason",
+        "text": "Pick the reason. With \"Other reason\", add a note."
+      },
+      "confirm": {
+        "title": "Confirm the refund",
+        "text": "Check what goes back to the patient and what comes off your net, then click \"Confirm refund\"."
       }
     }
   },
   "reports": {
-    "title": "Financial reports",
+    "title": "Download a statement or report",
+    "summary": "See your statements and revenue by channel, then download a statement. Nothing in the data changes.",
+    "done": "You downloaded a statement for the period and format you picked. All your statements stay under Statements & reports.",
     "steps": {
-      "1": {
-        "title": "Statements and reports",
-        "text": "Tap here for your statements and financial reports."
-      },
-      "2": {
+      "docs": {
         "title": "Statements",
-        "text": "Each statement shows the period it covers. Download it from its button."
+        "text": "Each card shows the period it covers; download it with \"Download\". Press Next."
       },
-      "3": {
+      "channels": {
         "title": "By channel",
-        "text": "Your income split by Nabdi, your website and walk-ins."
+        "text": "Your revenue from Nabdi, online booking and walk-ins; change the month at the top. Press Next."
       },
-      "4": {
+      "export": {
         "title": "Download a statement",
-        "text": "Tap here to pick the statement type, period and branch."
+        "text": "Click \"Download statement\" to pick the statement and its period.",
+        "missing": "You can't download statements from your account, but \"Download statement\" is where you pick one. Press Next to carry on."
       },
-      "5": {
+      "type": {
+        "title": "Statement type",
+        "text": "Pick a statement, or keep \"Monthly account statement\" and press Next. The dates fill in and you can change them."
+      },
+      "format": {
         "title": "Format",
-        "text": "Choose PDF or Excel."
+        "text": "Pick PDF to print or Excel for your accounts. Then press Next."
+      },
+      "download": {
+        "title": "Download it",
+        "text": "Click \"Download\". A PDF opens in a new tab; Excel saves a file."
       }
     }
   },
   "facility": {
     "title": "Facility, branches and clinics",
+    "summary": "Edit and save your About text, then hide a clinic from Nabdi and show it again. Changes are really saved on the demo data.",
+    "done": "You saved a new About text and hid a clinic from Nabdi, then showed it again. Patients see the new text on your profile.",
     "steps": {
-      "1": {
-        "title": "Settings sections",
-        "text": "Move between the settings sections from here."
-      },
-      "2": {
+      "preview": {
         "title": "Your Nabdi profile",
-        "text": "This is how patients see your facility in the Nabdi app."
+        "text": "This is how patients see you in the Nabdi app. This tour really saves an edit on the demo data. Press Next."
       },
-      "3": {
+      "about": {
+        "title": "About you",
+        "text": "Add a line to the text, like your opening hours. Then press Next.",
+        "missing": "You can't edit the facility details from your account, but this is where your About text goes. Press Next to carry on."
+      },
+      "save": {
+        "title": "Save",
+        "text": "Click \"Save changes\" so the new text shows on Nabdi.",
+        "missing": "There's nothing to save, but \"Save changes\" puts your edit on Nabdi. Press Next to carry on."
+      },
+      "branches": {
         "title": "Branches",
-        "text": "Tap here to edit a branch or pause its bookings."
+        "text": "Click \"Branches\" in the Settings sections."
       },
-      "4": {
-        "title": "Shown on Nabdi",
-        "text": "Turn this on to show the clinic to patients on Nabdi."
+      "branchMenu": {
+        "title": "Branch options",
+        "text": "The dots button edits a branch or its hours, or pauses its bookings for a while. Press Next."
+      },
+      "clinics": {
+        "title": "Clinics",
+        "text": "Click \"Clinics & specialties\" in the Settings sections."
+      },
+      "hide": {
+        "title": "On Nabdi",
+        "text": "Click the \"On Nabdi\" switch to hide this clinic from patients on Nabdi.",
+        "missing": "You can't change this clinic from your account, but the \"On Nabdi\" switch hides or shows it. Press Next to carry on."
+      },
+      "show": {
+        "title": "Show it again",
+        "text": "Click the switch again so the clinic shows on Nabdi."
       }
     }
   },
   "users-permissions": {
     "title": "Invite a user and set permissions",
+    "summary": "Invite a new staff member and see the permissions table. The invite is really sent on the demo data.",
+    "done": "You invited a new staff member; they show under Users until they accept. You also saw what each role can do.",
     "steps": {
-      "1": {
-        "title": "Invite a user",
-        "text": "Tap here to invite a staff member and set their role and branches."
-      },
-      "2": {
+      "users": {
         "title": "Users",
-        "text": "Everyone who uses the portal, and their status."
+        "text": "Everyone who signs in to the portal, with their role and status. This tour really sends an invite on the demo data. Press Next."
       },
-      "3": {
+      "invite": {
+        "title": "Invite a user",
+        "text": "Click \"Invite a user\" to add a staff member.",
+        "missing": "You can't invite users from your account, but \"Invite a user\" adds a staff member. Press Next to carry on."
+      },
+      "name": {
+        "title": "Name",
+        "text": "Type the staff member's name. Then press Next."
+      },
+      "mobile": {
+        "title": "Mobile",
+        "text": "Type their mobile, for example 551234567. The invite goes there. Then press Next."
+      },
+      "email": {
+        "title": "Email",
+        "text": "Type their email, for example staff@example.com. Then press Next."
+      },
+      "role": {
+        "title": "Role",
+        "text": "Pick their role. The role decides what they can do in the portal."
+      },
+      "branches": {
+        "title": "Branches",
+        "text": "Tick the branches they work in, at least one. Then press Next."
+      },
+      "send": {
+        "title": "Send the invite",
+        "text": "Click \"Send invite\". They get a message with the sign-in link."
+      },
+      "permissions": {
         "title": "Permissions",
-        "text": "Tap here to set what each role can do."
+        "text": "Click \"Permissions\" to see what each role can do."
       },
-      "4": {
-        "title": "Permissions grid",
-        "text": "For each role choose can, view only or can't. Then save."
+      "matrix": {
+        "title": "Permissions table",
+        "text": "For each role pick: can, view only or can't. Then save. Press Next."
       }
     }
   },
   "contract-bank": {
     "title": "Contract and bank account",
+    "summary": "See your commission and ask Nabdi to change your settlement account. The request is really sent on the demo data.",
+    "done": "You asked to change the settlement account; Nabdi is checking it. Until then, settlements go to the old account.",
     "steps": {
-      "1": {
+      "rates": {
         "title": "Commission",
-        "text": "Nabdi's rate for each channel, from your contract."
+        "text": "Nabdi's rate for each booking channel, from your contract. This tour really sends an account change on the demo data. Press Next."
       },
-      "2": {
-        "title": "Payout account",
-        "text": "Settlements are paid into this account."
+      "bank": {
+        "title": "Bank account",
+        "text": "Click \"Bank & collection\" in the Settings sections."
       },
-      "3": {
-        "title": "Change account",
-        "text": "Tap here to ask for a new account. Nabdi verifies it first."
+      "account": {
+        "title": "Settlement account",
+        "text": "Settlements land in this account; we only show its last 4 digits. Press Next."
       },
-      "4": {
-        "title": "Payment methods",
-        "text": "Choose how patients can pay online."
+      "change": {
+        "title": "Change the account",
+        "text": "Click \"Change account\". We send a code to the account owner's mobile.",
+        "missing": "You can't change the account right now: a change may be waiting for Nabdi's check, or your account doesn't allow it. Press Next to carry on."
+      },
+      "iban": {
+        "title": "New IBAN",
+        "text": "Type the new IBAN. To try it, type SA0380000000608010167519; the bank name shows below. Then press Next."
+      },
+      "holder": {
+        "title": "Account holder",
+        "text": "The name must match your commercial registration; we filled it in. Press Next."
+      },
+      "letter": {
+        "title": "Bank letter",
+        "text": "Upload the bank letter that shows the IBAN: a PDF or a photo. Then press Next."
+      },
+      "otp": {
+        "title": "Verification code",
+        "text": "Type the code sent to the owner's mobile. In the demo it is written under the boxes, next to \"Demo code\"."
+      },
+      "submit": {
+        "title": "Submit for review",
+        "text": "Click \"Submit for review\". Nabdi checks the account before any settlement goes to it."
+      },
+      "methods": {
+        "title": "How patients pay",
+        "text": "Here you choose how patients can pay online. Each switch saves at once. Press Next."
       }
     }
   },
   "booking-channels": {
     "title": "Booking channels",
+    "summary": "Switch online booking off and on for a branch, and copy the booking link. The channel really changes on the demo data, then goes back.",
+    "done": "You switched online booking off and back on for a branch, and copied the booking link for your website.",
     "steps": {
-      "1": {
+      "cards": {
         "title": "Booking channels",
-        "text": "Turn each channel on or off for the whole facility."
+        "text": "One card per channel: bookings from it and its commission; its switch turns it on or off for the whole facility. This tour really changes a channel and puts it back. Press Next."
       },
-      "2": {
+      "off": {
         "title": "Per branch",
-        "text": "Or control the channels for each branch here."
+        "text": "Click this branch's \"Online\" switch to turn online booking off or on for this branch alone.",
+        "missing": "You can't change this branch's channels from your account, but this table controls each branch alone. Press Next to carry on."
       },
-      "3": {
+      "on": {
+        "title": "Put it back",
+        "text": "Click the switch again to put the channel back as it was."
+      },
+      "copy": {
         "title": "Booking link",
-        "text": "Tap here to copy the booking link for your website."
+        "text": "Click \"Copy\" to copy the booking link for your website."
       }
     }
   },
   "notification-prefs": {
     "title": "Notification settings",
+    "summary": "Change which notifications reach you and when we stay quiet. Changes are really saved on the demo data.",
+    "done": "You tried a notification switch and put it back, and changed your quiet hours. Every change saves at once.",
     "steps": {
-      "1": {
+      "scope": {
         "title": "Whose settings",
-        "text": "Switch between your notifications and the whole facility's."
+        "text": "\"Me\" is your own notifications, \"Whole facility\" is everyone's. This tour stays on \"Me\" and really saves on the demo data. Press Next."
       },
-      "2": {
+      "matrix": {
         "title": "What reaches you",
-        "text": "For each notification choose: portal, SMS, WhatsApp or email."
+        "text": "For each notification pick: portal, SMS, WhatsApp or email. Locked ones always reach you. Press Next."
       },
-      "3": {
+      "off": {
+        "title": "Change a notification",
+        "text": "Click this switch to turn this notification off or on for this channel. It saves at once."
+      },
+      "on": {
+        "title": "Put it back",
+        "text": "Click the switch again to put it back as it was."
+      },
+      "quiet": {
         "title": "Quiet hours",
-        "text": "Set a time with no messages, except new Nabdi bookings."
+        "text": "Click the \"Quiet hours\" switch to turn them on or off. During them we send you no messages, except new Nabdi bookings."
+      },
+      "from": {
+        "title": "Starting when",
+        "text": "Pick the start time under \"From\", or keep it and press Next."
       }
     }
   }

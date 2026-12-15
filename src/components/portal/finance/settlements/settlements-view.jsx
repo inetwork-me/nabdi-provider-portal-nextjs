@@ -214,6 +214,8 @@ function WeekTable({ rows, commission }) {
   const locale = useLocale()
   const rate = pct(commission?.nabdi ?? 0.1, locale)
   const fee = pct(commission?.paymentFee ?? 0.025, locale)
+  // Tour 22 anchor (settle-week): the newest closed week (the collecting week can't take a note yet).
+  const closed = rows.find((w) => w.status !== 'collecting')?.week
   return (
     <Table className="max-lg:hidden">
       <TableCaption className="sr-only">{t('settlements.table.caption')}</TableCaption>
@@ -248,7 +250,7 @@ function WeekTable({ rows, commission }) {
           return (
             <TableRow key={w.week} className={cn('relative h-[67px]', w.status === 'paying-today' && 'bg-primary-soft/50 hover:bg-primary-soft/60')}>
               <TableCell className="ps-6">
-                <Link href={`/finance/settlements/${w.week}`} aria-label={t('settlements.row.open', { range })} className={STRETCH}>
+                <Link href={`/finance/settlements/${w.week}`} aria-label={t('settlements.row.open', { range })} data-tour={w.week === closed ? 'settle-week' : undefined} className={STRETCH}>
                   <span className="flex flex-col">
                     <span className="type-label-sm text-foreground">{range}</span>
                     <span className="type-caption text-muted-foreground">
@@ -298,13 +300,14 @@ function WeekTable({ rows, commission }) {
 function WeekList({ rows }) {
   const t = useTranslations('finance')
   const locale = useLocale()
+  const closed = rows.find((w) => w.status !== 'collecting')?.week
   return (
     <ul className="lg:hidden" aria-label={t('settlements.table.caption')}>
       {rows.map((w, i) => {
         const range = hijriRange(w.week, w.end, locale, t)
         return (
           <li key={w.week} className={cn('relative flex items-center gap-4 border-t border-border px-6 py-4', w.status === 'paying-today' && 'bg-primary-soft/50')}>
-            <Link href={`/finance/settlements/${w.week}`} aria-label={t('settlements.row.open', { range })} className={cn('flex min-w-0 flex-1 flex-col gap-0.5', STRETCH)}>
+            <Link href={`/finance/settlements/${w.week}`} aria-label={t('settlements.row.open', { range })} data-tour={w.week === closed ? 'settle-week' : undefined} className={cn('flex min-w-0 flex-1 flex-col gap-0.5', STRETCH)}>
               <span className="type-label-sm text-foreground">{range}</span>
               <span className="type-caption text-muted-foreground">
                 <bdi dir="ltr">{gregRange(w.week, w.end)}</bdi>

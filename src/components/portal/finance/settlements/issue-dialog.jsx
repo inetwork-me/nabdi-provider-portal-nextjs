@@ -66,7 +66,7 @@ export function IssueDialog({ week, open, onOpenChange }) {
           </ResponsiveDialogDescription>
         </ResponsiveDialogHeader>
         <ResponsiveDialogBody className="gap-4">
-          <Field data-invalid={err === 'type' ? true : undefined}>
+          <Field data-tour="issue-type" data-invalid={err === 'type' ? true : undefined}>
             <FieldLabel htmlFor={`${id}-type`}>{td('type')}</FieldLabel>
             <ResponsiveSelect
               id={`${id}-type`}
@@ -83,7 +83,7 @@ export function IssueDialog({ week, open, onOpenChange }) {
             />
             {err === 'type' && <FieldError>{td('typeRequired')}</FieldError>}
           </Field>
-          <Field data-invalid={err === 'details' ? true : undefined}>
+          <Field data-tour="issue-details" data-invalid={err === 'details' ? true : undefined}>
             <FieldLabel htmlFor={`${id}-details`}>{td('details')}</FieldLabel>
             <Textarea
               id={`${id}-details`}
@@ -117,7 +117,7 @@ export function IssueDialog({ week, open, onOpenChange }) {
               {td('cancel')}
             </Button>
           </ResponsiveDialogClose>
-          <Button onClick={submit} loading={pending} disabled={pending}>
+          <Button data-tour="issue-send" onClick={submit} loading={pending} disabled={pending}>
             {td('send')}
           </Button>
         </ResponsiveDialogFooter>
