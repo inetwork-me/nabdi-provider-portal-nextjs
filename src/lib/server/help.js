@@ -5,10 +5,18 @@ import { outbox } from './schedule-actions'
 import { isOrgAdmin } from '@/lib/domain/settings'
 import { personalDataIn } from '@/lib/domain/reviews'
 import {
-  CHIPS, FAQ, HELP_TOPICS, IMAGE_MAX_BYTES, IMAGE_TYPES, TICKET_MAX, TICKET_MIN, TOPIC_ICONS, TOUR_KEYS, nextTicketId,
-  searchArticles as search, toursFor,
+  CHIPS, FAQ, HELP_TOPICS, IMAGE_MAX_BYTES, IMAGE_TYPES, TICKET_MAX, TICKET_MIN, TOPIC_ICONS, nextTicketId,
+  searchArticles as search, toursFor as legacyToursFor,
 } from '@/lib/domain/help'
 import { SUPPORT_PHONE } from '@/lib/domain/settings'
+import {
+  TOUR_BY_KEY, TOUR_MODULES, fillRoute, normalizeTourKey, stepsFor, suggestedFor, tokensOf, tourAccess, tourProgress, tourRoles, toursFor,
+} from '@/lib/domain/tours'
+import { access } from '@/lib/domain/roles'
+import { shiftConflicts } from '@/lib/domain/availability'
+import { weekStart } from '@/lib/domain/settlement'
+import { nowFor } from './clock'
+import { scopeIds } from './bookings'
 
 /**
  * Help centre reads + writes (Wave 6 map §6.8–§6.9, §7.7, Q18–Q23). Pages pass `await getSession()`.
@@ -16,7 +24,8 @@ import { SUPPORT_PHONE } from '@/lib/domain/settings'
  * helpPage(s) → {
  *   topics: [{ key, icon, count (stored «14 مقال»), articles: [{ id, title, readMin }] (the seeded ones of the topic) }],
  *   chips: [{ key, articleId }] (4), faq: [{ key, articleId, title }] (5), tours: [{ key, minutes, audience, href,
- *   pending (this user started it, Wave 7 runs it) }] (by role, Q20), tickets: TicketRow[] (ticketsFor), supportPhone,
+ *   pending (this user started it) }] (Wave 6 card, by role — legacy, Wave 6 keys; builder B moves to tourCard),
+ *   tourCard: TourCard (Wave 7, Q20 — see tourCardFor), tickets: TicketRow[] (ticketsFor), supportPhone,
  *   branches: [{ id, name }] (the user's, for the Support dialog), branchId (the working branch), feedback: { [articleId]:
  *   'yes'|'no' } (this user's votes: the Article sheet shows «شكرًا» instead of the buttons) }
  * articleById(id) → Article { id, topic, readMin, title, lead, steps[], note, related[] } | null
@@ -29,12 +38,13 @@ const titleOf = (a) => ({ id: a.id, title: a.title, readMin: a.readMin })
 export async function helpPage(s) {
   const [topics, articles, feedback] = await Promise.all([readCollection('helpTopics'), readCollection('helpArticles'), readCollection('helpFeedback')])
   const byId = new Map(articles.map((a) => [a.id, a]))
-  const pending = s.user?.prefs?.tours?.pending ?? null
+  const pending = tourProgress(s.user?.prefs).pending
   return {
     topics: HELP_TOPICS.map((k) => ({ key: k, icon: TOPIC_ICONS[k], count: topics.find((t) => t.id === k)?.count ?? 0, articles: articles.filter((a) => a.topic === k).map(titleOf) })),
     chips: CHIPS,
     faq: FAQ.map((f) => ({ ...f, title: byId.get(f.articleId)?.title ?? null })),
-    tours: toursFor(s.role).map((t) => ({ key: t.key, minutes: t.minutes, audience: t.audience, href: t.href, pending: pending === t.key })),
+    tours: legacyToursFor(s.role).map((t) => ({ key: t.key, minutes: t.minutes, audience: t.audience, href: t.href, pending: pending === normalizeTourKey(t.key) })),
+    tourCard: tourCardFor(s),
     tickets: await ticketsFor(s),
     supportPhone: SUPPORT_PHONE,
     branches: s.branches.map((b) => ({ id: b.id, name: b.short ?? b.name })),
@@ -103,11 +113,159 @@ export async function articleFeedback({ body, now, user }) {
   await insertRow('helpFeedback', { id: `HF-${String(rows.length + 1).padStart(4, '0')}`, articleId: body.articleId, userId: user.id, helpful: body.helpful, at: now })
   return { articleId: body.articleId, helpful: body.helpful }
 }
-/** help/tour-start { tour } — a tour this role may take (Q20); stored as users[].prefs.tours.pending (Wave 7 runs it). */
+// ── Guided tours (Wave 7, map §2.9, §6.3, Q18–Q25; registry src/lib/domain/tours.js) ─────────────────────────────
+/**
+ * tourCardFor(s) → the Help tours card + «كل الجولات (N)» Sheet (Q20):
+ * { suggested: TourRow[4], groups: [{ module, tours: TourRow[] }] (TOUR_MODULES order, empty groups dropped), total,
+ *   pending: key|null }
+ * TourRow = { key, id, module, minutes, steps (this role's count), roles: [{ role, scope }] (Q19 badges), scope (this
+ *   role's partial: null | 'own' | 'request-only' | 'home-services' | 'open-case-only'), done (bool), doneAt, pending }
+ */
+export function tourCardFor(s) {
+  const p = tourProgress(s.user?.prefs)
+  const opts = { hiddenModules: s.hiddenModules ?? [] }
+  const row = (t) => {
+    const a = tourAccess(s.role, t)
+    return {
+      key: t.key, id: t.id, module: t.module, minutes: t.minutes, steps: stepsFor(t, s.role).length, roles: tourRoles(t.key),
+      scope: a === 'full' ? null : a, done: Boolean(p.done[t.key]), doneAt: p.done[t.key] ?? null, pending: p.pending === t.key,
+    }
+  }
+  const mine = toursFor(s.role, opts)
+  return {
+    suggested: suggestedFor(s.role, opts).map(row),
+    groups: TOUR_MODULES.map((m) => ({ module: m, tours: mine.filter((t) => t.module === m).map(row) })).filter((g) => g.tours.length),
+    total: mine.length,
+    pending: p.pending,
+  }
+}
+
+/** Live values of the route tokens a tour needs (TOUR_TOKENS in tours.js), in the session's branch scope. */
+async function tokenValues(s, user, tokens) {
+  const want = new Set(tokens)
+  if (!want.size) return {}
+  const now = nowFor(s.settings)
+  const today = now.slice(0, 10)
+  const ids = new Set(scopeIds(s))
+  const mine = (r) => ids.has(r.branchId)
+  const out = {}
+  const need = (...keys) => keys.some((k) => want.has(k))
+  if (need('booking')) {
+    const rows = (await readCollection('bookings')).filter((b) => mine(b) && ['confirmed', 'rescheduled'].includes(b.status) && Date.parse(b.startsAt) >= Date.parse(now))
+    out.booking = rows.sort((a, b) => a.startsAt.localeCompare(b.startsAt))[0]?.id ?? null
+  }
+  if (need('case', 'payCase')) {
+    const cases = (await readCollection('cases')).filter((c) => mine(c) && ['draft', 'sent'].includes(c.status)).sort((a, b) => b.openedAt.localeCompare(a.openedAt))
+    out.case = cases[0]?.id ?? null
+    if (want.has('payCase')) {
+      const pays = (await readCollection('payments')).filter((x) => mine(x) && x.status === 'pending' && x.caseId)
+      out.payCase = pays.find((x) => cases.some((c) => c.id === x.caseId))?.caseId ?? out.case
+    }
+  }
+  if (need('conflictWeek')) {
+    const shifts = (await readCollection('shifts')).filter((x) => x.date >= today)
+    const dates = shiftConflicts(shifts).filter(({ a, b }) => ids.has(a.branchId) || ids.has(b.branchId)).map(({ a }) => a.date).sort()
+    out.conflictWeek = weekStart(`${dates[0] ?? today}T12:00:00+03:00`)
+  }
+  if (need('assignedVisit', 'ownVisit')) {
+    const [visits, pracs] = await Promise.all([readCollection('visits'), readCollection('practitioners')])
+    const todays = visits.filter((v) => mine(v) && v.date === today && v.status !== 'cancelled').sort((a, b) => a.time.localeCompare(b.time) || a.id.localeCompare(b.id))
+    out.assignedVisit = todays.find((v) => v.status === 'assigned')?.id ?? null
+    if (access(s.role, 'track-visit') === 'own') {
+      const me = pracs.find((x) => x.userId && x.userId === user?.id)
+      out.ownVisit = me ? (todays.find((v) => v.practitionerId === me.id)?.id ?? null) : null
+    } else out.ownVisit = todays[0]?.id ?? null
+  }
+  if (need('plan')) out.plan = (await readCollection('carePlans')).filter((x) => mine(x) && x.status === 'active').sort((a, b) => a.id.localeCompare(b.id))[0]?.id ?? null
+  if (need('week')) {
+    const sent = (await readCollection('transfers')).filter((x) => x.sentAt && Date.parse(x.sentAt) <= Date.parse(now)).sort((a, b) => b.weekStart.localeCompare(a.weekStart))
+    out.week = sent[0]?.weekStart ?? null
+  }
+  if (need('invoice')) out.invoice = (await readCollection('invoices')).filter(mine).sort((a, b) => b.id.localeCompare(a.id))[0]?.id ?? null
+  return out
+}
+
+/** The route a tour falls back to when its start token has no row: the path before the first token / query. */
+const staticPart = (href) => href.split('?')[0].split('/:')[0] || '/'
+
+/**
+ * tourPlan(s, tour, user) → { href (start), steps: [{ n, anchor, route (href | null = no row → centred), optional }],
+ *   routes: { [n]: href|null }, missing: [token] } — the role's steps (stepsFor, Q18) with every route resolved.
+ */
+export async function tourPlan(s, tour, user = s.user) {
+  const steps = stepsFor(tour, s.role)
+  const raw = []
+  let prev = tour.start
+  for (const st of tour.steps) {
+    prev = st.route ?? prev
+    if (steps.includes(st)) raw.push({ st, route: prev })
+  }
+  const tokens = [...new Set([tour.start, ...raw.map((r) => r.route)].flatMap(tokensOf))]
+  const values = await tokenValues(s, user, tokens)
+  const routes = {}
+  const out = raw.map(({ st, route }) => {
+    routes[st.n] = fillRoute(route, values)
+    return { n: st.n, anchor: st.anchor, route: routes[st.n], optional: Boolean(st.optional) }
+  })
+  return { href: fillRoute(tour.start, values) ?? staticPart(tour.start), steps: out, routes, missing: tokens.filter((k) => values[k] == null) }
+}
+
+/**
+ * activeTourFor(s) → the tour this user is running (for the TourProvider, mounted in the app layout), or null:
+ * { tour, step (index into steps), steps: [{ n, anchor, route, optional }], href }. Never redirects, never writes.
+ * A tour the role can no longer take (permissions changed, module off) reads as null.
+ */
+export async function activeTourFor(s) {
+  const p = tourProgress(s.user?.prefs)
+  if (!p.pending || !s.role) return null
+  const t = toursFor(s.role, { hiddenModules: s.hiddenModules ?? [] }).find((x) => x.key === p.pending)
+  if (!t) return null
+  const plan = p.routes ? null : await tourPlan(s, t)
+  const steps = plan ? plan.steps : stepsFor(t, s.role).map((st) => ({ n: st.n, anchor: st.anchor, route: p.routes[st.n] ?? null, optional: Boolean(st.optional) }))
+  const step = Math.min(Math.max(p.step ?? 0, 0), Math.max(steps.length - 1, 0))
+  return { tour: t.key, step, steps, href: plan?.href ?? steps[0]?.route ?? staticPart(t.start) }
+}
+
+const patchTours = (user, fn) => patchRow('users', user.id, (u) => ({ ...u, prefs: { ...(u.prefs ?? {}), tours: fn(u.prefs?.tours ?? {}) } }))
+/** The running tour of `user`, re-read inside the action's store lock. */
+const runningKey = async (user) => tourProgress((await readCollection('users')).find((u) => u.id === user?.id)?.prefs).pending
+
+/**
+ * help/tour-start { tour } — a tour this role may take (Q18; Wave 6 keys accepted through TOUR_ALIASES). Stores
+ * prefs.tours { pending, step: 0, routes, startedAt } (starting another tour replaces the running one) and returns
+ * { tour, href, steps, missing } (tourPlan). 403 forbidden: not listed for the role / module hidden.
+ */
 export async function startTour({ body, s, now, user }) {
-  check(TOUR_KEYS.includes(body.tour), 'invalidBody')
-  const t = toursFor(s.role).find((x) => x.key === body.tour)
+  const key = normalizeTourKey(body?.tour)
+  check(key && TOUR_BY_KEY[key], 'invalidBody')
+  const t = toursFor(s.role, { hiddenModules: s.hiddenModules ?? [] }).find((x) => x.key === key)
   check(t, 'forbidden', 403)
-  await patchRow('users', user.id, (u) => ({ ...u, prefs: { ...(u.prefs ?? {}), tours: { ...(u.prefs?.tours ?? {}), pending: t.key, startedAt: now } } }))
-  return { tour: t.key, href: t.href }
+  const plan = await tourPlan(s, t, user)
+  await patchTours(user, (tr) => ({ ...tr, pending: key, step: 0, routes: plan.routes, startedAt: now }))
+  return { tour: key, href: plan.href, steps: plan.steps, missing: plan.missing }
+}
+/**
+ * help/tour-step { tour, step } — the engine moved (step = index into the role's steps). 409 notRunning when `tour` isn't
+ * the running one; 422 invalidStep outside 0…steps-1. Tours never write anything else (Q25). → { tour, step }
+ */
+export async function stepTour({ body, s, user }) {
+  const key = normalizeTourKey(body?.tour)
+  check(key && TOUR_BY_KEY[key], 'invalidBody')
+  check((await runningKey(user)) === key, 'notRunning', 409)
+  const n = stepsFor(TOUR_BY_KEY[key], s.role).length
+  check(Number.isInteger(body.step) && body.step >= 0 && body.step < n, 'invalidStep', 422)
+  await patchTours(user, (tr) => ({ ...tr, pending: key, step: body.step }))
+  return { tour: key, step: body.step }
+}
+/**
+ * help/tour-end { tour, outcome: 'done' | 'closed' } — «خلصت» on the last step (done) or «سكّر الجولة» / Esc (closed).
+ * Clears pending / step / routes and stamps done[tour] or dismissed[tour] = now. 409 notRunning. → { tour, outcome }
+ */
+export async function endTour({ body, now, user }) {
+  const key = normalizeTourKey(body?.tour)
+  check(key && TOUR_BY_KEY[key] && ['done', 'closed'].includes(body.outcome), 'invalidBody')
+  check((await runningKey(user)) === key, 'notRunning', 409)
+  const field = body.outcome === 'done' ? 'done' : 'dismissed'
+  await patchTours(user, (tr) => ({ ...tr, pending: null, step: null, routes: null, [field]: { ...(tr[field] ?? {}), [key]: now } }))
+  return { tour: key, outcome: body.outcome }
 }

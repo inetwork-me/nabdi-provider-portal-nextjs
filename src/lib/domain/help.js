@@ -22,8 +22,10 @@ export const FAQ = [
   { key: 'negativeReview', articleId: 'negative-review' },
 ]
 /**
- * The 4 drawn tours (Q20), with the flow that decides who sees them (full access; null = everyone) and the module the
- * tour runs in (Wave 7 runs the steps; Wave 6 stores the intent, Q19).
+ * The 4 drawn tours of the Wave 6 Help card (Q20), with the flow that decides who sees them (full access; null =
+ * everyone). Wave 7: the tour registry is `src/lib/domain/tours.js` (33 tours, flow keys); these Wave 6 keys are
+ * aliases there (TOUR_ALIASES) and this list only feeds helpPage().tours until builder B moves the card to
+ * helpPage().tourCard. Don't add to it.
  */
 export const TOURS = [
   { key: 'firstDay', flow: null, minutes: 3, audience: 'everyone', href: '/' },
