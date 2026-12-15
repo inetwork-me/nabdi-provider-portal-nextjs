@@ -8,11 +8,12 @@
 // A create action (spec.create = its module) in a module that is «closing down» for the scope (Wave 6 review M3) is
 // disabled with that module's `closingTip`.
 import * as React from 'react'
-import { useTranslations } from 'next-intl'
+import { useLocale, useTranslations } from 'next-intl'
 import { useSearchParams } from 'next/navigation'
 import { usePathname } from '@/i18n/navigation'
 
 import { notify } from '@/components/nabdi/notify'
+import { downloadHref } from '@/lib/client/download'
 import { useModuleAction } from '@/hooks/use-module-action'
 import { PageCrumbs } from '@/components/portal/app-shell/page-crumbs'
 import { useSupport } from '@/components/portal/help/support-provider'
@@ -125,9 +126,13 @@ function RouteTabsRow({ mod, value, ...rest }) {
  * once loaded) run the real actions instead of the Wave 1 «قريب» stub: «علّم الكل مقروء» → notifications/read (hidden
  * when the shell count says nothing is unread, as on the page), «جولة سريعة» → help/tour-start (firstDay), «كلّم الدعم»
  * → the Support dialog.
+ * v1.1 #9: Bookings «تصدير» (every Bookings tab, and the ⋯ menu at 768) downloads the CSV of the list's current filters
+ * (GET /api/actions/bookings/export, the List tab's ?q/clinic/range/status/ch read from the URL at click time) and
+ * shows the drawn toast «جهّزنا ملف الحجوزات».
  */
 function useWiredActions(route, actions) {
   const t = useTranslations()
+  const locale = useLocale()
   const { counts } = usePageContext()
   const support = useSupport()
   const notes = useModuleAction('notifications')
@@ -141,6 +146,16 @@ function useWiredActions(route, actions) {
       ...actions,
       primary: actions.primary && unread !== 0 ? { ...actions.primary, onClick: markAll, disabled: notes.pending, loading: notes.pending } : undefined,
     }
+  }
+  if (route.module === 'bookings' && actions.export && !actions.export.disabledReason) {
+    const exportList = () => {
+      const p = new URLSearchParams(typeof window === 'undefined' ? '' : window.location.search)
+      p.delete('page')
+      p.set('locale', locale)
+      downloadHref(`/api/actions/bookings/export?${p}`)
+      notify.success(t('bookings.toasts.exported.title'), { description: t('bookings.toasts.exported.body') })
+    }
+    return { ...actions, export: { ...actions.export, href: undefined, onClick: exportList } }
   }
   if (route.module === 'help') {
     // Wave 7: «جولة سريعة» runs the first-day tour through the tour engine.

@@ -52,12 +52,25 @@ export function isVisibleElement(el, getStyle) {
 /** CSS selectors for an anchor id: the anchor itself, then elements that stand in for it (`data-tour-fallback`). */
 export const anchorSelectors = (id) => (id ? [`[data-tour="${id}"]`, `[data-tour-fallback~="${id}"]`] : [])
 
-/** Find step anchor `id` in `root` (a Document / Element): the first visible exact match, else a visible fallback. */
+/**
+ * v1.1 #9 / #11: page actions hidden below 1024 live in the ⋯ «المزيد» menu (PageActions `<prefix>-more`). A step on one
+ * of them points at the ⋯ when the button itself isn't visible, before the engine falls back to a centred popover.
+ */
+export const MORE_STANDINS = { 'page-secondary': ['page-more'], 'page-export': ['page-more'], 'greeting-secondary': ['greeting-more', 'page-more'] }
+
+/**
+ * Find step anchor `id` in `root` (a Document / Element): the first visible exact match, else a visible fallback, else
+ * (hidden page actions at 768) the visible ⋯ that holds it (MORE_STANDINS).
+ */
 export function findAnchor(root, id, getStyle) {
   if (!root || !id) return null
   const vis = (el) => isVisibleElement(el, getStyle)
   for (const sel of anchorSelectors(id)) {
     const el = firstVisible(root.querySelectorAll(sel), vis)
+    if (el) return el
+  }
+  for (const more of MORE_STANDINS[id] ?? []) {
+    const el = firstVisible(root.querySelectorAll(`[data-tour="${more}"]`), vis)
     if (el) return el
   }
   return null

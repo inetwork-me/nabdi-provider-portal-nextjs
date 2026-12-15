@@ -263,6 +263,10 @@
       "finishedBody": "{name}'s visit closed and sent to billing.",
       "detailsSent": "Details sent",
       "detailsSentBody": "Sent to {name} {channels}."
+    },
+    "exported": {
+      "title": "Bookings file is ready",
+      "body": "Your Excel file of the bookings in this list is downloading."
     }
   }
 }

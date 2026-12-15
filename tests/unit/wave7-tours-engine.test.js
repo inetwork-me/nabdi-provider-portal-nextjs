@@ -44,6 +44,19 @@ describe('anchors', () => {
     expect(findAnchor(doc2, 'pay-newcode')).toBe(shown)
     expect(findAnchor(doc2, null)).toBe(null)
   })
+  it('v1.1 #9: a hidden page-secondary / page-export / greeting-secondary falls back to the visible ⋯ (page-more)', () => {
+    const hidden = box(0, 0)
+    const more = box(36, 36)
+    const greetMore = box(36, 36)
+    const doc = { querySelectorAll: (sel) => (sel === '[data-tour="page-more"]' ? [more] : sel === '[data-tour="greeting-more"]' ? [greetMore] : sel.startsWith('[data-tour=') ? [hidden] : []) }
+    expect(findAnchor(doc, 'page-secondary')).toBe(more)
+    expect(findAnchor(doc, 'page-export')).toBe(more)
+    expect(findAnchor(doc, 'greeting-secondary')).toBe(greetMore)
+    expect(findAnchor(doc, 'page-primary')).toBe(null) // only the hidden-in-⋯ anchors fall back
+    const shown = box(80, 36)
+    const doc2 = { querySelectorAll: (sel) => (sel === '[data-tour="page-secondary"]' ? [shown] : sel === '[data-tour="page-more"]' ? [more] : []) }
+    expect(findAnchor(doc2, 'page-secondary')).toBe(shown) // the button itself wins when visible (≥ 1024)
+  })
 })
 
 describe('step flow', () => {

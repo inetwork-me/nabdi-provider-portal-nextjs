@@ -263,6 +263,10 @@
       "finishedBody": "انقفل موعد {name} وراح للفوترة.",
       "detailsSent": "أرسلنا التفاصيل",
       "detailsSentBody": "وصلت ل{name} {channels}."
+    },
+    "exported": {
+      "title": "جهّزنا ملف الحجوزات",
+      "body": "بدأ تحميل ملف Excel بالحجوزات اللي في القائمة الحين."
     }
   }
 }

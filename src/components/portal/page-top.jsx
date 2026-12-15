@@ -8,6 +8,10 @@
 //   No actions and no tabs → renders nothing.
 //   Below 1024 (768 frame 17:6451): only the primary, as a round Icon Button (aria-label + tooltip = its label); the tab
 //   triggers are 44 px tall there (touch targets, brief §7.9; lead decision Wave 4 Q5).
+//   v1.1 #9 (A 18:6784, menu 72:22005): when the page also has export / secondary / `actions.more` items, a round Outline
+//   ⋯ (`more`, aria + tooltip common.more «المزيد») sits next to the round primary: AR [⋯][+] primary rightmost, EN
+//   primary last (primaryRightmost). Its menu = the actions hidden below 1024 in desktop order: export → secondary → more.
+//   Without a primary, export / secondary stay full buttons (as before). Tour anchor: `<prefix>-more`.
 // GreetingRow (Dashboard only, 64:26474 / EN 61:6721): ~52 high; greeting (Title) + date line (Caption muted) at the
 //   start, page actions at the end (same rules).
 // Role-only actions (brief §6g): `disabledReason` keeps the action visible but disabled, with the reason as a tooltip
@@ -16,7 +20,7 @@
 //   `<prefix>-export|secondary|primary` (prefix 'page'; GreetingRow 'greeting'; the round compact primary carries the
 //   same id — the engine takes the first VISIBLE match). A disabled action puts the id on its tooltip wrapper.
 import * as React from 'react'
-import { useLocale } from 'next-intl'
+import { useLocale, useTranslations } from 'next-intl'
 import { cn } from '@/lib/utils'
 import { Icon } from '@/components/icons'
 import { Link, useRouter } from '@/i18n/navigation'
@@ -24,6 +28,7 @@ import { primaryRightmost } from '@/lib/reading-order'
 import { Button } from '@/components/ui/button'
 import { SimpleTooltip } from '@/components/ui/tooltip'
 import { Tabs, TabsList, TabsTrigger } from '@/components/ui/tabs'
+import { ResponsiveMenu } from '@/components/nabdi/responsive-dialog'
 
 /**
  * Disabled with a reason: the tooltip sits on a focusable wrapper (disabled buttons get no events). The wrapper is the
@@ -101,17 +106,70 @@ function CompactPrimary({ action, tour }) {
   return <SimpleTooltip label={label}>{btn}</SimpleTooltip>
 }
 
+/** Round Outline icon button with its tooltip; takes the menu trigger's props (Slot) and passes them to the Button. */
+function MoreTrigger({ label, tour, ...props }) {
+  return (
+    <SimpleTooltip label={label}>
+      <Button variant="outline" size="icon" shape="round" aria-label={label} data-tour={tour} {...props}>
+        <Icon name="more" size={16} />
+      </Button>
+    </SimpleTooltip>
+  )
+}
+
+/** A menu row with a disabled reason: label + the reason as a muted caption (pattern of the visit detail ⋯). */
+function MenuReason({ label, reason }) {
+  return (
+    <span className="flex flex-col">
+      <span>{label}</span>
+      <span className="type-caption text-muted-foreground">{reason}</span>
+    </span>
+  )
+}
+
 /**
- * actions = { export, secondary, primary } (any can be missing). Export defaults to the `export` icon.
- * Full row ≥ 1024; below it only the primary (round) — or, without a primary, the other buttons as they are.
+ * The ⋯ «المزيد» menu below 1024 (v1.1 #9). items: [{ key, label, icon, onSelect, disabled, disabledReason, variant }];
+ * an action with an href navigates on select.
+ */
+function MoreMenu({ items, tour }) {
+  const t = useTranslations('common')
+  const router = useRouter()
+  const label = t('more')
+  const rows = items.map((it) => {
+    const blocked = Boolean(it.disabledReason)
+    return {
+      key: it.key,
+      icon: it.icon,
+      label: blocked ? <MenuReason label={it.label} reason={it.disabledReason} /> : it.label,
+      variant: blocked ? undefined : it.variant,
+      disabled: blocked || Boolean(it.disabled),
+      onSelect: it.onSelect ?? it.onClick ?? (it.href ? () => router.push(it.href) : undefined),
+    }
+  })
+  return <ResponsiveMenu title={label} trigger={<MoreTrigger label={label} tour={tour} />} items={rows} />
+}
+
+/**
+ * actions = { export, secondary, primary, more } (any can be missing). Export defaults to the `export` icon.
+ * more = [{ key, label, icon, onSelect, disabled, disabledReason, variant }]: extra rows of the ⋯ menu below 1024 only
+ * (e.g. a destructive cancel); never shown as buttons ≥ 1024.
+ * Full row ≥ 1024; below it the round primary with a ⋯ menu of export / secondary / more (v1.1 #9) — or, without a
+ * primary, the other buttons as they are.
  * collapse={false} keeps the full row at every width (in-content section heads).
- * tour: data-tour prefix of the buttons ('page' → page-export / page-secondary / page-primary; null = none).
+ * tour: data-tour prefix of the buttons ('page' → page-export / page-secondary / page-primary / page-more; null = none).
  */
 export function PageActions({ actions, collapse = true, tour = 'page', className }) {
   const locale = useLocale()
   if (!actions) return null
-  const { export: exp, secondary, primary } = actions
+  const { export: exp, secondary, primary, more = [] } = actions
   if (!exp && !secondary && !primary) return null
+  const hidden = primary && collapse
+    ? [
+        exp && { key: 'export', ...exp, icon: exp.icon ?? 'export' },
+        secondary && { key: 'secondary', ...secondary },
+        ...(Array.isArray(more) ? more : []),
+      ].filter(Boolean)
+    : []
   const full = [
     exp && <ActionButton key="export" variant="outline" action={{ ...exp, icon: exp.icon ?? 'export' }} tour={tour ? `${tour}-export` : undefined} />,
     secondary && <ActionButton key="secondary" variant="outline" action={secondary} tour={tour ? `${tour}-secondary` : undefined} />,
@@ -121,8 +179,14 @@ export function PageActions({ actions, collapse = true, tour = 'page', className
     <div data-slot="page-actions" className={cn('flex shrink-0 items-center gap-2', className)}>
       <div className={cn('flex items-center gap-2', primary && collapse && 'max-lg:hidden')}>{primaryRightmost(full, locale)}</div>
       {primary && collapse && (
-        <div className="lg:hidden">
-          <CompactPrimary action={primary} tour={tour ? `${tour}-primary` : undefined} />
+        <div className="flex items-center gap-2 lg:hidden">
+          {primaryRightmost(
+            [
+              hidden.length > 0 && <MoreMenu key="more" items={hidden} tour={tour ? `${tour}-more` : undefined} />,
+              <CompactPrimary key="primary" action={primary} tour={tour ? `${tour}-primary` : undefined} />,
+            ].filter(Boolean),
+            locale,
+          )}
         </div>
       )}
     </div>
