@@ -217,4 +217,4 @@ function commissionArticle(c) {
 }
 out('helpFeedback', [])
 
-console.log('settings seed written: 10 notifications (5 unread for Sarah) · 2 tickets (next NB-T-30455) · 6 topics · 19 articles · 1 security event')
+console.log('settings seed written: 10 notifications (5 unread for Sarah) · 2 tickets (next NB-T-30455) · 6 topics · 18 articles · 1 security event')

@@ -77,6 +77,8 @@ function PaymentCard({ detail }) {
   const commissionLeft = b.gross ? Math.round((b.commission * left) / b.gross) : 0
   const commissionVatLeft = b.gross ? Math.round((commissionVat * left) / b.gross) : 0
   const receive = left - commissionLeft - commissionVatLeft - b.paymentFee - feeVat
+  // v1.1 review: the commission rows show what is still due on the amount left (refunds return it pro rata; the fee
+  // and its VAT are kept), so the total − the rows = «يوصلك».
   const rate = (r) => formatPercent(r * 100, { locale: f.locale })
   const note =
     payment.payment === 'clinic' ? (b.billedMonthly ? 'clinicNabdi' : 'clinic') : payment.method === 'tamara' ? 'tamara' : 'online'
@@ -89,8 +91,8 @@ function PaymentCard({ detail }) {
       <dl className="flex flex-col gap-3">
         <Row label={t('method')}>{f.method(payment.method, payment.instalments)}</Row>
         <Row label={t('txn')}>{ltr(payment.gatewayRef ?? '—')}</Row>
-        {b.commission > 0 && <Row label={t('nabdiFee', { rate: rate(payment.rates?.commission ?? b.commission / b.gross) })}>{f.money(-b.commission)}</Row>}
-        {commissionVat > 0 && <Row label={t('nabdiFeeVat', { rate: rate(VAT_RATE) })}>{f.money(-commissionVat)}</Row>}
+        {b.commission > 0 && <Row label={t('nabdiFee', { rate: rate(payment.rates?.commission ?? b.commission / b.gross) })}>{f.money(-commissionLeft)}</Row>}
+        {commissionVat > 0 && <Row label={t('nabdiFeeVat', { rate: rate(VAT_RATE) })}>{f.money(-commissionVatLeft)}</Row>}
         {b.paymentFee > 0 && <Row label={t('processingFee', { rate: rate(payment.rates?.paymentFee ?? b.paymentFee / b.gross) })}>{f.money(-b.paymentFee)}</Row>}
         {feeVat > 0 && <Row label={t('processingFeeVat', { rate: rate(VAT_RATE) })}>{f.money(-feeVat)}</Row>}
         {refunded > 0 && <Row label={t('refunded')}>{f.money(-refunded)}</Row>}

@@ -85,7 +85,7 @@ function Breakdown({ data, commission }) {
               {t('invoiceNote', { id: '⁨' + data.nabdiInvoice.id + '⁩', amount: amount(data.nabdiInvoice.amountHalalas, locale), vat: amount(data.nabdiInvoice.vatHalalas ?? 0, locale) })}
             </p>
           )}
-          {data.cashCommission > 0 && <p className="type-caption text-muted-foreground">{t('cashNote', { amount: amount(data.cashCommission, locale) })}</p>}
+          {data.cashCommission > 0 && <p className="type-caption text-muted-foreground">{t('cashNote', { amount: amount(data.cashCommission, locale), vat: amount(data.cashCommissionVat ?? 0, locale) })}</p>}
         </div>
       )}
     </Card>

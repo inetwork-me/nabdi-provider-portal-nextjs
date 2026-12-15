@@ -72,7 +72,7 @@ export default async function Page({ params }) {
           [t('detail.breakdown.net'), money(w.net, locale), true],
         ]}
       />
-      {first.cashCommission > 0 && <p className="type-caption text-muted-foreground">{t('detail.breakdown.cashNote', { amount: formatMoney(first.cashCommission, locale, { inline: true }) })}</p>}
+      {first.cashCommission > 0 && <p className="type-caption text-muted-foreground">{t('detail.breakdown.cashNote', { amount: formatMoney(first.cashCommission, locale, { inline: true }), vat: formatMoney(first.cashCommissionVat ?? 0, locale, { inline: true }) })}</p>}
       <PrintTable
         title={t('print.lines', { count: lines.length })}
         empty={t('print.noRows')}

@@ -24,7 +24,7 @@ import { isDemo } from '@/lib/demo'
  * left, no branch in scope with the module on): visible in nav / pages, finishing actions work, creates are refused.
  * Each branch carries its own `closingModules`; `closingBranchIds` = { [module]: ids in scope still closing }.
  * v1.1 #10: `closingBranches` = { [module]: [{ id, name, openVisits }] } — the closing branches in scope with their open
- * home-care items (open visits + active / paused plans, the same count as the Branch sheet alert) for the Home care
+ * visits (openHomeCareVisits; open plans also keep the mode on, so 0 is possible: the copy has an =0 case) for the Home care
  * «مقفلة بفرع …» alert. Present even when only some in-scope branches close («كل الفروع»), unlike closingModules.
  *
  * Returns { org, branches, branch, allBranches, scope, user, role, blocked, settings, hiddenModules, closingModules,

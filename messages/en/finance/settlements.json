@@ -88,7 +88,7 @@
       },
       "commFees": {
         "label": "Commission and fees",
-        "sub": "SAR · Nabdi {rate} and payment {fee}"
+        "sub": "SAR · Nabdi {rate} and payment {fee} · incl. VAT"
       },
       "refunds": {
         "label": "Refunds",
@@ -131,7 +131,7 @@
       "refunds": "Refunds",
       "nabdiInvoice": "Monthly Nabdi invoice",
       "net": "Your net",
-      "cashNote": "Cash-payment commission ({amount}) isn’t deducted here; it comes on the monthly Nabdi invoice.",
+      "cashNote": "Cash-payment commission ({amount} + {vat} VAT) isn’t deducted here; it comes on the monthly Nabdi invoice.",
       "invoiceNote": "The monthly Nabdi invoice {id} ({amount}, incl. {vat} VAT) is deducted here."
     },
     "transfer": {

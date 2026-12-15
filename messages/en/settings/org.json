@@ -141,7 +141,7 @@
         "services": "Services & prices",
         "servicesDesc": "You can copy {branch} prices"
       },
-      "openVisits": "{count, plural, one {This branch has # open visit. It’ll carry on until it’s done.} other {This branch has # open visits. They’ll carry on until they’re done.}}",
+      "openVisits": "{count, plural, =0 {This branch has no open visits, but active care plans will carry on until they’re done.} one {This branch has # open visit. It’ll carry on until it’s done.} other {This branch has # open visits. They’ll carry on until they’re done.}}",
       "openVisitsBody": "Your team still sees Home care until the last visit, but nothing new can be booked on it.",
       "cities": {
         "riyadh": "Riyadh",
