@@ -62,6 +62,7 @@ export function ResponsiveSelect({
           aria-haspopup="dialog"
           aria-label={ariaLabel}
           data-invalid={invalid || undefined}
+          data-placeholder={selected ? undefined : ''}
           className={cn(
             controlVariants({ size }),
             'justify-between text-start data-[invalid=true]:border-destructive data-[invalid=true]:ring-[3px] data-[invalid=true]:ring-destructive/25',

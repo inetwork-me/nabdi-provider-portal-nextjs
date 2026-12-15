@@ -22,6 +22,7 @@ export function useTourStart() {
     },
     [run, router, t],
   )
-  if (tours) return { start: tours.start, pending: tours.pending }
+  // A tour already running carries on where it is («كمّل»); any other starts from its first step.
+  if (tours) return { start: (key) => (tours.active?.tour === key ? tours.resume(key) : tours.start(key)), pending: tours.pending }
   return { start: fallback, pending }
 }

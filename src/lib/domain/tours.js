@@ -156,6 +156,7 @@ export function tourProgress(prefs) {
     step: Number.isInteger(t.step) ? t.step : pending ? 0 : null,
     routes: t.routes ?? null,
     startedAt: t.startedAt ?? null,
+    runId: t.runId ?? null,
     done: t.done ?? {},
     dismissed: t.dismissed ?? {},
   }

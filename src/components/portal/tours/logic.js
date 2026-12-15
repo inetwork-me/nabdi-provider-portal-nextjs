@@ -143,6 +143,7 @@ export function restoreRun(saved, available) {
     status: saved.status === 'done' ? 'done' : 'active',
     steps: saved.steps,
     startedAt: saved.startedAt ?? '',
+    runId: saved.runId ?? '',
     userId: saved.userId ?? null,
     explain,
     quick: !!saved.quick || explain === i,
@@ -154,7 +155,7 @@ export function restoreRun(saved, available) {
 /** The run of a tour the server says is running (activeTourFor): asleep until the user is on its step's page. */
 export const runFromServer = (active, userId) =>
   active?.tour && active.steps?.length
-    ? { key: active.tour, i: active.step ?? 0, status: 'active', steps: active.steps, startedAt: active.startedAt ?? '', userId, explain: null, quick: false, partial: false, asleep: true }
+    ? { key: active.tour, i: active.step ?? 0, status: 'active', steps: active.steps, startedAt: active.startedAt ?? '', runId: active.runId ?? '', userId, explain: null, quick: false, partial: false, asleep: true }
     : null
 
 /** The page an asleep run wakes on: the route of step i, or of the nearest earlier step that has one. */

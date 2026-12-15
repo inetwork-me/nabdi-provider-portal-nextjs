@@ -243,7 +243,7 @@ export async function activeTourFor(s) {
   const stored = p.routes && mine.every((st) => p.routes[st.key] && typeof p.routes[st.key] === 'object') ? p.routes : null
   const plan = stored ? planFrom(t, mine, landing(s), null, [], stored) : await tourPlan(s, t)
   const step = Math.min(Math.max(p.step ?? 0, 0), Math.max(plan.steps.length - 1, 0))
-  return { tour: t.key, step, steps: plan.steps, href: plan.href, startedAt: p.startedAt }
+  return { tour: t.key, step, steps: plan.steps, href: plan.href, startedAt: p.startedAt, runId: p.runId ?? null }
 }
 
 const patchTours = (user, fn) => patchRow('users', user.id, (u) => ({ ...u, prefs: { ...(u.prefs ?? {}), tours: fn(u.prefs?.tours ?? {}) } }))
@@ -261,8 +261,10 @@ export async function startTour({ body, s, now, user }) {
   const t = toursFor(s.role, { hiddenModules: s.hiddenModules ?? [] }).find((x) => x.key === key)
   check(t, 'forbidden', 403)
   const plan = await tourPlan(s, t, user)
-  await patchTours(user, (tr) => ({ ...tr, pending: key, step: 0, routes: plan.routes, startedAt: now }))
-  return { tour: key, href: plan.href, steps: plan.steps, missing: plan.missing }
+  // Names this run (a reload keeps the tab's run only when the server still runs the same one).
+  const runId = globalThis.crypto.randomUUID()
+  await patchTours(user, (tr) => ({ ...tr, pending: key, step: 0, routes: plan.routes, startedAt: now, runId }))
+  return { tour: key, href: plan.href, steps: plan.steps, missing: plan.missing, startedAt: now, runId }
 }
 /**
  * help/tour-step { tour, step } — the engine moved (step = index into the role's steps). 409 notRunning when `tour` isn't

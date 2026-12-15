@@ -147,7 +147,8 @@ export function TourProvider({ value, initial = null, children }) {
     if (!userId) return
     const { initial: server, keys: mine } = boot.current
     const saved = restoreRun(readRun(), mine)
-    const same = saved && saved.userId === userId && (saved.status === 'done' || (server && server.tour === saved.key && server.startedAt === saved.startedAt))
+    // A run is matched by the id the server gave it at tour-start (the demo clock can give two runs the same time).
+    const same = saved && saved.userId === userId && (saved.status === 'done' ? !server || server.tour === saved.key : server && server.tour === saved.key && !!server.runId && server.runId === saved.runId)
     const r = same ? { ...saved, asleep: false } : runFromServer(server, userId)
     cur.current = r
     saveRun(r)
@@ -177,7 +178,7 @@ export function TourProvider({ value, initial = null, children }) {
     async (key) => {
       const res = await post('tour-start', { tour: key }, { refresh: false })
       if (!res) return null
-      const r = { key: res.tour, i: 0, status: 'active', steps: res.steps, startedAt: res.startedAt ?? new Date().toISOString(), userId, explain: null, quick: false, partial: false, asleep: false }
+      const r = { key: res.tour, i: 0, status: 'active', steps: res.steps, startedAt: res.startedAt ?? '', runId: res.runId ?? '', userId, explain: null, quick: false, partial: false, asleep: false }
       apply(r)
       // The runner takes the user to the first step's page; with no page at all (a token without a row) open the start.
       if (!res.steps?.[0]?.route && res.href) router.push(res.href)
@@ -189,17 +190,30 @@ export function TourProvider({ value, initial = null, children }) {
     const was = cur.current
     if (was?.asleep) apply({ ...was, asleep: false })
   }, [apply])
+  // «كمّل» on a running tour: carry on from its step (awake, on that step's page), never from step 1.
+  const resume = React.useCallback(
+    (key) => {
+      const was = cur.current
+      if (!was || was.key !== key || was.status !== 'active') return start(key)
+      const route = wakeRoute(was.steps, was.i)
+      apply({ ...was, asleep: false })
+      if (route) router.push(route)
+      return Promise.resolve({ tour: key })
+    },
+    [apply, router, start],
+  )
 
   const api = React.useMemo(
     () => ({
       ready: !!userId,
       available: keys,
       start,
+      resume,
       pending,
       active: run && run.status === 'active' ? { tour: run.key, step: run.i, total: run.steps.length } : null,
       forPage: (pathname) => tourForPage(TOURS, keys, pathname),
     }),
-    [userId, keys, start, pending, run],
+    [userId, keys, start, resume, pending, run],
   )
 
   return (
@@ -219,7 +233,7 @@ function TourGate({ run, set, end, wake, start }) {
     if (run.asleep && onPage) wake()
   }, [run.asleep, onPage, wake])
   if (run.asleep) return null
-  return <TourRunner key={`${run.key}:${run.startedAt}`} run={run} set={set} end={end} start={start} />
+  return <TourRunner key={`${run.key}:${run.runId || run.startedAt}`} run={run} set={set} end={end} start={start} />
 }
 
 /* ------------------------------------------------------------------ DOM helpers */
@@ -491,6 +505,9 @@ function TourRunner({ run, set, end, start }) {
         return
       }
       seen = true
+      // A save that didn't close its dialog (an error, a field to fix): the button is usable again, so the press didn't
+      // count; closing with Cancel after it is not a save.
+      if (pressed && step.advanceOn === 'gone' && Date.now() - pressedAt > 1500 && !isOff(el)) pressed = false
       goneTicks = 0
       // A click step whose button is disabled (role-gated, nothing to act on): optional steps move on, others say so.
       // Only when it has been disabled since the step began: a button that turns disabled after its own click is the
@@ -542,10 +559,14 @@ function TourRunner({ run, set, end, start }) {
     }
     // A `gone` step is done only when its button was pressed (or its form sent): a closed dialog alone is not a save.
     let pressed = prePressed.current === run.i
+    let pressedAt = pressed ? Date.now() : 0
     prePressed.current = null
     const onPress = (e) => {
       if (!sel || !(e.target instanceof Element)) return
-      if (e.type === 'submit' ? e.target.querySelector(sel) : e.target.closest(sel)) pressed = true
+      if (e.type === 'submit' ? e.target.querySelector(sel) : e.target.closest(sel)) {
+        pressed = true
+        pressedAt = Date.now()
+      }
     }
     const watch = step.advanceOn === 'gone'
     if (watch) for (const ev of ['click', 'submit']) document.addEventListener(ev, onPress, true)
@@ -600,7 +621,7 @@ function TourRunner({ run, set, end, start }) {
       const forward = e.key === (document.documentElement.dir === 'rtl' ? 'ArrowLeft' : 'ArrowRight')
       // Inside a modal the card can't take focus (the modal traps it), so the arrow key moves on from there too.
       const inModal = e.target instanceof Element && e.target.closest('[aria-modal="true"]') && !e.target.closest(ARROW_WIDGETS)
-      if (e.key === 'Escape' && !openLayers(null).length) end('exit')
+      if (e.key === 'Escape' && !openLayers(null).length && (!typing || e.target.closest('[data-tour-card]'))) end('exit')
       else if ((s?.advanceOn === 'manual' || r.explain === r.i) && !typing && e.target instanceof Element && ((e.key === 'Enter' && (e.target.matches('[data-tour-card]') || e.target === document.body)) || (forward && (e.target.closest('[data-tour-card]') || e.target === document.body || inModal)))) {
         e.preventDefault()
         if (r.explain === r.i) nextExplained()
@@ -675,7 +696,7 @@ function TourRunner({ run, set, end, start }) {
     style = placeCard(boxOf(rect), keep, CARD_W, cardH, vp.w, vp.h, rtl, frame, step.placement ?? null, GAP, PAD)
   }
 
-  const btn = 'max-md:min-h-11'
+  const btn = 'max-lg:min-h-11'
   const badgeRow = badges.length > 0 && (
     <ul className="flex flex-wrap gap-1" aria-label={t('rolesLabel')}>
       {badges.map((b) => (
@@ -860,7 +881,8 @@ function TourRunner({ run, set, end, start }) {
           modal,
         )}
       <p role="status" aria-live="polite" className="sr-only">
-        {run.status === 'done' ? t('doneTitle') : `${stepOf}: ${s.title}`}
+        {/* Inside a modal the mirror above speaks the step: one announcement, not two. */}
+        {run.status === 'done' ? t('doneTitle') : modal && active && !pill ? '' : `${stepOf}: ${s.title}`}
       </p>
     </div>
   )
