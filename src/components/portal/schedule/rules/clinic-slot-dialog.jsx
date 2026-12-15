@@ -55,7 +55,7 @@ export function ClinicSlotDialog({ target, onOpenChange, clinics = [], taken = [
           <ResponsiveDialogDescription>{t('description')}</ResponsiveDialogDescription>
         </ResponsiveDialogHeader>
         <ResponsiveDialogBody>
-          <Field>
+          <Field data-tour="slot-clinic">
             <FieldLabel htmlFor={`${id}-clinic`}>{t('clinic')}</FieldLabel>
             <ResponsiveSelect
               id={`${id}-clinic`}
@@ -68,7 +68,7 @@ export function ClinicSlotDialog({ target, onOpenChange, clinics = [], taken = [
               disabled={edit}
             />
           </Field>
-          <Field>
+          <Field data-tour="slot-length">
             <FieldLabel htmlFor={`${id}-slot`}>{t('slotMin')}</FieldLabel>
             <ResponsiveSelect
               id={`${id}-slot`}
@@ -86,7 +86,7 @@ export function ClinicSlotDialog({ target, onOpenChange, clinics = [], taken = [
               {t('cancel')}
             </Button>
           </ResponsiveDialogClose>
-          <Button onClick={save} disabled={pending || !clinicId} loading={pending}>
+          <Button data-tour="slot-save" onClick={save} disabled={pending || !clinicId} loading={pending}>
             {t('save')}
           </Button>
         </ResponsiveDialogFooter>

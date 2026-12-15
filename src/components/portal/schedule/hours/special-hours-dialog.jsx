@@ -128,7 +128,7 @@ export function SpecialHoursDialog({ period, onOpenChange, branch, today }) {
               {t('cancel')}
             </Button>
           </ResponsiveDialogClose>
-          <Button onClick={save} disabled={!ok || pending} loading={pending}>
+          <Button data-tour="special-save" onClick={save} disabled={!ok || pending} loading={pending}>
             {t('save')}
           </Button>
         </ResponsiveDialogFooter>

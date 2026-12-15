@@ -95,12 +95,12 @@ export function AddLeaveDialog({ open, onOpenChange, staff = [], me, requestOnly
           <ResponsiveDialogDescription>{t('description')}</ResponsiveDialogDescription>
         </ResponsiveDialogHeader>
         <ResponsiveDialogBody className="gap-4">
-          <Field>
+          <Field data-tour="leave-staff">
             <FieldLabel htmlFor={`${id}-staff`}>{t('staff')}</FieldLabel>
             <ResponsiveSelect id={`${id}-staff`} value={form.staffId || undefined} onValueChange={(v) => set({ staffId: v })} options={options} placeholder={t('staffPlaceholder')} title={t('staff')} disabled={requestOnly} className="w-full" />
             {requestOnly ? <FieldDescription>{t('selfOnly')}</FieldDescription> : null}
           </Field>
-          <Field>
+          <Field data-tour="leave-type">
             <FieldLabel htmlFor={`${id}-type`}>{t('type')}</FieldLabel>
             <ResponsiveSelect id={`${id}-type`} value={form.type} onValueChange={(v) => set({ type: v })} options={LEAVE_TYPES.map((k) => ({ value: k, label: tType(k) }))} title={t('type')} className="w-full" />
           </Field>
@@ -127,7 +127,7 @@ export function AddLeaveDialog({ open, onOpenChange, staff = [], me, requestOnly
           <ResponsiveDialogClose asChild>
             <Button variant="outline">{t('cancel')}</Button>
           </ResponsiveDialogClose>
-          <Button onClick={save} loading={pending} disabled={!ready}>
+          <Button data-tour="leave-save" onClick={save} loading={pending} disabled={!ready}>
             {t('save')}
           </Button>
         </ResponsiveDialogFooter>

@@ -1,156 +1,258 @@
 {
   "working-days": {
     "title": "Working days and hours",
+    "summary": "Open a closed day and add special hours for a period. This tour changes the demo data.",
+    "done": "You opened a day that was closed, saved the week, and added a special-hours period from the date you picked. New bookings follow these hours.",
     "steps": {
-      "1": {
-        "title": "Working days",
-        "text": "Set the branch's days and hours here."
+      "week": {
+        "title": "The branch week",
+        "text": "Each row is a day: open or closed, from and to, and bookings per hour. This tour opens a day and adds special hours on the demo data. Press Next."
       },
-      "2": {
-        "title": "Day hours",
-        "text": "For each day: open or closed, from and to, and the break."
+      "open": {
+        "title": "Open a closed day",
+        "text": "Turn on the switch next to the closed day to open it. It starts with morning hours; you can change them.",
+        "missing": "Every day is open at this branch, but this switch opens or closes a day. Press Next to carry on."
       },
-      "3": {
+      "save": {
+        "title": "Save the hours",
+        "text": "Click \"Save changes\". New hours apply to new bookings; booked ones stay as they are."
+      },
+      "special": {
         "title": "Special hours",
-        "text": "For Ramadan, Eid and the like, add special hours for a set period."
+        "text": "For Ramadan, Eid and the like. Click \"Add period\"."
       },
-      "4": {
-        "title": "Save",
-        "text": "Tap here to save; the changes apply to upcoming slots."
+      "dates": {
+        "title": "The period",
+        "text": "Pick from and to, or keep today and press Next."
+      },
+      "specialSave": {
+        "title": "Save the period",
+        "text": "The branch opens at 8:00 PM and closes at 2:00 AM in this period; you can change it. Click \"Save\"."
+      },
+      "periods": {
+        "title": "Special periods",
+        "text": "Your new period shows here; change it with \"Edit\". Press Next."
       }
     }
   },
   "staff-schedules": {
     "title": "Staff schedules and shifts",
+    "summary": "Add a shift for someone who is off. This tour changes the demo data.",
+    "done": "You added a shift for someone who was off. It shows in the week grid and their times open for booking.",
     "steps": {
-      "1": {
-        "title": "Staff schedules",
-        "text": "See everyone's shifts for the week."
-      },
-      "2": {
+      "grid": {
         "title": "The week",
-        "text": "One row per person, one column per day; tap a shift to edit it."
+        "text": "Each row is a staff member, each column a day. This tour adds a shift on the demo data. Press Next.",
+        "missing": "There are no shifts this week. Copy last week or add a shift. Press Next to carry on."
       },
-      "3": {
-        "title": "Add a shift",
-        "text": "Tap here to add a shift for someone."
+      "off": {
+        "title": "Pick a day off",
+        "text": "Click an \"Off\" cell to add a shift for that person on that day.",
+        "missing": "Nobody is off this week, but an \"Off\" cell is where you add a shift. Press Next to carry on."
       },
-      "4": {
-        "title": "Shift details",
-        "text": "Pick the person, day and hours; you can repeat it every week."
+      "type": {
+        "title": "Shift type",
+        "text": "Staff and day are filled in. Choose morning, evening or a custom time."
       },
-      "5": {
+      "save": {
+        "title": "Save the shift",
+        "text": "Click \"Save shift\". If they work at another branch at the same time, we ask you to resolve it."
+      },
+      "copy": {
         "title": "Copy last week",
-        "text": "Tap here to copy last week instead of starting over."
+        "text": "Instead of redoing the grid every week, \"Copy last week\" copies its shifts onto this week. Press Next."
       }
     }
   },
   "slot-rules": {
     "title": "Booking rules",
+    "summary": "Change the branch slot length and give a clinic its own. This tour changes the demo data.",
+    "done": "The branch slot length changed, and a clinic now has its own. The rules apply to new bookings from Nabdi, your website and the front desk.",
     "steps": {
-      "1": {
-        "title": "Booking rules",
-        "text": "Set the slot length and when patients can book and cancel."
-      },
-      "2": {
+      "rules": {
         "title": "Slot length",
-        "text": "Choose the slot length and the gap between slots."
+        "text": "How long one booking takes and the gap between bookings. This tour changes the rules on the demo data. Press Next."
       },
-      "3": {
-        "title": "Per clinic",
-        "text": "If a clinic needs a different length, tap here to give it its own."
+      "clinic": {
+        "title": "A clinic length",
+        "text": "A clinic needs longer or shorter slots? Click \"Add clinic\".",
+        "missing": "Every clinic already has its own length, but \"Add clinic\" is where you add one. Press Next to carry on."
       },
-      "4": {
-        "title": "Save rules",
-        "text": "Tap here to save the rules."
+      "pick": {
+        "title": "Clinic",
+        "text": "Choose the clinic."
+      },
+      "length": {
+        "title": "Its length",
+        "text": "Choose the slot length for this clinic, or keep 40 minutes and press Next."
+      },
+      "clinicSave": {
+        "title": "Save the length",
+        "text": "Click \"Save\". This length overrides the branch default."
+      },
+      "slot": {
+        "title": "Branch slot length",
+        "text": "Choose a new slot length for the branch."
+      },
+      "save": {
+        "title": "Save the rules",
+        "text": "Click \"Save rules\"."
+      },
+      "overrides": {
+        "title": "Clinics with their own length",
+        "text": "The clinic you added shows here with its length; change it with \"Edit\". Press Next."
       }
     }
   },
   "leave-holidays": {
     "title": "Leave and holidays",
+    "summary": "Add or request leave, and approve a request. This tour changes the demo data.",
+    "done": "The leave you added shows in Leave requests with its status. If you approved a request, the patients with affected bookings were told.",
     "steps": {
-      "1": {
-        "title": "Leave",
-        "text": "Leave requests and public holidays live here."
-      },
-      "2": {
-        "title": "Add leave",
-        "text": "Tap here to add or request leave."
-      },
-      "3": {
+      "leave": {
         "title": "Leave requests",
-        "text": "Every request, its status and how many bookings it affects."
+        "text": "Every request, its status and how many bookings it affects. This tour adds leave on the demo data. Press Next."
       },
-      "4": {
+      "approve": {
+        "title": "Approve a request",
+        "text": "Click \"Approve\" on the first waiting request.",
+        "missing": "No leave requests are waiting for you right now, but this is where you click \"Approve\". Press Next to carry on."
+      },
+      "handling": {
+        "title": "Affected bookings",
+        "text": "Choose what happens to their bookings: move them to a free doctor, let patients pick a new time, or cancel and refund. Then press Next."
+      },
+      "approveConfirm": {
         "title": "Approve",
-        "text": "Tap here to approve and choose what happens to affected bookings."
+        "text": "Click the approve button below. Patients are told by SMS, WhatsApp and the Nabdi app."
       },
-      "5": {
-        "title": "Add a holiday",
-        "text": "Tap here to add a public holiday for your branches."
+      "add": {
+        "title": "Add leave",
+        "text": "Click \"Add leave\"."
       },
-      "6": {
-        "title": "Holidays",
-        "text": "This year's holidays; booking closes on them for the branches."
+      "staff": {
+        "title": "Staff",
+        "text": "Choose who is taking the leave."
+      },
+      "type": {
+        "title": "Leave type",
+        "text": "Annual, sick or emergency. Choose the type, or keep annual and press Next."
+      },
+      "dates": {
+        "title": "The period",
+        "text": "Pick the first day of the leave on the Hijri calendar. For more than one day, change \"To\" too, then press Next."
+      },
+      "save": {
+        "title": "Save the leave",
+        "text": "Click \"Save leave\". We check the affected bookings before saving."
+      },
+      "list": {
+        "title": "In the list",
+        "text": "The leave shows here with its status; one that needs approval says \"Pending\". Press Next."
+      },
+      "holidays": {
+        "title": "Public holidays",
+        "text": "The year's holidays; booking closes on them at your branches. Add one with \"Add holiday\". Press Next."
       }
     }
   },
   "schedule-conflict": {
     "title": "Resolve a schedule conflict",
+    "summary": "Fix a staff member booked at two branches at once. This tour changes the demo data.",
+    "done": "The conflict is resolved: the shift was trimmed or the other branch's shift cancelled, and the affected patients or the branch manager were told.",
     "steps": {
-      "1": {
+      "alert": {
         "title": "A conflict",
-        "text": "This means someone has two shifts at the same time in two branches. Tap it to fix it."
+        "text": "Someone has two shifts at the same time at two branches. This tour resolves it on the demo data. Click the alert.",
+        "missing": "There are no schedule conflicts right now. When one happens, an alert shows here; click it to resolve it. Press Next to carry on."
       },
-      "2": {
+      "options": {
         "title": "How to fix it",
-        "text": "Choose: shorten the shift or cancel the one at the other branch."
+        "text": "Choose: trim the shift here, or cancel the other branch's shift that day. Then press Next."
       },
-      "3": {
-        "title": "Resolve",
-        "text": "Tap here to apply it."
+      "resolve": {
+        "title": "Resolve it",
+        "text": "Click \"Resolve conflict\"."
+      },
+      "grid": {
+        "title": "After the fix",
+        "text": "The \"Conflict\" cell is gone and the shift shows its new time. Press Next."
       }
     }
   },
   "edit-service": {
-    "title": "Add or edit a service",
+    "title": "Add a service or change its price",
+    "summary": "Add a service and send it for Nabdi review, and change a price. This tour changes the demo data.",
+    "done": "You sent a new service for Nabdi review (reply within 2 working days). A price change of 15% or less is saved at once; more than that goes to review and the current price stays until approved.",
     "steps": {
-      "1": {
-        "title": "Our services",
-        "text": "All your services and their prices."
+      "services": {
+        "title": "My services",
+        "text": "All your services, their prices and status. This tour adds a service and changes a price on the demo data. Press Next."
       },
-      "2": {
+      "add": {
         "title": "Add a service",
-        "text": "Tap here to add a new service."
+        "text": "Click \"Add service\"."
       },
-      "3": {
-        "title": "Service details",
-        "text": "Fill in the name, price, duration and visit type."
+      "name": {
+        "title": "Service name",
+        "text": "Type the service name as patients will see it, then press Next."
       },
-      "4": {
-        "title": "Edit the price",
-        "text": "Edit the price or open the service from this menu."
+      "nameOther": {
+        "title": "Name in Arabic",
+        "text": "Type the service name in Arabic, then press Next."
       },
-      "5": {
+      "price": {
+        "title": "Price",
+        "text": "Type the price incl. VAT in SAR, for example 200. Then press Next."
+      },
+      "branches": {
+        "title": "Branches",
+        "text": "Choose the branches that offer it. If the branch is already chosen, press Next."
+      },
+      "send": {
+        "title": "Send for review",
+        "text": "Click \"Send for review\". Nabdi reviews it within 2 working days and notifies you."
+      },
+      "menu": {
+        "title": "Change a price",
+        "text": "Click ⋯ next to the first service and choose \"Edit price\".",
+        "missing": "There is no service you can reprice right now, but ⋯ › \"Edit price\" is where you do it. Press Next to carry on."
+      },
+      "newPrice": {
+        "title": "New price",
+        "text": "Change the price. Up to 15% up or down applies at once; more than that goes to Nabdi review with a reason."
+      },
+      "priceSave": {
+        "title": "Save the price",
+        "text": "Click \"Save price\". For more than 15%, type the reason and click \"Send for review\"."
+      },
+      "pending": {
         "title": "Pending review",
-        "text": "Nabdi reviews new services and price changes within 2 working days."
+        "text": "Click \"Pending review\" to see the service you sent."
       }
     }
   },
   "hide-service": {
     "title": "Hide or show a service",
+    "summary": "Hide a service from patients and show it again. This tour changes the demo data.",
+    "done": "You hid a service from patients and showed it again; both changes are in the change log under your name.",
     "steps": {
-      "1": {
-        "title": "Shown on Nabdi",
-        "text": "Tap here to hide the service from patients or show it again."
+      "hide": {
+        "title": "Hide a service",
+        "text": "These are your home-visit services. This tour hides one and shows it again on the demo data. Click the switch next to the first service.",
+        "missing": "There is no service you can hide right now, but this switch hides or shows a service. Press Next to carry on."
       },
-      "2": {
-        "title": "Service menu",
-        "text": "You can hide it from here too, and see its log."
+      "confirm": {
+        "title": "Confirm",
+        "text": "Click \"Hide\". Booked appointments stay, but patients won't see it on Nabdi or your website."
       },
-      "3": {
-        "title": "Log",
-        "text": "Every change to your services: who made it and when."
+      "show": {
+        "title": "Show it again",
+        "text": "Click the switch again. Patients see the service straight away."
+      },
+      "log": {
+        "title": "Change log",
+        "text": "Click \"Change log\" to see who changed what and when."
       }
     }
   }

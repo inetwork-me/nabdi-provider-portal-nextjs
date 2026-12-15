@@ -1,28 +1,38 @@
 // Guided tours v2 · services tours. Step format and rules: docs/TOURS.md. Registry: src/lib/domain/tours.js.
+// Authored (v2, builder B): every tour makes real changes on the demo data, done with the real controls.
 
 export const SERVICES_TOURS = [
   {
     id: 14,
     key: 'edit-service',
     module: 'services',
-    // v2 mechanical conversion: every step is a read-only 'manual' step with its Wave 7 copy. Re-author (docs/TOURS.md).
+    pages: ['/services'],
+    // Sends a new service for Nabdi review; full access also changes the first service's price (within 15% it applies
+    // at once, over 15% it goes to review). Home-services roles add a home service only.
     steps: [
-      { key: '1', route: '/services', target: 'tab-mine', advanceOn: 'manual' },
-      { key: '2', route: '/services', target: 'page-primary', advanceOn: 'manual' },
-      { key: '3', route: '/services', target: 'service-sheet', advanceOn: 'manual', optional: true, waitFor: 1500 },
-      { key: '4', route: '/services', target: 'service-menu', advanceOn: 'manual' },
-      { key: '5', route: '/services', target: 'tab-pending', advanceOn: 'manual' },
+      { key: 'services', route: '/services', target: 'tab-mine', advanceOn: 'manual' },
+      { key: 'add', target: 'page-primary', advanceOn: 'click' },
+      { key: 'name', target: 'service-name', advanceOn: 'input' },
+      { key: 'nameOther', target: 'service-name-other', advanceOn: 'input' },
+      { key: 'price', target: 'service-price', advanceOn: 'input', match: '\\d' },
+      { key: 'branches', target: 'service-branches', advanceOn: 'input' },
+      { key: 'send', target: 'service-submit', advanceOn: 'gone' },
+      { key: 'menu', target: 'service-menu', advanceOn: 'open', selector: '[data-tour="price-field"]', needs: 'full' },
+      { key: 'newPrice', target: 'price-field', advanceOn: 'input', match: '\\d', needs: 'full' },
+      { key: 'priceSave', target: 'price-save', advanceOn: 'gone', needs: 'full' },
+      { key: 'pending', target: 'tab-pending', advanceOn: 'route', path: '/services/pending' },
     ],
   },
   {
     id: 15,
     key: 'hide-service',
     module: 'services',
-    // v2 mechanical conversion: every step is a read-only 'manual' step with its Wave 7 copy. Re-author (docs/TOURS.md).
+    // Home visits list, so every role that can run it can toggle the first row: hides it, shows it again, opens the log.
     steps: [
-      { key: '1', route: '/services', target: 'service-visible', advanceOn: 'manual' },
-      { key: '2', route: '/services', target: 'service-menu', advanceOn: 'manual' },
-      { key: '3', route: '/services', target: 'tab-log', advanceOn: 'manual' },
+      { key: 'hide', route: '/services?visit=home', target: 'service-visible', advanceOn: 'click' },
+      { key: 'confirm', target: 'hide-confirm', advanceOn: 'gone' },
+      { key: 'show', target: 'service-visible', advanceOn: 'click' },
+      { key: 'log', target: 'tab-log', advanceOn: 'route', path: '/services/log' },
     ],
   },
 ]

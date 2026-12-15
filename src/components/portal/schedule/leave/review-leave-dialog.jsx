@@ -123,7 +123,7 @@ export function ReviewLeaveDialog({ leave, onOpenChange, onDecline }) {
           ) : (
             <>
               <AffectedBookings rows={impact.rows} title={t('affected')} countLabel={f.count('bookings', count)} moreLabel={(n) => t('more', { n, m: String(n) })} />
-              <fieldset className="flex flex-col gap-3">
+              <fieldset data-tour="leave-handling" className="flex flex-col gap-3">
                 <legend className="mb-3 type-label-sm text-foreground">{t('question')}</legend>
                 <RadioGroup value={handling} onValueChange={setHandling} className="gap-3">
                   <ChoiceRow
@@ -151,7 +151,7 @@ export function ReviewLeaveDialog({ leave, onOpenChange, onDecline }) {
           >
             {t('decline')}
           </Button>
-          <Button onClick={approve} loading={pending} disabled={!impact}>
+          <Button data-tour="leave-approve-confirm" onClick={approve} loading={pending} disabled={!impact}>
             {label}
           </Button>
         </ResponsiveDialogFooter>

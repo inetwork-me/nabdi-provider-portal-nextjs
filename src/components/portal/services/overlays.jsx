@@ -220,7 +220,7 @@ function AddServiceSheet({ open, mode = 'add', service, options, homeOnly, onClo
           <ResponsiveDialogDescription>{td('description')}</ResponsiveDialogDescription>
         </ResponsiveDialogHeader>
         <ResponsiveDialogBody data-tour="service-sheet" className="gap-4">
-          <Field data-invalid={errors.name ? true : undefined}>
+          <Field data-tour="service-name" data-invalid={errors.name ? true : undefined}>
             <FieldLabel htmlFor={`${id}-name`}>{td('name')}</FieldLabel>
             <Input
               id={`${id}-name`}
@@ -233,7 +233,7 @@ function AddServiceSheet({ open, mode = 'add', service, options, homeOnly, onClo
             {errors.name && <FieldErr id={`${id}-name-err`}>{errors.name}</FieldErr>}
           </Field>
           {/* Not drawn (review N5): the name in the other language, so the EN UI / export never shows Arabic. */}
-          <Field data-invalid={errors.nameOther ? true : undefined}>
+          <Field data-tour="service-name-other" data-invalid={errors.nameOther ? true : undefined}>
             <FieldLabel htmlFor={`${id}-name-other`}>{td('nameOther')}</FieldLabel>
             <Input
               id={`${id}-name-other`}
@@ -291,7 +291,7 @@ function AddServiceSheet({ open, mode = 'add', service, options, homeOnly, onClo
                 options={DURATIONS.map((m) => ({ value: String(m), label: f.minutes(m) }))}
               />
             </Field>
-            <Field className="min-w-0" data-invalid={errors.price ? true : undefined}>
+            <Field data-tour="service-price" className="min-w-0" data-invalid={errors.price ? true : undefined}>
               <FieldLabel htmlFor={`${id}-price`}>{td('price')}</FieldLabel>
               <CurrencyInput
                 id={`${id}-price`}
@@ -303,7 +303,7 @@ function AddServiceSheet({ open, mode = 'add', service, options, homeOnly, onClo
               {errors.price && <FieldErr id={`${id}-price-err`}>{errors.price}</FieldErr>}
             </Field>
           </div>
-          <Field data-invalid={errors.branchIds ? true : undefined}>
+          <Field data-tour="service-branches" data-invalid={errors.branchIds ? true : undefined}>
             <FieldLabel id={`${id}-br-label`} htmlFor={`${id}-br`}>
               {td('branches')}
             </FieldLabel>
@@ -328,7 +328,7 @@ function AddServiceSheet({ open, mode = 'add', service, options, homeOnly, onClo
               {td('cancel')}
             </Button>
           </ResponsiveDialogClose>
-          <Button onClick={submit} disabled={working} loading={working}>
+          <Button data-tour="service-submit" onClick={submit} disabled={working} loading={working}>
             {td('submit')}
           </Button>
         </ResponsiveDialogFooter>
@@ -416,7 +416,7 @@ function EditPriceDialog({ open, service, rates, onClose }) {
           <ResponsiveDialogDescription>{td('description', { name, price: f.money(current, { inline: true }) })}</ResponsiveDialogDescription>
         </ResponsiveDialogHeader>
         <ResponsiveDialogBody className="gap-4">
-          <Field>
+          <Field data-tour="price-field">
             <FieldLabel htmlFor={`${id}-price`}>{td('label')}</FieldLabel>
             {/* Over the limit is allowed (goes to review): a normal input, not aria-invalid (map §5.6). */}
             <CurrencyInput
@@ -481,7 +481,7 @@ function EditPriceDialog({ open, service, rates, onClose }) {
               {td('cancel')}
             </Button>
           </ResponsiveDialogClose>
-          <Button onClick={submit} disabled={!d || pending} loading={pending}>
+          <Button data-tour="price-save" onClick={submit} disabled={!d || pending} loading={pending}>
             {review ? td('send') : td('save')}
           </Button>
         </ResponsiveDialogFooter>
@@ -522,7 +522,7 @@ function ConfirmAlert({ kind, service, request, onClose }) {
         </AlertDialogHeader>
         <AlertDialogFooter>
           <AlertDialogCancel disabled={pending}>{t(`${ns}.cancel`)}</AlertDialogCancel>
-          <AlertDialogAction onClick={confirm} disabled={pending}>
+          <AlertDialogAction data-tour={k === 'hide' ? 'hide-confirm' : undefined} onClick={confirm} disabled={pending}>
             {t(`${ns}.confirm`)}
           </AlertDialogAction>
         </AlertDialogFooter>

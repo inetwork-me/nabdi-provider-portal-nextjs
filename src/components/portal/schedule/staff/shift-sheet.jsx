@@ -153,7 +153,7 @@ export function ShiftSheet({ draft, onOpenChange, staffOptions = [], branch, bra
             <FieldLabel htmlFor={`${id}-day`}>{t('day')}</FieldLabel>
             <DateField id={`${id}-day`} value={f.date} onChange={(v) => set({ date: v })} display="long" today={today} disabled={edit} aria-label={t('day')} invalid={probe.error === 'closedDay'} />
           </Field>
-          <Field>
+          <Field data-tour="shift-type">
             <span id={`${id}-type`} className="type-label-sm text-foreground">
               {t('type')}
             </span>
@@ -220,7 +220,7 @@ export function ShiftSheet({ draft, onOpenChange, staffOptions = [], branch, bra
               {t('cancel')}
             </Button>
           </ResponsiveDialogClose>
-          <Button onClick={save} disabled={pending || !rangeOk || blocked || !f.staffId || !f.date} loading={pending}>
+          <Button data-tour="shift-save" onClick={save} disabled={pending || !rangeOk || blocked || !f.staffId || !f.date} loading={pending}>
             {t('save')}
           </Button>
         </ResponsiveDialogFooter>

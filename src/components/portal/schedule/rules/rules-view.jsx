@@ -112,7 +112,7 @@ export function RulesView({ data, branches }) {
   }
 
   const select = (key, label, labelText, extra = {}) => (
-    <Field>
+    <Field data-tour={extra.tour}>
       <FieldLabel htmlFor={`${id}-${key}`}>{labelText}</FieldLabel>
       <ResponsiveSelect
         id={`${id}-${key}`}
@@ -152,7 +152,7 @@ export function RulesView({ data, branches }) {
         {/* 1 · Slot length */}
         <RuleCard tour="rule-card" title={t('slot.title')} description={t('slot.description')}>
           <div className="grid grid-cols-2 gap-3">
-            {select('slotMin', minutes, t('slot.slotMin'))}
+            {select('slotMin', minutes, t('slot.slotMin'), { tour: 'rule-slot-length' })}
             {select('bufferMin', (n) => (n ? minutes(n) : t('options.noBuffer')), t('slot.bufferMin'))}
           </div>
           <div className="flex flex-col gap-2">

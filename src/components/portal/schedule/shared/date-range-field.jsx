@@ -19,7 +19,7 @@ export function DateRangeField({ from, to, onChange, labels, minDate, maxDate, t
     onChange({ from: f, to: t })
   }
   return (
-    <div className="flex flex-wrap gap-3">
+    <div data-tour="date-range" className="flex flex-wrap gap-3">
       <Field className="min-w-[280px] flex-1 basis-[280px]">
         <FieldLabel htmlFor={`${idPrefix}-from`}>{labels.from}</FieldLabel>
         <DateField id={`${idPrefix}-from`} value={from} onChange={(v) => set({ from: v })} display="long" className="w-full" minDate={minDate} maxDate={maxDate} today={today} disabled={disabled} invalid={invalid} />

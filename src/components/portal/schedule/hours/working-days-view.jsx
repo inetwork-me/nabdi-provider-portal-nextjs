@@ -129,6 +129,7 @@ export function WorkingDaysView({ data, today }) {
                       checked={r.open}
                       disabled={ro}
                       onCheckedChange={(v) => set(r.weekday, { open: v })}
+                      data-tour={r.weekday === data.days.find((d) => !d.open)?.weekday ? 'hours-closed' : undefined}
                       aria-label={t('aria.open', { day })}
                     />
                   </span>
@@ -212,7 +213,7 @@ export function WorkingDaysView({ data, today }) {
           <Card data-tour="hours-special" className="gap-3">
             <div className="flex items-center justify-between gap-3">
               <h2 className="type-title text-foreground">{t('special.title')}</h2>
-              <GatedButton flow="working-days" variant="outline" size="sm" onClick={() => setPeriod({})}>
+              <GatedButton data-tour="hours-special-add" flow="working-days" variant="outline" size="sm" onClick={() => setPeriod({})}>
                 <Icon name="add" size={16} />
                 {t('special.add')}
               </GatedButton>
