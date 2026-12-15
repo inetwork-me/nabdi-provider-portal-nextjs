@@ -16,7 +16,6 @@
   },
   "newBooking": {
     "stepsLabel": "خطوات الحجز",
-    "stepOf": "الخطوة {n} من {total}",
     "steps": {
       "patient": "المريض",
       "service": "الخدمة",

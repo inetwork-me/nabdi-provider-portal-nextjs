@@ -19,7 +19,6 @@ import { Icon } from '@/components/icons'
 import { Button } from '@/components/ui/button'
 import { Card } from '@/components/ui/card'
 import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert'
-import { Progress } from '@/components/ui/progress'
 import { Stepper } from '@/components/nabdi/stepper'
 import { usePageContext } from '@/components/portal/pages/page-context'
 import { allowed } from '@/components/portal/pages/route-top'
@@ -29,21 +28,7 @@ import { Blocked, ConfirmStep, DoctorStep, PatientStep, ServiceStep, TimeStep } 
 const STEPS = ['patient', 'service', 'doctor', 'time', 'confirm']
 const SEND_KEYS = ['sms', 'whatsapp', 'email', 'app']
 
-// 768 compact stepper (86:24899 / 86:25381): «الخطوة k من 5» at the start, the step name at the end, Progress = k / 5
-// (lead decision §D.6: S1 20 % … S5 100 %).
-function CompactSteps({ steps, current, t, className }) {
-  const n = current + 1
-  const label = t('stepOf', { n, total: steps.length })
-  return (
-    <div className={cn('flex w-full flex-col gap-2', className)} aria-label={t('stepsLabel')} role="group">
-      <div className="flex items-center justify-between gap-3">
-        <span className="type-body-sm tabular-nums text-muted-foreground">{label}</span>
-        <span className="type-label-sm text-foreground">{steps[current]?.label}</span>
-      </div>
-      <Progress value={(n / steps.length) * 100} aria-label={label} />
-    </div>
-  )
-}
+// 768 compact stepper (86:24899 / 86:25381): DS Stepper compact, Progress = k / total (lead decision §D.6).
 
 export function NewBookingView({ data }) {
   const locale = useLocale()
@@ -201,7 +186,7 @@ export function NewBookingView({ data }) {
           current={step}
           onStepClick={pending || !canConfirm ? undefined : goTo}
         />
-        <CompactSteps className="lg:hidden" t={t} steps={STEPS.map((k) => ({ label: t(`steps.${k}`) }))} current={step} />
+        <Stepper variant="compact" className="lg:hidden" steps={STEPS.map((k) => ({ label: t(`steps.${k}`) }))} current={step} />
       </Card>
 
       <div className="grid items-start gap-6 lg:grid-cols-[minmax(0,1fr)_380px] lg:grid-rows-[auto_1fr] lg:gap-4 lg:[grid-template-areas:'main_side'_'footer_side'] [grid-template-areas:'main'_'side'_'footer']">
