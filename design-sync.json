@@ -1,5 +1,5 @@
 {
-  "$comment": "Figma → code map. sets: Nabdi DS file (DS components, copied from Supply). local: portal-local components + compositions (file A Components · local 5:4). frames: portal frames → routes (filled per wave). Keep in step with docs/DS_CHANGES.md.",
+  "$comment": "Figma → code map. sets: Nabdi DS file (DS components, copied from Supply). local: portal-local components + compositions (file A Components · local 5:4). frames: portal frames → routes, every top-level frame of files A (0:1, 5:2, 5:3), B (2003:2–4) and C (2002:2–4), AR + EN; ar/en = { 768, 1440 } for screens, one id for states / overlays / toasts. Keep in step with docs/DS_CHANGES.md.",
   "dsSource": {
     "repo": "D:/INetwork/Nabdi/Nabdi Supply/nabdi-supply-web",
     "commit": "fa801cb",
@@ -731,6 +731,2353 @@
     }
   ],
   "frames": [
+    {
+      "file": "A WZGuyPZFRyksd2LHFG5gAY",
+      "page": "0:1",
+      "frame": "Shell · Sidebar expanded (1440)",
+      "route": "every route (sidebar expanded)",
+      "ar": "9:54",
+      "en": "13:7524",
+      "code": [
+        "src/components/portal/app-shell/app-shell.jsx",
+        "src/components/portal/portal-sidebar.jsx",
+        "src/components/portal/portal-header.jsx",
+        "src/components/portal/page-top.jsx"
+      ]
+    },
+    {
+      "file": "A WZGuyPZFRyksd2LHFG5gAY",
+      "page": "0:1",
+      "frame": "Shell · Sidebar collapsed (1440)",
+      "route": "every route (sidebar collapsed)",
+      "ar": "9:2808",
+      "en": "13:8212",
+      "code": [
+        "src/components/portal/app-shell/app-shell.jsx",
+        "src/components/portal/portal-rail.jsx"
+      ]
+    },
+    {
+      "file": "A WZGuyPZFRyksd2LHFG5gAY",
+      "page": "0:1",
+      "frame": "Shell · Rail tooltip (1440)",
+      "route": "every route (rail hover tooltip)",
+      "ar": "9:3376",
+      "en": "13:8813",
+      "code": [
+        "src/components/portal/portal-rail.jsx"
+      ]
+    },
+    {
+      "file": "A WZGuyPZFRyksd2LHFG5gAY",
+      "page": "0:1",
+      "frame": "Shell · Tablet rail (768)",
+      "route": "every route (tablet rail)",
+      "ar": "9:3815",
+      "en": "13:9421",
+      "code": [
+        "src/components/portal/app-shell/app-shell.jsx",
+        "src/components/portal/portal-rail.jsx"
+      ]
+    },
+    {
+      "file": "A WZGuyPZFRyksd2LHFG5gAY",
+      "page": "0:1",
+      "frame": "Shell · Tablet sidebar overlay (768)",
+      "route": "every route (tablet sidebar overlay)",
+      "ar": "9:4225",
+      "en": "13:9948",
+      "code": [
+        "src/components/portal/app-shell/app-shell.jsx",
+        "src/components/portal/portal-sidebar.jsx"
+      ]
+    },
+    {
+      "file": "A WZGuyPZFRyksd2LHFG5gAY",
+      "page": "0:1",
+      "frame": "Shell · Bookings paused (1440)",
+      "route": "every route (branch paused)",
+      "ar": "11:2092",
+      "en": "13:10917",
+      "code": [
+        "src/components/portal/paused-banner.jsx",
+        "src/components/portal/bookings-status.jsx"
+      ]
+    },
+    {
+      "file": "A WZGuyPZFRyksd2LHFG5gAY",
+      "page": "0:1",
+      "frame": "Shell · Pause bookings dialog",
+      "route": "header · bookings status",
+      "ar": "11:2781",
+      "en": "13:11528",
+      "code": [
+        "src/components/portal/pause-dialog.jsx"
+      ]
+    },
+    {
+      "file": "A WZGuyPZFRyksd2LHFG5gAY",
+      "page": "0:1",
+      "frame": "Shell · Branch switcher",
+      "route": "sidebar · branch switcher",
+      "ar": "12:2528",
+      "en": "13:11586",
+      "code": [
+        "src/components/portal/branch-switcher.jsx"
+      ]
+    },
+    {
+      "file": "A WZGuyPZFRyksd2LHFG5gAY",
+      "page": "0:1",
+      "frame": "Shell · User menu",
+      "route": "sidebar / header · user menu",
+      "ar": "12:2529",
+      "en": "13:11677",
+      "code": [
+        "src/components/portal/user-menu.jsx"
+      ]
+    },
+    {
+      "file": "A WZGuyPZFRyksd2LHFG5gAY",
+      "page": "0:1",
+      "frame": "Shell · Toast · Bookings paused",
+      "route": "notify (Sonner)",
+      "ar": "12:2530",
+      "en": "13:11765",
+      "code": [
+        "src/components/nabdi/notify.js"
+      ]
+    },
+    {
+      "file": "A WZGuyPZFRyksd2LHFG5gAY",
+      "page": "0:1",
+      "frame": "Shell · Toast · Bookings resumed",
+      "route": "notify (Sonner)",
+      "ar": "12:2531",
+      "en": "13:11781",
+      "code": [
+        "src/components/nabdi/notify.js"
+      ]
+    },
+    {
+      "file": "A WZGuyPZFRyksd2LHFG5gAY",
+      "page": "5:2",
+      "frame": "Bookings · New requests",
+      "route": "/bookings",
+      "ar": {
+        "768": "17:6451",
+        "1440": "17:5726"
+      },
+      "en": {
+        "768": "33:12366",
+        "1440": "33:11387"
+      },
+      "code": [
+        "src/app/[locale]/(app)/bookings/page.jsx",
+        "src/components/portal/bookings/requests/requests-view.jsx",
+        "src/components/portal/bookings/requests/request-card.jsx"
+      ]
+    },
+    {
+      "file": "A WZGuyPZFRyksd2LHFG5gAY",
+      "page": "5:2",
+      "frame": "Bookings · List",
+      "route": "/bookings/list",
+      "ar": {
+        "768": "18:6784",
+        "1440": "18:5745"
+      },
+      "en": {
+        "768": "33:14278",
+        "1440": "33:13105"
+      },
+      "code": [
+        "src/app/[locale]/(app)/bookings/list/page.jsx",
+        "src/components/portal/bookings/list/list-view.jsx"
+      ]
+    },
+    {
+      "file": "A WZGuyPZFRyksd2LHFG5gAY",
+      "page": "5:2",
+      "frame": "Bookings · Calendar · Day",
+      "route": "/bookings/calendar?view=day",
+      "ar": {
+        "768": "21:7282",
+        "1440": "21:6651"
+      },
+      "en": {
+        "768": "35:13986",
+        "1440": "35:13082"
+      },
+      "code": [
+        "src/components/portal/bookings/calendar/calendar-view.jsx",
+        "src/components/portal/booking-calendar/day-grid.jsx"
+      ]
+    },
+    {
+      "file": "A WZGuyPZFRyksd2LHFG5gAY",
+      "page": "5:2",
+      "frame": "Bookings · Calendar · Week",
+      "route": "/bookings/calendar?view=week",
+      "ar": {
+        "768": "21:8389",
+        "1440": "21:7769"
+      },
+      "en": {
+        "768": "35:15467",
+        "1440": "35:14621"
+      },
+      "code": [
+        "src/components/portal/bookings/calendar/calendar-view.jsx",
+        "src/components/portal/booking-calendar/week-grid.jsx"
+      ]
+    },
+    {
+      "file": "A WZGuyPZFRyksd2LHFG5gAY",
+      "page": "5:2",
+      "frame": "Bookings · Calendar · Month",
+      "route": "/bookings/calendar?view=month",
+      "ar": {
+        "768": "22:8514",
+        "1440": "22:7741"
+      },
+      "en": {
+        "768": "35:17104",
+        "1440": "35:16165"
+      },
+      "code": [
+        "src/components/portal/bookings/calendar/calendar-view.jsx",
+        "src/components/portal/booking-calendar/month-grid.jsx"
+      ]
+    },
+    {
+      "file": "A WZGuyPZFRyksd2LHFG5gAY",
+      "page": "5:2",
+      "frame": "Bookings · Check-ins",
+      "route": "/bookings/check-ins",
+      "ar": {
+        "768": "23:9133",
+        "1440": "23:8286"
+      },
+      "en": {
+        "768": "35:18857",
+        "1440": "35:17858"
+      },
+      "code": [
+        "src/components/portal/bookings/check-ins/check-ins-view.jsx",
+        "src/components/portal/bookings/check-ins/board.jsx"
+      ]
+    },
+    {
+      "file": "A WZGuyPZFRyksd2LHFG5gAY",
+      "page": "5:2",
+      "frame": "Bookings · Booking detail",
+      "route": "/bookings/:id",
+      "ar": {
+        "768": "27:9586",
+        "1440": "27:9003"
+      },
+      "en": {
+        "768": "35:20478",
+        "1440": "35:19692"
+      },
+      "code": [
+        "src/app/[locale]/(app)/bookings/[id]/page.jsx",
+        "src/components/portal/bookings/detail/detail-view.jsx"
+      ]
+    },
+    {
+      "file": "A WZGuyPZFRyksd2LHFG5gAY",
+      "page": "5:2",
+      "frame": "Bookings · New booking",
+      "route": "/bookings/new",
+      "ar": {
+        "768": "29:10641",
+        "1440": "29:9575"
+      },
+      "en": {
+        "768": "35:21997",
+        "1440": "35:21119"
+      },
+      "code": [
+        "src/components/portal/bookings/new/new-booking-view.jsx",
+        "src/components/portal/bookings/new/booking-steps.jsx",
+        "src/components/portal/bookings/new/booking-summary-card.jsx"
+      ]
+    },
+    {
+      "file": "A WZGuyPZFRyksd2LHFG5gAY",
+      "page": "5:2",
+      "frame": "Bookings · Decline dialog",
+      "route": "/bookings",
+      "ar": "31:10476",
+      "en": "35:24642",
+      "code": [
+        "src/components/portal/bookings/requests/decline-dialog.jsx"
+      ]
+    },
+    {
+      "file": "A WZGuyPZFRyksd2LHFG5gAY",
+      "page": "5:2",
+      "frame": "Bookings · Reschedule dialog",
+      "route": "/bookings/:id",
+      "ar": "31:10635",
+      "en": "35:24718",
+      "code": [
+        "src/components/portal/bookings/detail/reschedule-dialog.jsx"
+      ]
+    },
+    {
+      "file": "A WZGuyPZFRyksd2LHFG5gAY",
+      "page": "5:2",
+      "frame": "Bookings · Cancel alert",
+      "route": "/bookings/:id",
+      "ar": "31:10986",
+      "en": "35:24925",
+      "code": [
+        "src/components/portal/bookings/detail/cancel-dialog.jsx"
+      ]
+    },
+    {
+      "file": "A WZGuyPZFRyksd2LHFG5gAY",
+      "page": "5:2",
+      "frame": "Bookings · Check-in dialog",
+      "route": "/bookings/check-ins",
+      "ar": "31:11085",
+      "en": "35:24949",
+      "code": [
+        "src/components/portal/bookings/check-ins/check-in-dialog.jsx"
+      ]
+    },
+    {
+      "file": "A WZGuyPZFRyksd2LHFG5gAY",
+      "page": "5:2",
+      "frame": "Bookings · No-show alert",
+      "route": "/bookings/check-ins",
+      "ar": "31:11224",
+      "en": "35:25000",
+      "code": [
+        "src/components/portal/bookings/check-ins/no-show-dialog.jsx"
+      ]
+    },
+    {
+      "file": "A WZGuyPZFRyksd2LHFG5gAY",
+      "page": "5:2",
+      "frame": "Bookings · Toast · Accepted",
+      "route": "notify (Sonner)",
+      "ar": "31:11277",
+      "en": "35:25024",
+      "code": [
+        "src/components/nabdi/notify.js"
+      ]
+    },
+    {
+      "file": "A WZGuyPZFRyksd2LHFG5gAY",
+      "page": "5:2",
+      "frame": "Bookings · Toast · Declined",
+      "route": "notify (Sonner)",
+      "ar": "31:11305",
+      "en": "35:25050",
+      "code": [
+        "src/components/nabdi/notify.js"
+      ]
+    },
+    {
+      "file": "A WZGuyPZFRyksd2LHFG5gAY",
+      "page": "5:2",
+      "frame": "Bookings · Toast · Rescheduled",
+      "route": "notify (Sonner)",
+      "ar": "31:11327",
+      "en": "35:25077",
+      "code": [
+        "src/components/nabdi/notify.js"
+      ]
+    },
+    {
+      "file": "A WZGuyPZFRyksd2LHFG5gAY",
+      "page": "5:2",
+      "frame": "Bookings · Toast · Cancelled",
+      "route": "notify (Sonner)",
+      "ar": "31:11354",
+      "en": "35:25093",
+      "code": [
+        "src/components/nabdi/notify.js"
+      ]
+    },
+    {
+      "file": "A WZGuyPZFRyksd2LHFG5gAY",
+      "page": "5:2",
+      "frame": "Bookings · Toast · Checked in",
+      "route": "notify (Sonner)",
+      "ar": "31:11376",
+      "en": "35:25119",
+      "code": [
+        "src/components/nabdi/notify.js"
+      ]
+    },
+    {
+      "file": "A WZGuyPZFRyksd2LHFG5gAY",
+      "page": "5:2",
+      "frame": "Bookings · Toast · No-show",
+      "route": "notify (Sonner)",
+      "ar": "31:11398",
+      "en": "35:25135",
+      "code": [
+        "src/components/nabdi/notify.js"
+      ]
+    },
+    {
+      "file": "A WZGuyPZFRyksd2LHFG5gAY",
+      "page": "5:2",
+      "frame": "Bookings · Toast · Created",
+      "route": "notify (Sonner)",
+      "ar": "31:11420",
+      "en": "35:25151",
+      "code": [
+        "src/components/nabdi/notify.js"
+      ]
+    },
+    {
+      "file": "A WZGuyPZFRyksd2LHFG5gAY",
+      "page": "5:2",
+      "frame": "Bookings · Toast · Sent in",
+      "route": "notify (Sonner)",
+      "ar": "32:11921",
+      "en": "35:25167",
+      "code": [
+        "src/components/nabdi/notify.js"
+      ]
+    },
+    {
+      "file": "A WZGuyPZFRyksd2LHFG5gAY",
+      "page": "5:2",
+      "frame": "Bookings · Toast · Finished",
+      "route": "notify (Sonner)",
+      "ar": "32:11943",
+      "en": "35:25183",
+      "code": [
+        "src/components/nabdi/notify.js"
+      ]
+    },
+    {
+      "file": "A WZGuyPZFRyksd2LHFG5gAY",
+      "page": "5:2",
+      "frame": "Bookings · Toast · Details sent",
+      "route": "notify (Sonner)",
+      "ar": "32:11965",
+      "en": "35:25199",
+      "code": [
+        "src/components/nabdi/notify.js"
+      ]
+    },
+    {
+      "file": "A WZGuyPZFRyksd2LHFG5gAY",
+      "page": "5:2",
+      "frame": "Bookings · State · Loading (1440)",
+      "route": "/bookings (loading)",
+      "ar": "31:11425",
+      "en": "35:22666",
+      "code": [
+        "src/app/[locale]/(app)/bookings/loading.jsx",
+        "src/components/portal/pages/states.jsx"
+      ]
+    },
+    {
+      "file": "A WZGuyPZFRyksd2LHFG5gAY",
+      "page": "5:2",
+      "frame": "Bookings · State · Empty (1440)",
+      "route": "/bookings (empty)",
+      "ar": "31:11986",
+      "en": "35:23389",
+      "code": [
+        "src/components/portal/bookings/requests/page-states.jsx"
+      ]
+    },
+    {
+      "file": "A WZGuyPZFRyksd2LHFG5gAY",
+      "page": "5:2",
+      "frame": "Bookings · State · Error (1440)",
+      "route": "/bookings (error)",
+      "ar": "31:12385",
+      "en": "35:24022",
+      "code": [
+        "src/app/[locale]/(app)/bookings/error.jsx",
+        "src/components/portal/pages/states.jsx"
+      ]
+    },
+    {
+      "file": "A WZGuyPZFRyksd2LHFG5gAY",
+      "page": "5:2",
+      "frame": "Bookings · Case · Draft",
+      "route": "/bookings/cases/:id",
+      "ar": {
+        "768": "37:18537",
+        "1440": "37:17795"
+      },
+      "en": {
+        "768": "41:21015",
+        "1440": "41:20130"
+      },
+      "code": [
+        "src/app/[locale]/(app)/bookings/cases/[id]/page.jsx",
+        "src/components/portal/bookings/case/case-view.jsx",
+        "src/components/portal/bookings/case/plan-table.jsx"
+      ]
+    },
+    {
+      "file": "A WZGuyPZFRyksd2LHFG5gAY",
+      "page": "5:2",
+      "frame": "Bookings · Case · Plan sent",
+      "route": "/bookings/cases/:id (plan sent)",
+      "ar": {
+        "768": "37:20418",
+        "1440": "37:19927"
+      },
+      "en": {
+        "768": "41:22437",
+        "1440": "41:21673"
+      },
+      "code": [
+        "src/components/portal/bookings/case/case-view.jsx",
+        "src/components/portal/bookings/case/plan-table.jsx"
+      ]
+    },
+    {
+      "file": "A WZGuyPZFRyksd2LHFG5gAY",
+      "page": "5:2",
+      "frame": "Bookings · Pay at clinic",
+      "route": "/bookings/cases/:id/pay",
+      "ar": {
+        "768": "37:21398",
+        "1440": "37:20988"
+      },
+      "en": {
+        "768": "41:23697",
+        "1440": "41:23057"
+      },
+      "code": [
+        "src/app/[locale]/(app)/bookings/cases/[id]/pay/page.jsx",
+        "src/components/portal/bookings/case/pay-view.jsx",
+        "src/components/portal/payment-code-card.jsx"
+      ]
+    },
+    {
+      "file": "A WZGuyPZFRyksd2LHFG5gAY",
+      "page": "5:2",
+      "frame": "Bookings · Open case dialog",
+      "route": "/bookings/check-ins",
+      "ar": "38:19609",
+      "en": "41:25598",
+      "code": [
+        "src/components/portal/bookings/case/open-case-dialog.jsx"
+      ]
+    },
+    {
+      "file": "A WZGuyPZFRyksd2LHFG5gAY",
+      "page": "5:2",
+      "frame": "Bookings · Add service dialog",
+      "route": "/bookings/cases/:id",
+      "ar": "38:19747",
+      "en": "41:25649",
+      "code": [
+        "src/components/portal/bookings/case/add-service-dialog.jsx"
+      ]
+    },
+    {
+      "file": "A WZGuyPZFRyksd2LHFG5gAY",
+      "page": "5:2",
+      "frame": "Bookings · Send plan dialog",
+      "route": "/bookings/cases/:id",
+      "ar": "38:19908",
+      "en": "41:25740",
+      "code": [
+        "src/components/portal/bookings/case/send-plan-dialog.jsx"
+      ]
+    },
+    {
+      "file": "A WZGuyPZFRyksd2LHFG5gAY",
+      "page": "5:2",
+      "frame": "Bookings · Record cash dialog",
+      "route": "/bookings/cases/:id/pay",
+      "ar": "38:20006",
+      "en": "41:25775",
+      "code": [
+        "src/components/portal/bookings/case/record-cash-dialog.jsx"
+      ]
+    },
+    {
+      "file": "A WZGuyPZFRyksd2LHFG5gAY",
+      "page": "5:2",
+      "frame": "Bookings · Remove service alert",
+      "route": "/bookings/cases/:id",
+      "ar": "38:20149",
+      "en": "41:25832",
+      "code": [
+        "src/components/portal/bookings/case/remove-service-dialog.jsx"
+      ]
+    },
+    {
+      "file": "A WZGuyPZFRyksd2LHFG5gAY",
+      "page": "5:2",
+      "frame": "Bookings · Toast · Case opened",
+      "route": "notify (Sonner)",
+      "ar": "38:20202",
+      "en": "41:25860",
+      "code": [
+        "src/components/nabdi/notify.js"
+      ]
+    },
+    {
+      "file": "A WZGuyPZFRyksd2LHFG5gAY",
+      "page": "5:2",
+      "frame": "Bookings · Toast · Service added",
+      "route": "notify (Sonner)",
+      "ar": "38:20224",
+      "en": "41:25886",
+      "code": [
+        "src/components/nabdi/notify.js"
+      ]
+    },
+    {
+      "file": "A WZGuyPZFRyksd2LHFG5gAY",
+      "page": "5:2",
+      "frame": "Bookings · Toast · Service removed",
+      "route": "notify (Sonner)",
+      "ar": "38:20251",
+      "en": "41:25902",
+      "code": [
+        "src/components/nabdi/notify.js"
+      ]
+    },
+    {
+      "file": "A WZGuyPZFRyksd2LHFG5gAY",
+      "page": "5:2",
+      "frame": "Bookings · Toast · Draft saved",
+      "route": "notify (Sonner)",
+      "ar": "38:20273",
+      "en": "41:25928",
+      "code": [
+        "src/components/nabdi/notify.js"
+      ]
+    },
+    {
+      "file": "A WZGuyPZFRyksd2LHFG5gAY",
+      "page": "5:2",
+      "frame": "Bookings · Toast · Plan sent",
+      "route": "notify (Sonner)",
+      "ar": "38:20295",
+      "en": "41:25944",
+      "code": [
+        "src/components/nabdi/notify.js"
+      ]
+    },
+    {
+      "file": "A WZGuyPZFRyksd2LHFG5gAY",
+      "page": "5:2",
+      "frame": "Bookings · Toast · Reminder sent",
+      "route": "notify (Sonner)",
+      "ar": "38:20317",
+      "en": "41:25960",
+      "code": [
+        "src/components/nabdi/notify.js"
+      ]
+    },
+    {
+      "file": "A WZGuyPZFRyksd2LHFG5gAY",
+      "page": "5:2",
+      "frame": "Bookings · Toast · New code",
+      "route": "notify (Sonner)",
+      "ar": "38:20339",
+      "en": "41:25976",
+      "code": [
+        "src/components/nabdi/notify.js"
+      ]
+    },
+    {
+      "file": "A WZGuyPZFRyksd2LHFG5gAY",
+      "page": "5:2",
+      "frame": "Bookings · Toast · Cash recorded",
+      "route": "notify (Sonner)",
+      "ar": "38:20361",
+      "en": "41:25992",
+      "code": [
+        "src/components/nabdi/notify.js"
+      ]
+    },
+    {
+      "file": "A WZGuyPZFRyksd2LHFG5gAY",
+      "page": "5:2",
+      "frame": "Bookings · Toast · Paid",
+      "route": "notify (Sonner)",
+      "ar": "38:20383",
+      "en": "41:26008",
+      "code": [
+        "src/components/nabdi/notify.js"
+      ]
+    },
+    {
+      "file": "A WZGuyPZFRyksd2LHFG5gAY",
+      "page": "5:2",
+      "frame": "Bookings · State · Case empty plan (1440)",
+      "route": "/bookings/cases/:id (empty plan)",
+      "ar": "38:20388",
+      "en": "41:24200",
+      "code": [
+        "src/components/portal/bookings/case/case-view.jsx"
+      ]
+    },
+    {
+      "file": "A WZGuyPZFRyksd2LHFG5gAY",
+      "page": "5:2",
+      "frame": "Bookings · State · Code expired (1440)",
+      "route": "/bookings/cases/:id/pay (code expired)",
+      "ar": "38:20845",
+      "en": "41:24928",
+      "code": [
+        "src/components/portal/bookings/case/pay-view.jsx",
+        "src/components/portal/payment-code-card.jsx"
+      ]
+    },
+    {
+      "file": "A WZGuyPZFRyksd2LHFG5gAY",
+      "page": "5:3",
+      "frame": "Dashboard · Home",
+      "route": "/",
+      "ar": {
+        "768": "56:5989",
+        "1440": "56:5028"
+      },
+      "en": {
+        "768": "61:7995",
+        "1440": "61:6721"
+      },
+      "code": [
+        "src/app/[locale]/(app)/(dashboard)/page.jsx",
+        "src/components/portal/dashboard/dashboard-home.jsx",
+        "src/components/portal/dashboard/kpi-row.jsx",
+        "src/components/portal/pages/dashboard/dashboard-top.jsx"
+      ]
+    },
+    {
+      "file": "A WZGuyPZFRyksd2LHFG5gAY",
+      "page": "5:3",
+      "frame": "Dashboard · Loading (1440)",
+      "route": "/ (loading)",
+      "ar": "59:5749",
+      "en": "61:9036",
+      "code": [
+        "src/app/[locale]/(app)/(dashboard)/loading.jsx",
+        "src/components/portal/pages/dashboard/dashboard-states.jsx"
+      ]
+    },
+    {
+      "file": "A WZGuyPZFRyksd2LHFG5gAY",
+      "page": "5:3",
+      "frame": "Dashboard · Empty (1440)",
+      "route": "/ (empty · ?state=empty)",
+      "ar": "59:6342",
+      "en": "61:9842",
+      "code": [
+        "src/components/portal/dashboard/dashboard-empty.jsx",
+        "src/components/portal/pages/dashboard/dashboard-states.jsx"
+      ]
+    },
+    {
+      "file": "A WZGuyPZFRyksd2LHFG5gAY",
+      "page": "5:3",
+      "frame": "Dashboard · Error (1440)",
+      "route": "/ (error)",
+      "ar": "59:6790",
+      "en": "61:10529",
+      "code": [
+        "src/app/[locale]/(app)/(dashboard)/error.jsx",
+        "src/components/portal/pages/dashboard/dashboard-states.jsx"
+      ]
+    },
+    {
+      "file": "A WZGuyPZFRyksd2LHFG5gAY",
+      "page": "5:3",
+      "frame": "Dashboard · Decline dialog",
+      "route": "/",
+      "ar": "59:7135",
+      "en": "62:8412",
+      "code": [
+        "src/components/portal/dashboard/awaiting-card.jsx",
+        "src/components/portal/bookings/requests/decline-dialog.jsx"
+      ]
+    },
+    {
+      "file": "A WZGuyPZFRyksd2LHFG5gAY",
+      "page": "5:3",
+      "frame": "Dashboard · Check-in dialog",
+      "route": "/",
+      "ar": "59:7154",
+      "en": "62:8492",
+      "code": [
+        "src/components/portal/pages/dashboard/dashboard-top.jsx",
+        "src/components/portal/bookings/check-ins/check-in-dialog.jsx"
+      ]
+    },
+    {
+      "file": "A WZGuyPZFRyksd2LHFG5gAY",
+      "page": "5:3",
+      "frame": "Dashboard · Toast · Accepted",
+      "route": "notify (Sonner)",
+      "ar": "59:7175",
+      "en": "62:8547",
+      "code": [
+        "src/components/nabdi/notify.js"
+      ]
+    },
+    {
+      "file": "A WZGuyPZFRyksd2LHFG5gAY",
+      "page": "5:3",
+      "frame": "Dashboard · Toast · Declined",
+      "route": "notify (Sonner)",
+      "ar": "59:7178",
+      "en": "62:8577",
+      "code": [
+        "src/components/nabdi/notify.js"
+      ]
+    },
+    {
+      "file": "A WZGuyPZFRyksd2LHFG5gAY",
+      "page": "5:3",
+      "frame": "Dashboard · Toast · Checked in",
+      "route": "notify (Sonner)",
+      "ar": "59:7181",
+      "en": "62:8604",
+      "code": [
+        "src/components/nabdi/notify.js"
+      ]
+    },
+    {
+      "file": "B 3jPeXmDynM5uXdatzI7m7Y",
+      "page": "2003:2",
+      "frame": "Schedule · Working days",
+      "route": "/schedule",
+      "ar": {
+        "768": "2005:2939",
+        "1440": "2005:55"
+      },
+      "en": {
+        "768": "2016:7843",
+        "1440": "2016:6925"
+      },
+      "code": [
+        "src/app/[locale]/(app)/schedule/page.jsx",
+        "src/components/portal/schedule/hours/working-days-view.jsx"
+      ]
+    },
+    {
+      "file": "B 3jPeXmDynM5uXdatzI7m7Y",
+      "page": "2003:2",
+      "frame": "Schedule · Staff schedules",
+      "route": "/schedule/staff",
+      "ar": {
+        "768": "2007:1868",
+        "1440": "2007:1075"
+      },
+      "en": {
+        "768": "2016:9507",
+        "1440": "2016:8579"
+      },
+      "code": [
+        "src/app/[locale]/(app)/schedule/staff/page.jsx",
+        "src/components/portal/schedule/staff/staff-week-view.jsx",
+        "src/components/portal/staff-week-grid.jsx"
+      ]
+    },
+    {
+      "file": "B 3jPeXmDynM5uXdatzI7m7Y",
+      "page": "2003:2",
+      "frame": "Schedule · Booking rules",
+      "route": "/schedule/rules",
+      "ar": {
+        "768": "2008:3279",
+        "1440": "2008:2507"
+      },
+      "en": {
+        "768": "2016:11110",
+        "1440": "2016:10236"
+      },
+      "code": [
+        "src/app/[locale]/(app)/schedule/rules/page.jsx",
+        "src/components/portal/schedule/rules/rules-view.jsx"
+      ]
+    },
+    {
+      "file": "B 3jPeXmDynM5uXdatzI7m7Y",
+      "page": "2003:2",
+      "frame": "Schedule · Leave & holidays",
+      "route": "/schedule/leave",
+      "ar": {
+        "768": "2011:3149",
+        "1440": "2011:2300"
+      },
+      "en": {
+        "768": "2016:12852",
+        "1440": "2016:11872"
+      },
+      "code": [
+        "src/app/[locale]/(app)/schedule/leave/page.jsx",
+        "src/components/portal/schedule/leave/leave-view.jsx",
+        "src/components/portal/schedule/leave/leave-table.jsx",
+        "src/components/portal/schedule/leave/holidays.jsx"
+      ]
+    },
+    {
+      "file": "B 3jPeXmDynM5uXdatzI7m7Y",
+      "page": "2003:2",
+      "frame": "Schedule · Doctor schedule",
+      "route": "/schedule/staff/:id",
+      "ar": {
+        "768": "2012:3661",
+        "1440": "2012:2994"
+      },
+      "en": {
+        "768": "2016:14458",
+        "1440": "2016:13652"
+      },
+      "code": [
+        "src/app/[locale]/(app)/schedule/staff/[id]/page.jsx",
+        "src/components/portal/schedule/doctor/doctor-view.jsx"
+      ]
+    },
+    {
+      "file": "B 3jPeXmDynM5uXdatzI7m7Y",
+      "page": "2003:2",
+      "frame": "Schedule · Sheet · Add shift",
+      "route": "/schedule/staff",
+      "ar": "2013:3881",
+      "en": "2016:17162",
+      "code": [
+        "src/components/portal/schedule/staff/shift-sheet.jsx"
+      ]
+    },
+    {
+      "file": "B 3jPeXmDynM5uXdatzI7m7Y",
+      "page": "2003:2",
+      "frame": "Schedule · Dialog · Review leave",
+      "route": "/schedule/leave",
+      "ar": "2013:4213",
+      "en": "2016:17285",
+      "code": [
+        "src/components/portal/schedule/leave/review-leave-dialog.jsx"
+      ]
+    },
+    {
+      "file": "B 3jPeXmDynM5uXdatzI7m7Y",
+      "page": "2003:2",
+      "frame": "Schedule · Dialog · Decline leave",
+      "route": "/schedule/leave",
+      "ar": "2013:4382",
+      "en": "2016:17371",
+      "code": [
+        "src/components/portal/schedule/leave/decline-leave-dialog.jsx"
+      ]
+    },
+    {
+      "file": "B 3jPeXmDynM5uXdatzI7m7Y",
+      "page": "2003:2",
+      "frame": "Schedule · Dialog · Add holiday",
+      "route": "/schedule/leave",
+      "ar": "2013:4486",
+      "en": "2016:17408",
+      "code": [
+        "src/components/portal/schedule/leave/add-holiday-dialog.jsx"
+      ]
+    },
+    {
+      "file": "B 3jPeXmDynM5uXdatzI7m7Y",
+      "page": "2003:2",
+      "frame": "Schedule · Dialog · Resolve conflict",
+      "route": "/schedule/staff",
+      "ar": "2013:4664",
+      "en": "2016:17521",
+      "code": [
+        "src/components/portal/schedule/staff/resolve-conflict-dialog.jsx"
+      ]
+    },
+    {
+      "file": "B 3jPeXmDynM5uXdatzI7m7Y",
+      "page": "2003:2",
+      "frame": "Schedule · Dialog · Special hours",
+      "route": "/schedule",
+      "ar": "2013:4784",
+      "en": "2016:17578",
+      "code": [
+        "src/components/portal/schedule/hours/special-hours-dialog.jsx"
+      ]
+    },
+    {
+      "file": "B 3jPeXmDynM5uXdatzI7m7Y",
+      "page": "2003:2",
+      "frame": "Schedule · Dialog · Clinic slot",
+      "route": "/schedule/rules",
+      "ar": "2013:4936",
+      "en": "2016:17666",
+      "code": [
+        "src/components/portal/schedule/rules/clinic-slot-dialog.jsx"
+      ]
+    },
+    {
+      "file": "B 3jPeXmDynM5uXdatzI7m7Y",
+      "page": "2003:2",
+      "frame": "Schedule · Alert · Copy week",
+      "route": "/schedule/staff",
+      "ar": "2013:5063",
+      "en": "2016:17712",
+      "code": [
+        "src/components/portal/schedule/staff/copy-week-dialog.jsx"
+      ]
+    },
+    {
+      "file": "B 3jPeXmDynM5uXdatzI7m7Y",
+      "page": "2003:2",
+      "frame": "Schedule · Toast · hours",
+      "route": "notify (Sonner)",
+      "ar": "2013:5176",
+      "en": "2016:17736",
+      "code": [
+        "src/components/nabdi/notify.js"
+      ]
+    },
+    {
+      "file": "B 3jPeXmDynM5uXdatzI7m7Y",
+      "page": "2003:2",
+      "frame": "Schedule · Toast · shift",
+      "route": "notify (Sonner)",
+      "ar": "2013:5198",
+      "en": "2016:17763",
+      "code": [
+        "src/components/nabdi/notify.js"
+      ]
+    },
+    {
+      "file": "B 3jPeXmDynM5uXdatzI7m7Y",
+      "page": "2003:2",
+      "frame": "Schedule · Toast · rules",
+      "route": "notify (Sonner)",
+      "ar": "2013:5220",
+      "en": "2016:17779",
+      "code": [
+        "src/components/nabdi/notify.js"
+      ]
+    },
+    {
+      "file": "B 3jPeXmDynM5uXdatzI7m7Y",
+      "page": "2003:2",
+      "frame": "Schedule · Toast · approved",
+      "route": "notify (Sonner)",
+      "ar": "2013:5242",
+      "en": "2016:17795",
+      "code": [
+        "src/components/nabdi/notify.js"
+      ]
+    },
+    {
+      "file": "B 3jPeXmDynM5uXdatzI7m7Y",
+      "page": "2003:2",
+      "frame": "Schedule · Toast · declined",
+      "route": "notify (Sonner)",
+      "ar": "2013:5270",
+      "en": "2016:17811",
+      "code": [
+        "src/components/nabdi/notify.js"
+      ]
+    },
+    {
+      "file": "B 3jPeXmDynM5uXdatzI7m7Y",
+      "page": "2003:2",
+      "frame": "Schedule · Toast · holiday",
+      "route": "notify (Sonner)",
+      "ar": "2013:5292",
+      "en": "2016:17838",
+      "code": [
+        "src/components/nabdi/notify.js"
+      ]
+    },
+    {
+      "file": "B 3jPeXmDynM5uXdatzI7m7Y",
+      "page": "2003:2",
+      "frame": "Schedule · Toast · conflict",
+      "route": "notify (Sonner)",
+      "ar": "2013:5314",
+      "en": "2016:17854",
+      "code": [
+        "src/components/nabdi/notify.js"
+      ]
+    },
+    {
+      "file": "B 3jPeXmDynM5uXdatzI7m7Y",
+      "page": "2003:2",
+      "frame": "Schedule · Toast · copied",
+      "route": "notify (Sonner)",
+      "ar": "2013:5336",
+      "en": "2016:17870",
+      "code": [
+        "src/components/nabdi/notify.js"
+      ]
+    },
+    {
+      "file": "B 3jPeXmDynM5uXdatzI7m7Y",
+      "page": "2003:2",
+      "frame": "Schedule · Dialog · Add leave",
+      "route": "/schedule/leave",
+      "ar": "2015:4997",
+      "en": "2016:17886",
+      "code": [
+        "src/components/portal/schedule/leave/add-leave-dialog.jsx"
+      ]
+    },
+    {
+      "file": "B 3jPeXmDynM5uXdatzI7m7Y",
+      "page": "2003:2",
+      "frame": "Schedule · Toast · leave added",
+      "route": "notify (Sonner)",
+      "ar": "2015:5118",
+      "en": "2016:17968",
+      "code": [
+        "src/components/nabdi/notify.js"
+      ]
+    },
+    {
+      "file": "B 3jPeXmDynM5uXdatzI7m7Y",
+      "page": "2003:2",
+      "frame": "Schedule · Loading (1440)",
+      "route": "/schedule/* (loading)",
+      "ar": "2013:5340",
+      "en": "2016:15126",
+      "code": [
+        "src/app/[locale]/(app)/schedule/loading.jsx",
+        "src/components/portal/schedule/states/schedule-states.jsx"
+      ]
+    },
+    {
+      "file": "B 3jPeXmDynM5uXdatzI7m7Y",
+      "page": "2003:2",
+      "frame": "Schedule · Empty (1440)",
+      "route": "/schedule/* (empty)",
+      "ar": "2013:5964",
+      "en": "2016:15900",
+      "code": [
+        "src/components/portal/schedule/states/schedule-states.jsx"
+      ]
+    },
+    {
+      "file": "B 3jPeXmDynM5uXdatzI7m7Y",
+      "page": "2003:2",
+      "frame": "Schedule · Error (1440)",
+      "route": "/schedule/* (error)",
+      "ar": "2013:6372",
+      "en": "2016:16535",
+      "code": [
+        "src/app/[locale]/(app)/schedule/error.jsx",
+        "src/components/portal/schedule/states/schedule-states.jsx"
+      ]
+    },
+    {
+      "file": "B 3jPeXmDynM5uXdatzI7m7Y",
+      "page": "2003:3",
+      "frame": "Services · My services",
+      "route": "/services",
+      "ar": {
+        "768": "2017:1282",
+        "1440": "2017:54"
+      },
+      "en": {
+        "768": "2023:5281",
+        "1440": "2023:3872"
+      },
+      "code": [
+        "src/app/[locale]/(app)/services/page.jsx",
+        "src/components/portal/services/catalog-view.jsx"
+      ]
+    },
+    {
+      "file": "B 3jPeXmDynM5uXdatzI7m7Y",
+      "page": "2003:3",
+      "frame": "Services · Pending review",
+      "route": "/services/pending",
+      "ar": {
+        "768": "2018:1835",
+        "1440": "2018:1187"
+      },
+      "en": {
+        "768": "2023:7044",
+        "1440": "2023:6249"
+      },
+      "code": [
+        "src/app/[locale]/(app)/services/pending/page.jsx",
+        "src/components/portal/services/pending-view.jsx"
+      ]
+    },
+    {
+      "file": "B 3jPeXmDynM5uXdatzI7m7Y",
+      "page": "2003:3",
+      "frame": "Services · Change log",
+      "route": "/services/log",
+      "ar": {
+        "768": "2019:2342",
+        "1440": "2019:1748"
+      },
+      "en": {
+        "768": "2023:8435",
+        "1440": "2023:7693"
+      },
+      "code": [
+        "src/app/[locale]/(app)/services/log/page.jsx",
+        "src/components/portal/services/log-view.jsx"
+      ]
+    },
+    {
+      "file": "B 3jPeXmDynM5uXdatzI7m7Y",
+      "page": "2003:3",
+      "frame": "Services · Service detail",
+      "route": "/services/:id",
+      "ar": {
+        "768": "2020:2862",
+        "1440": "2020:2285"
+      },
+      "en": {
+        "768": "2023:9745",
+        "1440": "2023:9000"
+      },
+      "code": [
+        "src/app/[locale]/(app)/services/[id]/page.jsx",
+        "src/components/portal/services/detail-view.jsx"
+      ]
+    },
+    {
+      "file": "B 3jPeXmDynM5uXdatzI7m7Y",
+      "page": "2003:3",
+      "frame": "Services · Sheet · Add service",
+      "route": "/services",
+      "ar": "2021:3127",
+      "en": "2023:12377",
+      "code": [
+        "src/components/portal/services/overlays.jsx"
+      ]
+    },
+    {
+      "file": "B 3jPeXmDynM5uXdatzI7m7Y",
+      "page": "2003:3",
+      "frame": "Services · Dialog · Edit price",
+      "route": "/services",
+      "ar": "2021:3553",
+      "en": "2023:12501",
+      "code": [
+        "src/components/portal/services/overlays.jsx"
+      ]
+    },
+    {
+      "file": "B 3jPeXmDynM5uXdatzI7m7Y",
+      "page": "2003:3",
+      "frame": "Services · Dialog · Edit price (review)",
+      "route": "/services",
+      "ar": "2021:3675",
+      "en": "2023:12557",
+      "code": [
+        "src/components/portal/services/overlays.jsx"
+      ]
+    },
+    {
+      "file": "B 3jPeXmDynM5uXdatzI7m7Y",
+      "page": "2003:3",
+      "frame": "Services · Alert · Hide service",
+      "route": "/services",
+      "ar": "2021:3859",
+      "en": "2023:12619",
+      "code": [
+        "src/components/portal/services/overlays.jsx"
+      ]
+    },
+    {
+      "file": "B 3jPeXmDynM5uXdatzI7m7Y",
+      "page": "2003:3",
+      "frame": "Services · Alert · Withdraw",
+      "route": "/services/pending",
+      "ar": "2021:3917",
+      "en": "2023:12643",
+      "code": [
+        "src/components/portal/services/overlays.jsx"
+      ]
+    },
+    {
+      "file": "B 3jPeXmDynM5uXdatzI7m7Y",
+      "page": "2003:3",
+      "frame": "Services · Alert · Delete",
+      "route": "/services",
+      "ar": "2021:3963",
+      "en": "2023:12671",
+      "code": [
+        "src/components/portal/services/overlays.jsx"
+      ]
+    },
+    {
+      "file": "B 3jPeXmDynM5uXdatzI7m7Y",
+      "page": "2003:3",
+      "frame": "Services · Menu · Service row",
+      "route": "/services",
+      "ar": "2021:4257",
+      "en": "2023:12695",
+      "code": [
+        "src/components/portal/services/catalog-view.jsx"
+      ]
+    },
+    {
+      "file": "B 3jPeXmDynM5uXdatzI7m7Y",
+      "page": "2003:3",
+      "frame": "Services · Toast · sent",
+      "route": "notify (Sonner)",
+      "ar": "2021:4413",
+      "en": "2023:12762",
+      "code": [
+        "src/components/nabdi/notify.js"
+      ]
+    },
+    {
+      "file": "B 3jPeXmDynM5uXdatzI7m7Y",
+      "page": "2003:3",
+      "frame": "Services · Toast · price",
+      "route": "notify (Sonner)",
+      "ar": "2021:4435",
+      "en": "2023:12789",
+      "code": [
+        "src/components/nabdi/notify.js"
+      ]
+    },
+    {
+      "file": "B 3jPeXmDynM5uXdatzI7m7Y",
+      "page": "2003:3",
+      "frame": "Services · Toast · review",
+      "route": "notify (Sonner)",
+      "ar": "2021:4463",
+      "en": "2023:12805",
+      "code": [
+        "src/components/nabdi/notify.js"
+      ]
+    },
+    {
+      "file": "B 3jPeXmDynM5uXdatzI7m7Y",
+      "page": "2003:3",
+      "frame": "Services · Toast · hidden",
+      "route": "notify (Sonner)",
+      "ar": "2021:4485",
+      "en": "2023:12832",
+      "code": [
+        "src/components/nabdi/notify.js"
+      ]
+    },
+    {
+      "file": "B 3jPeXmDynM5uXdatzI7m7Y",
+      "page": "2003:3",
+      "frame": "Services · Toast · withdrawn",
+      "route": "notify (Sonner)",
+      "ar": "2021:4507",
+      "en": "2023:12848",
+      "code": [
+        "src/components/nabdi/notify.js"
+      ]
+    },
+    {
+      "file": "B 3jPeXmDynM5uXdatzI7m7Y",
+      "page": "2003:3",
+      "frame": "Services · Toast · deleted",
+      "route": "notify (Sonner)",
+      "ar": "2021:4529",
+      "en": "2023:12864",
+      "code": [
+        "src/components/nabdi/notify.js"
+      ]
+    },
+    {
+      "file": "B 3jPeXmDynM5uXdatzI7m7Y",
+      "page": "2003:3",
+      "frame": "Services · Loading (1440)",
+      "route": "/services/* (loading)",
+      "ar": "2022:3011",
+      "en": "2023:10392",
+      "code": [
+        "src/app/[locale]/(app)/services/loading.jsx",
+        "src/components/portal/services/states.jsx"
+      ]
+    },
+    {
+      "file": "B 3jPeXmDynM5uXdatzI7m7Y",
+      "page": "2003:3",
+      "frame": "Services · Empty (1440)",
+      "route": "/services (empty)",
+      "ar": "2022:3590",
+      "en": "2023:11135",
+      "code": [
+        "src/components/portal/services/states.jsx"
+      ]
+    },
+    {
+      "file": "B 3jPeXmDynM5uXdatzI7m7Y",
+      "page": "2003:3",
+      "frame": "Services · Error (1440)",
+      "route": "/services/* (error)",
+      "ar": "2022:3971",
+      "en": "2023:11758",
+      "code": [
+        "src/app/[locale]/(app)/services/error.jsx",
+        "src/components/portal/services/states.jsx"
+      ]
+    },
+    {
+      "file": "B 3jPeXmDynM5uXdatzI7m7Y",
+      "page": "2003:4",
+      "frame": "Home care · Daily dispatch",
+      "route": "/home-care",
+      "ar": {
+        "768": "2025:1151",
+        "1440": "2025:54"
+      },
+      "en": {
+        "768": "2037:6738",
+        "1440": "2037:5402"
+      },
+      "code": [
+        "src/app/[locale]/(app)/home-care/page.jsx",
+        "src/components/portal/home-care/dispatch/dispatch-view.jsx"
+      ]
+    },
+    {
+      "file": "B 3jPeXmDynM5uXdatzI7m7Y",
+      "page": "2003:4",
+      "frame": "Home care · Visits",
+      "route": "/home-care/visits",
+      "ar": {
+        "768": "2026:1942",
+        "1440": "2026:1105"
+      },
+      "en": {
+        "768": "2037:8683",
+        "1440": "2037:7737"
+      },
+      "code": [
+        "src/app/[locale]/(app)/home-care/visits/page.jsx",
+        "src/components/portal/home-care/visits/visits-view.jsx"
+      ]
+    },
+    {
+      "file": "B 3jPeXmDynM5uXdatzI7m7Y",
+      "page": "2003:4",
+      "frame": "Home care · Care plans",
+      "route": "/home-care/plans",
+      "ar": {
+        "768": "2026:3146",
+        "1440": "2026:2517"
+      },
+      "en": {
+        "768": "2037:10240",
+        "1440": "2037:9382"
+      },
+      "code": [
+        "src/app/[locale]/(app)/home-care/plans/page.jsx",
+        "src/components/portal/home-care/plans/plans-view.jsx"
+      ]
+    },
+    {
+      "file": "B 3jPeXmDynM5uXdatzI7m7Y",
+      "page": "2003:4",
+      "frame": "Home care · Practitioners",
+      "route": "/home-care/practitioners",
+      "ar": {
+        "768": "2026:4308",
+        "1440": "2026:3712"
+      },
+      "en": {
+        "768": "2037:11771",
+        "1440": "2037:10965"
+      },
+      "code": [
+        "src/app/[locale]/(app)/home-care/practitioners/page.jsx",
+        "src/components/portal/home-care/practitioners/practitioners-view.jsx"
+      ]
+    },
+    {
+      "file": "B 3jPeXmDynM5uXdatzI7m7Y",
+      "page": "2003:4",
+      "frame": "Home care · Visit detail",
+      "route": "/home-care/visits/:id",
+      "ar": {
+        "768": "2027:3486",
+        "1440": "2027:2910"
+      },
+      "en": {
+        "768": "2037:13155",
+        "1440": "2037:12389"
+      },
+      "code": [
+        "src/app/[locale]/(app)/home-care/visits/[id]/page.jsx",
+        "src/components/portal/home-care/visit/detail-view.jsx"
+      ]
+    },
+    {
+      "file": "B 3jPeXmDynM5uXdatzI7m7Y",
+      "page": "2003:4",
+      "frame": "Home care · Care plan detail",
+      "route": "/home-care/plans/:id",
+      "ar": {
+        "768": "2028:4166",
+        "1440": "2028:3478"
+      },
+      "en": {
+        "768": "2037:14629",
+        "1440": "2037:13779"
+      },
+      "code": [
+        "src/app/[locale]/(app)/home-care/plans/[id]/page.jsx",
+        "src/components/portal/home-care/plans/plan-detail-view.jsx"
+      ]
+    },
+    {
+      "file": "B 3jPeXmDynM5uXdatzI7m7Y",
+      "page": "2003:4",
+      "frame": "Home care · Dialog · Assign",
+      "route": "/home-care",
+      "ar": "2031:4365",
+      "en": "2037:17300",
+      "code": [
+        "src/components/portal/home-care/dispatch/assign-dialog.jsx"
+      ]
+    },
+    {
+      "file": "B 3jPeXmDynM5uXdatzI7m7Y",
+      "page": "2003:4",
+      "frame": "Home care · Dialog · Auto-assign",
+      "route": "/home-care",
+      "ar": "2031:4512",
+      "en": "2037:17383",
+      "code": [
+        "src/components/portal/home-care/dispatch/auto-assign-dialog.jsx"
+      ]
+    },
+    {
+      "file": "B 3jPeXmDynM5uXdatzI7m7Y",
+      "page": "2003:4",
+      "frame": "Home care · Dialog · Substitute",
+      "route": "/home-care/visits/:id",
+      "ar": "2031:4636",
+      "en": "2037:17443",
+      "code": [
+        "src/components/portal/home-care/visit/overlays.jsx"
+      ]
+    },
+    {
+      "file": "B 3jPeXmDynM5uXdatzI7m7Y",
+      "page": "2003:4",
+      "frame": "Home care · Dialog · Add session",
+      "route": "/home-care/plans/:id",
+      "ar": "2031:4824",
+      "en": "2037:17554",
+      "code": [
+        "src/components/portal/home-care/plans/overlays.jsx"
+      ]
+    },
+    {
+      "file": "B 3jPeXmDynM5uXdatzI7m7Y",
+      "page": "2003:4",
+      "frame": "Home care · Alert · Cancel visit",
+      "route": "/home-care/visits/:id",
+      "ar": "2031:4975",
+      "en": "2037:17625",
+      "code": [
+        "src/components/portal/home-care/visit/overlays.jsx"
+      ]
+    },
+    {
+      "file": "B 3jPeXmDynM5uXdatzI7m7Y",
+      "page": "2003:4",
+      "frame": "Home care · Alert · Pause plan",
+      "route": "/home-care/plans/:id",
+      "ar": "2031:5031",
+      "en": "2037:17653",
+      "code": [
+        "src/components/portal/home-care/plans/overlays.jsx"
+      ]
+    },
+    {
+      "file": "B 3jPeXmDynM5uXdatzI7m7Y",
+      "page": "2003:4",
+      "frame": "Home care · Sheet · Practitioner",
+      "route": "/home-care/practitioners",
+      "ar": "2033:4413",
+      "en": "2037:17677",
+      "code": [
+        "src/components/portal/home-care/practitioners/overlays.jsx"
+      ]
+    },
+    {
+      "file": "B 3jPeXmDynM5uXdatzI7m7Y",
+      "page": "2003:4",
+      "frame": "Home care · Sheet · Add practitioner",
+      "route": "/home-care/practitioners",
+      "ar": "2033:4578",
+      "en": "2037:17758",
+      "code": [
+        "src/components/portal/home-care/practitioners/overlays.jsx"
+      ]
+    },
+    {
+      "file": "B 3jPeXmDynM5uXdatzI7m7Y",
+      "page": "2003:4",
+      "frame": "Home care · Sheet · Care plan",
+      "route": "/home-care/plans",
+      "ar": "2033:4807",
+      "en": "2037:17894",
+      "code": [
+        "src/components/portal/home-care/plans/overlays.jsx"
+      ]
+    },
+    {
+      "file": "B 3jPeXmDynM5uXdatzI7m7Y",
+      "page": "2003:4",
+      "frame": "Home care · Menu · Visit row",
+      "route": "/home-care/visits",
+      "ar": "2033:5244",
+      "en": "2037:17999",
+      "code": [
+        "src/components/portal/home-care/visits/visit-row-menu.jsx"
+      ]
+    },
+    {
+      "file": "B 3jPeXmDynM5uXdatzI7m7Y",
+      "page": "2003:4",
+      "frame": "Home care · Menu · Practitioner row",
+      "route": "/home-care/practitioners",
+      "ar": "2033:5385",
+      "en": "2037:18066",
+      "code": [
+        "src/components/portal/home-care/practitioners/practitioners-view.jsx"
+      ]
+    },
+    {
+      "file": "B 3jPeXmDynM5uXdatzI7m7Y",
+      "page": "2003:4",
+      "frame": "Home care · Toast · assigned",
+      "route": "notify (Sonner)",
+      "ar": "2033:5538",
+      "en": "2037:18127",
+      "code": [
+        "src/components/nabdi/notify.js"
+      ]
+    },
+    {
+      "file": "B 3jPeXmDynM5uXdatzI7m7Y",
+      "page": "2003:4",
+      "frame": "Home care · Toast · auto",
+      "route": "notify (Sonner)",
+      "ar": "2033:5560",
+      "en": "2037:18154",
+      "code": [
+        "src/components/nabdi/notify.js"
+      ]
+    },
+    {
+      "file": "B 3jPeXmDynM5uXdatzI7m7Y",
+      "page": "2003:4",
+      "frame": "Home care · Toast · substitute",
+      "route": "notify (Sonner)",
+      "ar": "2033:5588",
+      "en": "2037:18170",
+      "code": [
+        "src/components/nabdi/notify.js"
+      ]
+    },
+    {
+      "file": "B 3jPeXmDynM5uXdatzI7m7Y",
+      "page": "2003:4",
+      "frame": "Home care · Toast · link",
+      "route": "notify (Sonner)",
+      "ar": "2033:5610",
+      "en": "2037:18197",
+      "code": [
+        "src/components/nabdi/notify.js"
+      ]
+    },
+    {
+      "file": "B 3jPeXmDynM5uXdatzI7m7Y",
+      "page": "2003:4",
+      "frame": "Home care · Toast · cancelled",
+      "route": "notify (Sonner)",
+      "ar": "2033:5632",
+      "en": "2037:18213",
+      "code": [
+        "src/components/nabdi/notify.js"
+      ]
+    },
+    {
+      "file": "B 3jPeXmDynM5uXdatzI7m7Y",
+      "page": "2003:4",
+      "frame": "Home care · Toast · prac",
+      "route": "notify (Sonner)",
+      "ar": "2033:5654",
+      "en": "2037:18229",
+      "code": [
+        "src/components/nabdi/notify.js"
+      ]
+    },
+    {
+      "file": "B 3jPeXmDynM5uXdatzI7m7Y",
+      "page": "2003:4",
+      "frame": "Home care · Toast · plan",
+      "route": "notify (Sonner)",
+      "ar": "2033:5676",
+      "en": "2037:18245",
+      "code": [
+        "src/components/nabdi/notify.js"
+      ]
+    },
+    {
+      "file": "B 3jPeXmDynM5uXdatzI7m7Y",
+      "page": "2003:4",
+      "frame": "Home care · Toast · session",
+      "route": "notify (Sonner)",
+      "ar": "2033:5698",
+      "en": "2037:18261",
+      "code": [
+        "src/components/nabdi/notify.js"
+      ]
+    },
+    {
+      "file": "B 3jPeXmDynM5uXdatzI7m7Y",
+      "page": "2003:4",
+      "frame": "Home care · Toast · paused",
+      "route": "notify (Sonner)",
+      "ar": "2033:5720",
+      "en": "2037:18277",
+      "code": [
+        "src/components/nabdi/notify.js"
+      ]
+    },
+    {
+      "file": "B 3jPeXmDynM5uXdatzI7m7Y",
+      "page": "2003:4",
+      "frame": "Home care · Sheet · Edit plan",
+      "route": "/home-care/plans/:id",
+      "ar": "2035:5307",
+      "en": "2037:18293",
+      "code": [
+        "src/components/portal/home-care/plans/overlays.jsx"
+      ]
+    },
+    {
+      "file": "B 3jPeXmDynM5uXdatzI7m7Y",
+      "page": "2003:4",
+      "frame": "Home care · Sheet · Edit practitioner",
+      "route": "/home-care/practitioners",
+      "ar": "2035:5381",
+      "en": "2037:18398",
+      "code": [
+        "src/components/portal/home-care/practitioners/overlays.jsx"
+      ]
+    },
+    {
+      "file": "B 3jPeXmDynM5uXdatzI7m7Y",
+      "page": "2003:4",
+      "frame": "Home care · Dialog · Message",
+      "route": "/home-care/visits/:id",
+      "ar": "2035:5679",
+      "en": "2037:18530",
+      "code": [
+        "src/components/portal/home-care/visit/overlays.jsx"
+      ]
+    },
+    {
+      "file": "B 3jPeXmDynM5uXdatzI7m7Y",
+      "page": "2003:4",
+      "frame": "Home care · Alert · Pause practitioner",
+      "route": "/home-care/practitioners",
+      "ar": "2035:5834",
+      "en": "2037:18563",
+      "code": [
+        "src/components/portal/home-care/practitioners/overlays.jsx"
+      ]
+    },
+    {
+      "file": "B 3jPeXmDynM5uXdatzI7m7Y",
+      "page": "2003:4",
+      "frame": "Home care · Toast · export",
+      "route": "notify (Sonner)",
+      "ar": "2035:5889",
+      "en": "2037:18587",
+      "code": [
+        "src/components/nabdi/notify.js"
+      ]
+    },
+    {
+      "file": "B 3jPeXmDynM5uXdatzI7m7Y",
+      "page": "2003:4",
+      "frame": "Home care · Toast · call",
+      "route": "notify (Sonner)",
+      "ar": "2035:5911",
+      "en": "2037:18603",
+      "code": [
+        "src/components/nabdi/notify.js"
+      ]
+    },
+    {
+      "file": "B 3jPeXmDynM5uXdatzI7m7Y",
+      "page": "2003:4",
+      "frame": "Home care · Toast · msg",
+      "route": "notify (Sonner)",
+      "ar": "2035:5938",
+      "en": "2037:18619",
+      "code": [
+        "src/components/nabdi/notify.js"
+      ]
+    },
+    {
+      "file": "B 3jPeXmDynM5uXdatzI7m7Y",
+      "page": "2003:4",
+      "frame": "Home care · Toast · pracSaved",
+      "route": "notify (Sonner)",
+      "ar": "2035:5960",
+      "en": "2037:18635",
+      "code": [
+        "src/components/nabdi/notify.js"
+      ]
+    },
+    {
+      "file": "B 3jPeXmDynM5uXdatzI7m7Y",
+      "page": "2003:4",
+      "frame": "Home care · Toast · pracPaused",
+      "route": "notify (Sonner)",
+      "ar": "2035:5982",
+      "en": "2037:18651",
+      "code": [
+        "src/components/nabdi/notify.js"
+      ]
+    },
+    {
+      "file": "B 3jPeXmDynM5uXdatzI7m7Y",
+      "page": "2003:4",
+      "frame": "Home care · Loading (1440)",
+      "route": "/home-care/* (loading)",
+      "ar": "2034:4415",
+      "en": "2037:15337",
+      "code": [
+        "src/app/[locale]/(app)/home-care/loading.jsx",
+        "src/components/portal/home-care/states/states.jsx"
+      ]
+    },
+    {
+      "file": "B 3jPeXmDynM5uXdatzI7m7Y",
+      "page": "2003:4",
+      "frame": "Home care · Empty (1440)",
+      "route": "/home-care/* (empty)",
+      "ar": "2034:4951",
+      "en": "2037:16042",
+      "code": [
+        "src/components/portal/home-care/states/states.jsx",
+        "src/components/portal/home-care/states/route-states.jsx"
+      ]
+    },
+    {
+      "file": "B 3jPeXmDynM5uXdatzI7m7Y",
+      "page": "2003:4",
+      "frame": "Home care · Error (1440)",
+      "route": "/home-care/* (error)",
+      "ar": "2034:5342",
+      "en": "2037:16673",
+      "code": [
+        "src/app/[locale]/(app)/home-care/error.jsx",
+        "src/components/portal/home-care/states/states.jsx"
+      ]
+    },
+    {
+      "file": "C WgW8TmYfbGcn6XhGnMy2Ux",
+      "page": "2002:2",
+      "frame": "Finance · Settlements",
+      "route": "/finance",
+      "ar": {
+        "768": "2003:2775",
+        "1440": "2003:54"
+      },
+      "en": {
+        "768": "2011:6476",
+        "1440": "2011:5212"
+      },
+      "code": [
+        "src/app/[locale]/(app)/finance/page.jsx",
+        "src/components/portal/finance/settlements/settlements-view.jsx"
+      ]
+    },
+    {
+      "file": "C WgW8TmYfbGcn6XhGnMy2Ux",
+      "page": "2002:2",
+      "frame": "Finance · Invoices",
+      "route": "/finance/invoices",
+      "ar": {
+        "768": "2004:2340",
+        "1440": "2004:1047"
+      },
+      "en": {
+        "768": "2011:8414",
+        "1440": "2011:7350"
+      },
+      "code": [
+        "src/app/[locale]/(app)/finance/invoices/page.jsx",
+        "src/components/portal/finance/invoices/invoices-view.jsx"
+      ]
+    },
+    {
+      "file": "C WgW8TmYfbGcn6XhGnMy2Ux",
+      "page": "2002:2",
+      "frame": "Finance · Payments & refunds",
+      "route": "/finance/payments",
+      "ar": {
+        "768": "2005:2513",
+        "1440": "2005:1765"
+      },
+      "en": {
+        "768": "2011:10085",
+        "1440": "2011:9194"
+      },
+      "code": [
+        "src/app/[locale]/(app)/finance/payments/page.jsx",
+        "src/components/portal/finance/payments/payments-view.jsx"
+      ]
+    },
+    {
+      "file": "C WgW8TmYfbGcn6XhGnMy2Ux",
+      "page": "2002:2",
+      "frame": "Finance · Statements & reports",
+      "route": "/finance/statements",
+      "ar": {
+        "768": "2006:3028",
+        "1440": "2006:2331"
+      },
+      "en": {
+        "768": "2011:11616",
+        "1440": "2011:10788"
+      },
+      "code": [
+        "src/app/[locale]/(app)/finance/statements/page.jsx",
+        "src/components/portal/finance/statements/statements-view.jsx"
+      ]
+    },
+    {
+      "file": "C WgW8TmYfbGcn6XhGnMy2Ux",
+      "page": "2002:2",
+      "frame": "Finance · Settlement detail",
+      "route": "/finance/settlements/:id",
+      "ar": {
+        "768": "2007:3697",
+        "1440": "2007:2914"
+      },
+      "en": {
+        "768": "2011:13225",
+        "1440": "2011:12310"
+      },
+      "code": [
+        "src/app/[locale]/(app)/finance/settlements/[id]/page.jsx",
+        "src/components/portal/finance/settlements/detail-view.jsx"
+      ]
+    },
+    {
+      "file": "C WgW8TmYfbGcn6XhGnMy2Ux",
+      "page": "2002:2",
+      "frame": "Finance · Invoice detail",
+      "route": "/finance/invoices/:id",
+      "ar": {
+        "768": "2008:4197",
+        "1440": "2008:3537"
+      },
+      "en": {
+        "768": "2011:14711",
+        "1440": "2011:13956"
+      },
+      "code": [
+        "src/app/[locale]/(app)/finance/invoices/[id]/page.jsx",
+        "src/components/portal/finance/invoices/detail-view.jsx"
+      ]
+    },
+    {
+      "file": "C WgW8TmYfbGcn6XhGnMy2Ux",
+      "page": "2002:2",
+      "frame": "Finance · Dialog · Statement",
+      "route": "/finance/* (page top)",
+      "ar": "2010:4366",
+      "en": "2011:17362",
+      "code": [
+        "src/components/portal/finance/top/statement-dialog.jsx"
+      ]
+    },
+    {
+      "file": "C WgW8TmYfbGcn6XhGnMy2Ux",
+      "page": "2002:2",
+      "frame": "Finance · Dialog · Refund",
+      "route": "/finance/payments",
+      "ar": "2010:4519",
+      "en": "2011:17451",
+      "code": [
+        "src/components/portal/finance/payments/refund-dialog.jsx"
+      ]
+    },
+    {
+      "file": "C WgW8TmYfbGcn6XhGnMy2Ux",
+      "page": "2002:2",
+      "frame": "Finance · Alert · Approve refund",
+      "route": "/finance/payments",
+      "ar": "2010:4696",
+      "en": "2011:17545",
+      "code": [
+        "src/components/portal/finance/payments/request-dialogs.jsx"
+      ]
+    },
+    {
+      "file": "C WgW8TmYfbGcn6XhGnMy2Ux",
+      "page": "2002:2",
+      "frame": "Finance · Dialog · Decline refund",
+      "route": "/finance/payments",
+      "ar": "2010:4778",
+      "en": "2011:17569",
+      "code": [
+        "src/components/portal/finance/payments/request-dialogs.jsx"
+      ]
+    },
+    {
+      "file": "C WgW8TmYfbGcn6XhGnMy2Ux",
+      "page": "2002:2",
+      "frame": "Finance · Dialog · Send invoice",
+      "route": "/finance/invoices/:id",
+      "ar": "2010:4944",
+      "en": "2011:17627",
+      "code": [
+        "src/components/portal/finance/invoices/send.jsx"
+      ]
+    },
+    {
+      "file": "C WgW8TmYfbGcn6XhGnMy2Ux",
+      "page": "2002:2",
+      "frame": "Finance · Dialog · Issue",
+      "route": "/finance/settlements/:id",
+      "ar": "2010:5101",
+      "en": "2011:17726",
+      "code": [
+        "src/components/portal/finance/settlements/issue-dialog.jsx"
+      ]
+    },
+    {
+      "file": "C WgW8TmYfbGcn6XhGnMy2Ux",
+      "page": "2002:2",
+      "frame": "Finance · Menu · Invoice row",
+      "route": "/finance/invoices",
+      "ar": "2010:5430",
+      "en": "2011:17779",
+      "code": [
+        "src/components/portal/finance/invoices/row-actions.jsx"
+      ]
+    },
+    {
+      "file": "C WgW8TmYfbGcn6XhGnMy2Ux",
+      "page": "2002:2",
+      "frame": "Finance · Toast · statement",
+      "route": "notify (Sonner)",
+      "ar": "2010:5584",
+      "en": "2011:17846",
+      "code": [
+        "src/components/nabdi/notify.js"
+      ]
+    },
+    {
+      "file": "C WgW8TmYfbGcn6XhGnMy2Ux",
+      "page": "2002:2",
+      "frame": "Finance · Toast · pdf",
+      "route": "notify (Sonner)",
+      "ar": "2010:5612",
+      "en": "2011:17873",
+      "code": [
+        "src/components/nabdi/notify.js"
+      ]
+    },
+    {
+      "file": "C WgW8TmYfbGcn6XhGnMy2Ux",
+      "page": "2002:2",
+      "frame": "Finance · Toast · refunded",
+      "route": "notify (Sonner)",
+      "ar": "2010:5634",
+      "en": "2011:17900",
+      "code": [
+        "src/components/nabdi/notify.js"
+      ]
+    },
+    {
+      "file": "C WgW8TmYfbGcn6XhGnMy2Ux",
+      "page": "2002:2",
+      "frame": "Finance · Toast · approved",
+      "route": "notify (Sonner)",
+      "ar": "2010:5656",
+      "en": "2011:17916",
+      "code": [
+        "src/components/nabdi/notify.js"
+      ]
+    },
+    {
+      "file": "C WgW8TmYfbGcn6XhGnMy2Ux",
+      "page": "2002:2",
+      "frame": "Finance · Toast · declined",
+      "route": "notify (Sonner)",
+      "ar": "2010:5678",
+      "en": "2011:17932",
+      "code": [
+        "src/components/nabdi/notify.js"
+      ]
+    },
+    {
+      "file": "C WgW8TmYfbGcn6XhGnMy2Ux",
+      "page": "2002:2",
+      "frame": "Finance · Toast · sent",
+      "route": "notify (Sonner)",
+      "ar": "2010:5700",
+      "en": "2011:17948",
+      "code": [
+        "src/components/nabdi/notify.js"
+      ]
+    },
+    {
+      "file": "C WgW8TmYfbGcn6XhGnMy2Ux",
+      "page": "2002:2",
+      "frame": "Finance · Toast · issue",
+      "route": "notify (Sonner)",
+      "ar": "2010:5722",
+      "en": "2011:17964",
+      "code": [
+        "src/components/nabdi/notify.js"
+      ]
+    },
+    {
+      "file": "C WgW8TmYfbGcn6XhGnMy2Ux",
+      "page": "2002:2",
+      "frame": "Finance · Loading (1440)",
+      "route": "/finance/* (loading)",
+      "ar": "2010:5726",
+      "en": "2011:15323",
+      "code": [
+        "src/app/[locale]/(app)/finance/loading.jsx",
+        "src/components/portal/finance/states/states.jsx"
+      ]
+    },
+    {
+      "file": "C WgW8TmYfbGcn6XhGnMy2Ux",
+      "page": "2002:2",
+      "frame": "Finance · Empty (1440)",
+      "route": "/finance/* (empty)",
+      "ar": "2010:6349",
+      "en": "2011:16104",
+      "code": [
+        "src/components/portal/finance/states/states.jsx"
+      ]
+    },
+    {
+      "file": "C WgW8TmYfbGcn6XhGnMy2Ux",
+      "page": "2002:2",
+      "frame": "Finance · Error (1440)",
+      "route": "/finance/* (error)",
+      "ar": "2010:6749",
+      "en": "2011:16735",
+      "code": [
+        "src/app/[locale]/(app)/finance/error.jsx",
+        "src/components/portal/finance/states/states.jsx"
+      ]
+    },
+    {
+      "file": "C WgW8TmYfbGcn6XhGnMy2Ux",
+      "page": "2002:3",
+      "frame": "Reviews · All",
+      "route": "/reviews",
+      "ar": {
+        "768": "2012:1164",
+        "1440": "2012:54"
+      },
+      "en": {
+        "768": "2017:4589",
+        "1440": "2017:3234"
+      },
+      "code": [
+        "src/app/[locale]/(app)/reviews/page.jsx",
+        "src/components/portal/reviews/list/reviews-view.jsx",
+        "src/components/portal/reviews/list/summary.jsx",
+        "src/components/portal/reviews/list/review-card.jsx"
+      ]
+    },
+    {
+      "file": "C WgW8TmYfbGcn6XhGnMy2Ux",
+      "page": "2002:3",
+      "frame": "Reviews · Awaiting reply",
+      "route": "/reviews?tab=awaiting",
+      "ar": {
+        "768": "2013:1754",
+        "1440": "2013:1096"
+      },
+      "en": {
+        "768": "2017:6352",
+        "1440": "2017:5606"
+      },
+      "code": [
+        "src/components/portal/reviews/list/reviews-view.jsx",
+        "src/components/portal/reviews/list/review-card.jsx"
+      ]
+    },
+    {
+      "file": "C WgW8TmYfbGcn6XhGnMy2Ux",
+      "page": "2002:3",
+      "frame": "Reviews · Reported",
+      "route": "/reviews?tab=reported",
+      "ar": {
+        "768": "2014:2725",
+        "1440": "2014:2216"
+      },
+      "en": {
+        "768": "2017:7692",
+        "1440": "2017:6962"
+      },
+      "code": [
+        "src/components/portal/reviews/list/reviews-view.jsx",
+        "src/components/portal/reviews/shared/report-badge.jsx"
+      ]
+    },
+    {
+      "file": "C WgW8TmYfbGcn6XhGnMy2Ux",
+      "page": "2002:3",
+      "frame": "Reviews · Dialog · Reply",
+      "route": "/reviews",
+      "ar": "2015:2529",
+      "en": "2017:10238",
+      "code": [
+        "src/components/portal/reviews/list/overlays.jsx",
+        "src/components/portal/reviews/list/composer.jsx"
+      ]
+    },
+    {
+      "file": "C WgW8TmYfbGcn6XhGnMy2Ux",
+      "page": "2002:3",
+      "frame": "Reviews · Dialog · Report",
+      "route": "/reviews",
+      "ar": "2015:2663",
+      "en": "2017:10309",
+      "code": [
+        "src/components/portal/reviews/list/overlays.jsx"
+      ]
+    },
+    {
+      "file": "C WgW8TmYfbGcn6XhGnMy2Ux",
+      "page": "2002:3",
+      "frame": "Reviews · Alert · Delete reply",
+      "route": "/reviews",
+      "ar": "2015:2849",
+      "en": "2017:10413",
+      "code": [
+        "src/components/portal/reviews/list/overlays.jsx"
+      ]
+    },
+    {
+      "file": "C WgW8TmYfbGcn6XhGnMy2Ux",
+      "page": "2002:3",
+      "frame": "Reviews · Menu · Review",
+      "route": "/reviews",
+      "ar": "2015:3143",
+      "en": "2017:10441",
+      "code": [
+        "src/components/portal/reviews/list/review-card.jsx"
+      ]
+    },
+    {
+      "file": "C WgW8TmYfbGcn6XhGnMy2Ux",
+      "page": "2002:3",
+      "frame": "Reviews · Toast · reply",
+      "route": "notify (Sonner)",
+      "ar": "2015:3310",
+      "en": "2017:10523",
+      "code": [
+        "src/components/nabdi/notify.js"
+      ]
+    },
+    {
+      "file": "C WgW8TmYfbGcn6XhGnMy2Ux",
+      "page": "2002:3",
+      "frame": "Reviews · Toast · report",
+      "route": "notify (Sonner)",
+      "ar": "2015:3338",
+      "en": "2017:10550",
+      "code": [
+        "src/components/nabdi/notify.js"
+      ]
+    },
+    {
+      "file": "C WgW8TmYfbGcn6XhGnMy2Ux",
+      "page": "2002:3",
+      "frame": "Reviews · Toast · deleted",
+      "route": "notify (Sonner)",
+      "ar": "2015:3360",
+      "en": "2017:10577",
+      "code": [
+        "src/components/nabdi/notify.js"
+      ]
+    },
+    {
+      "file": "C WgW8TmYfbGcn6XhGnMy2Ux",
+      "page": "2002:3",
+      "frame": "Reviews · Toast · link",
+      "route": "notify (Sonner)",
+      "ar": "2015:3382",
+      "en": "2017:10593",
+      "code": [
+        "src/components/nabdi/notify.js"
+      ]
+    },
+    {
+      "file": "C WgW8TmYfbGcn6XhGnMy2Ux",
+      "page": "2002:3",
+      "frame": "Reviews · Toast · withdrawn",
+      "route": "notify (Sonner)",
+      "ar": "2015:3404",
+      "en": "2017:10609",
+      "code": [
+        "src/components/nabdi/notify.js"
+      ]
+    },
+    {
+      "file": "C WgW8TmYfbGcn6XhGnMy2Ux",
+      "page": "2002:3",
+      "frame": "Reviews · Loading (1440)",
+      "route": "/reviews (loading)",
+      "ar": "2015:3408",
+      "en": "2017:8285",
+      "code": [
+        "src/app/[locale]/(app)/reviews/loading.jsx",
+        "src/components/portal/pages/states.jsx"
+      ]
+    },
+    {
+      "file": "C WgW8TmYfbGcn6XhGnMy2Ux",
+      "page": "2002:3",
+      "frame": "Reviews · Empty (1440)",
+      "route": "/reviews (empty)",
+      "ar": "2015:3971",
+      "en": "2017:9004",
+      "code": [
+        "src/components/portal/reviews/list/reviews-view.jsx"
+      ]
+    },
+    {
+      "file": "C WgW8TmYfbGcn6XhGnMy2Ux",
+      "page": "2002:3",
+      "frame": "Reviews · Error (1440)",
+      "route": "/reviews (error)",
+      "ar": "2015:4352",
+      "en": "2017:9623",
+      "code": [
+        "src/app/[locale]/(app)/reviews/error.jsx",
+        "src/components/portal/pages/states.jsx"
+      ]
+    },
     {
       "file": "C WgW8TmYfbGcn6XhGnMy2Ux",
       "page": "2002:4",
