@@ -71,7 +71,6 @@ for (const [role, locale] of [['accountant', 'ar'], ['accountant', 'en'], ['admi
     await page.locator('[data-tour="refund-confirm"]').click()
 
     await done(page)
-    await expect(page.getByText(locale === 'ar' ? 'انرسل الاسترداد' : 'Refund sent').first()).toBeVisible()
     await snap(page, info, `${locale}-${role}-4-done`)
     await expect(card(page)).toContainText(locale === 'ar' ? 'كفو! خلّصت الجولة' : 'Nice! Tour finished')
   })

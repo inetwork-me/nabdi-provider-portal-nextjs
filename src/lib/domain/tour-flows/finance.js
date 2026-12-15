@@ -17,7 +17,8 @@ export const FINANCE_TOURS = [
       { key: 'bank', target: 'settle-bank', advanceOn: 'manual', optional: true },
       { key: 'pdf', target: 'settle-pdf', advanceOn: 'click' },
       { key: 'week', target: 'settle-week', advanceOn: 'click' },
-      { key: 'issue', target: 'page-secondary', advanceOn: 'click' },
+      // Below 1024 the button sits in the ⋯ menu: the step ends when the dialog opens, whichever way it was opened.
+      { key: 'issue', target: 'page-secondary', advanceOn: 'open', selector: '[data-tour="issue-type"]' },
       { key: 'type', target: 'issue-type', advanceOn: 'input' },
       { key: 'details', target: 'issue-details', advanceOn: 'input' },
       { key: 'send', target: 'issue-send', advanceOn: 'gone' },
@@ -47,7 +48,7 @@ export const FINANCE_TOURS = [
       { key: 'approveConfirm', target: 'refund-approve-confirm', advanceOn: 'gone' },
       { key: 'invoices', target: 'tab-invoices', advanceOn: 'route', path: '/finance/invoices' },
       { key: 'open', target: 'invoice-row', advanceOn: 'route', path: '/finance/invoices/:invoice' },
-      { key: 'refund', target: 'page-secondary', advanceOn: 'click' },
+      { key: 'refund', target: 'page-secondary', advanceOn: 'open', selector: '[data-tour="refund-amount"]' },
       { key: 'amount', target: 'refund-amount', advanceOn: 'input', match: '\\d' },
       { key: 'reason', target: 'refund-reason', advanceOn: 'input' },
       { key: 'confirm', target: 'refund-confirm', advanceOn: 'gone' },
