@@ -23,13 +23,14 @@ import { useEndSide } from '@/components/nabdi/rail-item'
 import { BranchSwitcher } from '@/components/portal/branch-switcher'
 import { UserMenu } from '@/components/portal/user-menu'
 import { DEMO_BRANCHES, DEMO_PROVIDER, DEMO_USER, isActive, visibleGroups } from '@/components/portal/nav-config'
+import { withBase } from '@/lib/demo'
 
 /** Nabdi tile: bg-primary + the white logo (Nabdi owns the system; always the first tile). compact = rail 40×32. */
 export function NabdiTile({ className, compact = false }) {
   const t = useTranslations('shell.nav')
   return (
     <span className={cn('inline-flex h-8 shrink-0 items-center justify-center rounded-md bg-primary', compact ? 'w-10' : 'w-11', className)}>
-      <Image src="/brand/nabdi-logo-mark-on-dark.svg" alt={t('nabdi')} width={compact ? 32 : 34} height={compact ? 13 : 14} unoptimized />
+      <Image src={withBase('/brand/nabdi-logo-mark-on-dark.svg')} alt={t('nabdi')} width={compact ? 32 : 34} height={compact ? 13 : 14} unoptimized />
     </span>
   )
 }

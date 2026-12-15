@@ -1,6 +1,8 @@
 import 'server-only'
 import { promises as fs } from 'node:fs'
 import path from 'node:path'
+import { STATIC_EXPORT } from '@/lib/demo'
+import * as browserStore from '@/lib/static/browser-store'
 
 /**
  * JSON file store. One file per collection in data/db (seeded from data/seed/*.json on first read).
@@ -11,8 +13,10 @@ import path from 'node:path'
  */
 // PP_DATA_DIR (tests only): a scratch folder for the working copy + lock file, so route tests never touch the dev
 // server's data/db. The seed is always the repo's data/seed.
-const DATA_DIR = process.env.PP_DATA_DIR || path.join(process.cwd(), 'data')
-const SEED_DIR = path.join(process.cwd(), 'data', 'seed')
+// The static GitHub Pages build has no disk: every export below hands over to src/lib/static/browser-store.js.
+const CWD = STATIC_EXPORT ? '' : process.cwd()
+const DATA_DIR = process.env.PP_DATA_DIR || path.join(CWD, 'data')
+const SEED_DIR = path.join(CWD, 'data', 'seed')
 const DB_DIR = path.join(DATA_DIR, 'db')
 const locks = new Map()
 const ensuring = new Map()
@@ -79,12 +83,14 @@ async function readFile(collection) {
 }
 
 export async function readCollection(collection) {
+  if (STATIC_EXPORT) return browserStore.readCollection(collection)
   await resetting
   return JSON.parse(await readFile(collection))
 }
 
 /** Read-modify-write under a per-collection lock. `fn` gets the rows and returns the new rows. */
 export async function updateCollection(collection, fn) {
+  if (STATIC_EXPORT) return browserStore.updateCollection(collection, fn)
   await resetting
   const prev = locks.get(collection) ?? Promise.resolve()
   const next = prev.then(async () => {
@@ -125,6 +131,7 @@ async function acquireFileLock() {
  * `fn` gets no arguments; use readCollection / updateCollection inside it as usual.
  */
 export function withStoreLock(fn) {
+  if (STATIC_EXPORT) return browserStore.withStoreLock(fn)
   const run = inProcess.then(async () => {
     await resetting
     await acquireFileLock()
@@ -140,6 +147,7 @@ export function withStoreLock(fn) {
 
 /** Drop the working copy so the next read re-seeds (tests and the dev "reset demo data" route). Waits for pending writes. */
 export async function resetStore() {
+  if (STATIC_EXPORT) return browserStore.resetStore()
   const run = async () => {
     await Promise.all([...locks.values()])
     await fs.rm(DB_DIR, { recursive: true, force: true })

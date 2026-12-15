@@ -16,6 +16,7 @@ import {
   normalizeUserMobile, OTP_LOCK_MIN, OTP_MAX_SENDS, otpState, previousOnVerify, quietError, USER_MOBILE_RE, userStatus, withinBranches,
 } from '@/lib/domain/settings'
 import { IMAGE_MAX_BYTES, IMAGE_TYPES } from '@/lib/domain/help'
+import { isDemo } from '@/lib/demo'
 
 /**
  * Settings action plumbing (Wave 6 map §7, Q2–Q4, Q9, Q26–Q35, Q44–Q47). Route files under
@@ -430,7 +431,7 @@ export async function savePaymentMethod({ body, s }) {
 }
 
 // ── Bank change (§7.2, Q29–Q31) ────────────────────────────────────────────────────────────────────────────────
-const devCode = (otp) => (process.env.NODE_ENV !== 'production' && otp?.code ? { demoCode: otp.code } : {})
+const devCode = (otp) => (isDemo() && otp?.code ? { demoCode: otp.code } : {})
 const otpView = (otp) => ({ ...otpState(otp, otp?.sentAtMs ? Date.now() - otp.sentAtMs : 0, Date.now()) })
 const LOCK_MS = OTP_LOCK_MIN * 60000
 /**

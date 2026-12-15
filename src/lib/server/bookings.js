@@ -15,6 +15,7 @@ import { breaksFromSchedule, ctxFor, readScheduleSets } from './schedule'
 import { getLocale } from 'next-intl/server'
 import { redirect } from '@/i18n/navigation'
 import { routing } from '@/i18n/routing'
+import { isDemo } from '@/lib/demo'
 
 /**
  * Server read helpers for Bookings + Cases + Pay at clinic (Wave 2). Server pages call these with the session from
@@ -122,7 +123,7 @@ function joiner(L, { withPhone = false } = {}) {
  * Strip the check-in code (the patient's; the Check-in dialog asks for it). Outside production the rows carry it
  * as `demoCode` so a dialog opened from a card can prefill it for the demo (map §3.1 UNSURE).
  */
-const DEV = process.env.NODE_ENV !== 'production'
+const DEV = isDemo()
 const noCode = ({ checkInCode, ...r }) => (DEV && checkInCode ? { ...r, demoCode: checkInCode } : r)
 
 /** patientsById(ids?, s?) → Map(id → patient without contacts). Pass the session to apply the module guard. */

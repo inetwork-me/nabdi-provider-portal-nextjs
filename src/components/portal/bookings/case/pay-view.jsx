@@ -25,8 +25,9 @@ import { PageStack } from '@/components/portal/pages/module-page'
 import { useRouteTop } from '@/components/portal/pages/route-top'
 import { PaymentCodeCard } from '@/components/portal/payment-code-card'
 import { RecordCashDialog } from './record-cash-dialog'
+import { isDemo } from '@/lib/demo'
 
-const DEV = process.env.NODE_ENV !== 'production'
+const DEV = isDemo()
 const POLL_MS = 5000
 
 /** data = payFor(); receivers = cashReceiversFor(); userId = the signed-in user (default «استلمه»). */

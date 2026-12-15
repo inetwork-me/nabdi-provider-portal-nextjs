@@ -7,6 +7,7 @@ import { PAYMENT_METHODS, planTotals } from '@/lib/domain/bookings'
 import { breakdown } from '@/lib/domain/commission'
 import { gatewayOf, normalizeMethod } from '@/lib/domain/finance'
 import { paymentCodeExpired } from '@/lib/domain/timers'
+import { isDemo } from '@/lib/demo'
 
 /**
  * DEV ONLY (refused in production). POST { caseId, method = 'mada' } → the patient paid through the QR code (the
@@ -48,6 +49,6 @@ const handler = bookingRoute('pay-at-clinic', async ({ body, now, branchIds }) =
 })
 
 export async function POST(request, ctx) {
-  if (process.env.NODE_ENV === 'production') return fail('forbidden', 403)
+  if (!isDemo()) return fail('forbidden', 403)
   return handler(request, ctx)
 }

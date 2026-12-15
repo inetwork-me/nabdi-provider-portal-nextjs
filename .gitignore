@@ -48,3 +48,6 @@ next-env.d.ts
 # local JSON store working copy (seed lives in data/seed)
 /data/db/
 /data/.write.lock
+
+# GitHub Pages build (scripts/build-pages.mjs): working copy, removed after each build
+/.pages-build/

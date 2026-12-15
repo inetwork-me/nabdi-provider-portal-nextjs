@@ -19,15 +19,9 @@ import { tabsFor, useRouteTop } from '@/components/portal/pages/route-top'
 import { usePageContext } from '@/components/portal/pages/page-context'
 import { primaryRightmost } from '@/lib/reading-order'
 import { useHomeCareDispatch } from './provider'
+import { downloadHref } from '@/lib/client/download'
 
-function download(href) {
-  const a = document.createElement('a')
-  a.href = href
-  a.rel = 'noopener'
-  document.body.appendChild(a)
-  a.click()
-  a.remove()
-}
+const download = downloadHref
 
 /**
  * autoAssign: 'ready' | 'none' (nothing awaits → tooltip) | 'disabled' (loading / error) | 'hidden' (field users).

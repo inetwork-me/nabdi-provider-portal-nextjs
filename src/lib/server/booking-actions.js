@@ -8,6 +8,7 @@ import { nowFor } from './clock'
 import { scopeIds } from './bookings'
 import { access } from '@/lib/domain/roles'
 import { planTotals } from '@/lib/domain/bookings'
+import { isDemo } from '@/lib/demo'
 
 /**
  * Shared plumbing of POST /api/actions/bookings/<name> (Wave 2). One route file per action calls
@@ -117,7 +118,7 @@ export function newCode(rows = []) {
 export const clientRow = (row) => {
   if (!row) return row
   const { checkInCode, ...rest } = row
-  return process.env.NODE_ENV !== 'production' && checkInCode ? { ...rest, demoCode: checkInCode } : rest
+  return isDemo() && checkInCode ? { ...rest, demoCode: checkInCode } : rest
 }
 
 /** A complete booking row (map §9.3) from the given fields; every optional field defaults to null. */

@@ -5,6 +5,7 @@ import { withStoreLock } from './store'
 import { getSession } from './session'
 import { nowFor } from './clock'
 import { access } from '@/lib/domain/roles'
+import { isDemo } from '@/lib/demo'
 
 /**
  * Generalised action route (Wave 3; Wave 2's bookingRoute is the same pattern and stays as it is):
@@ -40,5 +41,5 @@ export function actionRoute(flow, handler, { need = 'full', module = null, lock 
 
 /** Dev-only guard (nabdi-decide, like pay-simulate): 403 devOnly in production. */
 export function devOnly() {
-  if (process.env.NODE_ENV === 'production') throw new ActionError('devOnly', 403)
+  if (!isDemo()) throw new ActionError('devOnly', 403)
 }

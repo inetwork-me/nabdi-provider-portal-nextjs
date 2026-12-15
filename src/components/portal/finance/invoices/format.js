@@ -6,6 +6,7 @@ import { pick } from '@/lib/format'
 import { formatHijri, formatGregorian } from '@/lib/dates'
 import { formatMoney } from '@/lib/money'
 import { riyadhIso } from '@/lib/domain/pause'
+import { withBase } from '@/lib/demo'
 import { time12 } from '@/components/portal/home-care/shared/session-row'
 
 export const ltr = (s) => (s == null ? '' : `⁦${s}⁩`)
@@ -29,7 +30,7 @@ const CHANNEL_SHORT = { email: { ar: 'بريد', en: 'Email' } }
 /** Print view of an invoice (D16). auto=true asks the page to open the print window on load. */
 export const printHref = (locale, id, auto = true) => `/${locale}/print/finance/invoice/${encodeURIComponent(id)}${auto ? '?print=1' : ''}`
 export function openPrint(locale, id) {
-  if (typeof window !== 'undefined') window.open(printHref(locale, id), '_blank', 'noopener')
+  if (typeof window !== 'undefined') window.open(withBase(printHref(locale, id)), '_blank', 'noopener')
 }
 
 export function useFinanceFormat() {

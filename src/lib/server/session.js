@@ -7,6 +7,7 @@ import { combinedStatus, effectiveStatus } from '@/lib/domain/pause'
 import { closingModulesOf, isActiveUser } from '@/lib/domain/settings'
 import { nowFor } from './clock'
 import { expireStaleRequests } from './bookings'
+import { isDemo } from '@/lib/demo'
 
 /**
  * The signed-in context (no login screens in this build: the seeded Sarah Al-Otaibi, brief §9).
@@ -41,7 +42,7 @@ export async function getSession() {
   // table for every request; set before any access() below.
   setAccessOverrides(overridesFrom(permissions))
   let user = users.find((u) => u.id === settings.currentUserId) ?? users[0]
-  if (process.env.NODE_ENV !== 'production') {
+  if (isDemo()) {
     const as = (await cookies()).get(AS_COOKIE)?.value
     if (as && ROLES.includes(as)) user = users.find((u) => u.role === as && isActiveUser(u)) ?? user
   }

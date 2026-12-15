@@ -8,6 +8,7 @@ import { formatHijri, toHijri, weekdayName } from '@/lib/dates'
 import { formatPercent } from '@/lib/money'
 import { formatTime } from '@/lib/format'
 import { riyadhDate } from '@/lib/domain/settlement'
+import { withBase } from '@/lib/demo'
 
 export const dayMonth = (iso, locale) => formatHijri(riyadhDate(iso), locale, { year: false })
 
@@ -47,7 +48,7 @@ export const settlementPdfHref = (week, locale) => `/api/actions/finance/settlem
 
 /** Opens a print view (PDF, D16) in a new tab. */
 export function openPrint(href) {
-  if (typeof window !== 'undefined') window.open(href, '_blank', 'noopener')
+  if (typeof window !== 'undefined') window.open(withBase(href), '_blank', 'noopener')
 }
 
 /** Fetches a file (CSV) and saves it; throws { code } with the server's error key on a refusal. */

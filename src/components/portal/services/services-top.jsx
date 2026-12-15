@@ -13,15 +13,9 @@ import { TabsRow } from '@/components/portal/page-top'
 import { useRouteTop } from '@/components/portal/pages/route-top'
 import { usePageContext } from '@/components/portal/pages/page-context'
 import { useServices } from './overlays'
+import { downloadHref } from '@/lib/client/download'
 
-function download(href) {
-  const a = document.createElement('a')
-  a.href = href
-  a.rel = 'noopener'
-  document.body.appendChild(a)
-  a.click()
-  a.remove()
-}
+const download = downloadHref
 
 /** exportHref: the CSV URL of the current tab (list / log). service: the detail page's service (+ rights); crumbLabel: its name. */
 export function ServicesTop({ exportHref, service, crumbLabel, primaryOnly = false }) {
