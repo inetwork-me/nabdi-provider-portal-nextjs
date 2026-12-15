@@ -89,14 +89,16 @@ export function DashboardHeader({
         <BreadcrumbList className="flex-nowrap">
           {items.map((c, i) => {
             const last = i === items.length - 1
-            // Below 1024 a 3+ trail collapses to first › … › last (WAVE1_MAP §2, EN 768 detail frames).
-            const middle = items.length > 2 && i > 0 && !last
+            // Below 1024 a 3+ trail collapses to first › … › last (WAVE1_MAP §2, EN 768 detail frames). A crumb with
+            // `keep: true` stays visible (Settings › Permissions 768 2023:4425 draws the full trail, WAVE6_MAP §2).
+            const middle = items.length > 2 && i > 0 && !last && !c.keep
+            const folded = items.slice(1, -1).filter((m) => !m.keep)
             return (
               <React.Fragment key={`${c.label}-${i}`}>
-                {i === 1 && items.length > 2 && (
+                {i === 1 && folded.length > 0 && (
                   <>
                     <BreadcrumbItem className="shrink-0 lg:hidden">
-                      <BreadcrumbEllipsis label={items.slice(1, -1).map((m) => m.label).join(' › ')} />
+                      <BreadcrumbEllipsis label={folded.map((m) => m.label).join(' › ')} />
                     </BreadcrumbItem>
                     <BreadcrumbSeparator className="lg:hidden" />
                   </>

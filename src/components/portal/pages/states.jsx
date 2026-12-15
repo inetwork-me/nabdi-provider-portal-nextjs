@@ -3,7 +3,7 @@
 // Empty · Loading · Error states per module (WAVE1_MAP §3), DS parts only (Card + Empty + Skeleton + Button).
 // Common pattern: one centred Card, a 48 round icon circle (primary-soft; Error = destructive-soft + danger), Title,
 // Body sm muted, then the action(s). Error buttons: «جرّب مرة ثانية» (refresh, primary, rightmost in AR) +
-// «كلّم الدعم» (headphone, outline → /help). Bookings Error = one outline «جرّب مرة ثانية» (FIGMA).
+// «كلّم الدعم» (headphone, outline → the Support dialog, Q39). Bookings Error = one outline «جرّب مرة ثانية» (FIGMA).
 // The page top (crumbs, tabs row, actions) stays above every state: the caller renders <RouteTop> first.
 import * as React from 'react'
 import { useTranslations } from 'next-intl'
@@ -17,6 +17,7 @@ import { Card } from '@/components/ui/card'
 import { Empty } from '@/components/ui/empty'
 import { Skeleton, SkeletonLines } from '@/components/ui/skeleton'
 import { SimpleTooltip } from '@/components/ui/tooltip'
+import { SupportButton } from '@/components/portal/help/support-button'
 import { usePageContext } from './page-context'
 import { allowed } from './route-top'
 import { MODULES, moduleOfHref } from './routes'
@@ -78,6 +79,9 @@ export function ModuleError({ moduleKey, onRetry }) {
   return <ErrorWithIcon ns={mod.ns} retryOnly={mod.errorRetryOnly} onRetry={onRetry} />
 }
 
+/** The Help topic a module's «كلّم الدعم» presets in the Support dialog (Q39); other modules leave it empty. */
+const SUPPORT_TOPIC = { bookings: 'bookings', schedule: 'schedule', services: 'services', homeCare: 'homeCare', finance: 'finance', settings: 'settings' }
+
 /** ns = the module namespace (or 'dashboard'); retryOnly = Bookings (one outline Try again). */
 export function ErrorWithIcon({ ns, retryOnly = false, onRetry }) {
   const t = useTranslations(ns)
@@ -100,12 +104,7 @@ export function ErrorWithIcon({ ns, retryOnly = false, onRetry }) {
             </Button>
           ) : (
             <ActionGroup className="justify-center">
-              <Button variant="outline" asChild>
-                <Link href="/help?support=1">
-                  <Icon name="headphone" size={16} />
-                  {tc('contactSupport')}
-                </Link>
-              </Button>
+              <SupportButton preset={SUPPORT_TOPIC[ns] ? { topic: SUPPORT_TOPIC[ns] } : undefined} />
               <Button onClick={onRetry}>
                 <Icon name="refresh" size={16} />
                 {tc('tryAgain')}

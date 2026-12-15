@@ -11,7 +11,7 @@
 //   Empty (InCardEmpty).
 import { useTranslations } from 'next-intl'
 import { cn } from '@/lib/utils'
-import { Link, usePathname } from '@/i18n/navigation'
+import { usePathname } from '@/i18n/navigation'
 import { Icon } from '@/components/icons'
 import { ActionGroup } from '@/components/nabdi/page-header'
 import { Button } from '@/components/ui/button'
@@ -19,6 +19,7 @@ import { Card } from '@/components/ui/card'
 import { Empty } from '@/components/ui/empty'
 import { Skeleton } from '@/components/ui/skeleton'
 import { PageStack } from '@/components/portal/pages/module-page'
+import { SupportButton } from '@/components/portal/help/support-button'
 import { ScheduleTop } from './schedule-top'
 
 /** Which Schedule view a pathname is: 'workingDays' | 'staff' | 'rules' | 'leave' | 'detail'. */
@@ -175,12 +176,7 @@ export function ScheduleError({ view, onRetry }) {
           <p className="type-body-sm text-balance text-muted-foreground">{t('error.body')}</p>
         </div>
         <ActionGroup className="justify-center">
-          <Button variant="outline" asChild>
-            <Link href="/help">
-              <Icon name="headphone" size={16} />
-              {tc('contactSupport')}
-            </Link>
-          </Button>
+          <SupportButton preset={{ topic: 'schedule' }} />
           <Button onClick={onRetry}>
             <Icon name="refresh" size={16} />
             {tc('tryAgain')}

@@ -730,5 +730,533 @@
       ]
     }
   ],
-  "frames": []
+  "frames": [
+    {
+      "file": "C WgW8TmYfbGcn6XhGnMy2Ux",
+      "page": "2002:4",
+      "frame": "Settings · Facility info",
+      "route": "/settings",
+      "ar": {
+        "768": "2019:925",
+        "1440": "2019:55"
+      },
+      "en": {
+        "768": "2031:9596",
+        "1440": "2031:8469"
+      },
+      "code": [
+        "src/components/portal/settings/facility/facility-view.jsx"
+      ]
+    },
+    {
+      "file": "C WgW8TmYfbGcn6XhGnMy2Ux",
+      "page": "2002:4",
+      "frame": "Settings · Branches",
+      "route": "/settings/branches",
+      "ar": {
+        "768": "2020:1532",
+        "1440": "2020:1004"
+      },
+      "en": {
+        "768": "2031:11104",
+        "1440": "2031:10398"
+      },
+      "code": [
+        "src/components/portal/settings/branches/branches-view.jsx"
+      ]
+    },
+    {
+      "file": "C WgW8TmYfbGcn6XhGnMy2Ux",
+      "page": "2002:4",
+      "frame": "Settings · Clinics & specialties",
+      "route": "/settings/clinics",
+      "ar": {
+        "768": "2020:2483",
+        "1440": "2020:1902"
+      },
+      "en": {
+        "768": "2031:12427",
+        "1440": "2031:11630"
+      },
+      "code": [
+        "src/components/portal/settings/clinics/clinics-view.jsx"
+      ]
+    },
+    {
+      "file": "C WgW8TmYfbGcn6XhGnMy2Ux",
+      "page": "2002:4",
+      "frame": "Settings · Users & permissions",
+      "route": "/settings/users",
+      "ar": {
+        "768": "2023:2978",
+        "1440": "2023:2083"
+      },
+      "en": {
+        "768": "2031:14031",
+        "1440": "2031:13031"
+      },
+      "code": [
+        "src/components/portal/settings/users/users-view.jsx"
+      ]
+    },
+    {
+      "file": "C WgW8TmYfbGcn6XhGnMy2Ux",
+      "page": "2002:4",
+      "frame": "Settings · Permissions",
+      "route": "/settings/users/permissions",
+      "ar": {
+        "768": "2023:4425",
+        "1440": "2023:3663"
+      },
+      "en": {
+        "768": "2031:15835",
+        "1440": "2031:14833"
+      },
+      "code": [
+        "src/components/portal/settings/permissions/permissions-view.jsx",
+        "src/components/portal/permissions-matrix.jsx"
+      ]
+    },
+    {
+      "file": "C WgW8TmYfbGcn6XhGnMy2Ux",
+      "page": "2002:4",
+      "frame": "Settings · Contract & commission",
+      "route": "/settings/contract",
+      "ar": {
+        "768": "2024:4000",
+        "1440": "2024:3482"
+      },
+      "en": {
+        "768": "2031:17379",
+        "1440": "2031:16680"
+      },
+      "code": [
+        "src/components/portal/settings/contract/contract-view.jsx"
+      ]
+    },
+    {
+      "file": "C WgW8TmYfbGcn6XhGnMy2Ux",
+      "page": "2002:4",
+      "frame": "Settings · Bank & collection",
+      "route": "/settings/bank",
+      "ar": {
+        "768": "2024:4839",
+        "1440": "2024:4369"
+      },
+      "en": {
+        "768": "2031:18645",
+        "1440": "2031:17922"
+      },
+      "code": [
+        "src/components/portal/settings/bank/bank-view.jsx"
+      ]
+    },
+    {
+      "file": "C WgW8TmYfbGcn6XhGnMy2Ux",
+      "page": "2002:4",
+      "frame": "Settings · Notification settings",
+      "route": "/settings/notifications",
+      "ar": {
+        "768": "2025:5195",
+        "1440": "2025:4511"
+      },
+      "en": {
+        "768": "2031:20079",
+        "1440": "2031:19212"
+      },
+      "code": [
+        "src/components/portal/settings/prefs/prefs-view.jsx"
+      ]
+    },
+    {
+      "file": "C WgW8TmYfbGcn6XhGnMy2Ux",
+      "page": "2002:4",
+      "frame": "Settings · Booking channels",
+      "route": "/settings/channels",
+      "ar": {
+        "768": "2025:6212",
+        "1440": "2025:5723"
+      },
+      "en": {
+        "768": "2031:21518",
+        "1440": "2031:20786"
+      },
+      "code": [
+        "src/components/portal/settings/channels/channels-view.jsx"
+      ]
+    },
+    {
+      "file": "C WgW8TmYfbGcn6XhGnMy2Ux",
+      "page": "2002:4",
+      "frame": "Settings · Loading (1440)",
+      "route": "/settings/* (loading)",
+      "ar": "2029:9924",
+      "en": "2031:26257",
+      "code": [
+        "src/components/portal/pages/states.jsx",
+        "src/components/portal/settings/contract/section-frame.jsx"
+      ]
+    },
+    {
+      "file": "C WgW8TmYfbGcn6XhGnMy2Ux",
+      "page": "2002:4",
+      "frame": "Settings · Error (1440)",
+      "route": "/settings/* (error)",
+      "ar": "2029:10842",
+      "en": "2031:27557",
+      "code": [
+        "src/components/portal/pages/states.jsx",
+        "src/components/portal/settings/contract/section-frame.jsx"
+      ]
+    },
+    {
+      "file": "C WgW8TmYfbGcn6XhGnMy2Ux",
+      "page": "2002:4",
+      "frame": "Notifications · All",
+      "route": "/notifications",
+      "ar": {
+        "768": "2026:6204",
+        "1440": "2026:5575"
+      },
+      "en": {
+        "768": "2031:22899",
+        "1440": "2031:22097"
+      },
+      "code": [
+        "src/components/portal/notifications/notifications-view.jsx"
+      ]
+    },
+    {
+      "file": "C WgW8TmYfbGcn6XhGnMy2Ux",
+      "page": "2002:4",
+      "frame": "Notifications · Unread",
+      "route": "/notifications?tab=unread",
+      "ar": {
+        "768": "2026:7120",
+        "1440": "2026:6667"
+      },
+      "en": {
+        "768": "2031:24206",
+        "1440": "2031:23523"
+      },
+      "code": [
+        "src/components/portal/notifications/notifications-view.jsx"
+      ]
+    },
+    {
+      "file": "C WgW8TmYfbGcn6XhGnMy2Ux",
+      "page": "2002:4",
+      "frame": "Notifications · Empty (Unread, 1440)",
+      "route": "/notifications?tab=unread",
+      "ar": "2029:10414",
+      "en": "2031:26946",
+      "code": [
+        "src/components/portal/notifications/notifications-view.jsx"
+      ]
+    },
+    {
+      "file": "C WgW8TmYfbGcn6XhGnMy2Ux",
+      "page": "2002:4",
+      "frame": "Help · Center",
+      "route": "/help",
+      "ar": {
+        "768": "2027:7307",
+        "1440": "2027:6668"
+      },
+      "en": {
+        "768": "2031:25574",
+        "1440": "2031:24751"
+      },
+      "code": [
+        "src/components/portal/help/help-view.jsx"
+      ]
+    },
+    {
+      "file": "C WgW8TmYfbGcn6XhGnMy2Ux",
+      "page": "2002:4",
+      "frame": "Sheet · Branch",
+      "route": "/settings/branches",
+      "ar": "2029:7524",
+      "en": "2031:28171",
+      "code": [
+        "src/components/portal/settings/branches/branch-sheet.jsx"
+      ]
+    },
+    {
+      "file": "C WgW8TmYfbGcn6XhGnMy2Ux",
+      "page": "2002:4",
+      "frame": "Sheet · Clinic",
+      "route": "/settings/clinics",
+      "ar": "2029:7838",
+      "en": "2031:28299",
+      "code": [
+        "src/components/portal/settings/clinics/clinic-sheet.jsx"
+      ]
+    },
+    {
+      "file": "C WgW8TmYfbGcn6XhGnMy2Ux",
+      "page": "2002:4",
+      "frame": "Sheet · Invite",
+      "route": "/settings/users",
+      "ar": "2029:8001",
+      "en": "2031:28384",
+      "code": [
+        "src/components/portal/settings/users/user-overlays.jsx"
+      ]
+    },
+    {
+      "file": "C WgW8TmYfbGcn6XhGnMy2Ux",
+      "page": "2002:4",
+      "frame": "Dialog · Change bank",
+      "route": "/settings/bank",
+      "ar": "2029:8317",
+      "en": "2031:28500",
+      "code": [
+        "src/components/portal/settings/bank/change-bank-dialog.jsx"
+      ]
+    },
+    {
+      "file": "C WgW8TmYfbGcn6XhGnMy2Ux",
+      "page": "2002:4",
+      "frame": "Menu · User",
+      "route": "/settings/users",
+      "ar": "2029:9030",
+      "en": "2031:28732",
+      "code": [
+        "src/components/portal/settings/users/users-view.jsx"
+      ]
+    },
+    {
+      "file": "C WgW8TmYfbGcn6XhGnMy2Ux",
+      "page": "2002:4",
+      "frame": "Menu · Branch",
+      "route": "/settings/branches",
+      "ar": "2029:9179",
+      "en": "2031:28790",
+      "code": [
+        "src/components/portal/settings/branches/branches-view.jsx"
+      ]
+    },
+    {
+      "file": "C WgW8TmYfbGcn6XhGnMy2Ux",
+      "page": "2002:4",
+      "frame": "Menu · Clinic",
+      "route": "/settings/clinics",
+      "ar": "2029:9317",
+      "en": "2031:28836",
+      "code": [
+        "src/components/portal/settings/clinics/clinics-view.jsx"
+      ]
+    },
+    {
+      "file": "C WgW8TmYfbGcn6XhGnMy2Ux",
+      "page": "2002:4",
+      "frame": "Menu · Sections (tablet)",
+      "route": "/settings/*",
+      "ar": "2030:8652",
+      "en": "2031:29180",
+      "code": [
+        "src/components/portal/section-nav.jsx"
+      ]
+    },
+    {
+      "file": "C WgW8TmYfbGcn6XhGnMy2Ux",
+      "page": "2002:4",
+      "frame": "Alert · Pause user",
+      "route": "/settings/users",
+      "ar": "2029:9456",
+      "en": "2031:28882",
+      "code": [
+        "src/components/portal/settings/users/user-overlays.jsx"
+      ]
+    },
+    {
+      "file": "C WgW8TmYfbGcn6XhGnMy2Ux",
+      "page": "2002:4",
+      "frame": "Alert · Not me",
+      "route": "/notifications",
+      "ar": "2029:9512",
+      "en": "2031:28910",
+      "code": [
+        "src/components/portal/notifications/notifications-view.jsx"
+      ]
+    },
+    {
+      "file": "C WgW8TmYfbGcn6XhGnMy2Ux",
+      "page": "2002:4",
+      "frame": "Dialog · Support",
+      "route": "(app) layout · /help?support=1",
+      "ar": "2029:8528",
+      "en": "2031:28587",
+      "code": [
+        "src/components/portal/help/support-provider.jsx",
+        "src/components/portal/help/support-button.jsx"
+      ]
+    },
+    {
+      "file": "C WgW8TmYfbGcn6XhGnMy2Ux",
+      "page": "2002:4",
+      "frame": "Sheet · Article",
+      "route": "/help",
+      "ar": "2029:8681",
+      "en": "2031:28660",
+      "code": [
+        "src/components/portal/help/article-sheet.jsx"
+      ]
+    },
+    {
+      "file": "C WgW8TmYfbGcn6XhGnMy2Ux",
+      "page": "2002:4",
+      "frame": "Toast · saved",
+      "route": "notify (Sonner)",
+      "ar": "2029:9628",
+      "en": "2031:28934",
+      "code": [
+        "src/components/nabdi/notify.js"
+      ]
+    },
+    {
+      "file": "C WgW8TmYfbGcn6XhGnMy2Ux",
+      "page": "2002:4",
+      "frame": "Toast · branch",
+      "route": "notify (Sonner)",
+      "ar": "2029:9650",
+      "en": "2031:28961",
+      "code": [
+        "src/components/nabdi/notify.js"
+      ]
+    },
+    {
+      "file": "C WgW8TmYfbGcn6XhGnMy2Ux",
+      "page": "2002:4",
+      "frame": "Toast · clinic",
+      "route": "notify (Sonner)",
+      "ar": "2029:9672",
+      "en": "2031:28977",
+      "code": [
+        "src/components/nabdi/notify.js"
+      ]
+    },
+    {
+      "file": "C WgW8TmYfbGcn6XhGnMy2Ux",
+      "page": "2002:4",
+      "frame": "Toast · invite",
+      "route": "notify (Sonner)",
+      "ar": "2029:9694",
+      "en": "2031:28993",
+      "code": [
+        "src/components/nabdi/notify.js"
+      ]
+    },
+    {
+      "file": "C WgW8TmYfbGcn6XhGnMy2Ux",
+      "page": "2002:4",
+      "frame": "Toast · resent",
+      "route": "notify (Sonner)",
+      "ar": "2029:9722",
+      "en": "2031:29009",
+      "code": [
+        "src/components/nabdi/notify.js"
+      ]
+    },
+    {
+      "file": "C WgW8TmYfbGcn6XhGnMy2Ux",
+      "page": "2002:4",
+      "frame": "Toast · perms",
+      "route": "notify (Sonner)",
+      "ar": "2029:9744",
+      "en": "2031:29036",
+      "code": [
+        "src/components/nabdi/notify.js"
+      ]
+    },
+    {
+      "file": "C WgW8TmYfbGcn6XhGnMy2Ux",
+      "page": "2002:4",
+      "frame": "Toast · bank",
+      "route": "notify (Sonner)",
+      "ar": "2029:9766",
+      "en": "2031:29052",
+      "code": [
+        "src/components/nabdi/notify.js"
+      ]
+    },
+    {
+      "file": "C WgW8TmYfbGcn6XhGnMy2Ux",
+      "page": "2002:4",
+      "frame": "Toast · allread",
+      "route": "notify (Sonner)",
+      "ar": "2029:9788",
+      "en": "2031:29068",
+      "code": [
+        "src/components/nabdi/notify.js"
+      ]
+    },
+    {
+      "file": "C WgW8TmYfbGcn6XhGnMy2Ux",
+      "page": "2002:4",
+      "frame": "Toast · ticket",
+      "route": "notify (Sonner)",
+      "ar": "2029:9810",
+      "en": "2031:29084",
+      "code": [
+        "src/components/nabdi/notify.js"
+      ]
+    },
+    {
+      "file": "C WgW8TmYfbGcn6XhGnMy2Ux",
+      "page": "2002:4",
+      "frame": "Toast · copied",
+      "route": "notify (Sonner)",
+      "ar": "2029:9832",
+      "en": "2031:29100",
+      "code": [
+        "src/components/nabdi/notify.js"
+      ]
+    },
+    {
+      "file": "C WgW8TmYfbGcn6XhGnMy2Ux",
+      "page": "2002:4",
+      "frame": "Toast · paused",
+      "route": "notify (Sonner)",
+      "ar": "2029:9854",
+      "en": "2031:29116",
+      "code": [
+        "src/components/nabdi/notify.js"
+      ]
+    },
+    {
+      "file": "C WgW8TmYfbGcn6XhGnMy2Ux",
+      "page": "2002:4",
+      "frame": "Toast · session",
+      "route": "notify (Sonner)",
+      "ar": "2029:9876",
+      "en": "2031:29132",
+      "code": [
+        "src/components/nabdi/notify.js"
+      ]
+    },
+    {
+      "file": "C WgW8TmYfbGcn6XhGnMy2Ux",
+      "page": "2002:4",
+      "frame": "Toast · tour",
+      "route": "notify (Sonner)",
+      "ar": "2029:9898",
+      "en": "2031:29148",
+      "code": [
+        "src/components/nabdi/notify.js"
+      ]
+    },
+    {
+      "file": "C WgW8TmYfbGcn6XhGnMy2Ux",
+      "page": "2002:4",
+      "frame": "Toast · feedback",
+      "route": "notify (Sonner)",
+      "ar": "2029:9920",
+      "en": "2031:29164",
+      "code": [
+        "src/components/nabdi/notify.js"
+      ]
+    }
+  ]
 }

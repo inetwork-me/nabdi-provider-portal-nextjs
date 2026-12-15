@@ -11,7 +11,9 @@ import { useSearchParams } from 'next/navigation'
 import { usePathname } from '@/i18n/navigation'
 
 import { notify } from '@/components/nabdi/notify'
+import { useModuleAction } from '@/hooks/use-module-action'
 import { PageCrumbs } from '@/components/portal/app-shell/page-crumbs'
+import { useSupport } from '@/components/portal/help/support-provider'
 import { TabsRow } from '@/components/portal/page-top'
 import { usePageContext } from './page-context'
 import { MODULES, matchRoute, fillPath, moduleOfHref } from './routes'
@@ -65,7 +67,9 @@ export function useRouteTop({ crumbLabel } = {}) {
       trail.push({ label: t(`${ns}.${c.label}`, values), href: c.href && fillPath(c.href, params) })
     }
   }
-  const crumbs = trail.map((c, i) => (i === trail.length - 1 ? { label: c.label } : c))
+  // Settings keeps its full trail at 768 (Figma 2023:4425 «الرئيسية › بيانات المنشأة › الصلاحيات»; WAVE6_MAP §2).
+  const keep = route.module === 'settings'
+  const crumbs = trail.map((c, i) => (i === trail.length - 1 ? { label: c.label } : keep ? { ...c, keep: true } : c))
 
   const actions = route.actions && {
     export: route.actions.export && withExportIcon(resolve(route.actions.export, params)),
@@ -113,13 +117,47 @@ function RouteTabsRow({ mod, value, ...rest }) {
 }
 
 /**
+ * Wave 6 connect: the Notifications and Help tops on their Loading / Error screens (the pages' own tops replace this
+ * once loaded) run the real actions instead of the Wave 1 «قريب» stub: «علّم الكل مقروء» → notifications/read (hidden
+ * when the shell count says nothing is unread, as on the page), «جولة سريعة» → help/tour-start (firstDay), «كلّم الدعم»
+ * → the Support dialog.
+ */
+function useWiredActions(route, actions) {
+  const t = useTranslations()
+  const { counts } = usePageContext()
+  const support = useSupport()
+  const notes = useModuleAction('notifications')
+  const help = useModuleAction('help')
+  if (!actions || !route) return actions
+  if (route.module === 'notifications') {
+    const unread = counts?.notifications
+    const markAll = () =>
+      notes.run('read', { all: true }, { success: (r) => [t('notifications.toasts.allRead.title'), t('notifications.toasts.allRead.body', { count: r?.marked ?? unread ?? 0 })] })
+    return {
+      ...actions,
+      primary: actions.primary && unread !== 0 ? { ...actions.primary, onClick: markAll, disabled: notes.pending, loading: notes.pending } : undefined,
+    }
+  }
+  if (route.module === 'help') {
+    const tour = () => help.run('tour-start', { tour: 'firstDay' }, { success: [t('help.toasts.tour.title'), t('help.toasts.tour.body')], tone: 'info', refresh: false })
+    return {
+      ...actions,
+      secondary: actions.secondary && { ...actions.secondary, onClick: tour, disabled: help.pending },
+      primary: actions.primary && { ...actions.primary, onClick: () => (support ? support.open() : notify.info(t('common.comingSoon'))) },
+    }
+  }
+  return actions
+}
+
+/**
  * The page top. primaryOnly: the state frames of Schedule (Staff) and Services show only the primary.
  */
 export function RouteTop({ crumbLabel, primaryOnly = false }) {
   const top = useRouteTop({ crumbLabel })
+  const wired = useWiredActions(top?.route, top?.actions)
   if (!top) return null
   const { route, module: mod, crumbs, tabLabel } = top
-  let { actions } = top
+  let actions = wired
   if (primaryOnly && actions) actions = { primary: actions.primary }
   return (
     <>
