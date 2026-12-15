@@ -2,10 +2,9 @@
   "ui": {
     "next": "Next",
     "back": "Back",
-    "close": "Close tour",
-    "done": "Done",
+    "close": "Close",
     "stepOf": "Step {n} of {total}",
-    "nothingHere": "Nothing here right now, but this is where it shows",
+    "nothingHere": "Nothing here right now, but this is where it shows. Press Next to carry on.",
     "finished": {
       "title": "Tour finished",
       "body": "You can replay it from Help any time."
@@ -17,34 +16,51 @@
       "home-services": "home services"
     },
     "everyone": "Everyone",
-    "rolesLabel": "Who this tour is for"
+    "rolesLabel": "Who this tour is for",
+    "end": "End tour",
+    "finish": "Finish",
+    "waiting": "Waiting for you…",
+    "looking": "Finding it…",
+    "explainNote": "We can't show you this step right now because there's no data for it, but this is what you'd do here. Press Next to carry on.",
+    "explainedDone": "Some steps were only explained, because their data wasn't there during the tour.",
+    "keysHint": "Press → for the next step.",
+    "again": "Take it again",
+    "allTours": "All tours",
+    "doneTitle": "Nice! Tour finished"
   },
   "firstDay": {
     "title": "Your first day in the portal",
+    "done": "You know the menu, branches, notifications and your account now. Every task in the portal has a tour; find them in Help.",
     "steps": {
-      "1": {
+      "nav": {
         "title": "Menu",
-        "body": "Move between the portal's sections from here: bookings, schedule, services and more."
+        "text": "Move between the portal's sections from here: bookings, schedule, services and more. Press Next.",
+        "missing": "The menu is folded away on this screen, but it's how you move between sections. Press Next to carry on."
       },
-      "2": {
-        "title": "Branch",
-        "body": "Tap here to switch branches; every number follows the branch you pick."
+      "branch": {
+        "title": "Your branches",
+        "text": "Click the branch name to see your branches. Pick one or close the list; every number follows the branch you pick.",
+        "missing": "You can't switch branches from this screen, but this is where you pick the branch you work on. Press Next to carry on."
       },
-      "3": {
-        "title": "Bookings status",
-        "body": "See whether the branch is taking Nabdi bookings, and pause or resume them here."
+      "status": {
+        "title": "Taking bookings",
+        "text": "See whether the branch is taking Nabdi bookings, and pause or resume them here. Press Next."
       },
-      "4": {
+      "bell": {
         "title": "Notifications",
-        "body": "Tap here to see new requests and alerts that need you."
+        "text": "Click the bell to see new requests and alerts that need you."
       },
-      "5": {
+      "account": {
         "title": "Your account",
-        "body": "Your profile, settings and sign-out are here."
+        "text": "Click your name. Your profile and notification preferences are here, and \"Quick tour\" runs the tour for the page you are on."
       },
-      "6": {
+      "help": {
         "title": "Help",
-        "body": "Need something? Articles, tours and support are all here."
+        "text": "Click \"Help\" in the menu or in your account menu."
+      },
+      "tours": {
+        "title": "A tour for every task",
+        "text": "Here you find a tour for every task your role does. Press \"Start\" on any of them whenever you like."
       }
     }
   },
@@ -53,44 +69,56 @@
     "steps": {
       "1": {
         "title": "Bookings status",
-        "body": "Tap here to pause Nabdi bookings for a while."
+        "text": "Tap here to pause Nabdi bookings for a while."
       },
       "2": {
         "title": "How long",
-        "body": "Pick how long: one hour, until the end of the day, or until you turn it back on."
+        "text": "Pick how long: one hour, until the end of the day, or until you turn it back on."
       },
       "3": {
         "title": "Confirm",
-        "body": "Tap here to pause. Bookings already made stay as they are."
+        "text": "Tap here to pause. Bookings already made stay as they are."
       },
       "4": {
         "title": "Bookings paused",
-        "body": "While bookings are paused this bar stays on top; resume from it in one tap."
+        "text": "While bookings are paused this bar stays on top; resume from it in one tap."
       }
     }
   },
   "reply-request": {
     "title": "Accept or decline a Nabdi request",
+    "done": "You accepted a request, so the appointment is confirmed, and declined another one; the patient got the reason. Both left New requests.",
     "steps": {
-      "1": {
+      "requests": {
         "title": "New requests",
-        "body": "Nabdi booking requests land here; reply to each one within 15 minutes."
+        "text": "Nabdi booking requests land here; reply to each one within 15 minutes. This tour accepts one request and declines one on the demo data. Press Next."
       },
-      "2": {
+      "countdown": {
         "title": "Time left",
-        "body": "This timer shows how long you have to reply. Once it runs out you can't reply."
+        "text": "This timer shows how long you have to reply. When it runs out, we offer the request to another provider.",
+        "missing": "No requests are waiting for you right now. When one comes in, it shows here with its timer. Press Next to carry on."
       },
-      "3": {
-        "title": "Accept",
-        "body": "Tap here to accept before time runs out; the appointment is confirmed straight away."
+      "accept": {
+        "title": "Accept the request",
+        "text": "Click \"Accept\" to accept this request. The appointment is confirmed straight away and we tell the patient.",
+        "missing": "There is no request to accept right now, but this is where you click \"Accept\" to confirm it. Press Next to carry on."
       },
-      "4": {
-        "title": "Decline",
-        "body": "If the slot doesn't work for you, tap here and pick a reason."
+      "decline": {
+        "title": "Decline a request",
+        "text": "The next request doesn't work for you? Click \"Decline\".",
+        "missing": "No request is left to decline right now, but this is where you click \"Decline\" and pick a reason. Press Next to carry on."
       },
-      "5": {
+      "reason": {
         "title": "Reason",
-        "body": "Pick a reason so the patient knows; you can add a note too."
+        "text": "Pick a reason so the patient knows; you can add a note too. Then press Next."
+      },
+      "confirm": {
+        "title": "Decline the request",
+        "text": "Click \"Decline request\". We tell the patient why and suggest other open times."
+      },
+      "list": {
+        "title": "The booking you accepted",
+        "text": "Click \"List\" to see the booking you accepted with the rest of your bookings."
       }
     }
   },
@@ -99,27 +127,27 @@
     "steps": {
       "1": {
         "title": "New booking",
-        "body": "Tap here to book an appointment yourself, by phone or at the desk."
+        "text": "Tap here to book an appointment yourself, by phone or at the desk."
       },
       "2": {
         "title": "Pick the patient",
-        "body": "Search by name or file number and pick the patient."
+        "text": "Search by name or file number and pick the patient."
       },
       "3": {
         "title": "Pick the service",
-        "body": "Next you choose the service; its price shows in the summary."
+        "text": "Next you choose the service; its price shows in the summary."
       },
       "4": {
         "title": "Pick the doctor",
-        "body": "You see the doctors who offer it and each one's next free time."
+        "text": "You see the doctors who offer it and each one's next free time."
       },
       "5": {
         "title": "Pick the time",
-        "body": "Choose a day and time from the free slots only."
+        "text": "Choose a day and time from the free slots only."
       },
       "6": {
         "title": "Confirm",
-        "body": "Press here after each step; on the last one it confirms the booking."
+        "text": "Press here after each step; on the last one it confirms the booking."
       }
     }
   },
@@ -128,23 +156,23 @@
     "steps": {
       "1": {
         "title": "Bookings list",
-        "body": "Every booking is here; filter by date, status and clinic."
+        "text": "Every booking is here; filter by date, status and clinic."
       },
       "2": {
         "title": "Open a booking",
-        "body": "Tap a booking to see its details."
+        "text": "Tap a booking to see its details."
       },
       "3": {
         "title": "Reschedule",
-        "body": "Tap here to move the appointment to another free time."
+        "text": "Tap here to move the appointment to another free time."
       },
       "4": {
         "title": "Cancel",
-        "body": "If the patient no longer wants it, tap here to cancel."
+        "text": "If the patient no longer wants it, tap here to cancel."
       },
       "5": {
         "title": "Confirm cancelling",
-        "body": "Check the appointment, then tap here to confirm."
+        "text": "Check the appointment, then tap here to confirm."
       }
     }
   },
@@ -153,23 +181,23 @@
     "steps": {
       "1": {
         "title": "Today's check-ins",
-        "body": "Follow today's patients from arrival until they're done."
+        "text": "Follow today's patients from arrival until they're done."
       },
       "2": {
         "title": "Expected",
-        "body": "Patients booked today who haven't arrived yet."
+        "text": "Patients booked today who haven't arrived yet."
       },
       "3": {
         "title": "Check in",
-        "body": "When the patient arrives, tap here to check them in."
+        "text": "When the patient arrives, tap here to check them in."
       },
       "4": {
         "title": "Check-in code",
-        "body": "Ask for the patient's code or scan it, then enter it here."
+        "text": "Ask for the patient's code or scan it, then enter it here."
       },
       "5": {
         "title": "Waiting",
-        "body": "Checked-in patients move here; send them in from this column."
+        "text": "Checked-in patients move here; send them in from this column."
       }
     }
   },
@@ -178,15 +206,15 @@
     "steps": {
       "1": {
         "title": "Expected",
-        "body": "Patients due today who haven't arrived."
+        "text": "Patients due today who haven't arrived."
       },
       "2": {
         "title": "No-show",
-        "body": "Once a patient is 15 minutes late this button shows; tap it to mark a no-show."
+        "text": "Once a patient is 15 minutes late this button shows; tap it to mark a no-show."
       },
       "3": {
         "title": "Confirm",
-        "body": "Tap here to confirm; the booking closes as a no-show."
+        "text": "Tap here to confirm; the booking closes as a no-show."
       }
     }
   },
@@ -195,27 +223,27 @@
     "steps": {
       "1": {
         "title": "In session",
-        "body": "Patients with the doctor right now."
+        "text": "Patients with the doctor right now."
       },
       "2": {
         "title": "Open the case",
-        "body": "Tap here to open the patient's case and write the plan."
+        "text": "Tap here to open the patient's case and write the plan."
       },
       "3": {
         "title": "Add a service",
-        "body": "Tap here to add services and sessions to the plan."
+        "text": "Tap here to add services and sessions to the plan."
       },
       "4": {
         "title": "Treatment plan",
-        "body": "Review the services, sessions and price before you send it."
+        "text": "Review the services, sessions and price before you send it."
       },
       "5": {
         "title": "Save draft",
-        "body": "Not done yet? Tap here and finish later."
+        "text": "Not done yet? Tap here and finish later."
       },
       "6": {
         "title": "Send the plan",
-        "body": "Tap here to send the plan to the patient to approve and pay."
+        "text": "Tap here to send the plan to the patient to approve and pay."
       }
     }
   },
@@ -224,19 +252,19 @@
     "steps": {
       "1": {
         "title": "Payment code",
-        "body": "The patient scans this code or enters it on their phone to pay."
+        "text": "The patient scans this code or enters it on their phone to pay."
       },
       "2": {
         "title": "New code",
-        "body": "A code expires after 10 minutes; get a new one here."
+        "text": "A code expires after 10 minutes; get a new one here."
       },
       "3": {
         "title": "Cash",
-        "body": "If the patient pays cash, tap here to record it."
+        "text": "If the patient pays cash, tap here to record it."
       },
       "4": {
         "title": "Amount",
-        "body": "Enter the amount you received; it must match the plan total."
+        "text": "Enter the amount you received; it must match the plan total."
       }
     }
   },
@@ -245,19 +273,19 @@
     "steps": {
       "1": {
         "title": "Working days",
-        "body": "Set the branch's days and hours here."
+        "text": "Set the branch's days and hours here."
       },
       "2": {
         "title": "Day hours",
-        "body": "For each day: open or closed, from and to, and the break."
+        "text": "For each day: open or closed, from and to, and the break."
       },
       "3": {
         "title": "Special hours",
-        "body": "For Ramadan, Eid and the like, add special hours for a set period."
+        "text": "For Ramadan, Eid and the like, add special hours for a set period."
       },
       "4": {
         "title": "Save",
-        "body": "Tap here to save; the changes apply to upcoming slots."
+        "text": "Tap here to save; the changes apply to upcoming slots."
       }
     }
   },
@@ -266,23 +294,23 @@
     "steps": {
       "1": {
         "title": "Staff schedules",
-        "body": "See everyone's shifts for the week."
+        "text": "See everyone's shifts for the week."
       },
       "2": {
         "title": "The week",
-        "body": "One row per person, one column per day; tap a shift to edit it."
+        "text": "One row per person, one column per day; tap a shift to edit it."
       },
       "3": {
         "title": "Add a shift",
-        "body": "Tap here to add a shift for someone."
+        "text": "Tap here to add a shift for someone."
       },
       "4": {
         "title": "Shift details",
-        "body": "Pick the person, day and hours; you can repeat it every week."
+        "text": "Pick the person, day and hours; you can repeat it every week."
       },
       "5": {
         "title": "Copy last week",
-        "body": "Tap here to copy last week instead of starting over."
+        "text": "Tap here to copy last week instead of starting over."
       }
     }
   },
@@ -291,19 +319,19 @@
     "steps": {
       "1": {
         "title": "Booking rules",
-        "body": "Set the slot length and when patients can book and cancel."
+        "text": "Set the slot length and when patients can book and cancel."
       },
       "2": {
         "title": "Slot length",
-        "body": "Choose the slot length and the gap between slots."
+        "text": "Choose the slot length and the gap between slots."
       },
       "3": {
         "title": "Per clinic",
-        "body": "If a clinic needs a different length, tap here to give it its own."
+        "text": "If a clinic needs a different length, tap here to give it its own."
       },
       "4": {
         "title": "Save rules",
-        "body": "Tap here to save the rules."
+        "text": "Tap here to save the rules."
       }
     }
   },
@@ -312,27 +340,27 @@
     "steps": {
       "1": {
         "title": "Leave",
-        "body": "Leave requests and public holidays live here."
+        "text": "Leave requests and public holidays live here."
       },
       "2": {
         "title": "Add leave",
-        "body": "Tap here to add or request leave."
+        "text": "Tap here to add or request leave."
       },
       "3": {
         "title": "Leave requests",
-        "body": "Every request, its status and how many bookings it affects."
+        "text": "Every request, its status and how many bookings it affects."
       },
       "4": {
         "title": "Approve",
-        "body": "Tap here to approve and choose what happens to affected bookings."
+        "text": "Tap here to approve and choose what happens to affected bookings."
       },
       "5": {
         "title": "Add a holiday",
-        "body": "Tap here to add a public holiday for your branches."
+        "text": "Tap here to add a public holiday for your branches."
       },
       "6": {
         "title": "Holidays",
-        "body": "This year's holidays; booking closes on them for the branches."
+        "text": "This year's holidays; booking closes on them for the branches."
       }
     }
   },
@@ -341,15 +369,15 @@
     "steps": {
       "1": {
         "title": "A conflict",
-        "body": "This means someone has two shifts at the same time in two branches. Tap it to fix it."
+        "text": "This means someone has two shifts at the same time in two branches. Tap it to fix it."
       },
       "2": {
         "title": "How to fix it",
-        "body": "Choose: shorten the shift or cancel the one at the other branch."
+        "text": "Choose: shorten the shift or cancel the one at the other branch."
       },
       "3": {
         "title": "Resolve",
-        "body": "Tap here to apply it."
+        "text": "Tap here to apply it."
       }
     }
   },
@@ -358,23 +386,23 @@
     "steps": {
       "1": {
         "title": "Our services",
-        "body": "All your services and their prices."
+        "text": "All your services and their prices."
       },
       "2": {
         "title": "Add a service",
-        "body": "Tap here to add a new service."
+        "text": "Tap here to add a new service."
       },
       "3": {
         "title": "Service details",
-        "body": "Fill in the name, price, duration and visit type."
+        "text": "Fill in the name, price, duration and visit type."
       },
       "4": {
         "title": "Edit the price",
-        "body": "Edit the price or open the service from this menu."
+        "text": "Edit the price or open the service from this menu."
       },
       "5": {
         "title": "Pending review",
-        "body": "Nabdi reviews new services and price changes within 2 working days."
+        "text": "Nabdi reviews new services and price changes within 2 working days."
       }
     }
   },
@@ -383,15 +411,15 @@
     "steps": {
       "1": {
         "title": "Shown on Nabdi",
-        "body": "Tap here to hide the service from patients or show it again."
+        "text": "Tap here to hide the service from patients or show it again."
       },
       "2": {
         "title": "Service menu",
-        "body": "You can hide it from here too, and see its log."
+        "text": "You can hide it from here too, and see its log."
       },
       "3": {
         "title": "Log",
-        "body": "Every change to your services: who made it and when."
+        "text": "Every change to your services: who made it and when."
       }
     }
   },
@@ -400,27 +428,27 @@
     "steps": {
       "1": {
         "title": "Dispatch",
-        "body": "Assign today's home visits to practitioners here."
+        "text": "Assign today's home visits to practitioners here."
       },
       "2": {
         "title": "Awaiting",
-        "body": "Visits without a practitioner yet, soonest first."
+        "text": "Visits without a practitioner yet, soonest first."
       },
       "3": {
         "title": "Assign",
-        "body": "Tap Assign for the suggested practitioner, or Choose practitioner to pick someone else."
+        "text": "Tap Assign for the suggested practitioner, or Choose practitioner to pick someone else."
       },
       "4": {
         "title": "Auto-assign",
-        "body": "Tap here to assign every visit by distance and free time."
+        "text": "Tap here to assign every visit by distance and free time."
       },
       "5": {
         "title": "Map",
-        "body": "See where the visits and practitioners are on the map."
+        "text": "See where the visits and practitioners are on the map."
       },
       "6": {
         "title": "Practitioners",
-        "body": "Each practitioner's load today: who's free and who's busy."
+        "text": "Each practitioner's load today: who's free and who's busy."
       }
     }
   }

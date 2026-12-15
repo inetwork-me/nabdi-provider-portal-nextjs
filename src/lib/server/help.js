@@ -194,29 +194,33 @@ async function tokenValues(s, user, tokens) {
 const staticPart = (href) => href.split('?')[0].split('/:')[0] || '/'
 
 /**
- * tourPlan(s, tour, user) → { href (start), steps: [{ n, anchor, route (href | null = no row → centred), optional }],
- *   routes: { [n]: href|null }, missing: [token] } — the role's steps (stepsFor, Q18) with every route resolved.
+ * tourPlan(s, tour, user) → { href (start), steps: [PlanStep], routes: { [stepKey]: { route, path } }, missing: [token] }
+ * — the role's steps (stepsFor, Q18) with their :tokens resolved from live data (v2 step format, docs/TOURS.md).
+ * PlanStep = the registry step with `route` / `path` filled; a step whose route or path names a token with no live row
+ * gets route/path null and `noRow: true` (the runner explains it and carries on). Routes are NOT inherited in v2: a step
+ * without a route happens wherever the user is (the previous step took them there).
  * A `/` route goes where `/` sends this user (dashboardRedirect, the Dashboard page's own rule; Wave 7 review M1: a field
- * user lands on /home-care/visits), so the engine never waits on a page the user can't be on.
+ * user lands on /home-care/visits), so the runner never waits on a page the user can't be on.
  */
 export async function tourPlan(s, tour, user = s.user) {
   const steps = stepsFor(tour, s.role)
   const land = landing(s)
-  const raw = []
-  let prev = land(tour.start)
-  for (const st of tour.steps) {
-    prev = land(st.route) ?? prev
-    if (steps.includes(st)) raw.push({ st, route: prev })
-  }
-  const start = land(tour.start)
-  const tokens = [...new Set([start, ...raw.map((r) => r.route)].flatMap(tokensOf))]
+  const tokens = [...new Set(steps.flatMap((st) => [...tokensOf(st.route), ...tokensOf(st.path)]))]
   const values = await tokenValues(s, user, tokens)
+  return planFrom(tour, steps, land, (href) => fillRoute(href, values), tokens.filter((k) => values[k] == null))
+}
+/** stored: routes saved at tour-start ({ [stepKey]: { route, path } }, already filled and landed) instead of fill. */
+function planFrom(tour, steps, land, fill, missing = [], stored = null) {
   const routes = {}
-  const out = raw.map(({ st, route }) => {
-    routes[st.n] = fillRoute(route, values)
-    return { n: st.n, anchor: st.anchor, route: routes[st.n], optional: Boolean(st.optional) }
+  const out = steps.map((st) => {
+    const route = st.route ? (stored ? stored[st.key].route : land(fill(st.route))) : null
+    const path = st.path ? (stored ? stored[st.key].path : land(fill(st.path))) : null
+    const noRow = Boolean((st.route && !route) || (st.path && !path))
+    routes[st.key] = { route, path }
+    return { ...st, route, path, ...(noRow ? { noRow: true } : {}) }
   })
-  return { href: fillRoute(start, values) ?? staticPart(start), steps: out, routes, missing: tokens.filter((k) => values[k] == null) }
+  const first = out[0]?.route ?? land(staticPart(tour.start))
+  return { href: first, steps: out, routes, missing }
 }
 /** route → the page the user actually lands on: `/` (+ query) → dashboardRedirect(s) when it sends them away. */
 const landing = (s) => {
@@ -226,19 +230,20 @@ const landing = (s) => {
 
 /**
  * activeTourFor(s) → the tour this user is running (for the TourProvider, mounted in the app layout), or null:
- * { tour, step (index into steps), steps: [{ n, anchor, route, optional }], href }. Never redirects, never writes.
- * A tour the role can no longer take (permissions changed, module off) reads as null.
+ * { tour, step (index into steps), steps: [PlanStep], href, startedAt }. Never redirects, never writes.
+ * A tour the role can no longer take (permissions changed, module off) reads as null. Routes stored at tour-start are
+ * reused (same rows after a reload); routes stored by Wave 7 (keyed by step number) are re-planned.
  */
 export async function activeTourFor(s) {
   const p = tourProgress(s.user?.prefs)
   if (!p.pending || !s.role) return null
   const t = toursFor(s.role, { hiddenModules: s.hiddenModules ?? [] }).find((x) => x.key === p.pending)
   if (!t) return null
-  const plan = p.routes ? null : await tourPlan(s, t)
-  const land = landing(s) // routes stored before the M1 fix may still say `/`
-  const steps = plan ? plan.steps : stepsFor(t, s.role).map((st) => ({ n: st.n, anchor: st.anchor, route: land(p.routes[st.n] ?? null), optional: Boolean(st.optional) }))
-  const step = Math.min(Math.max(p.step ?? 0, 0), Math.max(steps.length - 1, 0))
-  return { tour: t.key, step, steps, href: plan?.href ?? steps[0]?.route ?? land(staticPart(t.start)) }
+  const mine = stepsFor(t, s.role)
+  const stored = p.routes && mine.every((st) => p.routes[st.key] && typeof p.routes[st.key] === 'object') ? p.routes : null
+  const plan = stored ? planFrom(t, mine, landing(s), null, [], stored) : await tourPlan(s, t)
+  const step = Math.min(Math.max(p.step ?? 0, 0), Math.max(plan.steps.length - 1, 0))
+  return { tour: t.key, step, steps: plan.steps, href: plan.href, startedAt: p.startedAt }
 }
 
 const patchTours = (user, fn) => patchRow('users', user.id, (u) => ({ ...u, prefs: { ...(u.prefs ?? {}), tours: fn(u.prefs?.tours ?? {}) } }))
@@ -261,7 +266,8 @@ export async function startTour({ body, s, now, user }) {
 }
 /**
  * help/tour-step { tour, step } — the engine moved (step = index into the role's steps). 409 notRunning when `tour` isn't
- * the running one; 422 invalidStep outside 0…steps-1. Tours never write anything else (Q25). → { tour, step }
+ * the running one; 422 invalidStep outside 0…steps-1. Only progress is written here (the user's own presses in a v2 tour
+ * make the real changes through the module's actions). → { tour, step }
  */
 export async function stepTour({ body, s, user }) {
   const key = normalizeTourKey(body?.tour)
@@ -273,7 +279,7 @@ export async function stepTour({ body, s, user }) {
   return { tour: key, step: body.step }
 }
 /**
- * help/tour-end { tour, outcome: 'done' | 'closed' } — «خلصت» on the last step (done) or «سكّر الجولة» / Esc (closed).
+ * help/tour-end { tour, outcome: 'done' | 'closed' } — the last step finished (done) or «إنهاء الجولة» / Esc (closed).
  * Clears pending / step / routes and stamps done[tour] or dismissed[tour] = now. 409 notRunning. → { tour, outcome }
  */
 export async function endTour({ body, now, user }) {

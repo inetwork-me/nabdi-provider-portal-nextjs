@@ -1,17 +1,16 @@
 'use client'
 
-// useTourStart() → { start(tourKey), pending } (Wave 7 builder B; same API as the plumbing stub, builder A uses it on
-// the Dashboard Empty «ابدأ الجولة», Help uses it for «جولة سريعة» and the tours card).
-// Inside the app shell it is the TourProvider's start: help/tour-start, then the engine walks the steps (popover,
-// anchors, progress). Outside the provider (no shell) it falls back to the stub: post tour-start and open the route.
+// useTourStart() → { start(tourKey), pending } (Wave 7 API, kept for the Dashboard «ابدأ الجولة», Help «جولة سريعة» and
+// the tours card). Inside the app shell it is the v2 runner's start (tour-host.jsx: help/tour-start, then the runner
+// walks the steps). Outside the provider (no shell) it falls back to posting tour-start and opening the route.
 import * as React from 'react'
 import { useTranslations } from 'next-intl'
 import { useRouter } from '@/i18n/navigation'
 import { useModuleAction } from '@/hooks/use-module-action'
-import { useTour } from './tour-provider'
+import { useTours } from './tour-host'
 
 export function useTourStart() {
-  const tour = useTour()
+  const tours = useTours()
   const t = useTranslations('help')
   const router = useRouter()
   const { run, pending } = useModuleAction('help')
@@ -23,6 +22,6 @@ export function useTourStart() {
     },
     [run, router, t],
   )
-  if (tour) return { start: tour.start, pending: tour.pending }
+  if (tours) return { start: tours.start, pending: tours.pending }
   return { start: fallback, pending }
 }

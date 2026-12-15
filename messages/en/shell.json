@@ -24,7 +24,8 @@
     "password": "Change password",
     "notificationPrefs": "Notification preferences",
     "help": "Help",
-    "logout": "Log out"
+    "logout": "Log out",
+    "quickTour": "Quick tour"
   },
   "header": {
     "search": "Search patients or bookings",

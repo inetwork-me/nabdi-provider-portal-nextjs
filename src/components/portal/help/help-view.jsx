@@ -154,7 +154,7 @@ function ToursCard({ card }) {
     start(key)
   }
   return (
-    <Card className="h-full min-w-0 gap-0 p-0 md:p-0">
+    <Card className="h-full min-w-0 gap-0 p-0 md:p-0" data-tour="help-tours">
       <div className="flex flex-col gap-2 p-4 pb-3 md:p-6 md:pb-4">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <h2 className="type-title text-foreground">{t('title')}</h2>

@@ -85,7 +85,7 @@ export function DeclineDialog({ request, onOpenChange, onDone }) {
           <ResponsiveDialogClose asChild>
             <Button variant="outline">{t('cancel')}</Button>
           </ResponsiveDialogClose>
-          <Button variant="destructive" onClick={confirm} loading={pending}>
+          <Button variant="destructive" onClick={confirm} loading={pending} data-tour="decline-confirm">
             {t('confirm')}
           </Button>
         </ResponsiveDialogFooter>

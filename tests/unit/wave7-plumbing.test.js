@@ -208,9 +208,9 @@ describe('dashboardFor (map §1.3, §6.1) — never redirects', () => {
 })
 
 describe('tour registry (map §2.9, Q18–Q21)', () => {
-  it('33 tours, 147 steps (the map total «132» was a sum slip), ids 0–32, keys = flow keys', () => {
+  it('33 tours, ids 0–32, keys = flow keys (tours v2: firstDay 7 steps, reply-request 7; 150 in all)', () => {
     expect(T.TOURS).toHaveLength(33)
-    expect(T.STEP_COUNT).toBe(147)
+    expect(T.STEP_COUNT).toBe(150)
     expect(T.TOURS.map((t) => t.id)).toEqual(Array.from({ length: 33 }, (_, i) => i))
   })
   it('Q18: full or doing partials, never read', () => {
@@ -221,8 +221,8 @@ describe('tour registry (map §2.9, Q18–Q21)', () => {
     expect(keys('receptionist')).toContain('case-plan')
     expect(keys('coordinator')).toContain('edit-service')
     expect(keys('doctor')).toContain('reply-review')
-    expect(T.stepsFor(T.TOUR_BY_KEY['case-plan'], 'receptionist').map((s) => s.n)).toEqual([1, 2])
-    expect(T.stepsFor(T.TOUR_BY_KEY.firstDay, 'doctor').map((s) => s.n)).toEqual([1, 2, 4, 5, 6])
+    expect(T.stepsFor(T.TOUR_BY_KEY['case-plan'], 'receptionist').map((s) => s.key)).toEqual(['1', '2'])
+    expect(T.stepsFor(T.TOUR_BY_KEY.firstDay, 'doctor').map((s) => s.key)).toEqual(['nav', 'branch', 'bell', 'account', 'help', 'tours'])
     expect(T.tourRoles('reply-review')).toEqual([{ role: 'admin', scope: null }, { role: 'doctor', scope: 'own' }])
     for (const r of ROLES) expect(T.suggestedFor(r)).toHaveLength(4)
     expect(T.suggestedFor('admin').map((t) => t.key)).toEqual(['firstDay', 'reply-request', 'case-plan', 'dispatch'])
@@ -237,7 +237,8 @@ describe('help/tour-* actions (Q22)', () => {
   it('start resolves live routes; step / end store progress per user', async () => {
     const r = await call('tour-start', { tour: 'pay-at-clinic' })
     expect(r.json).toMatchObject({ ok: true, tour: 'pay-at-clinic', href: '/bookings/cases/NB-C-2207/pay', missing: [] })
-    expect(r.json.steps.map((s) => s.anchor)).toEqual(['pay-code', 'pay-newcode', 'pay-cash', 'cash-amount'])
+    expect(r.json.steps.map((s) => s.target)).toEqual(['pay-code', 'pay-newcode', 'pay-cash', 'cash-amount'])
+    expect(r.json.steps.every((s) => s.route === '/bookings/cases/NB-C-2207/pay')).toBe(true)
     expect((await user('u-sarah')).prefs.tours).toMatchObject({ pending: 'pay-at-clinic', step: 0 })
     expect((await call('tour-step', { tour: 'pay-at-clinic', step: 2 })).json).toMatchObject({ ok: true, step: 2 })
     expect((await call('tour-step', { tour: 'pay-at-clinic', step: 9 })).json.error).toBe('invalidStep')
@@ -256,7 +257,8 @@ describe('help/tour-* actions (Q22)', () => {
     expect((await call('tour-start', { tour: 'substitute' })).json.href).toBe('/home-care/visits/NB-HV-4810') // first of today's assigned (12:30)
     expect((await call('tour-start', { tour: 'acceptBooking' })).json.tour).toBe('reply-request')
     const f = await call('tour-start', { tour: 'visit-status' }, { role: 'field' })
-    expect(f.json.steps.at(-1)).toMatchObject({ n: 5, anchor: null })
+    expect(f.json.steps.at(-1)).toMatchObject({ key: '5', advanceOn: 'manual' })
+    expect(f.json.steps.at(-1).target).toBeUndefined()
     expect(f.json.steps[2].route).toMatch(/^\/home-care\/visits\/NB-HV-/)
     expect((await call('tour-start', { tour: 'dispatch' }, { role: 'field' })).status).toBe(403)
     expect((await call('tour-start', { tour: 'contract-bank' }, { role: 'accountant' })).status).toBe(403)
@@ -273,17 +275,19 @@ describe('help/tour-* actions (Q22)', () => {
     expect(f.status).toBe(200)
     expect(f.json.href).toBe('/home-care/visits')
     expect(f.json.steps.length).toBeGreaterThan(0)
-    for (const st of f.json.steps) expect(st.route).toBe('/home-care/visits')
-    expect((await user('u-mona')).prefs.tours.routes).toSatisfy((r) => Object.values(r).every((x) => x === '/home-care/visits'))
+    // v2: routes aren't inherited; the first step's '/' lands on the field user's page, the Help step keeps /help.
+    expect(f.json.steps[0].route).toBe('/home-care/visits')
+    for (const st of f.json.steps) expect(st.route).not.toBe('/')
+    expect((await user('u-mona')).prefs.tours.routes.nav).toEqual({ route: '/home-care/visits', path: null })
     const active = await HELP.activeTourFor(await sessionAs('field'))
     expect(active).toMatchObject({ tour: 'firstDay', step: 0, href: '/home-care/visits' })
-    expect(active.steps.every((st) => st.route === '/home-care/visits')).toBe(true)
-    // progress stored before the fix (routes = '/') reads as the landing page too
-    await updateCollection('users', (rows) => rows.map((u) => (u.id === 'u-mona' ? { ...u, prefs: { ...u.prefs, tours: { ...u.prefs.tours, routes: Object.fromEntries(Object.keys(u.prefs.tours.routes).map((n) => [n, '/'])) } } } : u)))
-    expect((await HELP.activeTourFor(await sessionAs('field'))).steps.map((st) => st.route)).toSatisfy((r) => r.every((x) => x === '/home-care/visits'))
+    expect(active.steps[0].route).toBe('/home-care/visits')
+    // progress stored by Wave 7 (routes keyed by step number, '/') is re-planned: the landing page again
+    await updateCollection('users', (rows) => rows.map((u) => (u.id === 'u-mona' ? { ...u, prefs: { ...u.prefs, tours: { ...u.prefs.tours, routes: { 1: '/', 2: '/' } } } } : u)))
+    expect((await HELP.activeTourFor(await sessionAs('field'))).steps[0].route).toBe('/home-care/visits')
     const a = await call('tour-start', { tour: 'firstDay' }, { role: 'admin' })
     expect(a.json.href).toBe('/')
-    expect(a.json.steps.every((st) => st.route === '/')).toBe(true)
+    expect(a.json.steps.map((st) => st.route)).toEqual(['/', null, null, null, null, null, '/help'])
   })
   it('M1: no tour × role starts or steps on `/` for a role that `/` redirects', async () => {
     for (const role of ROLES) {
@@ -302,7 +306,7 @@ describe('help/tour-* actions (Q22)', () => {
     const card = (await HELP.helpPage(await sessionAs('admin'))).tourCard
     expect(card.total).toBe(32) // visit-status is the field user's only
     expect(card.suggested.map((t) => t.key)).toEqual(['firstDay', 'reply-request', 'case-plan', 'dispatch'])
-    expect(card.suggested[0]).toMatchObject({ done: true, minutes: 3, steps: 6 })
+    expect(card.suggested[0]).toMatchObject({ done: true, minutes: 3, steps: 7 })
     expect(card.groups.map((g) => g.module)).toEqual(T.TOUR_MODULES)
     const doc = (await HELP.helpPage(await sessionAs('doctor'))).tourCard
     expect(doc.groups.flatMap((g) => g.tours).find((t) => t.key === 'reply-review')).toMatchObject({ scope: 'own' })

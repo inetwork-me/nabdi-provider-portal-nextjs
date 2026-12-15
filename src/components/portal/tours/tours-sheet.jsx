@@ -5,9 +5,7 @@
 // each row = TourRow (Sheet + Badge + Button + Separator + IconTile).
 // TourRow is shared with the Help card: icon · title · «3 دقايق · 5 خطوات» · role badges (Q19, with the scope word for
 // partial roles) · «خلصتها» Badge Success Soft (no icon, as drawn) when done · outline button «ابدأ» / «كمّل» (running) / «عيدها» (done).
-import * as React from 'react'
-import { useLocale, useTranslations } from 'next-intl'
-import { ROLES, ROLE_LABELS } from '@/lib/domain/roles'
+import { useTranslations } from 'next-intl'
 import { cn } from '@/lib/utils'
 import { Icon } from '@/components/icons'
 import { IconTile } from '@/components/portal/icon-tile'
@@ -15,23 +13,9 @@ import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
 import { Separator } from '@/components/ui/separator'
 import { Sheet, SheetBody, SheetContent, SheetDescription, SheetHeader, SheetTitle } from '@/components/ui/sheet'
-import { roleBadges } from './tour-engine'
+import { useRoleBadges } from './tour-host'
 
-/** Role badges of a TourRow ({ role, scope }[] from the server). */
-export function useRoleBadges() {
-  const locale = useLocale()
-  const t = useTranslations('tours.ui')
-  return React.useCallback(
-    (roles) =>
-      roleBadges(roles, {
-        labels: Object.fromEntries(ROLES.map((r) => [r, ROLE_LABELS[r]?.[locale] ?? r])),
-        scopeWord: (s) => (t.has(`scope.${s}`) ? t(`scope.${s}`) : s),
-        everyone: t('everyone'),
-        allRoles: ROLES.length,
-      }),
-    [locale, t],
-  )
-}
+export { useRoleBadges }
 
 /** row: tourCard TourRow { key, minutes, steps, roles, done, pending }. */
 export function TourRow({ row, onStart, disabled, className }) {
