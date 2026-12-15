@@ -123,7 +123,7 @@ export function ErrorWithIcon({ ns, retryOnly = false, onRetry }) {
 
 function Kpis({ n = 4 }) {
   return (
-    <div className="grid grid-cols-2 gap-4 lg:grid-cols-4">
+    <div className="grid grid-cols-2 gap-4 max-sm:grid-cols-1 lg:grid-cols-4">
       {Array.from({ length: n }, (_, i) => (
         <Card key={i} className="gap-3">
           <Skeleton className="h-3 w-24" />

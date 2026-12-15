@@ -208,7 +208,7 @@ export function TabsRow({ tabs, value, onValueChange, label, actions, className 
     if (tab?.href) router.push(tab.href)
   }
   return (
-    <div data-slot="tabs-row" className={cn('flex min-w-0 items-center gap-4', hasTabs ? 'justify-between' : 'justify-end', className)}>
+    <div data-slot="tabs-row" className={cn('flex min-w-0 items-center gap-4 max-sm:flex-wrap max-sm:gap-3', hasTabs ? 'justify-between' : 'justify-end', className)}>
       {hasTabs && (
         <Tabs value={value} onValueChange={change} className="min-w-0">
           <TabsList aria-label={label}>

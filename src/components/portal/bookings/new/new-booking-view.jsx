@@ -189,7 +189,7 @@ export function NewBookingView({ data }) {
         <Stepper variant="compact" className="lg:hidden" steps={STEPS.map((k) => ({ label: t(`steps.${k}`) }))} current={step} />
       </Card>
 
-      <div className="grid items-start gap-6 lg:grid-cols-[minmax(0,1fr)_380px] lg:grid-rows-[auto_1fr] lg:gap-4 lg:[grid-template-areas:'main_side'_'footer_side'] [grid-template-areas:'main'_'side'_'footer']">
+      <div className="grid grid-cols-[minmax(0,1fr)] items-start gap-6 lg:grid-cols-[minmax(0,1fr)_380px] lg:grid-rows-[auto_1fr] lg:gap-4 lg:[grid-template-areas:'main_side'_'footer_side'] [grid-template-areas:'main'_'side'_'footer']">
         <section
           ref={mainRef}
           tabIndex={-1}

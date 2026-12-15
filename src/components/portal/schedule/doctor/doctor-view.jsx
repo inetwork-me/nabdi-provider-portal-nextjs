@@ -262,7 +262,7 @@ export function DoctorView({ d, staff, me, requestOnly, today }) {
     <>
       <ScheduleTop actions={actions} crumbLabel={f.name(d.staff)} />
       <Stats d={d} sex={sex} />
-      <div className="grid items-start gap-4 lg:grid-cols-[minmax(0,1fr)_340px]">
+      <div className="grid grid-cols-[minmax(0,1fr)] items-start gap-4 lg:grid-cols-[minmax(0,1fr)_340px]">
         <div className="flex min-w-0 flex-col gap-4 max-lg:contents">
           <div className="max-lg:order-2">
             <Weekly d={d} sex={sex} />

@@ -51,7 +51,7 @@ export function CheckInsView({ today, serverNow }) {
 
   return (
     <>
-      <div className="grid grid-cols-2 gap-4 lg:grid-cols-4">
+      <div className="grid grid-cols-2 gap-4 max-sm:grid-cols-1 lg:grid-cols-4">
         <StatCard label={t('kpi.expected')} icon="calendar-1" value={String(kpis.expected)} caption={t('kpi.expectedSub', { n: String(kpis.nabdi) })} />
         <StatCard label={t('kpi.checkedIn')} icon="tick-circle" value={String(kpis.checkedIn)} caption={t('kpi.checkedInSub', { pct: `${kpis.checkedInPct}%` })} />
         <StatCard
@@ -65,7 +65,7 @@ export function CheckInsView({ today, serverNow }) {
 
       <div className="flex flex-wrap items-center justify-between gap-3">
         <p className="min-w-0 flex-1 type-caption text-muted-foreground">{t('hint')}</p>
-        <div className="flex shrink-0 items-center gap-2">
+        <div className="flex shrink-0 items-center gap-2 max-sm:min-w-0 max-sm:shrink max-sm:flex-wrap">
           {primaryRightmost(
             [
               <GatedButton key="oc" flow="case-plan" need="any" variant="outline" onClick={() => setOpenCase(true)}>

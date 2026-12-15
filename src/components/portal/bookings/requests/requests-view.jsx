@@ -53,7 +53,7 @@ export function RequestsView({ requests, stats, serverNow }) {
         <AlertDescription>{t('requests.sla.body')}</AlertDescription>
       </Alert>
 
-      <div className="grid grid-cols-2 gap-4 lg:grid-cols-4">
+      <div className="grid grid-cols-2 gap-4 max-sm:grid-cols-1 lg:grid-cols-4">
         <StatCard
           label={t('requests.kpi.awaiting')}
           icon="timer-1"

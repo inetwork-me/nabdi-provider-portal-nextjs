@@ -32,7 +32,7 @@ function Status({ children }) {
 
 function StatsSk() {
   return (
-    <div className="grid grid-cols-2 gap-4 lg:grid-cols-4">
+    <div className="grid grid-cols-2 gap-4 max-sm:grid-cols-1 lg:grid-cols-4">
       {Array.from({ length: 4 }, (_, i) => (
         <Card key={i} className="min-h-[146px] items-start gap-3 md:p-5">
           <Skeleton className="h-3.5 w-28" />
@@ -120,7 +120,7 @@ export function SettlementDetailSkeleton() {
 export function StatementsSkeleton() {
   return (
     <Status>
-      <div className="grid grid-cols-2 gap-4 lg:grid-cols-3">
+      <div className="grid grid-cols-2 gap-4 max-sm:grid-cols-1 lg:grid-cols-3">
         {Array.from({ length: 6 }, (_, i) => (
           <Card key={i} className="min-h-[217px] gap-3">
             <div className="flex items-start justify-between">
