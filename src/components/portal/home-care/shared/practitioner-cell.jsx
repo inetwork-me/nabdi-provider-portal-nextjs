@@ -28,7 +28,7 @@ export function PractitionerCell({ practitioner, sub, trailing, size = 'default'
     <div className={cn('flex min-w-0 items-center gap-3', className)}>
       <PractitionerAvatar practitioner={practitioner} size={size} />
       <div className="flex min-w-0 flex-1 flex-col">
-        <span className={cn('type-label-sm text-foreground', wrapName ? 'line-clamp-2 break-words' : 'truncate')}>{pick(practitioner.name, locale)}</span>
+        <span className={cn('type-label-sm text-foreground', wrapName ? 'line-clamp-2 break-words' : 'truncate max-sm:line-clamp-2 max-sm:whitespace-normal max-sm:break-words')}>{pick(practitioner.name, locale)}</span>
         <span className="truncate type-caption text-muted-foreground">{sub ?? (practitioner.profession ? t(practitioner.profession, { sex: practitioner.sex ?? 'm' }) : null)}</span>
       </div>
       {trailing}

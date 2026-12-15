@@ -120,10 +120,11 @@ export function SendToPatient({
     <Card data-slot="send-to-patient" className={cn('h-full gap-4 md:p-6', className)}>
       <div className="flex flex-col gap-1">
         <h3 className="type-title text-foreground">{title ?? T.title[locale]}</h3>
-        {description && <p className="type-caption text-muted-foreground">{description}</p>}
+        {description && <p className="type-body-sm text-muted-foreground">{description}</p>}
       </div>
 
-      <fieldset className="flex flex-col gap-4">
+      {/* A 85:25274: description + channel details Body sm, rows 8 apart (v1.1). */}
+      <fieldset className="flex flex-col gap-2">
         <legend className="sr-only">{title ?? T.title[locale]}</legend>
         {rows.map((c) => {
           const cid = `${id}-${c.key}`
@@ -144,12 +145,12 @@ export function SendToPatient({
                 onCheckedChange={(v) => toggle(c.key, v === true)}
                 aria-describedby={detail ? `${cid}-d` : undefined}
               />
-              <span className="flex min-w-0 flex-col gap-1">
-                <span className={cn('type-body', disabled ? 'text-muted-foreground' : 'text-foreground')}>
+              <span className="flex min-w-0 flex-col gap-0.5">
+                <span className={cn('type-label-sm', disabled ? 'text-muted-foreground' : 'text-foreground')}>
                   {c.label ?? SEND_CHANNELS[c.key]?.[locale]}
                 </span>
                 {detail && (
-                  <span id={`${cid}-d`} className={cn('type-caption', disabled ? 'text-muted-foreground/70' : 'text-muted-foreground')}>
+                  <span id={`${cid}-d`} className={cn('type-body-sm', disabled ? 'text-muted-foreground/70' : 'text-muted-foreground')}>
                     {isContact ? <bdi dir="ltr">{detail}</bdi> : detail}
                   </span>
                 )}
