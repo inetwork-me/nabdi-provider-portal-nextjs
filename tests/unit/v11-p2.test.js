@@ -12,7 +12,16 @@ vi.mock('next/server', () => ({ connection: async () => {} }))
 vi.mock('next/headers', () => ({
   cookies: async () => ({ get: (k) => (k === 'pp_as' && env.role ? { value: env.role } : undefined) }),
 }))
-vi.mock('next-intl/server', () => ({ getLocale: async () => 'en' }))
+// The export reads its labels with getTranslations (status / channel / payment live in messages/<l>/bookings.json).
+vi.mock('next-intl/server', async () => {
+  const { createTranslator } = await import('next-intl')
+  const { readFileSync } = await import('node:fs')
+  const read = (locale, ns) => JSON.parse(readFileSync(`messages/${locale}/${ns}.json`, 'utf8'))
+  return {
+    getLocale: async () => 'en',
+    getTranslations: async ({ locale, namespace }) => createTranslator({ locale, namespace, messages: { [namespace]: read(locale, namespace) } }),
+  }
+})
 vi.mock('@/i18n/navigation', () => ({
   redirect: ({ href, locale }) => {
     throw Object.assign(new Error('REDIRECT'), { href, locale })
