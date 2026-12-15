@@ -22,6 +22,12 @@ export const KINDS = {
 }
 export const NOTIFICATION_KINDS = Object.keys(KINDS)
 export const NOTIFICATION_TABS = ['all', 'unread']
+/**
+ * Org-wide money rows (Wave 6 review M4): the whole-hospital settlement and the bank account. Only the users who see
+ * the whole-hospital money and the bank (finance orgView / bankPage: all branches + admin or accountant) get them.
+ */
+export const ORG_MONEY_KINDS = ['settlement-sent', 'bank-change']
+export const seesOrgMoney = (user, role) => Boolean(user) && user.branchIds === 'all' && ['admin', 'accountant'].includes(role)
 
 /** Where a row (and its action) goes (Q38). Rows without a target → null (news). */
 export function hrefOf(n) {
@@ -43,8 +49,13 @@ export function hrefOf(n) {
  * Who sees a row (Q40): security rows only their user; news everyone; else the role must hold the row's flow
  * (access ≠ none; review rows for a doctor ('own') only on own reviews → `isOwn(n)`), the row's branch must be one of
  * the user's branches (`branchIds`, null = org-wide), and the module of the flow must not be hidden for that branch.
+ * Wave 6 review M4 — a row is never shown when its target can't be opened by the user:
+ *   visit-late for a field user ('own' on track-visit) → only their own visit (`isOwnVisit(n)`);
+ *   settlement-sent / bank-change (org-wide money) → only `seesOrgMoney` users.
+ * M3: a branch in «closing down» mode (branches[].closingModules) keeps its module visible, so the late-visit row of an
+ * open visit stays while the visit is open.
  */
-export function visibleTo({ role, user, branches = [], isOwn = () => true }) {
+export function visibleTo({ role, user, branches = [], isOwn = () => true, isOwnVisit = () => false }) {
   const mine = new Set(branches.map((b) => b.id))
   return (n) => {
     const k = KINDS[n.kind]
@@ -61,6 +72,8 @@ export function visibleTo({ role, user, branches = [], isOwn = () => true }) {
       if (scope.length && scope.every((b) => hiddenModulesFor({ branch: b, role }).includes(mod))) return false
     }
     if (n.kind === 'review-new' && a === 'own') return isOwn(n)
+    if (n.kind === 'visit-late' && a === 'own') return isOwnVisit(n)
+    if (ORG_MONEY_KINDS.includes(n.kind)) return seesOrgMoney(user, role)
     return true
   }
 }

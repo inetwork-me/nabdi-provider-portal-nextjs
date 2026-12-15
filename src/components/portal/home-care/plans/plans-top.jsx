@@ -32,7 +32,7 @@ export function PlansTop() {
   if (!top) return null
   const { route, crumbs, actions: base, tabLabel } = top
   const actions = base?.primary
-    ? { primary: { ...base.primary, href: undefined, onClick: () => plans.openNew(), disabledReason: plans.canCreate ? undefined : tc('forbidden') } }
+    ? { primary: { ...base.primary, href: undefined, onClick: () => plans.openNew(), disabledReason: base.primary.disabledReason ?? (plans.canCreate ? undefined : tc('forbidden')) } }
     : null
   const tabs = tabsDef.map((x) => ({ value: x.value, label: t(x.label), href: x.href, count: x.count && counts?.[x.count] > 0 ? counts[x.count] : undefined }))
   return (

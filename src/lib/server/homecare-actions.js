@@ -52,6 +52,17 @@ export const homeCareBranchIds = (s, branchIds) => branchIds.filter((id) => !(s.
 export function assertHomeCareOn(s, branchId) {
   check(homeCareBranchIds(s, [branchId]).length === 1, 'forbidden', 403)
 }
+/**
+ * Branch ids in scope whose Home care pages can be read (Wave 6 review M3): Home care on, or off but still «closing down»
+ * (open visits / plans left; session branches[].closingModules). Reads only — creates keep homeCareBranchIds.
+ */
+export const homeCareReadIds = (s, branchIds) =>
+  branchIds.filter((id) => {
+    const b = s.branches.find((x) => x.id === id)
+    return !(b?.modulesOff ?? []).includes('home-care') || (b?.closingModules ?? []).includes('home-care')
+  })
+/** A create in `branchId` is refused (Home care off there; M3 «closing down» rows show the reason 'closing'). */
+export const homeCareClosing = (s, branchId) => homeCareBranchIds(s, [branchId]).length === 0
 
 /**
  * The visit `id` in scope (404 otherwise) — every branch in scope, Home care on or off (Q3 carry-on). Field users

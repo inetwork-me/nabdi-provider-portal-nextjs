@@ -4,7 +4,7 @@ import { nowFor } from './clock'
 import { refuseTo, refuseToDashboard, scopeIds } from './bookings'
 import { access, can } from '@/lib/domain/roles'
 import { timeOptions } from '@/lib/domain/availability'
-import { homeCareBranchIds, patientChannels } from './homecare-actions'
+import { homeCareClosing, homeCareReadIds, patientChannels } from './homecare-actions'
 import {
   ACTIVE_VISIT, DAILY_LIMITS, FREQUENCIES, PLAN_FILTERS, PLAN_STATUSES, PLAN_TYPES, PRAC_SERVICES, PROFESSIONS, SERVICE_KEY,
   SUBSTITUTE_REASONS, VISIT_FILTER_STATUSES, VISIT_RANGES, VISITS_PER_PAGE, autoAssignPlan, candidatesFor, canReceive, isLate,
@@ -23,7 +23,9 @@ import {
  * A visit's confirmation `code` is never returned. A practitioner's raw mobile never leaves the server (S10, lead Q4):
  * reads carry `mobileMasked` / `mobileLast4` only; calls go through the masked bridge.
  * Scope (S5): with «كل الفروع» every read drops branches where Home care is off (hcScope = homeCareBranchIds, the same
- * rule as the actions), Dashboard's homeCareToday too.
+ * rule as the actions), Dashboard's homeCareToday too. Wave 6 review M3: a branch switched off that still has open
+ * visits / plans stays readable («closing down», hcScope = homeCareReadIds) until they finish; its create controls carry
+ * the reason 'closing' (awaiting rows: `closing: true`).
  * Field users see their OWN visits only (practitioners[].userId === user.id); nothing else of the module.
  * Every number is computed from the store (D3).
  */
@@ -119,8 +121,8 @@ export function visitRow(v, L) {
     trackingSentAt: v.trackingSentAt ?? null,
   }
 }
-/** Branches of the session scope where Home care is on (S5: same rule as the actions). */
-export const hcScope = (s) => homeCareBranchIds(s, scopeIds(s))
+/** Branches of the session scope where Home care is on, or off but still closing down (S5, M3). */
+export const hcScope = (s) => homeCareReadIds(s, scopeIds(s))
 /** Visits the session can see: branch scope with Home care on (+ own only for field users). */
 function scopedVisits(s, data) {
   const ids = new Set(hcScope(s))
@@ -179,7 +181,7 @@ export async function homeCareToday(s) {
   }
   const awaiting = awaitingRaw.map((v) => {
     const sug = suggestFor(v, ctx)
-    return { ...visitRow(v, L), suggestion: sug && candidateView(sug, L), candidates: candidatesFor(v, ctx).map((c) => candidateView(c, L)) }
+    return { ...visitRow(v, L), closing: homeCareClosing(s, v.branchId), suggestion: sug && candidateView(sug, L), candidates: candidatesFor(v, ctx).map((c) => candidateView(c, L)) }
   })
   const assigned = rows.filter((v) => v.status !== 'awaiting-assignment' && v.status !== 'cancelled').sort((a, b) => toMin(a.time) - toMin(b.time) || a.id.localeCompare(b.id)).map((v) => visitRow(v, L))
   const practitioners = pracs.filter((p) => canReceive(p, date) || rows.some((v) => v.practitionerId === p.id)).map((p) => pracCard(p, data, date))
@@ -196,7 +198,7 @@ export async function homeCareToday(s) {
     date, now: nowFor(s.settings), kpis, awaiting, assigned, practitioners,
     map: { pins, legend: ['awaiting', 'late', 'practitioner'] },
     lateNotes: lateNotesFor(plan.assigned.map((a) => a.practitionerId), data.visits),
-    canAutoAssign: awaitingRaw.length > 0,
+    canAutoAssign: awaitingRaw.some((v) => !homeCareClosing(s, v.branchId)),
   }
 }
 /** Daily dispatch tab read (guarded): homeCareToday(s). */
@@ -239,7 +241,7 @@ export async function visitsPage(s, { q = '', range = 'today-yesterday', status 
     rows: rows.slice(pg.offset, pg.offset + pg.perPage).map((v) => visitRow(v, L)), ...pg,
     q: String(q ?? ''), range: r, status: st, practitionerId: practitionerId || 'all',
     facets: { ranges: VISIT_RANGES, statuses: VISIT_FILTER_STATUSES, practitioners: own ? [] : scopedPracs(s, data).map(pracSlim) },
-    canAutoAssign: can(s.role, 'dispatch') && base.some((v) => v.date === date && v.status === 'awaiting-assignment'),
+    canAutoAssign: can(s.role, 'dispatch') && base.some((v) => v.date === date && v.status === 'awaiting-assignment' && !homeCareClosing(s, v.branchId)),
     canExport: can(s.role, 'track-visit'),
     awaitingToday: base.filter((v) => v.date === date && v.status === 'awaiting-assignment').length,
     own,
@@ -358,7 +360,8 @@ export async function plansFor(s, { q = '', status = 'all' } = {}) {
  *   sessions[{ no, date, time, status, confirmedAt, caption, visitId, priceHalalas, paid?, practitioner: pracSlim, current }],
  *   stats{ progress, next{ date, time, no } | null, attendance{ pct, missed }, total, perSessionHalalas, count },
  *   referrer: { id, name, specialty } | null,
- *   rights{ edit, pause, resume, addSession }, reasons{ edit, pause, resume, addSession } (null | 'role' | 'status') }
+ *   rights{ edit, pause, resume, addSession }, reasons{ edit, pause, resume, addSession } (null | 'role' | 'status' |
+ *   'closing' — addSession only: Home care is off for the plan's branch, M3) }
  */
 export async function planDetail(s, id) {
   await requireHomeCareTab(s, 'plans')
@@ -368,7 +371,7 @@ export async function planDetail(s, id) {
   const L = lookups(data)
   const role = can(s.role, 'care-plans')
   const why = (okStatus) => (!role ? 'role' : !okStatus ? 'status' : null)
-  const reasons = { edit: why(p.status !== 'done'), pause: why(p.status === 'active'), resume: why(p.status === 'paused'), addSession: why(p.status === 'active') }
+  const reasons = { edit: why(p.status !== 'done'), pause: why(p.status === 'active'), resume: why(p.status === 'paused'), addSession: why(p.status === 'active') ?? (homeCareClosing(s, p.branchId) ? 'closing' : null) }
   const ref = p.referrer?.doctorId ? L.user.get(p.referrer.doctorId) : null
   const refClinic = ref?.clinicId ? L.clinic.get(ref.clinicId) : null
   return {
@@ -404,7 +407,7 @@ export async function practitionersFor(s, { q = '', profession = 'all' } = {}) {
  *   areas, serviceIds, licenceLocked } (Edit sheet prefill — NO raw mobile, S10: leave the field blank to keep the number;
  *   edit-practitioner gets `mobile` only when a new one was typed),
  *   rights{ edit, pause, resume, assign, viewSchedule }, scheduleHref: '/schedule/staff/<userId>' | null,
- *   reasons{ viewSchedule: null | 'app-only' | 'role', assign: null | 'unavailable' } }
+ *   reasons{ viewSchedule: null | 'app-only' | 'role', assign: null | 'unavailable' | 'closing' (Home care off for the branch, M3) } }
  */
 const last4 = (p) => String(p.mobile ?? p.mobileMasked ?? '').replace(/\D/g, '').slice(-4) || null
 export async function practitionerSheet(s, id) {
@@ -425,9 +428,9 @@ export async function practitionerSheet(s, id) {
     },
     todayVisits: data.visits.filter((v) => v.practitionerId === p.id && v.date === date && v.status !== 'cancelled').sort((a, b) => toMin(a.time) - toMin(b.time)).map((v) => visitRow(v, L)),
     form: role ? { name: p.name, sex: p.sex, profession: p.profession, scfhs: p.scfhs, mobileMasked: p.mobileMasked ?? '', mobileLast4: last4(p), branchId: p.branchId, dailyLimit: p.dailyLimit, areas: p.areas ?? [], serviceIds: p.serviceIds ?? [], licenceLocked: p.licence?.status === 'verified' } : null,
-    rights: { edit: role, pause: role && !p.paused, resume: role && Boolean(p.paused), assign: can(s.role, 'dispatch') && canReceive(p, date), viewSchedule: !schedReason },
+    rights: { edit: role, pause: role && !p.paused, resume: role && Boolean(p.paused), assign: can(s.role, 'dispatch') && canReceive(p, date) && !homeCareClosing(s, p.branchId), viewSchedule: !schedReason },
     scheduleHref: p.userId ? `/schedule/staff/${p.userId}` : null,
-    reasons: { viewSchedule: schedReason, assign: canReceive(p, date) ? null : 'unavailable' },
+    reasons: { viewSchedule: schedReason, assign: !canReceive(p, date) ? 'unavailable' : homeCareClosing(s, p.branchId) ? 'closing' : null },
   }
 }
 

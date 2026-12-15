@@ -347,7 +347,8 @@ describe('Wave 4 review fixes', () => {
   })
 
   it('S5: «كل الفروع» drops branches where Home care is off (reads, Dashboard, badge)', async () => {
-    const extra = { ...(await visit('NB-HV-4823')), id: 'NB-HV-9001', branchId: 'naseem' }
+    // Wave 6 review M3: only a branch with no open items left drops out (an open one is «closing down», below).
+    const extra = { ...(await visit('NB-HV-4823')), id: 'NB-HV-9001', branchId: 'naseem', status: 'done' }
     await updateCollection('visits', (rows) => [...rows, extra])
     await updateCollection('users', (us) => us.map((u) => (u.id === 'u-sarah' ? { ...u, prefs: { ...(u.prefs ?? {}), currentBranchId: 'all' } } : u)))
     const s = await sessionAs('admin')
@@ -357,6 +358,15 @@ describe('Wave 4 review fixes', () => {
     expect(t.awaiting.map((v) => v.id)).not.toContain('NB-HV-9001')
     expect((await HC.visitsPage(s, { range: 'all', q: '9001' })).total).toBe(0)
     expect(s.counts['home-care']).toBe(3)
+    // M3: an OPEN visit keeps Al Naseem «closing down» — readable, marked closing (no assign), badge unchanged.
+    await updateCollection('visits', (rows) => rows.map((v) => (v.id === 'NB-HV-9001' ? { ...v, status: 'awaiting-assignment' } : v)))
+    const s2 = await sessionAs('admin')
+    const t2 = await HC.homeCareToday(s2)
+    expect(t2.awaiting.find((v) => v.id === 'NB-HV-9001')).toMatchObject({ closing: true })
+    expect(t2.awaiting.find((v) => v.id === 'NB-HV-4823')).toMatchObject({ closing: false })
+    expect(s2.closingModules).toEqual([])
+    expect(s2.closingBranchIds).toEqual({ 'home-care': ['naseem'] })
+    expect(s2.counts['home-care']).toBe(3)
   })
 
   it('S6: done writes a Wave 2-shape payment row; a new plan makes one visit per session', async () => {

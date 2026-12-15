@@ -53,13 +53,14 @@ function SessionsCard({ detail, today }) {
   const td = useTranslations('homeCare.plans.detail')
   const tc = useTranslations('common.errors')
   const tr = useTranslations('homeCare.plans.detail.reasons')
+  const th = useTranslations('homeCare')
   const tl = useTranslations('homeCare.plans.list')
   const f = usePlanFormat(today)
   const plans = usePlans()
   const sex = detail.patient?.sex ?? 'm'
   const rows = [...detail.sessions].filter((x) => x.status !== 'cancelled').sort((a, b) => (a.date + a.time).localeCompare(b.date + b.time) || a.no - b.no)
   const why = detail.reasons?.addSession
-  const reason = !why ? null : why === 'role' ? tc('forbidden') : detail.plan.status === 'done' ? tr('done') : tr('paused')
+  const reason = !why ? null : why === 'role' ? tc('forbidden') : why === 'closing' ? th('closingTip') : detail.plan.status === 'done' ? tr('done') : tr('paused')
   const label = td('sessions.add')
   const btn = (
     <Button variant="outline" size="sm" disabled={Boolean(reason)} tabIndex={reason ? -1 : undefined} aria-hidden={reason ? 'true' : undefined} onClick={() => plans.openAddSession(detail)} className="after:absolute after:-inset-y-1.5">

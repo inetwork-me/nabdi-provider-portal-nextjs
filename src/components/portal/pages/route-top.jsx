@@ -5,6 +5,8 @@
 // the page, its loading.jsx and its error.jsx all show the same top.
 // Role-only actions stay visible, disabled, with the tooltip «ما عندك صلاحية لهالإجراء.» (brief §6g).
 // A link into a hidden module is disabled the same way (hiding never breaks a flow; WAVE1_MAP §5).
+// A create action (spec.create = its module) in a module that is «closing down» for the scope (Wave 6 review M3) is
+// disabled with that module's `closingTip`.
 import * as React from 'react'
 import { useTranslations } from 'next-intl'
 import { useSearchParams } from 'next/navigation'
@@ -26,13 +28,14 @@ const withExportIcon = (a) => a && { ...a, icon: a.icon ?? 'export' }
 /** spec → page-top action ({ label, icon, href | onClick, disabledReason }). */
 export function useResolveAction(ns) {
   const t = useTranslations()
-  const { role, hiddenModules = [] } = usePageContext()
+  const { role, hiddenModules = [], closingModules = [] } = usePageContext()
   return React.useCallback(
     (spec, params = {}) => {
       if (!spec) return undefined
       const href = spec.href ? fillPath(spec.href, params) : undefined
       const intoHidden = href && hiddenModules.includes(moduleOfHref(href))
       const ok = allowed(role, spec) && !intoHidden
+      const closing = ok && spec.create && closingModules.includes(spec.create)
       return {
         label: t(`${ns}.${spec.label}`),
         // Figma draws the icon on the full button too (B 2005:55 tick-circle, C 2007:2914 document-download).
@@ -41,10 +44,10 @@ export function useResolveAction(ns) {
         href: ok ? href : undefined,
         // Wave 1: the dialogs / flows behind these buttons arrive with their module wave.
         onClick: href ? undefined : () => notify.info(t('common.comingSoon')),
-        disabledReason: ok ? undefined : t('common.errors.forbidden'),
+        disabledReason: closing ? t(`${MODULES[spec.create].ns}.closingTip`) : ok ? undefined : t('common.errors.forbidden'),
       }
     },
-    [t, ns, role, hiddenModules],
+    [t, ns, role, hiddenModules, closingModules],
   )
 }
 

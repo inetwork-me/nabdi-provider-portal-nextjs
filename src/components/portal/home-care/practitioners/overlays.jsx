@@ -170,7 +170,9 @@ export function PractitionerSheet({ id, open, onOpenChange, onChanged, branchNam
   const branch = p && (data.options?.branches?.find((b) => b.id === labelBranchId) ?? data.branchLabel ?? branchNames?.[labelBranchId])
   const branchName = branch ? branchShort(branch, locale) : (labelBranchId ?? '')
   const assignReason =
-    data && !data.rights?.assign ? (data.reasons?.assign === 'unavailable' ? td('assignUnavailable', { sex }) : tc('forbidden')) : undefined
+    data && !data.rights?.assign
+      ? data.reasons?.assign === 'unavailable' ? td('assignUnavailable', { sex }) : data.reasons?.assign === 'closing' ? t('closingTip') : tc('forbidden')
+      : undefined
   const editReason = data && !data.rights?.edit ? tc('forbidden') : undefined
 
   const assignLabel = td('assign', { sex })

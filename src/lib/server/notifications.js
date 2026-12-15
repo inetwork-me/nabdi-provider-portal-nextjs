@@ -7,7 +7,7 @@ import { access } from '@/lib/domain/roles'
 import { isOwnReview, replyHoursLeft, reviewerName } from '@/lib/domain/reviews'
 import { replySecondsLeft } from '@/lib/domain/timers'
 import { settlementWeek } from '@/lib/domain/settlement'
-import { deliveryFor, inviteDaysLeft, prefsFor, userStatus } from '@/lib/domain/settings'
+import { closingModulesOf, deliveryFor, inviteDaysLeft, prefsFor, userStatus } from '@/lib/domain/settings'
 import { KINDS, groupByDay, hrefOf, isRead, timeLine, visibleTo } from '@/lib/domain/notifications'
 import { nextSeqNo } from '@/lib/domain/ids'
 import { ActionError } from './http'
@@ -42,16 +42,29 @@ const check = (cond, code = 'invalidBody', status = 400) => {
  *   bank-change       { outcome 'verified'|'rejected', last4, fromWeek }
  */
 
-/** The visibility predicate for a user (Q40): role flows, branches, hidden modules, own reviews for 'own'. */
+/**
+ * The visibility predicate for a user (Q40): role flows, branches, hidden modules, own reviews for 'own', own visits for
+ * a field user's late-visit rows and org-wide money for whole-hospital users only (Wave 6 review M4).
+ */
 export async function visibilityFor({ role, user, branches }) {
   const ownNeeded = access(role, 'reply-review') === 'own'
-  const [reviews, practitioners] = ownNeeded ? await Promise.all([readCollection('reviews'), readCollection('practitioners')]) : [[], []]
+  const ownVisits = access(role, 'track-visit') === 'own'
+  const [reviews, practitioners, visits] = await Promise.all([
+    ownNeeded ? readCollection('reviews') : [],
+    ownNeeded || ownVisits ? readCollection('practitioners') : [],
+    ownVisits ? readCollection('visits') : [],
+  ])
   const byId = new Map(reviews.map((r) => [r.id, r]))
   const isOwn = (n) => {
     const r = byId.get(n.ref)
     return Boolean(r && isOwnReview(r, user, practitioners))
   }
-  return visibleTo({ role, user, branches, isOwn })
+  const me = ownVisits ? practitioners.find((p) => p.userId && p.userId === user?.id) : null
+  const isOwnVisit = (n) => {
+    const v = visits.find((x) => x.id === n.ref)
+    return Boolean(me && v && v.practitionerId === me.id)
+  }
+  return visibleTo({ role, user, branches, isOwn, isOwnVisit })
 }
 
 /** Unread rows for this user (the sidebar / tab badge, Q41). Used by session.js through counts.js. */
@@ -182,7 +195,9 @@ export async function markRead(s, { ids = null, all = false } = {}) {
  * `row` = { kind, ref, flow?, branchId?, userId?, data? }. → the stored row.
  */
 export async function addNotification(row, { now }) {
-  const [rows, users, branches, org] = await Promise.all([readCollection('notifications'), readCollection('users'), readCollection('branches'), readCollection('org')])
+  const [rows, users, raw, org, visits, plans] = await Promise.all(['notifications', 'users', 'branches', 'org', 'visits', 'carePlans'].map((c) => readCollection(c)))
+  // Same branch view as the session (M3 «closing down» modules), so delivery follows what each user can see (M4).
+  const branches = raw.map((b) => ({ ...b, closingModules: closingModulesOf(b, visits, plans) }))
   const n = { id: nextSeqNo(rows, 'NT'), kind: row.kind, ref: row.ref, flow: row.flow ?? KINDS[row.kind]?.flow ?? null, branchId: row.branchId ?? null, userId: row.userId ?? null, at: now, readBy: [], data: row.data ?? {} }
   await updateCollection('notifications', (xs) => [...xs, n])
   const event = KINDS[n.kind]?.event ?? null

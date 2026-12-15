@@ -4,6 +4,7 @@ import { readCollection } from './store'
 import { ROLES, access, can, hiddenModulesFor, overridesFrom, setAccessOverrides } from '@/lib/domain/roles'
 import { shellCounts } from '@/lib/domain/counts'
 import { combinedStatus, effectiveStatus } from '@/lib/domain/pause'
+import { closingModulesOf, isActiveUser } from '@/lib/domain/settings'
 import { nowFor } from './clock'
 import { expireStaleRequests } from './bookings'
 
@@ -16,7 +17,14 @@ import { expireStaleRequests } from './bookings'
  * branch in `branches`, `branch` stays the main one (status pill, defaults), and a module hides only when it is off
  * in every branch the user can open.
  *
- * Returns { org, branches, branch, allBranches, scope, user, role, settings, hiddenModules, counts, unread, bookingsStatus, prefs }.
+ * Wave 6 review m1: a paused or still-invited user can't act — the session keeps the user (name in the shell) but its
+ * role is null (fail closed: only the always-on modules, every action 403), and `blocked` says why; `?as=` skips them.
+ * Wave 6 review M3: `closingModules` = switched-off modules that stay in «closing down» mode for the scope (open items
+ * left, no branch in scope with the module on): visible in nav / pages, finishing actions work, creates are refused.
+ * Each branch carries its own `closingModules`; `closingBranchIds` = { [module]: ids in scope still closing }.
+ *
+ * Returns { org, branches, branch, allBranches, scope, user, role, blocked, settings, hiddenModules, closingModules,
+ *   closingBranchIds, counts, unread, bookingsStatus, prefs }.
  */
 export const AS_COOKIE = 'pp_as'
 export const ALL_BRANCHES = 'all'
@@ -35,14 +43,18 @@ export async function getSession() {
   let user = users.find((u) => u.id === settings.currentUserId) ?? users[0]
   if (process.env.NODE_ENV !== 'production') {
     const as = (await cookies()).get(AS_COOKIE)?.value
-    if (as && ROLES.includes(as)) user = users.find((u) => u.role === as) ?? user
+    if (as && ROLES.includes(as)) user = users.find((u) => u.role === as && isActiveUser(u)) ?? user
   }
   // A user with an unknown role gets null → only the always-on modules (fail closed).
-  const role = ROLES.includes(user?.role) ? user.role : null
+  const blocked = user && !isActiveUser(user) ? (user.status === 'paused' ? 'paused' : 'invited') : null
+  const role = ROLES.includes(user?.role) && !blocked ? user.role : null
   const allowed = (b) => !user || user.branchIds === 'all' || (Array.isArray(user.branchIds) && user.branchIds.includes(b.id))
   const now = nowFor(settings)
   // A timed pause that has run out reads as accepting (auto-resume without a job).
-  const mine = branches.filter(allowed).map((b) => ({ ...b, bookingsStatus: effectiveStatus(b.bookingsStatus, now) }))
+  // M3: a branch with Home care off but open visits / plans keeps it in «closing down» mode (read only when needed).
+  const anyOff = branches.some((b) => allowed(b) && (b.modulesOff ?? []).includes('home-care'))
+  const [visits, plans] = anyOff ? await Promise.all([readCollection('visits'), readCollection('carePlans')]) : [[], []]
+  const mine = branches.filter(allowed).map((b) => ({ ...b, bookingsStatus: effectiveStatus(b.bookingsStatus, now), closingModules: closingModulesOf(b, visits, plans) }))
   // The working branch is per user (prefs), falling back to the org default.
   const wanted = user?.prefs?.currentBranchId ?? settings.currentBranchId
   const allBranches = wanted === ALL_BRANCHES && mine.length > 1
@@ -52,6 +64,11 @@ export async function getSession() {
     ? mine.map((b) => hiddenModulesFor({ branch: b, role })).reduce((acc, h) => acc.filter((m) => h.includes(m)))
     : hiddenModulesFor({ branch, role })
   const scope = allBranches ? ALL_BRANCHES : (branch?.id ?? null)
+  const inScope = allBranches ? mine : [branch].filter(Boolean)
+  const closingBranchIds = {}
+  for (const b of inScope) for (const m of b.closingModules) (closingBranchIds[m] ??= []).push(b.id)
+  // Closing for the scope: not hidden, and no branch in scope has the module fully on.
+  const closingModules = Object.keys(closingBranchIds).filter((m) => !hiddenModules.includes(m) && inScope.every((b) => (b.modulesOff ?? []).includes(m)))
   // Requests past their 15-min window drop out of the Bookings badge (lazy expiry; never writes with the fixed clock).
   await expireStaleRequests(now)
   // Home care badge (awaiting today): dispatching roles only (N10), branches with Home care on (S5).
@@ -70,8 +87,11 @@ export async function getSession() {
     scope,
     user,
     role,
+    blocked,
     settings,
     hiddenModules,
+    closingModules,
+    closingBranchIds,
     counts,
     unread: (counts.notifications ?? 0) > 0,
     bookingsStatus: allBranches ? combinedStatus(mine, now) : (branch?.bookingsStatus ?? { status: 'accepting' }),

@@ -21,6 +21,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@
 import { SimpleTooltip } from '@/components/ui/tooltip'
 import { SearchInput } from '@/components/nabdi/search-input'
 import { PlanStatusBadge } from '@/components/portal/home-care/shared'
+import { useModuleClosing } from '@/components/portal/pages/page-context'
 import { usePlanFormat } from './format'
 import { usePlans } from './overlays'
 import { planQuery } from './params'
@@ -181,10 +182,14 @@ export function PlansView({ data, filters, today }) {
 
 /** No plans at all (not drawn): DS Empty + «خطة جديدة». */
 export function PlansEmpty() {
+  const th = useTranslations('homeCare')
   const tl = useTranslations('homeCare.plans.list')
   const tc = useTranslations('common.errors')
   const plans = usePlans()
   const label = tl('empty.action')
+  // Wave 6 review M3: Home care «closing down» for the branch → no new plans (tooltip homeCare.closingTip).
+  const closingTip = useModuleClosing('home-care') ? th('closingTip') : null
+  const blocked = closingTip ?? (plans.canCreate ? null : tc('forbidden'))
   return (
     <Card className="items-center justify-center px-6 py-16">
       <Empty
@@ -193,14 +198,14 @@ export function PlansEmpty() {
         description={tl('empty.body')}
         className="max-w-[420px]"
         action={
-          plans.canCreate ? (
+          !blocked ? (
             <Button onClick={() => plans.openNew()}>
               <Icon name="add" size={16} />
               {label}
             </Button>
           ) : (
-            <SimpleTooltip label={tc('forbidden')}>
-              <span tabIndex={0} role="button" aria-disabled="true" aria-label={`${label}. ${tc('forbidden')}`} className="inline-flex rounded-md outline-none focus-visible:ring-2 focus-visible:ring-ring">
+            <SimpleTooltip label={blocked}>
+              <span tabIndex={0} role="button" aria-disabled="true" aria-label={`${label}. ${blocked}`} className="inline-flex rounded-md outline-none focus-visible:ring-2 focus-visible:ring-ring">
                 <Button disabled tabIndex={-1} aria-hidden="true">
                   {label}
                 </Button>

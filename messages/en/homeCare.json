@@ -1,5 +1,6 @@
 {
   "title": "Home care",
+  "closingTip": "Home care is off for this branch; only open visits carry on",
   "tabs": {
     "dispatch": "Daily dispatch",
     "visits": "Visits",

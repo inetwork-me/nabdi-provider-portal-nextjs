@@ -130,7 +130,7 @@ const A = {
   newBooking: { label: 'actions.newBooking', icon: 'add', href: '/bookings/new', flow: 'new-booking' },
   bookingsExport: { label: 'actions.export' },
   addService: { label: 'actions.addService', icon: 'add', flow: 'edit-service', need: 'any' },
-  autoAssign: { label: 'actions.autoAssign', icon: 'magic-star', flow: 'dispatch' },
+  autoAssign: { label: 'actions.autoAssign', icon: 'magic-star', flow: 'dispatch', create: 'home-care' },
   downloadStatement: { label: 'actions.downloadStatement', icon: 'document-download', flow: 'reports' },
 }
 const BOOKINGS_TABS = { export: A.bookingsExport, primary: A.newBooking }
@@ -214,12 +214,12 @@ export const ROUTES = [
   // Home care (B 2003:4)
   { path: '/home-care', module: 'home-care', tab: 'dispatch', actions: { primary: A.autoAssign } },
   { path: '/home-care/visits', module: 'home-care', tab: 'visits', actions: { export: { label: 'actions.export', flow: 'track-visit' }, primary: A.autoAssign } },
-  { path: '/home-care/plans', module: 'home-care', tab: 'plans', actions: { primary: { label: 'actions.newPlan', icon: 'add', flow: 'care-plans' } } },
+  { path: '/home-care/plans', module: 'home-care', tab: 'plans', actions: { primary: { label: 'actions.newPlan', icon: 'add', flow: 'care-plans', create: 'home-care' } } },
   {
     path: '/home-care/practitioners',
     module: 'home-care',
     tab: 'practitioners',
-    actions: { primary: { label: 'actions.addPractitioner', icon: 'user-add', flow: 'practitioners' } },
+    actions: { primary: { label: 'actions.addPractitioner', icon: 'user-add', flow: 'practitioners', create: 'home-care' } },
   },
   {
     path: '/home-care/visits/:id',

@@ -112,7 +112,10 @@ describe('Q3: switching Home care off stops only NEW items', () => {
     const body = { id: 'aziziyah', name: az.name, cityKey: az.cityKey, district: az.district, phone: az.phone, licence: az.licence, modules: { homeCare: false, services: true } }
     const r = await call('settings/branch-save', body)
     expect(r.json.branch.modulesOff).toEqual(['home-care'])
-    expect((await sessionAs('admin')).hiddenModules).toContain('home-care')
+    // Wave 6 review M3: 45 open visits + plans → «closing down», not hidden (pages load, creates refused).
+    const off = await sessionAs('admin')
+    expect(off.hiddenModules).not.toContain('home-care')
+    expect(off.closingModules).toEqual(['home-care'])
     // finishing actions carry on
     expect((await call('home-care/field-event', { id: 'NB-HV-4821', event: 'arrived' })).json.visit.status).toBe('in-session')
     const code = (await row('visits', 'NB-HV-4821')).code
@@ -175,8 +178,11 @@ describe('bank change (§7.2, Q29–Q31)', () => {
     const base = { step: 'submit', iban: IBAN_OK, holder: 'Taiba', letter: LETTER }
     const wrong = code === '000000' ? '111111' : '000000'
     for (let i = 0; i < 4; i++) expect((await call('settings/bank-change', { ...base, otp: wrong })).json.error).toBe('otpWrong')
-    expect((await call('settings/bank-change', { ...base, otp: wrong })).json.error).toBe('tooManyTries')
-    expect((await call('settings/bank-change', { ...base, otp: code })).json.error).toBe('tooManyTries')
+    expect((await call('settings/bank-change', { ...base, otp: wrong })).json).toMatchObject({ error: 'otpLocked', lockedFor: 15 })
+    expect((await call('settings/bank-change', { ...base, otp: code })).json.error).toBe('otpLocked')
+    // M1: a new code can't reset the tries while the 15-min lock runs
+    expect((await call('settings/bank-change', { step: 'send-code' })).status).toBe(429)
+    await updateCollection('org', (o) => ({ ...o, bankOtp: { ...o.bankOtp, lockedUntilMs: Date.now() - 1, sentAtMs: Date.now() - 16 * 60000 } }))
     await call('settings/bank-change', { step: 'send-code' })
     await updateCollection('org', (o) => ({ ...o, bankOtp: { ...o.bankOtp, sentAtMs: Date.now() - 11 * 60000 } }))
     const org = await readCollection('org')
@@ -208,35 +214,33 @@ describe('users (§7.3, Q9, Q33)', () => {
     expect((await call('settings/invite-accept', { id: 'u-hind' })).json.user.status).toBe('active')
     expect((await call('settings/resend-invite', { id: 'u-hind' })).json.error).toBe('notInvited')
   })
-  it('can’t pause yourself or the last admin; pause / resume; can’t demote the last admin', async () => {
+  it('can’t pause yourself or the last admin; pause / resume; the owner is never paused or demoted', async () => {
     expect((await call('settings/user-pause', { id: 'u-sarah' })).json.error).toBe('self')
     expect((await call('settings/user-update', { id: 'u-sarah', role: 'doctor' })).json.error).toBe('self')
     expect((await call('settings/user-pause', { id: 'u-noura' })).json.user.status).toBe('paused')
     expect((await call('settings/user-pause', { id: 'u-noura' })).json.error).toBe('alreadyPaused')
     expect((await call('settings/user-resume', { id: 'u-noura' })).json.user.status).toBe('active')
     expect((await call('settings/user-resume', { id: 'u-noura' })).json.error).toBe('notPaused')
-    // Sarah as the target from another all-branch admin: make Turki all-branch admin and sign in as him
+    // m5: Sarah is the org owner — another all-branch admin (Turki made one) can't pause, demote or re-scope her
     await updateCollection('users', (us) => us.map((x) => (x.id === 'u-turki' ? { ...x, branchIds: 'all' } : x)))
     await as('u-turki')
-    expect((await call('settings/user-pause', { id: 'u-sarah' }, { role: null })).json.user.status).toBe('paused')
-    // now Turki is the last all-branch admin
+    const o = { role: null }
+    expect((await call('settings/user-pause', { id: 'u-sarah' }, o))).toMatchObject({ status: 409, json: { error: 'owner' } })
+    expect((await call('settings/user-update', { id: 'u-sarah', role: 'field' }, o)).json.error).toBe('owner')
+    expect((await call('settings/user-update', { id: 'u-sarah', branchIds: ['aziziyah'] }, o)).json.error).toBe('owner')
+    expect((await call('settings/user-update', { id: 'u-sarah', title: { ar: 'المالكة', en: 'Owner' } }, o)).status).toBe(200)
+    // Turki (non-owner org admin) can be paused by the owner; then the owner is the last admin
     await as('u-sarah')
-    await updateCollection('users', (us) => us.map((x) => (x.id === 'u-sarah' ? { ...x, status: 'active' } : x)))
-    await updateCollection('users', (us) => us.map((x) => (x.id === 'u-sarah' ? { ...x, status: 'paused' } : x)))
-    await as('u-turki')
-    // (Sarah paused) → Turki is alone: can't demote himself (self) and nobody else can pause him
-    expect((await call('settings/user-update', { id: 'u-turki', branchIds: ['naseem'] }, { role: null })).json.error).toBe('self')
+    expect((await call('settings/user-pause', { id: 'u-turki' }, o)).json.user.status).toBe('paused')
+    expect((await call('settings/user-update', { id: 'u-sarah', branchIds: ['naseem'] }, o)).json.error).toBe('self')
   })
   it('the last admin can’t lose all branches', async () => {
+    // Sarah + Turki (both all-branch): demoting Turki is fine, Sarah stays
     await updateCollection('users', (us) => us.map((x) => (x.id === 'u-turki' ? { ...x, branchIds: 'all' } : x)))
-    await as('u-turki')
-    // Sarah + Turki: demoting Sarah is fine; then Turki is alone
-    expect((await call('settings/user-update', { id: 'u-sarah', branchIds: ['aziziyah'] }, { role: null })).status).toBe(200)
-    await as('u-sarah')
-    await updateCollection('users', (us) => us.map((x) => (x.id === 'u-sarah' ? { ...x, branchIds: 'all' } : x)))
-    await updateCollection('users', (us) => us.map((x) => (x.id === 'u-turki' ? { ...x, status: 'paused' } : x)))
+    expect((await call('settings/user-update', { id: 'u-turki', branchIds: ['naseem'] })).status).toBe(200)
+    // Sarah alone again; a pause of the owner from a branch admin is refused
     await as('u-amal')
-    expect((await call('settings/user-pause', { id: 'u-sarah' }, { role: null })).status).toBe(403)
+    expect((await call('settings/user-pause', { id: 'u-sarah' }, { role: null })).status).toBe(409)
   })
 })
 

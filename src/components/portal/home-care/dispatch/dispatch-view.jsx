@@ -70,7 +70,8 @@ function AwaitingVisit({ row, canDispatch }) {
   const s = row.suggestion
   const assign = () =>
     run('assign', { id: row.id, practitionerId: s.practitionerId }, { success: () => assignedToast(t, f, row, s.practitioner) })
-  const forbidden = canDispatch ? null : tc('forbidden')
+  // Wave 6 review M3: a visit of a branch «closing down» (Home care off) can't be assigned (homeCare.closingTip).
+  const forbidden = canDispatch ? (row.closing ? t('closingTip') : null) : tc('forbidden')
   const assignReason = forbidden ?? (s ? null : ta('noSuggestion'))
   const patient = f.name(row.patient?.name)
   return (

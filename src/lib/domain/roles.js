@@ -197,9 +197,12 @@ export function roleModules(role) {
 /**
  * Hidden modules for the sidebar and tabs: switched off for the branch, or no flow for the role.
  * An unknown role (null) fails closed: only the always-on modules.
+ * Wave 6 review M3: a module in `branch.closingModules` (switched off but with open items; set by the session) is not
+ * hidden — it stays in «closing down» mode until its open items finish.
  */
 export function hiddenModulesFor({ branch, role }) {
   const visible = role ? roleModules(role) : new Set(ALWAYS_ON)
-  const off = new Set((branch?.modulesOff ?? []).filter((m) => SWITCHABLE.includes(m)))
+  const closing = branch?.closingModules ?? []
+  const off = new Set((branch?.modulesOff ?? []).filter((m) => SWITCHABLE.includes(m) && !closing.includes(m)))
   return ROLE_MODULES.filter((m) => off.has(m) || !visible.has(m))
 }
