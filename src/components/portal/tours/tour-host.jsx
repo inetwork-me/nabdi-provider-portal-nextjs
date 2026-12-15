@@ -304,6 +304,8 @@ function dialogFrame(el) {
 const toastBoxes = () => [...document.querySelectorAll('[data-sonner-toast]')].filter(visible).map((n) => boxOf(n.getBoundingClientRect()))
 /** Opens a list on pointerdown (Radix Select, menus, popovers): the click that follows never lands on it. */
 const POPUP_TRIGGER = '[role=combobox], [aria-haspopup]'
+// Events that show the user worked a field themselves (an input step's value change counts only after one).
+const TOUCH_EVENTS = ['pointerdown', 'keydown', 'input', 'change', 'click']
 // Controls that use the arrow keys themselves: the tour leaves them alone.
 const ARROW_WIDGETS = '[role=radiogroup], [role=listbox], [role=menu], [role=tablist], [role=slider], [role=grid]'
 const offSideways = (r) => r.left < 0 || r.right > window.innerWidth
@@ -418,6 +420,7 @@ function TourRunner({ run, set, end, start }) {
     let wasOn = false
     let scrolled = false
     let initial = null
+    let touched = false
     let last = undefined
     let lastAvoid = ''
     let lastKeep = ''
@@ -533,7 +536,8 @@ function TourRunner({ run, set, end, start }) {
         // Picking from a list or ticking a box is a finished action; typed text waits for Enter or Next.
         const sig = JSON.stringify(f)
         if (initial === null) initial = sig
-        else if (ok && f.kind !== 'text' && sig !== initial) return go(1)
+        // Only after the user touched the field: a list that loads with a preset value is not the step done.
+        else if (ok && touched && f.kind !== 'text' && sig !== initial) return go(1)
       }
     }
     // A `gone` step is done only when its button was pressed (or its form sent): a closed dialog alone is not a save.
@@ -545,11 +549,17 @@ function TourRunner({ run, set, end, start }) {
     }
     const watch = step.advanceOn === 'gone'
     if (watch) for (const ev of ['click', 'submit']) document.addEventListener(ev, onPress, true)
+    const onTouch = (e) => {
+      if (sel && e.target instanceof Element && e.target.closest(sel)) touched = true
+    }
+    const feel = step.advanceOn === 'input'
+    if (feel) for (const ev of TOUCH_EVENTS) document.addEventListener(ev, onTouch, true)
     tick()
     const id = window.setInterval(tick, 150)
     return () => {
       window.clearInterval(id)
       if (watch) for (const ev of ['click', 'submit']) document.removeEventListener(ev, onPress, true)
+      if (feel) for (const ev of TOUCH_EVENTS) document.removeEventListener(ev, onTouch, true)
     }
   }, [run.i, active, step, steps, go, set])
 
