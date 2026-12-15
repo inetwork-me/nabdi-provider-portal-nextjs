@@ -23,6 +23,8 @@ export function TourRow({ row, onStart, disabled, className }) {
   const tt = useTranslations('tours')
   const badges = useRoleBadges()(row.roles)
   const title = tt(`${row.key}.title`)
+  // v2: one line on what the tour does (as on Supply's tour cards).
+  const summary = tt.has(`${row.key}.summary`) ? tt(`${row.key}.summary`) : null
   const action = row.pending ? t('resume') : row.done ? t('replay') : t('start')
   return (
     <div data-tour-row={row.key} className={cn('flex min-h-11 items-start gap-3 py-3', className)}>
@@ -32,6 +34,7 @@ export function TourRow({ row, onStart, disabled, className }) {
           <span className="type-label-sm text-foreground">{title}</span>
           {row.done && <Badge variant="success">{t('done')}</Badge>}
         </div>
+        {summary && <p className="type-body-sm text-muted-foreground">{summary}</p>}
         <span className="type-caption text-muted-foreground">
           {t('metaSteps', { duration: t('duration', { minutes: row.minutes }), steps: t('stepCount', { n: row.steps }) })}
         </span>

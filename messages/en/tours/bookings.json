@@ -30,6 +30,7 @@
   },
   "firstDay": {
     "title": "Your first day in the portal",
+    "summary": "Get to know the menu, switching branches, notifications, your account, and where Help and the tours live.",
     "done": "You know the menu, branches, notifications and your account now. Every task in the portal has a tour; find them in Help.",
     "steps": {
       "nav": {
@@ -90,6 +91,7 @@
   },
   "reply-request": {
     "title": "Accept or decline a Nabdi request",
+    "summary": "Accept a booking request that came through Nabdi and decline another with a reason. The tour really replies on the demo data.",
     "done": "You accepted a request, so the appointment is confirmed, and declined another one; the patient got the reason. Both left New requests.",
     "steps": {
       "requests": {
