@@ -1,0 +1,317 @@
+[
+  {
+    "id": "settlement",
+    "topic": "finance",
+    "readMin": 2,
+    "title": {
+      "ar": "متى تنزل التسوية في حسابنا؟",
+      "en": "When does the settlement reach our account?"
+    },
+    "lead": {
+      "ar": "التسوية أسبوعية: الأسبوع يبدأ الأحد ويقفل السبت 11:59 م، ويتحول المبلغ يوم الأحد اللي بعده.",
+      "en": "Settlements are weekly: the week runs Sunday to Saturday 11:59 PM, and the money is sent the following Sunday."
+    },
+    "steps": [
+      {
+        "ar": "نقفل الأسبوع ونجمع الجلسات اللي أكدها المرضى برموزهم",
+        "en": "We close the week and add up sessions patients confirmed with their code"
+      },
+      {
+        "ar": "نخصم عمولة نبضي ورسوم الدفع والمرتجعات",
+        "en": "We take off the Nabdi commission, payment fees and refunds"
+      },
+      {
+        "ar": "نحوّل الصافي لحسابكم ويوصل خلال يوم عمل",
+        "en": "We transfer the net; it arrives within 1 working day"
+      }
+    ],
+    "note": {
+      "ar": "الجلسات اللي ما تأكدت تظل محجوزة وتنضاف للتسوية اللي بعدها.",
+      "en": "Unconfirmed sessions stay held and join the next settlement."
+    },
+    "related": [
+      "refunds"
+    ],
+    "keywords": [
+      "تسوية",
+      "تحويل",
+      "settlement",
+      "payout"
+    ]
+  },
+  {
+    "id": "no-reply",
+    "topic": "bookings",
+    "readMin": 2,
+    "title": {
+      "ar": "وش يصير لو ما رديت على حجز نبضي خلال 15 دقيقة؟",
+      "en": "What if we don’t reply to a Nabdi booking in 15 minutes?"
+    },
+    "lead": {
+      "ar": "حجز نبضي ينتظر ردكم 15 دقيقة من وقت ما يوصل. لو خلصت المدة بدون رد، يسقط الطلب ويرجع المبلغ للمريض كامل.",
+      "en": "A Nabdi booking waits 15 minutes for your reply from the moment it arrives. If the time runs out with no reply, the request drops and the patient gets the full amount back."
+    },
+    "steps": [
+      {
+        "ar": "يوصلك الطلب في الحجوزات › الطلبات الجديدة وفي الجرس فوق",
+        "en": "The request shows in Bookings › New requests and on the bell"
+      },
+      {
+        "ar": "اقبله أو ارفضه مع السبب قبل ما يخلص العداد",
+        "en": "Accept it, or decline it with a reason, before the timer runs out"
+      },
+      {
+        "ar": "لو انشغلتوا، وقّفوا الحجوزات مؤقتًا من زر الحالة فوق",
+        "en": "If you’re swamped, pause bookings from the status button at the top"
+      }
+    ],
+    "note": {
+      "ar": "الطلبات اللي تسقط تأثر على نسبة قبولكم وترتيبكم في بحث نبضي.",
+      "en": "Requests that drop lower your acceptance rate and your place in Nabdi search."
+    },
+    "related": [
+      "accept-booking"
+    ],
+    "keywords": [
+      "رد",
+      "طلب",
+      "15 دقيقة",
+      "reply"
+    ]
+  },
+  {
+    "id": "accept-booking",
+    "topic": "bookings",
+    "readMin": 2,
+    "title": {
+      "ar": "كيف أقبل حجز نبضي؟",
+      "en": "How do I accept a Nabdi booking?"
+    },
+    "lead": {
+      "ar": "طلبات نبضي الجديدة تطلع في الحجوزات › الطلبات الجديدة، وكل طلب عليه عداد 15 دقيقة لين تردون.",
+      "en": "New Nabdi requests show in Bookings › New requests, each with a 15-minute timer until you reply."
+    },
+    "steps": [
+      {
+        "ar": "افتح الطلب وشيّك على الموعد والطبيب",
+        "en": "Open the request and check the time and the doctor"
+      },
+      {
+        "ar": "اضغط «اقبل» عشان يتأكد الموعد ويوصل المريض إشعار",
+        "en": "Tap Accept to confirm the time; the patient gets a notice"
+      },
+      {
+        "ar": "لو ما يناسب، اضغط «ارفض» واختر السبب أو اقترح وقت ثاني",
+        "en": "If it doesn’t work, tap Decline and pick a reason or suggest another time"
+      }
+    ],
+    "note": {
+      "ar": "المريض دافع مقدم، فلو رفضتوا يرجع له المبلغ كامل على طول.",
+      "en": "The patient has paid upfront, so a decline refunds them in full straight away."
+    },
+    "related": [
+      "no-reply"
+    ],
+    "keywords": [
+      "قبول",
+      "اقبل",
+      "حجز نبضي",
+      "accept"
+    ]
+  },
+  {
+    "id": "check-in",
+    "topic": "bookings",
+    "readMin": 2,
+    "title": {
+      "ar": "كيف أسجل حضور مريض برمزه؟",
+      "en": "How do I check in a patient with their code?"
+    },
+    "lead": {
+      "ar": "كل مريض حاجز عن طريق نبضي عنده رمز من 6 أرقام في التطبيق. الرمز يؤكّد إنه حضر ويفك المبلغ المحجوز للتسوية.",
+      "en": "Every patient who books through Nabdi has a 6-digit code in the app. The code proves they came and releases the held amount to the settlement."
+    },
+    "steps": [
+      {
+        "ar": "افتح الحجز من الحجوزات أو من جدول اليوم",
+        "en": "Open the booking from Bookings or today’s schedule"
+      },
+      {
+        "ar": "اضغط «سجّل الحضور» واكتب الرمز اللي يعطيك إياه المريض",
+        "en": "Tap Check in and type the code the patient gives you"
+      },
+      {
+        "ar": "لو الرمز صح، يصير الحجز «حضر» وينضاف للتسوية",
+        "en": "If the code is right, the booking turns to Checked in and joins the settlement"
+      }
+    ],
+    "note": {
+      "ar": "لو انكتب الرمز غلط 5 مرات، يتقفل التسجيل 10 دقايق. لا تسجل حضور بدون رمز.",
+      "en": "Five wrong codes lock check-in for 10 minutes. Never check in without the code."
+    },
+    "related": [
+      "settlement"
+    ],
+    "keywords": [
+      "حضور",
+      "رمز",
+      "تسجيل حضور برمز المريض",
+      "check in",
+      "code"
+    ]
+  },
+  {
+    "id": "price-review",
+    "topic": "services",
+    "readMin": 2,
+    "title": {
+      "ar": "ليش سعري الجديد بانتظار مراجعة نبضي؟",
+      "en": "Why is my new price waiting for Nabdi review?"
+    },
+    "lead": {
+      "ar": "تقدرون تغيّرون سعر أي خدمة بحدود 15% من آخر سعر وافق عليه نبضي، ويطبق على طول. أي تغيير أكبر يروح لنبضي يراجعه.",
+      "en": "You can change a service price by up to 15% of the last Nabdi-approved price and it applies at once. A bigger change goes to Nabdi for review."
+    },
+    "steps": [
+      {
+        "ar": "افتح الخدمة من الخدمات والأسعار واضغط «عدّل السعر»",
+        "en": "Open the service in Services & prices and tap Edit price"
+      },
+      {
+        "ar": "لو السعر برا الحدود، اكتب سبب التغيير",
+        "en": "If the price is outside the range, write the reason"
+      },
+      {
+        "ar": "نبضي يرد خلال يوم عمل، والسعر القديم يظل لين يوافق",
+        "en": "Nabdi replies within 1 working day; the old price stays until it approves"
+      }
+    ],
+    "note": {
+      "ar": "تقدر تسحب الطلب قبل ما يرد نبضي من «بانتظار نبضي».",
+      "en": "You can withdraw the request before Nabdi replies, from Waiting for Nabdi."
+    },
+    "related": [],
+    "keywords": [
+      "كيف أغير سعر خدمة",
+      "تعديل السعر",
+      "سعر",
+      "خدمة",
+      "change service price"
+    ]
+  },
+  {
+    "id": "negative-review",
+    "topic": "bookings",
+    "readMin": 2,
+    "title": {
+      "ar": "كيف أرد على تقييم سلبي؟",
+      "en": "How do I reply to a negative review?"
+    },
+    "lead": {
+      "ar": "الرد الهادي يفرق مع المريض ومع اللي يقرون التقييم بعده. عندكم 48 ساعة تردون فيها، والرد يطلع للكل في ملفكم بنبضي.",
+      "en": "A calm reply matters to the patient and to everyone who reads the review later. You have 48 hours to reply, and the reply shows to everyone on your Nabdi profile."
+    },
+    "steps": [
+      {
+        "ar": "افتح التقييم من التقييمات › بانتظار ردك",
+        "en": "Open the review from Reviews › Awaiting reply"
+      },
+      {
+        "ar": "اشكر المريض، واعترف بالمشكلة، وقل وش بتسوون عشان ما تتكرر",
+        "en": "Thank the patient, own the problem, and say what you’ll do so it doesn’t happen again"
+      },
+      {
+        "ar": "لا تكتب رقم جوال أو أي بيانات طبية، الرد يطلع للكل",
+        "en": "Don’t write a mobile number or any medical details; the reply is public"
+      }
+    ],
+    "note": {
+      "ar": "لو التقييم فيه إساءة أو مو حقيقي، بلّغ عنه ونبضي يراجعه بدل ما ترد.",
+      "en": "If the review is abusive or not genuine, report it and Nabdi reviews it instead of you replying."
+    },
+    "related": [],
+    "keywords": [
+      "تقييم",
+      "رد",
+      "review"
+    ]
+  },
+  {
+    "id": "refunds",
+    "topic": "finance",
+    "readMin": 3,
+    "title": {
+      "ar": "كيف أرجّع المبلغ لمريض؟",
+      "en": "How do I refund a patient?"
+    },
+    "lead": {
+      "ar": "تقدرون ترجعون المبلغ كامل أو جزء منه من الفاتورة نفسها، وطلبات الاسترداد اللي يرسلها المرضى توصلكم في المدفوعات والمرتجعات.",
+      "en": "You can refund all or part of an amount from the invoice itself; refund requests from patients reach you in Payments & refunds."
+    },
+    "steps": [
+      {
+        "ar": "افتح الفاتورة من المالية › الفواتير واضغط «استرداد»",
+        "en": "Open the invoice in Finance › Invoices and tap Refund"
+      },
+      {
+        "ar": "اختر كامل أو جزئي، والمبلغ، والسبب",
+        "en": "Choose full or partial, the amount and the reason"
+      },
+      {
+        "ar": "يرجع المبلغ للمريض بنفس طريقة دفعه، ويطلع إشعار دائن تلقائي",
+        "en": "The money goes back the way the patient paid, with a credit note issued automatically"
+      }
+    ],
+    "note": {
+      "ar": "طلب المريض اللي ما ترد عليه خلال 48 ساعة يروح لنبضي يقرر فيه.",
+      "en": "A patient request you don’t answer within 48 hours goes to Nabdi to decide."
+    },
+    "related": [
+      "settlement"
+    ],
+    "keywords": [
+      "استرداد",
+      "مرتجع",
+      "refund"
+    ]
+  },
+  {
+    "id": "add-user",
+    "topic": "settings",
+    "readMin": 2,
+    "title": {
+      "ar": "كيف أضيف مستخدم للبوابة؟",
+      "en": "How do I add a user to the portal?"
+    },
+    "lead": {
+      "ar": "مدير النظام يدعو الموظفين من المستخدمين والصلاحيات، وكل واحد يشوف بس اللي يحتاجه دوره.",
+      "en": "The admin invites staff from Users & permissions, and each person sees only what their role needs."
+    },
+    "steps": [
+      {
+        "ar": "اضغط «ادعُ مستخدم» واكتب الاسم والجوال والبريد",
+        "en": "Tap Invite a user and enter the name, mobile and email"
+      },
+      {
+        "ar": "اختر الدور والفروع اللي يشتغل فيها",
+        "en": "Choose the role and the branches they work in"
+      },
+      {
+        "ar": "توصله الدعوة بالجوال والبريد، وتظل صالحة 7 أيام",
+        "en": "The invite reaches them by SMS and email and stays valid for 7 days"
+      }
+    ],
+    "note": {
+      "ar": "التحقق بخطوتين إجباري للكل، فلازم يكون الجوال صحيح.",
+      "en": "Two-step sign-in is required for everyone, so the mobile must be right."
+    },
+    "related": [],
+    "keywords": [
+      "مستخدم",
+      "دعوة",
+      "إضافة مستخدم",
+      "invite",
+      "user"
+    ]
+  }
+]

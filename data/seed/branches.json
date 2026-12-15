@@ -14,6 +14,14 @@
       "ar": "الرياض",
       "en": "Riyadh"
     },
+    "cityKey": "riyadh",
+    "district": {
+      "ar": "العزيزية",
+      "en": "Al Aziziyah"
+    },
+    "licence": "1448-RYD-20417",
+    "status": "active",
+    "createdAt": "2025-06-22T09:00:00+03:00",
     "address": {
       "ar": "الرياض، حي العزيزية، طريق ديراب",
       "en": "Riyadh, Al Aziziyah, Dirab Rd"
@@ -39,6 +47,14 @@
       "ar": "الرياض",
       "en": "Riyadh"
     },
+    "cityKey": "riyadh",
+    "district": {
+      "ar": "النسيم",
+      "en": "Al Naseem"
+    },
+    "licence": "1448-RYD-20488",
+    "status": "active",
+    "createdAt": "2025-09-14T09:00:00+03:00",
     "address": {
       "ar": "الرياض، حي النسيم، شارع حسان بن ثابت",
       "en": "Riyadh, Al Naseem, Hassan bin Thabit St"
@@ -66,13 +82,22 @@
       "ar": "مكة",
       "en": "Makkah"
     },
+    "cityKey": "makkah",
+    "district": {
+      "ar": "الشرائع",
+      "en": "Al Sharaie"
+    },
+    "licence": "1448-MKK-20102",
+    "status": "active",
+    "createdAt": "2026-02-01T09:00:00+03:00",
     "address": {
       "ar": "مكة، حي الشرائع، طريق الشرائع",
       "en": "Makkah, Al Sharaie, Al Sharaie Rd"
     },
     "phone": "012 530 7700",
     "modulesOff": [
-      "home-care"
+      "home-care",
+      "services"
     ],
     "channelsOff": [
       "nabdi"

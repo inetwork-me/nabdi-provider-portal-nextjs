@@ -10,13 +10,10 @@
       "ar": "الباطنة",
       "en": "Internal Medicine"
     },
+    "specialtyCode": "MED-INT",
     "doctors": 3,
-    "services": 14,
     "onNabdi": true,
-    "staff": {
-      "ar": "د. ماجد العتيبي وطبيبين",
-      "en": "Dr. Majed Al-Otaibi + 2"
-    },
+    "createdAt": "2025-06-22T09:00:00+03:00",
     "location": {
       "ar": "الدور الثاني",
       "en": "2nd floor"
@@ -33,13 +30,10 @@
       "ar": "جراحة العظام",
       "en": "Orthopedics"
     },
+    "specialtyCode": "MED-ORTHO",
     "doctors": 2,
-    "services": 11,
     "onNabdi": true,
-    "staff": {
-      "ar": "د. خالد المطيري وطبيب",
-      "en": "Dr. Khalid Al-Mutairi + 1"
-    },
+    "createdAt": "2025-06-22T09:00:00+03:00",
     "location": {
       "ar": "الدور الأول",
       "en": "1st floor"
@@ -56,13 +50,10 @@
       "ar": "طب الأسنان",
       "en": "Dentistry"
     },
+    "specialtyCode": "DEN",
     "doctors": 4,
-    "services": 22,
     "onNabdi": true,
-    "staff": {
-      "ar": "د. نوف الشهري و3 أطباء",
-      "en": "Dr. Nouf Al-Shehri + 3"
-    },
+    "createdAt": "2025-06-22T09:00:00+03:00",
     "location": {
       "ar": "الدور الأرضي",
       "en": "Ground floor"
@@ -79,13 +70,10 @@
       "ar": "الجلدية",
       "en": "Dermatology"
     },
+    "specialtyCode": "DERM",
     "doctors": 1,
-    "services": 9,
     "onNabdi": true,
-    "staff": {
-      "ar": "د. ريم الزهراني",
-      "en": "Dr. Rim Al-Zahrani"
-    }
+    "createdAt": "2025-06-22T09:00:00+03:00"
   },
   {
     "id": "cl-az-peds",
@@ -98,13 +86,10 @@
       "ar": "طب الأطفال",
       "en": "Pediatrics"
     },
+    "specialtyCode": "MED-PEDS",
     "doctors": 2,
-    "services": 8,
     "onNabdi": true,
-    "staff": {
-      "ar": "د. فيصل العمري وطبيب",
-      "en": "Dr. Faisal Al-Omari + 1"
-    },
+    "createdAt": "2025-06-22T09:00:00+03:00",
     "location": {
       "ar": "الدور الأول",
       "en": "1st floor"
@@ -121,13 +106,10 @@
       "ar": "النساء والولادة",
       "en": "Obstetrics & Gynecology"
     },
+    "specialtyCode": "MED-OBGYN",
     "doctors": 2,
-    "services": 12,
     "onNabdi": true,
-    "staff": {
-      "ar": "د. هيفاء الدوسري وطبيبة",
-      "en": "Dr. Haifa Al-Dossari + 1"
-    }
+    "createdAt": "2025-06-22T09:00:00+03:00"
   },
   {
     "id": "cl-az-pt",
@@ -140,13 +122,10 @@
       "ar": "العلاج الطبيعي",
       "en": "Physiotherapy"
     },
+    "specialtyCode": "PT",
     "doctors": 2,
-    "services": 6,
     "onNabdi": true,
-    "staff": {
-      "ar": "أخصائيين اثنين",
-      "en": "2 therapists"
-    },
+    "createdAt": "2025-06-22T09:00:00+03:00",
     "location": {
       "ar": "الدور الأرضي",
       "en": "Ground floor"
@@ -163,13 +142,10 @@
       "ar": "الأشعة",
       "en": "Radiology"
     },
+    "specialtyCode": "MED-RAD",
     "doctors": 0,
-    "services": 5,
     "onNabdi": false,
-    "staff": {
-      "ar": "بالتحويل من الأطباء فقط",
-      "en": "Referral from doctors only"
-    },
+    "createdAt": "2025-06-22T09:00:00+03:00",
     "location": {
       "ar": "الدور الأرضي",
       "en": "Ground floor"
@@ -186,9 +162,10 @@
       "ar": "الأنف والأذن والحنجرة",
       "en": "Ear, Nose & Throat"
     },
+    "specialtyCode": "MED-ENT",
     "doctors": 1,
-    "services": 7,
     "onNabdi": true,
+    "createdAt": "2025-06-22T09:00:00+03:00",
     "filled": true
   },
   {
@@ -202,9 +179,10 @@
       "ar": "طب وجراحة العيون",
       "en": "Ophthalmology"
     },
+    "specialtyCode": "MED-OPH",
     "doctors": 1,
-    "services": 6,
     "onNabdi": true,
+    "createdAt": "2025-06-22T09:00:00+03:00",
     "filled": true
   },
   {
@@ -218,9 +196,10 @@
       "ar": "القلب والأوعية الدموية",
       "en": "Cardiology"
     },
+    "specialtyCode": "MED-CARD",
     "doctors": 1,
-    "services": 8,
     "onNabdi": true,
+    "createdAt": "2025-06-22T09:00:00+03:00",
     "filled": true
   },
   {
@@ -234,9 +213,10 @@
       "ar": "الرعاية الصحية المنزلية",
       "en": "Home healthcare"
     },
+    "specialtyCode": "HHC",
     "doctors": 0,
-    "services": 9,
     "onNabdi": true,
+    "createdAt": "2025-06-22T09:00:00+03:00",
     "filled": true
   },
   {
@@ -250,9 +230,10 @@
       "ar": "الباطنة",
       "en": "Internal Medicine"
     },
+    "specialtyCode": "MED-INT",
     "doctors": 1,
-    "services": 6,
     "onNabdi": true,
+    "createdAt": "2025-06-22T09:00:00+03:00",
     "filled": true
   },
   {
@@ -266,9 +247,10 @@
       "ar": "طب الأطفال",
       "en": "Pediatrics"
     },
+    "specialtyCode": "MED-PEDS",
     "doctors": 1,
-    "services": 6,
     "onNabdi": true,
+    "createdAt": "2025-06-22T09:00:00+03:00",
     "filled": true
   },
   {
@@ -282,9 +264,10 @@
       "ar": "طب الأسنان",
       "en": "Dentistry"
     },
+    "specialtyCode": "DEN",
     "doctors": 1,
-    "services": 6,
     "onNabdi": true,
+    "createdAt": "2025-06-22T09:00:00+03:00",
     "filled": true
   },
   {
@@ -298,9 +281,10 @@
       "ar": "الجلدية",
       "en": "Dermatology"
     },
+    "specialtyCode": "DERM",
     "doctors": 1,
-    "services": 6,
     "onNabdi": true,
+    "createdAt": "2025-06-22T09:00:00+03:00",
     "filled": true
   },
   {
@@ -314,9 +298,10 @@
       "ar": "النساء والولادة",
       "en": "Obstetrics & Gynecology"
     },
+    "specialtyCode": "MED-OBGYN",
     "doctors": 1,
-    "services": 6,
     "onNabdi": true,
+    "createdAt": "2025-06-22T09:00:00+03:00",
     "filled": true
   },
   {
@@ -330,9 +315,10 @@
       "ar": "طب الأسرة",
       "en": "Family Medicine"
     },
+    "specialtyCode": "MED-FM",
     "doctors": 1,
-    "services": 6,
     "onNabdi": true,
+    "createdAt": "2025-06-22T09:00:00+03:00",
     "filled": true
   },
   {
@@ -346,9 +332,10 @@
       "ar": "طب وجراحة العيون",
       "en": "Ophthalmology"
     },
+    "specialtyCode": "MED-OPH",
     "doctors": 1,
-    "services": 6,
     "onNabdi": true,
+    "createdAt": "2025-06-22T09:00:00+03:00",
     "filled": true
   },
   {
@@ -362,9 +349,10 @@
       "ar": "الأنف والأذن والحنجرة",
       "en": "Ear, Nose & Throat"
     },
+    "specialtyCode": "MED-ENT",
     "doctors": 1,
-    "services": 6,
     "onNabdi": true,
+    "createdAt": "2025-06-22T09:00:00+03:00",
     "filled": true
   },
   {
@@ -378,9 +366,10 @@
       "ar": "العلاج الطبيعي",
       "en": "Physiotherapy"
     },
+    "specialtyCode": "PT",
     "doctors": 2,
-    "services": 6,
     "onNabdi": true,
+    "createdAt": "2025-06-22T09:00:00+03:00",
     "filled": true
   },
   {
@@ -394,9 +383,10 @@
       "ar": "الباطنة",
       "en": "Internal Medicine"
     },
+    "specialtyCode": "MED-INT",
     "doctors": 1,
-    "services": 5,
     "onNabdi": true,
+    "createdAt": "2025-06-22T09:00:00+03:00",
     "filled": true
   },
   {
@@ -410,9 +400,10 @@
       "ar": "طب الأطفال",
       "en": "Pediatrics"
     },
+    "specialtyCode": "MED-PEDS",
     "doctors": 1,
-    "services": 5,
     "onNabdi": true,
+    "createdAt": "2025-06-22T09:00:00+03:00",
     "filled": true
   },
   {
@@ -426,9 +417,10 @@
       "ar": "طب الأسنان",
       "en": "Dentistry"
     },
+    "specialtyCode": "DEN",
     "doctors": 1,
-    "services": 5,
     "onNabdi": true,
+    "createdAt": "2025-06-22T09:00:00+03:00",
     "filled": true
   },
   {
@@ -442,9 +434,10 @@
       "ar": "طب الأسرة",
       "en": "Family Medicine"
     },
+    "specialtyCode": "MED-FM",
     "doctors": 1,
-    "services": 5,
     "onNabdi": true,
+    "createdAt": "2025-06-22T09:00:00+03:00",
     "filled": true
   },
   {
@@ -458,9 +451,10 @@
       "ar": "النساء والولادة",
       "en": "Obstetrics & Gynecology"
     },
+    "specialtyCode": "MED-OBGYN",
     "doctors": 1,
-    "services": 5,
     "onNabdi": true,
+    "createdAt": "2025-06-22T09:00:00+03:00",
     "filled": true
   },
   {
@@ -474,9 +468,10 @@
       "ar": "الجلدية",
       "en": "Dermatology"
     },
+    "specialtyCode": "DERM",
     "doctors": 1,
-    "services": 5,
     "onNabdi": true,
+    "createdAt": "2025-06-22T09:00:00+03:00",
     "filled": true
   }
 ]

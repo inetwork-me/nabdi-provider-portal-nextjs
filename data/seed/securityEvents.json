@@ -1,0 +1,19 @@
+[
+  {
+    "id": "SE-0001",
+    "userId": "u-sarah",
+    "kind": "new-device",
+    "deviceId": "dev-2",
+    "device": {
+      "ar": "Chrome على Windows",
+      "en": "Chrome on Windows"
+    },
+    "place": {
+      "ar": "الرياض",
+      "en": "Riyadh"
+    },
+    "at": "2026-12-12T11:02:00+03:00",
+    "by": "u-sarah",
+    "endedAt": null
+  }
+]

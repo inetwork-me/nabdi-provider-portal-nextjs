@@ -1,0 +1,132 @@
+[
+  {
+    "id": "NT-0001",
+    "kind": "booking-request",
+    "ref": "NB-B-4821",
+    "flow": "reply-request",
+    "branchId": "aziziyah",
+    "userId": null,
+    "at": "2026-12-13T10:37:40+03:00",
+    "readBy": [],
+    "data": {}
+  },
+  {
+    "id": "NT-0002",
+    "kind": "visit-late",
+    "ref": "NB-HV-4821",
+    "flow": "track-visit",
+    "branchId": "aziziyah",
+    "userId": null,
+    "at": "2026-12-13T10:20:00+03:00",
+    "readBy": [],
+    "data": {}
+  },
+  {
+    "id": "NT-0003",
+    "kind": "review-new",
+    "ref": "RV-1047",
+    "flow": "reply-review",
+    "branchId": "aziziyah",
+    "userId": null,
+    "at": "2026-12-12T14:40:00+03:00",
+    "readBy": [],
+    "data": {}
+  },
+  {
+    "id": "NT-0004",
+    "kind": "settlement-sent",
+    "ref": "2026-12-06",
+    "flow": "settlement",
+    "branchId": null,
+    "userId": null,
+    "at": "2026-12-13T08:05:00+03:00",
+    "readBy": [],
+    "data": {}
+  },
+  {
+    "id": "NT-0005",
+    "kind": "refund-request",
+    "ref": "RQ-0001",
+    "flow": "refund",
+    "branchId": "aziziyah",
+    "userId": null,
+    "at": "2026-12-13T08:40:00+03:00",
+    "readBy": [],
+    "data": {}
+  },
+  {
+    "id": "NT-0006",
+    "kind": "schedule-conflict",
+    "ref": "u-khalid",
+    "flow": "schedule-conflict",
+    "branchId": "aziziyah",
+    "userId": null,
+    "at": "2026-12-12T21:15:00+03:00",
+    "readBy": [
+      "u-sarah"
+    ],
+    "data": {
+      "staffId": "u-khalid",
+      "date": "2026-12-15",
+      "branchIds": [
+        "aziziyah",
+        "naseem"
+      ],
+      "week": "2026-12-13"
+    }
+  },
+  {
+    "id": "NT-0007",
+    "kind": "service-decision",
+    "ref": "SL-2",
+    "flow": "edit-service",
+    "branchId": "aziziyah",
+    "userId": null,
+    "at": "2026-12-05T09:30:00+03:00",
+    "readBy": [
+      "u-sarah"
+    ],
+    "data": {
+      "outcome": "approved"
+    }
+  },
+  {
+    "id": "NT-0008",
+    "kind": "sign-in-new-device",
+    "ref": "SE-0001",
+    "flow": null,
+    "branchId": null,
+    "userId": "u-sarah",
+    "at": "2026-12-12T11:02:00+03:00",
+    "readBy": [
+      "u-sarah"
+    ],
+    "data": {}
+  },
+  {
+    "id": "NT-0009",
+    "kind": "invite-pending",
+    "ref": "u-hind",
+    "flow": "users-permissions",
+    "branchId": "naseem",
+    "userId": null,
+    "at": "2026-12-11T09:00:00+03:00",
+    "readBy": [
+      "u-sarah"
+    ],
+    "data": {}
+  },
+  {
+    "id": "NT-0010",
+    "kind": "news",
+    "ref": "whats-new-modules",
+    "flow": null,
+    "branchId": null,
+    "userId": null,
+    "at": "2026-12-09T10:00:00+03:00",
+    "readBy": [
+      "u-sarah"
+    ],
+    "data": {}
+  }
+]

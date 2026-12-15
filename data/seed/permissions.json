@@ -1,12 +1,24 @@
 [
   {
+    "id": "reply-requests",
     "group": "bookings",
     "key": "reply-requests",
     "label": {
       "ar": "قبول ورفض حجوزات نبضي",
       "en": "Accept or decline Nabdi bookings"
     },
+    "flows": [
+      "reply-request"
+    ],
     "values": {
+      "admin": "can",
+      "receptionist": "can",
+      "doctor": "none",
+      "coordinator": "none",
+      "field": "none",
+      "accountant": "none"
+    },
+    "defaults": {
       "admin": "can",
       "receptionist": "can",
       "doctor": "none",
@@ -16,13 +28,34 @@
     }
   },
   {
+    "id": "book-change-cancel",
     "group": "bookings",
     "key": "book-change-cancel",
     "label": {
       "ar": "حجز وتعديل وإلغاء المواعيد",
       "en": "Book, change and cancel"
     },
+    "flows": [
+      "new-booking",
+      "reschedule-cancel"
+    ],
     "values": {
+      "admin": "can",
+      "receptionist": "can",
+      "doctor": "none",
+      "coordinator": "none",
+      "field": "none",
+      "accountant": "none"
+    },
+    "defaults": {
+      "admin": "can",
+      "receptionist": "can",
+      "doctor": "none",
+      "coordinator": "none",
+      "field": "none",
+      "accountant": "none"
+    },
+    "drawn": {
       "admin": "can",
       "receptionist": "can",
       "doctor": "view",
@@ -32,13 +65,26 @@
     }
   },
   {
+    "id": "check-in-no-show",
     "group": "bookings",
     "key": "check-in-no-show",
     "label": {
       "ar": "تسجيل الحضور وعدم الحضور",
       "en": "Check-in and no-show"
     },
+    "flows": [
+      "check-in",
+      "no-show"
+    ],
     "values": {
+      "admin": "can",
+      "receptionist": "can",
+      "doctor": "can",
+      "coordinator": "none",
+      "field": "none",
+      "accountant": "none"
+    },
+    "defaults": {
       "admin": "can",
       "receptionist": "can",
       "doctor": "can",
@@ -48,13 +94,25 @@
     }
   },
   {
+    "id": "case-plan",
     "group": "bookings",
     "key": "case-plan",
     "label": {
       "ar": "فتح حالة وخطة علاج",
       "en": "Open a case and treatment plan"
     },
+    "flows": [
+      "case-plan"
+    ],
     "values": {
+      "admin": "can",
+      "receptionist": "view",
+      "doctor": "can",
+      "coordinator": "none",
+      "field": "none",
+      "accountant": "none"
+    },
+    "defaults": {
       "admin": "can",
       "receptionist": "view",
       "doctor": "can",
@@ -64,13 +122,27 @@
     }
   },
   {
+    "id": "working-days-rules",
     "group": "schedule",
     "key": "working-days-rules",
     "label": {
       "ar": "أيام العمل وقواعد المواعيد",
       "en": "Working days and booking rules"
     },
+    "flows": [
+      "working-days",
+      "slot-rules",
+      "staff-schedules"
+    ],
     "values": {
+      "admin": "can",
+      "receptionist": "none",
+      "doctor": "view",
+      "coordinator": "none",
+      "field": "none",
+      "accountant": "none"
+    },
+    "defaults": {
       "admin": "can",
       "receptionist": "none",
       "doctor": "view",
@@ -80,13 +152,25 @@
     }
   },
   {
+    "id": "request-leave",
     "group": "schedule",
     "key": "request-leave",
     "label": {
       "ar": "طلب إجازة",
       "en": "Request leave"
     },
+    "flows": [
+      "leave-holidays"
+    ],
     "values": {
+      "admin": "can",
+      "receptionist": "can",
+      "doctor": "can",
+      "coordinator": "can",
+      "field": "can",
+      "accountant": "can"
+    },
+    "defaults": {
       "admin": "can",
       "receptionist": "can",
       "doctor": "can",
@@ -96,13 +180,25 @@
     }
   },
   {
+    "id": "approve-leave",
     "group": "schedule",
     "key": "approve-leave",
     "label": {
       "ar": "اعتماد الإجازات والعطل",
       "en": "Approve leave and holidays"
     },
+    "flows": [
+      "leave-holidays"
+    ],
     "values": {
+      "admin": "can",
+      "receptionist": "none",
+      "doctor": "none",
+      "coordinator": "none",
+      "field": "none",
+      "accountant": "none"
+    },
+    "defaults": {
       "admin": "can",
       "receptionist": "none",
       "doctor": "none",
@@ -112,13 +208,26 @@
     }
   },
   {
+    "id": "services-prices",
     "group": "services-home-care",
     "key": "services-prices",
     "label": {
       "ar": "إضافة الخدمات وتعديل الأسعار",
       "en": "Add services and edit prices"
     },
+    "flows": [
+      "edit-service",
+      "hide-service"
+    ],
     "values": {
+      "admin": "can",
+      "receptionist": "none",
+      "doctor": "view",
+      "coordinator": "can",
+      "field": "none",
+      "accountant": "view"
+    },
+    "defaults": {
       "admin": "can",
       "receptionist": "none",
       "doctor": "view",
@@ -128,13 +237,27 @@
     }
   },
   {
+    "id": "dispatch",
     "group": "services-home-care",
     "key": "dispatch",
     "label": {
       "ar": "توزيع الزيارات المنزلية",
       "en": "Dispatch home visits"
     },
+    "flows": [
+      "dispatch",
+      "substitute",
+      "practitioners"
+    ],
     "values": {
+      "admin": "can",
+      "receptionist": "none",
+      "doctor": "none",
+      "coordinator": "can",
+      "field": "none",
+      "accountant": "none"
+    },
+    "defaults": {
       "admin": "can",
       "receptionist": "none",
       "doctor": "none",
@@ -144,13 +267,26 @@
     }
   },
   {
+    "id": "visit-status",
     "group": "services-home-care",
     "key": "visit-status",
     "label": {
       "ar": "تحديث حالة الزيارة",
       "en": "Update visit status"
     },
+    "flows": [
+      "visit-status",
+      "track-visit"
+    ],
     "values": {
+      "admin": "can",
+      "receptionist": "none",
+      "doctor": "none",
+      "coordinator": "can",
+      "field": "can",
+      "accountant": "none"
+    },
+    "defaults": {
       "admin": "can",
       "receptionist": "none",
       "doctor": "none",
@@ -160,13 +296,26 @@
     }
   },
   {
+    "id": "settlements",
     "group": "finance-reviews",
     "key": "settlements",
     "label": {
       "ar": "التسويات والكشوف",
       "en": "Settlements and statements"
     },
+    "flows": [
+      "settlement",
+      "reports"
+    ],
     "values": {
+      "admin": "can",
+      "receptionist": "none",
+      "doctor": "none",
+      "coordinator": "none",
+      "field": "none",
+      "accountant": "can"
+    },
+    "defaults": {
       "admin": "can",
       "receptionist": "none",
       "doctor": "none",
@@ -176,13 +325,25 @@
     }
   },
   {
+    "id": "refunds",
     "group": "finance-reviews",
     "key": "refunds",
     "label": {
       "ar": "الاسترداد",
       "en": "Refunds"
     },
+    "flows": [
+      "refund"
+    ],
     "values": {
+      "admin": "can",
+      "receptionist": "none",
+      "doctor": "none",
+      "coordinator": "none",
+      "field": "none",
+      "accountant": "can"
+    },
+    "defaults": {
       "admin": "can",
       "receptionist": "none",
       "doctor": "none",
@@ -192,13 +353,26 @@
     }
   },
   {
+    "id": "invoices",
     "group": "finance-reviews",
     "key": "invoices",
     "label": {
       "ar": "الفواتير وإرسالها للمريض",
       "en": "Invoices and sending them"
     },
+    "flows": [
+      "invoices",
+      "pay-at-clinic"
+    ],
     "values": {
+      "admin": "can",
+      "receptionist": "can",
+      "doctor": "none",
+      "coordinator": "none",
+      "field": "none",
+      "accountant": "can"
+    },
+    "defaults": {
       "admin": "can",
       "receptionist": "can",
       "doctor": "none",
@@ -208,13 +382,26 @@
     }
   },
   {
+    "id": "reply-reviews",
     "group": "finance-reviews",
     "key": "reply-reviews",
     "label": {
       "ar": "الرد على التقييمات",
       "en": "Reply to reviews"
     },
+    "flows": [
+      "reply-review",
+      "report-review"
+    ],
     "values": {
+      "admin": "can",
+      "receptionist": "none",
+      "doctor": "view",
+      "coordinator": "none",
+      "field": "none",
+      "accountant": "none"
+    },
+    "defaults": {
       "admin": "can",
       "receptionist": "none",
       "doctor": "view",
@@ -224,13 +411,27 @@
     }
   },
   {
+    "id": "users-permissions",
     "group": "settings",
     "key": "users-permissions",
     "label": {
       "ar": "المستخدمين والصلاحيات",
       "en": "Users and permissions"
     },
+    "flows": [
+      "users-permissions",
+      "facility",
+      "booking-channels"
+    ],
     "values": {
+      "admin": "can",
+      "receptionist": "none",
+      "doctor": "none",
+      "coordinator": "none",
+      "field": "none",
+      "accountant": "none"
+    },
+    "defaults": {
       "admin": "can",
       "receptionist": "none",
       "doctor": "none",
@@ -240,13 +441,25 @@
     }
   },
   {
+    "id": "contract-bank",
     "group": "settings",
     "key": "contract-bank",
     "label": {
       "ar": "العقد والحساب البنكي",
       "en": "Contract and bank account"
     },
+    "flows": [
+      "contract-bank"
+    ],
     "values": {
+      "admin": "can",
+      "receptionist": "none",
+      "doctor": "none",
+      "coordinator": "none",
+      "field": "none",
+      "accountant": "view"
+    },
+    "defaults": {
       "admin": "can",
       "receptionist": "none",
       "doctor": "none",

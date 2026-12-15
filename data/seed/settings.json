@@ -6,9 +6,9 @@
   "clock": "fixed",
   "demoCounts": {
     "home-care": 3,
-    "reviews": 2,
-    "notifications": 5
+    "reviews": 2
   },
+  "ticketSeq": 30454,
   "bookingStats": {
     "asOf": "2026-12-13T10:40:00+03:00",
     "acceptancePct": 96,

@@ -13,6 +13,36 @@
     "ar": "مستشفى عام",
     "en": "General hospital"
   },
+  "typeKey": "general-hospital",
+  "profileUrl": "https://nabdi.sa/p/taiba",
+  "ownerUserId": "u-sarah",
+  "logo": null,
+  "photos": [
+    {
+      "id": "ph-1",
+      "name": "taiba-1.jpg",
+      "placeholder": true
+    },
+    {
+      "id": "ph-2",
+      "name": "taiba-2.jpg",
+      "placeholder": true
+    },
+    {
+      "id": "ph-3",
+      "name": "taiba-3.jpg",
+      "placeholder": true
+    },
+    {
+      "id": "ph-4",
+      "name": "taiba-4.jpg",
+      "placeholder": true
+    }
+  ],
+  "lastEdit": {
+    "at": "2026-12-11T13:20:00+03:00",
+    "by": "u-sarah"
+  },
   "rating": {
     "value": 4.6,
     "count": 1284
@@ -34,8 +64,11 @@
   },
   "contract": {
     "no": "NB-CT-1447-0381",
+    "status": "active",
     "start": "1447-01-01H",
+    "startHijri": "1447-01-01",
     "renews": "1449-01-01H",
+    "renewsHijri": "1449-01-01",
     "noticeDays": 60,
     "settlement": "weekly-sunday",
     "accountManager": {
@@ -71,8 +104,15 @@
     },
     "ibanMasked": "SA•• •••• •••• •••• 4417",
     "last4": "4417",
-    "verified": true
+    "verified": true,
+    "iban": "SA4680000000608010164417",
+    "bankCode": "80",
+    "verifiedAt": "2025-06-26T12:00:00+03:00",
+    "fromWeek": null
   },
+  "bankChange": null,
+  "bankOtp": null,
+  "bankPrevious": null,
   "paymentMethods": {
     "mada": true,
     "cards": true,
@@ -83,6 +123,9 @@
       "on": false,
       "locked": true
     }
+  },
+  "paymentStats": {
+    "madaPct": 61
   },
   "channels": {
     "nabdi": {
@@ -100,6 +143,75 @@
       "on": true,
       "bookings30d": 495,
       "share": 15
+    }
+  },
+  "notificationDefaults": {
+    "events": {
+      "newNabdiBooking": {
+        "portal": true,
+        "sms": true,
+        "whatsapp": true,
+        "email": true
+      },
+      "bookingChanged": {
+        "portal": true,
+        "sms": false,
+        "whatsapp": true,
+        "email": false
+      },
+      "noShow": {
+        "portal": true,
+        "sms": false,
+        "whatsapp": false,
+        "email": false
+      },
+      "visitLate": {
+        "portal": true,
+        "sms": true,
+        "whatsapp": true,
+        "email": false
+      },
+      "substituteAnswered": {
+        "portal": true,
+        "sms": false,
+        "whatsapp": true,
+        "email": false
+      },
+      "settlementPaid": {
+        "portal": true,
+        "sms": false,
+        "whatsapp": false,
+        "email": true
+      },
+      "refundRequest": {
+        "portal": true,
+        "sms": true,
+        "whatsapp": false,
+        "email": true
+      },
+      "newReview": {
+        "portal": true,
+        "sms": false,
+        "whatsapp": false,
+        "email": false
+      },
+      "reportOutcome": {
+        "portal": true,
+        "sms": false,
+        "whatsapp": false,
+        "email": true
+      },
+      "newDevice": {
+        "portal": true,
+        "sms": true,
+        "whatsapp": false,
+        "email": false
+      }
+    },
+    "quiet": {
+      "on": true,
+      "from": "23:00",
+      "to": "07:00"
     }
   }
 }

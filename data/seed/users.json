@@ -12,9 +12,45 @@
     },
     "sex": "f",
     "email": "sarah@taiba.sa",
+    "mobile": "0551232290",
     "branchIds": "all",
     "status": "active",
     "twoStep": true,
+    "invitedAt": null,
+    "inviteExpiresAt": null,
+    "invitedBy": null,
+    "pausedAt": null,
+    "pausedBy": null,
+    "lastSignInAt": "2026-12-13T07:55:00+03:00",
+    "devices": [
+      {
+        "id": "dev-1",
+        "label": {
+          "ar": "Safari على Mac",
+          "en": "Safari on Mac"
+        },
+        "place": {
+          "ar": "الرياض",
+          "en": "Riyadh"
+        },
+        "firstAt": "2025-06-22T09:00:00+03:00",
+        "lastAt": "2026-12-13T07:55:00+03:00"
+      },
+      {
+        "id": "dev-2",
+        "label": {
+          "ar": "Chrome على Windows",
+          "en": "Chrome on Windows"
+        },
+        "place": {
+          "ar": "الرياض",
+          "en": "Riyadh"
+        },
+        "firstAt": "2026-12-12T11:02:00+03:00",
+        "lastAt": "2026-12-12T11:02:00+03:00"
+      }
+    ],
+    "notificationPrefs": {},
     "prefs": {
       "sidebarCollapsed": false
     },
@@ -36,11 +72,20 @@
     },
     "sex": "f",
     "email": "noura.q@taiba.sa",
+    "mobile": "0541007919",
     "branchIds": [
       "aziziyah"
     ],
     "status": "active",
     "twoStep": true,
+    "invitedAt": null,
+    "inviteExpiresAt": null,
+    "invitedBy": null,
+    "pausedAt": null,
+    "pausedBy": null,
+    "lastSignInAt": "2026-12-13T08:00:00+03:00",
+    "devices": [],
+    "notificationPrefs": {},
     "prefs": {
       "sidebarCollapsed": false
     }
@@ -58,12 +103,21 @@
     },
     "sex": "m",
     "email": "k.mutairi@taiba.sa",
+    "mobile": "0542015838",
     "branchIds": [
       "aziziyah",
       "naseem"
     ],
     "status": "active",
     "twoStep": true,
+    "invitedAt": null,
+    "inviteExpiresAt": null,
+    "invitedBy": null,
+    "pausedAt": null,
+    "pausedBy": null,
+    "lastSignInAt": "2026-12-13T08:00:00+03:00",
+    "devices": [],
+    "notificationPrefs": {},
     "prefs": {
       "sidebarCollapsed": false
     },
@@ -84,11 +138,20 @@
     },
     "sex": "m",
     "email": "f.harbi@taiba.sa",
+    "mobile": "0543023757",
     "branchIds": [
       "aziziyah"
     ],
     "status": "active",
     "twoStep": true,
+    "invitedAt": null,
+    "inviteExpiresAt": null,
+    "invitedBy": null,
+    "pausedAt": null,
+    "pausedBy": null,
+    "lastSignInAt": "2026-12-13T08:00:00+03:00",
+    "devices": [],
+    "notificationPrefs": {},
     "prefs": {
       "sidebarCollapsed": false
     }
@@ -106,11 +169,20 @@
     },
     "sex": "f",
     "email": "mona.q@taiba.sa",
+    "mobile": "0544031676",
     "branchIds": [
       "aziziyah"
     ],
     "status": "active",
     "twoStep": true,
+    "invitedAt": null,
+    "inviteExpiresAt": null,
+    "invitedBy": null,
+    "pausedAt": null,
+    "pausedBy": null,
+    "lastSignInAt": "2026-12-13T08:00:00+03:00",
+    "devices": [],
+    "notificationPrefs": {},
     "prefs": {
       "sidebarCollapsed": false
     },
@@ -133,9 +205,18 @@
     },
     "sex": "m",
     "email": "a.subaie@taiba.sa",
+    "mobile": "0545039595",
     "branchIds": "all",
     "status": "active",
     "twoStep": true,
+    "invitedAt": null,
+    "inviteExpiresAt": null,
+    "invitedBy": null,
+    "pausedAt": null,
+    "pausedBy": null,
+    "lastSignInAt": "2026-12-13T08:00:00+03:00",
+    "devices": [],
+    "notificationPrefs": {},
     "prefs": {
       "sidebarCollapsed": false
     }
@@ -153,11 +234,20 @@
     },
     "sex": "f",
     "email": "hind.s@taiba.sa",
+    "mobile": "0546047514",
     "branchIds": [
       "naseem"
     ],
     "status": "invited",
     "twoStep": true,
+    "invitedAt": "2026-12-11T09:00:00+03:00",
+    "inviteExpiresAt": "2026-12-18T09:00:00+03:00",
+    "invitedBy": "u-sarah",
+    "pausedAt": null,
+    "pausedBy": null,
+    "lastSignInAt": null,
+    "devices": [],
+    "notificationPrefs": {},
     "prefs": {
       "sidebarCollapsed": false
     }
@@ -175,11 +265,20 @@
     },
     "sex": "m",
     "email": "b.ghamdi@taiba.sa",
+    "mobile": "0547055433",
     "branchIds": [
       "sharaie"
     ],
     "status": "paused",
     "twoStep": true,
+    "invitedAt": null,
+    "inviteExpiresAt": null,
+    "invitedBy": null,
+    "pausedAt": "2026-12-08T10:00:00+03:00",
+    "pausedBy": "u-sarah",
+    "lastSignInAt": "2026-12-07T16:30:00+03:00",
+    "devices": [],
+    "notificationPrefs": {},
     "prefs": {
       "sidebarCollapsed": false
     }
@@ -197,11 +296,20 @@
     },
     "sex": "m",
     "email": "t.rashed@taiba.sa",
+    "mobile": "0548063352",
     "branchIds": [
       "naseem"
     ],
     "status": "active",
     "twoStep": true,
+    "invitedAt": null,
+    "inviteExpiresAt": null,
+    "invitedBy": null,
+    "pausedAt": null,
+    "pausedBy": null,
+    "lastSignInAt": "2026-12-13T08:00:00+03:00",
+    "devices": [],
+    "notificationPrefs": {},
     "prefs": {
       "sidebarCollapsed": false
     },
@@ -224,11 +332,20 @@
     },
     "sex": "f",
     "email": "amal.z@taiba.sa",
+    "mobile": "0549071271",
     "branchIds": [
       "sharaie"
     ],
     "status": "active",
     "twoStep": true,
+    "invitedAt": null,
+    "inviteExpiresAt": null,
+    "invitedBy": null,
+    "pausedAt": null,
+    "pausedBy": null,
+    "lastSignInAt": "2026-12-13T08:00:00+03:00",
+    "devices": [],
+    "notificationPrefs": {},
     "prefs": {
       "sidebarCollapsed": false
     },
@@ -251,11 +368,20 @@
     },
     "sex": "m",
     "email": "m.otaibi@taiba.sa",
+    "mobile": "0550079190",
     "branchIds": [
       "aziziyah"
     ],
     "status": "active",
     "twoStep": true,
+    "invitedAt": null,
+    "inviteExpiresAt": null,
+    "invitedBy": null,
+    "pausedAt": null,
+    "pausedBy": null,
+    "lastSignInAt": "2026-12-13T08:00:00+03:00",
+    "devices": [],
+    "notificationPrefs": {},
     "prefs": {
       "sidebarCollapsed": false
     },
@@ -275,11 +401,20 @@
     },
     "sex": "f",
     "email": "n.dosari@taiba.sa",
+    "mobile": "0551087109",
     "branchIds": [
       "aziziyah"
     ],
     "status": "active",
     "twoStep": true,
+    "invitedAt": null,
+    "inviteExpiresAt": null,
+    "invitedBy": null,
+    "pausedAt": null,
+    "pausedBy": null,
+    "lastSignInAt": "2026-12-13T08:00:00+03:00",
+    "devices": [],
+    "notificationPrefs": {},
     "prefs": {
       "sidebarCollapsed": false
     },
@@ -301,11 +436,20 @@
     },
     "sex": "f",
     "email": "r.shehri@taiba.sa",
+    "mobile": "0552095028",
     "branchIds": [
       "aziziyah"
     ],
     "status": "active",
     "twoStep": true,
+    "invitedAt": null,
+    "inviteExpiresAt": null,
+    "invitedBy": null,
+    "pausedAt": null,
+    "pausedBy": null,
+    "lastSignInAt": "2026-12-13T08:00:00+03:00",
+    "devices": [],
+    "notificationPrefs": {},
     "prefs": {
       "sidebarCollapsed": false
     },
@@ -327,11 +471,20 @@
     },
     "sex": "m",
     "email": "f.omari@taiba.sa",
+    "mobile": "0553102947",
     "branchIds": [
       "aziziyah"
     ],
     "status": "active",
     "twoStep": true,
+    "invitedAt": null,
+    "inviteExpiresAt": null,
+    "invitedBy": null,
+    "pausedAt": null,
+    "pausedBy": null,
+    "lastSignInAt": "2026-12-13T08:00:00+03:00",
+    "devices": [],
+    "notificationPrefs": {},
     "prefs": {
       "sidebarCollapsed": false
     },
@@ -351,11 +504,20 @@
     },
     "sex": "f",
     "email": "h.dossari@taiba.sa",
+    "mobile": "0554110866",
     "branchIds": [
       "aziziyah"
     ],
     "status": "active",
     "twoStep": true,
+    "invitedAt": null,
+    "inviteExpiresAt": null,
+    "invitedBy": null,
+    "pausedAt": null,
+    "pausedBy": null,
+    "lastSignInAt": "2026-12-13T08:00:00+03:00",
+    "devices": [],
+    "notificationPrefs": {},
     "prefs": {
       "sidebarCollapsed": false
     },
@@ -375,11 +537,20 @@
     },
     "sex": "m",
     "email": "f.anazi@taiba.sa",
+    "mobile": "0555118785",
     "branchIds": [
       "aziziyah"
     ],
     "status": "active",
     "twoStep": true,
+    "invitedAt": null,
+    "inviteExpiresAt": null,
+    "invitedBy": null,
+    "pausedAt": null,
+    "pausedBy": null,
+    "lastSignInAt": "2026-12-13T08:00:00+03:00",
+    "devices": [],
+    "notificationPrefs": {},
     "prefs": {
       "sidebarCollapsed": false
     },
@@ -401,11 +572,20 @@
     },
     "sex": "m",
     "email": "a.harbi@taiba.sa",
+    "mobile": "0556126704",
     "branchIds": [
       "aziziyah"
     ],
     "status": "active",
     "twoStep": true,
+    "invitedAt": null,
+    "inviteExpiresAt": null,
+    "invitedBy": null,
+    "pausedAt": null,
+    "pausedBy": null,
+    "lastSignInAt": "2026-12-13T08:00:00+03:00",
+    "devices": [],
+    "notificationPrefs": {},
     "prefs": {
       "sidebarCollapsed": false
     },
@@ -425,11 +605,20 @@
     },
     "sex": "f",
     "email": "maha.o@taiba.sa",
+    "mobile": "0557134623",
     "branchIds": [
       "sharaie"
     ],
     "status": "active",
     "twoStep": true,
+    "invitedAt": null,
+    "inviteExpiresAt": null,
+    "invitedBy": null,
+    "pausedAt": null,
+    "pausedBy": null,
+    "lastSignInAt": "2026-12-13T08:00:00+03:00",
+    "devices": [],
+    "notificationPrefs": {},
     "prefs": {
       "sidebarCollapsed": false
     },
@@ -448,11 +637,20 @@
     },
     "sex": "f",
     "email": "a.mutlaq@taiba.sa",
+    "mobile": "0558142542",
     "branchIds": [
       "aziziyah"
     ],
     "status": "active",
     "twoStep": true,
+    "invitedAt": null,
+    "inviteExpiresAt": null,
+    "invitedBy": null,
+    "pausedAt": null,
+    "pausedBy": null,
+    "lastSignInAt": "2026-12-13T08:00:00+03:00",
+    "devices": [],
+    "notificationPrefs": {},
     "prefs": {
       "sidebarCollapsed": false
     },
@@ -471,11 +669,20 @@
     },
     "sex": "m",
     "email": "n.zahrani@taiba.sa",
+    "mobile": "0559150461",
     "branchIds": [
       "aziziyah"
     ],
     "status": "active",
     "twoStep": true,
+    "invitedAt": null,
+    "inviteExpiresAt": null,
+    "invitedBy": null,
+    "pausedAt": null,
+    "pausedBy": null,
+    "lastSignInAt": "2026-12-13T08:00:00+03:00",
+    "devices": [],
+    "notificationPrefs": {},
     "prefs": {
       "sidebarCollapsed": false
     },
@@ -494,11 +701,20 @@
     },
     "sex": "f",
     "email": "rima.h@taiba.sa",
+    "mobile": "0560158380",
     "branchIds": [
       "aziziyah"
     ],
     "status": "active",
     "twoStep": true,
+    "invitedAt": null,
+    "inviteExpiresAt": null,
+    "invitedBy": null,
+    "pausedAt": null,
+    "pausedBy": null,
+    "lastSignInAt": "2026-12-13T08:00:00+03:00",
+    "devices": [],
+    "notificationPrefs": {},
     "prefs": {
       "sidebarCollapsed": false
     },
@@ -517,11 +733,20 @@
     },
     "sex": "m",
     "email": "a.shahrani@taiba.sa",
+    "mobile": "0561166299",
     "branchIds": [
       "aziziyah"
     ],
     "status": "active",
     "twoStep": true,
+    "invitedAt": null,
+    "inviteExpiresAt": null,
+    "invitedBy": null,
+    "pausedAt": null,
+    "pausedBy": null,
+    "lastSignInAt": "2026-12-13T08:00:00+03:00",
+    "devices": [],
+    "notificationPrefs": {},
     "prefs": {
       "sidebarCollapsed": false
     },
@@ -542,11 +767,20 @@
     },
     "sex": "m",
     "email": "m.subaie@taiba.sa",
+    "mobile": "0562174218",
     "branchIds": [
       "aziziyah"
     ],
     "status": "active",
     "twoStep": true,
+    "invitedAt": null,
+    "inviteExpiresAt": null,
+    "invitedBy": null,
+    "pausedAt": null,
+    "pausedBy": null,
+    "lastSignInAt": "2026-12-13T08:00:00+03:00",
+    "devices": [],
+    "notificationPrefs": {},
     "prefs": {
       "sidebarCollapsed": false
     },
@@ -565,11 +799,20 @@
     },
     "sex": "m",
     "email": "s.nufaie@taiba.sa",
+    "mobile": "0563182137",
     "branchIds": [
       "aziziyah"
     ],
     "status": "active",
     "twoStep": true,
+    "invitedAt": null,
+    "inviteExpiresAt": null,
+    "invitedBy": null,
+    "pausedAt": null,
+    "pausedBy": null,
+    "lastSignInAt": "2026-12-13T08:00:00+03:00",
+    "devices": [],
+    "notificationPrefs": {},
     "prefs": {
       "sidebarCollapsed": false
     },

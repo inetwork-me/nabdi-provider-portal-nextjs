@@ -1,0 +1,26 @@
+[
+  {
+    "id": "bookings",
+    "count": 14
+  },
+  {
+    "id": "schedule",
+    "count": 9
+  },
+  {
+    "id": "services",
+    "count": 7
+  },
+  {
+    "id": "homeCare",
+    "count": 11
+  },
+  {
+    "id": "finance",
+    "count": 10
+  },
+  {
+    "id": "settings",
+    "count": 8
+  }
+]

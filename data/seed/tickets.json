@@ -1,0 +1,30 @@
+[
+  {
+    "id": "NB-T-30418",
+    "subject": {
+      "ar": "جلسة ناقصة من تسوية 26 جمادى الآخرة",
+      "en": "A session missing from the 26 Jumada II settlement"
+    },
+    "text": null,
+    "topic": "finance",
+    "branchId": "aziziyah",
+    "by": "u-sarah",
+    "openedAt": "2026-12-13T08:30:00+03:00",
+    "status": "in-review",
+    "attachment": null
+  },
+  {
+    "id": "NB-T-30377",
+    "subject": {
+      "ar": "تغيير شعار المستشفى في الفواتير",
+      "en": "Changing the hospital logo on invoices"
+    },
+    "text": null,
+    "topic": "settings",
+    "branchId": "aziziyah",
+    "by": "u-sarah",
+    "openedAt": "2026-12-02T11:15:00+03:00",
+    "status": "solved",
+    "attachment": null
+  }
+]
