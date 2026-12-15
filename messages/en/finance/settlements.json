@@ -32,7 +32,10 @@
       "iban": "IBAN",
       "holder": "Account name",
       "note": "Change it in Settings › Bank & collection; we verify it before the first transfer.",
-      "none": "No bank account yet. Add one in Settings › Bank & collection."
+      "none": "No bank account yet. Add one in Settings › Bank & collection.",
+      "changePending": "A change to the account ending {last4} is waiting · until we verify it, settlements go to this account",
+      "changeStarts": "This week's settlement goes to this account · the new account ending {last4} starts with the {date} settlement",
+      "changeLink": "View account"
     },
     "collect": {
       "title": "How patients pay",

@@ -1,7 +1,7 @@
 import { addDays } from '@/lib/dates'
 import { addWorkingDays } from './availability'
 import { riyadhIso } from './pause'
-import { riyadhDate, weekStart } from './settlement'
+import { riyadhDate, settlementWeek, weekStart } from './settlement'
 import { SWITCHABLE } from './roles'
 import { PREF_CHANNELS, PREF_GROUPS, PREF_EVENTS, LOCKED, DEFAULT_PREFS } from './prefs'
 
@@ -158,6 +158,22 @@ export function payoutBankFor(org, week) {
   const cur = org?.bank ?? null
   if (cur?.fromWeek && week < cur.fromWeek && org?.bankPrevious) return org.bankPrevious
   return cur
+}
+/**
+ * The bank-change note for `week`'s settlement (Finance bank card, Settings › Bank next row; Wave 6 connect):
+ *   pending change          → { kind: 'pending', last4 (the new account), dueAt }
+ *   verified, starts later  → { kind: 'starts', last4 (new), previousLast4 (the account this week still pays to),
+ *                               fromWeek, fromPayday (the first payday on the new account) }
+ *   else null.
+ */
+export function payoutNote(org, week) {
+  const ch = org?.bankChange
+  if (ch?.status === 'pending') return { kind: 'pending', last4: ch.last4 ?? null, dueAt: ch.dueAt ?? null }
+  const cur = org?.bank
+  if (cur?.fromWeek && week < cur.fromWeek && org?.bankPrevious) {
+    return { kind: 'starts', last4: cur.last4 ?? null, previousLast4: org.bankPrevious.last4 ?? null, fromWeek: cur.fromWeek, fromPayday: settlementWeek(cur.fromWeek).payday }
+  }
+  return null
 }
 
 // ── Notification preferences (§6.6, §7.5, Q24, Q43) ─────────────────────────────────────────────────────────────

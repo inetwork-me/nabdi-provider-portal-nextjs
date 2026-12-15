@@ -12,7 +12,7 @@ import { isBookable } from '@/lib/domain/services'
 import {
   BOOKING_CHANNELS, CITIES, CITY_NAMES, CLINICS_FIRST, FACILITY_TYPES, LOCKED, PAYMENT_METHODS, PREF_CHANNELS, PREF_GROUPS, QUIET_TIMES,
   USERS_PER_PAGE, assignableBranches, branchModulesLabel, branchStatus, channelOnAnywhere, doctorLine, facilityPrefs, inviteDaysLeft,
-  isLastAdmin, isOrgAdmin, maskUserMobile, methodOn, mobileLast4, modulesOf, nabdiSwitch, otpState, prefsFor, sortUsers, userStatus, withinBranches,
+  isLastAdmin, isOrgAdmin, maskUserMobile, methodOn, mobileLast4, modulesOf, nabdiSwitch, otpState, payoutNote, prefsFor, sortUsers, userStatus, withinBranches,
 } from '@/lib/domain/settings'
 import { effectiveStatus } from '@/lib/domain/pause'
 
@@ -240,7 +240,7 @@ export async function contractPage(s) {
  * bankPage(s) → {
  *   bank: { name, holder, ibanMasked, last4, verified, bankCode } (current account; never the full IBAN),
  *   last: { amountHalalas, at (sentAt), week } | null (the latest transfer sent: 18,660.00 on 4 Rajab, Wave 5 D3),
- *   next: { amountHalalas, payday, week } (the collecting week's net, «(تقريبًا)»: 2,464.50, 11 Rajab),
+ *   next: { amountHalalas, payday, week, payout: payoutNote | null } (the collecting week's net, «(تقريبًا)»: 2,464.50, 11 Rajab),
  *   change: null | { id, ibanMasked, last4, bankName, holder, letter, requestedAt, requestedBy, status, dueAt,
  *     appliesFromWeek, decidedAt, note },
  *   currentPayday (Q29: the payday that stays on the current account, «تسوية 11 رجب تنزل في الحساب الحالي»),
@@ -264,7 +264,8 @@ export async function bankPage(s) {
   return {
     bank: orgView && b ? { name: b.name, holder: b.holder, ibanMasked: b.ibanMasked, last4: b.last4, verified: Boolean(b.verified), bankCode: b.bankCode ?? null } : null,
     last: orgView && sent ? { amountHalalas: lastW.net, at: sent.sentAt, week: sent.weekStart } : null,
-    next: orgView ? { amountHalalas: nextW.net, payday: settlementWeek(collecting).payday, week: collecting } : null,
+    // payout: the collecting week's bank note (Q29) — 'starts' = this payday still goes to previousLast4.
+    next: orgView ? { amountHalalas: nextW.net, payday: settlementWeek(collecting).payday, week: collecting, payout: payoutNote(org, collecting) } : null,
     change: orgView && ch ? { id: ch.id, ibanMasked: ch.ibanMasked, last4: ch.last4, bankName: ch.bankName, holder: ch.holder, letter: ch.letter, requestedAt: ch.requestedAt, requestedBy: ch.requestedBy, status: ch.status, dueAt: ch.dueAt, appliesFromWeek: ch.appliesFromWeek, decidedAt: ch.decidedAt ?? null, note: ch.note ?? null } : null,
     currentPayday: settlementWeek(collecting).payday,
     owner: { last4: mobileLast4(owner?.mobile) },

@@ -73,7 +73,14 @@ function AccountCard({ data, onChange }) {
           <div className="flex flex-col">
             <InfoRow label={t('account.iban')} value={<span dir="ltr">{bank.ibanMasked}</span>} />
             {last && <InfoRow label={t('account.last', { date: dayMonth(last.at, locale) })} value={formatMoney(last.amountHalalas, locale)} />}
-            {next && <InfoRow label={t('account.next', { date: dayMonth(next.payday, locale) })} value={formatMoney(next.amountHalalas, locale)} />}
+            {next && (
+              <InfoRow
+                label={t('account.next', { date: dayMonth(next.payday, locale) })}
+                // Q29: verified, but the new account starts with a later payday → this one still goes to the old account.
+                hint={next.payout?.kind === 'starts' ? t('account.nextOld', { last4: next.payout.previousLast4 }) : undefined}
+                value={formatMoney(next.amountHalalas, locale)}
+              />
+            )}
           </div>
           {pending && (
             <Alert variant="warning">

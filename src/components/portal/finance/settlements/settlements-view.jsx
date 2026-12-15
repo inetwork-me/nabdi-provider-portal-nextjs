@@ -3,7 +3,9 @@
 // Settlements tab (AR 1440 2003:54 / 768 2003:2775 · EN 2011:5212 / 2011:6476; map §2.1). Every number is computed by
 // settlementsTab (D2–D7):
 //   4 Stat Cards (2×2 below 1024): Paying today · Collecting this week · Held for upcoming sessions · Refunds, 30 days.
-//   Info row (stacked below 1024): Bank account (org.bank, masked, D8) · How patients pay (org.paymentMethods).
+//   Info row (stacked below 1024): Bank account (the account this week pays to, payoutBankFor; masked, D8) · How
+//   patients pay (org.paymentMethods). A pending bank change, or a verified one that starts with a later payday, adds a
+//   note with «شوف الحساب» → /settings/bank (Wave 6 connect, Q29).
 //   Weekly settlements: table ≥ 1024 (Week · Sessions · Value · Nabdi % · Payment % · Refunds · Net · Status · PDF),
 //   the «تنصرف اليوم» row on primary-soft/50; below 1024 list rows (week / Gregorian / «N جلسة · قيمتها X» · Net ·
 //   badge · PDF). Rows open the settlement detail; the PDF icon opens the A4 print view (D16) + toast «نزل الملف».
@@ -15,6 +17,7 @@ import { pick } from '@/lib/format'
 import { formatMoney } from '@/lib/money'
 import { Link } from '@/i18n/navigation'
 import { Icon } from '@/components/icons'
+import { Alert, AlertDescription } from '@/components/ui/alert'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
 import { Card, CardTitle } from '@/components/ui/card'
@@ -77,7 +80,27 @@ function InfoRow({ label, children }) {
   )
 }
 
-function BankCard({ bank }) {
+/** Q29: a pending change (warning) or a verified one that starts with a later payday (info) → link to Settings › Bank. */
+function BankChangeNote({ note }) {
+  const t = useTranslations('finance.settlements.bank')
+  const locale = useLocale()
+  if (!note) return null
+  const text = note.kind === 'pending' ? t('changePending', { last4: note.last4 }) : t('changeStarts', { last4: note.last4, date: dayMonth(note.fromPayday, locale) })
+  return (
+    <Alert
+      variant={note.kind === 'pending' ? 'warning' : 'info'}
+      action={
+        <Button variant="outline" size="sm" asChild>
+          <Link href="/settings/bank">{t('changeLink')}</Link>
+        </Button>
+      }
+    >
+      <AlertDescription>{text}</AlertDescription>
+    </Alert>
+  )
+}
+
+function BankCard({ bank, note }) {
   const t = useTranslations('finance.settlements.bank')
   const locale = useLocale()
   return (
@@ -101,6 +124,7 @@ function BankCard({ bank }) {
             </InfoRow>
             <InfoRow label={t('holder')}>{pick(bank.holder, locale)}</InfoRow>
           </dl>
+          <BankChangeNote note={note} />
           <p className="mt-auto type-caption text-muted-foreground">{t('note')}</p>
         </>
       ) : (
@@ -312,7 +336,7 @@ export function SettlementsView({ data, methods, all = false }) {
       <Stats kpis={data.kpis} />
       {/* Q4: a branch-scoped admin (orgWide false) sees no whole-hospital bank → the card is left out. */}
       <div className={cn('grid gap-4', showBank && 'lg:grid-cols-2')}>
-        {showBank && <BankCard bank={data.bank} />}
+        {showBank && <BankCard bank={data.bank} note={data.bankNote} />}
         <CollectCard methods={methods} />
       </div>
       <WeeksCard data={data} all={all} />

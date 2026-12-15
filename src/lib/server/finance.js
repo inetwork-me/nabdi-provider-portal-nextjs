@@ -6,6 +6,7 @@ import { access, can } from '@/lib/domain/roles'
 import { addDays } from '@/lib/dates'
 import { DEFAULT_RATES, commissionRate, ratesOf } from '@/lib/domain/commission'
 import { settlementWeek, weekStart, riyadhDate } from '@/lib/domain/settlement'
+import { payoutBankFor, payoutNote } from '@/lib/domain/settings'
 import {
   ALL_WEEKS_PER_PAGE, INVOICES_PER_PAGE, LIST_RANGES, PAYMENTS_PER_PAGE, RANGE_DAYS, SETTLEMENT_LINES_PER_PAGE, STATEMENT_TYPES,
   WEEKS_SHOWN, etaKeyOf, heldTotal, inDates, invoiceStatus, isPaid, lineState, nabdiInvoiceSchedule, nabdiInvoicesFor, periodTotals,
@@ -126,7 +127,8 @@ export async function weekSummary(week, now) {
  *           collecting: weekRow (this week, status collecting; net after the monthly Nabdi invoice when it falls here),
  *           held: { amount, count } (paid online, not confirmed yet, D7),
  *           refunds30: { amount (Σ providerCost of refunds sent in the last 30 days, D4), count, awaitingRequests } },
- *   bank (null for a branch-scoped user, S6), commission: org.commission rates, weeks: [weekRow] (WEEKS_SHOWN, newest first),
+ *   bank (the account this week pays to, payoutBankFor; null for a branch-scoped user, S6), bankNote (payoutNote | null),
+ *   commission: org.commission rates, weeks: [weekRow] (WEEKS_SHOWN, newest first),
  *   allWeeks: { rows, page, pages, total },
  *   orgWide: bool (whole-hospital money: full admin / accountant), scopedUser: bool (= !orgWide: every number is the
  *   user's branches' share; UI note «أرقام فروعك فقط»)
@@ -155,7 +157,9 @@ export async function settlementsTab(s, { page = 1 } = {}) {
   return {
     now, today,
     kpis: { payingToday, collecting, held: heldTotal(lines.filter((l) => inScope(ids, l.payment.branchId))), refunds30: { amount: recent.reduce((n, r) => n + r.effect.providerCost, 0), count: recent.length, awaitingRequests: awaiting } },
-    bank: ids ? null : bankOf(d.org), commission: d.org.commission ?? null,
+    // Wave 6 connect (Q29): the account this week's settlement pays to (the old one until a verified change starts), plus
+    // the change note (pending / starts with a later payday) → «شوف الحساب» /settings/bank.
+    bank: ids ? null : bankOf({ bank: payoutBankFor(d.org, current) }), bankNote: ids ? null : payoutNote(d.org, current), commission: d.org.commission ?? null,
     weeks: rows.slice(0, WEEKS_SHOWN),
     allWeeks: { rows: rows.slice((p - 1) * ALL_WEEKS_PER_PAGE, p * ALL_WEEKS_PER_PAGE), page: p, pages, total: rows.length },
     orgWide: !ids, scopedUser: Boolean(ids),
@@ -212,7 +216,7 @@ export async function settlementDetail(s, week, { page = 1, branch = 'all' } = {
     nabdiInvoice: inv && row.nabdiInvoice > 0 ? { id: inv.id, amountHalalas: row.nabdiInvoice, month: inv.month, issuedAt: inv.issuedAt, payday: inv.payday, status: inv.status } : null,
     cashCommission: row.cashCommission,
     issues: d.settlementIssues.filter((x) => x.week === week),
-    bank: ids ? null : bankOf(d.org), orgWide: !ids,
+    bank: ids ? null : bankOf({ bank: payoutBankFor(d.org, week) }), orgWide: !ids,
     branches: (s.branches ?? []).map((b) => ({ id: b.id, name: b.name })), branch: want.length === 1 && branch !== 'all' ? branch : 'all',
   }
 }

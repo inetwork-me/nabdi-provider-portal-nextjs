@@ -63,7 +63,8 @@
       "last": "Last settlement · {date}",
       "next": "Next settlement · {date} (estimate)",
       "pending": "A change to the account ending {last4} is waiting · we check it within 1 working day",
-      "rejected": "We couldn’t verify the new account"
+      "rejected": "We couldn’t verify the new account",
+      "nextOld": "Goes to the old account ending {last4}"
     },
     "steps": {
       "title": "If you need to change the account",
