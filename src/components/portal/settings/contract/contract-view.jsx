@@ -3,7 +3,8 @@
 // Contract & commission (AR 2024:3482 / EN 2031:16680; 768 2024:4000 / 2031:17379; WAVE6_MAP Pass B, §7.10, Q36).
 // Read-only: 2 equal cards (Contract · Account manager, actions pinned bottom), the commission card (rates from the org
 // contract, never hard-coded) and the worked example (breakdown of 250.00, Nabdi online) in a default Alert.
-// «اطلب تعديل» / «راسله» open the Help Support dialog (`/help?support=1`, builder C; Q36 / Q39).
+// «اطلب تعديل» / «راسله» open the Help Support dialog (useSupport, topic «الحساب والإعدادات»; «راسله» adds the manager
+// name to the description; Q36).
 import { useLocale, useTranslations } from 'next-intl'
 import { pick } from '@/lib/format'
 import { formatMoney } from '@/lib/money'
@@ -15,29 +16,43 @@ import { Avatar } from '@/components/ui/avatar'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
 import { Card } from '@/components/ui/card'
+import { useSupport } from '@/components/portal/help/support-provider'
 import { InfoRow } from '@/components/portal/settings/shared/settings-card'
 import { CardHead } from './section-frame'
 import { commissionRows, hijriText, rateText } from './format'
+
+/** Opens the Support dialog (Q36); outside the provider it falls back to /help?support=1. */
+function SupportButton({ variant = 'default', icon, label, preset }) {
+  const support = useSupport()
+  const content = (
+    <>
+      <Icon name={icon} size={16} />
+      {label}
+    </>
+  )
+  if (!support)
+    return (
+      <Button variant={variant} size="sm" asChild>
+        <Link href="/help?support=1">{content}</Link>
+      </Button>
+    )
+  return (
+    <Button variant={variant} size="sm" onClick={() => support.open(preset)}>
+      {content}
+    </Button>
+  )
+}
 
 export function ContractView({ data }) {
   const t = useTranslations('settings.contract')
   const locale = useLocale()
   const { contract, manager, rates, example } = data
+  const managerName = manager ? pick(manager.name, locale) : undefined
   const num = (h) => formatMoney(h, locale, { currency: false })
   const actions = primaryRightmost(
     [
-      <Button key="msg" variant="outline" size="sm" asChild>
-        <Link href="/help?support=1&to=manager">
-          <Icon name="message-text" size={16} />
-          {t('manager.message')}
-        </Link>
-      </Button>,
-      <Button key="req" size="sm" asChild>
-        <Link href="/help?support=1&topic=account">
-          <Icon name="edit-2" size={16} />
-          {t('manager.request')}
-        </Link>
-      </Button>,
+      <SupportButton key="msg" variant="outline" icon="message-text" label={t('manager.message')} preset={{ topic: 'settings', managerName }} />,
+      <SupportButton key="req" icon="edit-2" label={t('manager.request')} preset={{ topic: 'settings' }} />,
     ],
     locale,
   )
