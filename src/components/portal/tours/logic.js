@@ -144,6 +144,7 @@ export function restoreRun(saved, available) {
     steps: saved.steps,
     startedAt: saved.startedAt ?? '',
     runId: saved.runId ?? '',
+    at: saved.at && typeof saved.at.path === 'string' && saved.at.path.startsWith('/') && !saved.at.path.startsWith('//') ? { i: Number(saved.at.i), path: saved.at.path } : null,
     userId: saved.userId ?? null,
     explain,
     quick: !!saved.quick || explain === i,

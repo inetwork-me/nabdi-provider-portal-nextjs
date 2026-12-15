@@ -161,7 +161,8 @@ export function TourProvider({ value, initial = null, children }) {
       if (!was || was.key !== r.key) return
       if (r.status === 'done' && was.status !== 'done') save('tour-end', { tour: r.key, outcome: 'done' })
       else if (r.status === 'active' && r.i !== was.i) save('tour-step', { tour: r.key, step: r.i })
-      apply({ ...r, userId })
+      // at = the page the current step was last shown on («كمّل» goes back there); a stale run object keeps it.
+      apply({ ...r, at: r.at?.i === r.i ? r.at : was.at, userId })
     },
     [apply, save, userId],
   )
@@ -190,12 +191,19 @@ export function TourProvider({ value, initial = null, children }) {
     const was = cur.current
     if (was?.asleep) apply({ ...was, asleep: false })
   }, [apply])
-  // «كمّل» on a running tour: carry on from its step (awake, on that step's page), never from step 1.
+  const noteAt = React.useCallback(
+    (i, path) => {
+      const was = cur.current
+      if (was && was.status === 'active' && was.i === i && was.at?.path !== path) apply({ ...was, at: { i, path } })
+    },
+    [apply],
+  )
+  // «كمّل» on a running tour: carry on from its step (awake, on the page it was shown on), never from step 1.
   const resume = React.useCallback(
     (key) => {
       const was = cur.current
       if (!was || was.key !== key || was.status !== 'active') return start(key)
-      const route = wakeRoute(was.steps, was.i)
+      const route = was.at?.i === was.i ? was.at.path : wakeRoute(was.steps, was.i)
       apply({ ...was, asleep: false })
       if (route) router.push(route)
       return Promise.resolve({ tour: key })
@@ -219,13 +227,13 @@ export function TourProvider({ value, initial = null, children }) {
   return (
     <TourContext.Provider value={api}>
       {children}
-      {userId && run && <TourGate run={run} set={set} end={end} wake={wake} start={start} />}
+      {userId && run && <TourGate run={run} set={set} end={end} wake={wake} start={start} noteAt={noteAt} />}
     </TourContext.Provider>
   )
 }
 
 /** An asleep run shows only once the user is on its step's page (path only; the query may differ). */
-function TourGate({ run, set, end, wake, start }) {
+function TourGate({ run, set, end, wake, start, noteAt }) {
   const pathname = usePathname()
   const route = run.asleep ? wakeRoute(run.steps, run.i) : null
   const onPage = !run.asleep || (route != null && matchRoute(pathname, '', route.split('?')[0]))
@@ -233,7 +241,7 @@ function TourGate({ run, set, end, wake, start }) {
     if (run.asleep && onPage) wake()
   }, [run.asleep, onPage, wake])
   if (run.asleep) return null
-  return <TourRunner key={`${run.key}:${run.runId || run.startedAt}`} run={run} set={set} end={end} start={start} />
+  return <TourRunner key={`${run.key}:${run.runId || run.startedAt}`} run={run} set={set} end={end} start={start} noteAt={noteAt} />
 }
 
 /* ------------------------------------------------------------------ DOM helpers */
@@ -345,7 +353,7 @@ const CARD_W = 340
 const GAP = 12
 const PAD = 6
 
-function TourRunner({ run, set, end, start }) {
+function TourRunner({ run, set, end, start, noteAt }) {
   const t = useTranslations('tours.ui')
   const text = useTourText(run.key)
   const badgesOf = useRoleBadges()
@@ -504,6 +512,7 @@ function TourRunner({ run, set, end, start }) {
         if (sel && !seen && live.current.run.explain !== live.current.run.i && Date.now() - started > wait) set(onMissing(live.current.run))
         return
       }
+      if (!seen) noteAt(run.i, live.current.pathname + window.location.search)
       seen = true
       // A save that didn't close its dialog (an error, a field to fix): the button is usable again, so the press didn't
       // count; closing with Cancel after it is not a save.
@@ -582,7 +591,7 @@ function TourRunner({ run, set, end, start }) {
       if (watch) for (const ev of ['click', 'submit']) document.removeEventListener(ev, onPress, true)
       if (feel) for (const ev of TOUCH_EVENTS) document.removeEventListener(ev, onTouch, true)
     }
-  }, [run.i, active, step, steps, go, set])
+  }, [run.i, active, step, steps, go, set, noteAt])
 
   // Clicks on the target (or the next step's target after a filled field) and keys.
   React.useEffect(() => {
