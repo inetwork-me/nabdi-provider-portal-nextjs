@@ -63,7 +63,7 @@ function SessionsCard({ detail, today }) {
   const reason = !why ? null : why === 'role' ? tc('forbidden') : why === 'closing' ? th('closingTip') : detail.plan.status === 'done' ? tr('done') : tr('paused')
   const label = td('sessions.add')
   const btn = (
-    <Button variant="outline" size="sm" disabled={Boolean(reason)} tabIndex={reason ? -1 : undefined} aria-hidden={reason ? 'true' : undefined} onClick={() => plans.openAddSession(detail)} className="after:absolute after:-inset-y-1.5">
+    <Button data-tour="plan-add-session" variant="outline" size="sm" disabled={Boolean(reason)} tabIndex={reason ? -1 : undefined} aria-hidden={reason ? 'true' : undefined} onClick={() => plans.openAddSession(detail)} className="after:absolute after:-inset-y-1.5">
       <Icon name="add" size={16} />
       {label}
     </Button>

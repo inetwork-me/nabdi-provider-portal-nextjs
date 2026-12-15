@@ -363,7 +363,7 @@ function PendingAlert({ detail }) {
   const sub = detail.visit.substitution
   if (sub?.status !== 'pending') return null
   return (
-    <Alert variant="info" live>
+    <Alert data-tour="visit-pending" variant="info" live>
       <AlertTitle>
         {t('title', {
           sex: sexOf(detail.patient),

@@ -295,7 +295,7 @@ export function ReportDialog({ review, open, onOpenChange }) {
               {td('cancel')}
             </Button>
           </ResponsiveDialogClose>
-          <Button onClick={send} disabled={pending} loading={pending}>
+          <Button data-tour="report-send" onClick={send} disabled={pending} loading={pending}>
             {td('send')}
           </Button>
         </ResponsiveDialogFooter>

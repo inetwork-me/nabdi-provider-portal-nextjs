@@ -518,7 +518,7 @@ export function PractitionerFormSheet({ mode = 'add', open, onOpenChange, id, da
             </div>
           ) : (
             <>
-              <Field data-invalid={errors.name ? true : undefined}>
+              <Field data-tour="prac-name" data-invalid={errors.name ? true : undefined}>
                 <FieldLabel htmlFor={`${uid}-name`}>{td('name')}</FieldLabel>
                 <Input
                   id={`${uid}-name`}
@@ -530,7 +530,7 @@ export function PractitionerFormSheet({ mode = 'add', open, onOpenChange, id, da
                 {err('name')}
               </Field>
               {/* Not drawn (Services review N5): the name in the other language, so the other UI never shows the wrong script. */}
-              <Field data-invalid={errors.nameOther ? true : undefined}>
+              <Field data-tour="prac-name-other" data-invalid={errors.nameOther ? true : undefined}>
                 <FieldLabel htmlFor={`${uid}-name-other`}>{td('nameOther')}</FieldLabel>
                 <Input
                   id={`${uid}-name-other`}
@@ -574,7 +574,7 @@ export function PractitionerFormSheet({ mode = 'add', open, onOpenChange, id, da
                   />
                 </Field>
               </div>
-              <Field data-invalid={errors.scfhs ? true : undefined}>
+              <Field data-tour="prac-scfhs" data-invalid={errors.scfhs ? true : undefined}>
                 <FieldLabel htmlFor={`${uid}-scfhs`}>{td('scfhs')}</FieldLabel>
                 <Input
                   id={`${uid}-scfhs`}
@@ -595,7 +595,7 @@ export function PractitionerFormSheet({ mode = 'add', open, onOpenChange, id, da
                 )}
                 {err('scfhs')}
               </Field>
-              <Field data-invalid={errors.mobile ? true : undefined}>
+              <Field data-tour="prac-mobile" data-invalid={errors.mobile ? true : undefined}>
                 <FieldLabel htmlFor={`${uid}-mobile`}>{td('mobile')}</FieldLabel>
                 <PhoneInput
                   id={`${uid}-mobile`}
@@ -649,7 +649,7 @@ export function PractitionerFormSheet({ mode = 'add', open, onOpenChange, id, da
                   />
                 </Field>
               </div>
-              <Field data-invalid={errors.areas ? true : undefined}>
+              <Field data-tour="prac-areas" data-invalid={errors.areas ? true : undefined}>
                 <FieldLabel id={`${uid}-areas-label`} htmlFor={`${uid}-areas`}>
                   {td('areas', { sex, mode })}
                 </FieldLabel>
@@ -671,7 +671,7 @@ export function PractitionerFormSheet({ mode = 'add', open, onOpenChange, id, da
                 />
                 {err('areas')}
               </Field>
-              <FieldSet className="gap-0" aria-invalid={errors.serviceIds ? true : undefined}>
+              <FieldSet data-tour="prac-services" className="gap-0" aria-invalid={errors.serviceIds ? true : undefined}>
                 <FieldLegend variant="label" className="mb-2">
                   {td('services', { sex, mode })}
                 </FieldLegend>
@@ -702,7 +702,7 @@ export function PractitionerFormSheet({ mode = 'add', open, onOpenChange, id, da
               {td('cancel')}
             </Button>
           </ResponsiveDialogClose>
-          <Button onClick={submit} disabled={pending || !ready} loading={pending}>
+          <Button data-tour={mode === 'add' ? 'prac-save' : undefined} onClick={submit} disabled={pending || !ready} loading={pending}>
             {mode === 'edit' ? td('editSubmit') : td('addSubmit')}
           </Button>
         </ResponsiveDialogFooter>

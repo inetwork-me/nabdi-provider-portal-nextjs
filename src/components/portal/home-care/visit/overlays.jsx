@@ -178,7 +178,7 @@ export function SubstituteDialog({ visit, open, onOpenChange, onDone }) {
         </ResponsiveDialogHeader>
         <ResponsiveDialogBody className="gap-4">
           <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
-            <Field className="min-w-0" data-invalid={err === 'prac' ? true : undefined}>
+            <Field data-tour="substitute-practitioner" className="min-w-0" data-invalid={err === 'prac' ? true : undefined}>
               <FieldLabel htmlFor={`${id}-prac`}>{td('substitute')}</FieldLabel>
               {loading ? (
                 <Skeleton className="h-9 w-full rounded-md" aria-label={td('loading')} />
@@ -199,7 +199,7 @@ export function SubstituteDialog({ visit, open, onOpenChange, onDone }) {
                 />
               )}
             </Field>
-            <Field className="min-w-0" data-invalid={err === 'reason' ? true : undefined}>
+            <Field data-tour="substitute-reason" className="min-w-0" data-invalid={err === 'reason' ? true : undefined}>
               <FieldLabel htmlFor={`${id}-reason`}>{td('reason')}</FieldLabel>
               <ResponsiveSelect
                 id={`${id}-reason`}
@@ -251,7 +251,7 @@ export function SubstituteDialog({ visit, open, onOpenChange, onDone }) {
               {td('cancel')}
             </Button>
           </ResponsiveDialogClose>
-          <Button onClick={submit} disabled={pending || loading || noneOk || !channels.length} loading={pending}>
+          <Button data-tour="substitute-send" onClick={submit} disabled={pending || loading || noneOk || !channels.length} loading={pending}>
             {td('submit')}
           </Button>
         </ResponsiveDialogFooter>

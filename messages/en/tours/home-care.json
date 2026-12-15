@@ -1,185 +1,262 @@
 {
   "dispatch": {
     "title": "Dispatch today's visits",
+    "summary": "Assign a waiting visit to a practitioner: pick one yourself or give it to the nearest. Assigns a real visit on the demo data.",
+    "done": "The visit has a practitioner now and moved to \"Assigned visits today\". We told the patient the practitioner and arrival time.",
     "steps": {
-      "1": {
-        "title": "Dispatch",
-        "text": "Assign today's home visits to practitioners here."
+      "awaiting": {
+        "title": "Awaiting assignment",
+        "text": "Today's visits with no practitioner yet, each with the nearest one suggested. This tour assigns a real visit on the demo data. Press \"Next\".",
+        "missing": "All of today's visits are assigned, so nothing is waiting. New visits show here. Press \"Next\" to carry on."
       },
-      "2": {
-        "title": "Awaiting",
-        "text": "Visits without a practitioner yet, soonest first."
+      "assign": {
+        "title": "Choose practitioner",
+        "text": "Press \"Choose practitioner\" to see who can go and pick one yourself. If the nearest suits you, \"Assign\" gives it to them at once.",
+        "missing": "No visit is waiting right now, but this is where you press \"Choose practitioner\" or \"Assign\". Press \"Next\" to carry on."
       },
-      "3": {
-        "title": "Assign",
-        "text": "Tap Assign for the suggested practitioner, or Choose practitioner to pick someone else."
+      "confirm": {
+        "title": "Assign it",
+        "text": "The nearest is already picked; you can pick someone else from the list. Then press \"Assign\".",
+        "missing": "If you pressed \"Assign\", the visit went straight to the nearest practitioner. Press \"Next\" to carry on."
       },
-      "4": {
+      "assigned": {
+        "title": "Assigned visits",
+        "text": "The visit you assigned is here with the rest of today's visits; open it to follow it. Press \"Next\"."
+      },
+      "auto": {
         "title": "Auto-assign",
-        "text": "Tap here to assign every visit by distance and free time."
+        "text": "When many visits are waiting, press \"Auto-assign\" to assign them all by distance and load. You see the plan before you confirm. Press \"Next\"."
       },
-      "5": {
-        "title": "Map",
-        "text": "See where the visits and practitioners are on the map."
-      },
-      "6": {
-        "title": "Practitioners",
-        "text": "Each practitioner's load today: who's free and who's busy."
+      "team": {
+        "title": "Practitioners today",
+        "text": "Each practitioner's load today: who is free, busy or running late. Press \"Next\"."
       }
     }
   },
   "substitute": {
-    "title": "Assign a substitute",
+    "title": "Change practitioner",
+    "summary": "Ask for a substitute on an assigned visit; nothing changes until the patient agrees. Sends a real request on the demo data.",
+    "done": "Your substitute request is sent and we asked the patient to approve. The visit stays with its practitioner until then; the alert at the top shows where it stands.",
     "steps": {
-      "1": {
+      "open": {
+        "title": "Open the visit",
+        "text": "This tour sends a real substitute request on the demo data. Click the first visit to open it.",
+        "missing": "No visits in this period. Once a visit is assigned it shows here. Press \"Next\" to carry on."
+      },
+      "current": {
         "title": "Current practitioner",
-        "text": "See who is on this visit, and call or message them from here."
+        "text": "Who is going to the visit; you can call or message them. Press \"Next\".",
+        "missing": "This visit has no practitioner yet; assign it first in \"Daily dispatch\". Press \"Next\" to carry on."
       },
-      "2": {
-        "title": "Swap the practitioner",
-        "text": "Tap here to pick a substitute and give the reason."
+      "change": {
+        "title": "Change practitioner",
+        "text": "Press \"Change practitioner\" to choose the substitute.",
+        "missing": "This visit's practitioner can't change right now: a request may be waiting for the patient, or the visit has started. Press \"Next\" to carry on."
       },
-      "3": {
-        "title": "Patient approval",
-        "text": "Choose how we ask the patient to agree: SMS, WhatsApp or the Nabdi app."
+      "who": {
+        "title": "Substitute",
+        "text": "We picked the first free practitioner; change it from the list if you like. Then press \"Next\".",
+        "missing": "No free practitioner can take it right now. Press \"Next\" to carry on."
       },
-      "4": {
-        "title": "Follow the answer",
-        "text": "The visit only changes once the patient agrees. Follow the answer here."
+      "reason": {
+        "title": "Reason",
+        "text": "Choose the reason from the list. If one is already chosen, press \"Next\"."
+      },
+      "send": {
+        "title": "Send the request",
+        "text": "Tick how we ask the patient to approve, then press \"Send approval request\"."
+      },
+      "pending": {
+        "title": "Waiting for approval",
+        "text": "The visit isn't changed until the patient agrees; if they decline, the same practitioner stays. Follow the reply in this alert. Press \"Next\".",
+        "missing": "No request was sent this time. When you send one, an alert here shows we are waiting for the patient. Press \"Next\" to carry on."
       }
     }
   },
   "track-visit": {
     "title": "Track a visit live",
+    "summary": "Open a visit, see where it stands, and send the patient a link to follow the practitioner. Sends a real link on the demo data.",
+    "done": "You opened the visit, saw its timeline, and sent the patient the tracking link on the channels in their profile.",
     "steps": {
-      "1": {
+      "visits": {
         "title": "Visits",
-        "text": "Tap here to see today's visits and where each one stands."
+        "text": "Today's and yesterday's visits with their status. This tour sends a real tracking link on the demo data. Press \"Next\"."
       },
-      "2": {
-        "title": "Open a visit",
-        "text": "Tap a visit to open its details."
+      "open": {
+        "title": "Open the visit",
+        "text": "Click the first visit to open it.",
+        "missing": "No visits in this period. Once a visit is assigned it shows here. Press \"Next\" to carry on."
       },
-      "3": {
+      "timeline": {
         "title": "Visit timeline",
-        "text": "See where the visit is: on the way, arrived, started, finished."
+        "text": "Where the visit is: booked, assigned, left, arrived, started, done. Each step comes from the practitioner's phone. Press \"Next\".",
+        "missing": "Open a visit to see its steps from booking to done here. Press \"Next\" to carry on."
       },
-      "4": {
+      "send": {
         "title": "Tracking link",
-        "text": "Tap here to send the patient a link to follow the practitioner until they arrive."
+        "text": "Press \"Send link\" so the patient gets a link to follow the practitioner until they arrive.",
+        "missing": "The link goes only to visits that are assigned or on the way, and this one isn't. Press \"Next\" to carry on."
       }
     }
   },
   "visit-status": {
-    "title": "Update your visit status",
+    "title": "Your visit status",
+    "summary": "Open your visit and see where its status shows. You update the status in the practitioner app on your phone; this tour changes nothing.",
+    "done": "You know where your visits are and where their status shows. Update your status in the practitioner app and it shows here at once.",
     "steps": {
-      "1": {
+      "visits": {
         "title": "Your visits",
-        "text": "Your visits for today, in order."
+        "text": "Your visits today and yesterday, in order. Press \"Next\"."
       },
-      "2": {
+      "open": {
         "title": "Open your visit",
-        "text": "Tap a visit to see the address and patient details."
+        "text": "Click the first visit to see its details.",
+        "missing": "You have no visits in this period. Once one is assigned to you it shows here. Press \"Next\" to carry on."
       },
-      "3": {
+      "timeline": {
         "title": "Visit status",
-        "text": "Every status you update on your phone shows here: on the way, arrived, started, done."
+        "text": "Each update from your phone shows here: left, arrived, started, done. Press \"Next\".",
+        "missing": "Open your visit to see its steps from booking to done here. Press \"Next\" to carry on."
       },
-      "4": {
+      "link": {
         "title": "Tracking link",
-        "text": "Tap here to send the patient a link to follow your arrival."
+        "text": "From here the patient gets a link to follow your arrival. Press \"Next\".",
+        "missing": "Open your visit to find the tracking link sent to the patient here. Press \"Next\" to carry on."
       },
-      "5": {
-        "title": "Patient code",
-        "text": "When you finish, ask the patient for the code they received to confirm the visit is done."
+      "code": {
+        "title": "Patient's code",
+        "text": "When you finish, ask the patient for the code they received and enter it in the practitioner app to confirm the visit. Press \"Next\"."
       }
     }
   },
   "care-plans": {
     "title": "Care plans",
+    "summary": "Open a care plan, see its sessions, and add one. Adds a real session on the demo data.",
+    "done": "You added a session to the plan at its price, and we tell the patient the date. You can pause or edit the plan on the same page.",
     "steps": {
-      "1": {
+      "plans": {
         "title": "Care plans",
-        "text": "Tap here to see each patient's home care plan."
+        "text": "A plan for each patient who needs sessions at home; \"New plan\" creates one. This tour adds a real session on the demo data. Press \"Next\"."
       },
-      "2": {
-        "title": "Plan card",
-        "text": "Each card shows the patient, sessions done and the next session."
+      "open": {
+        "title": "Open the plan",
+        "text": "Click the first plan to open it.",
+        "missing": "No care plans yet. Once you create one it shows here. Press \"Next\" to carry on."
       },
-      "3": {
-        "title": "New plan",
-        "text": "Tap here to create a new plan and set its sessions."
-      },
-      "4": {
+      "sessions": {
         "title": "Sessions",
-        "text": "All the plan's sessions in order. You can add one here."
+        "text": "All the plan's sessions in order: done, now and upcoming. Press \"Next\".",
+        "missing": "Open a plan to see its sessions in order here. Press \"Next\" to carry on."
       },
-      "5": {
-        "title": "Pause the plan",
-        "text": "If the patient travels or is admitted, tap here to pause the plan."
+      "add": {
+        "title": "Add session",
+        "text": "Press \"Add session\" to add one to the plan.",
+        "missing": "You can't add a session to this plan right now: it may be paused or finished, or adding is stopped at this branch. Press \"Next\" to carry on."
+      },
+      "save": {
+        "title": "Add the session",
+        "text": "We picked the next date, the plan's time and its practitioner; change them if you like. Then press \"Add session\"."
+      },
+      "pause": {
+        "title": "Pause plan",
+        "text": "If the patient travels or is admitted, press \"Pause plan\" to hold the upcoming sessions until you resume. Press \"Next\".",
+        "missing": "From the plan page you can pause it if the patient travels or is admitted. Press \"Next\" to carry on."
       }
     }
   },
   "practitioners": {
-    "title": "Practitioners",
+    "title": "Add a practitioner",
+    "summary": "See your team's licence status and add a practitioner with their SCFHS number. Adds a real practitioner on the demo data.",
+    "done": "The practitioner is on your team and we are checking their licence with SCFHS. Once it is verified they start getting visits.",
     "steps": {
-      "1": {
-        "title": "Practitioners",
-        "text": "Tap here to see your home care team."
-      },
-      "2": {
-        "title": "Practitioner",
-        "text": "Each row shows the practitioner, their branch and today's visits."
-      },
-      "3": {
+      "licence": {
         "title": "Status and licence",
-        "text": "Their status right now. Anyone whose licence isn't verified with SCFHS gets no visits."
+        "text": "Each practitioner's status now. Anyone whose licence isn't verified with SCFHS gets no visits. This tour adds a real practitioner on the demo data. Press \"Next\".",
+        "missing": "No practitioners yet; once you add one their status shows here. Press \"Next\" to carry on."
       },
-      "4": {
-        "title": "Add a practitioner",
-        "text": "Tap here to add a practitioner with their SCFHS licence number."
+      "add": {
+        "title": "Add practitioner",
+        "text": "Press \"Add practitioner\" to open the form.",
+        "missing": "Adding practitioners is stopped at this branch right now. Press \"Next\" to carry on."
+      },
+      "name": {
+        "title": "Name",
+        "text": "Type the practitioner's name, then press \"Next\"."
+      },
+      "nameOther": {
+        "title": "Name in Arabic",
+        "text": "Type the name in Arabic so it reads right in the Arabic portal, then press \"Next\"."
+      },
+      "scfhs": {
+        "title": "SCFHS number",
+        "text": "Type their SCFHS number in this format: 12-RN-45821. Then press \"Next\"."
+      },
+      "mobile": {
+        "title": "Mobile",
+        "text": "Type the practitioner's mobile so the practitioner app reaches them, then press \"Next\"."
+      },
+      "areas": {
+        "title": "Areas",
+        "text": "Press \"Choose districts\" and pick the districts they cover."
+      },
+      "save": {
+        "title": "Add practitioner",
+        "text": "Tick the services they offer, then press \"Add practitioner\"."
       }
     }
   },
   "reply-review": {
     "title": "Reply to a review",
+    "summary": "Open the reviews waiting for your reply and post a reply to one. Posts a real reply on the demo data.",
+    "done": "Your reply is posted and the patient got a notification in the Nabdi app. The review left \"Awaiting reply\".",
     "steps": {
-      "1": {
+      "awaiting": {
         "title": "Awaiting reply",
-        "text": "Tap here to see reviews waiting for your reply."
+        "text": "Press \"Awaiting reply\" to see the reviews waiting for you. This tour posts a real reply on the demo data."
       },
-      "2": {
+      "review": {
         "title": "The review",
-        "text": "The patient's rating and words, and the time left to reply."
+        "text": "The patient's rating and words, and the time left to reply. Press \"Next\".",
+        "missing": "No reviews are waiting for a reply. New ones show here. Press \"Next\" to carry on."
       },
-      "3": {
+      "write": {
         "title": "Write your reply",
-        "text": "Pick a ready reply or write your own."
+        "text": "Pick a quick reply or write your own. Keep it short, with no medical or personal details about the patient.",
+        "missing": "No review to reply to right now, but this is where you pick a quick reply or write one. Press \"Next\" to carry on."
       },
-      "4": {
-        "title": "Post the reply",
-        "text": "Tap here to post it. The patient gets a notification."
+      "send": {
+        "title": "Post reply",
+        "text": "Press \"Post reply\". It is public on Nabdi and the patient gets a notification.",
+        "missing": "When a review is waiting, you press \"Post reply\" here. Press \"Next\" to carry on."
       }
     }
   },
   "report-review": {
     "title": "Report a review",
+    "summary": "Report an offensive or fake review to Nabdi and follow it up. Sends a real report on the demo data.",
+    "done": "Your report went to Nabdi; they review it within 2 working days. The review stays visible until they decide; follow it in \"Reported\".",
     "steps": {
-      "1": {
+      "review": {
         "title": "The review",
-        "text": "If a review is abusive or fake, you can report it."
+        "text": "If a review is offensive or not from a real visit, you can report it. This tour sends a real report on the demo data. Press \"Next\".",
+        "missing": "No reviews yet. New ones show here. Press \"Next\" to carry on."
       },
-      "2": {
+      "report": {
         "title": "Report",
-        "text": "Tap here to report the review to Nabdi."
+        "text": "Press \"Report\" on this review.",
+        "missing": "You can't report this review right now; it may be reported already. Press \"Next\" to carry on."
       },
-      "3": {
-        "title": "Reason",
-        "text": "Pick a reason and the Nabdi team reviews it."
+      "reason": {
+        "title": "What's wrong with it?",
+        "text": "Choose the reason; for \"Something else\", add the details. Then press \"Next\"."
       },
-      "4": {
+      "send": {
+        "title": "Send report",
+        "text": "Press \"Send report\"; we review it within 2 working days."
+      },
+      "reported": {
         "title": "Reported",
-        "text": "Follow your reports and Nabdi's decision here."
+        "text": "Press \"Reported\" to follow your reports and Nabdi's decision."
       }
     }
   }

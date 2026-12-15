@@ -106,7 +106,7 @@ export function AssignDialog({ row, open, onClose }) {
               {t('actions.cancel')}
             </Button>
           </ResponsiveDialogClose>
-          <Button onClick={submit} loading={pending} disabled={!row.candidates.some((c) => c.ok && c.practitionerId === picked)}>
+          <Button data-tour="assign-confirm" onClick={submit} loading={pending} disabled={!row.candidates.some((c) => c.ok && c.practitionerId === picked)}>
             {td('submit')}
           </Button>
         </ResponsiveDialogFooter>

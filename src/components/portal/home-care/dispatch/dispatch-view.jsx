@@ -163,7 +163,7 @@ function AssignedCard({ rows, className }) {
   const t = useTranslations('homeCare.dispatch.assigned')
   const f = useHomeCareFormat()
   return (
-    <Card className={cn('gap-0 overflow-hidden p-0 md:p-0', className)}>
+    <Card data-tour="dispatch-assigned" className={cn('gap-0 overflow-hidden p-0 md:p-0', className)}>
       <CardHead title={t('title')} className="px-5 py-4">
         <Button variant="outline" size="sm" asChild>
           <Link href="/home-care/visits">{t('all')}</Link>

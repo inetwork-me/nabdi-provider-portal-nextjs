@@ -526,7 +526,7 @@ function AddSessionDialog({ open, detail, options, onClose }) {
               {ta('cancel')}
             </Button>
           </ResponsiveDialogClose>
-          <Button onClick={submit} disabled={pending} loading={pending}>
+          <Button data-tour="session-save" onClick={submit} disabled={pending} loading={pending}>
             {ta('submit')}
           </Button>
         </ResponsiveDialogFooter>
