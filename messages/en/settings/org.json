@@ -66,14 +66,17 @@
     "modules": {
       "all": "All modules",
       "noHomeCare": "No home care",
-      "clinicsOnly": "Clinics only"
+      "clinicsOnly": "Clinics only",
+      "noServices": "No services"
     },
     "status": {
       "accepting": "Accepting bookings",
       "paused": "Paused · back {date}",
-      "pendingLicence": "Waiting for Nabdi check"
+      "pendingLicence": "Waiting for Nabdi check",
+      "pausedOpen": "Paused"
     },
-    "note": "You can turn a module off for a branch (like home care in Al Naseem) and the rest keeps working. Each branch’s hours are set in Schedule & availability."
+    "note": "You can turn a module off for a branch (like home care in Al Naseem) and the rest keeps working. Each branch’s hours are set in Schedule & availability.",
+    "caption": "Facility branches"
   },
   "clinics": {
     "desc": "{clinics, plural, one {# clinic} other {# clinics}} in {branches, plural, one {# branch} other {# branches}} · names from the Nabdi specialty list",
@@ -103,7 +106,9 @@
       "showAll": "Show all",
       "showLess": "Show less"
     },
-    "note": "Pick the clinic name from the Nabdi specialty list ({count, plural, one {# specialty} other {# specialties}}) so patients find you in search. A hidden clinic still takes front-desk and referral bookings."
+    "note": "Pick the clinic name from the Nabdi specialty list ({count, plural, one {# specialty} other {# specialties}}) so patients find you in search. A hidden clinic still takes front-desk and referral bookings.",
+    "caption": "Branch clinics",
+    "empty": "No clinics with this status in this branch"
   },
   "sheets": {
     "branch": {
@@ -163,7 +168,9 @@
       "note": "The new clinic follows the branch hours; change them in Schedule & availability.",
       "cancel": "Cancel",
       "submit": "Add clinic",
-      "editSubmit": "Save"
+      "editSubmit": "Save",
+      "doctorsSearch": "Search doctors",
+      "doctorsEmpty": "No doctors in this branch"
     }
   },
   "menus": {
