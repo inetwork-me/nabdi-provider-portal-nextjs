@@ -315,6 +315,375 @@
     ]
   },
   {
+    "id": "working-days",
+    "topic": "schedule",
+    "readMin": 2,
+    "title": {
+      "ar": "كيف أغيّر ساعات عمل الفرع؟",
+      "en": "How do I change a branch’s working hours?"
+    },
+    "lead": {
+      "ar": "ساعات كل فرع تنضبط من «الجدول والتوفر»، وكل عيادة جديدة تشتغل بأيام وساعات فرعها.",
+      "en": "Each branch’s hours are set in Schedule & availability, and a new clinic works its branch’s days and hours."
+    },
+    "steps": [
+      {
+        "ar": "افتح «الجدول والتوفر» واختر «أيام العمل»",
+        "en": "Open Schedule & availability and choose Working days"
+      },
+      {
+        "ar": "اختر الفرع وعدّل أيام الدوام وساعاته",
+        "en": "Pick the branch and change its days and hours"
+      },
+      {
+        "ar": "احفظ، ونطبّق التغيير على المواعيد الجديدة",
+        "en": "Save; the change applies to new appointments"
+      }
+    ],
+    "note": {
+      "ar": "التغيير يطبّق على المواعيد الجديدة، والمحجوزة تبقى زي ما هي.",
+      "en": "The change applies to new appointments; booked ones stay as they are."
+    },
+    "related": [
+      "add-shift"
+    ],
+    "keywords": [
+      "ساعات",
+      "دوام",
+      "أيام العمل",
+      "hours",
+      "working days"
+    ]
+  },
+  {
+    "id": "add-shift",
+    "topic": "schedule",
+    "readMin": 2,
+    "title": {
+      "ar": "كيف أضيف دوام لطبيب؟",
+      "en": "How do I add a shift for a doctor?"
+    },
+    "lead": {
+      "ar": "دوامات الطاقم تنضاف من «جداول الطاقم»، ونشيك على التعارض بين الفروع قبل الحفظ.",
+      "en": "Staff shifts are added in Staff schedules, and we check for clashes between branches before saving."
+    },
+    "steps": [
+      {
+        "ar": "من «جداول الطاقم» اضغط «أضف دوام»",
+        "en": "In Staff schedules, tap Add shift"
+      },
+      {
+        "ar": "حدّد الموظف واليوم والوقت",
+        "en": "Choose the staff member, the day and the time"
+      },
+      {
+        "ar": "لو عنده دوام بفرع ثاني بنفس الوقت، نطلب منك تحل التعارض قبل الحفظ",
+        "en": "If they have a shift at another branch at the same time, we ask you to resolve it before saving"
+      }
+    ],
+    "note": {
+      "ar": "تقدر تنسخ دوامات أسبوع على الأسبوع الحالي، والأيام اللي فيها دوام ما نغيرها.",
+      "en": "You can copy a week’s shifts onto this week; days that already have shifts stay as they are."
+    },
+    "related": [
+      "working-days",
+      "doctor-leave"
+    ],
+    "keywords": [
+      "دوام",
+      "جدول",
+      "تعارض",
+      "shift",
+      "schedule"
+    ]
+  },
+  {
+    "id": "doctor-leave",
+    "topic": "schedule",
+    "readMin": 3,
+    "title": {
+      "ar": "وش يصير لمواعيد الطبيب لما ياخذ إجازة؟",
+      "en": "What happens to a doctor’s appointments when they take leave?"
+    },
+    "lead": {
+      "ar": "لما تضيف إجازة أو توافق على طلب إجازة، نشيك على المواعيد المتأثرة قبل الحفظ وتختار وش يصير لكل موعد.",
+      "en": "When you add leave or approve a leave request, we check the affected appointments before saving and you choose what happens to each."
+    },
+    "steps": [
+      {
+        "ar": "انقله لطبيب عنده نفس الأوقات فاضية",
+        "en": "Move it to a doctor who is free at the same times"
+      },
+      {
+        "ar": "أو خلّ المريض يختار وقت جديد، وموعده يبقى زي ما هو لين يختار",
+        "en": "Or let the patient pick a new time; the appointment stays as it is until they do"
+      },
+      {
+        "ar": "أو الغِ الموعد، واللي دفع أونلاين يرجع له المبلغ تلقائي",
+        "en": "Or cancel it; anyone who paid online is refunded automatically"
+      }
+    ],
+    "note": {
+      "ar": "نبلغ المرضى برسالة نصية وواتساب وتطبيق نبضي.",
+      "en": "We tell patients by SMS, WhatsApp and the Nabdi app."
+    },
+    "related": [
+      "add-shift"
+    ],
+    "keywords": [
+      "إجازة",
+      "عطلة",
+      "leave",
+      "holiday"
+    ]
+  },
+  {
+    "id": "add-service",
+    "topic": "services",
+    "readMin": 2,
+    "title": {
+      "ar": "كيف أضيف خدمة جديدة؟",
+      "en": "How do I add a new service?"
+    },
+    "lead": {
+      "ar": "أضف خدماتك بأسعارها ومددها، ونبضي يراجعها خلال يومين عمل وبعدها تطلع للمرضى.",
+      "en": "Add your services with their prices and durations; Nabdi reviews them within 2 working days, then patients see them."
+    },
+    "steps": [
+      {
+        "ar": "من «الخدمات والأسعار» اضغط «أضف خدمة»",
+        "en": "In Services & prices, tap Add service"
+      },
+      {
+        "ar": "حدّد العيادة والسعر والمدة والفروع",
+        "en": "Set the clinic, price, duration and branches"
+      },
+      {
+        "ar": "تطلع الخدمة في «بانتظار المراجعة» لين يوافق عليها نبضي",
+        "en": "The service waits in Pending review until Nabdi approves it"
+      }
+    ],
+    "note": {
+      "ar": "السعر اللي يوصلكم يطلع تحت السعر بعد عمولة نبضي ورسوم الدفع والضريبة.",
+      "en": "What you receive shows under the price, after the Nabdi commission, payment fees and VAT."
+    },
+    "related": [
+      "price-review",
+      "clinic-services"
+    ],
+    "keywords": [
+      "خدمة",
+      "سعر",
+      "إضافة خدمة",
+      "service",
+      "price"
+    ]
+  },
+  {
+    "id": "clinic-services",
+    "topic": "services",
+    "readMin": 1,
+    "title": {
+      "ar": "كيف أشوف خدمات عيادة وحدة؟",
+      "en": "How do I see one clinic’s services?"
+    },
+    "lead": {
+      "ar": "تقدر تفتح خدمات أي عيادة من «العيادات والتخصصات» في بيانات المنشأة.",
+      "en": "You can open any clinic’s services from Clinics & specialties in Settings."
+    },
+    "steps": [
+      {
+        "ar": "افتح «بيانات المنشأة» › «العيادات والتخصصات»",
+        "en": "Open Settings › Clinics & specialties"
+      },
+      {
+        "ar": "من ⋯ عند العيادة اختر «خدمات العيادة»",
+        "en": "From the clinic’s ⋯ menu, choose Clinic services"
+      },
+      {
+        "ar": "تفتح الخدمات مفلترة على العيادة، وتشيل الفلتر من الشريحة فوق القائمة",
+        "en": "Services open filtered to that clinic; remove the filter from the chip above the list"
+      }
+    ],
+    "note": {
+      "ar": "العيادة تطلع للمرضى بعد ما تضيف لها خدمة وحدة على الأقل.",
+      "en": "A clinic shows to patients once it has at least one service."
+    },
+    "related": [
+      "add-service"
+    ],
+    "keywords": [
+      "عيادة",
+      "خدمات العيادة",
+      "clinic",
+      "filter"
+    ]
+  },
+  {
+    "id": "auto-assign",
+    "topic": "homeCare",
+    "readMin": 2,
+    "title": {
+      "ar": "كيف أوزع الزيارات على الممارسين؟",
+      "en": "How do I assign visits to practitioners?"
+    },
+    "lead": {
+      "ar": "الزيارات اللي تنتظر التوزيع تطلع في «التوزيع اليومي»، وتقدر توزعها كلها مرة وحدة أو وحدة وحدة.",
+      "en": "Visits waiting to be assigned show in Daily dispatch; assign them all at once or one by one."
+    },
+    "steps": [
+      {
+        "ar": "من «التوزيع اليومي» اضغط «وزّع تلقائي»",
+        "en": "In Daily dispatch, tap Auto-assign"
+      },
+      {
+        "ar": "نوزّع الزيارات اللي تنتظر حسب القرب والزيارات اللي عند كل ممارس",
+        "en": "We assign waiting visits by distance and each practitioner’s load"
+      },
+      {
+        "ar": "أو اضغط «عيّنها» عند الزيارة واختر الممارس بنفسك",
+        "en": "Or tap Assign on a visit and choose the practitioner yourself"
+      }
+    ],
+    "note": {
+      "ar": "لو الرعاية المنزلية مقفلة بالفرع، تقدر توزع الزيارات المفتوحة لين تخلص، بس ما تقدر تضيف زيارات أو خطط جديدة.",
+      "en": "If Home care is closed at the branch, you can still assign open visits until they finish, but you can’t add new visits or plans."
+    },
+    "related": [
+      "care-plan",
+      "close-home-care"
+    ],
+    "keywords": [
+      "توزيع",
+      "ممارس",
+      "زيارة",
+      "assign",
+      "dispatch"
+    ]
+  },
+  {
+    "id": "care-plan",
+    "topic": "homeCare",
+    "readMin": 3,
+    "title": {
+      "ar": "كيف أسوي خطة رعاية لمريض؟",
+      "en": "How do I make a care plan for a patient?"
+    },
+    "lead": {
+      "ar": "خطة الرعاية تجمع جلسات المريض في البيت بسعر وحدة، ونبلغه بمواعيدها.",
+      "en": "A care plan groups a patient’s home sessions under one price, and we tell them the dates."
+    },
+    "steps": [
+      {
+        "ar": "من «خطط الرعاية» اضغط «خطة جديدة»",
+        "en": "In Care plans, tap New plan"
+      },
+      {
+        "ar": "اختر المريض والخدمة وعدد الجلسات ومواعيدها",
+        "en": "Choose the patient, the service, the number of sessions and their dates"
+      },
+      {
+        "ar": "نبلغ المريض بالخطة ومواعيدها بالقنوات اللي في ملفه",
+        "en": "We tell the patient about the plan and its dates on the channels in their profile"
+      }
+    ],
+    "note": {
+      "ar": "كل جلسة تتأكد برمز المريض، وبعدها مبلغها يدخل تسوية الأسبوع. ولو احتجتوا توقفونها، «وقّف الخطة» يعلّق الجلسات الجاية لين ترجعونها.",
+      "en": "Each session is confirmed with the patient’s code, then its amount joins that week’s settlement. To stop for a while, Pause plan holds upcoming sessions until you resume it."
+    },
+    "related": [
+      "auto-assign"
+    ],
+    "keywords": [
+      "خطة",
+      "جلسات",
+      "رعاية منزلية",
+      "care plan",
+      "sessions"
+    ]
+  },
+  {
+    "id": "close-home-care",
+    "topic": "homeCare",
+    "readMin": 2,
+    "title": {
+      "ar": "كيف أقفل الرعاية المنزلية بفرع؟",
+      "en": "How do I close Home care at a branch?"
+    },
+    "lead": {
+      "ar": "تقدر تخفي وحدة عن فرع والباقي يشتغل عادي. الزيارات المفتوحة تكمل لين تخلص.",
+      "en": "You can hide a module at one branch while the rest works as usual. Open visits carry on until they finish."
+    },
+    "steps": [
+      {
+        "ar": "افتح «بيانات المنشأة» › «الفروع» واختر الفرع",
+        "en": "Open Settings › Branches and choose the branch"
+      },
+      {
+        "ar": "شيل الصح عن الرعاية المنزلية واحفظ",
+        "en": "Untick Home care and save"
+      },
+      {
+        "ar": "تبقى الوحدة ظاهرة للفريق لين آخر زيارة، وما ينحجز عليها جديد",
+        "en": "The module stays visible to the team until the last visit, with no new bookings"
+      }
+    ],
+    "note": {
+      "ar": "ترجّعها من بيانات المنشأة › الفروع.",
+      "en": "Turn it back on from Settings › Branches."
+    },
+    "related": [
+      "auto-assign"
+    ],
+    "keywords": [
+      "إقفال",
+      "فرع",
+      "وحدة",
+      "close",
+      "branch"
+    ]
+  },
+  {
+    "id": "change-bank",
+    "topic": "settings",
+    "readMin": 2,
+    "title": {
+      "ar": "كيف أغيّر الحساب البنكي؟",
+      "en": "How do I change the bank account?"
+    },
+    "lead": {
+      "ar": "تغيير الحساب يحتاج تحقق نبضي خلال يوم عمل، وتسوياتكم تنزل في الحساب الحالي لين يتأكد الجديد.",
+      "en": "Changing the account needs a Nabdi check within 1 working day; settlements keep going to the current account until the new one is confirmed."
+    },
+    "steps": [
+      {
+        "ar": "من «الحساب البنكي والتحصيل» اضغط «غيّر الحساب»",
+        "en": "In Bank & collection, tap Change account"
+      },
+      {
+        "ar": "اكتب الآيبان الجديد وارفع خطاب البنك",
+        "en": "Enter the new IBAN and upload the bank letter"
+      },
+      {
+        "ar": "اكتب الرمز اللي أرسلناه لجوال المالك",
+        "en": "Enter the code we sent to the owner’s mobile"
+      }
+    ],
+    "note": {
+      "ar": "لين يتأكد الحساب الجديد يطلع تنبيه في نفس الصفحة، وتقدر تتابع الطلب منه.",
+      "en": "Until the new account is confirmed, an alert on the same page shows the request and lets you follow it."
+    },
+    "related": [
+      "settlement"
+    ],
+    "keywords": [
+      "حساب بنكي",
+      "آيبان",
+      "bank",
+      "IBAN"
+    ]
+  },
+  {
     "id": "commission",
     "topic": "finance",
     "readMin": 2,
@@ -336,8 +705,8 @@
         "en": "Your own website and walk-ins: no commission"
       },
       {
-        "ar": "الدفع أونلاين عليه رسوم بوابة 2.5%، وتنخصم مع العمولة من التسوية الأسبوعية",
-        "en": "Online payments carry a 2.5% gateway fee, taken off the weekly settlement with the commission"
+        "ar": "الدفع أونلاين عليه رسوم بوابة 2.5%، وعلى العمولة والرسوم ضريبة قيمة مضافة 15%، وتنخصم كلها من التسوية الأسبوعية",
+        "en": "Online payments carry a 2.5% gateway fee; the commission and the fee each carry 15% VAT, all taken off the weekly settlement"
       }
     ],
     "note": {

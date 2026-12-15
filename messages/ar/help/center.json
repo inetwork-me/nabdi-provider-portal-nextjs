@@ -12,7 +12,7 @@
   },
   "topics": {
     "title": "المواضيع",
-    "count": "{count, plural, one {مقال واحد} two {مقالين} few {# مقالات} other {# مقال}}"
+    "count": "{count, plural, =0 {ما فيه مقالات} one {مقال واحد} two {مقالين} few {# مقالات} other {# مقال}}"
   },
   "tours": {
     "title": "جولات تعريفية",
@@ -104,7 +104,7 @@
     "close": "سكّر",
     "contact": "كلّم الدعم",
     "list": {
-      "topicMeta": "{count, plural, one {مقال واحد} two {مقالين} few {# مقالات} other {# مقال}}",
+      "topicMeta": "{count, plural, =0 {ما فيه مقالات} one {مقال واحد} two {مقالين} few {# مقالات} other {# مقال}}",
       "searchTitle": "نتايج البحث",
       "searchMeta": "«{query}» · {count, plural, =0 {ما فيه نتايج} one {نتيجة وحدة} two {نتيجتين} few {# نتايج} other {# نتيجة}}",
       "noResults": "ما لقينا شي، جرّب كلمة ثانية أو كلّم الدعم",

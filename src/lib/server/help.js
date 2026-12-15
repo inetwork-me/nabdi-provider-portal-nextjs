@@ -23,7 +23,7 @@ import { dashboardRedirect } from './dashboard'
  * Help centre reads + writes (Wave 6 map §6.8–§6.9, §7.7, Q18–Q23). Pages pass `await getSession()`.
  *
  * helpPage(s) → {
- *   topics: [{ key, icon, count (stored «14 مقال»), articles: [{ id, title, readMin }] (the seeded ones of the topic) }],
+ *   topics: [{ key, icon, count (= articles.length), articles: [{ id, title, readMin }] (the topic's articles) }],
  *   chips: [{ key, articleId }] (4), faq: [{ key, articleId, title }] (5), tours: [{ key, minutes, audience, href,
  *   pending (this user started it) }] (Wave 6 card, by role — legacy, Wave 6 keys; builder B moves to tourCard),
  *   tourCard: TourCard (Wave 7, Q20 — see tourCardFor), tickets: TicketRow[] (ticketsFor), supportPhone,
@@ -37,11 +37,15 @@ import { dashboardRedirect } from './dashboard'
 const titleOf = (a) => ({ id: a.id, title: a.title, readMin: a.readMin })
 
 export async function helpPage(s) {
-  const [topics, articles, feedback] = await Promise.all([readCollection('helpTopics'), readCollection('helpArticles'), readCollection('helpFeedback')])
+  const [articles, feedback] = await Promise.all([readCollection('helpArticles'), readCollection('helpFeedback')])
   const byId = new Map(articles.map((a) => [a.id, a]))
   const pending = tourProgress(s.user?.prefs).pending
   return {
-    topics: HELP_TOPICS.map((k) => ({ key: k, icon: TOPIC_ICONS[k], count: topics.find((t) => t.id === k)?.count ?? 0, articles: articles.filter((a) => a.topic === k).map(titleOf) })),
+    // v1.1 review: the card count is the articles the sheet lists (the stored catalogue count could open a short list).
+    topics: HELP_TOPICS.map((k) => {
+      const list = articles.filter((a) => a.topic === k).map(titleOf)
+      return { key: k, icon: TOPIC_ICONS[k], count: list.length, articles: list }
+    }),
     chips: CHIPS,
     faq: FAQ.map((f) => ({ ...f, title: byId.get(f.articleId)?.title ?? null })),
     tours: legacyToursFor(s.role).map((t) => ({ key: t.key, minutes: t.minutes, audience: t.audience, href: t.href, pending: pending === normalizeTourKey(t.key) })),
