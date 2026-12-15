@@ -12,6 +12,8 @@
 import * as React from 'react'
 import { useLocale, useTranslations } from 'next-intl'
 import { primaryRightmost } from '@/lib/reading-order'
+import { FOCUS_RING } from '@/lib/focus-param'
+import { useFocusParam } from '@/hooks/use-focus-param'
 import { cn } from '@/lib/utils'
 import { Link, usePathname, useRouter } from '@/i18n/navigation'
 import { Button } from '@/components/ui/button'
@@ -67,7 +69,7 @@ function Forbidden({ children }) {
   )
 }
 
-function RequestCard({ rq, canRefund, onApprove, onDecline }) {
+function RequestCard({ rq, canRefund, focused = false, onApprove, onDecline }) {
   const t = useTranslations('finance.refunds')
   const locale = useLocale()
   const f = useFinanceFormat()
@@ -84,7 +86,7 @@ function RequestCard({ rq, canRefund, onApprove, onDecline }) {
     </Button>
   )
   return (
-    <li className="flex min-w-0 flex-col gap-2.5 rounded-xl border border-border bg-background p-4 shadow-xs">
+    <li data-focus-id={rq.id} aria-current={focused || undefined} className={cn('flex min-w-0 flex-col gap-2.5 rounded-xl border border-border bg-background p-4 shadow-xs', focused && FOCUS_RING)}>
       <div className="flex items-start justify-between gap-3">
         <h3 className="min-w-0 truncate type-label text-foreground">{f.name(rq.patient?.name)}</h3>
         <RequestStatusBadge status={rq.display} className="shrink-0" />
@@ -119,6 +121,8 @@ function Requests({ requests, canRefund }) {
   const t = useTranslations('finance.refunds')
   const [approve, setApprove] = React.useState(null)
   const [decline, setDecline] = React.useState(null)
+  // ?request=RQ-… (notification «راجع الطلب», Q38): scroll to that request card and ring it.
+  const focusId = useFocusParam('request', requests.map((rq) => rq.id))
   return (
     <Card className="gap-4 p-6 md:p-6">
       <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
@@ -128,7 +132,7 @@ function Requests({ requests, canRefund }) {
       {requests.length ? (
         <ul aria-label={t('list')} className="grid grid-cols-1 gap-4 lg:grid-cols-3">
           {requests.map((rq) => (
-            <RequestCard key={rq.id} rq={rq} canRefund={canRefund} onApprove={setApprove} onDecline={setDecline} />
+            <RequestCard key={rq.id} rq={rq} canRefund={canRefund} focused={focusId === rq.id} onApprove={setApprove} onDecline={setDecline} />
           ))}
         </ul>
       ) : (

@@ -16,6 +16,8 @@ import { CountdownChip } from '@/components/portal/countdown-chip'
 import { GatedButton } from './gated-button'
 import { initialsOf, nameOf, useBookingFormat } from './format'
 import { pick } from '@/lib/format'
+import { cn } from '@/lib/utils'
+import { FOCUS_RING } from '@/lib/focus-param'
 
 function Line({ icon, children }) {
   return (
@@ -27,7 +29,7 @@ function Line({ icon, children }) {
 }
 
 /** request: joined row from requestsFor (patient, doctor, deadline). serverNow: ISO (chip ticks from it); now: demo Date. */
-export function RequestCard({ request, serverNow, now, pending, expired = false, onAccept, onDecline, onExpire }) {
+export function RequestCard({ request, serverNow, now, pending, expired = false, focused = false, onAccept, onDecline, onExpire }) {
   const t = useTranslations('bookings')
   // Window ran out on screen: the card stays (the server, sidebar badge and KPIs still count it until the next read)
   // with the chip «خلصت المهلة» and both replies disabled with the reason.
@@ -57,7 +59,16 @@ export function RequestCard({ request, serverNow, now, pending, expired = false,
   )
 
   return (
-    <Card data-slot="request-card" data-id={request.id} data-expired={expired || undefined} className="h-full gap-4 md:p-5" aria-label={name} role="group">
+    <Card
+      data-slot="request-card"
+      data-id={request.id}
+      data-focus-id={request.id}
+      data-expired={expired || undefined}
+      aria-current={focused || undefined}
+      className={cn('h-full gap-4 md:p-5', focused && FOCUS_RING)}
+      aria-label={name}
+      role="group"
+    >
       <div className="flex items-center gap-3">
         <Avatar initials={initialsOf(p, locale)} />
         <div className="flex min-w-0 flex-1 flex-col">

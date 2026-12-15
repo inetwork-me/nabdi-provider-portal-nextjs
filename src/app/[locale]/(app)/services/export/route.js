@@ -23,7 +23,7 @@ export async function GET(request, { params }) {
   const locale = l === 'en' ? 'en' : 'ar'
   const u = new URL(request.url)
   const f = parseCatalogParams(Object.fromEntries(u.searchParams))
-  const { rows } = await catalogPage(s, { q: f.q, category: f.category, visitType: f.visit, page: 1, perPage: 10000 })
+  const { rows } = await catalogPage(s, { q: f.q, category: f.category, visitType: f.visit, clinicId: f.clinic, page: 1, perPage: 10000 })
   const t = await getTranslations({ locale, namespace: 'services' })
   const yes = locale === 'ar' ? 'نعم' : 'Yes'
   const no = locale === 'ar' ? 'لا' : 'No'

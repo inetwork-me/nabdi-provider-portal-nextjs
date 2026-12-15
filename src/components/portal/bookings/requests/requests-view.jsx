@@ -9,6 +9,7 @@ import * as React from 'react'
 import { useTranslations } from 'next-intl'
 import { useDemoNow } from '@/hooks/use-demo-now'
 import { useBookingAction } from '@/hooks/use-booking-action'
+import { useFocusParam } from '@/hooks/use-focus-param'
 import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert'
 import { StatCard } from '@/components/nabdi/stat-card'
 import { ModuleEmpty } from '@/components/portal/pages/states'
@@ -30,6 +31,8 @@ export function RequestsView({ requests, stats, serverNow }) {
   const visible = requests.filter((r) => !gone.has(r.id))
   const live = visible.filter((r) => secondsLeft(r) > 0)
   const hide = (id) => setGone((s) => new Set(s).add(id))
+  // ?request=NB-B-… (notification «رد على الطلب», Q38): scroll to that card and ring it.
+  const focusId = useFocusParam('request', visible.map((r) => r.id))
 
   const accept = async (r) => {
     setPendingId(r.id)
@@ -88,6 +91,7 @@ export function RequestsView({ requests, stats, serverNow }) {
             now={now}
             pending={pendingId === r.id}
             expired={secondsLeft(r) <= 0}
+            focused={focusId === r.id}
             onAccept={() => accept(r)}
             onDecline={() => setDeclining(r)}
           />

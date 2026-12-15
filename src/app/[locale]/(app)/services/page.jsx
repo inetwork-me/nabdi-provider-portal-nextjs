@@ -12,7 +12,7 @@ import { catalogQuery, parseCatalogParams } from '@/components/portal/services/p
 import { overlayOptions } from './_data'
 
 // /services — My services tab (2017:54 / EN 2023:3872; 768 2017:1282 / 2023:5281). Filters live in the URL
-// (?q=&category=&visit=&page=); the server filters and pages (catalogPage, 9 per page). No services at all → the
+// (?q=&category=&visit=&clinic=&page=); the server filters and pages (catalogPage, 9 per page). No services at all → the
 // drawn Empty state (2022:3590) with only «أضف خدمة» in the top.
 export default function Page({ searchParams }) {
   return (
@@ -36,7 +36,7 @@ async function List({ searchParams }) {
   const [s, sp, locale] = await Promise.all([getSession(), searchParams, getLocale()])
   const filters = parseCatalogParams(sp)
   const [data, options] = await Promise.all([
-    catalogPage(s, { q: filters.q, category: filters.category, visitType: filters.visit, page: filters.page }),
+    catalogPage(s, { q: filters.q, category: filters.category, visitType: filters.visit, clinicId: filters.clinic, page: filters.page }),
     overlayOptions(s),
   ])
   const qs = catalogQuery({ ...filters, page: 1 })

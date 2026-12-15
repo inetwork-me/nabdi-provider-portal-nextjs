@@ -168,11 +168,13 @@ export function CatalogView({ data, filters }) {
   const reset = () => {
     clearTimeout(timer.current)
     setDraft(null)
-    go({ q: '', category: 'all', visit: 'all' })
+    go({ q: '', category: 'all', visit: 'all', clinic: '' })
   }
 
-  const { rows, total, page, pages, stats } = data
-  const filtered = filters.q || filters.category !== 'all' || filters.visit !== 'all'
+  const { rows, total, page, pages, stats, clinic } = data
+  const filtered = filters.q || filters.category !== 'all' || filters.visit !== 'all' || Boolean(clinic)
+  // ?clinic= (Settings › Clinics «خدمات العيادة», Q11): no clinic Select is drawn, so the filter shows as a removable chip.
+  const chips = clinic ? [{ key: 'clinic', label: f.name(clinic.name), onRemove: () => go({ clinic: '' }) }] : []
 
   const columns = [
     {
@@ -221,7 +223,7 @@ export function CatalogView({ data, filters }) {
             className="w-full md:w-[160px] lg:w-[200px]"
           />,
         ]}
-        chips={[]}
+        chips={chips}
       />
       <DataTable
         columns={columns}

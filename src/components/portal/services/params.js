@@ -1,4 +1,5 @@
-// URL state of the Services lists (server- and client-safe). My services: ?q=&category=&visit=&page=.
+// URL state of the Services lists (server- and client-safe). My services: ?q=&category=&visit=&clinic=&page=
+// (clinic: Settings › Clinics «خدمات العيادة», Wave 6 Q11).
 // Change log: ?q=&result=&days=&service=. Defaults are left out of the URL.
 import { CATEGORIES, LOG_RESULTS } from '@/lib/domain/services'
 
@@ -12,15 +13,17 @@ export function parseCatalogParams(sp = {}) {
     q: one(sp.q).slice(0, 80),
     category: CATEGORIES.includes(category) ? category : 'all',
     visit: ['clinic', 'home'].includes(visit) ? visit : 'all',
+    clinic: /^[\w-]{1,60}$/.test(one(sp.clinic)) ? one(sp.clinic) : '',
     page: page > 0 ? Math.floor(page) : 1,
   }
 }
 
-export function catalogQuery({ q, category, visit, page }) {
+export function catalogQuery({ q, category, visit, clinic, page }) {
   const p = new URLSearchParams()
   if (q) p.set('q', q)
   if (category && category !== 'all') p.set('category', category)
   if (visit && visit !== 'all') p.set('visit', visit)
+  if (clinic) p.set('clinic', clinic)
   if (page && page > 1) p.set('page', String(page))
   return p.toString()
 }

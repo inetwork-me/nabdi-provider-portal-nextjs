@@ -19,6 +19,7 @@ import { Card } from '@/components/ui/card'
 import { SimpleTooltip } from '@/components/ui/tooltip'
 import { RatingStars, ReportBadge, ReviewerAvatar } from '@/components/portal/reviews/shared'
 import { pick } from '@/lib/format'
+import { FOCUS_RING } from '@/lib/focus-param'
 import { useReviewFormat } from './format'
 import { useCopyLink, useReviewOverlays } from './overlays'
 
@@ -140,13 +141,13 @@ function DateLine({ review, withWindow }) {
   return <span className="type-caption text-muted-foreground">{date}</span>
 }
 
-export function ReviewCard({ review, org, withWindow = false, showStatus = false, dimmed = false, actions, children }) {
+export function ReviewCard({ review, org, withWindow = false, showStatus = false, dimmed = false, focused = false, actions, children }) {
   const f = useReviewFormat()
   const name = f.name(review)
   const caption = f.caption(review)
   const headId = React.useId()
   return (
-    <Card role="article" aria-labelledby={headId} data-review={review.id} className="gap-3">
+    <Card role="article" aria-labelledby={headId} data-review={review.id} data-focus-id={review.id} aria-current={focused || undefined} className={cn('gap-3', focused && FOCUS_RING)}>
       <div className="flex items-start gap-3">
         <div className="flex min-w-0 flex-1 items-start gap-3">
           <ReviewerAvatar reviewer={review.reviewer} />

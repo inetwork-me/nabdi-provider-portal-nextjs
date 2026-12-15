@@ -22,6 +22,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@
 import { ModuleEmpty } from '@/components/portal/pages/states'
 import { formatMoney } from '@/lib/money'
 import { pick } from '@/lib/format'
+import { useFocusParam } from '@/hooks/use-focus-param'
 import { REVIEWS_PAGE_SIZE } from '@/lib/domain/reviews'
 import { ByPractitionerCard } from './by-practitioner'
 import { ReplyComposer } from './composer'
@@ -93,6 +94,7 @@ function AllTab({ data, filters, org }) {
     go({ q: '', rating: 'all', practitioner: 'all' })
   }
   const filtered = isFiltered(filters)
+  const focusId = useFocusParam('review', data.rows.map((r) => r.id))
 
   if (data.counts.total === 0 && !filtered) return <ModuleEmpty moduleKey="reviews" />
 
@@ -126,7 +128,7 @@ function AllTab({ data, filters, org }) {
         <ul aria-label={t('card.listLabel')} className="flex flex-col gap-4">
           {data.rows.map((r) => (
             <li key={r.id}>
-              <ReviewCard review={r} org={org} actions={<ReviewActions review={r} />} />
+              <ReviewCard review={r} org={org} focused={focusId === r.id} actions={<ReviewActions review={r} />} />
             </li>
           ))}
         </ul>
@@ -186,9 +188,12 @@ function LinkedRefund({ refund }) {
 
 function AwaitingTab({ data, org, extras }) {
   const t = useTranslations('reviews')
-  // The composer is open on the first card that can be replied to (as drawn); «رد» moves it.
+  // The composer is open on the first card that can be replied to (as drawn); «رد» moves it. A deep link
+  // (?review=RV-…, notification «رد», Q38) opens it on that card instead, scrolls to it and rings it.
+  const focusId = useFocusParam('review', data.rows.map((r) => r.id))
   const first = data.rows.find((r) => r.can.reply)?.id ?? null
-  const [openId, setOpenId] = React.useState(first)
+  const linked = data.rows.find((r) => r.id === focusId && r.can.reply)?.id
+  const [openId, setOpenId] = React.useState(linked ?? first)
   const [focus, setFocus] = React.useState(false)
   return (
     <div className="flex min-w-0 flex-col gap-6">
@@ -205,6 +210,7 @@ function AwaitingTab({ data, org, extras }) {
                   review={r}
                   org={org}
                   withWindow
+                  focused={focusId === r.id}
                   actions={
                     open ? null : (
                       <ReviewActions
@@ -293,6 +299,7 @@ function ReportedActions({ review }) {
 function ReportedTab({ data, org }) {
   const t = useTranslations('reviews')
   const f = useReviewFormat()
+  const focusId = useFocusParam('review', data.rows.map((r) => r.id))
   return (
     <div className="flex min-w-0 flex-col gap-6">
       <PolicyCard />
@@ -304,7 +311,7 @@ function ReportedTab({ data, org }) {
             const line = [t('reported.reasonLine', { reason, date: f.date(rep.at) }), rep.status === 'under-review' ? t('reported.expected') : null].filter(Boolean).join(' · ')
             return (
               <li key={r.id}>
-                <ReviewCard review={r} org={org} showStatus dimmed={r.hidden} actions={<ReportedActions review={r} />}>
+                <ReviewCard review={r} org={org} showStatus dimmed={r.hidden} focused={focusId === r.id} actions={<ReportedActions review={r} />}>
                   <p className="type-caption text-muted-foreground">{line}</p>
                   {rep.note && (
                     <div className="flex flex-col gap-1 rounded-lg bg-muted px-3 py-2.5 md:px-4">

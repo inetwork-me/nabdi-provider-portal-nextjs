@@ -80,16 +80,23 @@ function statsOf(rows) {
 }
 
 /**
- * catalogPage(s, { q, category, visitType, status, page, perPage = 9 }) → { rows: [service + rights + request
- *   (the pending / declined request row or null)], total (after filters), page, pages, perPage, stats, categories
+ * catalogPage(s, { q, category, visitType, status, clinicId, page, perPage = 9 }) → { rows: [service + rights + request
+ *   (the pending / declined request row or null)], total (after filters), page, pages, perPage, clinic ({ id, name }
+ *   when ?clinic= names a clinic in scope, else null), stats, categories
  *   (CATEGORIES with a count each), canAdd }
  * q matches the name (AR / EN). category ∈ CATEGORIES | 'all'; visitType 'clinic'|'home'|'all'; status ∈ SERVICE_STATUSES | 'all'.
  */
-export async function catalogPage(s, { q = '', category = 'all', visitType = 'all', status = 'all', page = 1, perPage = SERVICES_PER_PAGE } = {}) {
+export async function catalogPage(s, { q = '', category = 'all', visitType = 'all', status = 'all', clinicId = '', page = 1, perPage = SERVICES_PER_PAGE } = {}) {
   await requireServices(s)
-  const [all, requests] = await Promise.all([scopedServices(s), readCollection('serviceRequests')])
+  const [all, requests, clinics] = await Promise.all([scopedServices(s), readCollection('serviceRequests'), clinicId ? readCollection('clinics') : []])
+  // Wave 6 Q11: ?clinic= (Settings › Clinics «خدمات العيادة»). Only a clinic of the session's branches filters; any
+  // other id is ignored (the whole list shows).
+  const scope = new Set(scopeIds(s))
+  const clinicRow = clinicId ? clinics.find((c) => c.id === clinicId && scope.has(c.branchId)) : null
+  const clinic = clinicRow ? { id: clinicRow.id, name: clinicRow.name } : null
   const needle = q?.trim().toLowerCase()
   const filtered = all
+    .filter((x) => !clinic || x.clinicId === clinic.id)
     .filter((x) => category === 'all' || x.category === category)
     .filter((x) => visitType === 'all' || (x.visitType ?? 'clinic') === visitType)
     .filter((x) => status === 'all' || x.status === status)
@@ -105,6 +112,7 @@ export async function catalogPage(s, { q = '', category = 'all', visitType = 'al
     page: p,
     pages,
     perPage,
+    clinic,
     stats: statsOf(all),
     categories: CATEGORIES.map((c) => ({ id: c, count: all.filter((x) => x.category === c).length })),
     canAdd: access(s.role, 'edit-service') === 'full' || access(s.role, 'edit-service') === 'home-services',
