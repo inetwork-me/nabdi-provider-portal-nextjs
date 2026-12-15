@@ -23,6 +23,26 @@
       "today": "SAR · goes out today",
       "collectingLabel": "This week's settlement",
       "collecting": "SAR · paid {date}"
+    },
+    "homeCare": {
+      "visitsToday": {
+        "label": "Visits today",
+        "caption": "{done} done · {left} to go"
+      },
+      "done": {
+        "label": "Done",
+        "caption": "of {total} visits today"
+      },
+      "awaiting": {
+        "label": "Awaiting assignment",
+        "caption": "Assign them before they are due",
+        "none": "Every visit is assigned"
+      },
+      "late": {
+        "label": "Late",
+        "caption": "Follow them up in dispatch",
+        "none": "Nothing running late"
+      }
     }
   },
   "awaiting": {
@@ -66,7 +86,16 @@
     },
     "calendar": "Open the calendar",
     "checkIns": "Today's check-ins",
-    "empty": "No appointments today"
+    "empty": "No appointments today",
+    "status": {
+      "no-show": "No-show",
+      "in-session": "With the doctor",
+      "waiting": "Arrived",
+      "confirmed": "Confirmed",
+      "rescheduled": "Rescheduled",
+      "awaiting-reply": "Awaiting your reply"
+    },
+    "rowLabel": "{time} · {name} · {status}"
   },
   "homeCare": {
     "title": "Home care today",
@@ -111,7 +140,8 @@
       "titlePrice": "Nabdi approved the new price",
       "sub": "{service} · SAR {price} · now visible",
       "subPrice": "{service} · SAR {price} · new price applied"
-    }
+    },
+    "open": "Open"
   },
   "reviews": {
     "title": "Reviews",
@@ -120,7 +150,8 @@
     "replyRate": "Reply rate",
     "awaiting": "Awaiting your reply",
     "underReview": "Under Nabdi review",
-    "reply": "Reply to reviews"
+    "reply": "Reply to reviews",
+    "stars": "{value} out of 5"
   },
   "money": {
     "title": "Money",

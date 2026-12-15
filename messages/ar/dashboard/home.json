@@ -23,6 +23,26 @@
       "today": "ر.س · تنرسل اليوم",
       "collectingLabel": "تسوية هالأسبوع",
       "collecting": "ر.س · تنزل {date}"
+    },
+    "homeCare": {
+      "visitsToday": {
+        "label": "زيارات اليوم",
+        "caption": "{done} خلصت · {left} باقية"
+      },
+      "done": {
+        "label": "خلصت",
+        "caption": "من {total} زيارة اليوم"
+      },
+      "awaiting": {
+        "label": "بانتظار التوزيع",
+        "caption": "وزّعها قبل موعدها",
+        "none": "كل الزيارات موزّعة"
+      },
+      "late": {
+        "label": "متأخرة",
+        "caption": "تابعها من التوزيع",
+        "none": "ما فيه تأخير الحين"
+      }
     }
   },
   "awaiting": {
@@ -66,7 +86,16 @@
     },
     "calendar": "افتح التقويم",
     "checkIns": "حضور اليوم",
-    "empty": "ما فيه مواعيد اليوم"
+    "empty": "ما فيه مواعيد اليوم",
+    "status": {
+      "no-show": "ما حضر",
+      "in-session": "مع الطبيب",
+      "waiting": "{sex, select, f {وصلت} other {وصل}}",
+      "confirmed": "مؤكد",
+      "rescheduled": "تغيّر موعده",
+      "awaiting-reply": "بانتظار ردك"
+    },
+    "rowLabel": "{time} · {name} · {status}"
   },
   "homeCare": {
     "title": "الرعاية المنزلية اليوم",
@@ -82,7 +111,7 @@
       "noTracking": "زيارة {id} · ما وصله رابط التتبع"
     },
     "practitioners": "الممارسين اليوم",
-    "load": "{done} من {total, plural, one {زيارة وحدة} two {زيارتين} few {# زيارات} other {# زيارة}}",
+    "load": "{done} من {total} {total, plural, one {زيارة} two {زيارات} few {زيارات} other {زيارة}}",
     "dispatch": "افتح التوزيع",
     "auto": "وزّع تلقائي"
   },
@@ -111,7 +140,8 @@
       "titlePrice": "نبضي وافقت على السعر الجديد",
       "sub": "{service} · {price} ر.س · صارت ظاهرة",
       "subPrice": "{service} · {price} ر.س · السعر الجديد مطبّق"
-    }
+    },
+    "open": "افتح"
   },
   "reviews": {
     "title": "التقييمات",
@@ -120,7 +150,8 @@
     "replyRate": "نسبة الرد",
     "awaiting": "بانتظار ردك",
     "underReview": "تحت المراجعة بنبضي",
-    "reply": "ردّ على التقييمات"
+    "reply": "ردّ على التقييمات",
+    "stars": "{value} من 5"
   },
   "money": {
     "title": "الفلوس",
