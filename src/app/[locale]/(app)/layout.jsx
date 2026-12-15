@@ -6,6 +6,8 @@ import { CrumbsProvider } from '@/components/portal/app-shell/page-crumbs'
 import { AppShell } from '@/components/portal/app-shell/app-shell'
 import { ShellSkeleton } from '@/components/portal/app-shell/shell-skeleton'
 import { SupportProvider } from '@/components/portal/help/support-provider'
+import { TourProvider } from '@/components/portal/tours/tour-provider'
+import { activeTourFor } from '@/lib/server/help'
 
 /**
  * The portal shell around every page (brief §5d, WAVE1_MAP §1 + §6): sidebar / rail, header with crumbs, bookings
@@ -26,9 +28,13 @@ async function SessionShell({ children }) {
   await connection()
   const s = await getSession()
   const shell = toShellProps(s)
+  // Wave 7: the running guided tour (resumes after a reload); a failing read never breaks the shell.
+  const tour = await activeTourFor(s).catch(() => null)
   return (
     <SupportProvider branches={shell.branches} branchId={shell.branchId}>
-      <AppShell shell={shell}>{children}</AppShell>
+      <TourProvider initial={tour}>
+        <AppShell shell={shell}>{children}</AppShell>
+      </TourProvider>
     </SupportProvider>
   )
 }

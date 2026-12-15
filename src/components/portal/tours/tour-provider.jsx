@@ -1,0 +1,202 @@
+'use client'
+
+// Guided-tour engine (Wave 7, WAVE7_PLUMBING D10–D12, map Q22–Q25). DS only: no tour library (the user decided).
+// Mounted once in the app layout around the shell, fed by activeTourFor(s) so a running tour resumes after a reload.
+//   start(key)  → help/tour-start → { tour, href, steps } → opens the first step's route.
+//   Each step   → navigates to the step's route (only when it isn't on screen), waits for [data-tour="<id>"] (first
+//                 visible wins; `data-tour-fallback~="<id>"` elements stand in), scrolls it into view, rings it and
+//                 opens the popover next to it. No anchor after ANCHOR_WAIT_MS → the popover is centred; an optional
+//                 step (a dialog the user didn't open) is skipped instead. A step whose route token had no live row
+//                 (route null) shows centred with «ما فيه شي هنا الحين…».
+//   Next / Back → help/tour-step { tour, step } (progress per user); «خلصت» → help/tour-end done; «سكّر الجولة» / Esc
+//                 → help/tour-end closed. Tours never press a control and never write anything but their progress.
+import * as React from 'react'
+import { useTranslations } from 'next-intl'
+import { usePathname, useRouter } from '@/i18n/navigation'
+import { useModuleAction } from '@/hooks/use-module-action'
+import { notify } from '@/components/nabdi/notify'
+import { ANCHOR_WAIT_MS, OPTIONAL_WAIT_MS, ROUTE_WAIT_MS, findAnchor, isEffectivelyLast, routeMatches, stepAfter } from './tour-engine'
+import { TourPopover } from './tour-popover'
+
+const TourContext = React.createContext(null)
+/** { start(key), pending, active: { tour, step, total } | null } — null outside the provider. */
+export const useTour = () => React.useContext(TourContext)
+
+const styleOf = (el) => window.getComputedStyle(el)
+const here = () => window.location.search
+
+function inView(el) {
+  const r = el.getBoundingClientRect()
+  return r.top >= 56 && r.bottom <= window.innerHeight - 16 && r.left >= 0 && r.right <= window.innerWidth
+}
+
+export function TourProvider({ initial = null, children }) {
+  const t = useTranslations('tours.ui')
+  const router = useRouter()
+  const pathname = usePathname()
+  const { run: post } = useModuleAction('help')
+  const [tour, setTour] = React.useState(initial) // { tour, step, steps: [{ n, anchor, route, optional }], href }
+  const [starting, setStarting] = React.useState(false)
+  // Anchor state of ONE step (stepKey): stale states of an earlier step read as "searching".
+  const [found, setFound] = React.useState({ stepKey: null, el: null, status: 'searching', last: false })
+  const pathRef = React.useRef(pathname)
+  const dirRef = React.useRef(1)
+  const returnFocus = React.useRef(null)
+
+  const key = tour?.tour ?? null
+  const index = tour?.step ?? 0
+  const steps = React.useMemo(() => tour?.steps ?? [], [tour])
+  const step = tour ? steps[index] ?? null : null
+  const stepKey = tour ? `${key}:${index}` : null
+
+  React.useEffect(() => {
+    pathRef.current = pathname
+  }, [pathname])
+
+  const navigateTo = React.useCallback(
+    (route) => {
+      if (route && !routeMatches(route, pathRef.current, here())) router.push(route)
+    },
+    [router],
+  )
+
+  const finish = React.useCallback(
+    (outcome) => {
+      if (!key) return
+      post('tour-end', { tour: key, outcome }, { refresh: false, silent: true }).catch(() => {})
+      setTour(null)
+      if (outcome === 'done') notify.success(t('finished.title'), { description: t('finished.body') })
+      const back = returnFocus.current
+      returnFocus.current = null
+      if (back?.isConnected) back.focus?.({ preventScroll: true })
+    },
+    [key, post, t],
+  )
+
+  const go = React.useCallback(
+    (dir) => {
+      if (!tour) return
+      dirRef.current = dir
+      const j = stepAfter(tour.steps, tour.step, dir)
+      if (j === 'end') return finish('done')
+      if (j === 'start') return undefined
+      setTour({ ...tour, step: j })
+      navigateTo(tour.steps[j]?.route)
+      post('tour-step', { tour: tour.tour, step: j }, { refresh: false, silent: true }).catch((e) => {
+        // Ended in another tab / reset: stop here too.
+        if (e?.code === 'notRunning') setTour(null)
+      })
+      return undefined
+    },
+    [tour, finish, navigateTo, post],
+  )
+
+  const start = React.useCallback(
+    async (tourKey) => {
+      setStarting(true)
+      try {
+        const res = await post('tour-start', { tour: tourKey }, { refresh: false })
+        if (!res) return null
+        if (!returnFocus.current && typeof document !== 'undefined') returnFocus.current = document.activeElement
+        dirRef.current = 1
+        setTour({ tour: res.tour, step: 0, steps: res.steps, href: res.href })
+        navigateTo(res.steps?.[0]?.route ?? res.href)
+        return res
+      } finally {
+        setStarting(false)
+      }
+    },
+    [post, navigateTo],
+  )
+
+  // Resume after a reload (initial from the server): open the saved step's route once.
+  React.useEffect(() => {
+    if (initial) navigateTo(initial.steps?.[initial.step]?.route ?? initial.href)
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- once, on mount
+  }, [])
+
+  // Find the step's anchor: on every DOM change (dialogs opening, Suspense content landing) and on a slow interval
+  // (layout shifts without mutations). State is only set from these callbacks.
+  React.useEffect(() => {
+    if (!tour || !step) return undefined
+    const began = Date.now()
+    let routeAt = null
+    let seen = false
+    let scrolled = false
+    let raf = 0
+    let timer = 0
+    let observer = null
+    const present = (id) => Boolean(findAnchor(document, id, styleOf))
+    const tick = () => {
+      raf = 0
+      const onRoute = routeMatches(step.route, pathRef.current, here())
+      if (onRoute && routeAt == null) routeAt = Date.now()
+      const el = step.route == null || !step.anchor ? null : findAnchor(document, step.anchor, styleOf)
+      const last = isEffectivelyLast(steps, index, present)
+      if (el) {
+        seen = true
+        if (!scrolled) {
+          scrolled = true
+          if (!inView(el)) {
+            const smooth = !window.matchMedia('(prefers-reduced-motion: reduce)').matches
+            el.scrollIntoView({ block: 'center', inline: 'nearest', behavior: smooth ? 'smooth' : 'auto' })
+          }
+        }
+        setFound((f) => (f.stepKey === stepKey && f.el === el && f.status === 'found' && f.last === last ? f : { stepKey, el, status: 'found', last }))
+        return
+      }
+      // A text step (anchor null) or a token with no live row (route null): centred right away.
+      const textOnly = step.route == null || !step.anchor
+      const waited = routeAt == null ? Date.now() - began >= ROUTE_WAIT_MS : Date.now() - routeAt >= (step.optional ? OPTIONAL_WAIT_MS : ANCHOR_WAIT_MS)
+      if (!textOnly && !waited) return
+      if (step.optional && !seen && !textOnly) {
+        // The dialog this step points at isn't open: skip it in the direction the user was going.
+        clearInterval(timer)
+        observer.disconnect()
+        go(dirRef.current)
+        return
+      }
+      setFound((f) => (f.stepKey === stepKey && f.el === null && f.status === 'missing' && f.last === last ? f : { stepKey, el: null, status: 'missing', last }))
+    }
+    const schedule = () => {
+      if (!raf) raf = requestAnimationFrame(tick)
+    }
+    observer = new MutationObserver(schedule)
+    observer.observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ['data-state', 'hidden', 'class', 'style'] })
+    timer = setInterval(tick, 300)
+    const first = setTimeout(tick, 0)
+    return () => {
+      clearTimeout(first)
+      clearInterval(timer)
+      if (raf) cancelAnimationFrame(raf)
+      observer.disconnect()
+    }
+  }, [tour, step, steps, index, stepKey, go])
+
+  const current = found.stepKey === stepKey ? found : null
+  const value = React.useMemo(
+    () => ({ start, pending: starting, active: tour ? { tour: tour.tour, step: tour.step, total: tour.steps.length } : null }),
+    [start, starting, tour],
+  )
+
+  return (
+    <TourContext.Provider value={value}>
+      {children}
+      {tour && step && current && current.status !== 'searching' && (
+        <TourPopover
+          key={stepKey}
+          tourKey={key}
+          index={index}
+          total={steps.length}
+          step={step}
+          anchor={current.el}
+          noRow={step.route == null}
+          last={current.last}
+          onNext={() => (current.last ? finish('done') : go(1))}
+          onBack={index > 0 ? () => go(-1) : undefined}
+          onClose={() => finish('closed')}
+        />
+      )}
+    </TourContext.Provider>
+  )
+}

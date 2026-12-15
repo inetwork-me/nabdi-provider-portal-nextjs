@@ -6,7 +6,9 @@
 // 1. Search card «وش تبي تسوي؟»: SearchInput (Enter → /api/help/search → the Article sheet's list) + «الأكثر بحثًا:»
 //    Outline sm chips → their article (the «تسجيل حضور» chip is dropped below 1024, as drawn at 768).
 // 2. «المواضيع»: 6 equal topic cards (3×2 below 1024) → the sheet listing that topic's articles.
-// 3. Guided tours (by role, D20; «ابدأ» → help/tour-start + toast tour) | «أشهر الأسئلة» link rows → article. Equal height.
+// 3. Guided tours (Wave 7 Q20 / D8: the role's 4 suggested tours from helpPage().tourCard, each with its role badges,
+//    + outline «كل الجولات (N)» → Sheet grouped by module; «ابدأ» → the tour engine) | «أشهر الأسئلة» link rows →
+//    article. Equal height.
 // 4. «تواصل معنا»: 3 equal channel boxes, buttons pinned to the bottom (chat → «قريب» toast, Q23; call → tel:; ticket
 //    → Support dialog) + «تذاكركم» (status badges).
 // `?support=1` (Q39, the Error states' «كلّم الدعم») opens the Support dialog on load (`&topic=` presets it).
@@ -16,12 +18,12 @@ import { useLocale, useTranslations } from 'next-intl'
 import { useSearchParams } from 'next/navigation'
 import { cn } from '@/lib/utils'
 import { usePathname, useRouter } from '@/i18n/navigation'
-import { useModuleAction } from '@/hooks/use-module-action'
 import { notify } from '@/components/nabdi/notify'
 import { SearchInput } from '@/components/nabdi/search-input'
 import { PageCrumbs } from '@/components/portal/app-shell/page-crumbs'
 import { TabsRow } from '@/components/portal/page-top'
 import { useRouteTop } from '@/components/portal/pages/route-top'
+import { Icon } from '@/components/icons'
 import { IconTile } from '@/components/portal/icon-tile'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
@@ -32,13 +34,8 @@ import { pick } from '@/lib/format'
 import { ArticleSheet } from './article-sheet'
 import { LinkRows } from './link-row'
 import { EnsureSupport, useSupport } from './support-provider'
-
-function useTourStart() {
-  const t = useTranslations('help')
-  const { run, pending } = useModuleAction('help')
-  const start = React.useCallback((tour) => run('tour-start', { tour }, { success: [t('toasts.tour.title'), t('toasts.tour.body')], tone: 'info', refresh: false }), [run, t])
-  return { start, pending }
-}
+import { useTourStart } from '@/components/portal/tours/use-tour-start'
+import { TourRow, ToursSheet } from '@/components/portal/tours/tours-sheet'
 
 function HelpTop({ canQuickTour }) {
   const top = useRouteTop()
@@ -149,9 +146,14 @@ function TopicCards({ topics, onTopic }) {
   )
 }
 
-function ToursCard({ tours }) {
+function ToursCard({ card }) {
   const t = useTranslations('help.tours')
   const { start, pending } = useTourStart()
+  const [all, setAll] = React.useState(false)
+  const run = (key) => {
+    setAll(false)
+    start(key)
+  }
   return (
     <Card className="gap-0 p-0 md:p-0">
       <div className="flex flex-col gap-2 p-4 pb-3 md:p-6 md:pb-4">
@@ -162,24 +164,25 @@ function ToursCard({ tours }) {
         <p className="type-body-sm text-muted-foreground">{t('desc')}</p>
       </div>
       <ul className="flex flex-col">
-        {tours.map((tour) => (
-          <li key={tour.key}>
+        {card.suggested.map((row) => (
+          <li key={row.key}>
             <Separator />
-            <div className="flex min-h-11 items-center gap-3 px-4 py-3 md:px-6">
-              <IconTile icon="video" />
-              <div className="flex min-w-0 flex-1 flex-col gap-0.5">
-                <span className="type-label-sm text-foreground">{t(`items.${tour.key}.title`)}</span>
-                <span className="type-caption text-muted-foreground">
-                  {t('meta', { duration: t('duration', { minutes: tour.minutes }), audience: t(`items.${tour.key}.audience`) })}
-                </span>
-              </div>
-              <Button variant="outline" size="sm" disabled={pending} onClick={() => start(tour.key)} aria-label={`${t('start')} · ${t(`items.${tour.key}.title`)}`}>
-                {t('start')}
-              </Button>
-            </div>
+            <TourRow row={row} onStart={run} disabled={pending} className="px-4 md:px-6" />
           </li>
         ))}
       </ul>
+      {card.total > card.suggested.length && (
+        <div className="mt-auto flex flex-col">
+          <Separator />
+          <div className="flex p-4 md:px-6">
+            <Button variant="outline" className="max-md:w-full" onClick={() => setAll(true)} aria-haspopup="dialog">
+              <Icon name="task-square" />
+              {t('allTours', { n: String(card.total) })}
+            </Button>
+          </div>
+        </div>
+      )}
+      <ToursSheet open={all} onOpenChange={setAll} groups={card.groups} total={card.total} onStart={run} disabled={pending} />
     </Card>
   )
 }
@@ -334,7 +337,7 @@ function HelpBody({ data, articles }) {
       <SearchCard chips={data.chips} onSearch={search} onArticle={openArticle} />
       <TopicCards topics={data.topics} onTopic={openTopic} />
       <div className="grid gap-6 lg:grid-cols-2">
-        <ToursCard tours={data.tours} />
+        <ToursCard card={data.tourCard} />
         <FaqCard faq={data.faq} onArticle={openArticle} />
       </div>
       <ContactCard phone={data.supportPhone} tickets={data.tickets} />
@@ -356,7 +359,7 @@ function HelpBody({ data, articles }) {
 export function HelpView({ data, articles, support }) {
   return (
     <EnsureSupport branches={support.branches} branchId={support.branchId}>
-      <HelpTop canQuickTour={data.tours.some((x) => x.key === 'firstDay')} />
+      <HelpTop canQuickTour={data.tourCard.suggested.some((x) => x.key === 'firstDay')} />
       <React.Suspense fallback={null}>
         <SupportParam />
       </React.Suspense>

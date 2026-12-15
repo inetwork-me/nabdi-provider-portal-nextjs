@@ -16,6 +16,7 @@ import { notify } from '@/components/nabdi/notify'
 import { useModuleAction } from '@/hooks/use-module-action'
 import { PageCrumbs } from '@/components/portal/app-shell/page-crumbs'
 import { useSupport } from '@/components/portal/help/support-provider'
+import { useTourStart } from '@/components/portal/tours/use-tour-start'
 import { TabsRow } from '@/components/portal/page-top'
 import { usePageContext } from './page-context'
 import { MODULES, matchRoute, fillPath, moduleOfHref } from './routes'
@@ -130,7 +131,7 @@ function useWiredActions(route, actions) {
   const { counts } = usePageContext()
   const support = useSupport()
   const notes = useModuleAction('notifications')
-  const help = useModuleAction('help')
+  const tours = useTourStart()
   if (!actions || !route) return actions
   if (route.module === 'notifications') {
     const unread = counts?.notifications
@@ -142,10 +143,11 @@ function useWiredActions(route, actions) {
     }
   }
   if (route.module === 'help') {
-    const tour = () => help.run('tour-start', { tour: 'firstDay' }, { success: [t('help.toasts.tour.title'), t('help.toasts.tour.body')], tone: 'info', refresh: false })
+    // Wave 7: «جولة سريعة» runs the first-day tour through the tour engine.
+    const tour = () => tours.start('firstDay')
     return {
       ...actions,
-      secondary: actions.secondary && { ...actions.secondary, onClick: tour, disabled: help.pending },
+      secondary: actions.secondary && { ...actions.secondary, onClick: tour, disabled: tours.pending },
       primary: actions.primary && { ...actions.primary, onClick: () => (support ? support.open() : notify.info(t('common.comingSoon'))) },
     }
   }

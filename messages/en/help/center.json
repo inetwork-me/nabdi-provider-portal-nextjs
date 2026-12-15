@@ -19,25 +19,26 @@
     "badge": "Step by step",
     "desc": "We walk you through the real screen; each role sees the tours that fit it.",
     "start": "Start",
-    "meta": "{duration} · {audience}",
     "duration": "{minutes} min",
-    "items": {
-      "firstDay": {
-        "title": "Your first day on the portal",
-        "audience": "everyone"
-      },
-      "acceptBooking": {
-        "title": "Accept a Nabdi booking in 15 minutes",
-        "audience": "admin, front desk"
-      },
-      "treatmentPlan": {
-        "title": "Open a case and send a treatment plan",
-        "audience": "doctor"
-      },
-      "dispatch": {
-        "title": "Dispatch today’s visits",
-        "audience": "coordinator"
-      }
+    "stepCount": "{n, plural, one {# step} other {# steps}}",
+    "metaSteps": "{duration} · {steps}",
+    "resume": "Resume",
+    "replay": "Replay",
+    "done": "Done",
+    "allTours": "All tours ({n})",
+    "sheet": {
+      "title": "All tours",
+      "desc": "Short tours on the real screen, each one walks you through step by step. You only see the tours for your role."
+    },
+    "modules": {
+      "shell": "The portal",
+      "bookings": "Bookings",
+      "schedule": "Schedule",
+      "services": "Services",
+      "home-care": "Home care",
+      "finance": "Finance",
+      "reviews": "Reviews",
+      "settings": "Settings"
     }
   },
   "faq": {

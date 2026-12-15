@@ -19,25 +19,26 @@
     "badge": "خطوة بخطوة",
     "desc": "نمشي معك على الشاشة نفسها، وكل دور يشوف الجولات اللي تخصه.",
     "start": "ابدأ",
-    "meta": "{duration} · {audience}",
     "duration": "{minutes, plural, one {دقيقة} two {دقيقتين} few {# دقايق} other {# دقيقة}}",
-    "items": {
-      "firstDay": {
-        "title": "أول يوم في البوابة",
-        "audience": "للكل"
-      },
-      "acceptBooking": {
-        "title": "تقبل حجز نبضي خلال 15 دقيقة",
-        "audience": "المدير والاستقبال"
-      },
-      "treatmentPlan": {
-        "title": "تفتح حالة وترسل خطة علاج",
-        "audience": "الطبيب"
-      },
-      "dispatch": {
-        "title": "توزّع زيارات اليوم",
-        "audience": "المنسّق"
-      }
+    "stepCount": "{n, plural, one {خطوة} two {خطوتين} few {# خطوات} other {# خطوة}}",
+    "metaSteps": "{duration} · {steps}",
+    "resume": "كمّل",
+    "replay": "عيدها",
+    "done": "خلصتها",
+    "allTours": "كل الجولات ({n})",
+    "sheet": {
+      "title": "كل الجولات",
+      "desc": "جولات قصيرة على الشاشة نفسها، كل وحدة تمشي معك خطوة بخطوة. تشوف هنا الجولات اللي تخص دورك بس."
+    },
+    "modules": {
+      "shell": "البوابة",
+      "bookings": "الحجوزات",
+      "schedule": "الجدول",
+      "services": "الخدمات",
+      "home-care": "الرعاية المنزلية",
+      "finance": "المالية",
+      "reviews": "التقييمات",
+      "settings": "الإعدادات"
     }
   },
   "faq": {
