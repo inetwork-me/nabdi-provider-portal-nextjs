@@ -1,0 +1,196 @@
+{
+  "facility": {
+    "profile": {
+      "sub": "{type} · {branches, plural, one {# branch} other {# branches}} · {clinics, plural, one {# clinic} other {# clinics}}",
+      "verified": "Verified by Nabdi",
+      "rating": "{rating} · {count, plural, one {# review} other {# reviews}}",
+      "view": "View your Nabdi profile"
+    },
+    "basic": {
+      "title": "Basic details",
+      "nameAr": "Name in Arabic",
+      "nameEn": "Name in English",
+      "type": "Facility type",
+      "moh": "MOH licence",
+      "mohHelp": "Changed through Nabdi support",
+      "cr": "Commercial registration",
+      "vat": "VAT number",
+      "vatHelp": "Printed on patient invoices"
+    },
+    "types": {
+      "generalHospital": "General hospital",
+      "specialistHospital": "Specialist hospital",
+      "medicalComplex": "Medical complex",
+      "clinic": "Clinic",
+      "homeCareCentre": "Home care centre"
+    },
+    "logo": {
+      "title": "Logo and photos",
+      "label": "Hospital logo",
+      "help": "Square PNG or SVG under 2 MB. Shown on your profile and printed invoices.",
+      "change": "Change logo"
+    },
+    "photos": {
+      "add": "Add photo"
+    },
+    "contact": {
+      "title": "Contact and address",
+      "unified": "Unified number",
+      "email": "Email",
+      "website": "Website",
+      "address": "Main address",
+      "note": "Staff numbers never show to patients. Patients reach you through Nabdi or the unified number."
+    },
+    "about": {
+      "title": "About you",
+      "ar": "In Arabic",
+      "en": "In English"
+    },
+    "save": {
+      "lastEdited": "Last edited by {name} · {date}",
+      "undo": "Undo",
+      "save": "Save changes"
+    }
+  },
+  "branches": {
+    "desc": "{count, plural, one {# branch} other {# branches}} · each with its own hours, clinics and modules",
+    "col": {
+      "branch": "Branch",
+      "phone": "Phone",
+      "clinics": "Clinics",
+      "modules": "Modules",
+      "status": "Status"
+    },
+    "main": "Main",
+    "rowMenu": "Actions for {branch}",
+    "modules": {
+      "all": "All modules",
+      "noHomeCare": "No home care",
+      "clinicsOnly": "Clinics only"
+    },
+    "status": {
+      "accepting": "Accepting bookings",
+      "paused": "Paused · back {date}",
+      "pendingLicence": "Waiting for Nabdi check"
+    },
+    "note": "You can turn a module off for a branch (like home care in Al Naseem) and the rest keeps working. Each branch’s hours are set in Schedule & availability."
+  },
+  "clinics": {
+    "desc": "{clinics, plural, one {# clinic} other {# clinics}} in {branches, plural, one {# branch} other {# branches}} · names from the Nabdi specialty list",
+    "filter": {
+      "branchLabel": "Branch",
+      "branchOption": "{branch} · {count, plural, one {# clinic} other {# clinics}}",
+      "statusLabel": "Status",
+      "statusAll": "All statuses",
+      "statusOnNabdi": "On Nabdi",
+      "statusHidden": "Hidden"
+    },
+    "col": {
+      "clinic": "Clinic",
+      "specialty": "Nabdi specialty",
+      "doctors": "Doctors",
+      "services": "Services",
+      "onNabdi": "On Nabdi"
+    },
+    "doctorsLine": "{first}{others, plural, =0 {} other { + #}}",
+    "therapistsLine": "{count, plural, one {# therapist} other {# therapists}}",
+    "referralOnly": "Referral from doctors only",
+    "noDoctors": "No doctors yet",
+    "notOnNabdi": "Not on Nabdi",
+    "rowMenu": "Actions for {clinic}",
+    "foot": {
+      "count": "{count} of {total, plural, one {# clinic} other {# clinics}}",
+      "showAll": "Show all",
+      "showLess": "Show less"
+    },
+    "note": "Pick the clinic name from the Nabdi specialty list ({count, plural, one {# specialty} other {# specialties}}) so patients find you in search. A hidden clinic still takes front-desk and referral bookings."
+  },
+  "sheets": {
+    "branch": {
+      "title": "Add a branch",
+      "editTitle": "Edit branch",
+      "description": "Shown to patients after Nabdi checks the licence",
+      "name": "Branch name",
+      "nameEn": "In English",
+      "city": "City",
+      "cityPlaceholder": "Pick a city",
+      "district": "District",
+      "phone": "Branch phone",
+      "phoneHelp": "Shown to patients with the unified number",
+      "licence": "Branch licence",
+      "modules": {
+        "title": "Modules in this branch",
+        "bookings": "Bookings & cases",
+        "bookingsDesc": "Core · always on",
+        "homeCare": "Home care",
+        "homeCareDesc": "Visits and practitioners for this branch",
+        "services": "Services & prices",
+        "servicesDesc": "You can copy {branch} prices"
+      },
+      "openVisits": "{count, plural, one {There’s # open visit in this branch; it carries on until it’s done.} other {There are # open visits in this branch; they carry on until they’re done.}}",
+      "cities": {
+        "riyadh": "Riyadh",
+        "jeddah": "Jeddah",
+        "makkah": "Makkah",
+        "madinah": "Madinah",
+        "dammam": "Dammam",
+        "khobar": "Al Khobar",
+        "taif": "Taif",
+        "abha": "Abha",
+        "tabuk": "Tabuk",
+        "buraydah": "Buraydah"
+      },
+      "cancel": "Cancel",
+      "submit": "Add branch",
+      "editSubmit": "Save"
+    },
+    "clinic": {
+      "title": "Add a clinic",
+      "editTitle": "Edit clinic",
+      "specialty": "Nabdi specialty",
+      "specialtyPlaceholder": "Pick a specialty",
+      "specialtyHelp": "From the Nabdi list · {count, plural, one {# specialty} other {# specialties}}",
+      "name": "Clinic name",
+      "namePrefill": "{specialty} Clinic",
+      "doctors": "Doctors",
+      "doctorsPlaceholder": "Pick doctors",
+      "doctorsHelp": "You can add doctors later",
+      "visibility": {
+        "title": "Visibility",
+        "label": "Show to patients on Nabdi",
+        "desc": "Once it has at least one service"
+      },
+      "note": "The new clinic follows the branch hours; change them in Schedule & availability.",
+      "cancel": "Cancel",
+      "submit": "Add clinic",
+      "editSubmit": "Save"
+    }
+  },
+  "menus": {
+    "branch": {
+      "edit": "Edit branch",
+      "hours": "Working hours",
+      "pauseBookings": "Pause bookings"
+    },
+    "clinic": {
+      "edit": "Edit clinic",
+      "services": "Clinic services",
+      "hide": "Hide from Nabdi",
+      "show": "Show on Nabdi"
+    }
+  },
+  "toasts": {
+    "saved": {
+      "title": "Changes saved",
+      "body": "They show on your profile within minutes"
+    },
+    "branch": {
+      "title": "Branch added",
+      "body": "{branch} · waiting for Nabdi to check the licence"
+    },
+    "clinic": {
+      "title": "Clinic added",
+      "body": "{clinic} · {branch}"
+    }
+  }
+}

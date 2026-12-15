@@ -1,0 +1,99 @@
+{
+  "rows": {
+    "bookingRequest": {
+      "title": "New Nabdi booking awaiting your reply",
+      "meta": "{patient} · {service} · {slot} · {minutes} min left",
+      "action": "Reply to request"
+    },
+    "visitLate": {
+      "title": "Home visit running late",
+      "meta": "{practitioner} · visit to {patient} · {minutes} min late",
+      "action": "Track visit"
+    },
+    "reviewNew": {
+      "title": "New {stars}-star review",
+      "meta": "{patient} · {service} · {hours} h left to reply",
+      "action": "Reply"
+    },
+    "settlementSent": {
+      "title": "Settlement of {amount} paid",
+      "meta": "Week of {from} to {to} · {bank}",
+      "action": "View settlement"
+    },
+    "refundRequest": {
+      "title": "New refund request",
+      "meta": "{patient} · {amount} · approve or decline within {days, plural, one {# day} other {# days}}",
+      "action": "Review request"
+    },
+    "scheduleConflict": {
+      "title": "Schedule conflict",
+      "meta": "{doctor} · {date}, {branchA} and {branchB}",
+      "action": "Resolve"
+    },
+    "serviceDecision": {
+      "title": "Nabdi approved a new service",
+      "meta": "{service} {price} · now visible to patients",
+      "titleRejected": "Nabdi didn’t approve a service",
+      "metaRejected": "{service} · see why in the services log"
+    },
+    "signInNewDevice": {
+      "title": "Sign-in from a new device",
+      "meta": "{name} · {browser} on {os} · {place}",
+      "action": "Not me",
+      "done": "Ended"
+    },
+    "invitePending": {
+      "title": "{name} hasn’t accepted the invite yet",
+      "meta": "The invite expires in {days, plural, one {# day} other {# days}}",
+      "metaExpired": "The invite has expired",
+      "action": "Resend invite"
+    },
+    "news": {
+      "title": "New in the portal",
+      "modules": "You can now turn a module off for one branch without affecting the rest"
+    },
+    "bankChange": {
+      "titleVerified": "Nabdi verified the new account",
+      "metaVerified": "Ending {last4} · settlements go there from the week of {date}",
+      "titleRejected": "We couldn’t verify the new account",
+      "metaRejected": "Ending {last4} · settlements stay on the current account",
+      "action": "View account"
+    },
+    "time": {
+      "minutesAgo": "{n, plural, =0 {Just now} one {# min ago} other {# min ago}}",
+      "hoursAgo": "{n, plural, one {# h ago} other {# h ago}}",
+      "line": "{time} · {source}"
+    },
+    "source": {
+      "homeCare": "Home care",
+      "reviews": "Reviews",
+      "finance": "Finance",
+      "schedule": "Schedule",
+      "services": "Services",
+      "security": "Security",
+      "users": "Users",
+      "nabdi": "Nabdi"
+    }
+  },
+  "day": {
+    "today": "Today · {date}",
+    "yesterday": "Yesterday · {date}",
+    "earlier": "Earlier"
+  },
+  "notMe": {
+    "title": "Wasn’t you?",
+    "body": "We end that session, ask you to change your password, and tell the admin.",
+    "cancel": "Back",
+    "confirm": "End session"
+  },
+  "toasts": {
+    "allRead": {
+      "title": "All marked as read",
+      "body": "{count, plural, one {# notification} other {# notifications}}"
+    },
+    "session": {
+      "title": "Session ended",
+      "body": "Change your password now"
+    }
+  }
+}

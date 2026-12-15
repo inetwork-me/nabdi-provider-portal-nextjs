@@ -44,7 +44,8 @@
       "description": "Where your settlements go, and how patients pay"
     },
     "notifications": {
-      "title": "Notifications"
+      "title": "Notifications",
+      "description": "What reaches you, and where"
     },
     "channels": {
       "title": "Booking channels",
@@ -63,5 +64,67 @@
   "error": {
     "title": "We couldn't load your facility details",
     "body": "A connection problem; your details are safe. Try again, and if it keeps happening, contact support."
+  },
+  "roles": {
+    "admin": "Admin",
+    "receptionist": "Front desk",
+    "doctor": "Doctor",
+    "coordinator": "Home care coordinator",
+    "field": "Field practitioner",
+    "accountant": "Accountant"
+  },
+  "readOnlyTip": "Only the system admin can change this",
+  "errors": {
+    "nameRequired": "Enter the name",
+    "nameEnRequired": "Enter the name in English",
+    "duplicate": "This name is already used; pick another",
+    "cityRequired": "Pick the city",
+    "phoneInvalid": "Check the phone number, e.g. 011 456 2200",
+    "licenceInvalid": "Check the licence number, e.g. 1448-RYD-20417",
+    "crInvalid": "The commercial registration is 10 digits",
+    "vatInvalid": "The VAT number is 15 digits, starting and ending with 3",
+    "unifiedInvalid": "The unified number is 9 digits starting with 92",
+    "emailInvalid": "Check the email address",
+    "websiteInvalid": "Check the website, e.g. taiba.sa",
+    "aboutTooLong": "Keep it under {max} characters",
+    "specialtyRequired": "Pick a specialty from the Nabdi list",
+    "emailTaken": "This email is already used by another account",
+    "mobileInvalid": "The mobile number must start with 05 and have 10 digits",
+    "roleRequired": "Pick a role",
+    "branchRequired": "Pick at least one branch",
+    "branchNotYours": "You can only pick your own branches",
+    "lastAdmin": "There must be at least one admin for all branches",
+    "self": "You can’t do this to your own account",
+    "notInvited": "This user has no pending invite",
+    "inviteExpired": "The invite has expired; resend it",
+    "alreadyPaused": "Access is already paused",
+    "notPaused": "Access isn’t paused",
+    "lastChannel": "Each branch needs at least one booking channel on",
+    "lastMethod": "Keep at least one online payment method on",
+    "methodLocked": "Bank transfer needs Nabdi approval",
+    "locked": "This notification is locked and stays on",
+    "sameTime": "Start and end can’t be the same time",
+    "timeInvalid": "Pick a time from the list",
+    "ibanInvalid": "Check the IBAN",
+    "notSaudi": "The IBAN must be Saudi and start with SA",
+    "sameAccount": "That’s the current account",
+    "holderRequired": "Enter the account holder",
+    "letterRequired": "Upload the bank letter",
+    "letterType": "The letter must be a PDF, JPG or PNG",
+    "letterTooBig": "The letter is over 5 MB",
+    "otpWrong": "Wrong code",
+    "otpExpired": "The code has expired; ask for a new one",
+    "tooManyTries": "Too many tries; ask for a new code",
+    "otpNotSent": "We couldn’t send the code; try again",
+    "resendTooSoon": "Wait a moment before asking for a new code",
+    "pendingExists": "You already have a change waiting for review",
+    "noPending": "There’s no change waiting for review",
+    "orgOnly": "Only the system admin can change this",
+    "moduleCore": "Core · always on",
+    "wrongStatus": "Not possible in its current status",
+    "notOnNabdi": "This specialty isn’t on Nabdi, so it can’t show there",
+    "noLiveService": "It shows once it has at least one live service",
+    "fileTooBig": "The file is too big",
+    "fileType": "This file type isn’t allowed"
   }
 }

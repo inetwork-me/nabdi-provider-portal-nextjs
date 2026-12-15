@@ -1,0 +1,196 @@
+{
+  "facility": {
+    "profile": {
+      "sub": "{type} · {branches, plural, one {فرع واحد} two {فرعين} few {# فروع} other {# فرع}} · {clinics, plural, one {عيادة وحدة} two {عيادتين} few {# عيادات} other {# عيادة}}",
+      "verified": "موثّق من نبضي",
+      "rating": "{rating} · {count, plural, one {تقييم واحد} two {تقييمين} few {# تقييمات} other {# تقييم}}",
+      "view": "شوف ملفك في نبضي"
+    },
+    "basic": {
+      "title": "البيانات الأساسية",
+      "nameAr": "الاسم بالعربي",
+      "nameEn": "الاسم بالإنجليزي",
+      "type": "نوع المنشأة",
+      "moh": "ترخيص وزارة الصحة",
+      "mohHelp": "يتغير عن طريق دعم نبضي",
+      "cr": "السجل التجاري",
+      "vat": "الرقم الضريبي",
+      "vatHelp": "يطلع في فواتير المرضى"
+    },
+    "types": {
+      "generalHospital": "مستشفى عام",
+      "specialistHospital": "مستشفى تخصصي",
+      "medicalComplex": "مجمع طبي",
+      "clinic": "عيادة",
+      "homeCareCentre": "مركز رعاية منزلية"
+    },
+    "logo": {
+      "title": "الشعار والصور",
+      "label": "شعار المستشفى",
+      "help": "صورة مربعة PNG أو SVG، أقل من 2 ميجا. تطلع في ملفكم وفي الفواتير المطبوعة.",
+      "change": "غيّر الشعار"
+    },
+    "photos": {
+      "add": "أضف صورة"
+    },
+    "contact": {
+      "title": "التواصل والعنوان",
+      "unified": "الرقم الموحد",
+      "email": "البريد",
+      "website": "الموقع الإلكتروني",
+      "address": "العنوان الرئيسي",
+      "note": "أرقام موظفيكم ما تطلع للمرضى. المرضى يتواصلون معكم عن طريق نبضي أو الرقم الموحد."
+    },
+    "about": {
+      "title": "نبذة عنكم",
+      "ar": "بالعربي",
+      "en": "بالإنجليزي"
+    },
+    "save": {
+      "lastEdited": "آخر تعديل: {name} · {date}",
+      "undo": "تراجع",
+      "save": "احفظ التغييرات"
+    }
+  },
+  "branches": {
+    "desc": "{count, plural, one {فرع واحد} two {فرعين} few {# فروع} other {# فرع}} · كل فرع له ساعاته وعياداته ووحداته",
+    "col": {
+      "branch": "الفرع",
+      "phone": "الهاتف",
+      "clinics": "العيادات",
+      "modules": "الوحدات",
+      "status": "الحالة"
+    },
+    "main": "الرئيسي",
+    "rowMenu": "إجراءات {branch}",
+    "modules": {
+      "all": "كل الوحدات",
+      "noHomeCare": "بدون الرعاية المنزلية",
+      "clinicsOnly": "العيادات فقط"
+    },
+    "status": {
+      "accepting": "تستقبل حجوزات",
+      "paused": "متوقف مؤقتًا · يرجع {date}",
+      "pendingLicence": "بانتظار تحقق نبضي"
+    },
+    "note": "تقدر تخفي وحدة عن فرع (مثل الرعاية المنزلية في النسيم) والباقي يشتغل عادي. ساعات كل فرع تنضبط من «الجدول والتوفر»."
+  },
+  "clinics": {
+    "desc": "{clinics, plural, one {عيادة وحدة} two {عيادتين} few {# عيادات} other {# عيادة}} في {branches, plural, one {فرع واحد} two {فرعين} few {# فروع} other {# فرع}} · الأسماء من قائمة تخصصات نبضي",
+    "filter": {
+      "branchLabel": "الفرع",
+      "branchOption": "{branch} · {count, plural, one {عيادة وحدة} two {عيادتين} few {# عيادات} other {# عيادة}}",
+      "statusLabel": "الحالة",
+      "statusAll": "كل الحالات",
+      "statusOnNabdi": "تطلع في نبضي",
+      "statusHidden": "مخفية"
+    },
+    "col": {
+      "clinic": "العيادة",
+      "specialty": "تخصص نبضي",
+      "doctors": "الأطباء",
+      "services": "الخدمات",
+      "onNabdi": "تطلع في نبضي"
+    },
+    "doctorsLine": "{first}{others, plural, =0 {} one {{sex, select, f { وطبيبة} other { وطبيب}}} two { وطبيبين} few { و# أطباء} other { و# طبيب}}",
+    "therapistsLine": "{count, plural, one {أخصائي واحد} two {أخصائيين اثنين} few {# أخصائيين} other {# أخصائي}}",
+    "referralOnly": "بالتحويل من الأطباء فقط",
+    "noDoctors": "ما فيه أطباء للحين",
+    "notOnNabdi": "مو موجود في نبضي",
+    "rowMenu": "إجراءات {clinic}",
+    "foot": {
+      "count": "{count} من {total, plural, one {عيادة وحدة} two {عيادتين} few {# عيادات} other {# عيادة}}",
+      "showAll": "اعرض الكل",
+      "showLess": "اعرض أقل"
+    },
+    "note": "اختاروا اسم العيادة من قائمة تخصصات نبضي ({count, plural, one {تخصص واحد} two {تخصصين} few {# تخصصات} other {# تخصص}}) عشان المرضى يلقونكم بالبحث. العيادة المخفية تظل تستقبل حجوزات الاستقبال والتحويل."
+  },
+  "sheets": {
+    "branch": {
+      "title": "أضف فرع",
+      "editTitle": "عدّل الفرع",
+      "description": "يطلع للمرضى بعد ما يتحقق نبضي من الترخيص",
+      "name": "اسم الفرع",
+      "nameEn": "بالإنجليزي",
+      "city": "المدينة",
+      "cityPlaceholder": "اختر المدينة",
+      "district": "الحي",
+      "phone": "هاتف الفرع",
+      "phoneHelp": "يطلع للمرضى مع الرقم الموحد",
+      "licence": "ترخيص الفرع",
+      "modules": {
+        "title": "الوحدات في هالفرع",
+        "bookings": "الحجوزات والحالات",
+        "bookingsDesc": "أساسية · ما تنقفل",
+        "homeCare": "الرعاية المنزلية",
+        "homeCareDesc": "زيارات وممارسين لهالفرع",
+        "services": "الخدمات والأسعار",
+        "servicesDesc": "تقدر تنسخ أسعار {branch}"
+      },
+      "openVisits": "{count, plural, one {فيه زيارة وحدة مفتوحة بهالفرع، تكمل لين تخلص.} two {فيه زيارتين مفتوحة بهالفرع، تكمل لين تخلص.} few {فيه # زيارات مفتوحة بهالفرع، تكمل لين تخلص.} other {فيه # زيارة مفتوحة بهالفرع، تكمل لين تخلص.}}",
+      "cities": {
+        "riyadh": "الرياض",
+        "jeddah": "جدة",
+        "makkah": "مكة",
+        "madinah": "المدينة المنورة",
+        "dammam": "الدمام",
+        "khobar": "الخبر",
+        "taif": "الطائف",
+        "abha": "أبها",
+        "tabuk": "تبوك",
+        "buraydah": "بريدة"
+      },
+      "cancel": "إلغاء",
+      "submit": "أضف الفرع",
+      "editSubmit": "احفظ"
+    },
+    "clinic": {
+      "title": "أضف عيادة",
+      "editTitle": "عدّل العيادة",
+      "specialty": "تخصص نبضي",
+      "specialtyPlaceholder": "اختر التخصص",
+      "specialtyHelp": "من قائمة نبضي · {count, plural, one {تخصص واحد} two {تخصصين} few {# تخصصات} other {# تخصص}}",
+      "name": "اسم العيادة",
+      "namePrefill": "عيادة {specialty}",
+      "doctors": "الأطباء",
+      "doctorsPlaceholder": "اختر الأطباء",
+      "doctorsHelp": "تقدر تضيف أطباء بعدين",
+      "visibility": {
+        "title": "الظهور",
+        "label": "تطلع للمرضى في نبضي",
+        "desc": "بعد ما تضيف خدمة وحدة على الأقل"
+      },
+      "note": "العيادة الجديدة تشتغل بأيام وساعات الفرع، وتقدر تغيّرها من «الجدول والتوفر».",
+      "cancel": "إلغاء",
+      "submit": "أضف العيادة",
+      "editSubmit": "احفظ"
+    }
+  },
+  "menus": {
+    "branch": {
+      "edit": "عدّل الفرع",
+      "hours": "ساعات العمل",
+      "pauseBookings": "وقّف الحجوزات مؤقتًا"
+    },
+    "clinic": {
+      "edit": "عدّل العيادة",
+      "services": "خدمات العيادة",
+      "hide": "أخفها من نبضي",
+      "show": "اعرضها في نبضي"
+    }
+  },
+  "toasts": {
+    "saved": {
+      "title": "انحفظت التغييرات",
+      "body": "تطلع للمرضى في ملفكم خلال دقايق"
+    },
+    "branch": {
+      "title": "انضاف الفرع",
+      "body": "{branch} · بانتظار تحقق نبضي من الترخيص"
+    },
+    "clinic": {
+      "title": "انضافت العيادة",
+      "body": "{clinic} · {branch}"
+    }
+  }
+}

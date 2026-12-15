@@ -16,5 +16,22 @@
   "error": {
     "title": "We couldn't load your notifications",
     "body": "A connection problem. Try again; if it keeps happening, contact support."
+  },
+  "kinds": {
+    "bookingRequest": "Nabdi booking request",
+    "visitLate": "Late visit",
+    "reviewNew": "New review",
+    "settlementSent": "Settlement paid",
+    "refundRequest": "Refund request",
+    "scheduleConflict": "Schedule conflict",
+    "serviceDecision": "Service decision",
+    "signInNewDevice": "New-device sign-in",
+    "invitePending": "Pending invite",
+    "news": "What’s new",
+    "bankChange": "Bank account change"
+  },
+  "errors": {
+    "alreadyEnded": "That session has already ended",
+    "notYours": "This notification isn’t yours"
   }
 }

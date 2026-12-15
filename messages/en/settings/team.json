@@ -1,0 +1,142 @@
+{
+  "users": {
+    "stats": {
+      "users": {
+        "label": "Users",
+        "sub": "Across {count, plural, one {# branch} other {# branches}}"
+      },
+      "roles": {
+        "label": "Roles",
+        "sub": "Each with its own access"
+      },
+      "pending": {
+        "label": "Pending invites",
+        "sub": "{days, plural, one {Expires in # day} other {Expires in # days}}",
+        "none": "No pending invites"
+      },
+      "twoStep": {
+        "label": "Two-step sign-in",
+        "value": "Everyone",
+        "sub": "Required for every role"
+      }
+    },
+    "col": {
+      "user": "User",
+      "role": "Role",
+      "branches": "Branches",
+      "status": "Status"
+    },
+    "branchesAll": "All branches",
+    "status": {
+      "active": "Active",
+      "invitePending": "Invite pending",
+      "inviteExpired": "Invite expired",
+      "paused": "Paused"
+    },
+    "rowMenu": "Actions for {name}",
+    "foot": {
+      "count": "{count} of {total, plural, one {# user} other {# users}}",
+      "range": "{from}–{to} of {total, plural, one {# user} other {# users}}"
+    }
+  },
+  "permissions": {
+    "legend": {
+      "can": "Can do",
+      "view": "View only",
+      "none": "No access"
+    },
+    "colAction": "Action",
+    "cellLabel": "{action} · {role}: {level}",
+    "roles": {
+      "admin": "Admin",
+      "receptionist": "Front desk",
+      "doctor": "Doctor",
+      "coordinator": "Coordinator",
+      "field": "Field",
+      "accountant": "Accountant"
+    },
+    "groups": {
+      "bookings": "Bookings",
+      "schedule": "Schedule",
+      "servicesHomeCare": "Services & home care",
+      "financeReviews": "Finance & reviews",
+      "settings": "Settings"
+    },
+    "actions": {
+      "replyRequests": "Accept or decline Nabdi bookings",
+      "bookChangeCancel": "Book, change and cancel",
+      "checkInNoShow": "Check-in and no-show",
+      "casePlan": "Open a case and treatment plan",
+      "workingDaysRules": "Working days and booking rules",
+      "requestLeave": "Request leave",
+      "approveLeave": "Approve leave and holidays",
+      "servicesPrices": "Add services and edit prices",
+      "dispatch": "Dispatch home visits",
+      "visitStatus": "Update visit status",
+      "settlements": "Settlements and statements",
+      "refunds": "Refunds",
+      "invoices": "Invoices and sending them",
+      "replyReviews": "Reply to reviews",
+      "usersPermissions": "Users and permissions",
+      "contractBank": "Contract and bank account"
+    },
+    "note": "Permissions apply only to the branches the user belongs to. A branch manager is an admin for their branch only."
+  },
+  "sheets": {
+    "invite": {
+      "title": "Invite a user",
+      "editTitle": "Edit user",
+      "description": "They get the invite link by SMS and email",
+      "name": "Name",
+      "mobile": "Mobile",
+      "email": "Email",
+      "role": "Role",
+      "rolePlaceholder": "Pick a role",
+      "roleHelp": "Sets what they can do · see Permissions",
+      "branches": "Branches",
+      "note": "The invite lasts 7 days, and two-step sign-in is required on first login.",
+      "cancel": "Cancel",
+      "submit": "Send invite",
+      "editSubmit": "Save"
+    }
+  },
+  "menus": {
+    "user": {
+      "editRoleBranches": "Edit role and branches",
+      "resendInvite": "Resend invite",
+      "pauseAccess": "Pause access",
+      "restoreAccess": "Restore access"
+    }
+  },
+  "alerts": {
+    "pauseUser": {
+      "title": "Pause {name}’s access?",
+      "description": "{sex, select, f {She can’t sign in from now on.} m {He can’t sign in from now on.} other {They can’t sign in from now on.}}",
+      "bookingsNote": "{sex, select, f {Her upcoming bookings stay until you move them to another doctor.} m {His upcoming bookings stay until you move them to another doctor.} other {Their upcoming bookings stay until you move them to another doctor.}}",
+      "cancel": "Back",
+      "confirm": "Pause access"
+    }
+  },
+  "toasts": {
+    "invite": {
+      "title": "Invite sent",
+      "body": "{name} · by SMS and email"
+    },
+    "resent": {
+      "title": "Invite resent",
+      "body": "{name} · valid for 7 days"
+    },
+    "perms": {
+      "title": "Permissions saved",
+      "body": "They apply from the next sign-in"
+    },
+    "paused": {
+      "title": "Access paused",
+      "body": "{name}"
+    },
+    "restored": {
+      "title": "Access restored",
+      "body": "{name}"
+    }
+  }
+}

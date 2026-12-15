@@ -1,0 +1,121 @@
+{
+  "contract": {
+    "card": {
+      "title": "Contract",
+      "active": "Active",
+      "no": "Contract no.",
+      "start": "Start date",
+      "renew": "Renews automatically",
+      "settlement": "Settlement",
+      "settlementValue": "Weekly · paid every Sunday",
+      "notice": "Notice to end",
+      "noticeValue": "{days, plural, one {# day} other {# days}} before renewal"
+    },
+    "manager": {
+      "title": "Your account manager",
+      "role": "Hospital accounts manager · Nabdi",
+      "body": "Replies on working days, 9 AM to 5 PM, and arranges any change to the contract or commission.",
+      "message": "Message",
+      "request": "Request a change"
+    },
+    "commission": {
+      "title": "Commission by booking channel",
+      "rate": "{rate}%",
+      "nabdi": {
+        "name": "Nabdi bookings",
+        "note": "App and website · taken from the settlement"
+      },
+      "payAtClinic": {
+        "name": "Pay at clinic for a Nabdi booking",
+        "note": "Cash or card · added to the monthly Nabdi invoice"
+      },
+      "website": {
+        "name": "Online booking from your website",
+        "note": "No commission · payment fee only"
+      },
+      "walkIn": {
+        "name": "Walk-in",
+        "note": "No commission"
+      },
+      "fee": {
+        "name": "Payment fee",
+        "note": "mada · cards · Apple Pay · Tamara · not returned on refunds"
+      }
+    },
+    "example": "Example: a SAR {price} consultation booked through Nabdi has {commission} commission and a {fee} payment fee taken off, so you receive SAR {net}."
+  },
+  "bank": {
+    "account": {
+      "title": "Settlement account",
+      "verified": "Verified",
+      "iban": "IBAN",
+      "last": "Last settlement · {date}",
+      "next": "Next settlement · {date} (estimate)",
+      "pending": "A change to the account ending {last4} is waiting · we check it within 1 working day",
+      "rejected": "We couldn’t verify the new account"
+    },
+    "steps": {
+      "title": "If you need to change the account",
+      "s1": "Enter the new IBAN and upload the bank letter",
+      "s2": "We send a code to the owner’s mobile",
+      "s3": "Nabdi checks within 1 working day and tells you"
+    },
+    "change": "Change account",
+    "methods": {
+      "title": "How patients pay",
+      "gateway": "MyFatoorah · connected",
+      "mada": {
+        "name": "mada",
+        "hint": "Most used · {pct}% of payments"
+      },
+      "cards": {
+        "name": "Visa and Mastercard",
+        "hint": "Local and international cards"
+      },
+      "applePay": {
+        "name": "Apple Pay",
+        "hint": "One tap from the phone"
+      },
+      "tamara": {
+        "name": "Tamara",
+        "hint": "Split in 4, interest-free · you get the full amount"
+      },
+      "payAtClinic": {
+        "name": "Pay at clinic",
+        "hint": "Cash or card · Nabdi commission goes on the monthly invoice"
+      },
+      "transfer": {
+        "name": "Bank transfer for companies",
+        "hint": "For insurers and contracts · needs Nabdi approval"
+      }
+    },
+    "note": "Changing the account needs a Nabdi check within 1 working day; settlements keep going to the current account until the new one is confirmed."
+  },
+  "dialogs": {
+    "changeBank": {
+      "title": "Change the settlement account",
+      "current": "Current: {bank}, ending {last4}",
+      "iban": "New IBAN",
+      "bankDetected": "Bank: {bank}",
+      "holder": "Account holder",
+      "holderHint": "Must match the commercial registration",
+      "letter": "Bank letter",
+      "letterFile": "{name} · {size} KB",
+      "letterUpload": "Upload letter",
+      "letterRemove": "Remove file",
+      "otp": "Verification code",
+      "otpHint": "Sent to the owner’s mobile ending {last4}",
+      "resend": "Resend code",
+      "resendIn": "{seconds, plural, one {You can ask for a new code in # second} other {You can ask for a new code in # seconds}}",
+      "warning": "The {payday} settlement goes to the current account. The new one starts after Nabdi verifies it.",
+      "cancel": "Cancel",
+      "submit": "Submit for review"
+    }
+  },
+  "toasts": {
+    "bank": {
+      "title": "Account change received",
+      "body": "We’ll check within 1 working day and tell you"
+    }
+  }
+}

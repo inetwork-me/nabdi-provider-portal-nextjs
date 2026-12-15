@@ -1,10 +1,30 @@
 {
   "title": "Help",
   "actions": {
-    "contactSupport": "Contact support"
+    "contactSupport": "Contact support",
+    "quickTour": "Quick tour"
   },
   "error": {
     "title": "We couldn't load help",
     "body": "A connection problem. Try again; if it keeps happening, contact support."
+  },
+  "topics": {
+    "bookings": "Bookings & cases",
+    "schedule": "Schedule & availability",
+    "services": "Services & prices",
+    "homeCare": "Home care",
+    "finance": "Finance & settlements",
+    "settings": "Account & settings"
+  },
+  "errors": {
+    "textRequired": "Describe the problem",
+    "tooShort": "Write a bit more, at least 10 characters",
+    "tooLong": "Keep it under 1000 characters",
+    "personalData": "Remove the mobile or ID number from the message",
+    "topicRequired": "Pick a topic",
+    "branchRequired": "Pick a branch",
+    "alreadyVoted": "You’ve already rated this article",
+    "imageType": "The image must be PNG or JPG",
+    "imageTooBig": "The image is over 5 MB"
   }
 }

@@ -16,5 +16,22 @@
   "error": {
     "title": "ما قدرنا نجيب الإشعارات",
     "body": "صار خلل بالاتصال. جرّب مرة ثانية، وإذا تكرر كلّم الدعم."
+  },
+  "kinds": {
+    "bookingRequest": "طلب حجز من نبضي",
+    "visitLate": "زيارة متأخرة",
+    "reviewNew": "تقييم جديد",
+    "settlementSent": "تسوية انصرفت",
+    "refundRequest": "طلب استرداد",
+    "scheduleConflict": "تعارض بالجدول",
+    "serviceDecision": "قرار نبضي على خدمة",
+    "signInNewDevice": "دخول من جهاز جديد",
+    "invitePending": "دعوة معلّقة",
+    "news": "جديد في البوابة",
+    "bankChange": "تغيير الحساب البنكي"
+  },
+  "errors": {
+    "alreadyEnded": "هالجلسة انقفلت من قبل",
+    "notYours": "هذا الإشعار مو لك"
   }
 }

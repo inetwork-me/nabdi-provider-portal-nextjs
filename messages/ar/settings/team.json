@@ -1,0 +1,142 @@
+{
+  "users": {
+    "stats": {
+      "users": {
+        "label": "المستخدمين",
+        "sub": "في {count, plural, one {فرع واحد} two {فرعين} few {# فروع} other {# فرع}}"
+      },
+      "roles": {
+        "label": "الأدوار",
+        "sub": "لكل دور صلاحياته"
+      },
+      "pending": {
+        "label": "دعوات معلّقة",
+        "sub": "{days, plural, one {تنتهي بعد يوم} two {تنتهي بعد يومين} few {تنتهي بعد # أيام} other {تنتهي بعد # يوم}}",
+        "none": "ما فيه دعوات معلّقة"
+      },
+      "twoStep": {
+        "label": "التحقق بخطوتين",
+        "value": "للكل",
+        "sub": "إجباري لكل الأدوار"
+      }
+    },
+    "col": {
+      "user": "المستخدم",
+      "role": "الدور",
+      "branches": "الفروع",
+      "status": "الحالة"
+    },
+    "branchesAll": "كل الفروع",
+    "status": {
+      "active": "نشط",
+      "invitePending": "الدعوة معلّقة",
+      "inviteExpired": "الدعوة انتهت",
+      "paused": "موقوف"
+    },
+    "rowMenu": "إجراءات {name}",
+    "foot": {
+      "count": "{count} من {total, plural, one {مستخدم واحد} two {مستخدمين} few {# مستخدمين} other {# مستخدم}}",
+      "range": "{from}–{to} من {total, plural, one {مستخدم واحد} two {مستخدمين} few {# مستخدمين} other {# مستخدم}}"
+    }
+  },
+  "permissions": {
+    "legend": {
+      "can": "يقدر",
+      "view": "يشوف بس",
+      "none": "ما يقدر"
+    },
+    "colAction": "الإجراء",
+    "cellLabel": "{action} · {role}: {level}",
+    "roles": {
+      "admin": "المدير",
+      "receptionist": "الاستقبال",
+      "doctor": "الطبيب",
+      "coordinator": "المنسّق",
+      "field": "الميداني",
+      "accountant": "المحاسب"
+    },
+    "groups": {
+      "bookings": "الحجوزات",
+      "schedule": "الجدول",
+      "servicesHomeCare": "الخدمات والرعاية المنزلية",
+      "financeReviews": "المالية والتقييمات",
+      "settings": "الإعدادات"
+    },
+    "actions": {
+      "replyRequests": "قبول ورفض حجوزات نبضي",
+      "bookChangeCancel": "حجز وتعديل وإلغاء المواعيد",
+      "checkInNoShow": "تسجيل الحضور وعدم الحضور",
+      "casePlan": "فتح حالة وخطة علاج",
+      "workingDaysRules": "أيام العمل وقواعد المواعيد",
+      "requestLeave": "طلب إجازة",
+      "approveLeave": "اعتماد الإجازات والعطل",
+      "servicesPrices": "إضافة الخدمات وتعديل الأسعار",
+      "dispatch": "توزيع الزيارات المنزلية",
+      "visitStatus": "تحديث حالة الزيارة",
+      "settlements": "التسويات والكشوف",
+      "refunds": "الاسترداد",
+      "invoices": "الفواتير وإرسالها للمريض",
+      "replyReviews": "الرد على التقييمات",
+      "usersPermissions": "المستخدمين والصلاحيات",
+      "contractBank": "العقد والحساب البنكي"
+    },
+    "note": "الصلاحيات تنطبق على الفروع اللي المستخدم مضاف لها بس. مدير الفرع = مدير بصلاحيات فرعه."
+  },
+  "sheets": {
+    "invite": {
+      "title": "ادعُ مستخدم",
+      "editTitle": "عدّل المستخدم",
+      "description": "يوصله رابط الدعوة بالجوال والبريد",
+      "name": "الاسم",
+      "mobile": "الجوال",
+      "email": "البريد",
+      "role": "الدور",
+      "rolePlaceholder": "اختر الدور",
+      "roleHelp": "يحدد وش يقدر يسوي · شوف الصلاحيات",
+      "branches": "الفروع",
+      "note": "الدعوة صالحة 7 أيام، ولازم يفعّل التحقق بخطوتين أول ما يدخل.",
+      "cancel": "إلغاء",
+      "submit": "أرسل الدعوة",
+      "editSubmit": "احفظ"
+    }
+  },
+  "menus": {
+    "user": {
+      "editRoleBranches": "عدّل الدور والفروع",
+      "resendInvite": "أرسل الدعوة مرة ثانية",
+      "pauseAccess": "أوقف الدخول",
+      "restoreAccess": "رجّع الدخول"
+    }
+  },
+  "alerts": {
+    "pauseUser": {
+      "title": "توقف دخول {name}؟",
+      "description": "{sex, select, f {ما تقدر تدخل البوابة من الحين.} other {ما يقدر يدخل البوابة من الحين.}}",
+      "bookingsNote": "{sex, select, f {مواعيدها الجاية تظل لين تنقلها لطبيب ثاني.} other {مواعيده الجاية تظل لين تنقلها لطبيب ثاني.}}",
+      "cancel": "تراجع",
+      "confirm": "أوقف الدخول"
+    }
+  },
+  "toasts": {
+    "invite": {
+      "title": "انرسلت الدعوة",
+      "body": "{name} · بالجوال والبريد"
+    },
+    "resent": {
+      "title": "انرسلت الدعوة مرة ثانية",
+      "body": "{name} · صالحة 7 أيام"
+    },
+    "perms": {
+      "title": "انحفظت الصلاحيات",
+      "body": "تنطبق من الدخول الجاي"
+    },
+    "paused": {
+      "title": "انوقف دخول المستخدم",
+      "body": "{name}"
+    },
+    "restored": {
+      "title": "رجع دخول المستخدم",
+      "body": "{name}"
+    }
+  }
+}

@@ -1,0 +1,99 @@
+{
+  "rows": {
+    "bookingRequest": {
+      "title": "حجز نبضي جديد بانتظار ردك",
+      "meta": "{patient} · {service} · {slot} · باقي {minutes, plural, one {دقيقة} two {دقيقتين} few {# دقايق} other {# دقيقة}}",
+      "action": "رد على الطلب"
+    },
+    "visitLate": {
+      "title": "زيارة منزلية متأخرة",
+      "meta": "{practitioner} · زيارة {patient} · {sex, select, f {متأخرة} other {متأخر}} {minutes, plural, one {دقيقة} two {دقيقتين} few {# دقايق} other {# دقيقة}}",
+      "action": "تابع الزيارة"
+    },
+    "reviewNew": {
+      "title": "تقييم جديد {stars} من 5",
+      "meta": "{patient} · {service} · باقي {hours, plural, one {ساعة} two {ساعتين} few {# ساعات} other {# ساعة}} للرد",
+      "action": "رد"
+    },
+    "settlementSent": {
+      "title": "انصرفت تسوية {amount}",
+      "meta": "أسبوع {from} إلى {to} · {bank}",
+      "action": "شوف التسوية"
+    },
+    "refundRequest": {
+      "title": "طلب استرداد جديد",
+      "meta": "{patient} · {amount} · وافق أو ارفض خلال {days, plural, one {يوم} two {يومين} few {# أيام} other {# يوم}}",
+      "action": "راجع الطلب"
+    },
+    "scheduleConflict": {
+      "title": "تعارض بالجدول",
+      "meta": "{doctor} · {date} بين {branchA} و{branchB}",
+      "action": "حل التعارض"
+    },
+    "serviceDecision": {
+      "title": "نبضي وافق على خدمة جديدة",
+      "meta": "{service} {price} · صارت تطلع للمرضى",
+      "titleRejected": "نبضي ما وافق على خدمة",
+      "metaRejected": "{service} · شوف السبب في سجل الخدمات"
+    },
+    "signInNewDevice": {
+      "title": "دخول من جهاز جديد",
+      "meta": "{name} · {browser} على {os} · {place}",
+      "action": "مو أنا",
+      "done": "انقفلت"
+    },
+    "invitePending": {
+      "title": "{sex, select, f {{name} ما قبلت الدعوة للحين} other {{name} ما قبل الدعوة للحين}}",
+      "meta": "الدعوة تنتهي بعد {days, plural, one {يوم} two {يومين} few {# أيام} other {# يوم}}",
+      "metaExpired": "الدعوة انتهت",
+      "action": "أرسلها مرة ثانية"
+    },
+    "news": {
+      "title": "جديد في البوابة",
+      "modules": "تقدرون الحين تقفلون وحدة عن فرع واحد بدون ما يتأثر الباقي"
+    },
+    "bankChange": {
+      "titleVerified": "نبضي تحقق من الحساب الجديد",
+      "metaVerified": "آخره {last4} · التسويات تنزل فيه من أسبوع {date}",
+      "titleRejected": "ما قدرنا نتحقق من الحساب الجديد",
+      "metaRejected": "آخره {last4} · التسويات تظل في الحساب الحالي",
+      "action": "شوف الحساب"
+    },
+    "time": {
+      "minutesAgo": "{n, plural, =0 {الحين} one {قبل دقيقة} two {قبل دقيقتين} few {قبل # دقايق} other {قبل # دقيقة}}",
+      "hoursAgo": "{n, plural, one {قبل ساعة} two {قبل ساعتين} few {قبل # ساعات} other {قبل # ساعة}}",
+      "line": "{time} · {source}"
+    },
+    "source": {
+      "homeCare": "الرعاية المنزلية",
+      "reviews": "التقييمات",
+      "finance": "المالية",
+      "schedule": "الجدول",
+      "services": "الخدمات",
+      "security": "الأمان",
+      "users": "المستخدمون",
+      "nabdi": "نبضي"
+    }
+  },
+  "day": {
+    "today": "اليوم · {date}",
+    "yesterday": "أمس · {date}",
+    "earlier": "قبل كذا"
+  },
+  "notMe": {
+    "title": "مو أنت اللي دخلت؟",
+    "body": "نقفل هالجلسة ونطلب منك تغيّر كلمة المرور، ونبلغ مدير النظام.",
+    "cancel": "تراجع",
+    "confirm": "اقفل الجلسة"
+  },
+  "toasts": {
+    "allRead": {
+      "title": "صارت كل الإشعارات مقروءة",
+      "body": "{count, plural, one {إشعار واحد} two {إشعارين} few {# إشعارات} other {# إشعار}}"
+    },
+    "session": {
+      "title": "انقفلت الجلسة",
+      "body": "غيّر كلمة المرور الحين"
+    }
+  }
+}

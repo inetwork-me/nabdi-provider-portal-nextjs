@@ -1,0 +1,128 @@
+{
+  "search": {
+    "title": "What do you want to do?",
+    "placeholder": "How do I change a service price",
+    "popular": "Most searched:",
+    "chips": {
+      "acceptBooking": "Accept a Nabdi booking",
+      "checkIn": "Check in with the patient code",
+      "refunds": "Refunds",
+      "addUser": "Add a user"
+    }
+  },
+  "topics": {
+    "title": "Topics",
+    "count": "{count, plural, one {# article} other {# articles}}"
+  },
+  "tours": {
+    "title": "Guided tours",
+    "badge": "Step by step",
+    "desc": "We walk you through the real screen; each role sees the tours that fit it.",
+    "start": "Start",
+    "meta": "{duration} · {audience}",
+    "duration": "{minutes} min",
+    "items": {
+      "firstDay": {
+        "title": "Your first day on the portal",
+        "audience": "everyone"
+      },
+      "acceptBooking": {
+        "title": "Accept a Nabdi booking in 15 minutes",
+        "audience": "admin, front desk"
+      },
+      "treatmentPlan": {
+        "title": "Open a case and send a treatment plan",
+        "audience": "doctor"
+      },
+      "dispatch": {
+        "title": "Dispatch today’s visits",
+        "audience": "coordinator"
+      }
+    }
+  },
+  "faq": {
+    "title": "Top questions",
+    "items": {
+      "settlement": "When does the settlement reach our account?",
+      "noReply": "What if we don’t reply to a Nabdi booking in 15 minutes?",
+      "checkIn": "How do I check in a patient with their code?",
+      "priceReview": "Why is my new price waiting for Nabdi review?",
+      "negativeReview": "How do I reply to a negative review?"
+    }
+  },
+  "contact": {
+    "title": "Contact us",
+    "chat": {
+      "title": "Live chat",
+      "desc": "Online now · replies in 5 min",
+      "action": "Start chat"
+    },
+    "call": {
+      "title": "Call us",
+      "desc": "{phone} · Sun–Thu, 8 AM to 10 PM",
+      "action": "Call"
+    },
+    "ticket": {
+      "title": "Support ticket",
+      "desc": "For requests that need follow-up · reply in 1 working day",
+      "action": "Open a ticket"
+    }
+  },
+  "tickets": {
+    "title": "Your tickets",
+    "status": {
+      "inReview": "In review",
+      "solved": "Solved"
+    },
+    "empty": "No tickets yet",
+    "loadError": "We couldn’t load your tickets",
+    "retry": "Try again"
+  },
+  "support": {
+    "title": "Contact support",
+    "desc": "We reply within 1 working day; urgent things go to live chat",
+    "descManager": "To {name} · your account manager",
+    "topic": "Topic",
+    "topicPlaceholder": "Pick a topic",
+    "branch": "Branch",
+    "problem": "What’s the problem?",
+    "attach": "Attach a screenshot",
+    "attached": "{name} · {size} KB",
+    "removeAttachment": "Remove image",
+    "note": "Don’t send patients’ medical details. If we need to see a case, just write its number.",
+    "cancel": "Cancel",
+    "submit": "Send ticket"
+  },
+  "article": {
+    "meta": "{topic} · {n} min read",
+    "feedback": {
+      "question": "Was this helpful?",
+      "yes": "Yes",
+      "no": "No",
+      "thanks": "Thanks"
+    },
+    "close": "Close",
+    "contact": "Contact support",
+    "list": {
+      "topicMeta": "{count, plural, one {# article} other {# articles}}",
+      "searchTitle": "Search results",
+      "searchMeta": "“{query}” · {count, plural, =0 {no results} one {# result} other {# results}}",
+      "noResults": "Nothing found. Try another word or contact support.",
+      "back": "Back to the list"
+    }
+  },
+  "toasts": {
+    "ticket": {
+      "title": "Ticket sent",
+      "body": "{id} · reply within 1 working day"
+    },
+    "tour": {
+      "title": "Tour starting",
+      "body": "We’ll walk you through the screen"
+    },
+    "feedback": {
+      "title": "Thanks for the feedback",
+      "body": "We improve articles from your feedback"
+    }
+  }
+}

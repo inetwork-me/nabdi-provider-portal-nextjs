@@ -1,0 +1,93 @@
+{
+  "prefs": {
+    "scope": {
+      "mine": "Mine",
+      "facility": "Whole facility"
+    },
+    "col": {
+      "event": "Notification",
+      "portal": "Portal",
+      "sms": "SMS",
+      "whatsapp": "WhatsApp",
+      "email": "Email"
+    },
+    "cellLabel": "{event} · {channel}",
+    "groups": {
+      "bookings": "Bookings",
+      "homeCare": "Home care",
+      "finance": "Finance",
+      "reviews": "Reviews",
+      "security": "Security"
+    },
+    "events": {
+      "newNabdiBooking": "New Nabdi booking awaiting your reply",
+      "bookingChanged": "Booking cancelled or changed",
+      "noShow": "Patient no-show",
+      "visitLate": "Visit running late",
+      "substituteAnswered": "Patient answered a substitute request",
+      "settlementPaid": "Settlement paid",
+      "refundRequest": "New refund request",
+      "newReview": "New review",
+      "reportOutcome": "Report outcome",
+      "newDevice": "Sign-in from a new device"
+    },
+    "lockedNote": "Locked ones stay on: Nabdi bookings need a reply within 15 minutes, and security alerts protect your account.",
+    "quiet": {
+      "title": "Quiet hours",
+      "desc": "No SMS or WhatsApp in this window, except new Nabdi bookings.",
+      "from": "From",
+      "to": "To"
+    },
+    "contact": {
+      "title": "Where we reach you",
+      "mobile": "Mobile",
+      "whatsapp": "WhatsApp",
+      "whatsappSame": "Same number",
+      "email": "Email",
+      "note": "Change them from your profile in the user menu."
+    }
+  },
+  "channels": {
+    "stat": "{count, plural, one {# booking} other {# bookings}} in 30 days · {pct}% of all",
+    "commission": "Commission",
+    "commissionRate": "{rate}%",
+    "none": "None",
+    "payment": "Payment",
+    "nabdi": {
+      "title": "Book through Nabdi",
+      "desc": "You show in Nabdi search and app, and the patient pays upfront.",
+      "reply": "Reply",
+      "replyValue": "Within {minutes} min"
+    },
+    "online": {
+      "title": "Online booking",
+      "desc": "A booking button on your website showing your free slots.",
+      "paymentValue": "Upfront or at the clinic",
+      "copy": "Copy"
+    },
+    "walkIn": {
+      "title": "Walk-in",
+      "desc": "Front desk books it in the portal and it joins the schedule.",
+      "paymentValue": "At the clinic"
+    },
+    "channelOn": "Channel on",
+    "table": {
+      "branch": "Branch",
+      "nabdi": "Nabdi",
+      "online": "Online",
+      "walkIn": "Walk-in",
+      "pausedNote": "Paused on Nabdi until {date}"
+    },
+    "note": "Turning a channel off keeps its existing bookings; it just stops new ones."
+  },
+  "toasts": {
+    "copied": {
+      "title": "Link copied",
+      "body": "Paste it on your website’s booking page"
+    },
+    "copyFailed": {
+      "title": "We couldn’t copy the link",
+      "body": "Copy it by hand from the box"
+    }
+  }
+}
