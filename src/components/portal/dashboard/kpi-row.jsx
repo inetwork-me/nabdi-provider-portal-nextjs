@@ -1,14 +1,11 @@
 'use client'
 
 // KPI row (Stats 56:5478 / EN 61:6726; map §2.2): DS StatCard × up to 4 — AR from the start: today's bookings,
-// awaiting your reply, acceptance rate, settlement. A KPI the role can't read is absent and the rest spread over the row
-// (Q7). Coordinator (D3): the 4 home-care minis instead. 768: 2 × 2. Live numbers (D1).
+// awaiting your reply, acceptance rate, settlement. A KPI the role can't read is absent; the rest keep their quarter
+// width from the start of the row (KPIs never stretch: Q7 full width is for cards in a pair only). Coordinator (D3): the 4 home-care minis instead. 768: 2 × 2. Live numbers (D1).
 import { useTranslations } from 'next-intl'
-import { cn } from '@/lib/utils'
 import { StatCard } from '@/components/nabdi/stat-card'
 import { useDashFormat } from './card-bits'
-
-const COLS = { 1: 'lg:grid-cols-1', 2: 'lg:grid-cols-2', 3: 'lg:grid-cols-3', 4: 'lg:grid-cols-4' }
 
 function KpiError({ label, icon }) {
   const t = useTranslations('dashboard.cardError')
@@ -86,5 +83,5 @@ export function KpiRow({ kpis = {}, layout }) {
     }
   }
   if (!cards.length) return null
-  return <div className={cn('grid gap-4 lg:gap-6', cards.length === 1 ? 'grid-cols-1' : 'grid-cols-2', COLS[cards.length])}>{cards}</div>
+  return <div className="grid grid-cols-2 gap-4 lg:grid-cols-4 lg:gap-6">{cards}</div>
 }

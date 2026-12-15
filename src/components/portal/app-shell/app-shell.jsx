@@ -24,7 +24,7 @@ import { PausedBanner } from '@/components/portal/paused-banner'
 import { BOOKINGS_STATUS, useBookingsStatusActions } from '@/components/portal/bookings-status'
 import { PAUSE_UNTIL } from '@/components/portal/pause-dialog'
 import { ALL_BRANCHES } from '@/components/portal/branch-switcher'
-import { usePageCrumbs } from '@/components/portal/app-shell/page-crumbs'
+import { useNavCountsHidden, usePageCrumbs } from '@/components/portal/app-shell/page-crumbs'
 import { setAccessOverrides } from '@/lib/domain/roles'
 
 const DESKTOP = '(min-width: 1024px)'
@@ -57,6 +57,7 @@ export function AppShell({ shell, children }) {
   const tc = useTranslations('common')
   const router = useRouter()
   const pageCrumbs = usePageCrumbs()
+  const countsHidden = useNavCountsHidden() // Dashboard Empty: no sidebar counters (design log)
   const expandRef = React.useRef(null)
   const rootRef = React.useRef(null) // scope DOM lookups: Next keeps earlier routes mounted but hidden (<Activity>)
 
@@ -141,7 +142,7 @@ export function AppShell({ shell, children }) {
   const user = shell.user ?? undefined
   const onLogout = () => notify.info(tc('comingSoon'))
   const nav = {
-    counts: shell.counts,
+    counts: countsHidden ? {} : shell.counts,
     hiddenModules: shell.hiddenModules,
     provider,
     branch,

@@ -6,11 +6,12 @@
 // A page that renders no <PageCrumbs> gets the header's route fallback (Home › module from nav-config).
 import * as React from 'react'
 
-const CrumbsContext = React.createContext({ crumbs: null, setCrumbs: () => {} })
+const CrumbsContext = React.createContext({ crumbs: null, setCrumbs: () => {}, countsHidden: false, setCountsHidden: () => {} })
 
 export function CrumbsProvider({ children }) {
   const [crumbs, setCrumbs] = React.useState(null)
-  const value = React.useMemo(() => ({ crumbs, setCrumbs }), [crumbs])
+  const [countsHidden, setCountsHidden] = React.useState(false)
+  const value = React.useMemo(() => ({ crumbs, setCrumbs, countsHidden, setCountsHidden }), [crumbs, countsHidden])
   return <CrumbsContext.Provider value={value}>{children}</CrumbsContext.Provider>
 }
 
@@ -30,5 +31,20 @@ export function PageCrumbs({ items }) {
     setCrumbs(mine)
     return () => setCrumbs((current) => (current === mine ? null : current))
   }, [key, setCrumbs])
+  return null
+}
+
+/** True while a page asks the shell to hide the sidebar / rail counters (Dashboard Empty: a new account, A 59:6342). */
+export function useNavCountsHidden() {
+  return React.useContext(CrumbsContext).countsHidden
+}
+
+/** Hide the sidebar / rail counters while this is mounted. Renders nothing. */
+export function HideNavCounts() {
+  const { setCountsHidden } = React.useContext(CrumbsContext)
+  React.useEffect(() => {
+    setCountsHidden(true)
+    return () => setCountsHidden(false)
+  }, [setCountsHidden])
   return null
 }

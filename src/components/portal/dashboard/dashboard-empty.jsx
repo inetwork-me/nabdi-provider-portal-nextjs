@@ -10,6 +10,7 @@
 // «ابدأ الجولة» (teacher → the firstDay tour). Arabic: primary rightmost.
 // Steps come from the live set-up state. Taiba is fully set up, so the page only shows through dev `?state=empty`;
 // there every step would read «خلصت», so that preview shows the drawn new account (only the facility details done).
+// The sidebar / rail counters are hidden while Empty shows (design log: "sidebar counters hidden").
 import * as React from 'react'
 import { useTranslations } from 'next-intl'
 import { Link, useRouter } from '@/i18n/navigation'
@@ -22,6 +23,7 @@ import { Progress } from '@/components/ui/progress'
 import { Separator } from '@/components/ui/separator'
 import { LinkRows } from '@/components/portal/help/link-row'
 import { useSupport } from '@/components/portal/help/support-provider'
+import { HideNavCounts } from '@/components/portal/app-shell/page-crumbs'
 import { useTourStart } from '@/components/portal/tours/use-tour-start'
 import { SETUP_FAQ, articleHref } from '@/lib/domain/dashboard'
 import { CardFoot, DashCard, useDashFormat } from './card-bits'
@@ -78,6 +80,7 @@ export function DashboardEmpty({ data }) {
 
   return (
     <div data-slot="dashboard-empty" className="grid grid-cols-1 gap-4 lg:grid-cols-[minmax(0,1fr)_380px] lg:gap-6">
+      <HideNavCounts />
       <DashCard aria-labelledby="dash-setup">
         <div className="flex items-center justify-between gap-3">
           <h2 id="dash-setup" className="type-title text-foreground">
@@ -119,7 +122,9 @@ export function DashboardEmpty({ data }) {
           <LinkRows items={SETUP_FAQ.map((q) => ({ key: q.key, label: th(`faq.${q.key}`), onClick: () => router.push(articleHref(q.articleId)) }))} />
         </div>
         <CardFoot className="pt-4">
-          <ActionGroup>
+          {/* Both buttons grow: side by side when they fit (AR, as drawn), else each on its own full-width line (EN at
+              1440: «Contact your manager» + «Start the tour» don't fit 380), primary last. Never a wrapped label. */}
+          <ActionGroup className="w-full *:grow">
             <Button variant="outline" onClick={() => support?.open(managerName ? { managerName } : undefined)}>
               <Icon name="call" size={16} />
               {th('contact')}
