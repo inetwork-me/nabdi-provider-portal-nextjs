@@ -4,6 +4,8 @@
 // rows held for upcoming sessions · refunds, last 30 days · open refund requests, then the monthly Nabdi invoice strip
 // «فاتورة نبضي الشهرية · 1,265.00 ر.س» / «عمولة الدفع بالعيادة، تنخصم من تسوية 11 رجب». Foot outline «افتح التسويات»
 // (wallet-money) → /finance. Numbers = financeSummary (same as Finance, Wave 6 D21).
+// v1.1 §6a.2: «محجوز لزيارات خلصت» = done, not code-confirmed (money.held); «مدفوع مقدّم لمواعيد جاية» = paid online
+// for sessions still to come (money.prepaid), its own row under it.
 import { useTranslations } from 'next-intl'
 import { Link } from '@/i18n/navigation'
 import { Icon } from '@/components/icons'
@@ -29,6 +31,7 @@ export function MoneyCard({ money }) {
       <Separator />
       <div className="flex flex-col">
         <SummaryRow label={t('held')} value={amount(money.held?.amount ?? 0)} />
+        <SummaryRow label={t('prepaid')} value={amount(money.prepaid?.amount ?? 0)} />
         <SummaryRow label={t('refunds30')} value={amount(money.refunds30?.amount ?? 0)} />
         <SummaryRow label={t('openRequests')} value={money.awaitingRequests ?? 0} />
       </div>

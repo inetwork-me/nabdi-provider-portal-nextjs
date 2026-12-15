@@ -157,7 +157,8 @@
     "title": "Money",
     "amount": "SAR {amount}",
     "week": "This week's settlement · paid {date}",
-    "held": "Held for upcoming sessions",
+    "held": "Held for completed visits",
+    "prepaid": "Prepaid for upcoming appointments",
     "refunds30": "Refunds, last 30 days",
     "openRequests": "Open refund requests",
     "invoice": {

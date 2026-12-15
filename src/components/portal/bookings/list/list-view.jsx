@@ -125,7 +125,7 @@ export function ListView({ data, filters, serverNow }) {
       <ResponsiveMenu
         title={tl('rowMenu', { id: r.id })}
         trigger={
-          <Button variant="ghost" size="icon-sm" aria-label={tl('rowMenu', { id: r.id })}>
+          <Button variant="outline" size="icon-sm" aria-label={tl('rowMenu', { id: r.id })}>
             <Icon name="more" size={16} />
           </Button>
         }

@@ -9,6 +9,8 @@
 // Accept = bookings/accept → toast «قبلت الحجز» «أرسلنا التأكيد للمريض.» (59:7175); Decline → the Bookings
 // DeclineDialog (59:7135) → toast info «رفضت الطلب» (59:7178). A row whose window runs out drops on the tick.
 // Foot outline «كل الطلبات الجديدة» → /bookings. 0 requests → Empty block (builder copy).
+// Phone 390 (89:11455 / EN 92:37010): the countdown sits under the person's text, the buttons under that at their
+// own width (start-aligned), and the texts wrap instead of truncating.
 import * as React from 'react'
 import { useTranslations } from 'next-intl'
 import { Icon } from '@/components/icons'
@@ -74,7 +76,7 @@ export function AwaitingCard({ data, now }) {
                     {t('accept')}
                   </GatedButton>,
                 ].map((b) => (
-                  <div key={b.key} className="flex min-w-0 flex-1 md:max-lg:flex-none">
+                  <div key={b.key} className="flex min-w-0 flex-1 max-sm:flex-none md:max-lg:flex-none">
                     {b}
                   </div>
                 )),
@@ -84,17 +86,19 @@ export function AwaitingCard({ data, now }) {
                 <li key={r.id} data-id={r.id}>
                   <Separator />
                   <div className="flex flex-col gap-3 py-4 md:max-lg:flex-row md:max-lg:items-center">
-                    <div className="flex min-w-0 flex-1 items-center gap-3 md:max-lg:contents">
+                    <div className="flex min-w-0 flex-1 items-center gap-3 max-sm:items-start md:max-lg:contents">
                       <Avatar initials={initialsOf(r.patient, f.locale)} />
                       <div className="flex min-w-0 flex-1 flex-col">
-                        <span className="truncate type-label text-foreground">{name}</span>
-                        <span className="truncate type-caption text-muted-foreground">
+                        <span className="type-label text-foreground sm:truncate">{name}</span>
+                        <span className="type-caption text-muted-foreground sm:truncate">
                           {t('row', { service: f.pick(r.service), day: f.relDay(r.startsAt, now, t), time: f.time(r.startsAt) })}
                         </span>
+                        {/* < 640: the countdown under the person (the row-end chip below hides). */}
+                        <CountdownChip deadline={r.deadline} now={now} format="minutes" onExpire={() => hide(r.id)} className="mt-1.5 self-start sm:hidden" />
                       </div>
-                      <CountdownChip deadline={r.deadline} now={now} format="minutes" onExpire={() => hide(r.id)} className="md:max-lg:order-last" />
+                      <CountdownChip deadline={r.deadline} now={now} format="minutes" onExpire={() => hide(r.id)} className="max-sm:hidden md:max-lg:order-last" />
                     </div>
-                    <div className="flex items-center gap-3 md:max-lg:shrink-0 md:max-lg:gap-2">
+                    <div className="flex items-center gap-3 max-sm:gap-2 md:max-lg:shrink-0 md:max-lg:gap-2">
                       {buttons}
                     </div>
                   </div>

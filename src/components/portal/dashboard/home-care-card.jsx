@@ -29,7 +29,7 @@ function Mini({ k, value }) {
       <span className={cn('type-h3 tabular-nums', MINI_TONE[k] ?? 'text-foreground')}>
         <bdi>{value}</bdi>
       </span>
-      <span className="truncate type-caption text-muted-foreground">{t(k)}</span>
+      <span className="type-caption text-muted-foreground sm:truncate">{t(k)}</span>
     </div>
   )
 }

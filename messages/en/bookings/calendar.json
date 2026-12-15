@@ -16,6 +16,7 @@
   },
   "newBooking": {
     "stepsLabel": "Booking steps",
+    "stepOf": "Step {n} of {total}",
     "steps": {
       "patient": "Patient",
       "service": "Service",

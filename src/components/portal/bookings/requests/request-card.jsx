@@ -4,6 +4,7 @@
 // Separator, 3 icon lines (health* · calendar · wallet-money), footer of 2 equal buttons.
 // Button order (lead decision): the primary «قبول» is rightmost in Arabic (Figma AR draws it on the left), last in EN.
 // *Figma names the first icon `stethoscope`; the Nabdi icon set has no such glyph, `health` is the drawn pulse square.
+// Phone 390 (v1.1 #18 rules, §6d): the countdown wraps under the person (indented past the 40 px avatar), texts wrap.
 import * as React from 'react'
 import { useTranslations } from 'next-intl'
 import { Icon } from '@/components/icons'
@@ -70,13 +71,13 @@ export function RequestCard({ request, serverNow, now, pending, expired = false,
       aria-label={name}
       role="group"
     >
-      <div className="flex items-center gap-3">
+      <div className="flex items-center gap-3 max-sm:flex-wrap max-sm:gap-y-1.5">
         <Avatar initials={initialsOf(p, locale)} />
         <div className="flex min-w-0 flex-1 flex-col">
-          <span className="truncate type-label text-foreground">{name}</span>
-          <span className="truncate type-caption text-muted-foreground">{meta}</span>
+          <span className="type-label text-foreground sm:truncate">{name}</span>
+          <span className="type-caption text-muted-foreground sm:truncate">{meta}</span>
         </div>
-        <span data-tour={tour ? 'request-countdown' : undefined} className="flex shrink-0">
+        <span data-tour={tour ? 'request-countdown' : undefined} className="flex shrink-0 max-sm:basis-full max-sm:ps-13">
           <CountdownChip deadline={request.deadline} now={serverNow} urgentBelowSec={300} onExpire={onExpire} />
         </span>
       </div>

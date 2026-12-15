@@ -44,6 +44,7 @@ import { RemoveServiceDialog } from './remove-service-dialog'
 import { SendPlanDialog } from './send-plan-dialog'
 import { Blocked } from './blocked'
 import { firstName, joinChannels, riyalsText } from './case-format'
+import { hijriDay } from '../requests/format'
 
 const toLocal = (l) => ({ ...l, qtyText: String(l.qty), priceText: riyalsText(l.priceHalalas) })
 // The demo clock is fixed, so updatedAt alone doesn't change between saves: key on the stored content too.
@@ -343,13 +344,14 @@ function CaseBody({ c, services, receivers = [], role }) {
           ['method', t(`pay.methods.${p.method}`)],
           ['number', <bdi key="n" dir="ltr">{p.id}</bdi>],
           p.method === 'cash' && ['receivedBy', receiverName(p.receivedBy)],
-          ['paidAt', fmtTime(p.paidAt)],
+          // Paid case 87:25519: «الأحد 4 رجب · 11:05 ص» / "Sun 4 Rajab · 11:05 AM".
+          ['paidAt', <bdi key="t">{`${hijriDay(p.paidAt, locale)} · ${fmtTime(p.paidAt)}`}</bdi>],
         ]
           .filter(Boolean)
           .map(([k, v]) => (
             <div key={k} className="flex items-baseline justify-between gap-4">
               <dt className="type-body-sm text-muted-foreground">{t(`case.payment.${k}`)}</dt>
-              <dd className="type-label tabular-nums text-foreground">{v}</dd>
+              <dd className="text-end type-label tabular-nums text-foreground">{v}</dd>
             </div>
           ))}
       </dl>
@@ -373,12 +375,13 @@ function CaseBody({ c, services, receivers = [], role }) {
         </bdi>
       </div>
 
-      <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_380px] lg:items-start">
-        <div className="flex min-w-0 flex-col gap-6">
+      {/* Gaps 16 between the columns and the cards (paid case 87:25519, as the sent / draft frames). */}
+      <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_380px] lg:items-start lg:gap-4">
+        <div className="flex min-w-0 flex-col gap-6 lg:gap-4">
           {notesCard}
           {planCard}
         </div>
-        <div className={cn('grid grid-cols-2 gap-6 max-md:grid-cols-1 lg:flex lg:flex-col')}>
+        <div className={cn('grid grid-cols-2 gap-6 max-md:grid-cols-1 lg:flex lg:flex-col lg:gap-4')}>
           <EarningsCard totals={totals} cash={paidCash} />
           {patientCard}
           {c.status === 'draft' ? sendCard : trackCard}

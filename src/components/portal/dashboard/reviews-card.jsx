@@ -43,7 +43,7 @@ export function ReviewsCard({ reviews }) {
         <div className="flex flex-col gap-1.5 rounded-lg bg-muted p-3">
           <div className="flex items-center justify-between gap-2">
             <span className="type-caption text-muted-foreground">{t('latest', { name: f.pick(r.reviewer?.name), date: f.dayShort(r.createdAt) })}</span>
-            <RatingStars value={r.rating} size={14} label={t('stars', { value: r.rating })} />
+            <RatingStars value={r.rating} size={12} label={t('stars', { value: r.rating })} />
           </div>
           <p className="line-clamp-3 type-body-sm text-foreground">{f.pick(r.text)}</p>
         </div>

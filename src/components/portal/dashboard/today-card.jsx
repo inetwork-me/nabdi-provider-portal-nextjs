@@ -5,6 +5,7 @@
 // the Dashboard's own words (Figma: «ما حضر» destructive · «مع الطبيب» primary · «وصلت/وصل» success · «مؤكد»
 // secondary). Row → /bookings/<id>. Foot (both outline, as drawn): «افتح التقويم» (calendar-1) →
 // /bookings/calendar?view=day · «حضور اليوم» → /bookings/check-ins (check-in flow; else disabled with the tooltip).
+// Phone 390 (89:11455 / EN 92:37010): the status badge moves under the patient text and the texts wrap.
 import { useTranslations } from 'next-intl'
 import { Link } from '@/i18n/navigation'
 import { Badge } from '@/components/ui/badge'
@@ -23,11 +24,11 @@ const TONE = {
   'awaiting-reply': 'warning',
 }
 
-function RowBadge({ row }) {
+function RowBadge({ row, className }) {
   const t = useTranslations('dashboard.today.status')
-  if (!TONE[row.status]) return <StatusBadge row={row} />
+  if (!TONE[row.status]) return <StatusBadge row={row} className={className} />
   return (
-    <Badge variant={TONE[row.status]} data-status={row.status}>
+    <Badge variant={TONE[row.status]} data-status={row.status} className={className}>
       {t(row.status, { sex: sexOf(row.patient) })}
     </Badge>
   )
@@ -57,12 +58,13 @@ export function TodayCard({ today }) {
                     <bdi>{f.time(r.startsAt)}</bdi>
                   </span>
                   <span className="flex min-w-0 flex-1 flex-col">
-                    <span className="truncate type-label-sm text-foreground">{name}</span>
-                    <span className="truncate type-caption text-muted-foreground">
+                    <span className="type-label-sm text-foreground sm:truncate">{name}</span>
+                    <span className="type-caption text-muted-foreground sm:truncate">
                       {t('row', { service: f.pick(r.service), doctor: f.pick(r.doctor?.name), channel: t(`channels.${r.channel}`) })}
                     </span>
+                    <RowBadge row={r} className="mt-1 self-start sm:hidden" />
                   </span>
-                  <RowBadge row={r} />
+                  <RowBadge row={r} className="max-sm:hidden" />
                 </Link>
               </li>
             )

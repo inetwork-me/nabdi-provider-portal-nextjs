@@ -261,7 +261,8 @@ export function ConfirmStep({ patient, service, doctor, date, time, channel, not
   return (
     <div className="flex flex-col gap-5">
       <StepTitle>{t('confirm.title')}</StepTitle>
-      <SummaryBox lines={lines} />
+      {/* S5 85:24816: values Label sm, like the side card. */}
+      <SummaryBox lines={lines} className="gap-3 [&_dd]:type-label-sm" />
       {/* The booking is confirmed by the page footer, so SendToPatient shows no button row (hideActions). */}
       <SendToPatient
         hideActions

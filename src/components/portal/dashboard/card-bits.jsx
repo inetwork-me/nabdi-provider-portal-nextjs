@@ -29,14 +29,14 @@ export function DashCard({ className, children, ...props }) {
   )
 }
 
-/** Head: Title at the start, `end` (count caption or Badge) at the end. */
+/** Head: Title at the start, `end` (count caption or Badge) at the end. Phone 390: the title wraps, `end` keeps its line. */
 export function CardHead({ title, end, id }) {
   return (
-    <div className="flex items-center justify-between gap-3">
-      <h2 id={id} className="type-title text-foreground">
+    <div className="flex items-center justify-between gap-3 max-sm:items-start">
+      <h2 id={id} className="min-w-0 break-words type-title text-foreground">
         {title}
       </h2>
-      {end}
+      {end && <span className="flex shrink-0 max-sm:mt-0.5">{end}</span>}
     </div>
   )
 }
