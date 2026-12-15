@@ -21,12 +21,14 @@ export const SHELL_TOURS = [
     id: 1,
     key: 'pause-bookings',
     module: 'shell',
-    // v2 mechanical conversion: every step is a read-only 'manual' step with its Wave 7 copy. Re-author (docs/TOURS.md).
+    // v2 authored: pauses Nabdi bookings for the branch, then resumes them (the demo branch ends accepting again).
+    // The duration choice and the confirm are one step (the card keeps off the options): a press on a `gone` button
+    // straight from a Next-able step happens before that step starts listening for it.
     steps: [
-      { key: '1', route: '/', target: 'bookings-status', advanceOn: 'manual' },
-      { key: '2', route: '/', target: 'pause-options', advanceOn: 'manual', optional: true, waitFor: 1500 },
-      { key: '3', route: '/', target: 'pause-confirm', advanceOn: 'manual', optional: true, waitFor: 1500 },
-      { key: '4', route: '/', target: 'paused-banner', advanceOn: 'manual', optional: true, waitFor: 1500 },
+      { key: 'status', route: '/', target: 'bookings-status', advanceOn: 'click' },
+      { key: 'confirm', target: 'pause-confirm', advanceOn: 'gone', avoid: 'pause-options' },
+      { key: 'banner', target: 'paused-banner', advanceOn: 'manual' },
+      { key: 'resume', target: 'paused-resume', advanceOn: 'click' },
     ],
   },
 ]

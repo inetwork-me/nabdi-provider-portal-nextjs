@@ -110,7 +110,7 @@ export function RecordCashDialog({ open, onOpenChange, caseId, patientName, tota
               {t('cancel')}
             </Button>
           </ResponsiveDialogClose>
-          <Button onClick={submit} disabled={!receivedBy || pending} loading={pending}>
+          <Button data-tour="cash-confirm" onClick={submit} disabled={!receivedBy || pending} loading={pending}>
             {t('confirm')}
           </Button>
         </ResponsiveDialogFooter>

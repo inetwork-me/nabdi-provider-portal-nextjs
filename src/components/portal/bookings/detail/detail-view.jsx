@@ -175,7 +175,7 @@ export function BookingDetailView({ booking: b, users, serverNow }) {
       <PageCrumbs items={top?.crumbs} />
       <ActionsRow actions={actions} />
 
-      <div className="flex flex-wrap items-center gap-2" aria-label={td('details.title')}>
+      <div data-tour="booking-status" className="flex flex-wrap items-center gap-2" aria-label={td('details.title')}>
         <StatusBadge row={b} />
         <ChannelBadge channel={b.channel} />
         <span className="type-caption text-muted-foreground" dir="ltr">

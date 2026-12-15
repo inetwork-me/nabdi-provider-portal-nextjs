@@ -108,6 +108,7 @@ export function RescheduleDialog({ booking, serverNow, onOpenChange }) {
           {b && <div className="rounded-lg bg-muted px-4 py-3 type-body-sm text-foreground">{t('current', { when: f.when(b.startsAt) })}</div>}
           {slots ? (
             <TimeSlotPicker
+              data-tour="reschedule-slots"
               key={b?.id}
               className="max-w-none shadow-none"
               title={pick(b?.doctor?.name, locale)}
@@ -148,7 +149,7 @@ export function RescheduleDialog({ booking, serverNow, onOpenChange }) {
               {t('cancel')}
             </Button>
           </ResponsiveDialogClose>
-          <Button onClick={confirm} disabled={!date || !time} loading={pending}>
+          <Button data-tour="reschedule-save" onClick={confirm} disabled={!date || !time} loading={pending}>
             {t('confirm')}
           </Button>
         </ResponsiveDialogFooter>

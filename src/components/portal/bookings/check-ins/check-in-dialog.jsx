@@ -95,7 +95,7 @@ export function CheckInDialog({ open, onOpenChange, booking, lookup }) {
               {t('cancel')}
             </Button>
           </ResponsiveDialogClose>
-          <Button type="submit" form="check-in-form" disabled={!/^\d{6}$/.test(code)} loading={pending}>
+          <Button data-tour="checkin-confirm" type="submit" form="check-in-form" disabled={!/^\d{6}$/.test(code)} loading={pending}>
             {t('confirm')}
           </Button>
         </ResponsiveDialogFooter>

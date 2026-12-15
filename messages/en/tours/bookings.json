@@ -66,22 +66,25 @@
   },
   "pause-bookings": {
     "title": "Pause bookings",
+    "summary": "Pause Nabdi bookings for the branch, then resume them. The tour really pauses and resumes them on the demo data.",
+    "done": "You paused Nabdi bookings and resumed them. The branch is accepting bookings again, and confirmed bookings didn't change.",
     "steps": {
-      "1": {
+      "status": {
         "title": "Bookings status",
-        "text": "Tap here to pause Nabdi bookings for a while."
+        "text": "This tour pauses bookings and resumes them on the demo data. Click \"Accepting bookings\" to pause them.",
+        "missing": "You can't pause bookings from this screen, but this is where you pause and resume them. Press Next to carry on."
       },
-      "2": {
+      "confirm": {
         "title": "How long",
-        "text": "Pick how long: one hour, until the end of the day, or until you turn it back on."
+        "text": "Pick how long: \"Until I resume it\", \"For 1 hour\" or \"Until end of day\". Then click \"Pause bookings\"."
       },
-      "3": {
-        "title": "Confirm",
-        "text": "Tap here to pause. Bookings already made stay as they are."
+      "banner": {
+        "title": "Bookings are paused",
+        "text": "While bookings are paused this banner shows, and patients can't see your slots on Nabdi. Press Next."
       },
-      "4": {
-        "title": "Bookings paused",
-        "text": "While bookings are paused this bar stays on top; resume from it in one tap."
+      "resume": {
+        "title": "Resume bookings",
+        "text": "Click \"Resume bookings\" so the branch accepts bookings again."
       }
     }
   },
@@ -124,147 +127,186 @@
   },
   "new-booking": {
     "title": "Book a new appointment",
+    "summary": "Book an appointment for a patient yourself, step by step: patient, service, doctor, time. The tour makes a real booking on the demo data.",
+    "done": "You booked a new appointment; it is \"Confirmed\" and the patient got the details on the channels you picked. Find it in \"List\" and \"Calendar\".",
     "steps": {
-      "1": {
+      "new": {
         "title": "New booking",
-        "text": "Tap here to book an appointment yourself, by phone or at the desk."
+        "text": "This tour makes a real booking on the demo data. Click \"New booking\"."
       },
-      "2": {
+      "patient": {
         "title": "Pick the patient",
-        "text": "Search by name or file number and pick the patient."
+        "text": "Pick the patient from the list, or search by name or file number."
       },
-      "3": {
+      "toService": {
+        "title": "Continue",
+        "text": "Click \"Continue\" to pick the service."
+      },
+      "service": {
         "title": "Pick the service",
-        "text": "Next you choose the service; its price shows in the summary."
+        "text": "Pick the service. Its length and price are under its name."
       },
-      "4": {
+      "toDoctor": {
+        "title": "Continue",
+        "text": "Click \"Continue\" to pick the doctor."
+      },
+      "doctor": {
         "title": "Pick the doctor",
-        "text": "You see the doctors who offer it and each one's next free time."
+        "text": "These doctors offer the service, each with their next free time. Pick one.",
+        "missing": "No doctor offers this service at the branch right now. Press Next to carry on."
       },
-      "5": {
+      "toTime": {
+        "title": "Continue",
+        "text": "Click \"Continue\" to pick the time."
+      },
+      "slot": {
         "title": "Pick the time",
-        "text": "Choose a day and time from the free slots only."
+        "text": "We picked the nearest day with a free time; change it from the days above if you like. Then click a free time.",
+        "missing": "This doctor has no free times right now. Press Next to carry on."
       },
-      "6": {
-        "title": "Confirm",
-        "text": "Press here after each step; on the last one it confirms the booking."
+      "toConfirm": {
+        "title": "Continue to confirm",
+        "text": "Click \"Continue to confirm\" to review the booking."
+      },
+      "book": {
+        "title": "Confirm the booking",
+        "text": "Check the details and pick where we send the appointment to the patient, then click \"Confirm booking\"."
+      },
+      "booked": {
+        "title": "Your new booking",
+        "text": "This is your new booking, \"Confirmed\". From this page you reschedule or cancel it, and check the patient in on the day. Press Finish."
       }
     }
   },
   "reschedule-cancel": {
-    "title": "Reschedule or cancel",
+    "title": "Reschedule or cancel a booking",
+    "summary": "Open a confirmed booking, move it to another time, then cancel it. The tour really changes and cancels a booking on the demo data.",
+    "done": "You moved the booking to a new time and we told the patient, then you cancelled it and its time opened up for others. All of it is in the booking activity.",
     "steps": {
-      "1": {
-        "title": "Bookings list",
-        "text": "Every booking is here; filter by date, status and clinic."
+      "open": {
+        "title": "Open the booking",
+        "text": "This tour reschedules a booking and cancels it on the demo data. These are the confirmed bookings: click the first one to open it.",
+        "missing": "There are no confirmed bookings right now. Press Next to carry on."
       },
-      "2": {
-        "title": "Open a booking",
-        "text": "Tap a booking to see its details."
-      },
-      "3": {
+      "reschedule": {
         "title": "Reschedule",
-        "text": "Tap here to move the appointment to another free time."
+        "text": "Click \"Reschedule\". On smaller screens it is under \"More actions\".",
+        "missing": "This booking can't be rescheduled right now. Press Next to carry on."
       },
-      "4": {
-        "title": "Cancel",
-        "text": "If the patient no longer wants it, tap here to cancel."
+      "slot": {
+        "title": "The new time",
+        "text": "Pick a day at the top, then click a free time."
       },
-      "5": {
-        "title": "Confirm cancelling",
-        "text": "Check the appointment, then tap here to confirm."
+      "save": {
+        "title": "Save the time",
+        "text": "Keep \"Tell the patient about the new time\" ticked so they get it, and click \"Save new time\"."
+      },
+      "cancel": {
+        "title": "Cancel the booking",
+        "text": "If the patient doesn't want the appointment at all, click \"Cancel booking\".",
+        "missing": "This booking can't be cancelled right now. Press Next to carry on."
+      },
+      "confirm": {
+        "title": "Confirm the cancellation",
+        "text": "Click \"Yes, cancel it\". We tell the patient and the time opens up for others."
       }
     }
   },
   "check-in": {
     "title": "Check a patient in",
+    "summary": "Check in a patient who arrived; they move to the doctor's waiting list. The tour makes a real check-in on the demo data.",
+    "done": "You checked the patient in; they are in \"Waiting\" for their doctor, and you send them in from there when it's their turn.",
     "steps": {
-      "1": {
-        "title": "Today's check-ins",
-        "text": "Follow today's patients from arrival until they're done."
+      "checkin": {
+        "title": "The patient is here",
+        "text": "This tour checks a patient in on the demo data. Click \"Check in\" on the first patient in \"Expected\".",
+        "missing": "No patients are expected today. When there is an appointment, it shows here with a check-in button. Press Next to carry on."
       },
-      "2": {
-        "title": "Expected",
-        "text": "Patients booked today who haven't arrived yet."
+      "confirm": {
+        "title": "Booking code",
+        "text": "At the clinic you scan the booking code on the patient's phone or type it; here we typed it for you. Click \"Check in\"."
       },
-      "3": {
-        "title": "Check in",
-        "text": "When the patient arrives, tap here to check them in."
-      },
-      "4": {
-        "title": "Check-in code",
-        "text": "Ask for the patient's code or scan it, then enter it here."
-      },
-      "5": {
+      "waiting": {
         "title": "Waiting",
-        "text": "Checked-in patients move here; send them in from this column."
+        "text": "The patient moved here and waits for the doctor; you send them in from their card when it's their turn. Press Finish."
       }
     }
   },
   "no-show": {
     "title": "Mark a no-show",
+    "summary": "Mark a patient who is more than 15 minutes late as a no-show. The tour really marks one on the demo data.",
+    "done": "You marked the patient as a no-show and the appointment is closed. They are notified and can dispute it within 48 hours.",
     "steps": {
-      "1": {
-        "title": "Expected",
-        "text": "Patients due today who haven't arrived."
+      "late": {
+        "title": "A late patient",
+        "text": "This tour marks a no-show on the demo data. 15 minutes after the slot a \"No-show\" button shows: click it on the first late patient.",
+        "missing": "No patient is 15 minutes late right now; when someone is, a \"No-show\" button shows on their card. Press Next to carry on."
       },
-      "2": {
-        "title": "No-show",
-        "text": "Once a patient is 15 minutes late this button shows; tap it to mark a no-show."
-      },
-      "3": {
+      "confirm": {
         "title": "Confirm",
-        "text": "Tap here to confirm; the booking closes as a no-show."
+        "text": "Click \"Yes, mark no-show\". We tell the patient and close the appointment."
       }
     }
   },
   "case-plan": {
-    "title": "Open a case and build a plan",
+    "title": "Open a case and write a treatment plan",
+    "summary": "Open the case of the patient who is with the doctor, add a service to the treatment plan and send it so the patient approves and pays. The tour really adds and sends on the demo data.",
+    "done": "You saw the case and its treatment plan. If you added a service and sent the plan, the case is \"Waiting for patient approval\" and we remind the patient until they approve and pay.",
     "steps": {
-      "1": {
-        "title": "In session",
-        "text": "Patients with the doctor right now."
-      },
-      "2": {
+      "case": {
         "title": "Open the case",
-        "text": "Tap here to open the patient's case and write the plan."
+        "text": "These patients are with the doctor now. Click \"Case\" to open the patient's case.",
+        "missing": "No patient with a case is with the doctor right now. Press Next to carry on."
       },
-      "3": {
-        "title": "Add a service",
-        "text": "Tap here to add services and sessions to the plan."
-      },
-      "4": {
+      "plan": {
         "title": "Treatment plan",
-        "text": "Review the services, sessions and price before you send it."
+        "text": "This is the treatment plan: services, sessions, price per session and total. The doctor writes it and sends it to the patient to approve and pay."
       },
-      "5": {
-        "title": "Save draft",
-        "text": "Not done yet? Tap here and finish later."
+      "add": {
+        "title": "Add a service",
+        "text": "This tour adds a service and sends the plan on the demo data. Click \"Add service\".",
+        "missing": "The plan is locked right now because it was sent to the patient. Press Next to carry on."
       },
-      "6": {
+      "service": {
+        "title": "Pick the service",
+        "text": "Pick a service from your Nabdi-approved list."
+      },
+      "addLine": {
+        "title": "Add to the plan",
+        "text": "You can change the sessions and the price per session within the allowed range. Click \"Add to plan\"."
+      },
+      "send": {
         "title": "Send the plan",
-        "text": "Tap here to send the plan to the patient to approve and pay."
+        "text": "Click \"Send plan to patient\"."
+      },
+      "sendConfirm": {
+        "title": "Confirm sending",
+        "text": "Check the total and what you earn, then click \"Send plan\". The patient gets it, approves and pays on Nabdi."
       }
     }
   },
   "pay-at-clinic": {
     "title": "Pay at the clinic",
+    "summary": "The patient pays the treatment plan at the clinic: they scan the payment code with their phone or pay cash. The tour records a real cash payment on the demo data.",
+    "done": "You recorded a cash payment and the case is \"Paid\". The Nabdi commission goes on your monthly invoice.",
     "steps": {
-      "1": {
+      "pay": {
+        "title": "Paying here?",
+        "text": "This tour records a cash payment on the demo data. Click \"Pay at clinic\".",
+        "missing": "No case has a plan waiting to be paid right now. Press Next to carry on."
+      },
+      "code": {
         "title": "Payment code",
-        "text": "The patient scans this code or enters it on their phone to pay."
+        "text": "The patient scans this code with their phone and pays; the page updates by itself. The code expires after 10 minutes. Press Next."
       },
-      "2": {
-        "title": "New code",
-        "text": "A code expires after 10 minutes; get a new one here."
+      "cash": {
+        "title": "Cash payment",
+        "text": "Paid you in cash? Click \"Record a cash payment\".",
+        "missing": "This case is already paid. Press Next to carry on."
       },
-      "3": {
-        "title": "Cash",
-        "text": "If the patient pays cash, tap here to record it."
-      },
-      "4": {
-        "title": "Amount",
-        "text": "Enter the amount you received; it must match the plan total."
+      "record": {
+        "title": "Record the payment",
+        "text": "The amount must match the plan total, and we filled it in. Pick who received it and click \"Record payment\"."
       }
     }
   }

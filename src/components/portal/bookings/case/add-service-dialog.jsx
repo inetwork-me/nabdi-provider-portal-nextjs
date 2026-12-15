@@ -94,7 +94,7 @@ export function AddServiceDialog({ open, onOpenChange, services = [], onAdd, pen
           <SearchInput value={q} onChange={(e) => setQ(e.target.value)} placeholder={t('search')} shortcut={false} />
           <div className="max-h-[248px] overflow-y-auto pe-1" role="region" aria-label={t('services')} tabIndex={-1}>
             {list.length ? (
-              <RadioGroup value={svcId} onValueChange={pickService} aria-label={t('services')} className="gap-3">
+              <RadioGroup data-tour="addservice-list" value={svcId} onValueChange={pickService} aria-label={t('services')} className="gap-3">
                 {list.map((s) => (
                   <ChoiceRow
                     key={s.id}
@@ -168,7 +168,7 @@ export function AddServiceDialog({ open, onOpenChange, services = [], onAdd, pen
               {t('cancel')}
             </Button>
           </ResponsiveDialogClose>
-          <Button onClick={submit} disabled={!canAdd} loading={pending}>
+          <Button data-tour="addservice-confirm" onClick={submit} disabled={!canAdd} loading={pending}>
             {t('confirm')}
           </Button>
         </ResponsiveDialogFooter>

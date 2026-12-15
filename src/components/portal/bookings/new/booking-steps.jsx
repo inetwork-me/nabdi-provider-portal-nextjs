@@ -80,7 +80,7 @@ export function PatientStep({ patients, value, onChange }) {
       </div>
       <SearchInput shortcut={false} value={q} onChange={(e) => setQ(e.target.value)} placeholder={t('search')} aria-label={t('search')} />
       {shown.length ? (
-        <RadioGroup value={value ?? ''} onValueChange={onChange} aria-label={t('results')} className="grid gap-3 lg:grid-cols-2">
+        <RadioGroup data-tour="booking-patient-list" value={value ?? ''} onValueChange={onChange} aria-label={t('results')} className="grid gap-3 lg:grid-cols-2">
           {shown.map((p) => (
             <RadioCard
               key={p.id}
@@ -111,7 +111,7 @@ export function ServiceStep({ services, value, onChange }) {
       <StepTitle>{t('title')}</StepTitle>
       <SearchInput shortcut={false} value={q} onChange={(e) => setQ(e.target.value)} placeholder={t('search')} aria-label={t('search')} />
       {hits.length ? (
-        <RadioGroup value={value ?? ''} onValueChange={onChange} aria-label={t('list')} className="grid gap-3 lg:grid-cols-2">
+        <RadioGroup data-tour="booking-service-list" value={value ?? ''} onValueChange={onChange} aria-label={t('list')} className="grid gap-3 lg:grid-cols-2">
           {hits.map((x) => (
             <RadioCard
               key={x.id}
@@ -141,7 +141,7 @@ export function DoctorStep({ doctors, nextFree, loading, value, onChange }) {
       {loading ? (
         <ListSkeleton rows={Math.max(1, doctors.length)} label={tl('loading')} />
       ) : (
-        <RadioGroup value={value ?? ''} onValueChange={onChange} aria-label={t('list')} className="grid gap-3 lg:grid-cols-2">
+        <RadioGroup data-tour="booking-doctor-list" value={value ?? ''} onValueChange={onChange} aria-label={t('list')} className="grid gap-3 lg:grid-cols-2">
           {doctors.map((d) => {
             const nf = nextFree?.[d.id]
             return (

@@ -323,7 +323,7 @@ function CaseBody({ c, services, receivers = [], role }) {
             {t('case.payHere.button')}
           </Button>
         ) : (
-          <Button variant="outline" size="sm" className="w-full" asChild>
+          <Button data-tour="case-pay" variant="outline" size="sm" className="w-full" asChild>
             <Link href={`/bookings/cases/${c.id}/pay`}>
               <Icon name="scan" />
               {t('case.payHere.button')}

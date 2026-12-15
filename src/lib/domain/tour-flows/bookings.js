@@ -21,77 +21,92 @@ export const BOOKINGS_TOURS = [
     id: 3,
     key: 'new-booking',
     module: 'bookings',
-    // v2 mechanical conversion: every step is a read-only 'manual' step with its Wave 7 copy. Re-author (docs/TOURS.md).
+    pages: ['/bookings/new'],
+    // v2 authored: books a walk-in for a patient through the 5-step form, for real on the demo data (a new booking).
     steps: [
-      { key: '1', route: '/bookings', target: 'page-primary', advanceOn: 'manual' },
-      { key: '2', route: '/bookings/new', target: 'booking-patient', advanceOn: 'manual' },
-      { key: '3', route: '/bookings/new', target: 'booking-service', advanceOn: 'manual' },
-      { key: '4', route: '/bookings/new', target: 'booking-doctor', advanceOn: 'manual' },
-      { key: '5', route: '/bookings/new', target: 'booking-time', advanceOn: 'manual' },
-      { key: '6', route: '/bookings/new', target: 'booking-confirm', advanceOn: 'manual' },
+      { key: 'new', route: '/bookings', target: 'page-primary', advanceOn: 'route', path: '/bookings/new' },
+      { key: 'patient', target: 'booking-patient-list', advanceOn: 'click' },
+      { key: 'toService', target: 'booking-confirm', advanceOn: 'click' },
+      { key: 'service', target: 'booking-service-list', advanceOn: 'click' },
+      { key: 'toDoctor', target: 'booking-confirm', advanceOn: 'click' },
+      { key: 'doctor', target: 'booking-doctor-list', advanceOn: 'click' },
+      { key: 'toTime', target: 'booking-confirm', advanceOn: 'click' },
+      // A free time slot (booked ones are aria-disabled and stay clickable, so they must not count); the ring sits on the
+      // first free one, a click on any free one ends the step.
+      { key: 'slot', target: '[data-tour="booking-time"] [data-slot="time-slot"]:not([aria-disabled="true"])', advanceOn: 'click' },
+      { key: 'toConfirm', target: 'booking-confirm', advanceOn: 'click' },
+      { key: 'book', target: 'booking-confirm', advanceOn: 'gone' },
+      { key: 'booked', target: 'booking-status', advanceOn: 'manual' },
     ],
   },
   {
     id: 4,
     key: 'reschedule-cancel',
     module: 'bookings',
-    // v2 mechanical conversion: every step is a read-only 'manual' step with its Wave 7 copy. Re-author (docs/TOURS.md).
+    pages: ['/bookings/list', '/bookings/:id'],
+    // v2 authored: opens the first confirmed booking, moves it to another slot, then cancels it (real changes).
     steps: [
-      { key: '1', route: '/bookings/list', target: 'tab-list', advanceOn: 'manual' },
-      { key: '2', route: '/bookings/list', target: 'booking-row', advanceOn: 'manual' },
-      { key: '3', route: '/bookings/:booking', target: 'page-secondary', advanceOn: 'manual' },
-      { key: '4', route: '/bookings/:booking', target: 'booking-cancel', advanceOn: 'manual' },
-      { key: '5', route: '/bookings/:booking', target: 'cancel-confirm', advanceOn: 'manual', optional: true, waitFor: 1500 },
+      // The row is a stretched link over the cells, so the click lands on the link, not on the ringed cell: the step ends
+      // when the booking page shows.
+      { key: 'open', route: '/bookings/list?status=confirmed', target: 'booking-row', advanceOn: 'open', selector: '[data-tour="booking-status"]' },
+      // Below 1024 «غيّر الموعد» sits in the ⋯ menu: the step ends when the dialog's slots show, however it was opened.
+      { key: 'reschedule', target: 'page-secondary', advanceOn: 'open', selector: '[data-tour="reschedule-slots"]' },
+      { key: 'slot', target: '[data-tour="reschedule-slots"] [data-slot="time-slot"]:not([aria-disabled="true"])', advanceOn: 'click' },
+      { key: 'save', target: 'reschedule-save', advanceOn: 'gone' },
+      { key: 'cancel', target: 'booking-cancel', advanceOn: 'click' },
+      { key: 'confirm', target: 'cancel-confirm', advanceOn: 'gone' },
     ],
   },
   {
     id: 5,
     key: 'check-in',
     module: 'bookings',
-    // v2 mechanical conversion: every step is a read-only 'manual' step with its Wave 7 copy. Re-author (docs/TOURS.md).
+    // v2 authored: checks in the first expected patient (the booking code is prefilled on the demo) → Waiting.
     steps: [
-      { key: '1', route: '/bookings/check-ins', target: 'tab-checkIns', advanceOn: 'manual' },
-      { key: '2', route: '/bookings/check-ins', target: 'board-expected', advanceOn: 'manual' },
-      { key: '3', route: '/bookings/check-ins', target: 'board-checkin', advanceOn: 'manual' },
-      { key: '4', route: '/bookings/check-ins', target: 'checkin-code', advanceOn: 'manual', optional: true, waitFor: 1500 },
-      { key: '5', route: '/bookings/check-ins', target: 'board-waiting', advanceOn: 'manual' },
+      { key: 'checkin', route: '/bookings/check-ins', target: 'board-checkin', advanceOn: 'click' },
+      { key: 'confirm', target: 'checkin-confirm', advanceOn: 'gone', avoid: 'checkin-code' },
+      { key: 'waiting', target: 'board-waiting', advanceOn: 'manual' },
     ],
   },
   {
     id: 6,
     key: 'no-show',
     module: 'bookings',
-    // v2 mechanical conversion: every step is a read-only 'manual' step with its Wave 7 copy. Re-author (docs/TOURS.md).
+    // v2 authored: marks the first patient who is 15+ minutes late as a no-show (a real change).
     steps: [
-      { key: '1', route: '/bookings/check-ins', target: 'board-expected', advanceOn: 'manual' },
-      { key: '2', route: '/bookings/check-ins', target: 'board-noshow', advanceOn: 'manual' },
-      { key: '3', route: '/bookings/check-ins', target: 'noshow-confirm', advanceOn: 'manual', optional: true, waitFor: 1500 },
+      { key: 'late', route: '/bookings/check-ins', target: 'board-noshow', advanceOn: 'click' },
+      { key: 'confirm', target: 'noshow-confirm', advanceOn: 'gone' },
     ],
   },
   {
     id: 7,
     key: 'case-plan',
     module: 'bookings',
-    // v2 mechanical conversion: every step is a read-only 'manual' step with its Wave 7 copy. Re-author (docs/TOURS.md).
+    pages: ['/bookings/cases/:id'],
+    // v2 authored: opens the in-session patient's case, adds a service to the plan and sends it (real changes).
+    // Front desk (open-case-only) gets the first two steps: open the case and see the plan.
     steps: [
-      { key: '1', route: '/bookings/check-ins', target: 'board-insession', advanceOn: 'manual' },
-      { key: '2', route: '/bookings/check-ins', target: 'board-case', advanceOn: 'manual' },
-      { key: '3', route: '/bookings/cases/:case', target: 'plan-add', advanceOn: 'manual', needs: 'full' },
-      { key: '4', route: '/bookings/cases/:case', target: 'plan-table', advanceOn: 'manual', needs: 'full' },
-      { key: '5', route: '/bookings/cases/:case', target: 'page-secondary', advanceOn: 'manual', needs: 'full' },
-      { key: '6', route: '/bookings/cases/:case', target: 'page-primary', advanceOn: 'manual', needs: 'full' },
+      { key: 'case', route: '/bookings/check-ins', target: 'board-case', advanceOn: 'click' },
+      { key: 'plan', target: 'plan-table', advanceOn: 'manual' },
+      { key: 'add', target: 'plan-add', advanceOn: 'click', needs: 'full' },
+      { key: 'service', target: 'addservice-list', advanceOn: 'click', needs: 'full' },
+      { key: 'addLine', target: 'addservice-confirm', advanceOn: 'gone', needs: 'full' },
+      { key: 'send', target: 'page-primary', advanceOn: 'click', needs: 'full' },
+      { key: 'sendConfirm', target: 'sendplan-confirm', advanceOn: 'gone', needs: 'full' },
     ],
   },
   {
     id: 8,
     key: 'pay-at-clinic',
     module: 'bookings',
-    // v2 mechanical conversion: every step is a read-only 'manual' step with its Wave 7 copy. Re-author (docs/TOURS.md).
+    pages: ['/bookings/cases/:id/pay'],
+    // v2 authored: from a case to its pay page, then records a cash payment (the case turns paid).
     steps: [
-      { key: '1', route: '/bookings/cases/:payCase/pay', target: 'pay-code', advanceOn: 'manual' },
-      { key: '2', route: '/bookings/cases/:payCase/pay', target: 'pay-newcode', advanceOn: 'manual' },
-      { key: '3', route: '/bookings/cases/:payCase/pay', target: 'pay-cash', advanceOn: 'manual' },
-      { key: '4', route: '/bookings/cases/:payCase/pay', target: 'cash-amount', advanceOn: 'manual', optional: true, waitFor: 1500 },
+      { key: 'pay', route: '/bookings/cases/:payCase', target: 'case-pay', advanceOn: 'click' },
+      // Routed too, so an explained first step (no plan to pay yet) still lands on the pay page.
+      { key: 'code', route: '/bookings/cases/:payCase/pay', target: 'pay-code', advanceOn: 'manual' },
+      { key: 'cash', target: 'pay-cash', advanceOn: 'click' },
+      { key: 'record', target: 'cash-confirm', advanceOn: 'gone', avoid: 'cash-amount' },
     ],
   },
 ]

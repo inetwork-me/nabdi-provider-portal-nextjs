@@ -52,7 +52,7 @@ export function SendPlanDialog({ open, onOpenChange, name, sex = 'other', totals
               {t('cancel')}
             </Button>
           </ResponsiveDialogClose>
-          <Button onClick={onConfirm} loading={pending}>
+          <Button data-tour="sendplan-confirm" onClick={onConfirm} loading={pending}>
             {t('confirm')}
           </Button>
         </ResponsiveDialogFooter>

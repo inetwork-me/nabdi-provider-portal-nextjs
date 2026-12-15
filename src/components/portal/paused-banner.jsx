@@ -28,14 +28,14 @@ export function PausedBanner({ onResume, resumeDisabledReason, className }) {
       {resumeDisabledReason ? (
         <SimpleTooltip label={resumeDisabledReason}>
           <span tabIndex={0} className="inline-flex shrink-0 rounded-md outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50 max-md:w-full">
-            <Button disabled aria-description={resumeDisabledReason} className="max-md:w-full">
+            <Button data-tour="paused-resume" disabled aria-description={resumeDisabledReason} className="max-md:w-full">
               <Icon name="refresh" size={16} />
               {t('resume')}
             </Button>
           </span>
         </SimpleTooltip>
       ) : (
-        <Button onClick={onResume} className="shrink-0">
+        <Button data-tour="paused-resume" onClick={onResume} className="shrink-0">
           <Icon name="refresh" size={16} />
           {t('resume')}
         </Button>
