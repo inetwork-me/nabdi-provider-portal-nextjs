@@ -4,7 +4,7 @@ import { readCollection } from './store'
 import { ROLES, access, can, hiddenModulesFor, overridesFrom, setAccessOverrides } from '@/lib/domain/roles'
 import { shellCounts } from '@/lib/domain/counts'
 import { combinedStatus, effectiveStatus } from '@/lib/domain/pause'
-import { closingModulesOf, isActiveUser, openHomeCareItems } from '@/lib/domain/settings'
+import { closingModulesOf, isActiveUser, openHomeCareVisits } from '@/lib/domain/settings'
 import { nowFor } from './clock'
 import { expireStaleRequests } from './bookings'
 import { isDemo } from '@/lib/demo'
@@ -74,7 +74,7 @@ export async function getSession() {
   // Closing for the scope: not hidden, and no branch in scope has the module fully on.
   const closingModules = Object.keys(closingBranchIds).filter((m) => !hiddenModules.includes(m) && inScope.every((b) => (b.modulesOff ?? []).includes(m)))
   const closingBranches = Object.fromEntries(
-    Object.entries(closingBranchIds).map(([m, ids]) => [m, ids.map((id) => ({ id, name: inScope.find((b) => b.id === id)?.name ?? null, openVisits: openHomeCareItems(id, visits, plans) }))]),
+    Object.entries(closingBranchIds).map(([m, ids]) => [m, ids.map((id) => ({ id, name: inScope.find((b) => b.id === id)?.name ?? null, openVisits: openHomeCareVisits(id, visits) }))]),
   )
   // Requests past their 15-min window drop out of the Bookings badge (lazy expiry; never writes with the fixed clock).
   await expireStaleRequests(now)

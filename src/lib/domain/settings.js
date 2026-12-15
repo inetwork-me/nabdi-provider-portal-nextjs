@@ -37,6 +37,8 @@ export const HC_OPEN_VISITS = ['awaiting-assignment', 'assigned', 'on-the-way', 
 export const HC_OPEN_PLANS = ['active', 'paused']
 export const openHomeCareItems = (branchId, visits = [], plans = []) =>
   visits.filter((v) => v.branchId === branchId && HC_OPEN_VISITS.includes(v.status)).length + plans.filter((p) => p.branchId === branchId && HC_OPEN_PLANS.includes(p.status)).length
+/** The count shown as «فيه 4 زيارات مفتوحة» (closing alert, branch sheet): open visits only; plans still keep the mode on. */
+export const openHomeCareVisits = (branchId, visits = []) => visits.filter((v) => v.branchId === branchId && HC_OPEN_VISITS.includes(v.status)).length
 /**
  * Modules a branch keeps in «closing down» mode (M3): switched off (modulesOff) but with open items → ['home-care'] or [].
  * In this mode the module stays in the nav and its pages load, finishing actions work, and every create is refused.

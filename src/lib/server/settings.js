@@ -12,7 +12,7 @@ import { isBookable } from '@/lib/domain/services'
 import {
   BOOKING_CHANNELS, CITIES, CITY_NAMES, CLINICS_FIRST, FACILITY_TYPES, LOCKED, PAYMENT_METHODS, PREF_CHANNELS, PREF_GROUPS, QUIET_TIMES,
   USERS_PER_PAGE, assignableBranches, branchModulesLabel, branchStatus, channelOnAnywhere, doctorLine, facilityPrefs, inviteDaysLeft,
-  isLastAdmin, isOrgAdmin, manageError, maskUserMobile, methodOn, mobileLast4, modulesOf, nabdiSwitch, openHomeCareItems, otpState, payoutNote, prefsFor,
+  isLastAdmin, isOrgAdmin, manageError, maskUserMobile, methodOn, mobileLast4, modulesOf, nabdiSwitch, openHomeCareItems, openHomeCareVisits, otpState, payoutNote, prefsFor,
   rolesAssignable, sortUsers, userStatus,
 } from '@/lib/domain/settings'
 import { effectiveStatus } from '@/lib/domain/pause'
@@ -96,7 +96,7 @@ export async function branchesPage(s) {
       district: b.district ?? null, licence: b.licence ?? null, status: branchStatus(b, effectiveStatus(b.bookingsStatus, now)),
       clinics: clinics.filter((c) => c.branchId === b.id).length, modulesOff: b.modulesOff ?? [], modules: modulesOf(b.modulesOff ?? []),
       modulesLabel: branchModulesLabel(b.modulesOff), channelsOff: b.channelsOff ?? [],
-      openVisits: openHomeCareItems(b.id, visits, plans),
+      openVisits: openHomeCareVisits(b.id, visits),
       canEdit: rights.branches && (rights.orgAdmin || mine.has(b.id)),
     })),
     cities: CITIES.map((k) => ({ key: k, name: CITY_NAMES[k] })),
