@@ -30,7 +30,6 @@ import {
 } from '@/components/nabdi/responsive-dialog'
 import { CHANNEL_ORDER, ltr, openPrint, sexOf, useFinanceFormat } from './format'
 
-const PROFILE = ['sms', 'whatsapp', 'app', 'email']
 
 /** sentChannels: { sms: at, … } (invoiceDetail) — or derive it from sends[] with sentFrom(). */
 export function sentFrom(sends = []) {

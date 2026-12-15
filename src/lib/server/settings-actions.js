@@ -93,9 +93,13 @@ export async function saveFacility({ body, s, now, user }) {
   return { org: f, lastEdit: { at: now, by: { id: user.id, name: user.name } } }
 }
 /** logo: { file: {name,size,type} | null (remove) }. photo: { file } adds one, { remove: index } drops one (max 8). */
+// v1.1 #2 Logo Tile copy «صورة مربعة PNG أو SVG · حتى 2 ميجا». Only file metadata is stored here; a real upload
+// backend must sanitise SVG before serving it.
+export const LOGO_TYPES = ['image/png', 'image/svg+xml']
+export const LOGO_MAX_BYTES = 2 * 1024 * 1024
 export async function saveLogo({ body, s, now, user }) {
   requireOrgAdmin(s)
-  const logo = body.file === null ? null : fileMeta(body.file, { types: IMAGE_TYPES, max: IMAGE_MAX_BYTES })
+  const logo = body.file === null ? null : fileMeta(body.file, { types: LOGO_TYPES, max: LOGO_MAX_BYTES })
   await updateCollection('org', (org) => ({ ...org, logo, lastEdit: { at: now, by: user.id } }))
   return { logo }
 }

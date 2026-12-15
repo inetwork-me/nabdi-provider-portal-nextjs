@@ -46,8 +46,8 @@ import { hijriShort } from '@/components/portal/services/shared/format'
 import { SettingsHead } from './section-head'
 
 const camel = (k) => k.replace(/-([a-z])/g, (_, c) => c.toUpperCase())
-// The logo route stores PNG / JPEG only (settings-actions saveLogo), so the picker offers PNG (≤ 2 MB, DS hint).
-const LOGO_PICK_TYPES = ['image/png']
+// DS hint «PNG أو SVG · حتى 2 ميجا»; the logo route takes the same (settings-actions LOGO_TYPES).
+const LOGO_PICK_TYPES = ['image/png', 'image/svg+xml']
 
 function formOf(org, locale) {
   return {
