@@ -44,7 +44,7 @@ function Status({ children }) {
 
 function StatsSk() {
   return (
-    <div className="grid grid-cols-2 gap-4 lg:grid-cols-4">
+    <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
       {Array.from({ length: 4 }, (_, i) => (
         <Card key={i} className="min-h-[160px] gap-3 md:p-5">
           <Skeleton className="h-3 w-24" />

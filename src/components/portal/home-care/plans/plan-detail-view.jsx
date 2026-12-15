@@ -41,7 +41,7 @@ function Stats({ detail, today }) {
     { key: 'value', icon: 'wallet-money', label: t('value'), value: f.amount(stats.total), caption: <bdi>{t('valueSub', { count: stats.count, price: f.amount(stats.perSessionHalalas) })}</bdi> },
   ]
   return (
-    <div className="grid grid-cols-2 gap-4 lg:grid-cols-4">
+    <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
       {items.map((x) => (
         <StatCard key={x.key} data-stat={x.key} label={x.label} icon={x.icon} value={x.value} caption={x.caption} />
       ))}

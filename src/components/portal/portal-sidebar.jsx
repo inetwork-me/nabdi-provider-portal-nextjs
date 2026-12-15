@@ -7,6 +7,8 @@
 // Groups (gap 0.5; 16 between groups): label p-2 Label xs muted (FIGMA) + DS Sidebar Items; counts = Badge primary,
 // soft — SOLID on the active item (FIGMA). Spacer → user card (p-2 gap-2.5 rounded-md border): Avatar sm initials +
 // name/role + `more`; the whole card opens the User menu (Logout lives there).
+// v1.1 #10 (Shell 75:5993 / EN 79:5734): a module «closing down» for the scope (`closingModules`) hides its count and
+// shows Badge Warning Soft «مقفلة» / "Closing" in the count slot; the item's tooltip (above, as drawn) = `homeCare.closingTip`.
 import * as React from 'react'
 import Image from 'next/image'
 import { useLocale, useTranslations } from 'next-intl'
@@ -51,8 +53,9 @@ export function branchLine(provider, branches, branchId, locale) {
 }
 
 /** Sidebar Item with the portal count rule (solid badge when active). Same box as the DS Sidebar Item. */
-function PortalNavItem({ item, label, count, active }) {
-  return (
+function PortalNavItem({ item, label, count, active, closing }) {
+  const tn = useTranslations('shell.nav')
+  const link = (
     <Link
       href={item.href}
       data-slot="sidebar-item"
@@ -66,13 +69,32 @@ function PortalNavItem({ item, label, count, active }) {
       <span className={cn('min-w-0 flex-1 truncate', active ? 'type-label-sm text-sidebar-accent-foreground' : 'type-body-sm text-sidebar-foreground')}>
         {label}
       </span>
-      {count != null && count !== 0 && (
-        <Badge variant="primary" tone={active ? 'solid' : 'soft'} className="ms-auto shrink-0 tabular-nums">
-          {count}
+      {closing ? (
+        <Badge variant="warning" tone="soft" className="ms-auto shrink-0">
+          {tn('closing')}
         </Badge>
+      ) : (
+        count != null &&
+        count !== 0 && (
+          <Badge variant="primary" tone={active ? 'solid' : 'soft'} className="ms-auto shrink-0 tabular-nums">
+            {count}
+          </Badge>
+        )
       )}
     </Link>
   )
+  if (!closing) return link
+  return (
+    <SimpleTooltip label={closing}>
+      {link}
+    </SimpleTooltip>
+  )
+}
+
+/** v1.1 #10: tooltip text of a closing module (`<ns>.closingTip`); only Home care can close down today. */
+export function useClosingTip() {
+  const t = useTranslations()
+  return (module) => (module === 'home-care' ? t('homeCare.closingTip') : null)
 }
 
 export function PortalSidebar({
@@ -80,6 +102,7 @@ export function PortalSidebar({
   activeHref,
   pathname: pathnameProp,
   hiddenModules = [],
+  closingModules = [],
   onCollapse,
   collapseLabel,
   provider = DEMO_PROVIDER,
@@ -99,6 +122,7 @@ export function PortalSidebar({
   const groups = visibleGroups(hiddenModules)
   const endSide = useEndSide()
   const collapse = collapseLabel ?? t('collapse')
+  const closingTip = useClosingTip()
 
   return (
     <aside
@@ -142,7 +166,14 @@ export function PortalSidebar({
               {g.label[locale]}
             </div>
             {g.items.map((i) => (
-              <PortalNavItem key={i.module} item={i} label={i.label[locale]} count={counts[i.module]} active={isActive(current, i.href)} />
+              <PortalNavItem
+                key={i.module}
+                item={i}
+                label={i.label[locale]}
+                count={counts[i.module]}
+                active={isActive(current, i.href)}
+                closing={closingModules.includes(i.module) ? closingTip(i.module) : null}
+              />
             ))}
           </div>
         ))}

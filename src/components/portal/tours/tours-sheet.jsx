@@ -1,10 +1,10 @@
 'use client'
 
-// «كل الجولات (N)» (Wave 7, map Q20, D8): DS Sheet from the logical end, the role's tours grouped by module
-// (TOUR_MODULES order), each row = TourRow. Not drawn in Figma: built from DS parts (Sheet + Badge + Button +
-// Separator + IconTile) like the Help tours card it opens from.
+// «كل الجولات (N)» (Wave 7, map Q20, D8; v1.1 #11 drawn: C AR 2042:17828 / EN 2045:17548): DS Sheet from the logical
+// end with the description, the role's tours grouped by module (TOUR_MODULES order: البوابة / الحجوزات / الإعدادات…),
+// each row = TourRow (Sheet + Badge + Button + Separator + IconTile).
 // TourRow is shared with the Help card: icon · title · «3 دقايق · 5 خطوات» · role badges (Q19, with the scope word for
-// partial roles) · «خلصتها» badge when done · outline button «ابدأ» / «كمّل» (running) / «عيدها» (done).
+// partial roles) · «خلصتها» Badge Success Soft (no icon, as drawn) when done · outline button «ابدأ» / «كمّل» (running) / «عيدها» (done).
 import * as React from 'react'
 import { useLocale, useTranslations } from 'next-intl'
 import { ROLES, ROLE_LABELS } from '@/lib/domain/roles'
@@ -46,12 +46,7 @@ export function TourRow({ row, onStart, disabled, className }) {
       <div className="flex min-w-0 flex-1 flex-col gap-1.5">
         <div className="flex flex-wrap items-center gap-2">
           <span className="type-label-sm text-foreground">{title}</span>
-          {row.done && (
-            <Badge variant="success">
-              <Icon name="tick-circle" />
-              {t('done')}
-            </Badge>
-          )}
+          {row.done && <Badge variant="success">{t('done')}</Badge>}
         </div>
         <span className="type-caption text-muted-foreground">
           {t('metaSteps', { duration: t('duration', { minutes: row.minutes }), steps: t('stepCount', { n: row.steps }) })}

@@ -96,7 +96,8 @@ export function TourProvider({ initial = null, children }) {
       if (!key) return
       post('tour-end', { tour: key, outcome }, { refresh: false, silent: true }).catch(() => {})
       setTour(null)
-      if (outcome === 'done') notify.success(t('finished.title'), { description: t('finished.body') })
+      // v1.1 #11 (C 2042:18014 / EN 2045:17728): the done toast is drawn with the info icon.
+      if (outcome === 'done') notify.info(t('finished.title'), { description: t('finished.body') })
       const back = returnFocus.current
       returnFocus.current = null
       // A page dialog still open under the step keeps focus (its trap resumes): land inside it, not behind it.

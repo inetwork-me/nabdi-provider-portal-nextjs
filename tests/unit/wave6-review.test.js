@@ -145,7 +145,7 @@ describe('B1: only an all-branch admin hands out the admin role / all branches; 
     const hcAr = JSON.parse(readFileSync('messages/ar/homeCare.json', 'utf8'))
     const hcEn = JSON.parse(readFileSync('messages/en/homeCare.json', 'utf8'))
     expect(hcAr.closingTip).toBe('الرعاية المنزلية مقفلة بهالفرع، الزيارات المفتوحة بس تكمل')
-    expect(hcEn.closingTip).toBe('Home care is off for this branch; only open visits carry on')
+    expect(hcEn.closingTip).toBe('Home care is closed at this branch. Open visits will still finish.') // v1.1 #10 Figma 79:5734
   })
 })
 

@@ -151,8 +151,7 @@ export function ShiftSheet({ draft, onOpenChange, staffOptions = [], branch, bra
           </Field>
           <Field>
             <FieldLabel htmlFor={`${id}-day`}>{t('day')}</FieldLabel>
-            <DateField id={`${id}-day`} value={f.date} onChange={(v) => set({ date: v })} today={today} disabled={edit} aria-label={t('day')} invalid={probe.error === 'closedDay'} />
-            {f.date && <span className="type-caption text-muted-foreground">{hijriDayLabel(f.date, locale, { year: true })}</span>}
+            <DateField id={`${id}-day`} value={f.date} onChange={(v) => set({ date: v })} display="long" today={today} disabled={edit} aria-label={t('day')} invalid={probe.error === 'closedDay'} />
           </Field>
           <Field>
             <span id={`${id}-type`} className="type-label-sm text-foreground">

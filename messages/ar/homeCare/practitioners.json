@@ -83,7 +83,7 @@
       "areas": "{sex, select, f {الأحياء اللي تغطيها} other {الأحياء اللي يغطيها}}",
       "areasPlaceholder": "اختر الأحياء",
       "areasSearch": "دوّر على حي",
-      "areasEmpty": "ما فيه حي بهالاسم",
+      "areasEmpty": "ما لقينا حي بهالاسم",
       "services": "{sex, select, f {الخدمات اللي تقدمها} other {الخدمات اللي يقدمها}}",
       "cancel": "إلغاء",
       "addSubmit": "أضف الممارس",

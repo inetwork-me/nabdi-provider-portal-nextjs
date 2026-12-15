@@ -71,7 +71,6 @@
       "substitutePending": "{sex, select, f {A request is waiting for her reply} other {A request is waiting for his reply}}",
       "linkStatus": "The link only works until the visit arrives"
     },
-    "more": "More actions",
     "substituteEnded": {
       "withdrawn": {
         "title": "Change request withdrawn; the patient doesn’t need to reply",

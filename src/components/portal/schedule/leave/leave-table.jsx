@@ -3,7 +3,8 @@
 // Leave requests card (2011:2549 · 768 2011:3149; WAVE3_MAP §2.4). Head: «طلبات الإجازة» (Title 18) + status Select
 // (170, filters on the client). ≥1024: DS Table (muted head row; staff 250 · type 130 · period 190 · bookings 170 ·
 // status 150 · actions flex at the end). Below 1024: stacked rows (person · type / Hijri / Gregorian / bookings ·
-// status above the actions), as drawn at 768.
+// status above the actions), as drawn at 768. §6d 390 (below 640): one column — person, then type / period / bookings
+// under it, then status + actions in a wrapping foot row.
 // Pending rows: «وافق» (Default sm) + «ارفض» (Outline sm), primary rightmost in AR, gated (leave-holidays full):
 // request-only roles see them disabled with «ما عندك صلاحية لهالإجراء.». Other rows: «التفاصيل» → /schedule/staff/<id>.
 // Bookings line: pending «6 مواعيد تتأثر» (warning text), approved «9 مواعيد انتقلت» (muted, per handling).
@@ -92,7 +93,7 @@ export function LeaveTable({ rows, status, onStatus, onApprove, onDecline, filte
   const firstPending = rows.find((r) => r.status === 'pending')?.id
   return (
     <Card data-tour="leave-table" className="gap-0 overflow-hidden p-0 md:p-0">
-      <div className="flex items-center justify-between gap-4 px-5 py-4">
+      <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2 px-5 py-4">
         <h2 className="type-title text-foreground">{t('table.title')}</h2>
         <ResponsiveSelect value={status} onValueChange={onStatus} options={options} title={t('table.statusLabel')} aria-label={t('table.statusLabel')} className="w-[170px]" />
       </div>
@@ -146,8 +147,8 @@ export function LeaveTable({ rows, status, onStatus, onApprove, onDecline, filte
           </div>
           <ul className="lg:hidden">
             {rows.map((row) => (
-              <li key={row.id} data-leave={row.id} className="flex items-center gap-4 border-t border-border px-5 py-4">
-                <div className="w-[38%] min-w-0">
+              <li key={row.id} data-leave={row.id} className="flex items-center gap-4 border-t border-border px-5 py-4 max-sm:flex-col max-sm:items-stretch max-sm:gap-3">
+                <div className="w-[38%] min-w-0 max-sm:w-full">
                   <Person row={row} f={f} />
                 </div>
                 <div className="flex min-w-0 flex-1 flex-col items-start gap-1">
@@ -155,7 +156,7 @@ export function LeaveTable({ rows, status, onStatus, onApprove, onDecline, filte
                   <Period row={row} f={f} />
                   <Bookings row={row} f={f} />
                 </div>
-                <div className="flex shrink-0 flex-col items-end gap-2">
+                <div className="flex shrink-0 flex-col items-end gap-2 max-sm:flex-row max-sm:flex-wrap max-sm:items-center max-sm:justify-between">
                   <LeaveStatusBadge status={row.displayStatus} />
                   <RowActions row={row} f={f} tour={row.id === firstPending} onApprove={onApprove} onDecline={onDecline} />
                 </div>

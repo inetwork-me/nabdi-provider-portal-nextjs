@@ -154,7 +154,7 @@ export function ReplyDialog({ review, sex, edit = false, open, onOpenChange }) {
         </ResponsiveDialogHeader>
         <ResponsiveDialogBody className="gap-4">
           <figure className="flex flex-col gap-1.5 rounded-lg bg-muted px-4 py-3">
-            <RatingStars value={review.rating} size={14} />
+            <RatingStars value={review.rating} size={12} />
             <blockquote className="type-body-sm text-foreground">{f.text(review)}</blockquote>
           </figure>
           <Field data-invalid={err ? true : undefined}>

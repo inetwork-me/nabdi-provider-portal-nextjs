@@ -43,7 +43,8 @@ function DispatchStats({ kpis }) {
     },
   ]
   return (
-    <div className="grid grid-cols-2 gap-4 lg:grid-cols-4">
+    // §6d 390: one column on phones (2 at 768, 4 at 1440).
+    <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
       {items.map((x) => (
         <StatCard key={x.key} label={t(x.key)} icon={x.icon} value={String(x.value)} caption={x.caption} />
       ))}
@@ -70,8 +71,9 @@ function AwaitingVisit({ row, canDispatch, tour = false }) {
   const s = row.suggestion
   const assign = () =>
     run('assign', { id: row.id, practitionerId: s.practitionerId }, { success: () => assignedToast(t, f, row, s.practitioner) })
-  // Wave 6 review M3: a visit of a branch «closing down» (Home care off) can't be assigned (homeCare.closingTip).
-  const forbidden = canDispatch ? (row.closing ? t('closingTip') : null) : tc('forbidden')
+  // v1.1 #10 (lead decision 5, Figma 2046:11104): a visit of a branch «closing down» can still be assigned — open visits
+  // need a practitioner to finish; only creating is blocked.
+  const forbidden = canDispatch ? null : tc('forbidden')
   const assignReason = forbidden ?? (s ? null : ta('noSuggestion'))
   const patient = f.name(row.patient?.name)
   return (
@@ -177,7 +179,7 @@ function AssignedCard({ rows, className }) {
               <li key={r.id} className="border-t border-border">
                 <Link
                   href={`/home-care/visits/${r.id}`}
-                  className="flex min-h-11 items-center gap-3 px-5 py-3 outline-none transition-colors hover:bg-muted/50 focus-visible:ring-[3px] focus-visible:ring-inset focus-visible:ring-ring/50"
+                  className="flex min-h-11 items-center gap-3 px-5 py-3 outline-none max-sm:flex-wrap max-sm:gap-y-1.5 transition-colors hover:bg-muted/50 focus-visible:ring-[3px] focus-visible:ring-inset focus-visible:ring-ring/50"
                 >
                   <span className="w-16 shrink-0 whitespace-nowrap type-label-sm text-foreground">{f.time(r.time)}</span>
                   <span className="flex min-w-0 flex-1 flex-col gap-0.5">
@@ -186,13 +188,16 @@ function AssignedCard({ rows, className }) {
                     </span>
                     <span className="truncate type-caption text-muted-foreground">{line2}</span>
                   </span>
-                  {r.display === 'on-the-way' && r.etaMin != null ? (
-                    <Badge variant="primary" tone="soft" className="shrink-0">
-                      {t('eta', { n: String(r.etaMin) })}
-                    </Badge>
-                  ) : (
-                    <VisitStatusBadge row={r} className="shrink-0" />
-                  )}
+                  {/* §6d 390: the status badge moves under the main text (start-aligned with it). */}
+                  <span className="flex shrink-0 max-sm:basis-full max-sm:ps-[76px]">
+                    {r.display === 'on-the-way' && r.etaMin != null ? (
+                      <Badge variant="primary" tone="soft" className="shrink-0">
+                        {t('eta', { n: String(r.etaMin) })}
+                      </Badge>
+                    ) : (
+                      <VisitStatusBadge row={r} className="shrink-0" />
+                    )}
+                  </span>
                 </Link>
               </li>
             )
@@ -235,9 +240,11 @@ function PractitionersCard({ rows, className }) {
               <PractitionerCell
                 practitioner={p}
                 wrapName
+                className="max-sm:flex-wrap max-sm:gap-y-1.5"
                 sub={t.has(`profession.${p.profession}`) ? t(`profession.${p.profession}`, { sex: p.sex ?? 'm' }) : undefined}
                 trailing={
-                  <span className="flex shrink-0 items-center gap-3">
+                  // §6d 390: load + status move under the name (after the 40 avatar + 12 gap).
+                  <span className="flex shrink-0 items-center gap-3 max-sm:basis-full max-sm:justify-between max-sm:ps-[52px]">
                     <LoadBar done={p.load.count} capacity={p.load.limit} />
                     <PracStatusBadge status={p.live.key} sex={p.sex} leaveUntil={p.leave?.to} className="shrink-0" />
                   </span>

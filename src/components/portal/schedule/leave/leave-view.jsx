@@ -38,7 +38,7 @@ function Stats({ data, today }) {
   const monthSub = parts.length === 2 ? t('monthSub', { a: parts[0], b: parts[1] }) : parts[0] ?? t('monthNone')
   const nh = stats.nextHoliday
   return (
-    <div className="grid grid-cols-2 gap-4 lg:grid-cols-4">
+    <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
       <StatCard label={t('waiting')} icon="timer-1" value={String(stats.waiting)} caption={stats.replyBefore ? t('waitingSub', { date: f.hijriShort(stats.replyBefore) }) : t('waitingNone')} />
       <StatCard label={t('month')} icon="calendar-2" value={String(stats.monthCount)} caption={monthSub} />
       <StatCard label={t('affected')} icon="calendar-tick" value={String(stats.affected)} caption={t('affectedSub')} />

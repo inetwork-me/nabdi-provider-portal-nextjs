@@ -83,7 +83,7 @@
       "areas": "{mode, select, edit {{sex, select, f {Areas she covers} other {Areas he covers}}} other {Areas covered}}",
       "areasPlaceholder": "Choose districts",
       "areasSearch": "Search districts",
-      "areasEmpty": "No district found",
+      "areasEmpty": "No district matches that name",
       "services": "{mode, select, edit {{sex, select, f {Services she offers} other {Services he offers}}} other {Services offered}}",
       "cancel": "Cancel",
       "addSubmit": "Add practitioner",

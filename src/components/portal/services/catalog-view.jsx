@@ -66,7 +66,7 @@ export function ServiceStats({ stats }) {
     { key: 'declined', icon: 'close-circle', value: stats.declined, caption: t('declinedSub'), href: '/services/pending' },
   ]
   return (
-    <div className="grid grid-cols-2 gap-4 lg:grid-cols-4">
+    <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
       {items.map((x) => (
         <StatLink key={x.key} href={x.href} label={`${t(x.key)}: ${x.value}`}>
           <StatCard label={t(x.key)} icon={x.icon} value={String(x.value)} caption={x.caption} />

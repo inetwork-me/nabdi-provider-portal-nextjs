@@ -1,11 +1,11 @@
 'use client'
 
-// Tour step popover (Wave 7, map Q24, D12): DS Popover + Badge + Progress + Button only (not drawn in Figma; built
-// from DS parts per brief §6g). 320 wide: role badges · tour name · step title + body · Progress «خطوة 2 من 5» ·
+// Tour step popover (Wave 7, map Q24, D12; v1.1 #11 drawn in C 2042:16615: anchored AR 2042:17173 / EN 2046:17851,
+// centred AR 2042:17410 / EN 2046:17896): DS Popover + Badge Secondary Soft + Progress + Button only. 320 wide: role badges · tour name · step title + body · Progress «خطوة 2 من 5» ·
 // footer «التالي» (primary; «خلصت» on the last step) · «رجوع» (outline) · «سكّر الجولة» (outline). Arabic: primary
 // rightmost, then back, then close; English: primary last (primaryRightmost).
-// Anchored to the step's element through a virtual ref (the element itself), or centred when there is none. The
-// anchor gets a ring (DS ring token) drawn as a fixed overlay, so the page layout never changes.
+// Anchored to the step's element through a virtual ref (the element itself; no arrow, as drawn), or centred at 30 % from
+// the top when there is none. The anchor gets a ring (DS ring token) drawn as a fixed overlay, so the page layout never changes.
 // Non-modal: the real control stays clickable; outside clicks never close it; Esc closes the tour. Focus moves to the
 // primary button on every step (returned to where it was when the tour ends, in the provider).
 // z-60: above page dialogs / sheets (z-50), so steps inside a dialog stay readable and clickable.
@@ -67,7 +67,7 @@ function Ring({ rect }) {
 }
 
 const point = (x, y) => ({ x, y, top: y, left: x, right: x, bottom: y, width: 0, height: 0, toJSON() {} })
-/** A point a third down the viewport: the popover hangs below it, horizontally centred. */
+/** v1.1 #11: a point 30 % down the viewport; the centred popover's top edge sits on it, horizontally centred. */
 const CENTRE = { getBoundingClientRect: () => point(window.innerWidth / 2, Math.round(window.innerHeight * 0.3)) }
 
 /**
@@ -146,7 +146,7 @@ export function TourPopover({ tourKey, index, total, step, anchor, noRow, last, 
           data-centred={centred || undefined}
           side={placement.side}
           align={placement.align}
-          sideOffset={12}
+          sideOffset={centred ? 0 : 12}
           collisionPadding={16}
           aria-labelledby={`${ids}-title`}
           aria-describedby={body ? `${ids}-body` : undefined}

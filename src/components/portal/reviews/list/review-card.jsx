@@ -148,8 +148,9 @@ export function ReviewCard({ review, org, withWindow = false, showStatus = false
   const headId = React.useId()
   return (
     <Card role="article" aria-labelledby={headId} data-review={review.id} data-focus-id={review.id} data-tour={tour ? 'review-card' : undefined} aria-current={focused || undefined} className={cn('gap-3', focused && FOCUS_RING)}>
-      <div className="flex items-start gap-3">
-        <div className="flex min-w-0 flex-1 items-start gap-3">
+      {/* §6d 390: below sm the stars + date (and the report badge) move under the name, one column (no truncation). */}
+      <div className="flex items-start gap-3 max-sm:flex-col max-sm:gap-2">
+        <div className="flex min-w-0 flex-1 items-start gap-3 max-sm:w-full">
           <ReviewerAvatar reviewer={review.reviewer} />
           <div className="flex min-w-0 flex-col gap-0.5">
             <span id={headId} className="truncate type-label text-foreground">
@@ -158,9 +159,9 @@ export function ReviewCard({ review, org, withWindow = false, showStatus = false
             {caption && <span className="truncate type-caption text-muted-foreground">{caption}</span>}
           </div>
         </div>
-        {showStatus && review.report && <ReportBadge status={review.report.status} className="mt-0.5 shrink-0" />}
-        <div className="flex shrink-0 flex-col items-start gap-1">
-          <RatingStars value={review.rating} size={14} />
+        {showStatus && review.report && <ReportBadge status={review.report.status} className="mt-0.5 shrink-0 max-sm:ms-[52px] max-sm:mt-0" />}
+        <div className="flex shrink-0 flex-col items-start gap-1 max-sm:flex-row max-sm:items-center max-sm:gap-2 max-sm:ps-[52px]">
+          <RatingStars value={review.rating} size={12} />
           <DateLine review={review} withWindow={withWindow} />
         </div>
       </div>

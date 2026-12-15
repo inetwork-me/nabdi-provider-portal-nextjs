@@ -25,6 +25,7 @@ import { TabsRow } from '@/components/portal/page-top'
 import { useRouteTop, useVisibleTabs } from '@/components/portal/pages/route-top'
 import { usePageContext } from '@/components/portal/pages/page-context'
 import { branchShort } from '@/components/portal/services/shared/format'
+import { HomeCareClosingAlert } from '@/components/portal/home-care/shared/closing-alert'
 import { LoadBar, PracStatusBadge, PractitionerCell, Rating } from '@/components/portal/home-care/shared'
 import { PausePractitionerAlert, PractitionerFormSheet, PractitionerSheet, useCanViewSchedule, useResumePractitioner } from './overlays'
 
@@ -57,6 +58,7 @@ export function PractitionersTop({ onAdd }) {
         label={tabLabel}
         actions={primary ? { primary } : null}
       />
+      <HomeCareClosingAlert />
     </>
   )
 }

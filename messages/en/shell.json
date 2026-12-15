@@ -9,7 +9,8 @@
       "home-care": "{count} awaiting assignment",
       "reviews": "{count} awaiting your reply",
       "notifications": "{count} new"
-    }
+    },
+    "closing": "Closing"
   },
   "branch": {
     "label": "Your branches",

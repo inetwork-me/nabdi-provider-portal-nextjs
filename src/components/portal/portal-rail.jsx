@@ -5,6 +5,8 @@
 // ghost sm (`sidebar-left`, mirrored). Groups = DS Rail Items 40×40 (gap 0.5), a Separator between groups (16 above and
 // below, FIGMA). No count badges are drawn on the rail: a count moves into the tooltip + aria-label
 // («الرعاية المنزلية · 3 بانتظار الإسناد», Shell 9:3376 / 13:8813). Footer: Avatar sm → User menu.
+// v1.1 #10 (rail 75:6265 / EN 79:5972, tablet 75:6560 / 79:6161): a module «closing down» (`closingModules`) gets a small
+// amber dot at the icon's top end; its tooltip + aria-label = `homeCare.closingTip` (the text names the module).
 import * as React from 'react'
 import { useLocale, useTranslations } from 'next-intl'
 import { cn } from '@/lib/utils'
@@ -18,7 +20,7 @@ import { SimpleTooltip } from '@/components/ui/tooltip'
 import { RailItem, useEndSide } from '@/components/nabdi/rail-item'
 import { BranchSwitcher } from '@/components/portal/branch-switcher'
 import { UserMenu } from '@/components/portal/user-menu'
-import { NabdiTile, ProviderTile, branchLine } from '@/components/portal/portal-sidebar'
+import { NabdiTile, ProviderTile, branchLine, useClosingTip } from '@/components/portal/portal-sidebar'
 import { DEMO_BRANCHES, DEMO_PROVIDER, DEMO_USER, isActive, visibleGroups } from '@/components/portal/nav-config'
 
 /** «الرعاية المنزلية · 3 بانتظار الإسناد»: module label + count detail (tooltip and aria-label). */
@@ -32,6 +34,7 @@ export function PortalRail({
   activeHref,
   pathname: pathnameProp,
   hiddenModules = [],
+  closingModules = [],
   onExpand,
   expandLabel,
   provider = DEMO_PROVIDER,
@@ -51,6 +54,7 @@ export function PortalRail({
   const groups = visibleGroups(hiddenModules)
   const endSide = useEndSide()
   const railLabel = useRailLabel()
+  const closingTip = useClosingTip()
   const expand = expandLabel ?? t('expand')
   const providerLabel = `${pick(provider.name, locale)} · ${branchLine(provider, branches, branch, locale)}`
 
@@ -92,17 +96,28 @@ export function PortalRail({
           <React.Fragment key={g.key}>
             {gi > 0 && <Separator className="w-10 shrink-0" />}
             <div role="group" aria-label={g.label[locale]} className="flex flex-col items-center gap-0.5">
-              {g.items.map((i) => (
-                <RailItem
-                  key={i.module}
-                  href={i.href}
-                  icon={i.icon}
-                  label={railLabel(i.module, i.label[locale], counts[i.module])}
-                  active={isActive(current, i.href)}
-                  data-module={i.module}
-                  data-tour={`nav-${i.module}`}
-                />
-              ))}
+              {g.items.map((i) => {
+                const closing = closingModules.includes(i.module) ? closingTip(i.module) : null
+                const item = (
+                  <RailItem
+                    key={i.module}
+                    href={i.href}
+                    icon={i.icon}
+                    label={closing ?? railLabel(i.module, i.label[locale], counts[i.module])}
+                    active={isActive(current, i.href)}
+                    data-module={i.module}
+                    data-tour={`nav-${i.module}`}
+                    data-closing={closing ? true : undefined}
+                  />
+                )
+                if (!closing) return item
+                return (
+                  <span key={i.module} className="relative inline-flex">
+                    {item}
+                    <span aria-hidden="true" data-slot="closing-dot" className="pointer-events-none absolute end-1.5 top-1.5 size-2 rounded-full bg-warning ring-2 ring-sidebar" />
+                  </span>
+                )
+              })}
             </div>
           </React.Fragment>
         ))}

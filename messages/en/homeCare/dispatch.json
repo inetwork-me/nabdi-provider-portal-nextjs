@@ -1,7 +1,4 @@
 {
-  "top": {
-    "more": "More actions"
-  },
   "dispatch": {
     "stats": {
       "visitsToday": "Visits today",

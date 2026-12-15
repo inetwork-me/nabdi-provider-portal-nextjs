@@ -9,7 +9,8 @@
       "home-care": "{count} بانتظار الإسناد",
       "reviews": "{count} بانتظار ردّك",
       "notifications": "{count} جديدة"
-    }
+    },
+    "closing": "مقفلة"
   },
   "branch": {
     "label": "فروعك",

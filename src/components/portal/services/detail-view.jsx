@@ -88,7 +88,7 @@ export function ServiceDetailView({ data, branches }) {
   return (
     <>
       <ServicesTop service={s} crumbLabel={name} />
-      <div className="grid grid-cols-2 gap-4 lg:grid-cols-4">
+      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
         {statItems.map((x) => (
           <StatCard key={x.key} label={td(`stats.${x.key}`)} icon={x.icon} iconTone={x.iconTone} value={x.value} caption={x.caption} />
         ))}
@@ -177,7 +177,7 @@ export function ServiceDetailView({ data, branches }) {
           </Card>
         </div>
 
-        {/* Price and what you earn */}
+        {/* Price and what you earn (v1.1 §6a.1: commission and fee rows include their 15 % VAT, so the rows add up to earn) */}
         <Card className="gap-4 p-6 md:p-6 max-lg:order-2" aria-labelledby="svc-price">
           <CardTitle id="svc-price">{td('pricing.title')}</CardTitle>
           <dl className="flex flex-col gap-3">
@@ -186,8 +186,8 @@ export function ServiceDetailView({ data, branches }) {
             <KV label={td('pricing.patient')} strong>
               {f.money(b.gross)}
             </KV>
-            <KV label={td('pricing.commission')}>{f.money(-b.commission)}</KV>
-            <KV label={td('pricing.fee')}>{f.money(-b.paymentFee)}</KV>
+            <KV label={td('pricing.commission')}>{f.money(-(b.commissionWithVat ?? b.commission))}</KV>
+            <KV label={td('pricing.fee')}>{f.money(-(b.paymentFeeWithVat ?? b.paymentFee))}</KV>
             <div className="flex items-center justify-between gap-4 rounded-lg bg-primary-soft p-3 text-primary">
               <dt className="type-label-sm">{td('pricing.earn')}</dt>
               <dd className="type-title tabular-nums">

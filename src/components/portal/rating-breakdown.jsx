@@ -1,14 +1,15 @@
 'use client'
 
 // Rating breakdown (composition C5a; Reviews 2012:54 / EN 2017:3234). Amber (`warning`) only — never gold.
-// RatingSummary: big number (H1) + 5 `star-1` 16 amber outlines (as drawn) + «من 1,284 تقييم», then one row per star
+// RatingSummary: big number (H1) + DS Rating Stars 20 (v1.1 #5, DS 134:766: filled amber, partial from the start;
+// replaces the drawn outlines — DS wins) + «من 1,284 تقييم», then one row per star
 // (5 → 1): star number Caption at the start, DS Progress track h-1.5 bg-muted with an amber fill from the logical start
 // (width = count / largest count, as drawn: 892 fills the track), count Caption muted at the end.
 // AspectBars («وش يقولون عنكم»): label Body sm + value Label sm at the end, full-width h-1 amber bar (value / 5).
 import * as React from 'react'
 import { useLocale } from 'next-intl'
 import { cn } from '@/lib/utils'
-import { Icon } from '@/components/icons'
+import { RatingStars } from '@/components/nabdi/rating-stars'
 import { formatNumber } from '@/lib/format'
 import { LoadTrack } from './load-bar'
 
@@ -18,13 +19,11 @@ const T = {
   stars: { ar: (s, n) => `${s} نجوم: ${n} تقييم`, en: (s, n) => `${s} stars: ${n} reviews` },
 }
 
-/** 5 amber outline stars, decorative. */
-export function StarRow({ size = 16, className }) {
+/** The summary stars (DS Rating Stars 20), decorative here: the big number carries the «4.6 من 5» label. */
+export function StarRow({ value = 5, size = 20, className }) {
   return (
-    <span aria-hidden="true" className={cn('inline-flex items-center gap-0.5 text-warning', className)}>
-      {[1, 2, 3, 4, 5].map((n) => (
-        <Icon key={n} name="star-1" size={size} />
-      ))}
+    <span aria-hidden="true" className={cn('inline-flex', className)}>
+      <RatingStars value={value} size={size} />
     </span>
   )
 }
@@ -41,7 +40,7 @@ export function RatingBreakdown({ average, total, counts = {}, className }) {
           <bdi>{avg}</bdi>
         </span>
         <div className="flex flex-col gap-0.5">
-          <StarRow />
+          <StarRow value={average} />
           <span className="type-caption text-muted-foreground">{T.from[locale](formatNumber(total))}</span>
         </div>
       </div>

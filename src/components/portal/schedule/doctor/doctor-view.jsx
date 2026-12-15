@@ -58,7 +58,7 @@ function Stats({ d, sex }) {
   const busiest = s.busiestDay ? weekdayName(s.busiestDay, f.locale, 'long') : null
   const nl = s.nextLeave
   return (
-    <div className="grid grid-cols-2 gap-4 lg:grid-cols-4">
+    <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
       <StatCard label={t('hours')} icon="clock" value={String(s.hours)} caption={t('hoursSub', { n, m: String(n) })} />
       <StatCard label={t('booked')} icon="calendar-tick" value={String(s.booked)} caption={t('bookedSub', { m: String(s.capacity) })} />
       <StatCard label={t('fill')} icon="chart" value={`${s.fillPct}%`} caption={busiest ? t('fillSub', { day: busiest }) : t('fillNone')} />

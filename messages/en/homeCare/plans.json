@@ -69,8 +69,7 @@
       "reasons": {
         "done": "This plan is finished; it can't be changed.",
         "paused": "The plan is paused. Resume it first."
-      },
-      "more": "More actions"
+      }
     },
     "sheet": {
       "newTitle": "New care plan",

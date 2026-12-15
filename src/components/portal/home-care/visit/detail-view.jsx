@@ -2,7 +2,8 @@
 
 // Visit detail (AR 1440 2027:2910 / 768 2027:3486 · EN 2037:12389 / 2037:13155; map §2.3, §7.3–7.6).
 // Compact top: crumbs «الرئيسية › الرعاية المنزلية › NB-HV-4821» + actions row «ألغِ الزيارة» (Outline) · «بدّل الممارس»
-// (Default). Below lg (768, D10): icon primary + ⋯ menu holding «ألغِ الزيارة» (not drawn at 768; reported).
+// (Default). Below lg (768, v1.1 #9): PageActions' round primary + the shared ⋯ «المزيد» holding «ألغِ الزيارة»
+// (destructive; a blocked cancel shows its reason as a caption).
 // Body 1440: main column (Map card «وين وصل» 280 + ETA row, Timeline card «مراحل الزيارة») | side 380 (Patient,
 // Practitioner, Send tracking link). 768: one column in that order. A pending substitute request shows an Info Alert
 // above the body (not drawn, map §7.3 builder copy). Role-only / status-blocked actions stay visible, disabled + tooltip.
@@ -21,7 +22,6 @@ import { Button } from '@/components/ui/button'
 import { Card } from '@/components/ui/card'
 import { Skeleton } from '@/components/ui/skeleton'
 import { SimpleTooltip } from '@/components/ui/tooltip'
-import { ResponsiveMenu } from '@/components/nabdi/responsive-dialog'
 import { PageCrumbs } from '@/components/portal/app-shell/page-crumbs'
 import { PageActions } from '@/components/portal/page-top'
 import { useRouteTop } from '@/components/portal/pages/route-top'
@@ -71,8 +71,6 @@ function useReasonText(patientSex) {
 /* ---------------- Page top ---------------- */
 
 function VisitTop({ visit, reasons, onCancel, onSubstitute }) {
-  const t = useTranslations('homeCare.detail')
-  const locale = useLocale()
   const top = useRouteTop({ crumbLabel: visit.id })
   const why = useReasonText(sexOf(visit.patient))
   if (!top) return null
@@ -82,6 +80,7 @@ function VisitTop({ visit, reasons, onCancel, onSubstitute }) {
     href: undefined,
     onClick: onCancel,
     disabledReason: why.cancel(reasons.cancel),
+    variant: 'destructive', // ⋯ menu row only (the full button stays Outline)
   }
   const primary = base.primary && {
     ...base.primary,
@@ -89,46 +88,13 @@ function VisitTop({ visit, reasons, onCancel, onSubstitute }) {
     onClick: onSubstitute,
     disabledReason: why.substitute(reasons.substitute),
   }
-  // D10: at 768 only the round primary is drawn; the secondary moves into a ⋯ menu (Arabic: primary rightmost).
-  const more = secondary && (
-    <div key="more" className="lg:hidden">
-      <ResponsiveMenu
-        title={t('more')}
-        trigger={
-          <Button variant="outline" size="icon" shape="round" aria-label={t('more')}>
-            <Icon name="more" size={16} />
-          </Button>
-        }
-        items={[
-          {
-            key: 'cancel',
-            label: secondary.disabledReason ? <MenuReason label={secondary.label} reason={secondary.disabledReason} /> : secondary.label,
-            icon: 'close-circle',
-            variant: secondary.disabledReason ? undefined : 'destructive',
-            disabled: Boolean(secondary.disabledReason),
-            onSelect: onCancel,
-          },
-        ]}
-      />
-    </div>
-  )
-  const actions = <PageActions key="actions" actions={{ secondary, primary }} />
   return (
     <>
       <PageCrumbs items={top.crumbs} />
       <div data-slot="tabs-row" className="flex min-w-0 items-center justify-end gap-2">
-        {locale === 'ar' ? [actions, more] : [more, actions]}
+        <PageActions actions={{ secondary, primary }} />
       </div>
     </>
-  )
-}
-
-function MenuReason({ label, reason }) {
-  return (
-    <span className="flex flex-col">
-      <span>{label}</span>
-      <span className="type-caption text-muted-foreground">{reason}</span>
-    </span>
   )
 }
 

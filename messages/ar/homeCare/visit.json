@@ -71,7 +71,6 @@
       "substitutePending": "{sex, select, f {فيه طلب ينتظر ردها} other {فيه طلب ينتظر رده}}",
       "linkStatus": "الرابط يشتغل لين توصل الزيارة"
     },
-    "more": "إجراءات ثانية",
     "substituteEnded": {
       "withdrawn": {
         "title": "{sex, select, f {سحبنا طلب التبديل، والمريضة ما تحتاج ترد} other {سحبنا طلب التبديل، والمريض ما يحتاج يرد}}",
