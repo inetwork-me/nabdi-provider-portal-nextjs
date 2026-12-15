@@ -4,12 +4,12 @@ import { nowFor } from './clock'
 import { refuseTo, refuseToDashboard, scopeIds } from './bookings'
 import { access, can } from '@/lib/domain/roles'
 import { addDays } from '@/lib/dates'
-import { DEFAULT_RATES, commissionRate, ratesOf } from '@/lib/domain/commission'
+import { DEFAULT_RATES, breakdown, commissionRate, ratesOf } from '@/lib/domain/commission'
 import { settlementWeek, weekStart, riyadhDate } from '@/lib/domain/settlement'
 import { payoutBankFor, payoutNote } from '@/lib/domain/settings'
 import {
   ALL_WEEKS_PER_PAGE, INVOICES_PER_PAGE, LIST_RANGES, PAYMENTS_PER_PAGE, RANGE_DAYS, SETTLEMENT_LINES_PER_PAGE, STATEMENT_TYPES,
-  WEEKS_SHOWN, etaKeyOf, heldTotal, inDates, invoiceStatus, isPaid, lineState, nabdiInvoiceSchedule, nabdiInvoicesFor, periodTotals,
+  WEEKS_SHOWN, etaKeyOf, heldSplit, inDates, invoiceStatus, isPaid, lineState, nabdiInvoiceSchedule, nabdiInvoicesFor, periodTotals,
   previousHijriMonth, refundWeek, refundable, requestDisplay, requestOverdue, revenueFor, settlementLines, statementRange,
   transferSteps, weekLines, weekStatus, weekTotals, weeksBack,
 } from '@/lib/domain/finance'
@@ -95,9 +95,41 @@ export const sellerOf = (org) => ({ name: org.name, holder: org.bank?.holder ?? 
 
 // ── Weeks ─────────────────────────────────────────────────────────────────────────────────────────────────────────
 /**
+ * The table cells of a week (v1.1 §6a.1, lead decision 3): raw commission / fee, their VAT, and the amount incl. VAT that
+ * the WeekTable shows in its commission / fee columns («(شامل الضريبة)»).
+ */
+const deductionsOf = (w) => ({
+  commission: w.commission, commissionVat: w.commissionVat, commissionWithVat: w.commissionWithVat,
+  paymentFee: w.paymentFee, paymentFeeVat: w.paymentFeeVat, paymentFeeWithVat: w.paymentFeeWithVat,
+  refunds: w.refunds, nabdiInvoice: w.nabdiInvoice,
+})
+
+/**
+ * v1.1 §6a.2: when the session of a settlement line takes place (ISO datetime, Riyadh) — the booking's startsAt or the
+ * home visit's date + time; null for case-plan sessions and rows without a booking / visit (they count as prepaid).
+ */
+async function sessionTimes() {
+  const [bookings, visits] = await Promise.all([readCollection('bookings'), readCollection('visits')])
+  const b = new Map(bookings.map((x) => [x.id, x.startsAt ?? null]))
+  const v = new Map(visits.map((x) => [x.id, x.date ? `${x.date}T${x.time ?? '00:00'}:00+03:00` : null]))
+  return (l) => {
+    const p = l.payment
+    if (!p || (Array.isArray(p.lines) && p.lines.length)) return null
+    if (p.bookingId) return b.get(p.bookingId) ?? null
+    if (p.visitId) return v.get(p.visitId) ?? null
+    return null
+  }
+}
+/** { held, prepaid } of the lines in scope (v1.1 §6a.2, lead decision 4). */
+async function heldOf(lines, ids, now) {
+  const sessionAt = await sessionTimes()
+  return heldSplit(lines.filter((l) => inScope(ids, l.payment.branchId)), { now, sessionAt })
+}
+
+/**
  * WeekRow. `branchIds` null → whole hospital; else those branches' money only (S6). The Nabdi invoice deducted this week
- * is its own column (`nabdiInvoice`, review S7): gross − commission − paymentFee − refunds − nabdiInvoice = net.
- * `deductions` lists the same four amounts for the table cells. Transfer bank only on the whole-hospital view.
+ * is its own column (`nabdiInvoice`, review S7): gross − commission − commissionVat − paymentFee − paymentFeeVat − refunds −
+ * nabdiInvoice = net (v1.1). `deductions` = deductionsOf (raw, VAT and incl.-VAT amounts for the table cells). Transfer bank only on the whole-hospital view.
  */
 function weekRow(week, d, lines, now, branchIds = null) {
   const transfer = d.transfers.find((t) => t.weekStart === week) ?? null
@@ -105,7 +137,7 @@ function weekRow(week, d, lines, now, branchIds = null) {
   const { closesAt, payday } = settlementWeek(week)
   return {
     ...totals, payday, closesAt, status: weekStatus(week, transfer, now), scope: branchIds ? 'branches' : 'org',
-    deductions: { commission: totals.commission, paymentFee: totals.paymentFee, refunds: totals.refunds, nabdiInvoice: totals.nabdiInvoice },
+    deductions: deductionsOf(totals),
     transfer: transfer ? { ref: transfer.ref, closedAt: transfer.closedAt, checkedAt: transfer.checkedAt, sentAt: transfer.sentAt, reachedAt: transfer.reachedAt, bank: branchIds ? null : transfer.bank } : null,
   }
 }
@@ -125,7 +157,8 @@ export async function weekSummary(week, now) {
  *   now, today,
  *   kpis: { payingToday: weekRow|null (the week whose transfer is sent today, «تنصرف اليوم»),
  *           collecting: weekRow (this week, status collecting; net after the monthly Nabdi invoice when it falls here),
- *           held: { amount, count } (paid online, not confirmed yet, D7),
+ *           held: { amount, count } (v1.1 §6a.2: paid online, not code-confirmed, session time ≤ now — «محجوز لزيارات خلصت»),
+ *           prepaid: { amount, count } (paid online, not confirmed, session still ahead / unscheduled — «مدفوع مقدّم لمواعيد جاية»),
  *           refunds30: { amount (Σ providerCost of refunds sent in the last 30 days, D4), count, awaitingRequests } },
  *   bank (the account this week pays to, payoutBankFor; null for a branch-scoped user, S6), bankNote (payoutNote | null),
  *   commission: org.commission rates, weeks: [weekRow] (WEEKS_SHOWN, newest first),
@@ -154,9 +187,10 @@ export async function settlementsTab(s, { page = 1 } = {}) {
   const awaiting = d.refundRequests.filter((rq) => scope.includes(rq.branchId) && rq.status === 'awaiting' && !requestOverdue(rq, now)).length
   const pages = Math.max(1, Math.ceil(rows.length / ALL_WEEKS_PER_PAGE))
   const p = Math.min(Math.max(1, Number(page) || 1), pages)
+  const { held, prepaid } = await heldOf(lines, ids, now)
   return {
     now, today,
-    kpis: { payingToday, collecting, held: heldTotal(lines.filter((l) => inScope(ids, l.payment.branchId))), refunds30: { amount: recent.reduce((n, r) => n + r.effect.providerCost, 0), count: recent.length, awaitingRequests: awaiting } },
+    kpis: { payingToday, collecting, held, prepaid, refunds30: { amount: recent.reduce((n, r) => n + r.effect.providerCost, 0), count: recent.length, awaitingRequests: awaiting } },
     // Wave 6 connect (Q29): the account this week's settlement pays to (the old one until a verified change starts), plus
     // the change note (pending / starts with a later payday) → «شوف الحساب» /settings/bank.
     bank: ids ? null : bankOf({ bank: payoutBankFor(d.org, current) }), bankNote: ids ? null : payoutNote(d.org, current), commission: d.org.commission ?? null,
@@ -171,10 +205,13 @@ export async function settlementsTab(s, { page = 1 } = {}) {
  *   week: weekRow (+ status), steps: transferSteps (closed → checked → sent (ref) → reached),
  *   lines: { rows: [{ paymentId, no, patient, service, worker, confirmedAt, amountHalalas (what the line settles on =
  *            paidHalalas − heldRefundedHalalas, review B1), paidHalalas, heldRefundedHalalas, refundedHalalas, commission,
- *            paymentFee, earn (all on amountHalalas), state (held|confirmed|partly-refunded|refunded), method, invoiceId,
+ *            commissionVat, commissionWithVat, paymentFee, paymentFeeVat, paymentFeeWithVat, earn (all on amountHalalas;
+ *            earn = amount − commission − its VAT − fee − its VAT, v1.1), state (held|confirmed|partly-refunded|refunded), method, invoiceId,
  *            branchId }], page, pages, total, perPage },
- *   refunds: [{ id, patient, amountHalalas, providerCost, sentAt, invoiceId }] (sent this week, the user's branches, S6),
- *   nabdiInvoice: { id, amountHalalas, month } | null (D5: deducted this week) · cashCommission (billed monthly note),
+ *   refunds: [{ id, patient, amountHalalas, providerCost, commissionReturned, commissionVatReturned, sentAt, invoiceId }]
+ *            (sent this week, the user's branches, S6),
+ *   nabdiInvoice: { id, amountHalalas (commission + VAT), commissionHalalas, vatHalalas, month } | null (D5: deducted this
+ *   week) · cashCommission + cashCommissionVat (billed monthly note),
  *   issues: settlementIssues of the week, bank, branches: [{ id, name }] (line filter), branch
  * }
  * `week` = the Sunday ISO date ('2026-12-06'), the route id.
@@ -204,21 +241,32 @@ export async function settlementDetail(s, week, { page = 1, branch = 'all' } = {
       rows: slice.map((l) => ({
         paymentId: l.paymentId, no: l.no, patient: patientPub(j.patients.get(l.payment.patientId)), service: labelOf(j, l.serviceId, l.label), worker: workerOf(j, l.payment),
         confirmedAt: l.confirmedAt, amountHalalas: l.amountHalalas, paidHalalas: l.paidHalalas, heldRefundedHalalas: l.heldRefundedHalalas, refundedHalalas: l.refundedHalalas,
-        commission: l.breakdown.commission, paymentFee: l.breakdown.paymentFee,
+        commission: l.breakdown.commission, commissionVat: l.breakdown.commissionVat, commissionWithVat: l.breakdown.commissionWithVat,
+        paymentFee: l.breakdown.paymentFee, paymentFeeVat: l.breakdown.paymentFeeVat, paymentFeeWithVat: l.breakdown.paymentFeeWithVat,
         earn: l.breakdown.earn, state: lineState(l), method: l.payment.method, channel: l.payment.channel, invoiceId: l.payment.invoiceId, branchId: l.payment.branchId,
         sessionNo: l.payment.lines?.length ? l.no : (l.payment.sessionNo ?? null), sessions: l.payment.lines?.length ?? null,
       })),
       page: p, pages, total: due.length, perPage: SETTLEMENT_LINES_PER_PAGE,
     },
     refunds: d.refunds.filter((r) => refundWeek(r) === week && want.includes(r.branchId)).map((r) => ({
-      id: r.id, patient: patientPub(j.patients.get(r.patientId)), amountHalalas: r.amountHalalas, providerCost: r.effect.providerCost, commissionReturned: r.effect.commissionReturned, sentAt: r.sentAt, invoiceId: r.invoiceId,
+      id: r.id, patient: patientPub(j.patients.get(r.patientId)), amountHalalas: r.amountHalalas, providerCost: r.effect.providerCost, commissionReturned: r.effect.commissionReturned, commissionVatReturned: r.effect.commissionVatReturned ?? 0, sentAt: r.sentAt, invoiceId: r.invoiceId,
     })),
-    nabdiInvoice: inv && row.nabdiInvoice > 0 ? { id: inv.id, amountHalalas: row.nabdiInvoice, month: inv.month, issuedAt: inv.issuedAt, payday: inv.payday, status: inv.status } : null,
-    cashCommission: row.cashCommission,
+    nabdiInvoice: inv && row.nabdiInvoice > 0 ? { id: inv.id, amountHalalas: row.nabdiInvoice, ...invoiceParts(inv, row.nabdiInvoice), month: inv.month, issuedAt: inv.issuedAt, payday: inv.payday, status: inv.status } : null,
+    cashCommission: row.cashCommission, cashCommissionVat: row.cashCommissionVat,
     issues: d.settlementIssues.filter((x) => x.week === week),
     bank: ids ? null : bankOf({ bank: payoutBankFor(d.org, week) }), orgWide: !ids,
     branches: (s.branches ?? []).map((b) => ({ id: b.id, name: b.name })), branch: want.length === 1 && branch !== 'all' ? branch : 'all',
   }
+}
+
+/**
+ * Commission / VAT parts of a monthly Nabdi invoice amount (whole invoice or a branch share): exact for the whole
+ * invoice, pro rata for a share (lead decision 2: «amount + VAT» shown).
+ */
+function invoiceParts(inv, amount) {
+  const total = inv.amountHalalas || 0
+  const vat = amount === total ? (inv.vatHalalas ?? 0) : total ? Math.round(((inv.vatHalalas ?? 0) * amount) / total) : 0
+  return { commissionHalalas: amount - vat, vatHalalas: vat }
 }
 
 // ── Invoices ──────────────────────────────────────────────────────────────────────────────────────────────────────
@@ -293,7 +341,8 @@ export async function invoiceDetail(s, id) {
     },
     payment: p ? {
       id: p.id, method: p.method, instalments: p.instalments ?? null, gateway: p.gateway, gatewayRef: p.gatewayRef, paidAt: p.paidAt, channel: p.channel, payment: p.payment,
-      breakdown: p.breakdown, refundable: rest, etaKey: etaKeyOf(p.method), caseId: p.caseId ?? null, bookingId: p.bookingId ?? null, visitId: p.visitId ?? null,
+      // v1.1 §6a.1: recomputed at read time from the contract (commission + its VAT, fee + its VAT), never the stored copy.
+      breakdown: isPaid(p) ? breakdown(p.amountHalalas, { channel: p.channel ?? 'nabdi', payment: p.payment === 'clinic' ? 'clinic' : 'online', rates: d.rates }) : null, refundable: rest, etaKey: etaKeyOf(p.method), caseId: p.caseId ?? null, bookingId: p.bookingId ?? null, visitId: p.visitId ?? null,
       // Review S8: the contract rates for the labels («رسوم نبضي 10%», «رسوم الدفع 2.5%»), never a hard-coded copy.
       rates: { commission: commissionRate(p.channel ?? 'nabdi', p.payment === 'clinic' ? 'clinic' : 'online', d.rates), paymentFee: p.payment === 'clinic' ? 0 : d.rates.paymentFee },
       receivedBy: personOf(j.users.get(p.receivedBy)) ?? personOf(j.practitioners.get(p.receivedBy)),
@@ -396,9 +445,12 @@ export async function statementsTab(s, { from = null, to = null } = {}) {
 /**
  * financeSummary(s) → null (no settlement flow / module hidden) | {
  *   scope 'org'|'branches' (S6: a branch-scoped admin gets their branches' share; no transfer ref / bank),
- *   payingToday: { week, net, ref, sentAt } | null, collecting: { week, net, payday }, held: { amount, count },
+ *   payingToday: { week, net, ref, sentAt } | null, collecting: { week, net, payday },
+ *   held: { amount, count } («محجوز لزيارات خلصت»: session done, not code-confirmed) + prepaid: { amount, count }
+ *   («مدفوع مقدّم لمواعيد جاية»: session ahead), v1.1 §6a.2,
  *   refunds30: { amount, count } (Σ provider cost of refunds sent in the last 30 days, D4), awaitingRequests (= open refund
- *   requests still with the provider), nabdiInvoice: { id, amountHalalas, deductWeek, payday, status due|paid } | null
+ *   requests still with the provider), nabdiInvoice: { id, amountHalalas (commission + VAT), commissionHalalas, vatHalalas,
+ *   deductWeek, payday, status due|paid } | null
  *   (the latest issued monthly invoice; 'due' until the settlement it comes off is paid, review S9)
  * }. Never redirects. (Wave 7 Dashboard Money card.)
  */
@@ -416,14 +468,15 @@ export async function financeSummary(s) {
   const recent = d.refunds.filter((r) => refundWeek(r) && inDates(r.sentAt, from30, today) && inScope(ids, r.branchId))
   const inv = [...d.nabdiInvoices].sort((a, b) => b.issuedAt.localeCompare(a.issuedAt))[0] ?? null
   const invAmount = inv ? (ids ? ids.reduce((n, b) => n + (inv.byBranch?.[b] ?? 0), 0) : inv.amountHalalas) : 0
+  const { held, prepaid } = await heldOf(lines, ids, now)
   return {
     scope: ids ? 'branches' : 'org',
     payingToday: paying ? { week: paying.week, net: paying.net, ref: ids ? null : (paying.transfer?.ref ?? null), sentAt: paying.transfer?.sentAt ?? null } : null,
     collecting: { week: weeks[0].week, net: weeks[0].net, payday: weeks[0].payday },
-    held: heldTotal(lines.filter((l) => inScope(ids, l.payment.branchId))),
+    held, prepaid,
     refunds30: { amount: recent.reduce((n, r) => n + r.effect.providerCost, 0), count: recent.length },
     awaitingRequests: d.refundRequests.filter((rq) => scope.includes(rq.branchId) && rq.status === 'awaiting' && !requestOverdue(rq, now)).length,
-    nabdiInvoice: inv && invAmount > 0 ? { id: inv.id, amountHalalas: invAmount, deductWeek: inv.deductWeek, payday: inv.payday, status: inv.status } : null,
+    nabdiInvoice: inv && invAmount > 0 ? { id: inv.id, amountHalalas: invAmount, ...invoiceParts(inv, invAmount), deductWeek: inv.deductWeek, payday: inv.payday, status: inv.status } : null,
   }
 }
 
@@ -443,7 +496,7 @@ export async function nabdiClinicRate() {
  *   nabdi-invoice { nabdiInvoices: [{ id, month, from, to, amountHalalas, paymentsCount, issuedAt, deductWeek, payday, status }] }
  *   vat           { invoices: [invoiceRow], creditNotes: [{ id, invoiceId, amountHalalas, vatHalalas, issuedAt }] (by the
  *                   credit note's OWN issue date in [from, to], review S10), totals: { sales, vat, credit, creditVat } }
- *   annual        { months: [{ month 'YYYY-MM', gross, commission, paymentFee, refunds, nabdiInvoice, net }] (money dated in
+ *   annual        { months: [{ month 'YYYY-MM', gross, commission, commissionVat, paymentFee, paymentFeeVat, refunds, nabdiInvoice, net }] (money dated in
  *                   each Gregorian month, review S11) }
  *   refunds       { refunds: [{ id, at, patient, invoiceId, amountHalalas, reason, auto, status, providerCost }] }
  * Money scope (S6): the whole hospital for a full admin / accountant with «كل الفروع»; `branch` (or a branch-scoped
@@ -471,14 +524,14 @@ export async function statementData(s, { type, from, to, branch = 'all' }) {
     const due = weeks.flatMap((w) => weekLines(lines, w.week)).filter((l) => want.includes(l.payment.branchId))
     return {
       ...base, weeks,
-      lines: due.map((l) => ({ paymentId: l.paymentId, no: l.no, week: l.settleWeek, confirmedAt: l.confirmedAt, patient: patientPub(j.patients.get(l.payment.patientId)), service: labelOf(j, l.serviceId, l.label), amountHalalas: l.amountHalalas, commission: l.breakdown.commission, paymentFee: l.breakdown.paymentFee, earn: l.breakdown.earn, state: lineState(l), invoiceId: l.payment.invoiceId })),
+      lines: due.map((l) => ({ paymentId: l.paymentId, no: l.no, week: l.settleWeek, confirmedAt: l.confirmedAt, patient: patientPub(j.patients.get(l.payment.patientId)), service: labelOf(j, l.serviceId, l.label), amountHalalas: l.amountHalalas, commission: l.breakdown.commission, commissionVat: l.breakdown.commissionVat, paymentFee: l.breakdown.paymentFee, paymentFeeVat: l.breakdown.paymentFeeVat, earn: l.breakdown.earn, state: lineState(l), invoiceId: l.payment.invoiceId })),
     }
   }
   if (type === 'monthly') {
     const p = period(from, to)
     const weeks = p.weeks.map((w) => {
       const r = weekRow(w.week, d, lines, now, ids)
-      return { ...r, ...w, deductions: { commission: w.commission, paymentFee: w.paymentFee, refunds: w.refunds, nabdiInvoice: w.nabdiInvoice } }
+      return { ...r, ...w, deductions: deductionsOf(w) }
     })
     return { ...base, weeks, totals: p.totals, invoices: invoicesIn() }
   }
@@ -501,7 +554,7 @@ export async function statementData(s, { type, from, to, branch = 'all' }) {
       const [y, mo] = m.split('-').map(Number)
       const last = new Date(Date.UTC(y, mo, 0)).toISOString().slice(0, 10)
       const t = period(a, last > to ? to : last).totals
-      months.push({ month: m, sessions: t.sessions, gross: t.gross, commission: t.commission, paymentFee: t.paymentFee, refunds: t.refunds, nabdiInvoice: t.nabdiInvoice, net: t.net })
+      months.push({ month: m, sessions: t.sessions, gross: t.gross, commission: t.commission, commissionVat: t.commissionVat, paymentFee: t.paymentFee, paymentFeeVat: t.paymentFeeVat, refunds: t.refunds, nabdiInvoice: t.nabdiInvoice, net: t.net })
       m = mo === 12 ? `${y + 1}-01` : `${y}-${String(mo + 1).padStart(2, '0')}`
     }
     return { ...base, months: months.filter((x) => x.sessions || x.gross || x.refunds || x.nabdiInvoice) }

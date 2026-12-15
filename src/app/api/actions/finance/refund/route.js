@@ -2,11 +2,13 @@ import { actionRoute } from '@/lib/server/actions'
 import { check, shortText } from '@/lib/server/booking-actions'
 import { assertRefundable, findInvoice, isRefundReason, refundAndTell } from '@/lib/server/finance-actions'
 import { contractRates } from '@/lib/server/contract'
+import { breakdown } from '@/lib/domain/commission'
 import { etaKeyOf, gatewayOf, refundPlan } from '@/lib/domain/finance'
 
 /**
  * POST (flow refund) — Refund dialog «استرداد» on an invoice (map §7.4, D4).
- *   { invoiceId, check: true } → { refundable, gross, commission, feeRate, gateway, etaKey, method, preview(full) }
+ *   { invoiceId, check: true } → { refundable, gross, commission, commissionVat, feeRate, gateway, etaKey, method, preview(full) }
+ *   (commission + its 15% VAT recomputed from the contract at read time, v1.1 §6a.1 — never the stored breakdown copy)
  *   { invoiceId, kind: 'full'|'partial', amountHalalas, reason, note? } → { refund, creditNote, invoice, effect, channels }
  * full = the refundable rest (amount ignored); partial 0 < x ≤ rest (422 amountRange { max }). reason ∈ not-done ·
  * cancelled-by-us · partly-delivered · other (422 reasonRequired); other needs a note 1–500 (422 noteRequired).
@@ -19,8 +21,9 @@ export const POST = actionRoute('refund', async ({ body, now, branchIds, user })
   const rest = assertRefundable(payment)
   if (body.check === true) {
     const rates = await contractRates()
+    const b = breakdown(payment.amountHalalas, { channel: payment.channel ?? 'nabdi', payment: payment.payment === 'clinic' ? 'clinic' : 'online', rates })
     return {
-      refundable: rest, gross: payment.amountHalalas, commission: payment.breakdown?.commission ?? 0, feeRate: payment.payment === 'online' ? rates.paymentFee : 0,
+      refundable: rest, gross: payment.amountHalalas, commission: b.commission, commissionVat: b.commissionVat, feeRate: payment.payment === 'online' ? rates.paymentFee : 0,
       gateway: payment.gateway ?? gatewayOf(payment.method, payment.payment), etaKey: etaKeyOf(payment.method), method: payment.method,
       preview: refundPlan(payment, rest, rates),
     }

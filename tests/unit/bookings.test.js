@@ -71,21 +71,23 @@ describe('check-ins board clocks (10:40)', () => {
 })
 
 describe('case plan money (map §5.3)', () => {
-  it('2,590.00 paid online → commission 259.00, fee 64.75, earn 2,266.25', () => {
+  it('2,590.00 paid online → commission 259.00 + VAT 38.85, fee 64.75 + VAT 9.71, earn 2,217.69 (v1.1)', () => {
     const t = planTotals(LINES)
     expect(t.gross).toBe(259000)
     expect(t.count).toBe(11)
     expect(t.lines).toEqual([144000, 85000, 30000])
     expect(t.commission).toBe(25900)
+    expect(t.commissionVat).toBe(3885)
     expect(t.paymentFee).toBe(6475)
-    expect(t.earn).toBe(226625)
+    expect(t.paymentFeeVat).toBe(971)
+    expect(t.earn).toBe(221769)
     expect(t.vat).toBe(33783)
   })
-  it('paid cash → fee 0, commission on the monthly invoice, earn 2,331.00', () => {
+  it('paid cash → fee 0, commission + its VAT on the monthly invoice, earn 2,292.15', () => {
     const t = planTotals(LINES, { channel: 'nabdi', payment: 'clinic' })
     expect(t.paymentFee).toBe(0)
     expect(t.billedMonthly).toBe(true)
-    expect(t.earn).toBe(233100)
+    expect(t.earn).toBe(229215)
   })
   it('empty plan is all zeros', () => {
     expect(planTotals([])).toMatchObject({ gross: 0, commission: 0, paymentFee: 0, earn: 0, count: 0 })

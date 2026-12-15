@@ -1,6 +1,6 @@
 import { addDays, fromHijri, hijriMonthLength, toHijri } from '@/lib/dates'
 import { vatFromGross } from '@/lib/money'
-import { DEFAULT_RATES, breakdown, commissionRate } from './commission'
+import { DEFAULT_RATES, breakdown, commissionRate, feeVat } from './commission'
 import { riyadhDate, settlementNet, settlementWeek, weekStart } from './settlement'
 
 /**
@@ -14,7 +14,8 @@ import { riyadhDate, settlementNet, settlementWeek, weekStart } from './settleme
  * (`settleWeek` = that week's Sunday, Riyadh) → paid when that week's transfer reaches the bank.
  * Only `status 'paid'` + `payment 'online'` lines touch the settlement; clinic-paid money never does (the clinic holds
  * it); a Nabdi booking paid at the clinic owes 10% on the monthly Nabdi invoice (D5), deducted from one settlement.
- * Commission / fee per line from the channel rules (D3, commission.breakdown) — never 10% of a total.
+ * Commission / fee per line from the channel rules (D3, commission.breakdown) — never 10% of a total. v1.1 §6a.1: 15% VAT
+ * on the commission and on the fee, per line (breakdown.commissionVat / paymentFeeVat), summed per week.
  */
 
 // ── Vocabularies (keys; copy in messages finance.json) ─────────────────────────────────────────────────────────────
@@ -166,16 +167,34 @@ export function settlementLines(payments, rates = DEFAULT_RATES) {
 export const weekLines = (lines, week) =>
   lines.filter((l) => l.confirmedAt && l.settleWeek === week && l.amountHalalas > 0).sort((a, b) => ms(b.confirmedAt) - ms(a.confirmedAt))
 
-/** Held money = Σ unconfirmed, not-refunded part of paid online lines (D7). → { amount, count } */
+/** Held money = Σ unconfirmed, not-refunded part of paid online lines (D7). → { amount, count } (held + prepaid together) */
 export function heldTotal(lines) {
-  let amount = 0
-  let count = 0
+  const { held, prepaid } = heldSplit(lines)
+  return { amount: held.amount + prepaid.amount, count: held.count + prepaid.count }
+}
+
+/**
+ * v1.1 §6a.2 (lead decision 4): the money paid online and not code-confirmed yet, split by the session time.
+ *   held    «محجوز لزيارات خلصت»: the session time is ≤ now (the visit / appointment is done, the patient hasn't
+ *           confirmed with the code yet);
+ *   prepaid «مدفوع مقدّم لمواعيد جاية»: the session is still ahead — or has no scheduled time (case-plan sessions,
+ *           rows without a booking / visit).
+ * `sessionAt(line)` → ISO datetime | null (the server resolves it from bookings / visits); `now` ISO. Refunded parts
+ * never count. Lines are settlementLines (online, paid). → { held: { amount, count }, prepaid: { amount, count } }
+ */
+export function heldSplit(lines, { now = null, sessionAt = () => null } = {}) {
+  const held = { amount: 0, count: 0 }
+  const prepaid = { amount: 0, count: 0 }
   for (const l of lines) {
     if (l.confirmedAt) continue
     const rest = (l.paidHalalas ?? l.amountHalalas) - (l.refundedHalalas ?? 0)
-    if (rest > 0) { amount += rest; count++ }
+    if (rest <= 0) continue
+    const at = sessionAt(l)
+    const bucket = now && at && ms(at) <= ms(now) ? held : prepaid
+    bucket.amount += rest
+    bucket.count++
   }
-  return { amount, count }
+  return { held, prepaid }
 }
 
 // ── Refunds ────────────────────────────────────────────────────────────────────────────────────────────────────────
@@ -189,11 +208,12 @@ export const refundable = (p) => (isPaid(p) ? Math.max(0, p.amountHalalas - (p.r
  *     line as `heldRefundedHalalas`: when the line is confirmed later it settles only on the remainder (review B1), and
  *     the payment fee is then taken on the remainder only (feeKept counts the settled part);
  *   - the rest comes out of CONFIRMED lines (settled or due): the Nabdi commission on that part is returned pro rata,
- *     the payment fee is not (brief §6b) → providerCost = settled part − commission returned. It comes off the
+ *     the payment fee is not (brief §6b); v1.1: the VAT on the returned commission comes back with it (pro rata), the
+ *     fee's VAT stays with the fee → providerCost = settled part − commission returned − its VAT. It comes off the
  *     settlement of the week the refund is sent (`sentAt`), D4.
  *   - clinic-paid money: handed back at the clinic; no settlement effect (a Nabdi booking's commission adjustment goes on
  *     the monthly Nabdi invoice, not built) → providerCost = amount (the clinic hands back the cash it holds), settles: false.
- * → { amount, heldPart, settledPart, commissionReturned, feeKept, providerCost, settles,
+ * → { amount, heldPart, settledPart, commissionReturned, commissionVatReturned, feeKept, feeVatKept, providerCost, settles,
  *     lines: [{ no, refundedHalalas, heldRefundedHalalas }] }
  */
 export function refundPlan(p, amount, rates = DEFAULT_RATES) {
@@ -204,7 +224,7 @@ export function refundPlan(p, amount, rates = DEFAULT_RATES) {
   if (p.payment === 'clinic') {
     let left = amount
     for (const l of [...lines].reverse()) { const t = Math.min(left, left0(l)); l.refundedHalalas += t; left -= t }
-    return { amount, heldPart: 0, settledPart: amount, commissionReturned: 0, feeKept: 0, providerCost: amount, settles: false, lines: out() }
+    return { amount, heldPart: 0, settledPart: amount, commissionReturned: 0, commissionVatReturned: 0, feeKept: 0, feeVatKept: 0, providerCost: amount, settles: false, lines: out() }
   }
   let left = amount
   let heldPart = 0
@@ -215,18 +235,26 @@ export function refundPlan(p, amount, rates = DEFAULT_RATES) {
   }
   let settledPart = 0
   let commissionReturned = 0
+  let commissionVatReturned = 0
   let feeKept = 0
+  let feeVatKept = 0
+  const share = (v, t, g) => (g ? Math.round((v * t) / g) : 0)
   for (const l of [...lines].reverse()) {
     if (!l.confirmedAt || left <= 0) continue
     const t = Math.min(left, left0(l))
     if (t <= 0) continue
-    // Pro rata of what the line settled on (its remainder after held refunds): commission back, fee kept.
+    // Pro rata of what the line settled on (its remainder after held refunds): commission + its VAT back, fee + its VAT kept.
     const b = l.breakdown
-    commissionReturned += b.gross ? Math.round((b.commission * t) / b.gross) : 0
-    feeKept += b.gross ? Math.round((b.paymentFee * t) / b.gross) : 0
+    commissionReturned += share(b.commission, t, b.gross)
+    commissionVatReturned += share(b.commissionVat, t, b.gross)
+    feeKept += share(b.paymentFee, t, b.gross)
+    feeVatKept += share(b.paymentFeeVat, t, b.gross)
     l.refundedHalalas += t; left -= t; settledPart += t
   }
-  return { amount, heldPart, settledPart, commissionReturned, feeKept, providerCost: settledPart - commissionReturned, settles: true, lines: out() }
+  return {
+    amount, heldPart, settledPart, commissionReturned, commissionVatReturned, feeKept, feeVatKept,
+    providerCost: settledPart - commissionReturned - commissionVatReturned, settles: true, lines: out(),
+  }
 }
 
 /**
@@ -262,11 +290,13 @@ export const requestOverdue = (rq, now) => rq.status === 'awaiting' && ms(now) >
 // ── Weeks ──────────────────────────────────────────────────────────────────────────────────────────────────────────
 /**
  * Totals of the settlement week starting `week` (Sunday ISO) (map §7.1, D3–D5):
- *   sessions = due lines · gross = Σ their value · commission / paymentFee = Σ per-line breakdown (D3) ·
+ *   sessions = due lines · gross = Σ their value · commission / paymentFee = Σ per-line breakdown (D3) · commissionVat /
+ *   paymentFeeVat = Σ per-line 15% VAT (v1.1 §6a.1) · commissionWithVat / paymentFeeWithVat = amount + its VAT (WeekTable) ·
  *   refunds = Σ providerCost of refunds SENT in the week (D4), refundCount ·
- *   nabdiInvoice = the monthly Nabdi invoice deducted this week (D5) · cashCommission = Nabdi commission on Nabdi
- *   bookings paid at the clinic in the week (billed monthly, NOT deducted here: the detail note) ·
- *   netBeforeInvoice = gross − commission − fee − refunds · net = netBeforeInvoice − nabdiInvoice.
+ *   nabdiInvoice = the monthly Nabdi invoice deducted this week, commission + its VAT (D5, lead decision 2) ·
+ *   cashCommission (+ cashCommissionVat) = Nabdi commission on Nabdi bookings paid at the clinic in the week (billed
+ *   monthly, NOT deducted here: the detail note) ·
+ *   netBeforeInvoice = gross − commission − its VAT − fee − its VAT − refunds · net = netBeforeInvoice − nabdiInvoice.
  */
 export function weekTotals({ lines, refunds = [], nabdiInvoices = [], payments = [], week, rates = DEFAULT_RATES, clip = null, branchIds = null }) {
   // clip { from, to }: only the money dated inside (monthly / annual statements split a cross-month week, review S11).
@@ -275,20 +305,26 @@ export function weekTotals({ lines, refunds = [], nabdiInvoices = [], payments =
   const inBranch = (b) => !branchIds || branchIds.includes(b)
   const due = weekLines(lines, week).filter((l) => inClip(l.confirmedAt) && inBranch(l.payment?.branchId))
   const gross = due.reduce((s, l) => s + l.amountHalalas, 0)
-  const commission = due.reduce((s, l) => s + l.breakdown.commission, 0)
-  const paymentFee = due.reduce((s, l) => s + l.breakdown.paymentFee, 0)
+  const sum = (k) => due.reduce((s, l) => s + l.breakdown[k], 0)
+  const commission = sum('commission')
+  const commissionVat = sum('commissionVat')
+  const paymentFee = sum('paymentFee')
+  const paymentFeeVat = sum('paymentFeeVat')
   const wr = refunds.filter((r) => refundWeek(r) === week && inClip(r.sentAt ?? r.createdAt) && inBranch(r.branchId))
   const refundTotal = wr.reduce((s, r) => s + r.effect.providerCost, 0)
   const inv = nabdiInvoices.filter((n) => n.deductWeek === week && inClip(n.deductWeek))
   const nabdiInvoice = inv.reduce((s, n) => s + (branchIds ? branchIds.reduce((a, b) => a + (n.byBranch?.[b] ?? 0), 0) : n.amountHalalas), 0)
   const end = addDays(week, 6)
-  const cashCommission = payments
+  const cash = payments
     .filter((p) => isPaid(p) && p.payment === 'clinic' && p.channel === 'nabdi' && inDates(p.paidAt, week, end) && inClip(p.paidAt) && inBranch(p.branchId))
-    .reduce((s, p) => s + Math.round(p.amountHalalas * commissionRate('nabdi', 'clinic', rates)), 0)
-  const base = settlementNet({ gross, commission, paymentFee, refunds: refundTotal })
+    .map((p) => Math.round(p.amountHalalas * commissionRate('nabdi', 'clinic', rates)))
+  const cashCommission = cash.reduce((s, v) => s + v, 0)
+  const cashCommissionVat = cash.reduce((s, v) => s + feeVat(v), 0)
+  const base = settlementNet({ gross, commission, commissionVat, paymentFee, paymentFeeVat, refunds: refundTotal })
   return {
-    week, end, sessions: due.length, gross, commission, paymentFee, refunds: refundTotal, refundCount: wr.length,
-    nabdiInvoice, nabdiInvoiceIds: inv.map((n) => n.id), cashCommission, netBeforeInvoice: base.net, net: base.net - nabdiInvoice,
+    week, end, sessions: due.length, gross, commission, commissionVat, commissionWithVat: commission + commissionVat,
+    paymentFee, paymentFeeVat, paymentFeeWithVat: paymentFee + paymentFeeVat, refunds: refundTotal, refundCount: wr.length,
+    nabdiInvoice, nabdiInvoiceIds: inv.map((n) => n.id), cashCommission, cashCommissionVat, netBeforeInvoice: base.net, net: base.net - nabdiInvoice,
   }
 }
 
@@ -302,7 +338,7 @@ export function periodTotals({ lines, refunds = [], nabdiInvoices = [], payments
   for (let w = weekStart(from); w <= to; w = addDays(w, 7)) {
     weeks.push({ ...weekTotals({ lines, refunds, nabdiInvoices, payments, week: w, rates, branchIds, clip: { from, to } }), clipped: w < from || addDays(w, 6) > to })
   }
-  const keys = ['sessions', 'gross', 'commission', 'paymentFee', 'refunds', 'refundCount', 'nabdiInvoice', 'cashCommission', 'netBeforeInvoice', 'net']
+  const keys = ['sessions', 'gross', 'commission', 'commissionVat', 'commissionWithVat', 'paymentFee', 'paymentFeeVat', 'paymentFeeWithVat', 'refunds', 'refundCount', 'nabdiInvoice', 'cashCommission', 'cashCommissionVat', 'netBeforeInvoice', 'net']
   const totals = Object.fromEntries(keys.map((k) => [k, weeks.reduce((n, x) => n + x[k], 0)]))
   return { weeks, totals }
 }
@@ -359,24 +395,28 @@ export function previousHijriMonth(iso) {
 /**
  * 10% (contract nabdiPayAtClinic) of every Nabdi booking paid at the clinic (cash or card) in the Hijri month (map §5.5),
  * less the commission on cash handed back BEFORE the invoice was issued (`issuedAt`; a later cash refund doesn't change an
- * issued invoice). → { amount, count, byBranch }
+ * issued invoice), plus 15% VAT on that commission (v1.1 lead decision 2; per payment, like settlement lines).
+ * → { amount (commission + VAT = what comes off the settlement), commission, vat, count, byBranch (incl. VAT) }
  */
 export function nabdiInvoiceTotals(payments, { y, m }, { rates = DEFAULT_RATES, refunds = [], issuedAt = null } = {}) {
   const { from, to } = hijriMonthRange(y, m)
   const rate = commissionRate('nabdi', 'clinic', rates)
   const before = (r) => !issuedAt || ms(r.createdAt) < ms(issuedAt)
   const byBranch = {}
-  let amount = 0
+  let commission = 0
+  let vat = 0
   let count = 0
   for (const p of payments) {
     if (!(isPaid(p) && p.payment === 'clinic' && p.channel === 'nabdi' && inDates(p.paidAt, from, to))) continue
     const back = issuedAt ? refunds.filter((r) => r.paymentId === p.id && before(r)).reduce((s, r) => s + r.amountHalalas, 0) : (p.refundedHalalas ?? 0)
-    const v = Math.round(p.amountHalalas * rate) - Math.round(back * rate)
-    amount += v
+    const c = Math.round(p.amountHalalas * rate) - Math.round(back * rate)
+    const v = feeVat(c)
+    commission += c
+    vat += v
     count++
-    byBranch[p.branchId] = (byBranch[p.branchId] ?? 0) + v
+    byBranch[p.branchId] = (byBranch[p.branchId] ?? 0) + c + v
   }
-  return { amount, count, byBranch }
+  return { amount: commission + vat, commission, vat, count, byBranch }
 }
 export const nabdiInvoiceAmount = (payments, month, o) => nabdiInvoiceTotals(payments, month, o).amount
 /** NB-INV-1448-06 for Jumada II 1448. */
@@ -401,7 +441,8 @@ export const nabdiInvoiceStatus = (n, today) => (riyadhDate(today) >= n.payday ?
  * bookings paid at the clinic (issued on the first Sunday after the month, 06:00; deducted from that week's settlement,
  * D5). A stored row (data `nabdiInvoices`) keeps its issued amount; otherwise the amount is computed from the payments
  * (refunds after the issue don't change it). Only invoices already issued by `now` are returned, oldest first.
- * → [{ id, month, from, to, amountHalalas, paymentsCount, byBranch, issuedAt, deductWeek, payday, status due|paid }]
+ * → [{ id, month, from, to, amountHalalas (commission + VAT, deducted), commissionHalalas, vatHalalas, paymentsCount, byBranch,
+ *      issuedAt, deductWeek, payday, status due|paid }]
  */
 export function nabdiInvoicesFor({ payments, refunds = [], stored = [], now, rates = DEFAULT_RATES }) {
   const today = riyadhDate(now)
@@ -424,6 +465,7 @@ export function nabdiInvoicesFor({ payments, refunds = [], stored = [], now, rat
     if (!s && calc.amount <= 0) continue
     const row = {
       id: s?.id ?? nabdiInvoiceId({ y, m }), month: { y, m }, from, to, amountHalalas: s?.amountHalalas ?? calc.amount,
+      commissionHalalas: s?.commissionHalalas ?? calc.commission, vatHalalas: s?.vatHalalas ?? calc.vat,
       paymentsCount: s?.paymentsCount ?? calc.count, byBranch: calc.byBranch, issuedAt: s?.issuedAt ?? issuedAt,
       deductWeek: s?.deductWeek ?? sched.deductWeek, payday: s?.payday ?? sched.payday,
     }

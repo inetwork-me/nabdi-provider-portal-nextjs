@@ -45,9 +45,15 @@ const pct = (h, rate) => Math.sign(h) * Math.round(Math.abs(h) * rate)
 const netFromGross = (g) => Math.sign(g) * Math.round((Math.abs(g) * 10000) / 11500) || 0
 const breakdown = (gross, channel, payment) => {
   const commission = pct(gross, { nabdi: 0.1, online: 0, walkin: 0 }[channel])
+  const commissionVat = pct(commission, 0.15) // v1.1 §6a.1: 15% VAT on the commission and on the fee, per line
   const paymentFee = payment === 'online' ? pct(gross, 0.025) : 0
+  const paymentFeeVat = pct(paymentFee, 0.15)
   const net = netFromGross(gross)
-  return { gross, net, vat: gross - net, commission, paymentFee, billedMonthly: payment === 'clinic' && commission !== 0, earn: gross - commission - paymentFee }
+  return {
+    gross, net, vat: gross - net, commission, commissionVat, commissionWithVat: commission + commissionVat, paymentFee, paymentFeeVat,
+    paymentFeeWithVat: paymentFee + paymentFeeVat, billedMonthly: payment === 'clinic' && commission !== 0,
+    earn: gross - commission - commissionVat - paymentFee - paymentFeeVat,
+  }
 }
 const gatewayOf = (method, payment) => (payment === 'clinic' || method === 'cash' ? 'clinic' : method === 'tamara' ? 'tamara' : 'myfatoorah')
 
@@ -305,12 +311,17 @@ if (sarah.gatewayRef !== 'CASH-0912') throw new Error('CASH-0912 moved')
 const lineOf = (p) => ({ confirmed: Boolean(p.confirmedAt) })
 function effectOf(p, amount) {
   const b = p.breakdown
-  if (p.payment === 'clinic') return { amount, heldPart: 0, settledPart: amount, commissionReturned: 0, feeKept: 0, providerCost: amount, settles: false }
+  if (p.payment === 'clinic') return { amount, heldPart: 0, settledPart: amount, commissionReturned: 0, commissionVatReturned: 0, feeKept: 0, feeVatKept: 0, providerCost: amount, settles: false }
   const held = !lineOf(p).confirmed
   const settledPart = held ? 0 : amount
-  const commissionReturned = settledPart ? Math.round((b.commission * settledPart) / b.gross) : 0
-  // Review B1: the fee is only ever taken on what settles; a held refund keeps no fee from the provider.
-  return { amount, heldPart: held ? amount : 0, settledPart, commissionReturned, feeKept: Math.round((b.paymentFee * settledPart) / b.gross), providerCost: settledPart - commissionReturned, settles: true }
+  const share = (v) => (settledPart ? Math.round((v * settledPart) / b.gross) : 0)
+  const commissionReturned = share(b.commission)
+  const commissionVatReturned = share(b.commissionVat) // v1.1: the VAT on a returned commission comes back with it
+  // Review B1: the fee is only ever taken on what settles; a held refund keeps no fee from the provider (its VAT stays with it).
+  return {
+    amount, heldPart: held ? amount : 0, settledPart, commissionReturned, commissionVatReturned, feeKept: share(b.paymentFee), feeVatKept: share(b.paymentFeeVat),
+    providerCost: settledPart - commissionReturned - commissionVatReturned, settles: true,
+  }
 }
 const visitPay = (id) => payments.find((p) => p.visitId === id)
 const REFUNDS = [
@@ -412,12 +423,14 @@ WEEKS.forEach((w, i) => {
 })
 if (transfers.at(-1).ref !== 'TRF-1448-0704-7731') throw new Error(`w0 transfer ref ${transfers.at(-1).ref}`)
 
-// ── 7. Monthly Nabdi invoice (D5): 10% of Jumada II Nabdi pay-at-clinic money; issued Sun 4 Rajab, comes off the
-// settlement of 4–10 Rajab (paid Sun 11 Rajab).
+// ── 7. Monthly Nabdi invoice (D5): 10% of Jumada II Nabdi pay-at-clinic money + 15% VAT on it (v1.1 lead decision 2,
+// per payment); issued Sun 4 Rajab, comes off the settlement of 4–10 Rajab (paid Sun 11 Rajab).
 const jiiNabdiClinic = payments.filter((p) => p.status === 'paid' && p.payment === 'clinic' && p.channel === 'nabdi' && riyadh(p.paidAt) >= JII.from && riyadh(p.paidAt) <= JII.to)
-const nabdiAmount = jiiNabdiClinic.reduce((s, p) => s + Math.round(p.amountHalalas * 0.1), 0)
-if (nabdiAmount !== 126500) throw new Error(`Nabdi invoice ${nabdiAmount}`)
-const nabdiInvoices = [{ id: 'NB-INV-1448-06', month: { y: 1448, m: 6 }, from: JII.from, to: JII.to, amountHalalas: nabdiAmount, paymentsCount: jiiNabdiClinic.length,
+const nabdiCommission = jiiNabdiClinic.reduce((s, p) => s + Math.round(p.amountHalalas * 0.1), 0)
+const nabdiVat = jiiNabdiClinic.reduce((s, p) => s + pct(Math.round(p.amountHalalas * 0.1), 0.15), 0)
+const nabdiAmount = nabdiCommission + nabdiVat
+if (nabdiCommission !== 126500 || nabdiAmount !== 145475) throw new Error(`Nabdi invoice ${nabdiCommission} + VAT ${nabdiVat}`)
+const nabdiInvoices = [{ id: 'NB-INV-1448-06', month: { y: 1448, m: 6 }, from: JII.from, to: JII.to, amountHalalas: nabdiAmount, commissionHalalas: nabdiCommission, vatHalalas: nabdiVat, paymentsCount: jiiNabdiClinic.length,
   issuedAt: at(R(4), '06:00'), deductWeek: R(4), payday: R(11), status: 'due' }] // status by date (due until payday), review S9
 
 // ── Write.

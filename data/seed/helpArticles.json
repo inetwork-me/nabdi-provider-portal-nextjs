@@ -341,8 +341,8 @@
       }
     ],
     "note": {
-      "ar": "عمولة اللي دفعوا في العيادة تجيكم في فاتورة نبضي الشهرية وتنخصم من تسوية الأحد اللي بعدها. مثال: كشف بـ 250.00 ريال من نبضي مدفوع أونلاين يوصلكم منه 218.75 ريال.",
-      "en": "Commission on clinic payments comes on the monthly Nabdi invoice and is taken off the following Sunday's settlement. Example: a SAR 250.00 Nabdi visit paid online leaves you SAR 218.75."
+      "ar": "عمولة اللي دفعوا في العيادة تجيكم في فاتورة نبضي الشهرية وتنخصم من تسوية الأحد اللي بعدها. مثال: كشف بـ 250.00 ريال من نبضي مدفوع أونلاين يوصلكم منه 214.06 ريال.",
+      "en": "Commission on clinic payments comes on the monthly Nabdi invoice and is taken off the following Sunday's settlement. Example: a SAR 250.00 Nabdi visit paid online leaves you SAR 214.06."
     },
     "related": [
       "settlement"

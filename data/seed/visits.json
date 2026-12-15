@@ -33,9 +33,13 @@
         "net": 17391,
         "vat": 2609,
         "commission": 2000,
+        "commissionVat": 300,
+        "commissionWithVat": 2300,
         "paymentFee": 500,
+        "paymentFeeVat": 75,
+        "paymentFeeWithVat": 575,
         "billedMonthly": false,
-        "earn": 17500
+        "earn": 17125
       },
       "weekStart": null,
       "via": "settlement",
@@ -96,9 +100,13 @@
         "net": 17391,
         "vat": 2609,
         "commission": 2000,
+        "commissionVat": 300,
+        "commissionWithVat": 2300,
         "paymentFee": 500,
+        "paymentFeeVat": 75,
+        "paymentFeeWithVat": 575,
         "billedMonthly": false,
-        "earn": 17500
+        "earn": 17125
       },
       "weekStart": null,
       "via": "settlement",
@@ -159,9 +167,13 @@
         "net": 15652,
         "vat": 2348,
         "commission": 1800,
+        "commissionVat": 270,
+        "commissionWithVat": 2070,
         "paymentFee": 450,
+        "paymentFeeVat": 68,
+        "paymentFeeWithVat": 518,
         "billedMonthly": false,
-        "earn": 15750
+        "earn": 15412
       },
       "weekStart": null,
       "via": "settlement",
@@ -222,9 +234,13 @@
         "net": 13043,
         "vat": 1957,
         "commission": 1500,
+        "commissionVat": 225,
+        "commissionWithVat": 1725,
         "paymentFee": 375,
+        "paymentFeeVat": 56,
+        "paymentFeeWithVat": 431,
         "billedMonthly": false,
-        "earn": 13125
+        "earn": 12844
       },
       "weekStart": null,
       "via": "settlement",
@@ -285,9 +301,13 @@
         "net": 15652,
         "vat": 2348,
         "commission": 1800,
+        "commissionVat": 270,
+        "commissionWithVat": 2070,
         "paymentFee": 450,
+        "paymentFeeVat": 68,
+        "paymentFeeWithVat": 518,
         "billedMonthly": false,
-        "earn": 15750
+        "earn": 15412
       },
       "weekStart": null,
       "via": "settlement",
@@ -348,9 +368,13 @@
         "net": 15652,
         "vat": 2348,
         "commission": 1800,
+        "commissionVat": 270,
+        "commissionWithVat": 2070,
         "paymentFee": 450,
+        "paymentFeeVat": 68,
+        "paymentFeeWithVat": 518,
         "billedMonthly": false,
-        "earn": 15750
+        "earn": 15412
       },
       "weekStart": null,
       "via": "settlement",
@@ -411,9 +435,13 @@
         "net": 13043,
         "vat": 1957,
         "commission": 1500,
+        "commissionVat": 225,
+        "commissionWithVat": 1725,
         "paymentFee": 375,
+        "paymentFeeVat": 56,
+        "paymentFeeWithVat": 431,
         "billedMonthly": false,
-        "earn": 13125
+        "earn": 12844
       },
       "weekStart": null,
       "via": "settlement",
@@ -474,9 +502,13 @@
         "net": 15652,
         "vat": 2348,
         "commission": 1800,
+        "commissionVat": 270,
+        "commissionWithVat": 2070,
         "paymentFee": 450,
+        "paymentFeeVat": 68,
+        "paymentFeeWithVat": 518,
         "billedMonthly": false,
-        "earn": 15750
+        "earn": 15412
       },
       "weekStart": null,
       "via": "settlement",
@@ -537,9 +569,13 @@
         "net": 13043,
         "vat": 1957,
         "commission": 1500,
+        "commissionVat": 225,
+        "commissionWithVat": 1725,
         "paymentFee": 375,
+        "paymentFeeVat": 56,
+        "paymentFeeWithVat": 431,
         "billedMonthly": false,
-        "earn": 13125
+        "earn": 12844
       },
       "weekStart": null,
       "via": "settlement",
@@ -600,9 +636,13 @@
         "net": 17391,
         "vat": 2609,
         "commission": 2000,
+        "commissionVat": 300,
+        "commissionWithVat": 2300,
         "paymentFee": 500,
+        "paymentFeeVat": 75,
+        "paymentFeeWithVat": 575,
         "billedMonthly": false,
-        "earn": 17500
+        "earn": 17125
       },
       "weekStart": null,
       "via": "settlement",
@@ -663,9 +703,13 @@
         "net": 15652,
         "vat": 2348,
         "commission": 1800,
+        "commissionVat": 270,
+        "commissionWithVat": 2070,
         "paymentFee": 450,
+        "paymentFeeVat": 68,
+        "paymentFeeWithVat": 518,
         "billedMonthly": false,
-        "earn": 15750
+        "earn": 15412
       },
       "weekStart": null,
       "via": "settlement",
@@ -726,9 +770,13 @@
         "net": 13043,
         "vat": 1957,
         "commission": 1500,
+        "commissionVat": 225,
+        "commissionWithVat": 1725,
         "paymentFee": 375,
+        "paymentFeeVat": 56,
+        "paymentFeeWithVat": 431,
         "billedMonthly": false,
-        "earn": 13125
+        "earn": 12844
       },
       "weekStart": null,
       "via": "settlement",
@@ -789,9 +837,13 @@
         "net": 15652,
         "vat": 2348,
         "commission": 1800,
+        "commissionVat": 270,
+        "commissionWithVat": 2070,
         "paymentFee": 450,
+        "paymentFeeVat": 68,
+        "paymentFeeWithVat": 518,
         "billedMonthly": false,
-        "earn": 15750
+        "earn": 15412
       },
       "weekStart": null,
       "via": "settlement",
@@ -852,9 +904,13 @@
         "net": 15652,
         "vat": 2348,
         "commission": 1800,
+        "commissionVat": 270,
+        "commissionWithVat": 2070,
         "paymentFee": 450,
+        "paymentFeeVat": 68,
+        "paymentFeeWithVat": 518,
         "billedMonthly": false,
-        "earn": 15750
+        "earn": 15412
       },
       "weekStart": null,
       "via": "settlement",
@@ -915,9 +971,13 @@
         "net": 13043,
         "vat": 1957,
         "commission": 1500,
+        "commissionVat": 225,
+        "commissionWithVat": 1725,
         "paymentFee": 375,
+        "paymentFeeVat": 56,
+        "paymentFeeWithVat": 431,
         "billedMonthly": false,
-        "earn": 13125
+        "earn": 12844
       },
       "weekStart": null,
       "via": "settlement",
@@ -978,9 +1038,13 @@
         "net": 15652,
         "vat": 2348,
         "commission": 1800,
+        "commissionVat": 270,
+        "commissionWithVat": 2070,
         "paymentFee": 450,
+        "paymentFeeVat": 68,
+        "paymentFeeWithVat": 518,
         "billedMonthly": false,
-        "earn": 15750
+        "earn": 15412
       },
       "weekStart": null,
       "via": "settlement",
@@ -1041,9 +1105,13 @@
         "net": 13043,
         "vat": 1957,
         "commission": 1500,
+        "commissionVat": 225,
+        "commissionWithVat": 1725,
         "paymentFee": 375,
+        "paymentFeeVat": 56,
+        "paymentFeeWithVat": 431,
         "billedMonthly": false,
-        "earn": 13125
+        "earn": 12844
       },
       "weekStart": null,
       "via": "settlement",
@@ -1104,9 +1172,13 @@
         "net": 15652,
         "vat": 2348,
         "commission": 1800,
+        "commissionVat": 270,
+        "commissionWithVat": 2070,
         "paymentFee": 450,
+        "paymentFeeVat": 68,
+        "paymentFeeWithVat": 518,
         "billedMonthly": false,
-        "earn": 15750
+        "earn": 15412
       },
       "weekStart": null,
       "via": "settlement",
@@ -1167,9 +1239,13 @@
         "net": 17391,
         "vat": 2609,
         "commission": 2000,
+        "commissionVat": 300,
+        "commissionWithVat": 2300,
         "paymentFee": 500,
+        "paymentFeeVat": 75,
+        "paymentFeeWithVat": 575,
         "billedMonthly": false,
-        "earn": 17500
+        "earn": 17125
       },
       "weekStart": null,
       "via": "settlement",
@@ -1230,9 +1306,13 @@
         "net": 13043,
         "vat": 1957,
         "commission": 1500,
+        "commissionVat": 225,
+        "commissionWithVat": 1725,
         "paymentFee": 375,
+        "paymentFeeVat": 56,
+        "paymentFeeWithVat": 431,
         "billedMonthly": false,
-        "earn": 13125
+        "earn": 12844
       },
       "weekStart": null,
       "via": "settlement",
@@ -1293,9 +1373,13 @@
         "net": 15652,
         "vat": 2348,
         "commission": 1800,
+        "commissionVat": 270,
+        "commissionWithVat": 2070,
         "paymentFee": 450,
+        "paymentFeeVat": 68,
+        "paymentFeeWithVat": 518,
         "billedMonthly": false,
-        "earn": 15750
+        "earn": 15412
       },
       "weekStart": null,
       "via": "settlement",
@@ -1356,9 +1440,13 @@
         "net": 15652,
         "vat": 2348,
         "commission": 1800,
+        "commissionVat": 270,
+        "commissionWithVat": 2070,
         "paymentFee": 450,
+        "paymentFeeVat": 68,
+        "paymentFeeWithVat": 518,
         "billedMonthly": false,
-        "earn": 15750
+        "earn": 15412
       },
       "weekStart": null,
       "via": "settlement",
@@ -1419,9 +1507,13 @@
         "net": 13043,
         "vat": 1957,
         "commission": 1500,
+        "commissionVat": 225,
+        "commissionWithVat": 1725,
         "paymentFee": 375,
+        "paymentFeeVat": 56,
+        "paymentFeeWithVat": 431,
         "billedMonthly": false,
-        "earn": 13125
+        "earn": 12844
       },
       "weekStart": null,
       "via": "settlement",
@@ -1482,9 +1574,13 @@
         "net": 15652,
         "vat": 2348,
         "commission": 1800,
+        "commissionVat": 270,
+        "commissionWithVat": 2070,
         "paymentFee": 450,
+        "paymentFeeVat": 68,
+        "paymentFeeWithVat": 518,
         "billedMonthly": false,
-        "earn": 15750
+        "earn": 15412
       },
       "weekStart": null,
       "via": "settlement",
@@ -1545,9 +1641,13 @@
         "net": 15652,
         "vat": 2348,
         "commission": 1800,
+        "commissionVat": 270,
+        "commissionWithVat": 2070,
         "paymentFee": 450,
+        "paymentFeeVat": 68,
+        "paymentFeeWithVat": 518,
         "billedMonthly": false,
-        "earn": 15750
+        "earn": 15412
       },
       "weekStart": null,
       "via": "settlement",
@@ -1608,9 +1708,13 @@
         "net": 13043,
         "vat": 1957,
         "commission": 1500,
+        "commissionVat": 225,
+        "commissionWithVat": 1725,
         "paymentFee": 375,
+        "paymentFeeVat": 56,
+        "paymentFeeWithVat": 431,
         "billedMonthly": false,
-        "earn": 13125
+        "earn": 12844
       },
       "weekStart": null,
       "via": "settlement",
@@ -1671,9 +1775,13 @@
         "net": 15652,
         "vat": 2348,
         "commission": 1800,
+        "commissionVat": 270,
+        "commissionWithVat": 2070,
         "paymentFee": 450,
+        "paymentFeeVat": 68,
+        "paymentFeeWithVat": 518,
         "billedMonthly": false,
-        "earn": 15750
+        "earn": 15412
       },
       "weekStart": null,
       "via": "settlement",
@@ -1734,9 +1842,13 @@
         "net": 13043,
         "vat": 1957,
         "commission": 1500,
+        "commissionVat": 225,
+        "commissionWithVat": 1725,
         "paymentFee": 375,
+        "paymentFeeVat": 56,
+        "paymentFeeWithVat": 431,
         "billedMonthly": false,
-        "earn": 13125
+        "earn": 12844
       },
       "weekStart": null,
       "via": "settlement",
@@ -1797,9 +1909,13 @@
         "net": 17391,
         "vat": 2609,
         "commission": 2000,
+        "commissionVat": 300,
+        "commissionWithVat": 2300,
         "paymentFee": 500,
+        "paymentFeeVat": 75,
+        "paymentFeeWithVat": 575,
         "billedMonthly": false,
-        "earn": 17500
+        "earn": 17125
       },
       "weekStart": null,
       "via": "settlement",
@@ -1860,9 +1976,13 @@
         "net": 15652,
         "vat": 2348,
         "commission": 1800,
+        "commissionVat": 270,
+        "commissionWithVat": 2070,
         "paymentFee": 450,
+        "paymentFeeVat": 68,
+        "paymentFeeWithVat": 518,
         "billedMonthly": false,
-        "earn": 15750
+        "earn": 15412
       },
       "weekStart": null,
       "via": "settlement",
@@ -1923,9 +2043,13 @@
         "net": 13043,
         "vat": 1957,
         "commission": 1500,
+        "commissionVat": 225,
+        "commissionWithVat": 1725,
         "paymentFee": 375,
+        "paymentFeeVat": 56,
+        "paymentFeeWithVat": 431,
         "billedMonthly": false,
-        "earn": 13125
+        "earn": 12844
       },
       "weekStart": null,
       "via": "settlement",
@@ -1986,9 +2110,13 @@
         "net": 15652,
         "vat": 2348,
         "commission": 1800,
+        "commissionVat": 270,
+        "commissionWithVat": 2070,
         "paymentFee": 450,
+        "paymentFeeVat": 68,
+        "paymentFeeWithVat": 518,
         "billedMonthly": false,
-        "earn": 15750
+        "earn": 15412
       },
       "weekStart": null,
       "via": "settlement",
@@ -2049,9 +2177,13 @@
         "net": 15652,
         "vat": 2348,
         "commission": 1800,
+        "commissionVat": 270,
+        "commissionWithVat": 2070,
         "paymentFee": 450,
+        "paymentFeeVat": 68,
+        "paymentFeeWithVat": 518,
         "billedMonthly": false,
-        "earn": 15750
+        "earn": 15412
       },
       "weekStart": null,
       "via": "settlement",
@@ -2112,9 +2244,13 @@
         "net": 13043,
         "vat": 1957,
         "commission": 1500,
+        "commissionVat": 225,
+        "commissionWithVat": 1725,
         "paymentFee": 375,
+        "paymentFeeVat": 56,
+        "paymentFeeWithVat": 431,
         "billedMonthly": false,
-        "earn": 13125
+        "earn": 12844
       },
       "weekStart": null,
       "via": "settlement",
@@ -2175,7 +2311,11 @@
         "net": 13043,
         "vat": 1957,
         "commission": 0,
+        "commissionVat": 0,
+        "commissionWithVat": 0,
         "paymentFee": 0,
+        "paymentFeeVat": 0,
+        "paymentFeeWithVat": 0,
         "billedMonthly": false,
         "earn": 15000
       },
@@ -2237,9 +2377,13 @@
         "net": 13043,
         "vat": 1957,
         "commission": 1500,
+        "commissionVat": 225,
+        "commissionWithVat": 1725,
         "paymentFee": 375,
+        "paymentFeeVat": 56,
+        "paymentFeeWithVat": 431,
         "billedMonthly": false,
-        "earn": 13125
+        "earn": 12844
       },
       "weekStart": null,
       "via": "settlement",
@@ -2306,9 +2450,13 @@
         "net": 13043,
         "vat": 1957,
         "commission": 1500,
+        "commissionVat": 225,
+        "commissionWithVat": 1725,
         "paymentFee": 375,
+        "paymentFeeVat": 56,
+        "paymentFeeWithVat": 431,
         "billedMonthly": false,
-        "earn": 13125
+        "earn": 12844
       },
       "weekStart": null,
       "via": "settlement",
@@ -2361,9 +2509,13 @@
         "net": 26087,
         "vat": 3913,
         "commission": 3000,
+        "commissionVat": 450,
+        "commissionWithVat": 3450,
         "paymentFee": 750,
+        "paymentFeeVat": 113,
+        "paymentFeeWithVat": 863,
         "billedMonthly": false,
-        "earn": 26250
+        "earn": 25687
       },
       "weekStart": null,
       "via": "settlement",
@@ -2423,9 +2575,13 @@
         "net": 30435,
         "vat": 4565,
         "commission": 3500,
+        "commissionVat": 525,
+        "commissionWithVat": 4025,
         "paymentFee": 875,
+        "paymentFeeVat": 131,
+        "paymentFeeWithVat": 1006,
         "billedMonthly": false,
-        "earn": 30625
+        "earn": 29969
       },
       "weekStart": null,
       "via": "settlement",
@@ -2486,9 +2642,13 @@
         "net": 10435,
         "vat": 1565,
         "commission": 0,
+        "commissionVat": 0,
+        "commissionWithVat": 0,
         "paymentFee": 300,
+        "paymentFeeVat": 45,
+        "paymentFeeWithVat": 345,
         "billedMonthly": false,
-        "earn": 11700
+        "earn": 11655
       },
       "weekStart": null,
       "via": "settlement",
@@ -2555,9 +2715,13 @@
         "net": 30435,
         "vat": 4565,
         "commission": 3500,
+        "commissionVat": 525,
+        "commissionWithVat": 4025,
         "paymentFee": 875,
+        "paymentFeeVat": 131,
+        "paymentFeeWithVat": 1006,
         "billedMonthly": false,
-        "earn": 30625
+        "earn": 29969
       },
       "weekStart": null,
       "via": "settlement",
@@ -2616,9 +2780,13 @@
         "net": 26087,
         "vat": 3913,
         "commission": 3000,
+        "commissionVat": 450,
+        "commissionWithVat": 3450,
         "paymentFee": 750,
+        "paymentFeeVat": 113,
+        "paymentFeeWithVat": 863,
         "billedMonthly": false,
-        "earn": 26250
+        "earn": 25687
       },
       "weekStart": null,
       "via": "settlement",
@@ -2684,9 +2852,13 @@
         "net": 10435,
         "vat": 1565,
         "commission": 1200,
+        "commissionVat": 180,
+        "commissionWithVat": 1380,
         "paymentFee": 300,
+        "paymentFeeVat": 45,
+        "paymentFeeWithVat": 345,
         "billedMonthly": false,
-        "earn": 10500
+        "earn": 10275
       },
       "weekStart": null,
       "via": "settlement",
@@ -2764,9 +2936,13 @@
         "net": 13043,
         "vat": 1957,
         "commission": 1500,
+        "commissionVat": 225,
+        "commissionWithVat": 1725,
         "paymentFee": 375,
+        "paymentFeeVat": 56,
+        "paymentFeeWithVat": 431,
         "billedMonthly": false,
-        "earn": 13125
+        "earn": 12844
       },
       "weekStart": null,
       "via": "settlement",
@@ -2857,9 +3033,13 @@
         "net": 15652,
         "vat": 2348,
         "commission": 1800,
+        "commissionVat": 270,
+        "commissionWithVat": 2070,
         "paymentFee": 450,
+        "paymentFeeVat": 68,
+        "paymentFeeWithVat": 518,
         "billedMonthly": false,
-        "earn": 15750
+        "earn": 15412
       },
       "weekStart": null,
       "via": "settlement",
@@ -2943,9 +3123,13 @@
         "net": 30435,
         "vat": 4565,
         "commission": 3500,
+        "commissionVat": 525,
+        "commissionWithVat": 4025,
         "paymentFee": 875,
+        "paymentFeeVat": 131,
+        "paymentFeeWithVat": 1006,
         "billedMonthly": false,
-        "earn": 30625
+        "earn": 29969
       },
       "weekStart": "2026-12-13",
       "via": "settlement",
@@ -3040,9 +3224,13 @@
         "net": 13043,
         "vat": 1957,
         "commission": 1500,
+        "commissionVat": 225,
+        "commissionWithVat": 1725,
         "paymentFee": 375,
+        "paymentFeeVat": 56,
+        "paymentFeeWithVat": 431,
         "billedMonthly": false,
-        "earn": 13125
+        "earn": 12844
       },
       "weekStart": "2026-12-13",
       "via": "settlement",
@@ -3137,9 +3325,13 @@
         "net": 26087,
         "vat": 3913,
         "commission": 3000,
+        "commissionVat": 450,
+        "commissionWithVat": 3450,
         "paymentFee": 750,
+        "paymentFeeVat": 113,
+        "paymentFeeWithVat": 863,
         "billedMonthly": false,
-        "earn": 26250
+        "earn": 25687
       },
       "weekStart": "2026-12-13",
       "via": "settlement",
@@ -3233,9 +3425,13 @@
         "net": 26087,
         "vat": 3913,
         "commission": 3000,
+        "commissionVat": 450,
+        "commissionWithVat": 3450,
         "paymentFee": 750,
+        "paymentFeeVat": 113,
+        "paymentFeeWithVat": 863,
         "billedMonthly": false,
-        "earn": 26250
+        "earn": 25687
       },
       "weekStart": "2026-12-13",
       "via": "settlement",
@@ -3330,9 +3526,13 @@
         "net": 30435,
         "vat": 4565,
         "commission": 3500,
+        "commissionVat": 525,
+        "commissionWithVat": 4025,
         "paymentFee": 875,
+        "paymentFeeVat": 131,
+        "paymentFeeWithVat": 1006,
         "billedMonthly": false,
-        "earn": 30625
+        "earn": 29969
       },
       "weekStart": "2026-12-13",
       "via": "settlement",
@@ -3427,9 +3627,13 @@
         "net": 30435,
         "vat": 4565,
         "commission": 3500,
+        "commissionVat": 525,
+        "commissionWithVat": 4025,
         "paymentFee": 875,
+        "paymentFeeVat": 131,
+        "paymentFeeWithVat": 1006,
         "billedMonthly": false,
-        "earn": 30625
+        "earn": 29969
       },
       "weekStart": "2026-12-06",
       "via": "settlement",
@@ -3520,9 +3724,13 @@
         "net": 26087,
         "vat": 3913,
         "commission": 3000,
+        "commissionVat": 450,
+        "commissionWithVat": 3450,
         "paymentFee": 750,
+        "paymentFeeVat": 113,
+        "paymentFeeWithVat": 863,
         "billedMonthly": false,
-        "earn": 26250
+        "earn": 25687
       },
       "weekStart": "2026-12-06",
       "via": "settlement",
@@ -3610,9 +3818,13 @@
         "net": 26087,
         "vat": 3913,
         "commission": 3000,
+        "commissionVat": 450,
+        "commissionWithVat": 3450,
         "paymentFee": 750,
+        "paymentFeeVat": 113,
+        "paymentFeeWithVat": 863,
         "billedMonthly": false,
-        "earn": 26250
+        "earn": 25687
       },
       "weekStart": null,
       "via": "settlement",
@@ -3690,9 +3902,13 @@
         "net": 13043,
         "vat": 1957,
         "commission": 1500,
+        "commissionVat": 225,
+        "commissionWithVat": 1725,
         "paymentFee": 375,
+        "paymentFeeVat": 56,
+        "paymentFeeWithVat": 431,
         "billedMonthly": false,
-        "earn": 13125
+        "earn": 12844
       },
       "weekStart": "2026-12-06",
       "via": "settlement",
@@ -3787,9 +4003,13 @@
         "net": 13043,
         "vat": 1957,
         "commission": 1500,
+        "commissionVat": 225,
+        "commissionWithVat": 1725,
         "paymentFee": 375,
+        "paymentFeeVat": 56,
+        "paymentFeeWithVat": 431,
         "billedMonthly": false,
-        "earn": 13125
+        "earn": 12844
       },
       "weekStart": "2026-12-06",
       "via": "settlement",
@@ -3884,9 +4104,13 @@
         "net": 13043,
         "vat": 1957,
         "commission": 1500,
+        "commissionVat": 225,
+        "commissionWithVat": 1725,
         "paymentFee": 375,
+        "paymentFeeVat": 56,
+        "paymentFeeWithVat": 431,
         "billedMonthly": false,
-        "earn": 13125
+        "earn": 12844
       },
       "weekStart": "2026-12-06",
       "via": "settlement",
@@ -3989,9 +4213,13 @@
         "net": 13043,
         "vat": 1957,
         "commission": 1500,
+        "commissionVat": 225,
+        "commissionWithVat": 1725,
         "paymentFee": 375,
+        "paymentFeeVat": 56,
+        "paymentFeeWithVat": 431,
         "billedMonthly": false,
-        "earn": 13125
+        "earn": 12844
       },
       "weekStart": null,
       "via": "settlement",
@@ -4081,9 +4309,13 @@
         "net": 15652,
         "vat": 2348,
         "commission": 1800,
+        "commissionVat": 270,
+        "commissionWithVat": 2070,
         "paymentFee": 450,
+        "paymentFeeVat": 68,
+        "paymentFeeWithVat": 518,
         "billedMonthly": false,
-        "earn": 15750
+        "earn": 15412
       },
       "weekStart": "2026-12-06",
       "via": "settlement",
@@ -4178,9 +4410,13 @@
         "net": 30435,
         "vat": 4565,
         "commission": 3500,
+        "commissionVat": 525,
+        "commissionWithVat": 4025,
         "paymentFee": 875,
+        "paymentFeeVat": 131,
+        "paymentFeeWithVat": 1006,
         "billedMonthly": false,
-        "earn": 30625
+        "earn": 29969
       },
       "weekStart": "2026-12-06",
       "via": "settlement",
@@ -4275,9 +4511,13 @@
         "net": 17391,
         "vat": 2609,
         "commission": 2000,
+        "commissionVat": 300,
+        "commissionWithVat": 2300,
         "paymentFee": 500,
+        "paymentFeeVat": 75,
+        "paymentFeeWithVat": 575,
         "billedMonthly": false,
-        "earn": 17500
+        "earn": 17125
       },
       "weekStart": "2026-12-06",
       "via": "settlement",
@@ -4372,9 +4612,13 @@
         "net": 13043,
         "vat": 1957,
         "commission": 1500,
+        "commissionVat": 225,
+        "commissionWithVat": 1725,
         "paymentFee": 375,
+        "paymentFeeVat": 56,
+        "paymentFeeWithVat": 431,
         "billedMonthly": false,
-        "earn": 13125
+        "earn": 12844
       },
       "weekStart": "2026-12-06",
       "via": "settlement",
@@ -4469,9 +4713,13 @@
         "net": 15652,
         "vat": 2348,
         "commission": 1800,
+        "commissionVat": 270,
+        "commissionWithVat": 2070,
         "paymentFee": 450,
+        "paymentFeeVat": 68,
+        "paymentFeeWithVat": 518,
         "billedMonthly": false,
-        "earn": 15750
+        "earn": 15412
       },
       "weekStart": "2026-12-06",
       "via": "settlement",
@@ -4566,9 +4814,13 @@
         "net": 26087,
         "vat": 3913,
         "commission": 3000,
+        "commissionVat": 450,
+        "commissionWithVat": 3450,
         "paymentFee": 750,
+        "paymentFeeVat": 113,
+        "paymentFeeWithVat": 863,
         "billedMonthly": false,
-        "earn": 26250
+        "earn": 25687
       },
       "weekStart": "2026-12-06",
       "via": "settlement",
@@ -4663,9 +4915,13 @@
         "net": 15652,
         "vat": 2348,
         "commission": 1800,
+        "commissionVat": 270,
+        "commissionWithVat": 2070,
         "paymentFee": 450,
+        "paymentFeeVat": 68,
+        "paymentFeeWithVat": 518,
         "billedMonthly": false,
-        "earn": 15750
+        "earn": 15412
       },
       "weekStart": "2026-12-06",
       "via": "settlement",
@@ -4760,9 +5016,13 @@
         "net": 15652,
         "vat": 2348,
         "commission": 1800,
+        "commissionVat": 270,
+        "commissionWithVat": 2070,
         "paymentFee": 450,
+        "paymentFeeVat": 68,
+        "paymentFeeWithVat": 518,
         "billedMonthly": false,
-        "earn": 15750
+        "earn": 15412
       },
       "weekStart": "2026-12-06",
       "via": "settlement",
@@ -4857,9 +5117,13 @@
         "net": 13043,
         "vat": 1957,
         "commission": 1500,
+        "commissionVat": 225,
+        "commissionWithVat": 1725,
         "paymentFee": 375,
+        "paymentFeeVat": 56,
+        "paymentFeeWithVat": 431,
         "billedMonthly": false,
-        "earn": 13125
+        "earn": 12844
       },
       "weekStart": "2026-12-06",
       "via": "settlement",
@@ -4954,9 +5218,13 @@
         "net": 15652,
         "vat": 2348,
         "commission": 1800,
+        "commissionVat": 270,
+        "commissionWithVat": 2070,
         "paymentFee": 450,
+        "paymentFeeVat": 68,
+        "paymentFeeWithVat": 518,
         "billedMonthly": false,
-        "earn": 15750
+        "earn": 15412
       },
       "weekStart": "2026-12-06",
       "via": "settlement",
@@ -5051,9 +5319,13 @@
         "net": 19130,
         "vat": 2870,
         "commission": 2200,
+        "commissionVat": 330,
+        "commissionWithVat": 2530,
         "paymentFee": 550,
+        "paymentFeeVat": 83,
+        "paymentFeeWithVat": 633,
         "billedMonthly": false,
-        "earn": 19250
+        "earn": 18837
       },
       "weekStart": "2026-12-06",
       "via": "settlement",
@@ -5148,9 +5420,13 @@
         "net": 19130,
         "vat": 2870,
         "commission": 2200,
+        "commissionVat": 330,
+        "commissionWithVat": 2530,
         "paymentFee": 550,
+        "paymentFeeVat": 83,
+        "paymentFeeWithVat": 633,
         "billedMonthly": false,
-        "earn": 19250
+        "earn": 18837
       },
       "weekStart": "2026-12-06",
       "via": "settlement",
@@ -5245,9 +5521,13 @@
         "net": 13043,
         "vat": 1957,
         "commission": 1500,
+        "commissionVat": 225,
+        "commissionWithVat": 1725,
         "paymentFee": 375,
+        "paymentFeeVat": 56,
+        "paymentFeeWithVat": 431,
         "billedMonthly": false,
-        "earn": 13125
+        "earn": 12844
       },
       "weekStart": "2026-12-06",
       "via": "settlement",
@@ -5342,9 +5622,13 @@
         "net": 15652,
         "vat": 2348,
         "commission": 1800,
+        "commissionVat": 270,
+        "commissionWithVat": 2070,
         "paymentFee": 450,
+        "paymentFeeVat": 68,
+        "paymentFeeWithVat": 518,
         "billedMonthly": false,
-        "earn": 15750
+        "earn": 15412
       },
       "weekStart": "2026-11-29",
       "via": "settlement",
@@ -5439,9 +5723,13 @@
         "net": 15652,
         "vat": 2348,
         "commission": 1800,
+        "commissionVat": 270,
+        "commissionWithVat": 2070,
         "paymentFee": 450,
+        "paymentFeeVat": 68,
+        "paymentFeeWithVat": 518,
         "billedMonthly": false,
-        "earn": 15750
+        "earn": 15412
       },
       "weekStart": "2026-11-29",
       "via": "settlement",
@@ -5536,9 +5824,13 @@
         "net": 15652,
         "vat": 2348,
         "commission": 1800,
+        "commissionVat": 270,
+        "commissionWithVat": 2070,
         "paymentFee": 450,
+        "paymentFeeVat": 68,
+        "paymentFeeWithVat": 518,
         "billedMonthly": false,
-        "earn": 15750
+        "earn": 15412
       },
       "weekStart": "2026-11-29",
       "via": "settlement",
@@ -5633,9 +5925,13 @@
         "net": 13043,
         "vat": 1957,
         "commission": 1500,
+        "commissionVat": 225,
+        "commissionWithVat": 1725,
         "paymentFee": 375,
+        "paymentFeeVat": 56,
+        "paymentFeeWithVat": 431,
         "billedMonthly": false,
-        "earn": 13125
+        "earn": 12844
       },
       "weekStart": "2026-11-29",
       "via": "settlement",
@@ -5730,9 +6026,13 @@
         "net": 17391,
         "vat": 2609,
         "commission": 2000,
+        "commissionVat": 300,
+        "commissionWithVat": 2300,
         "paymentFee": 500,
+        "paymentFeeVat": 75,
+        "paymentFeeWithVat": 575,
         "billedMonthly": false,
-        "earn": 17500
+        "earn": 17125
       },
       "weekStart": "2026-11-29",
       "via": "settlement",
@@ -5827,9 +6127,13 @@
         "net": 15652,
         "vat": 2348,
         "commission": 1800,
+        "commissionVat": 270,
+        "commissionWithVat": 2070,
         "paymentFee": 450,
+        "paymentFeeVat": 68,
+        "paymentFeeWithVat": 518,
         "billedMonthly": false,
-        "earn": 15750
+        "earn": 15412
       },
       "weekStart": "2026-11-29",
       "via": "settlement",
@@ -5924,9 +6228,13 @@
         "net": 13043,
         "vat": 1957,
         "commission": 1500,
+        "commissionVat": 225,
+        "commissionWithVat": 1725,
         "paymentFee": 375,
+        "paymentFeeVat": 56,
+        "paymentFeeWithVat": 431,
         "billedMonthly": false,
-        "earn": 13125
+        "earn": 12844
       },
       "weekStart": "2026-11-29",
       "via": "settlement",
@@ -6021,9 +6329,13 @@
         "net": 15652,
         "vat": 2348,
         "commission": 1800,
+        "commissionVat": 270,
+        "commissionWithVat": 2070,
         "paymentFee": 450,
+        "paymentFeeVat": 68,
+        "paymentFeeWithVat": 518,
         "billedMonthly": false,
-        "earn": 15750
+        "earn": 15412
       },
       "weekStart": "2026-11-29",
       "via": "settlement",
@@ -6118,9 +6430,13 @@
         "net": 15652,
         "vat": 2348,
         "commission": 1800,
+        "commissionVat": 270,
+        "commissionWithVat": 2070,
         "paymentFee": 450,
+        "paymentFeeVat": 68,
+        "paymentFeeWithVat": 518,
         "billedMonthly": false,
-        "earn": 15750
+        "earn": 15412
       },
       "weekStart": "2026-11-29",
       "via": "settlement",
@@ -6215,9 +6531,13 @@
         "net": 15652,
         "vat": 2348,
         "commission": 1800,
+        "commissionVat": 270,
+        "commissionWithVat": 2070,
         "paymentFee": 450,
+        "paymentFeeVat": 68,
+        "paymentFeeWithVat": 518,
         "billedMonthly": false,
-        "earn": 15750
+        "earn": 15412
       },
       "weekStart": "2026-11-29",
       "via": "settlement",
@@ -6312,9 +6632,13 @@
         "net": 13043,
         "vat": 1957,
         "commission": 1500,
+        "commissionVat": 225,
+        "commissionWithVat": 1725,
         "paymentFee": 375,
+        "paymentFeeVat": 56,
+        "paymentFeeWithVat": 431,
         "billedMonthly": false,
-        "earn": 13125
+        "earn": 12844
       },
       "weekStart": "2026-11-29",
       "via": "settlement",
@@ -6409,9 +6733,13 @@
         "net": 15652,
         "vat": 2348,
         "commission": 1800,
+        "commissionVat": 270,
+        "commissionWithVat": 2070,
         "paymentFee": 450,
+        "paymentFeeVat": 68,
+        "paymentFeeWithVat": 518,
         "billedMonthly": false,
-        "earn": 15750
+        "earn": 15412
       },
       "weekStart": "2026-11-22",
       "via": "settlement",
@@ -6506,9 +6834,13 @@
         "net": 15652,
         "vat": 2348,
         "commission": 1800,
+        "commissionVat": 270,
+        "commissionWithVat": 2070,
         "paymentFee": 450,
+        "paymentFeeVat": 68,
+        "paymentFeeWithVat": 518,
         "billedMonthly": false,
-        "earn": 15750
+        "earn": 15412
       },
       "weekStart": "2026-11-22",
       "via": "settlement",
@@ -6603,9 +6935,13 @@
         "net": 13043,
         "vat": 1957,
         "commission": 1500,
+        "commissionVat": 225,
+        "commissionWithVat": 1725,
         "paymentFee": 375,
+        "paymentFeeVat": 56,
+        "paymentFeeWithVat": 431,
         "billedMonthly": false,
-        "earn": 13125
+        "earn": 12844
       },
       "weekStart": "2026-11-22",
       "via": "settlement",
@@ -6700,9 +7036,13 @@
         "net": 15652,
         "vat": 2348,
         "commission": 1800,
+        "commissionVat": 270,
+        "commissionWithVat": 2070,
         "paymentFee": 450,
+        "paymentFeeVat": 68,
+        "paymentFeeWithVat": 518,
         "billedMonthly": false,
-        "earn": 15750
+        "earn": 15412
       },
       "weekStart": "2026-11-22",
       "via": "settlement",
@@ -6797,9 +7137,13 @@
         "net": 17391,
         "vat": 2609,
         "commission": 2000,
+        "commissionVat": 300,
+        "commissionWithVat": 2300,
         "paymentFee": 500,
+        "paymentFeeVat": 75,
+        "paymentFeeWithVat": 575,
         "billedMonthly": false,
-        "earn": 17500
+        "earn": 17125
       },
       "weekStart": "2026-11-22",
       "via": "settlement",
@@ -6894,9 +7238,13 @@
         "net": 15652,
         "vat": 2348,
         "commission": 1800,
+        "commissionVat": 270,
+        "commissionWithVat": 2070,
         "paymentFee": 450,
+        "paymentFeeVat": 68,
+        "paymentFeeWithVat": 518,
         "billedMonthly": false,
-        "earn": 15750
+        "earn": 15412
       },
       "weekStart": "2026-11-22",
       "via": "settlement",
@@ -6991,9 +7339,13 @@
         "net": 15652,
         "vat": 2348,
         "commission": 1800,
+        "commissionVat": 270,
+        "commissionWithVat": 2070,
         "paymentFee": 450,
+        "paymentFeeVat": 68,
+        "paymentFeeWithVat": 518,
         "billedMonthly": false,
-        "earn": 15750
+        "earn": 15412
       },
       "weekStart": "2026-11-22",
       "via": "settlement",
@@ -7088,9 +7440,13 @@
         "net": 15652,
         "vat": 2348,
         "commission": 1800,
+        "commissionVat": 270,
+        "commissionWithVat": 2070,
         "paymentFee": 450,
+        "paymentFeeVat": 68,
+        "paymentFeeWithVat": 518,
         "billedMonthly": false,
-        "earn": 15750
+        "earn": 15412
       },
       "weekStart": "2026-11-22",
       "via": "settlement",
@@ -7185,9 +7541,13 @@
         "net": 15652,
         "vat": 2348,
         "commission": 1800,
+        "commissionVat": 270,
+        "commissionWithVat": 2070,
         "paymentFee": 450,
+        "paymentFeeVat": 68,
+        "paymentFeeWithVat": 518,
         "billedMonthly": false,
-        "earn": 15750
+        "earn": 15412
       },
       "weekStart": "2026-11-15",
       "via": "settlement",
@@ -7282,9 +7642,13 @@
         "net": 15652,
         "vat": 2348,
         "commission": 1800,
+        "commissionVat": 270,
+        "commissionWithVat": 2070,
         "paymentFee": 450,
+        "paymentFeeVat": 68,
+        "paymentFeeWithVat": 518,
         "billedMonthly": false,
-        "earn": 15750
+        "earn": 15412
       },
       "weekStart": "2026-11-15",
       "via": "settlement",
@@ -7379,9 +7743,13 @@
         "net": 15652,
         "vat": 2348,
         "commission": 1800,
+        "commissionVat": 270,
+        "commissionWithVat": 2070,
         "paymentFee": 450,
+        "paymentFeeVat": 68,
+        "paymentFeeWithVat": 518,
         "billedMonthly": false,
-        "earn": 15750
+        "earn": 15412
       },
       "weekStart": "2026-11-15",
       "via": "settlement",
@@ -7476,9 +7844,13 @@
         "net": 15652,
         "vat": 2348,
         "commission": 1800,
+        "commissionVat": 270,
+        "commissionWithVat": 2070,
         "paymentFee": 450,
+        "paymentFeeVat": 68,
+        "paymentFeeWithVat": 518,
         "billedMonthly": false,
-        "earn": 15750
+        "earn": 15412
       },
       "weekStart": "2026-11-15",
       "via": "settlement",
@@ -7573,9 +7945,13 @@
         "net": 15652,
         "vat": 2348,
         "commission": 1800,
+        "commissionVat": 270,
+        "commissionWithVat": 2070,
         "paymentFee": 450,
+        "paymentFeeVat": 68,
+        "paymentFeeWithVat": 518,
         "billedMonthly": false,
-        "earn": 15750
+        "earn": 15412
       },
       "weekStart": "2026-11-15",
       "via": "settlement",
@@ -7670,9 +8046,13 @@
         "net": 15652,
         "vat": 2348,
         "commission": 1800,
+        "commissionVat": 270,
+        "commissionWithVat": 2070,
         "paymentFee": 450,
+        "paymentFeeVat": 68,
+        "paymentFeeWithVat": 518,
         "billedMonthly": false,
-        "earn": 15750
+        "earn": 15412
       },
       "weekStart": "2026-11-08",
       "via": "settlement",
@@ -7767,9 +8147,13 @@
         "net": 15652,
         "vat": 2348,
         "commission": 1800,
+        "commissionVat": 270,
+        "commissionWithVat": 2070,
         "paymentFee": 450,
+        "paymentFeeVat": 68,
+        "paymentFeeWithVat": 518,
         "billedMonthly": false,
-        "earn": 15750
+        "earn": 15412
       },
       "weekStart": "2026-11-08",
       "via": "settlement",
@@ -7864,9 +8248,13 @@
         "net": 15652,
         "vat": 2348,
         "commission": 1800,
+        "commissionVat": 270,
+        "commissionWithVat": 2070,
         "paymentFee": 450,
+        "paymentFeeVat": 68,
+        "paymentFeeWithVat": 518,
         "billedMonthly": false,
-        "earn": 15750
+        "earn": 15412
       },
       "weekStart": "2026-11-08",
       "via": "settlement",
@@ -7961,9 +8349,13 @@
         "net": 15652,
         "vat": 2348,
         "commission": 1800,
+        "commissionVat": 270,
+        "commissionWithVat": 2070,
         "paymentFee": 450,
+        "paymentFeeVat": 68,
+        "paymentFeeWithVat": 518,
         "billedMonthly": false,
-        "earn": 15750
+        "earn": 15412
       },
       "weekStart": "2026-11-08",
       "via": "settlement",
@@ -8058,9 +8450,13 @@
         "net": 15652,
         "vat": 2348,
         "commission": 1800,
+        "commissionVat": 270,
+        "commissionWithVat": 2070,
         "paymentFee": 450,
+        "paymentFeeVat": 68,
+        "paymentFeeWithVat": 518,
         "billedMonthly": false,
-        "earn": 15750
+        "earn": 15412
       },
       "weekStart": "2026-11-01",
       "via": "settlement",

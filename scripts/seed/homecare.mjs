@@ -42,9 +42,15 @@ const pct = (h, rate) => Math.sign(h) * Math.round(Math.abs(h) * rate)
 const netFromGross = (g) => Math.sign(g) * Math.round((Math.abs(g) * 10000) / 11500) || 0
 const breakdown = (gross, channel, payment) => {
   const commission = pct(gross, { nabdi: 0.1, online: 0, walkin: 0 }[channel])
+  const commissionVat = pct(commission, 0.15) // v1.1 §6a.1: 15% VAT on the commission and on the fee, per line
   const paymentFee = payment === 'online' ? pct(gross, 0.025) : 0
+  const paymentFeeVat = pct(paymentFee, 0.15)
   const net = netFromGross(gross)
-  return { gross, net, vat: gross - net, commission, paymentFee, billedMonthly: payment === 'clinic' && commission !== 0, earn: gross - commission - paymentFee }
+  return {
+    gross, net, vat: gross - net, commission, commissionVat, commissionWithVat: commission + commissionVat, paymentFee, paymentFeeVat,
+    paymentFeeWithVat: paymentFee + paymentFeeVat, billedMonthly: payment === 'clinic' && commission !== 0,
+    earn: gross - commission - commissionVat - paymentFee - paymentFeeVat,
+  }
 }
 const sundayOf = (iso) => addDays(iso, -new Date(`${iso}T12:00:00Z`).getUTCDay())
 

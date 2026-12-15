@@ -372,7 +372,7 @@ describe('Wave 4 review fixes', () => {
   it('S6: done writes a Wave 2-shape payment row; a new plan makes one visit per session', async () => {
     const r = await runToDone('NB-HV-4818')
     const pay = (await readCollection('payments')).find((x) => x.visitId === 'NB-HV-4818')
-    expect(pay).toMatchObject({ id: r.json.visit.money.paymentId, source: 'home-care', amountHalalas: 30000, channel: 'nabdi', payment: 'online', status: 'paid', weekStart: '2026-12-13', via: 'settlement', prepaidByPlan: false, breakdown: { gross: 30000, commission: 3000, paymentFee: 750, earn: 26250 } })
+    expect(pay).toMatchObject({ id: r.json.visit.money.paymentId, source: 'home-care', amountHalalas: 30000, channel: 'nabdi', payment: 'online', status: 'paid', weekStart: '2026-12-13', via: 'settlement', prepaidByPlan: false, breakdown: { gross: 30000, commission: 3000, commissionVat: 450, paymentFee: 750, paymentFeeVat: 113, earn: 25687 } })
     expect((await visit('NB-HV-4818')).money).toMatchObject({ status: 'due', paymentId: pay.id })
 
     const body = { patientId: 'p-215003', type: 'chronic-follow-up', sessionsTotal: 4, frequency: 'weekly', practitionerId: 'pr-mona', startDate: '2026-12-15', priceHalalas: 15000, goals: [] }

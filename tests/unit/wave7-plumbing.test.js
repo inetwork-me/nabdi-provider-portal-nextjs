@@ -88,7 +88,7 @@ describe('dashboardFor (map §1.3, §6.1) — never redirects', () => {
     expect(d.kpis.awaiting).toEqual({ count: 4, nearestMin: 4 }) // 185 s left → «4 min», like the card's chip (m1)
     expect(d.awaiting.nearestSec).toBe(185)
     expect(d.kpis.acceptance).toEqual({ pct: 96, avgReplyMin: 6, noData: false }) // Sarah is on every branch: org stats
-    expect(d.kpis.settlement).toMatchObject({ kind: 'paying-today', net: 3468575 })
+    expect(d.kpis.settlement).toMatchObject({ kind: 'paying-today', net: 3412238 }) // v1.1: VAT on commission + fee
     expect(d.awaiting.rows.map((r) => r.id)).toEqual(['NB-B-4823', 'NB-B-4822', 'NB-B-4821'])
     expect(d.awaiting.total).toBe(4)
     expect(d.today.count).toBe(24)
@@ -106,7 +106,8 @@ describe('dashboardFor (map §1.3, §6.1) — never redirects', () => {
     expect(d.alerts[3].data).toMatchObject({ count: 2, nearestHours: 28 })
     expect(d.alerts[4]).toMatchObject({ href: '/services/log', data: { id: 'SL-2' } })
     expect(d.reviews).toMatchObject({ avg: 4.6, count: 1284, awaiting: 2, underReview: 1, replyRatePct: 92 })
-    expect(d.money).toMatchObject({ collecting: { net: 246450, payday: '2026-12-20' }, held: { amount: 3549000 }, refunds30: { amount: 123000 }, awaitingRequests: 1 })
+    // v1.1: VAT on commission + fee and on the monthly Nabdi invoice (1,454.75); held split into done / prepaid (§6a.2)
+    expect(d.money).toMatchObject({ collecting: { net: 220717, payday: '2026-12-20' }, held: { amount: 63000, count: 4 }, prepaid: { amount: 3486000, count: 180 }, refunds30: { amount: 122850 }, awaitingRequests: 1 })
   })
   it('receptionist: bookings cards, no alerts (paused shows only for own branches); no money / home care / reviews', async () => {
     const d = await DASH.dashboardFor(await sessionAs('receptionist'))
@@ -148,7 +149,7 @@ describe('dashboardFor (map §1.3, §6.1) — never redirects', () => {
   })
   it('accountant: money + settlement KPI, refund + paused + service alerts, no home care / reviews', async () => {
     const d = await DASH.dashboardFor(await sessionAs('accountant'))
-    expect(d.kpis.settlement.net).toBe(3468575)
+    expect(d.kpis.settlement.net).toBe(3412238)
     expect(d.homeCare).toBeUndefined()
     expect(d.reviews).toBeUndefined()
     expect(d.alerts.map((a) => a.kind)).toEqual(['paused', 'refund', 'service'])

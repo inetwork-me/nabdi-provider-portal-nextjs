@@ -55,9 +55,9 @@ describe('eligibility and assignment', () => {
 })
 
 describe('money (Wave 1 commission rules)', () => {
-  it('150.00 online → 15.00 commission, 3.75 fee, 131.25 earned; 180.00 → 18.00 / 4.50 / 157.50', () => {
-    expect(visitBreakdown({ priceHalalas: 15000, channel: 'nabdi', payment: 'online' })).toMatchObject({ commission: 1500, paymentFee: 375, earn: 13125 })
-    expect(visitBreakdown({ priceHalalas: 18000, channel: 'nabdi', payment: 'online' })).toMatchObject({ commission: 1800, paymentFee: 450, earn: 15750 })
+  it('150.00 online → 15.00 + VAT 2.25 commission, 3.75 + VAT 0.56 fee, 128.44 earned; 180.00 → 18.00 + 2.70 / 4.50 + 0.68 / 154.12', () => {
+    expect(visitBreakdown({ priceHalalas: 15000, channel: 'nabdi', payment: 'online' })).toMatchObject({ commission: 1500, commissionVat: 225, paymentFee: 375, paymentFeeVat: 56, earn: 12844 })
+    expect(visitBreakdown({ priceHalalas: 18000, channel: 'nabdi', payment: 'online' })).toMatchObject({ commission: 1800, commissionVat: 270, paymentFee: 450, paymentFeeVat: 68, earn: 15412 })
   })
   it('held while open, due in the confirmation week at check-out', () => {
     const v = { priceHalalas: 15000, channel: 'nabdi', payment: 'online' }

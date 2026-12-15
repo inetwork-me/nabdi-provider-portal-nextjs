@@ -227,7 +227,7 @@ export async function permissionsPage(s) {
 /**
  * contractPage(s) → { contract: { no, status, startHijri, renewsHijri, noticeDays, settlement }, manager: { name, initials,
  *   title }, rates (the org contract, S8 — render %, never hard-code), example: breakdown(250.00, Nabdi online) (= earn
- *   218.75), org: { name, vat, cr, address }, rights }
+ *   214.06 with the 15% VAT on commission and fee, v1.1), org: { name, vat, cr, address }, rights }
  */
 export async function contractPage(s) {
   const [org, rates] = await Promise.all([readCollection('org'), contractRates()])

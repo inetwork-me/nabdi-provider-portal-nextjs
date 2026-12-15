@@ -19,7 +19,9 @@
       "heldPart": 0,
       "settledPart": 50000,
       "commissionReturned": 0,
+      "commissionVatReturned": 0,
       "feeKept": 1250,
+      "feeVatKept": 188,
       "providerCost": 50000,
       "settles": true
     },
@@ -53,7 +55,9 @@
       "heldPart": 0,
       "settledPart": 41000,
       "commissionReturned": 0,
+      "commissionVatReturned": 0,
       "feeKept": 1025,
+      "feeVatKept": 154,
       "providerCost": 41000,
       "settles": true
     },
@@ -87,7 +91,9 @@
       "heldPart": 0,
       "settledPart": 23000,
       "commissionReturned": 0,
+      "commissionVatReturned": 0,
       "feeKept": 575,
+      "feeVatKept": 86,
       "providerCost": 23000,
       "settles": true
     },
@@ -121,7 +127,9 @@
       "heldPart": 15000,
       "settledPart": 0,
       "commissionReturned": 0,
+      "commissionVatReturned": 0,
       "feeKept": 0,
+      "feeVatKept": 0,
       "providerCost": 0,
       "settles": true
     },
@@ -154,7 +162,9 @@
       "heldPart": 20000,
       "settledPart": 0,
       "commissionReturned": 0,
+      "commissionVatReturned": 0,
       "feeKept": 0,
+      "feeVatKept": 0,
       "providerCost": 0,
       "settles": true
     },
@@ -188,7 +198,9 @@
       "heldPart": 30000,
       "settledPart": 0,
       "commissionReturned": 0,
+      "commissionVatReturned": 0,
       "feeKept": 0,
+      "feeVatKept": 0,
       "providerCost": 0,
       "settles": true
     },
@@ -221,8 +233,10 @@
       "heldPart": 0,
       "settledPart": 10000,
       "commissionReturned": 1000,
+      "commissionVatReturned": 150,
       "feeKept": 250,
-      "providerCost": 9000,
+      "feeVatKept": 37,
+      "providerCost": 8850,
       "settles": true
     },
     "status": "refunding",

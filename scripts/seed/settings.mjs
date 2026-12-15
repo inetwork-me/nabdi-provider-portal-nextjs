@@ -126,7 +126,10 @@ out('helpArticles', [
 function commissionArticle(c) {
   const pc = (r) => `${Math.round(r * 1000) / 10}%`
   const gross = 25000
-  const earn = gross - Math.round(gross * c.nabdi) - Math.round(gross * c.paymentFee)
+  // v1.1 §6a.1: 15% VAT on the commission and on the fee, per line, round half up (250.00 → 214.06).
+  const comm = Math.round(gross * c.nabdi)
+  const fee = Math.round(gross * c.paymentFee)
+  const earn = gross - comm - Math.round(comm * 0.15) - fee - Math.round(fee * 0.15)
   const sar = (h) => (h / 100).toFixed(2)
   return A('commission', 'finance', 2,
     t('كيف تنحسب عمولة نبضي؟', 'How is the Nabdi commission worked out?'),

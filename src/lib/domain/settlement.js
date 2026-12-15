@@ -33,11 +33,12 @@ export function weekPaidOn(iso) {
 export const weekDays = (iso) => Array.from({ length: 7 }, (_, i) => addDays(weekStart(iso), i))
 
 /**
- * Settlement totals in halalas: sessions value − Nabdi commission − payment fees − refunds = net.
- * Worked example (brief §6b): 21,560.00 − 2,156.00 − 539.00 − 320.00 = 18,545.00.
+ * Settlement totals in halalas: sessions value − Nabdi commission − its VAT − payment fees − their VAT − refunds = net
+ * (v1.1 §6a.1: 15% VAT on the commission and on the fee, own rows).
+ * Worked example (brief §6b + VAT): 21,560.00 − 2,156.00 − 323.40 − 539.00 − 80.85 − 320.00 = 18,140.75.
  */
-export function settlementNet({ gross, commission, paymentFee, refunds = 0 }) {
-  return { gross, commission, paymentFee, refunds, net: gross - commission - paymentFee - refunds }
+export function settlementNet({ gross, commission, commissionVat = 0, paymentFee, paymentFeeVat = 0, refunds = 0 }) {
+  return { gross, commission, commissionVat, paymentFee, paymentFeeVat, refunds, net: gross - commission - commissionVat - paymentFee - paymentFeeVat - refunds }
 }
 
 /**

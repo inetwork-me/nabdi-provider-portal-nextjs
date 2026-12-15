@@ -85,20 +85,25 @@ describe('guards', () => {
 })
 
 describe('finance reads', () => {
-  it('settlements: paying today 34,685.75 (6–12 Dec, W7 D2), refunds 30 days 1,230.00, 1 request awaiting, held computed', async () => {
+  it('settlements: paying today 34,122.38 (6–12 Dec, v1.1 VAT), refunds 30 days 1,228.50, 1 request awaiting, held + prepaid computed', async () => {
     const t = await FIN.settlementsTab(await sessionAs('admin'))
-    expect(t.kpis.payingToday).toMatchObject({ week: '2026-12-06', sessions: 195, gross: 3877000, net: 3468575, status: 'paying-today' })
+    expect(t.kpis.payingToday).toMatchObject({ week: '2026-12-06', sessions: 195, gross: 3877000, commissionVat: 41925, paymentFeeVat: 14562, net: 3412238, status: 'paying-today' })
     expect(t.kpis.payingToday.transfer).toMatchObject({ ref: 'TRF-1448-0704-7731', sentAt: '2026-12-13T08:05:00+03:00' })
-    expect(t.kpis.collecting).toMatchObject({ week: '2026-12-13', status: 'collecting', nabdiInvoice: 126500 })
-    expect(t.kpis.refunds30).toMatchObject({ amount: 123000, awaitingRequests: 1 })
-    expect(t.kpis.held.amount).toBeGreaterThan(0)
+    expect(t.kpis.collecting).toMatchObject({ week: '2026-12-13', status: 'collecting', nabdiInvoice: 145475 })
+    expect(t.kpis.refunds30).toMatchObject({ amount: 122850, awaitingRequests: 1 })
+    expect(t.kpis.held).toEqual({ amount: 63000, count: 4 })
+    expect(t.kpis.prepaid).toEqual({ amount: 3486000, count: 180 })
     expect(t.weeks).toHaveLength(6)
     expect(t.bank).toMatchObject({ last4: '4417', verified: true })
   })
   it('settlement detail: 195 lines, 8 a page, no contacts', async () => {
     const d = await FIN.settlementDetail(await sessionAs('admin'), '2026-12-06', { page: 1 })
     expect(d.lines).toMatchObject({ total: 195, perPage: 8, pages: 25 })
-    expect(d.refunds.map((r) => r.providerCost).sort((a, b) => a - b)).toEqual([9000, 23000])
+    expect(d.refunds.map((r) => r.providerCost).sort((a, b) => a - b)).toEqual([8850, 23000])
+    const l = d.lines.rows[0]
+    expect(l.earn).toBe(l.amountHalalas - l.commission - l.commissionVat - l.paymentFee - l.paymentFeeVat)
+    expect([l.commissionWithVat, l.paymentFeeWithVat]).toEqual([l.commission + l.commissionVat, l.paymentFee + l.paymentFeeVat])
+    expect(d.refunds.find((r) => r.providerCost === 8850)).toMatchObject({ commissionReturned: 1000, commissionVatReturned: 150 })
     expect(JSON.stringify(d)).not.toMatch(/phoneMasked|nabdiCode|"email":"|mobile/)
     expect(await FIN.settlementDetail(await sessionAs('admin'), '2026-12-07')).toBeNull()
   })
@@ -139,7 +144,7 @@ describe('finance actions', () => {
     const r = await call('finance/refund', { invoiceId: 'INV-1448-02316', kind: 'partial', amountHalalas: 10000, reason: 'partly-delivered' })
     expect(r.status).toBe(200)
     expect(r.json.refund).toMatchObject({ id: 'RF-0008', creditNoteId: 'CN-1448-00008', status: 'refunding' })
-    expect(r.json.effect).toMatchObject({ settledPart: 10000, commissionReturned: 1000, providerCost: 9000 })
+    expect(r.json.effect).toMatchObject({ settledPart: 10000, commissionReturned: 1000, commissionVatReturned: 150, providerCost: 8850 })
     expect(r.json.invoice).toMatchObject({ status: 'partly-refunded', refundedHalalas: 10000 })
     expect((await call('finance/refund', { invoiceId: 'INV-1448-02336', kind: 'full', reason: 'not-done' })).json.error).toBe('fullyRefunded')
   })
@@ -187,10 +192,10 @@ describe('D1 money writes in Wave 2 / 4 flows', () => {
     expect(r.json.payment.lines).toHaveLength(11)
     expect(r.json.payment.lines.every((l) => l.confirmedAt === null)).toBe(true)
   })
-  it('pay-cash keeps the Wave 2 numbers (fee 0, billed monthly, earn 233,100) and issues the invoice with a CASH ref', async () => {
+  it('pay-cash: fee 0, billed monthly, earn 229,215 (commission + its VAT) and issues the invoice with a CASH ref', async () => {
     const r = await call('bookings/pay-cash', { caseId: 'NB-C-2207', amountHalalas: 259000, receivedBy: 'u-noura' })
     expect(r.status).toBe(200)
-    expect(r.json.payment.breakdown).toMatchObject({ paymentFee: 0, billedMonthly: true, earn: 233100 })
+    expect(r.json.payment.breakdown).toMatchObject({ paymentFee: 0, commissionVat: 3885, billedMonthly: true, earn: 229215 })
     expect(r.json.payment).toMatchObject({ gateway: 'clinic', invoiceId: 'INV-1448-02418' })
     expect(r.json.payment.gatewayRef).toMatch(/^CASH-\d{4}$/)
   })

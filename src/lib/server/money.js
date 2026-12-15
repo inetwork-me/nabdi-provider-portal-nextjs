@@ -145,7 +145,10 @@ export async function refundPayment(payment, amount, o) {
   const year = toHijri(now.slice(0, 10)).year
   const cnId = nextDocNo(creditNotes.map((c) => c.id), 'CN', year, CN_WIDTH)
   const gateway = payment.gateway ?? gatewayOf(payment.method, payment.payment)
-  const effect = { amount: plan.amount, heldPart: plan.heldPart, settledPart: plan.settledPart, commissionReturned: plan.commissionReturned, feeKept: plan.feeKept, providerCost: plan.providerCost, settles: plan.settles }
+  const effect = {
+    amount: plan.amount, heldPart: plan.heldPart, settledPart: plan.settledPart, commissionReturned: plan.commissionReturned, commissionVatReturned: plan.commissionVatReturned,
+    feeKept: plan.feeKept, feeVatKept: plan.feeVatKept, providerCost: plan.providerCost, settles: plan.settles,
+  }
   const done = o.done ?? (gateway === 'clinic' || Boolean(o.auto))
   const refund = {
     id, paymentId: payment.id, invoiceId: payment.invoiceId ?? null, creditNoteId: cnId, branchId: payment.branchId, patientId: payment.patientId,

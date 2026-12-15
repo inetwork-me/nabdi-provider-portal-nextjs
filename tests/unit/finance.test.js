@@ -3,7 +3,7 @@ import { describe, it, expect } from 'vitest'
 import { readFileSync } from 'node:fs'
 import path from 'node:path'
 import {
-  heldTotal, invoiceStatus, lineState, nabdiInvoiceAmount, nabdiInvoiceSchedule, paymentLines, rangeError, refundPlan, refundWeek,
+  heldSplit, heldTotal, invoiceStatus, lineState, nabdiInvoiceAmount, nabdiInvoiceSchedule, paymentLines, rangeError, refundPlan, refundWeek,
   requestDisplay, requestOverdue, revenueFor, settlementLines, statementRange, transferRef, transferSteps, weekLines, weekStatus,
   weekTotals, weeksBack, normalizeMethod, gatewayOf,
 } from '@/lib/domain/finance'
@@ -43,9 +43,9 @@ describe('Riyadh weeks', () => {
 })
 
 describe('commission, fee and VAT per channel (D3)', () => {
-  it('Nabdi online 10% + 2.5%; own website 0% + 2.5%; walk-in / clinic no fee; Nabdi at clinic billed monthly', () => {
-    expect(breakdown(259000, { channel: 'nabdi', payment: 'online' })).toMatchObject({ commission: 25900, paymentFee: 6475, earn: 226625, vat: 33783 })
-    expect(breakdown(115000, { channel: 'online', payment: 'online' })).toMatchObject({ commission: 0, paymentFee: 2875 })
+  it('Nabdi online 10% + 2.5% (+15% VAT on each); own website 0% + 2.5%; walk-in / clinic no fee; Nabdi at clinic billed monthly', () => {
+    expect(breakdown(259000, { channel: 'nabdi', payment: 'online' })).toMatchObject({ commission: 25900, commissionVat: 3885, paymentFee: 6475, paymentFeeVat: 971, earn: 221769, vat: 33783 })
+    expect(breakdown(115000, { channel: 'online', payment: 'online' })).toMatchObject({ commission: 0, paymentFee: 2875, paymentFeeVat: 431 })
     expect(breakdown(25000, { channel: 'walkin', payment: 'clinic' })).toMatchObject({ commission: 0, paymentFee: 0, billedMonthly: false })
     expect(breakdown(25000, { channel: 'nabdi', payment: 'clinic' })).toMatchObject({ commission: 2500, paymentFee: 0, billedMonthly: true })
   })
@@ -65,13 +65,17 @@ describe('held / due / refunded lines', () => {
     const ls = paymentLines(p)
     expect(ls.map((l) => [l.no, l.settleWeek, lineState(l)])).toEqual([[1, '2026-12-06', 'confirmed'], [2, null, 'held']])
     expect(heldTotal(ls)).toEqual({ amount: 18000, count: 1 })
+    // v1.1: a plan session without a scheduled time counts as prepaid (session ahead), never as held.
+    expect(heldSplit(ls, { now: NOW })).toEqual({ held: { amount: 0, count: 0 }, prepaid: { amount: 18000, count: 1 } })
     expect(weekLines(settlementLines([p]), '2026-12-06')).toHaveLength(1)
   })
-  it('a refund takes held money first (costs 0), then confirmed money (commission back pro rata, fee kept)', () => {
-    expect(refundPlan(p, 18000)).toMatchObject({ heldPart: 18000, settledPart: 0, providerCost: 0, commissionReturned: 0 })
+  it('a refund takes held money first (costs 0), then confirmed money (commission + its VAT back pro rata, fee + its VAT kept)', () => {
+    expect(refundPlan(p, 18000)).toMatchObject({ heldPart: 18000, settledPart: 0, providerCost: 0, commissionReturned: 0, commissionVatReturned: 0 })
     const r = refundPlan(p, 27000)
-    expect(r).toMatchObject({ heldPart: 18000, settledPart: 9000, commissionReturned: 900, providerCost: 8100 })
+    // line 1: 180.00 → commission 18.00 + VAT 2.70; half of it comes back: 9.00 + 1.35 → cost 90.00 − 10.35 = 79.65
+    expect(r).toMatchObject({ heldPart: 18000, settledPart: 9000, commissionReturned: 900, commissionVatReturned: 135, providerCost: 7965 })
     expect(r.feeKept).toBe(225) // review B1: the fee is kept on the settled part only (held money never paid a fee)
+    expect(r.feeVatKept).toBe(34) // 4.50 × 15% = 0.675 → 0.68 on the line; half → 0.34
     expect(() => refundPlan(p, 36001)).toThrow()
     expect(refundPlan({ ...p, payment: 'clinic', lines: null, confirmedAt: null }, 1000)).toMatchObject({ settles: false, providerCost: 1000 })
   })
@@ -96,25 +100,43 @@ describe('seeded weeks (D2) and the monthly Nabdi invoice (D5)', () => {
     const want = { '2026-11-08': [109, 1648000], '2026-11-15': [118, 1732000], '2026-11-22': [124, 1820000], '2026-11-29': [131, 1984000], '2026-12-06': [195, 3877000] } // 6–12 Dec: live since Wave 7 D2 (real 7–12 Dec bookings, drawn 146 · 21,560.00)
     for (const [w, [n, v]] of Object.entries(want)) expect([totals(w).sessions, totals(w).gross]).toEqual([n, v])
   })
-  it('paying today (6–12 Dec, Wave 7 D2): commission 2,795.00 (own website 0%), fee 969.25, refunds 320.00 (2), net 34,685.75', () => {
-    expect(totals('2026-12-06')).toMatchObject({ commission: 279500, paymentFee: 96925, refunds: 32000, refundCount: 2, nabdiInvoice: 0, net: 3468575 })
+  it('paying today (6–12 Dec, v1.1): 38,770.00 − 2,795.00 − VAT 419.25 − 969.25 − VAT 145.62 − refunds 318.50 (2) = 34,122.38', () => {
+    const w = totals('2026-12-06')
+    expect(w).toMatchObject({ gross: 3877000, commission: 279500, commissionVat: 41925, paymentFee: 96925, refunds: 31850, refundCount: 2, nabdiInvoice: 0, net: 3412238 })
+    // per-line VAT on the fee (Σ of rounded lines), not 15% of the week total (145.39)
+    expect(w.paymentFeeVat).toBe(lines.filter((l) => l.settleWeek === '2026-12-06' && l.confirmedAt && l.amountHalalas > 0).reduce((s, l) => s + l.breakdown.paymentFeeVat, 0))
+    expect(w.paymentFeeVat).toBe(14562)
+    expect([w.commissionWithVat, w.paymentFeeWithVat]).toEqual([279500 + 41925, 96925 + 14562])
+    expect(w.net).toBe(w.gross - w.commissionWithVat - w.paymentFeeWithVat - w.refunds)
   })
   it('refunds come off the week they were sent: 500.00 (15 Nov) and 410.00 (22 Nov)', () => {
     expect(totals('2026-11-15').refunds).toBe(50000)
     expect(totals('2026-11-22').refunds).toBe(41000)
   })
-  it('Jumada II Nabdi pay-at-clinic money → 1,265.00, issued Sun 4 Rajab, off the week paid Sun 11 Rajab', () => {
-    expect(nabdiInvoiceAmount(payments, { y: 1448, m: 6 })).toBe(126500)
+  it('Jumada II Nabdi pay-at-clinic money → 1,265.00 + VAT 189.75 = 1,454.75, issued Sun 4 Rajab, off the week paid Sun 11 Rajab', () => {
+    expect(nabdiInvoiceAmount(payments, { y: 1448, m: 6 })).toBe(145475)
     expect(nabdiInvoiceSchedule({ y: 1448, m: 6 })).toEqual({ issuedOn: '2026-12-13', deductWeek: '2026-12-13', payday: '2026-12-20' })
-    expect(nabdiInvoices[0]).toMatchObject({ id: 'NB-INV-1448-06', amountHalalas: 126500, deductWeek: '2026-12-13' })
+    expect(nabdiInvoices[0]).toMatchObject({ id: 'NB-INV-1448-06', amountHalalas: 145475, commissionHalalas: 126500, vatHalalas: 18975, deductWeek: '2026-12-13' })
     const w1 = totals('2026-12-13')
-    expect(w1.nabdiInvoice).toBe(126500)
-    expect(w1.net).toBe(w1.netBeforeInvoice - 126500)
+    expect(w1.nabdiInvoice).toBe(145475)
+    expect(w1.net).toBe(w1.netBeforeInvoice - 145475)
   })
   it('held money is computed (paid online, not confirmed yet)', () => {
     const held = heldTotal(lines)
     expect(held.amount).toBeGreaterThan(0)
     expect(held.count).toBe(lines.filter((l) => !l.confirmedAt && l.amountHalalas > l.refundedHalalas).length)
+  })
+  it('v1.1 §6a.2: held (session done, not code-confirmed) vs prepaid (session ahead): 630.00 (4) + 34,860.00 (180)', () => {
+    const at = new Map(seed('bookings').map((b) => [b.id, b.startsAt]))
+    for (const v of seed('visits')) at.set(v.id, `${v.date}T${v.time}:00+03:00`)
+    const sessionAt = (l) => (l.payment.lines?.length ? null : at.get(l.payment.bookingId ?? l.payment.visitId) ?? null)
+    const s = heldSplit(lines, { now: NOW, sessionAt })
+    expect(s).toEqual({ held: { amount: 63000, count: 4 }, prepaid: { amount: 3486000, count: 180 } })
+    expect(s.held.amount + s.prepaid.amount).toBe(heldTotal(lines).amount)
+    // the rule on its own: done → held; ahead / unscheduled → prepaid; confirmed / refunded never count
+    const mk = (o) => ({ paidHalalas: 10000, amountHalalas: 10000, refundedHalalas: 0, confirmedAt: null, ...o })
+    const ls = [mk({ t: '2026-12-13T09:00:00+03:00' }), mk({ t: '2026-12-13T11:00:00+03:00' }), mk({ t: null }), mk({ t: '2026-12-12T09:00:00+03:00', confirmedAt: '2026-12-12T09:05:00+03:00' }), mk({ t: '2026-12-12T09:00:00+03:00', refundedHalalas: 10000 })]
+    expect(heldSplit(ls, { now: NOW, sessionAt: (l) => l.t })).toEqual({ held: { amount: 10000, count: 1 }, prepaid: { amount: 20000, count: 2 } })
   })
 })
 

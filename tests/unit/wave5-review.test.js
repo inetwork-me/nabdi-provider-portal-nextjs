@@ -83,7 +83,7 @@ afterAll(async () => {
 })
 
 describe('B1: money refunded while HELD is never paid out', () => {
-  it('reviewer repro: refund 50.00 of the held 150.00 own-website line, check in → the week settles 100.00 (fee 2.50, earn 97.50)', async () => {
+  it('reviewer repro: refund 50.00 of the held 150.00 own-website line, check in → the week settles 100.00 (fee 2.50 + VAT 0.38, earn 97.12)', async () => {
     const p = await payOf((x) => x.bookingId === 'NB-B-4564' && x.status === 'paid')
     expect(p).toMatchObject({ amountHalalas: 15000, channel: 'online', confirmedAt: null })
     const before = await collecting()
@@ -92,12 +92,13 @@ describe('B1: money refunded while HELD is never paid out', () => {
     expect((await payOf((x) => x.id === p.id)).heldRefundedHalalas).toBe(5000)
     expect((await call('bookings/check-in', { id: 'NB-B-4564', code: '163203' })).status).toBe(200)
     const line = (await weekLinesOf('2026-12-13')).find((l) => l.paymentId === p.id)
-    expect(line).toMatchObject({ amountHalalas: 10000, paidHalalas: 15000, heldRefundedHalalas: 5000, commission: 0, paymentFee: 250, earn: 9750, state: 'partly-refunded' })
+    expect(line).toMatchObject({ amountHalalas: 10000, paidHalalas: 15000, heldRefundedHalalas: 5000, commission: 0, paymentFee: 250, paymentFeeVat: 38, earn: 9712, state: 'partly-refunded' })
     const after = await collecting()
     expect(after.sessions - before.sessions).toBe(1)
     expect(after.gross - before.gross).toBe(10000)
     expect(after.paymentFee - before.paymentFee).toBe(250)
-    expect(after.net - before.net).toBe(9750)
+    expect(after.paymentFeeVat - before.paymentFeeVat).toBe(38)
+    expect(after.net - before.net).toBe(9712)
   })
   it('a line refunded in full while held is never confirmed or settled', async () => {
     const p = await payOf((x) => x.bookingId === 'NB-B-4566' && x.status === 'paid')
@@ -120,21 +121,22 @@ describe('B1: money refunded while HELD is never paid out', () => {
     expect(lines.find((l) => l.no === 10)).toMatchObject({ heldRefundedHalalas: 10000, settleWeek: '2026-12-13' })
     expect(lines.find((l) => l.no === 11).confirmedAt).toBeNull()
     const line = (await weekLinesOf('2026-12-13')).find((l) => l.paymentId === p.id)
-    expect(line).toMatchObject({ no: 10, amountHalalas: 5000, commission: 500, paymentFee: 125, earn: 4375 })
+    expect(line).toMatchObject({ no: 10, amountHalalas: 5000, commission: 500, commissionVat: 75, paymentFee: 125, paymentFeeVat: 19, earn: 4281 })
   })
 })
 
 describe('S1 / Q2: case sessions become due at check-in; the rest of a plan can be cancelled', () => {
   it('check-in of a case session confirms that session only (held − 180.00, due + 180.00); no-show confirms nothing', async () => {
     await payCase()
-    const heldBefore = (await FIN.settlementsTab(await sessionAs('admin'))).kpis.held.amount
+    // v1.1 §6a.2: unscheduled case-plan sessions sit in «prepaid» (session ahead), not in «held».
+    const heldBefore = (await FIN.settlementsTab(await sessionAs('admin'))).kpis.prepaid.amount
     const before = await collecting()
     await caseBooking('NB-B-9102', 'svc-pt-knee', '611202')
     expect((await call('bookings/check-in', { id: 'NB-B-9102', code: '611202' })).status).toBe(200)
     const p = await payOf((x) => x.caseId === 'NB-C-2207' && x.status === 'paid')
     expect(p.lines.filter((l) => l.confirmedAt).map((l) => l.no)).toEqual([1])
     const t = await FIN.settlementsTab(await sessionAs('admin'))
-    expect(heldBefore - t.kpis.held.amount).toBe(18000)
+    expect(heldBefore - t.kpis.prepaid.amount).toBe(18000)
     expect(t.kpis.collecting.gross - before.gross).toBe(18000)
     // A session booking marked no-show keeps its money held.
     await caseBooking('NB-B-9103', 'svc-pt-knee', '611203')
@@ -232,10 +234,10 @@ describe('S6 / Q4: branch-scoped admins see only their branches; the whole hospi
     await updateCollection('settings', (s) => ({ ...s, currentUserId: 'u-turki' }))
     return sessionAs(null)
   }
-  it('full admin and accountant: whole-hospital net 34,685.75 + bank; Naseem admin: their branch only, no bank, no other refunds', async () => {
+  it('full admin and accountant: whole-hospital net 34,122.38 + bank; Naseem admin: their branch only, no bank, no other refunds', async () => {
     for (const role of ['admin', 'accountant']) {
       const t = await FIN.settlementsTab(await sessionAs(role))
-      expect(t.kpis.payingToday).toMatchObject({ net: 3468575, scope: 'org' })
+      expect(t.kpis.payingToday).toMatchObject({ net: 3412238, scope: 'org' })
       expect(t.bank).not.toBeNull()
       expect(t.orgWide).toBe(true)
     }
@@ -247,12 +249,13 @@ describe('S6 / Q4: branch-scoped admins see only their branches; the whole hospi
     expect(t.kpis.payingToday.transfer.bank).toBeNull()
     expect(t.kpis.refunds30).toMatchObject({ amount: 0, count: 0 })
     expect(t.kpis.held.amount).toBe(0)
+    expect(t.kpis.prepaid.amount).toBe(0)
     const d = await FIN.settlementDetail(s, '2026-12-06')
     expect(d.refunds).toEqual([])
     expect(d.lines.total).toBe(0)
     expect(d.bank).toBeNull()
     const sum = await FIN.financeSummary(s)
-    expect(sum).toMatchObject({ scope: 'branches', held: { amount: 0 } })
+    expect(sum).toMatchObject({ scope: 'branches', held: { amount: 0 }, prepaid: { amount: 0 } })
     expect(sum.payingToday?.ref ?? null).toBeNull()
   })
 })
@@ -260,8 +263,13 @@ describe('S6 / Q4: branch-scoped admins see only their branches; the whole hospi
 describe('S7 / S8 / S9 / Q5: week shape, contract rates, summaries, monthly Nabdi invoices', () => {
   it('S7: the collecting week carries the Nabdi invoice as its own deduction; the columns add up', async () => {
     const w = await collecting()
-    expect(w.deductions).toEqual({ commission: w.commission, paymentFee: w.paymentFee, refunds: w.refunds, nabdiInvoice: 126500 })
-    expect(w.gross - w.commission - w.paymentFee - w.refunds - w.nabdiInvoice).toBe(w.net)
+    expect(w.deductions).toEqual({
+      commission: w.commission, commissionVat: w.commissionVat, commissionWithVat: w.commission + w.commissionVat,
+      paymentFee: w.paymentFee, paymentFeeVat: w.paymentFeeVat, paymentFeeWithVat: w.paymentFee + w.paymentFeeVat, refunds: w.refunds, nabdiInvoice: 145475,
+    })
+    expect(w.gross - w.commission - w.commissionVat - w.paymentFee - w.paymentFeeVat - w.refunds - w.nabdiInvoice).toBe(w.net)
+    // WeekTable (lead decision 3): commission / fee columns incl. VAT still add up to the net
+    expect(w.gross - w.deductions.commissionWithVat - w.deductions.paymentFeeWithVat - w.refunds - w.nabdiInvoice).toBe(w.net)
   })
   it('S8: the rates come from the org contract (a contract change moves the money, not just the labels)', async () => {
     expect(ratesOf({ nabdi: 0.12, nabdiPayAtClinic: 0.08, online: 0, walkin: 0, paymentFee: 0.02 })).toEqual({ commission: { nabdi: 0.12, online: 0, walkin: 0 }, nabdiPayAtClinic: 0.08, paymentFee: 0.02 })
@@ -275,8 +283,9 @@ describe('S7 / S8 / S9 / Q5: week shape, contract rates, summaries, monthly Nabd
   })
   it('S9: financeSummary has refunds 30 days, open requests and the Nabdi invoice by its due / paid state', async () => {
     const sum = await FIN.financeSummary(await sessionAs('admin'))
-    expect(sum).toMatchObject({ scope: 'org', refunds30: { amount: 123000, count: 4 }, awaitingRequests: 1 })
-    expect(sum.nabdiInvoice).toMatchObject({ id: 'NB-INV-1448-06', amountHalalas: 126500, payday: '2026-12-20', status: 'due' })
+    expect(sum).toMatchObject({ scope: 'org', refunds30: { amount: 122850, count: 4 }, awaitingRequests: 1 })
+    expect(sum).toMatchObject({ held: { amount: 63000, count: 4 }, prepaid: { amount: 3486000, count: 180 } })
+    expect(sum.nabdiInvoice).toMatchObject({ id: 'NB-INV-1448-06', amountHalalas: 145475, commissionHalalas: 126500, vatHalalas: 18975, payday: '2026-12-20', status: 'due' })
   })
   it('S9 / Q3: reviewSummary has the reply rate + average reply time; a late reply is allowed and marked late', async () => {
     const r = await REV.reviewSummary(await sessionAs('admin'))
@@ -290,7 +299,7 @@ describe('S7 / S8 / S9 / Q5: week shape, contract rates, summaries, monthly Nabd
   })
   it('Q5: monthly Nabdi invoices are generated for every completed month (Jumada II only has pay-at-clinic Nabdi money)', async () => {
     const st = await FIN.statementData(await sessionAs('admin'), { type: 'nabdi-invoice', from: '2026-10-01', to: '2026-12-13' })
-    expect(st.nabdiInvoices.map((n) => [n.id, n.amountHalalas, n.deductWeek, n.status])).toEqual([['NB-INV-1448-06', 126500, '2026-12-13', 'due']])
+    expect(st.nabdiInvoices.map((n) => [n.id, n.amountHalalas, n.deductWeek, n.status])).toEqual([['NB-INV-1448-06', 145475, '2026-12-13', 'due']])
   })
 })
 

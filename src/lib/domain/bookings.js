@@ -168,8 +168,9 @@ export function withinLineRange(line) {
 /**
  * Plan money (Case «وش بيوصلك», Send dialog, Pay page): the plan is paid as one amount, so the commission and fee
  * are taken on the total (commission.breakdown). payment 'online' (QR / app) → 2.5% fee; 'clinic' (cash) → fee 0,
- * commission billed monthly. 2,590.00 online → earn 2,266.25; cash → earn 2,331.00.
- * Returns { gross, count (sessions & services), lines: [subtotal…], net, vat, commission, paymentFee, billedMonthly, earn }.
+ * commission billed monthly. v1.1 (15% VAT on the commission and the fee): 2,590.00 online → earn 2,217.69; cash →
+ * earn 2,292.15. Returns { gross, count (sessions & services), lines: [subtotal…], net, vat, commission, commissionVat,
+ * commissionWithVat, paymentFee, paymentFeeVat, paymentFeeWithVat, billedMonthly, earn }.
  */
 export function planTotals(lines = [], { channel = 'nabdi', payment = 'online', rates = DEFAULT_RATES } = {}) {
   const subtotals = lines.map(lineTotal)

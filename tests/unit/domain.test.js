@@ -8,42 +8,58 @@ import { access, can, canWrite, flowRoles, hiddenModulesFor, roleModules, FLOWS 
 import { toHijri, DEMO_TODAY } from '@/lib/dates'
 
 describe('commission — brief §6b worked examples', () => {
-  it('service 250.00 = 217.39 + VAT 32.61; Nabdi 25.00 + payment 6.25 off → you earn 218.75', () => {
+  it('service 250.00 = 217.39 + VAT 32.61; Nabdi 25.00 + VAT 3.75, payment 6.25 + VAT 0.94 off → you earn 214.06 (v1.1)', () => {
     const b = breakdown(sar(250), { channel: 'nabdi', payment: 'online' })
     expect(b.net).toBe(sar(217.39))
     expect(b.vat).toBe(sar(32.61))
     expect(b.commission).toBe(sar(25))
+    expect(b.commissionVat).toBe(sar(3.75))
+    expect(b.commissionWithVat).toBe(sar(28.75))
     expect(b.paymentFee).toBe(sar(6.25))
-    expect(b.earn).toBe(sar(218.75))
+    expect(b.paymentFeeVat).toBe(sar(0.94))
+    expect(b.paymentFeeWithVat).toBe(sar(7.19))
+    expect(b.earn).toBe(sar(214.06))
   })
 
-  it('case NB-C-2207: 2,590.00 − 259.00 − 64.75 = 2,266.25 (8 × 180 + 1 × 850 + 2 × 150)', () => {
+  it('VAT on the fee rounds half up per line: 6.25 × 15% = 0.9375 → 0.94; 0.50 × 15% = 0.075 → 0.08', async () => {
+    const { feeVat } = await import('@/lib/domain/commission')
+    expect(feeVat(625)).toBe(94)
+    expect(feeVat(50)).toBe(8)
+    expect(feeVat(-625)).toBe(-94) // symmetric for refunds
+    expect(breakdown(sar(20), { channel: 'online', payment: 'online' })).toMatchObject({ paymentFee: 50, paymentFeeVat: 8, earn: 2000 - 58 })
+  })
+
+  it('case NB-C-2207: 2,590.00 − 259.00 − 38.85 − 64.75 − 9.71 = 2,217.69 (8 × 180 + 1 × 850 + 2 × 150)', () => {
     const gross = 8 * sar(180) + sar(850) + 2 * sar(150)
     expect(gross).toBe(sar(2590))
     const b = breakdown(gross)
-    expect([b.commission, b.paymentFee, b.earn]).toEqual([sar(259), sar(64.75), sar(2266.25)])
+    expect([b.commission, b.commissionVat, b.paymentFee, b.paymentFeeVat, b.earn]).toEqual([sar(259), sar(38.85), sar(64.75), sar(9.71), sar(2217.69)])
     expect(b.vat).toBe(sar(337.83)) // invoice INV-1448-02415 shows VAT 337.83
   })
 
   it('own-website online pays only the 2.5% payment fee; walk-in pays nothing', () => {
-    expect(breakdown(sar(100), { channel: 'online', payment: 'online' })).toMatchObject({ commission: 0, paymentFee: sar(2.5), earn: sar(97.5) })
+    expect(breakdown(sar(100), { channel: 'online', payment: 'online' })).toMatchObject({ commission: 0, commissionVat: 0, paymentFee: sar(2.5), paymentFeeVat: sar(0.38), earn: sar(97.12) })
     expect(breakdown(sar(100), { channel: 'walkin', payment: 'clinic' })).toMatchObject({ commission: 0, paymentFee: 0, earn: sar(100) })
   })
 
   it('a Nabdi booking paid at the clinic still owes 10%, billed on the monthly invoice, no payment fee', () => {
     const b = breakdown(sar(200), { channel: 'nabdi', payment: 'clinic' })
-    expect(b).toMatchObject({ commission: sar(20), paymentFee: 0, billedMonthly: true })
+    expect(b).toMatchObject({ commission: sar(20), commissionVat: sar(3), paymentFee: 0, paymentFeeVat: 0, billedMonthly: true })
   })
 
   it('sums lines', () => {
-    expect(sumBreakdowns([{ gross: sar(250) }, { gross: sar(250) }]).earn).toBe(sar(437.5))
+    const s = sumBreakdowns([{ gross: sar(250) }, { gross: sar(250) }])
+    expect(s.earn).toBe(sar(428.12))
+    expect([s.commissionVat, s.paymentFeeVat]).toEqual([sar(7.5), sar(1.88)]) // per line: 0.94 + 0.94, not 15% of 12.50
   })
 
-  it('refund: commission back pro rata, payment fee not returned', () => {
+  it('refund: commission + its VAT back pro rata, payment fee + its VAT not returned', () => {
     const r = refundEffect(sar(100), breakdown(sar(200)))
     expect(r.commissionReturned).toBe(sar(10))
+    expect(r.commissionVatReturned).toBe(sar(1.5))
     expect(r.feeKept).toBe(sar(2.5))
-    expect(r.providerCost).toBe(sar(90))
+    expect(r.feeVatKept).toBe(sar(0.38))
+    expect(r.providerCost).toBe(sar(88.5))
     expect(() => refundEffect(sar(300), breakdown(sar(200)))).toThrow()
   })
 })
@@ -68,11 +84,11 @@ describe('weekly settlement', () => {
     expect(weekPaidOn('2026-12-14')).toBeNull()
   })
 
-  it('21,560.00 − 2,156.00 − 539.00 − refunds 320.00 = 18,545.00', () => {
+  it('21,560.00 − 2,156.00 − VAT 323.40 − 539.00 − VAT 80.85 − refunds 320.00 = 18,140.75 (v1.1)', () => {
     const gross = sar(21560)
     const b = breakdown(gross)
-    expect([b.commission, b.paymentFee]).toEqual([sar(2156), sar(539)])
-    expect(settlementNet({ gross, commission: b.commission, paymentFee: b.paymentFee, refunds: sar(320) }).net).toBe(sar(18545))
+    expect([b.commission, b.commissionVat, b.paymentFee, b.paymentFeeVat]).toEqual([sar(2156), sar(323.4), sar(539), sar(80.85)])
+    expect(settlementNet({ gross, commission: b.commission, commissionVat: b.commissionVat, paymentFee: b.paymentFee, paymentFeeVat: b.paymentFeeVat, refunds: sar(320) }).net).toBe(sar(18140.75))
   })
 })
 
@@ -168,13 +184,17 @@ describe('Wave 1 review follow-ups', () => {
       { gross: sar(200), channel: 'nabdi', payment: 'clinic' },
       { gross: sar(150), channel: 'walkin', payment: 'clinic' },
     ])
-    expect(r.settlement).toEqual({ gross: sar(250), commission: sar(25), paymentFee: sar(6.25), earn: sar(218.75) })
+    expect(r.settlement).toEqual({
+      gross: sar(250), commission: sar(25), commissionVat: sar(3.75), commissionWithVat: sar(28.75),
+      paymentFee: sar(6.25), paymentFeeVat: sar(0.94), paymentFeeWithVat: sar(7.19), earn: sar(214.06),
+    })
     expect(r.monthlyInvoice).toBe(sar(20))
+    expect(r.monthlyInvoiceVat).toBe(sar(3))
   })
   it('a refund lowers the settlement by its provider cost', () => {
     const r = refundEffect(sar(100), breakdown(sar(200)))
-    const net = settlementNet({ gross: sar(200), commission: sar(20), paymentFee: sar(5), refunds: r.providerCost }).net
-    expect(net).toBe(sar(200) - sar(20) - sar(5) - r.providerCost)
+    const net = settlementNet({ gross: sar(200), commission: sar(20), commissionVat: sar(3), paymentFee: sar(5), paymentFeeVat: sar(0.75), refunds: r.providerCost }).net
+    expect(net).toBe(sar(200) - sar(20) - sar(3) - sar(5) - sar(0.75) - r.providerCost)
   })
   it('pause: the server computes the resume time; a passed timed pause reads as accepting', async () => {
     const { pauseResumeAt, effectiveStatus, combinedStatus } = await import('@/lib/domain/pause')
