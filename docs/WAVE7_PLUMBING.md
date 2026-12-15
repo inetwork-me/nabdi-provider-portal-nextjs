@@ -68,8 +68,9 @@ This is the lead plumbing for Wave 7 (map: `docs/WAVE7_MAP.md`). Builders A, B a
     setup: { steps: [{ key, href, done, optional }], done, total, next }, empty: bool,
     manager: org.contract.accountManager ({ name{ar,en}, initials, … }) | null,
     kpis: { today: { count, nabdi, online, walkin }, awaiting: { count, nearestMin (rounded up, like the chip) },
-            acceptance: { pct, avgReplyMin, noData } (org stats only for branchIds 'all'; a branch-scoped user gets
-              their scope's requests, null = «—»; review m2), settlement: { kind: 'paying-today'|'collecting', net, sentAt, payday },
+            acceptance: { pct, avgReplyMin, noData } (settings.bookingStats = Al Aziziyah's (main) history: a scope
+              with Aziziyah reads it, plus the other in-scope branches' answered requests; a scope without it uses its
+              own requests, none → null = «—», noData; review m2), settlement: { kind: 'paying-today'|'collecting', net, sentAt, payday },
             homeCare?: { today, done, awaiting, late } },
     awaiting: { total, nearestSec, rows: [3 requestsFor rows] },
     chart: { days: [{ date, weekday, today, closed, nabdi, online, walkin, total }], total, shares, todayCount, closedNote: { branch, weekdays } },

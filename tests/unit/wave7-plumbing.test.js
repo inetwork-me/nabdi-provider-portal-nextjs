@@ -177,8 +177,23 @@ describe('dashboardFor (map §1.3, §6.1) — never redirects', () => {
     expect(d.kpis.acceptance).toEqual({ pct: 50, avgReplyMin: 4, noData: false }) // 2 of 4 decided; (4 + 6 + 2) / 3 min
     const { requestStats } = await import('@/lib/server/bookings')
     expect(await requestStats(await sessionOf('u-turki'))).toMatchObject({ acceptedToday: 1, receivedToday: 1, declinedWeek: 1, acceptanceDeltaPct: null })
-    // Noura (Aziziyah only): 4 awaiting, none answered yet → no rate, but there is data
-    expect((await DASH.dashboardFor(await sessionAs('receptionist'))).kpis.acceptance).toEqual({ pct: null, avgReplyMin: null, noData: false })
+    // «كل الفروع» (Aziziyah + others): Aziziyah's stored history (weight receivedToday 12) + Naseem's answered requests
+    await updateCollection('users', (rows) => rows.map((u) => (u.id === 'u-sarah' ? { ...u, prefs: { ...u.prefs, currentBranchId: 'all' } } : u)))
+    const all = await requestStats(await sessionAs('admin'))
+    expect(all).toMatchObject({ acceptancePct: 85, avgReplyMin: 6, acceptedToday: 12, receivedToday: 13, declinedWeek: 3, acceptanceDeltaPct: null, noData: false })
+  })
+  it('m2 (lead): seeded bookingStats = Al Aziziyah (main) history; a scope without it and without answers stays «—»', async () => {
+    const { requestStats } = await import('@/lib/server/bookings')
+    const stored = { acceptancePct: 96, avgReplyMin: 6, acceptedToday: 11, receivedToday: 12, acceptanceDeltaPct: 2, noData: false }
+    expect(await requestStats(await sessionAs('admin'))).toMatchObject(stored) // Sarah, working branch Aziziyah
+    expect(await requestStats(await sessionAs('receptionist'))).toMatchObject(stored) // Noura, Aziziyah only
+    expect(await requestStats(await sessionOf('u-turki'))).toMatchObject({ acceptancePct: null, avgReplyMin: null, acceptedToday: 0, noData: true })
+    // an org-wide user working in Naseem sees Naseem's (none), not Aziziyah's
+    await updateCollection('users', (rows) => rows.map((u) => (u.id === 'u-sarah' ? { ...u, prefs: { ...u.prefs, currentBranchId: 'naseem' } } : u)))
+    expect(await requestStats(await sessionAs('admin'))).toMatchObject({ acceptancePct: null, avgReplyMin: null, noData: true })
+    // all branches with no answers elsewhere: the Aziziyah numbers as stored
+    await updateCollection('users', (rows) => rows.map((u) => (u.id === 'u-sarah' ? { ...u, prefs: { ...u.prefs, currentBranchId: 'all' } } : u)))
+    expect(await requestStats(await sessionAs('admin'))).toMatchObject(stored)
   })
   it('Empty (Q16): forced in dev, or when a required step is missing', async () => {
     expect((await DASH.dashboardFor(await sessionAs('admin'), { forceEmpty: true })).empty).toBe(true)

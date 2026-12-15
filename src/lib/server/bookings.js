@@ -157,32 +157,43 @@ export async function requestsFor(s, { status = 'awaiting-reply' } = {}) {
  * declinedWeek+1). → { awaiting, nextExpiryMin, acceptancePct, acceptanceDeltaPct, avgReplyMin, acceptedToday,
  * receivedToday, declinedWeek, declinedFewerThanLastWeek, noData }
  *
- * Wave 7 review m2: settings.bookingStats is org-wide, so only a user on every branch (branchIds 'all') reads it. A
- * branch-scoped user gets numbers from the requests in their scope (branchStats); with none in the last 30 days the
- * rate / average reply are null (UI «—») and noData is true.
+ * Wave 7 review m2 (lead decision): settings.bookingStats is the main branch's (Al Aziziyah) stored history. A scope
+ * that includes the main branch reads it; answered requests of the other in-scope branches are added to the counts and
+ * blended into the rate / reply time (stored side weighted by its receivedToday). A scope without the main branch gets
+ * numbers from its own requests only (branchStats); none in the last 30 days → rate / average reply null (UI «—»),
+ * noData true.
  */
 export async function requestStats(s) {
   await requireBookings(s)
   const now = nowOf(s)
   const awaiting = await requestsFor(s)
   const all = (await readCollection('requests')).filter(inScope(s))
-  if (s.user?.branchIds !== 'all') return { awaiting: awaiting.length, ...nextExpiry(awaiting), ...branchStats(all, now) }
+  const mainId = (await readCollection('branches')).find((b) => b.main)?.id
+  const head = { awaiting: awaiting.length, ...nextExpiry(awaiting) }
+  if (!mainId || !scopeIds(s).includes(mainId)) return { ...head, ...branchStats(all, now) }
+  // The scope holds the main branch: its stored history (settings.bookingStats) + its replies since asOf, combined
+  // with whatever the other in-scope branches have answered.
   const st = s.settings.bookingStats ?? {}
+  const main = all.filter((r) => r.branchId === mainId)
   const since = (r) => r.repliedAt && r.repliedBy && Date.parse(r.repliedAt) >= Date.parse(st.asOf ?? now)
-  const acceptedLive = all.filter((r) => r.status === 'accepted' && since(r)).length
-  const declinedLive = all.filter((r) => r.status === 'declined' && since(r)).length
-  const declinedWeek = (st.declinedWeek ?? 0) + declinedLive
+  const acceptedLive = main.filter((r) => r.status === 'accepted' && since(r)).length
+  const declinedLive = main.filter((r) => r.status === 'declined' && since(r)).length
+  const o = scopeCounts(all.filter((r) => r.branchId !== mainId), now)
+  const w = st.receivedToday ?? 0 // the stored history's only sample size: weight of its rate / reply time
+  const blend = (stored, sum, n) => (stored == null ? (n ? sum / n : null) : n ? (stored * w + sum) / (w + n) : stored)
+  const pct = blend(st.acceptancePct, 100 * o.accepted, o.decided)
+  const avg = blend(st.avgReplyMin, o.replySum, o.replyN)
+  const declinedWeek = (st.declinedWeek ?? 0) + declinedLive + o.declinedWeek
   return {
-    awaiting: awaiting.length,
-    ...nextExpiry(awaiting),
+    ...head,
     noData: false,
-    acceptancePct: st.acceptancePct ?? null,
-    acceptanceDeltaPct: st.acceptanceDeltaPct ?? null,
-    avgReplyMin: st.avgReplyMin ?? null,
-    acceptedToday: (st.acceptedToday ?? 0) + acceptedLive,
-    receivedToday: st.receivedToday ?? null,
+    acceptancePct: pct == null ? null : Math.round(pct),
+    acceptanceDeltaPct: o.decided ? null : (st.acceptanceDeltaPct ?? null),
+    avgReplyMin: avg == null ? null : Math.max(1, Math.round(avg)),
+    acceptedToday: (st.acceptedToday ?? 0) + acceptedLive + o.acceptedToday,
+    receivedToday: st.receivedToday == null ? null : st.receivedToday + o.receivedToday,
     declinedWeek,
-    declinedFewerThanLastWeek: Math.max(0, (st.declinedLastWeek ?? declinedWeek) - declinedWeek),
+    declinedFewerThanLastWeek: Math.max(0, (st.declinedLastWeek ?? declinedWeek) + o.declinedLastWeek - declinedWeek),
   }
 }
 const nextExpiry = (awaiting) => ({
@@ -191,33 +202,42 @@ const nextExpiry = (awaiting) => ({
 })
 const DAY_MS = 86_400_000
 const STATS_DAYS = 30
-/**
- * The KPI numbers of a branch-scoped user, from the in-scope requests (m2). Rate = accepted ÷ (accepted + declined +
- * expired) of the last 30 days; average reply = mean of repliedAt − createdAt (min 1). No request in 30 days → noData.
- */
-function branchStats(rows, now) {
+/** Raw counts of request rows: last-30-day decided / accepted / reply minutes, today's and the two weeks' declines. */
+function scopeCounts(rows, now) {
   const t = Date.parse(now)
   const today = dayOf(now)
   const age = (iso) => (iso ? t - Date.parse(iso) : Infinity)
   const recent = rows.filter((r) => age(r.createdAt) <= STATS_DAYS * DAY_MS)
   const declinedIn = (from, to) => rows.filter((r) => r.status === 'declined' && age(r.repliedAt) >= from * DAY_MS && age(r.repliedAt) < to * DAY_MS).length
-  const declinedWeek = declinedIn(0, 7)
-  const base = {
-    acceptedToday: rows.filter((r) => r.status === 'accepted' && r.repliedAt && dayOf(r.repliedAt) === today).length,
-    receivedToday: rows.filter((r) => r.createdAt && dayOf(r.createdAt) === today).length,
-    declinedWeek,
-    declinedFewerThanLastWeek: Math.max(0, declinedIn(7, 14) - declinedWeek),
-    acceptanceDeltaPct: null,
-  }
-  if (!recent.length) return { ...base, noData: true, acceptancePct: null, avgReplyMin: null }
   const decided = recent.filter((r) => ['accepted', 'declined', 'expired'].includes(r.status))
-  const accepted = decided.filter((r) => r.status === 'accepted').length
   const replies = recent.filter((r) => ['accepted', 'declined'].includes(r.status) && r.repliedAt).map((r) => (Date.parse(r.repliedAt) - Date.parse(r.createdAt)) / 60_000)
   return {
-    ...base,
-    noData: false,
-    acceptancePct: decided.length ? Math.round((100 * accepted) / decided.length) : null,
-    avgReplyMin: replies.length ? Math.max(1, Math.round(replies.reduce((a, b) => a + b, 0) / replies.length)) : null,
+    recent: recent.length,
+    decided: decided.length,
+    accepted: decided.filter((r) => r.status === 'accepted').length,
+    replySum: replies.reduce((a, b) => a + b, 0),
+    replyN: replies.length,
+    acceptedToday: rows.filter((r) => r.status === 'accepted' && r.repliedAt && dayOf(r.repliedAt) === today).length,
+    receivedToday: rows.filter((r) => r.createdAt && dayOf(r.createdAt) === today).length,
+    declinedWeek: declinedIn(0, 7),
+    declinedLastWeek: declinedIn(7, 14),
+  }
+}
+/**
+ * The KPI numbers of a scope without the main branch, from its requests (m2). Rate = accepted ÷ (accepted + declined +
+ * expired) of the last 30 days; average reply = mean of repliedAt − createdAt (min 1). No request in 30 days → noData.
+ */
+function branchStats(rows, now) {
+  const c = scopeCounts(rows, now)
+  return {
+    acceptedToday: c.acceptedToday,
+    receivedToday: c.receivedToday,
+    declinedWeek: c.declinedWeek,
+    declinedFewerThanLastWeek: Math.max(0, c.declinedLastWeek - c.declinedWeek),
+    acceptanceDeltaPct: null,
+    noData: c.recent === 0,
+    acceptancePct: c.decided ? Math.round((100 * c.accepted) / c.decided) : null,
+    avgReplyMin: c.replyN ? Math.max(1, Math.round(c.replySum / c.replyN)) : null,
   }
 }
 
