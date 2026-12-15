@@ -1,0 +1,157 @@
+{
+  "working-days": {
+    "title": "Working days and hours",
+    "steps": {
+      "1": {
+        "title": "Working days",
+        "text": "Set the branch's days and hours here."
+      },
+      "2": {
+        "title": "Day hours",
+        "text": "For each day: open or closed, from and to, and the break."
+      },
+      "3": {
+        "title": "Special hours",
+        "text": "For Ramadan, Eid and the like, add special hours for a set period."
+      },
+      "4": {
+        "title": "Save",
+        "text": "Tap here to save; the changes apply to upcoming slots."
+      }
+    }
+  },
+  "staff-schedules": {
+    "title": "Staff schedules and shifts",
+    "steps": {
+      "1": {
+        "title": "Staff schedules",
+        "text": "See everyone's shifts for the week."
+      },
+      "2": {
+        "title": "The week",
+        "text": "One row per person, one column per day; tap a shift to edit it."
+      },
+      "3": {
+        "title": "Add a shift",
+        "text": "Tap here to add a shift for someone."
+      },
+      "4": {
+        "title": "Shift details",
+        "text": "Pick the person, day and hours; you can repeat it every week."
+      },
+      "5": {
+        "title": "Copy last week",
+        "text": "Tap here to copy last week instead of starting over."
+      }
+    }
+  },
+  "slot-rules": {
+    "title": "Booking rules",
+    "steps": {
+      "1": {
+        "title": "Booking rules",
+        "text": "Set the slot length and when patients can book and cancel."
+      },
+      "2": {
+        "title": "Slot length",
+        "text": "Choose the slot length and the gap between slots."
+      },
+      "3": {
+        "title": "Per clinic",
+        "text": "If a clinic needs a different length, tap here to give it its own."
+      },
+      "4": {
+        "title": "Save rules",
+        "text": "Tap here to save the rules."
+      }
+    }
+  },
+  "leave-holidays": {
+    "title": "Leave and holidays",
+    "steps": {
+      "1": {
+        "title": "Leave",
+        "text": "Leave requests and public holidays live here."
+      },
+      "2": {
+        "title": "Add leave",
+        "text": "Tap here to add or request leave."
+      },
+      "3": {
+        "title": "Leave requests",
+        "text": "Every request, its status and how many bookings it affects."
+      },
+      "4": {
+        "title": "Approve",
+        "text": "Tap here to approve and choose what happens to affected bookings."
+      },
+      "5": {
+        "title": "Add a holiday",
+        "text": "Tap here to add a public holiday for your branches."
+      },
+      "6": {
+        "title": "Holidays",
+        "text": "This year's holidays; booking closes on them for the branches."
+      }
+    }
+  },
+  "schedule-conflict": {
+    "title": "Resolve a schedule conflict",
+    "steps": {
+      "1": {
+        "title": "A conflict",
+        "text": "This means someone has two shifts at the same time in two branches. Tap it to fix it."
+      },
+      "2": {
+        "title": "How to fix it",
+        "text": "Choose: shorten the shift or cancel the one at the other branch."
+      },
+      "3": {
+        "title": "Resolve",
+        "text": "Tap here to apply it."
+      }
+    }
+  },
+  "edit-service": {
+    "title": "Add or edit a service",
+    "steps": {
+      "1": {
+        "title": "Our services",
+        "text": "All your services and their prices."
+      },
+      "2": {
+        "title": "Add a service",
+        "text": "Tap here to add a new service."
+      },
+      "3": {
+        "title": "Service details",
+        "text": "Fill in the name, price, duration and visit type."
+      },
+      "4": {
+        "title": "Edit the price",
+        "text": "Edit the price or open the service from this menu."
+      },
+      "5": {
+        "title": "Pending review",
+        "text": "Nabdi reviews new services and price changes within 2 working days."
+      }
+    }
+  },
+  "hide-service": {
+    "title": "Hide or show a service",
+    "steps": {
+      "1": {
+        "title": "Shown on Nabdi",
+        "text": "Tap here to hide the service from patients or show it again."
+      },
+      "2": {
+        "title": "Service menu",
+        "text": "You can hide it from here too, and see its log."
+      },
+      "3": {
+        "title": "Log",
+        "text": "Every change to your services: who made it and when."
+      }
+    }
+  }
+}

@@ -179,7 +179,7 @@ describe('placement and stepping aside', () => {
 
 const msgs = (loc) => {
   const m = {}
-  for (const p of ['clinic', 'operations']) Object.assign(m, JSON.parse(fs.readFileSync(path.join(root, `messages/${loc}/tours/${p}.json`), 'utf8')))
+  for (const p of ['bookings', 'schedule', 'home-care', 'money']) Object.assign(m, JSON.parse(fs.readFileSync(path.join(root, `messages/${loc}/tours/${p}.json`), 'utf8')))
   return m
 }
 const MSG = { ar: msgs('ar'), en: msgs('en') }
