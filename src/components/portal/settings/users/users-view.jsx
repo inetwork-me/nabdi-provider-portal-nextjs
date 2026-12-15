@@ -55,7 +55,7 @@ function RowMenu({ row, onEdit, onPause, actions }) {
   }
   if (row.status === 'paused') {
     const r = reason(row.can.resume)
-    items.push({ key: 'restore', label: withReason(tm('restoreAccess'), r), icon: 'refresh', disabled: Boolean(r), onSelect: () => actions.restore(row) })
+    items.push({ key: 'restore', label: withReason(tm('restoreAccess'), r), icon: 'unlock', disabled: Boolean(r), onSelect: () => actions.restore(row) })
   } else if (row.status === 'active') {
     // Not self, not the last all-branch admin (409 lastAdmin), else the reason.
     const r = row.can.pause ? null : row.self ? te('self') : row.can.edit ? te('lastAdmin') : t('readOnlyTip')

@@ -5,8 +5,9 @@
 //   article — title + meta «{topic} · قراءة {n} دقايق» · lead · StepList (3 steps) · info Alert (note) · «أفادك المقال؟»
 //     «إيه» / «لا» (Outline sm → help/feedback → toast feedback; then «شكرًا», one vote per user) · footer «سكّر» +
 //     «كلّم الدعم» (2 equal widths, primary rightmost) → the Support dialog with the article's topic.
-//   list — a topic's article titles or search results as link rows (chevron); a title opens its article, with
-//     «رجوع للقائمة» back to the list (not drawn: only the article view is).
+//   list — a topic's article titles or search results as link rows (chevron, separators between rows only); a title
+//     opens its article, with Outline sm «رجوع للقائمة» at the start above the lead back to the list (v1.1 #17, C section
+//     2049:30372: topic 2049:30374 · search 2049:30422 · no results 2049:30466 · article from the list 2049:30502).
 import * as React from 'react'
 import { useLocale, useTranslations } from 'next-intl'
 import { Icon } from '@/components/icons'
@@ -49,7 +50,8 @@ export function ArticleSheet({ view, open, onOpenChange, articles, votes, onVote
       <>
         {view.back && (
           <Button variant="outline" size="sm" className="self-start" onClick={onBack}>
-            <Icon name={locale === 'ar' ? 'arrow-right' : 'arrow-left'} size={16} />
+            {/* arrow-left is directional (auto-mirrors in RTL): → in Arabic, ← in English, as drawn. */}
+            <Icon name="arrow-left" size={16} />
             {t('article.list.back')}
           </Button>
         )}

@@ -2,11 +2,14 @@
 
 // Settlements tab (AR 1440 2003:54 / 768 2003:2775 · EN 2011:5212 / 2011:6476; map §2.1). Every number is computed by
 // settlementsTab (D2–D7):
-//   4 Stat Cards (2×2 below 1024): Paying today · Collecting this week · Held for upcoming sessions · Refunds, 30 days.
+//   4 Stat Cards (2×2 below 1024): Paying today · Collecting this week · Held for completed visits (+ a caption line
+//   «مدفوع مقدّم لمواعيد جاية», v1.1 §6a.2) · Refunds, 30 days.
 //   Info row (stacked below 1024): Bank account (the account this week pays to, payoutBankFor; masked, D8) · How
 //   patients pay (org.paymentMethods). A pending bank change, or a verified one that starts with a later payday, adds a
-//   note with «شوف الحساب» → /settings/bank (Wave 6 connect, Q29).
-//   Weekly settlements: table ≥ 1024 (Week · Sessions · Value · Nabdi % · Payment % · Refunds · Net · Status · PDF),
+//   note inside the bank card (after the info rows, before the caption) with an Outline sm «شوف الحساب» under it at the
+//   start → /settings/bank (v1.1 #15, C 2049:10234; Q29).
+//   Weekly settlements: table ≥ 1024 (Week · Sessions · Value · Nabdi % · Payment % · Refunds · Net · Status · PDF; the
+//   Nabdi and payment columns include their 15 % VAT, header «(شامل الضريبة)», v1.1 §6a.1 lead decision 3),
 //   the «تنصرف اليوم» row on primary-soft/50; below 1024 list rows (week / Gregorian / «N جلسة · قيمتها X» · Net ·
 //   badge · PDF). Rows open the settlement detail; the PDF icon opens the A4 print view (D16) + toast «نزل الملف».
 //   Footer «يعرض آخر 6 أسابيع» + Outline sm «كل التسويات» (?all=1: every week, pager 6 a page, D22).
@@ -28,7 +31,7 @@ import { Pager } from '@/components/nabdi/pager'
 import { StatCard } from '@/components/nabdi/stat-card'
 import { notify } from '@/components/nabdi/notify'
 import { MoneyCell, WeekStatusBadge } from '@/components/portal/finance/shared'
-import { dayMonth, gregRange, hijriRange, openPrint, pct, settlementPdfHref } from '../top/format'
+import { dayMonth, gregRange, hijriRange, openPrint, pct, settlementPdfHref, weekdayDayMonth } from '../top/format'
 
 const amount = (h, locale) => formatMoney(h, locale, { currency: false })
 /** The monthly Nabdi invoice deducted from this week's settlement (server field, D5). */
@@ -38,7 +41,7 @@ function Stats({ kpis }) {
   const t = useTranslations('finance')
   const ts = useTranslations('finance.settlements.stats')
   const locale = useLocale()
-  const { payingToday: pay, collecting: col, held, refunds30 } = kpis
+  const { payingToday: pay, collecting: col, held, prepaid, refunds30 } = kpis
   // Q4: a branch-scoped admin may get no whole-hospital transfer figures (keys absent) → those cards are left out.
   const cards = [
     'payingToday' in kpis && (
@@ -63,7 +66,24 @@ function Stats({ kpis }) {
         }
       />
     ),
-    held && <StatCard key="held" label={ts('held.label')} icon="lock" value={amount(held.amount, locale)} caption={ts('held.sub')} />,
+    held && (
+      <StatCard
+        key="held"
+        label={ts('held.label')}
+        icon="lock"
+        value={amount(held.amount, locale)}
+        caption={
+          <span className="flex flex-col gap-0.5">
+            <span>{ts('held.sub')}</span>
+            {prepaid && (
+              <span data-slot="prepaid">
+                <bdi>{ts('held.prepaid', { amount: formatMoney(prepaid.amount, locale, { inline: true }) })}</bdi>
+              </span>
+            )}
+          </span>
+        }
+      />
+    ),
     refunds30 && (
       <StatCard key="ref" label={ts('refunds.label')} icon="refresh" value={amount(refunds30.amount, locale)} caption={ts('refunds.sub', { count: refunds30.awaitingRequests })} />
     ),
@@ -85,18 +105,16 @@ function BankChangeNote({ note }) {
   const t = useTranslations('finance.settlements.bank')
   const locale = useLocale()
   if (!note) return null
-  const text = note.kind === 'pending' ? t('changePending', { last4: note.last4 }) : t('changeStarts', { last4: note.last4, date: dayMonth(note.fromPayday, locale) })
+  const text = note.kind === 'pending' ? t('changePending', { last4: note.last4 }) : t('changeStarts', { last4: note.last4, date: weekdayDayMonth(note.fromPayday, locale) })
   return (
-    <Alert
-      variant={note.kind === 'pending' ? 'warning' : 'info'}
-      action={
-        <Button variant="outline" size="sm" asChild>
-          <Link href="/settings/bank">{t('changeLink')}</Link>
-        </Button>
-      }
-    >
-      <AlertDescription>{text}</AlertDescription>
-    </Alert>
+    <div className="flex flex-col items-start gap-3">
+      <Alert variant={note.kind === 'pending' ? 'warning' : 'info'}>
+        <AlertDescription>{text}</AlertDescription>
+      </Alert>
+      <Button variant="outline" size="sm" asChild className="max-md:h-11">
+        <Link href="/settings/bank">{t('changeLink')}</Link>
+      </Button>
+    </div>
   )
 }
 
@@ -204,8 +222,18 @@ function WeekTable({ rows, commission }) {
           <TableHead className="ps-6">{tc('week')}</TableHead>
           <TableHead>{tc('sessions')}</TableHead>
           <TableHead>{tc('value')}</TableHead>
-          <TableHead>{tc('comm', { rate })}</TableHead>
-          <TableHead>{tc('fees', { rate: fee })}</TableHead>
+          <TableHead>
+            <span className="flex flex-col leading-tight">
+              <span>{tc('comm', { rate })}</span>
+              <span className="type-caption text-muted-foreground">{tc('vatIncl')}</span>
+            </span>
+          </TableHead>
+          <TableHead>
+            <span className="flex flex-col leading-tight">
+              <span>{tc('fees', { rate: fee })}</span>
+              <span className="type-caption text-muted-foreground">{tc('vatIncl')}</span>
+            </span>
+          </TableHead>
           <TableHead>{tc('refunds')}</TableHead>
           <TableHead>{tc('net')}</TableHead>
           <TableHead>{tc('status')}</TableHead>
@@ -234,10 +262,10 @@ function WeekTable({ rows, commission }) {
                 <MoneyCell halalas={w.gross} currency={false} />
               </TableCell>
               <TableCell>
-                <MoneyCell halalas={w.commission} currency={false} tone="negative" className="text-muted-foreground" />
+                <MoneyCell halalas={w.commissionWithVat ?? w.commission} currency={false} tone="negative" className="text-muted-foreground" />
               </TableCell>
               <TableCell>
-                <MoneyCell halalas={w.paymentFee} currency={false} tone="negative" className="text-muted-foreground" />
+                <MoneyCell halalas={w.paymentFeeWithVat ?? w.paymentFee} currency={false} tone="negative" className="text-muted-foreground" />
               </TableCell>
               <TableCell>
                 {/* S7: the Nabdi invoice deducted this week sits under the refunds so the row adds up to the net. */}
@@ -287,12 +315,14 @@ function WeekList({ rows }) {
                   {t('settlements.row.invoice')} <MoneyCell halalas={invoiceOf(w)} currency={false} tone="negative" />
                 </span>
               )}
+              {/* §6d 390: the status badge moves under the main text. */}
+              <WeekStatusBadge status={w.status} className="mt-1 self-start sm:hidden" />
             </Link>
             <span className="flex shrink-0 flex-col items-end">
               <MoneyCell halalas={w.net} currency={false} className="type-label-sm" />
               <span className="type-caption text-muted-foreground">{t('settlements.row.netCaption')}</span>
             </span>
-            <WeekStatusBadge status={w.status} className="shrink-0" />
+            <WeekStatusBadge status={w.status} className="shrink-0 max-sm:hidden" />
             <PdfButton week={w} tour={i === 0 ? 'settle-pdf' : undefined} />
           </li>
         )

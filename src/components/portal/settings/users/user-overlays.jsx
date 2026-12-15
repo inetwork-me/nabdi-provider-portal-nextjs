@@ -204,7 +204,7 @@ export function InviteSheet({ open, onOpenChange, row, roles, branches, assignab
             </Field>
           </div>
           <FieldDescription className="-mt-2 type-caption">
-            {t.rich('roleHelpLink', { link: (c) => <Link href="/settings/users/permissions" className="text-primary underline-offset-4 hover:underline">{c}</Link> })}
+            {t.rich('roleHelpLink', { link: (c) => <Link href="/settings/users/permissions" className="text-muted-foreground underline underline-offset-4 hover:text-foreground">{c}</Link> })}
           </FieldDescription>
           <FieldSet className="gap-3" aria-invalid={errors.branchIds ? true : undefined}>
             <FieldLegend>{t('branches')}</FieldLegend>

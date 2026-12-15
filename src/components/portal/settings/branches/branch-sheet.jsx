@@ -12,7 +12,7 @@ import { useLocale, useTranslations } from 'next-intl'
 import { pick } from '@/lib/format'
 import { LANDLINE_RE, LICENCE_RE } from '@/lib/domain/settings'
 import { useModuleAction } from '@/hooks/use-module-action'
-import { Alert, AlertTitle } from '@/components/ui/alert'
+import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert'
 import { Button } from '@/components/ui/button'
 import { Field, FieldDescription, FieldLabel, FieldLegend, FieldSet } from '@/components/ui/field'
 import { Input } from '@/components/ui/input'
@@ -204,6 +204,8 @@ export function BranchSheet({ open, onOpenChange, row, cities, mainName, readOnl
           {openVisits > 0 && (
             <Alert variant="warning" live>
               <AlertTitle className="whitespace-normal">{t('openVisits', { count: openVisits })}</AlertTitle>
+              {/* v1.1 #10 closing-down state (C 2041:16566 / EN 2045:17398). */}
+              <AlertDescription>{t('openVisitsBody')}</AlertDescription>
             </Alert>
           )}
         </ResponsiveDialogBody>

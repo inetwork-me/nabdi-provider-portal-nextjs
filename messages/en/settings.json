@@ -129,7 +129,7 @@
     "owner": "You can't change the account owner",
     "adminRoleOnly": "Only an admin can change admins or give the admin role",
     "orgAdminOnly": "Only an admin on all branches can do this",
-    "otpLocked": "Too many tries. Try again in 15 minutes",
+    "otpLocked": "We’ve paused attempts for 15 minutes. Try again after that.",
     "tooManyCodes": "Too many codes requested. Try again in 15 minutes"
   }
 }

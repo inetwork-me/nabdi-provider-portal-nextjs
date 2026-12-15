@@ -46,7 +46,6 @@
     "refund": "استرداد"
   },
   "invoice": {
-    "more": "إجراءات ثانية",
     "doc": {
       "title": "فاتورة ضريبية مبسطة",
       "print": "اطبع",
@@ -84,7 +83,9 @@
       "methodInstalments": "{method} · {n} دفعات",
       "txn": "رقم العملية",
       "nabdiFee": "عمولة نبضي {rate}",
+      "nabdiFeeVat": "ضريبة القيمة المضافة على عمولة نبضي ({rate})",
       "processingFee": "رسوم الدفع {rate}",
+      "processingFeeVat": "ضريبة القيمة المضافة على رسوم الدفع ({rate})",
       "refunded": "المسترد",
       "youReceive": "يوصلك",
       "note": {

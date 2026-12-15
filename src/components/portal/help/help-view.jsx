@@ -23,7 +23,6 @@ import { SearchInput } from '@/components/nabdi/search-input'
 import { PageCrumbs } from '@/components/portal/app-shell/page-crumbs'
 import { TabsRow } from '@/components/portal/page-top'
 import { useRouteTop } from '@/components/portal/pages/route-top'
-import { Icon } from '@/components/icons'
 import { IconTile } from '@/components/portal/icon-tile'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
@@ -155,7 +154,7 @@ function ToursCard({ card }) {
     start(key)
   }
   return (
-    <Card className="gap-0 p-0 md:p-0">
+    <Card className="h-full min-w-0 gap-0 p-0 md:p-0">
       <div className="flex flex-col gap-2 p-4 pb-3 md:p-6 md:pb-4">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <h2 className="type-title text-foreground">{t('title')}</h2>
@@ -171,15 +170,13 @@ function ToursCard({ card }) {
           </li>
         ))}
       </ul>
+      {/* v1.1 #11 card foot (C 2027:6668 / 2027:7307, EN 2031:24751 / 2031:25574): Outline sm «كل الجولات (33)» at the
+          start, padded 12 / 20 / 20, pinned to the bottom so the row's cards stay equal height. */}
       {card.total > card.suggested.length && (
-        <div className="mt-auto flex flex-col">
-          <Separator />
-          <div className="flex p-4 md:px-6">
-            <Button variant="outline" className="max-md:w-full" onClick={() => setAll(true)} aria-haspopup="dialog">
-              <Icon name="task-square" />
-              {t('allTours', { n: String(card.total) })}
-            </Button>
-          </div>
+        <div className="mt-auto flex px-5 pt-3 pb-5">
+          <Button variant="outline" size="sm" className="max-md:h-11" onClick={() => setAll(true)} aria-haspopup="dialog">
+            {t('allTours', { n: String(card.total) })}
+          </Button>
         </div>
       )}
       <ToursSheet open={all} onOpenChange={setAll} groups={card.groups} total={card.total} onStart={run} disabled={pending} />
@@ -190,7 +187,7 @@ function ToursCard({ card }) {
 function FaqCard({ faq, onArticle }) {
   const t = useTranslations('help.faq')
   return (
-    <Card className="gap-0 p-0 md:p-0">
+    <Card className="h-full min-w-0 gap-0 p-0 md:p-0">
       <h2 className="p-4 pb-3 type-title text-foreground md:p-6 md:pb-3">{t('title')}</h2>
       <Separator />
       <LinkRows className="px-4 md:px-6" items={faq.map((f) => ({ key: f.key, label: t(`items.${f.key}`), onClick: () => onArticle(f.articleId) }))} />

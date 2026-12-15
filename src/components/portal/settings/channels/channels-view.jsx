@@ -11,12 +11,11 @@ import { useLocale, useTranslations } from 'next-intl'
 import { cn } from '@/lib/utils'
 import { pick } from '@/lib/format'
 import { useModuleAction } from '@/hooks/use-module-action'
-import { Icon } from '@/components/icons'
 import { Alert, AlertDescription } from '@/components/ui/alert'
-import { Button } from '@/components/ui/button'
 import { Card } from '@/components/ui/card'
 import { Switch } from '@/components/ui/switch'
 import { notify } from '@/components/nabdi/notify'
+import { CopyField } from '@/components/nabdi/copy-field'
 import { Blocked } from '@/components/portal/bookings/case/blocked'
 import { InfoRow } from '@/components/portal/settings/shared/settings-card'
 import { dayMonth } from '@/components/portal/finance/top/format'
@@ -35,28 +34,18 @@ const offAfter = (off, channel, on) => {
   return CHANNELS.filter((c) => s.has(c))
 }
 
+/** v1.1 #4: DS Copy Field (133:597): «انسخ» at the start, LTR link; «انتسخ» for ~2 s plus the toast «انتسخ الرابط». */
 function CopyLink({ url }) {
   const t = useTranslations('settings')
-  const shown = url.replace(/^https?:\/\//, '')
-  const copy = async () => {
-    try {
-      await navigator.clipboard.writeText(url)
-      notify.success(t('toasts.copied.title'), { description: t('toasts.copied.body') })
-    } catch {
-      notify.error(t('toasts.copyFailed.title'), { description: t('toasts.copyFailed.body') })
-    }
-  }
   return (
-    // Figma 2025:5723 / EN 2031:20786: «انسخ» / Copy at the start, the URL after it.
-    <div className="flex items-center gap-2 rounded-md bg-muted px-2.5 py-2">
-      <Button variant="outline" size="sm" data-tour="channel-copy" onClick={copy}>
-        <Icon name="copy" size={16} />
-        {t('channels.online.copy')}
-      </Button>
-      <span dir="ltr" className="min-w-0 flex-1 truncate text-start type-caption text-foreground select-all">
-        {shown}
-      </span>
-    </div>
+    <CopyField
+      value={url}
+      copyLabel={t('channels.online.copy')}
+      aria-label={t('channels.online.title')}
+      buttonProps={{ 'data-tour': 'channel-copy' }}
+      onCopied={() => notify.success(t('toasts.copied.title'), { description: t('toasts.copied.body') })}
+      onError={() => notify.error(t('toasts.copyFailed.title'), { description: t('toasts.copyFailed.body') })}
+    />
   )
 }
 

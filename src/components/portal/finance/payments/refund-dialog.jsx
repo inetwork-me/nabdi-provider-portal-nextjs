@@ -100,13 +100,18 @@ export function RefundDialog({ invoice, open, onOpenChange, onDone }) {
   const money = (h) => (h == null ? '—' : f.money(h))
   const sex = sexOf(invoice.patient)
   const etaKey = data?.etaKey ?? 'card'
+  // v1.1 §6a.4: the «رسوم الدفع … ما ترجع» sentence only when a fee is actually kept (fee + its VAT > 0).
+  const kept = refundEffect(data, valid ? amount : rest)
+  const feeKept = (kept?.feeKept ?? 0) + (kept?.feeVatKept ?? 0)
   const feeNote =
     etaKey === 'cash'
       ? t('feeNote.cash')
-      : t(`feeNote.${etaKey === 'tamara' ? 'tamara' : 'card'}`, {
-          fee: f.money(refundEffect(data, valid ? amount : rest)?.feeKept ?? 0, { inline: true }),
-          dest: tr('dest', { method: data?.method ?? 'card', sex }),
-        })
+      : [
+          t(`feeNote.${etaKey === 'tamara' ? 'tamara' : 'card'}`, { dest: tr('dest', { method: data?.method ?? 'card', sex }) }),
+          feeKept > 0 ? t('feeNote.feeKept', { fee: f.money(feeKept, { inline: true }) }) : null,
+        ]
+          .filter(Boolean)
+          .join(' ')
 
   const submit = async () => {
     if (!valid) return setErr('amount')

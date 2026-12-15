@@ -7,7 +7,7 @@ import { readCollection } from '@/lib/server/store'
 import { canReadFinance, sellerOf, settlementDetail } from '@/lib/server/finance'
 import { can } from '@/lib/domain/roles'
 import { pick } from '@/lib/format'
-import { formatMoney } from '@/lib/money'
+import { formatMoney, VAT_RATE } from '@/lib/money'
 import { dayMonth, gregRange, hijriRange, pct, whenLine } from '@/components/portal/finance/top/format'
 import { Ltr, PrintFooter, PrintHeader, PrintSums, PrintTable, money, twin } from '@/components/portal/finance/statements/print-parts'
 import { StatementPrintToolbar } from '@/components/portal/finance/statements/print-toolbar'
@@ -63,7 +63,10 @@ export default async function Page({ params }) {
         rows={[
           [t('detail.breakdown.value'), money(w.gross, locale)],
           [t('detail.breakdown.comm', { rate }), neg(w.commission)],
+          // v1.1 §6a.1: own 15 % VAT rows after their parents; the lines below include the VAT (they add up to the net).
+          ...(w.commissionVat > 0 ? [[t('detail.breakdown.commVat', { rate: pct(VAT_RATE, locale) }), neg(w.commissionVat)]] : []),
           [t('detail.breakdown.fees', { rate: fee }), neg(w.paymentFee)],
+          ...(w.paymentFeeVat > 0 ? [[t('detail.breakdown.feesVat', { rate: pct(VAT_RATE, locale) }), neg(w.paymentFeeVat)]] : []),
           [t('detail.breakdown.refunds'), neg(w.refunds)],
           ...(w.nabdiInvoice > 0 ? [[t('detail.breakdown.nabdiInvoice'), neg(w.nabdiInvoice)]] : []),
           [t('detail.breakdown.net'), money(w.net, locale), true],
@@ -92,8 +95,8 @@ export default async function Page({ params }) {
             service: pick(l.service, locale),
             invoice: l.invoiceId ? <span className="whitespace-nowrap"><Ltr>{l.invoiceId}</Ltr></span> : '—',
             value: <bdi>{num(l.amountHalalas)}</bdi>,
-            comm: <bdi>{num(-l.commission)}</bdi>,
-            fees: <bdi>{num(-l.paymentFee)}</bdi>,
+            comm: <bdi>{num(-(l.commissionWithVat ?? l.commission))}</bdi>,
+            fees: <bdi>{num(-(l.paymentFeeWithVat ?? l.paymentFee))}</bdi>,
             net: <bdi>{num(l.earn)}</bdi>,
             status: t(`lineStatus.${l.state}`),
           },

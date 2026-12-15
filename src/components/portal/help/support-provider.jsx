@@ -25,7 +25,8 @@ import {
   ResponsiveDialogHeader,
   ResponsiveDialogTitle,
 } from '@/components/nabdi/responsive-dialog'
-import { FilePickButton } from '@/components/portal/file-pick-button'
+import { FileUpload } from '@/components/nabdi/file-upload'
+import { useIsDesktop } from '@/hooks/use-media-query'
 import { Alert, AlertTitle } from '@/components/ui/alert'
 import { Button } from '@/components/ui/button'
 import { Field, FieldError, FieldLabel } from '@/components/ui/field'
@@ -76,6 +77,7 @@ export function SupportDialog({ open, onOpenChange, preset, branches = [], defau
   const [branchId, setBranchId] = React.useState('')
   const [text, setText] = React.useState('')
   const [image, setImage] = React.useState(null)
+  const desktop = useIsDesktop()
   const [errors, setErrors] = React.useState({})
 
   // Reset each time the dialog opens (preset topic / branch from the caller).
@@ -176,21 +178,26 @@ export function SupportDialog({ open, onOpenChange, preset, branches = [], defau
             {errors.text && <FieldError id={`${id}-text-err`}>{err('text')}</FieldError>}
           </Field>
           <Field data-invalid={errors.image ? true : undefined}>
-            <FilePickButton
+            {/* v1.1 #1: File Upload, Style=Button (C 2029:8528 «أرفق صورة»), images only; no hint line as drawn. */}
+            <FileUpload
+              variant="button"
+              size={desktop ? 'md' : 'xl'}
               label={t('support.attach')}
               icon="gallery"
-              size="sm"
-              accept="image/png,image/jpeg"
+              types={IMAGE_TYPES}
+              maxBytes={IMAGE_MAX_BYTES}
+              hint={false}
               value={image}
               removeLabel={t('support.removeAttachment')}
+              error={!image && errors.image ? err('image') : null}
               invalid={Boolean(errors.image)}
+              onReject={(reason) => setErrors((s) => ({ ...s, image: reason === 'type' ? 'imageType' : 'imageTooBig' }))}
               onChange={(f) => {
                 setImage(f)
-                const e = f ? validate({ topic: 'x', branchId: 'x', text: 'x'.repeat(TICKET_MIN), image: f }).image : undefined
-                setErrors((s) => ({ ...s, image: e }))
+                setErrors((s) => ({ ...s, image: undefined }))
               }}
             />
-            {errors.image && <FieldError>{err('image')}</FieldError>}
+            {image && errors.image && <FieldError>{err('image')}</FieldError>}
           </Field>
           <Alert>
             <AlertTitle className="type-body-sm">{t('support.note')}</AlertTitle>

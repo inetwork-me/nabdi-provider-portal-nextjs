@@ -7,7 +7,7 @@ import { readCollection } from '@/lib/server/store'
 import { statementData } from '@/lib/server/finance'
 import { STATEMENT_TYPE, rangeError, statementRange } from '@/lib/domain/finance'
 import { pick } from '@/lib/format'
-import { formatMoney } from '@/lib/money'
+import { formatMoney, VAT_RATE } from '@/lib/money'
 import { dayMonth, gregRange, hijriRange, pct } from '@/components/portal/finance/top/format'
 import { Ltr, PrintFooter, PrintHeader, PrintSums, PrintTable, money, twin } from '@/components/portal/finance/statements/print-parts'
 import { StatementPrintToolbar } from '@/components/portal/finance/statements/print-toolbar'
@@ -47,8 +47,9 @@ export default async function Page({ params, searchParams }) {
           { key: 'week', label: t('settlements.cols.week') },
           { key: 'sessions', label: t('settlements.cols.sessions'), end: true },
           { key: 'value', label: t('settlements.cols.value'), end: true },
-          { key: 'comm', label: t('settlements.cols.comm', { rate: pct(org.commission?.nabdi ?? 0.1, locale) }), end: true },
-          { key: 'fees', label: t('settlements.cols.fees', { rate: pct(org.commission?.paymentFee ?? 0.025, locale) }), end: true },
+          // v1.1 §6a.1 (lead decision 3): the commission and fee columns include their 15 % VAT, as on the Finance table.
+          { key: 'comm', label: `${t('settlements.cols.comm', { rate: pct(org.commission?.nabdi ?? 0.1, locale) })} ${t('settlements.cols.vatIncl')}`, end: true },
+          { key: 'fees', label: `${t('settlements.cols.fees', { rate: pct(org.commission?.paymentFee ?? 0.025, locale) })} ${t('settlements.cols.vatIncl')}`, end: true },
           { key: 'refunds', label: t('settlements.cols.refunds'), end: true },
           // S7: the monthly Nabdi invoice is its own deduction, so each row adds up to its net.
           { key: 'invoice', label: t('settlements.row.invoice'), end: true },
@@ -73,8 +74,8 @@ export default async function Page({ params, searchParams }) {
             ),
             sessions: w.sessions,
             value: m(w.gross),
-            comm: n(w.commission),
-            fees: n(w.paymentFee),
+            comm: n(w.commissionWithVat ?? w.commission + (w.commissionVat ?? 0)),
+            fees: n(w.paymentFeeWithVat ?? w.paymentFee + (w.paymentFeeVat ?? 0)),
             refunds: n(w.deductions?.refunds ?? w.refunds),
             invoice: n(w.deductions?.nabdiInvoice ?? w.nabdiInvoice),
             net: m(w.net),
@@ -101,12 +102,14 @@ export default async function Page({ params, searchParams }) {
           { key: 'patient', label: t('print.patient') },
           { key: 'service', label: t('print.service') },
           { key: 'value', label: t('detail.lines.value'), end: true },
+          { key: 'comm', label: `${t('detail.lines.comm')} ${t('settlements.cols.vatIncl')}`, end: true },
+          { key: 'fees', label: `${t('detail.lines.fees')} ${t('settlements.cols.vatIncl')}`, end: true },
           { key: 'net', label: t('detail.lines.net'), end: true },
           { key: 'status', label: t('detail.lines.status') },
         ]}
         rows={data.lines.map((l) => ({
           key: `${l.paymentId}-${l.no}`,
-          cells: { date: twin(l.confirmedAt, locale), patient: pick(l.patient?.name, locale), service: pick(l.service, locale), value: m(l.amountHalalas), net: m(l.earn), status: t(`lineStatus.${l.state}`) },
+          cells: { date: twin(l.confirmedAt, locale), patient: pick(l.patient?.name, locale), service: pick(l.service, locale), value: m(l.amountHalalas), comm: n(l.commission + (l.commissionVat ?? 0)), fees: n(l.paymentFee + (l.paymentFeeVat ?? 0)), net: m(l.earn), status: t(`lineStatus.${l.state}`) },
         }))}
       />,
     )
@@ -131,7 +134,7 @@ export default async function Page({ params, searchParams }) {
           key: x.id,
           cells: {
             id: <Ltr>{x.id}</Ltr>,
-            desc: t('print.nabdiInvoiceRow', { rate: pct(org.commission?.nabdiPayAtClinic ?? 0.1, locale), count: x.paymentsCount }),
+            desc: t('print.nabdiInvoiceRow', { rate: pct(org.commission?.nabdiPayAtClinic ?? 0.1, locale), vat: pct(VAT_RATE, locale), count: x.paymentsCount }),
             issued: twin(x.issuedAt, locale),
             deduct: x.payday ? t('statements.docs.nabdi-invoice.badge', { date: dayMonth(x.payday, locale) }) : '—',
             amount: m(x.amountHalalas),
@@ -150,15 +153,15 @@ export default async function Page({ params, searchParams }) {
           { key: 'month', label: t('print.month') },
           { key: 'sessions', label: t('settlements.cols.sessions'), end: true },
           { key: 'value', label: t('settlements.cols.value'), end: true },
-          { key: 'comm', label: t('detail.lines.comm'), end: true },
-          { key: 'fees', label: t('detail.lines.fees'), end: true },
+          { key: 'comm', label: `${t('detail.lines.comm')} ${t('settlements.cols.vatIncl')}`, end: true },
+          { key: 'fees', label: `${t('detail.lines.fees')} ${t('settlements.cols.vatIncl')}`, end: true },
           { key: 'refunds', label: t('settlements.cols.refunds'), end: true },
           { key: 'invoice', label: t('settlements.row.invoice'), end: true },
           { key: 'net', label: t('settlements.cols.net'), end: true },
         ]}
         rows={data.months.map((x) => ({
           key: x.month,
-          cells: { month: <Ltr>{x.month}</Ltr>, sessions: x.sessions ?? '—', value: m(x.gross), comm: n(x.commission), fees: n(x.paymentFee), refunds: n(x.refunds), invoice: n(x.nabdiInvoice), net: m(x.net) },
+          cells: { month: <Ltr>{x.month}</Ltr>, sessions: x.sessions ?? '—', value: m(x.gross), comm: n(x.commission + (x.commissionVat ?? 0)), fees: n(x.paymentFee + (x.paymentFeeVat ?? 0)), refunds: n(x.refunds), invoice: n(x.nabdiInvoice), net: m(x.net) },
         }))}
         foot={{ month: t('print.total'), value: m(data.months.reduce((a, x) => a + x.gross, 0)), net: m(data.months.reduce((a, x) => a + x.net, 0)) }}
       />,

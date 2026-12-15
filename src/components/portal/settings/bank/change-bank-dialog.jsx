@@ -3,8 +3,9 @@
 // Dialog · Change bank «غيّر حساب التسويات» (AR 2029:8317 / EN 2031:28500; WAVE6_MAP §7.2, D12–D14, Q29–Q32).
 // Opening sends the code to the owner (settings/bank-change step send-code); resend after 60 s. Fields: new IBAN (LTR,
 // live bank name once it validates: SA + 22 digits + mod-97), holder (prefilled, must match the CR), bank letter
-// (FilePickButton, PDF / JPG / PNG ≤ 5 MB, metadata only), 6-digit code (OtpField). Warning: the current week's payday
-// stays on the current account. «أرسل للتحقق» → pending Nabdi check, toast bank (info).
+// (FileUpload dropzone, xl on phones; PDF / JPG / PNG ≤ 5 MB, metadata only), 6-digit code (OtpField). Warning: the current week's payday
+// stays on the current account. «أرسل للتحقق» (disabled until 6 digits) → pending Nabdi check, toast bank (info).
+// v1.1 #16 (C 2049:29308): code sent (countdown) · resend · wrong code (OTP invalid + tries left) · locked (OTP 50 %, disabled).
 // Outside production the plumbing returns `demoCode`; it is shown under the code field (never prefilled).
 import * as React from 'react'
 import { useLocale, useTranslations } from 'next-intl'
@@ -29,7 +30,8 @@ import {
   ResponsiveDialogHeader,
   ResponsiveDialogTitle,
 } from '@/components/nabdi/responsive-dialog'
-import { FilePickButton } from '@/components/portal/file-pick-button'
+import { FileUpload } from '@/components/nabdi/file-upload'
+import { useIsDesktop } from '@/hooks/use-media-query'
 import { dayMonth } from '@/components/portal/finance/top/format'
 
 const FIELD_OF = {
@@ -68,6 +70,9 @@ export function ChangeBankDialog({ open, onOpenChange, data }) {
   const [sending, setSending] = React.useState(false)
   const [resendIn, setResendIn] = useCountdown()
   const [last, setLast] = React.useState(false)
+  const [triesLeft, setTriesLeft] = React.useState(null)
+  const desktop = useIsDesktop()
+  const locked = errors.otp === 'otpLocked' || errors.otp === 'tooManyCodes'
 
   const send = React.useCallback(
     async (step) => {
@@ -78,6 +83,7 @@ export function ChangeBankDialog({ open, onOpenChange, data }) {
         setResendIn(res.otp?.resendIn ?? 60)
         setOtp('')
         setErrors((e) => ({ ...e, otp: null }))
+        setTriesLeft(null)
       } catch (e) {
         if (e.code === 'pendingExists' || e.code === 'orgOnly') {
           notify.error(errorText(e.code))
@@ -102,6 +108,7 @@ export function ChangeBankDialog({ open, onOpenChange, data }) {
       setErrors({})
       setIbanTouched(false)
       setCode({ ownerLast4: data.owner?.last4 ?? null, demoCode: null })
+      setTriesLeft(null)
     }
   }
   React.useEffect(() => {
@@ -112,9 +119,10 @@ export function ChangeBankDialog({ open, onOpenChange, data }) {
   const v = validateIban(iban)
   const ibanError = errors.iban ?? (ibanTouched && iban && !v.ok ? v.error : null)
 
+  // FileUpload checks type / size itself (its own Error state); a valid pick or a removal clears the field error.
   const pickLetter = (f) => {
     setLetter(f)
-    setErrors((e) => ({ ...e, letter: f && !LETTER_TYPES.includes(f.type) ? 'letterType' : f && f.size > LETTER_MAX_BYTES ? 'letterTooBig' : null }))
+    setErrors((e) => ({ ...e, letter: null }))
   }
 
   const submit = async () => {
@@ -136,7 +144,11 @@ export function ChangeBankDialog({ open, onOpenChange, data }) {
       const field = FIELD_OF[e.code]
       if (field) {
         setErrors((x) => ({ ...x, [field]: e.code }))
-        if (field === 'otp') setOtp('')
+        if (field === 'otp') {
+          // Wrong code: the digits stay (OTP Invalid, Figma 2049:29471); expired / locked clear them.
+          if (e.code !== 'otpWrong') setOtp('')
+          setTriesLeft(e.code === 'otpWrong' && Number.isFinite(e.data?.triesLeft) ? e.data.triesLeft : null)
+        }
       } else {
         notify.error(errorText(e.code))
         if (e.code === 'pendingExists' || e.code === 'orgOnly') {
@@ -212,17 +224,22 @@ export function ChangeBankDialog({ open, onOpenChange, data }) {
             </Field>
 
             <Field data-invalid={errors.letter ? true : undefined}>
-              <FieldLabel>{t('letter')}</FieldLabel>
-              <FilePickButton
-                label={t('letterUpload')}
+              <FieldLabel id={`${id}-letter-l`}>{t('letter')}</FieldLabel>
+              <FileUpload
+                variant="dropzone"
+                size={desktop ? 'md' : 'xl'}
+                types={LETTER_TYPES}
+                maxBytes={LETTER_MAX_BYTES}
                 removeLabel={t('letterRemove')}
-                accept=".pdf,.jpg,.jpeg,.png,application/pdf,image/jpeg,image/png"
                 value={letter}
                 onChange={pickLetter}
+                onReject={() => setErrors((e) => ({ ...e, letter: null }))}
+                error={!letter && errors.letter ? errorText(errors.letter) : null}
                 invalid={Boolean(errors.letter)}
                 disabled={pending}
+                aria-describedby={`${id}-letter-l`}
               />
-              {errors.letter ? err('letter') : !letter && <FieldDescription>{t('letterHint')}</FieldDescription>}
+              {letter && errors.letter && err('letter')}
             </Field>
 
             <Field data-invalid={errors.otp ? true : undefined}>
@@ -233,25 +250,33 @@ export function ChangeBankDialog({ open, onOpenChange, data }) {
                   setOtp(x)
                   setErrors((e) => ({ ...e, otp: null }))
                 }}
-                invalid={Boolean(errors.otp)}
-                disabled={sending}
+                invalid={Boolean(errors.otp) && !locked}
+                disabled={sending || locked}
                 aria-labelledby={`${id}-otp-l`}
               />
-              {errors.otp ? err('otp') : code.ownerLast4 && <FieldDescription>{t('otpHint', { last4: code.ownerLast4 })}</FieldDescription>}
+              {code.ownerLast4 && <FieldDescription>{t('otpHint', { last4: code.ownerLast4 })}</FieldDescription>}
+              {errors.otp && (
+                <FieldError>
+                  {errors.otp === 'otpWrong' && triesLeft != null ? t('otpWrongTries', { left: triesLeft }) : errorText(errors.otp)}
+                </FieldError>
+              )}
               {code.demoCode && (
                 <FieldDescription>{t.rich('demoCode', { code: code.demoCode, c: (x) => <bdi dir="ltr" className="tabular-nums">{x}</bdi> })}</FieldDescription>
               )}
-              <div className="flex flex-wrap items-center gap-2">
-                {resendIn > 0 ? (
-                  <span className="type-caption text-muted-foreground" aria-live="polite">
-                    {t('resendIn', { seconds: resendIn })}
-                  </span>
-                ) : (
-                  <Button type="button" variant="outline" size="sm" onClick={() => send('resend')} loading={sending} disabled={sending || pending}>
-                    {t('resend')}
-                  </Button>
-                )}
-              </div>
+              {/* Wrong code: the countdown line hides (Figma 2049:29471); locked: no resend (2049:29548). */}
+              {!locked && !(errors.otp === 'otpWrong' && resendIn > 0) && (
+                <div className="flex flex-wrap items-center gap-2">
+                  {resendIn > 0 ? (
+                    <span className="type-caption text-muted-foreground" aria-live="polite">
+                      {t('resendIn', { seconds: resendIn })}
+                    </span>
+                  ) : (
+                    <Button type="button" variant="outline" size="sm" onClick={() => send('resend')} loading={sending} disabled={sending || pending}>
+                      {t('resend')}
+                    </Button>
+                  )}
+                </div>
+              )}
             </Field>
 
             <Alert variant="warning">
@@ -265,7 +290,7 @@ export function ChangeBankDialog({ open, onOpenChange, data }) {
               {t('cancel')}
             </Button>
           </ResponsiveDialogClose>
-          <Button type="submit" form={`${id}-form`} loading={pending && !sending} disabled={pending}>
+          <Button type="submit" form={`${id}-form`} loading={pending && !sending} disabled={pending || locked || otp.length < 6}>
             {t('submit')}
           </Button>
         </ResponsiveDialogFooter>

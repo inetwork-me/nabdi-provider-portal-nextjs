@@ -1,9 +1,9 @@
 {
   "prefs": {
     "scope": {
-      "mine": "Mine",
+      "mine": "Me",
       "facility": "Whole facility",
-      "label": "Notification scope"
+      "label": "Notifications apply to"
     },
     "col": {
       "event": "Notification",

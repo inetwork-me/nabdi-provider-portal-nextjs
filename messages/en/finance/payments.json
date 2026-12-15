@@ -68,8 +68,9 @@
       "net": "Taken from your net",
       "loading": "Working out the amounts…",
       "feeNote": {
-        "tamara": "It goes back to Tamara, who adjusts the patient’s instalments within 3 working days. The {fee} payment fee isn’t returned.",
-        "card": "It goes back {dest} within 5 to 10 working days. The {fee} payment fee isn’t returned.",
+        "tamara": "It goes back to Tamara, who adjusts the patient’s instalments within 3 working days.",
+        "card": "It goes back {dest} within 5 to 10 working days.",
+        "feeKept": "The {fee} payment fee isn’t returned.",
         "cash": "Hand the amount back to the patient in cash at the clinic; there’s no payment fee."
       },
       "cancel": "Cancel",

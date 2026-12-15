@@ -88,7 +88,6 @@
     "branch": "Branch",
     "problem": "What’s the problem?",
     "attach": "Attach a screenshot",
-    "attached": "{name} · {size} KB",
     "removeAttachment": "Remove image",
     "note": "Don’t send patients’ medical details. If we need to see a case, just write its number.",
     "cancel": "Cancel",

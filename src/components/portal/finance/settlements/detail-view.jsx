@@ -7,11 +7,13 @@
 //   invoice) + pager «يعرض 8 من 146 جلسة» | side 360: «حساب الصافي» card, then «التحويل» (grows to the main height).
 //   Below 1024: breakdown, transfer, then the sessions list (Nabdi / Payment columns dropped, as drawn); pager full.
 //   Transfer timeline (VisitTimeline): done steps success, the last done step primary (as drawn), the rest muted.
+//   v1.1 §6a.1: the breakdown has its own 15 % VAT rows after the commission and the payment fee; the stat card and the
+//   lines show the amounts including their VAT so everything adds up to the net.
 import * as React from 'react'
 import { useLocale, useTranslations } from 'next-intl'
 import { cn } from '@/lib/utils'
 import { pick } from '@/lib/format'
-import { formatMoney } from '@/lib/money'
+import { formatMoney, VAT_RATE } from '@/lib/money'
 import { Link } from '@/i18n/navigation'
 import { Alert, AlertDescription } from '@/components/ui/alert'
 import { Card, CardTitle } from '@/components/ui/card'
@@ -39,7 +41,7 @@ function Stats({ week, commission }) {
   return (
     <div className="grid grid-cols-2 gap-4 lg:grid-cols-4">
       <StatCard label={t('value.label')} icon="receipt-2" value={amount(week.gross, locale)} caption={t('value.sub', { count: week.sessions })} />
-      <StatCard label={t('commFees.label')} icon="percentage-square" value={amount(week.commission + week.paymentFee, locale)} caption={t('commFees.sub', { rate, fee })} />
+      <StatCard label={t('commFees.label')} icon="percentage-square" value={amount((week.commissionWithVat ?? week.commission) + (week.paymentFeeWithVat ?? week.paymentFee), locale)} caption={t('commFees.sub', { rate, fee })} />
       <StatCard label={t('refunds.label')} icon="refresh" value={amount(week.refunds, locale)} caption={t('refunds.sub', { count: week.refundCount })} />
       <StatCard label={t('net.label')} icon="wallet-money" value={amount(week.net, locale)} caption={netSub} />
     </div>
@@ -68,7 +70,9 @@ function Breakdown({ data, commission }) {
       <dl className="flex flex-col gap-3">
         <Line label={t('value')} value={formatMoney(w.gross, locale)} />
         <Line label={t('comm', { rate: pct(commission?.nabdi ?? 0.1, locale) })} value={neg(w.commission)} />
+        {w.commissionVat > 0 && <Line label={t('commVat', { rate: pct(VAT_RATE, locale) })} value={neg(w.commissionVat)} />}
         <Line label={t('fees', { rate: pct(commission?.paymentFee ?? 0.025, locale) })} value={neg(w.paymentFee)} />
+        {w.paymentFeeVat > 0 && <Line label={t('feesVat', { rate: pct(VAT_RATE, locale) })} value={neg(w.paymentFeeVat)} />}
         <Line label={t('refunds')} value={neg(w.refunds)} />
         {w.nabdiInvoice > 0 && <Line label={t('nabdiInvoice')} value={neg(w.nabdiInvoice)} />}
         <Separator className="my-1" />
@@ -78,7 +82,7 @@ function Breakdown({ data, commission }) {
         <div className="flex flex-col gap-1">
           {data.nabdiInvoice && (
             <p className="type-caption text-muted-foreground">
-              {t('invoiceNote', { id: '⁨' + data.nabdiInvoice.id + '⁩', amount: amount(data.nabdiInvoice.amountHalalas, locale) })}
+              {t('invoiceNote', { id: '⁨' + data.nabdiInvoice.id + '⁩', amount: amount(data.nabdiInvoice.amountHalalas, locale), vat: amount(data.nabdiInvoice.vatHalalas ?? 0, locale) })}
             </p>
           )}
           {data.cashCommission > 0 && <p className="type-caption text-muted-foreground">{t('cashNote', { amount: amount(data.cashCommission, locale) })}</p>}
@@ -209,10 +213,10 @@ function Lines({ data, canInvoice }) {
                       </span>
                     </TableCell>
                     <TableCell>
-                      <MoneyCell halalas={l.commission} currency={false} tone="negative" className="text-muted-foreground" />
+                      <MoneyCell halalas={l.commissionWithVat ?? l.commission} currency={false} tone="negative" className="text-muted-foreground" />
                     </TableCell>
                     <TableCell>
-                      <MoneyCell halalas={l.paymentFee} currency={false} tone="negative" className="text-muted-foreground" />
+                      <MoneyCell halalas={l.paymentFeeWithVat ?? l.paymentFee} currency={false} tone="negative" className="text-muted-foreground" />
                     </TableCell>
                     <TableCell>
                       <MoneyCell halalas={l.earn} currency={false} className="type-label-sm" />
@@ -239,6 +243,8 @@ function Lines({ data, canInvoice }) {
                       {t('heldRefund', { paid: amount(l.paidHalalas ?? l.amountHalalas + l.heldRefundedHalalas, locale), refunded: amount(l.heldRefundedHalalas, locale) })}
                     </span>
                   )}
+                  {/* §6d 390: the status badge moves under the main text. */}
+                  <LineStatusBadge status={l.state} className="mt-1 self-start sm:hidden" />
                 </>
               )
               return (
@@ -254,7 +260,7 @@ function Lines({ data, canInvoice }) {
                     <MoneyCell halalas={l.earn} currency={false} className="type-label-sm" />
                     <span className="type-caption text-muted-foreground">{t('net')}</span>
                   </span>
-                  <LineStatusBadge status={l.state} className="shrink-0" />
+                  <LineStatusBadge status={l.state} className="shrink-0 max-sm:hidden" />
                 </li>
               )
             })}

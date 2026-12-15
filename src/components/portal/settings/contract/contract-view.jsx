@@ -110,7 +110,7 @@ export function ContractView({ data }) {
 
       <Alert icon="info-circle">
         <AlertTitle className="text-foreground">
-          {t('example', { price: num(example.gross), commission: num(example.commission), fee: num(example.paymentFee), net: num(example.earn) })}
+          {t('example', { price: num(example.gross), commission: num(example.commission), commissionVat: num(example.commissionVat ?? 0), fee: num(example.paymentFee), feeVat: num(example.paymentFeeVat ?? 0), net: num(example.earn) })}
         </AlertTitle>
       </Alert>
     </div>

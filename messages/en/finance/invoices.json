@@ -46,7 +46,6 @@
     "refund": "Refund"
   },
   "invoice": {
-    "more": "More actions",
     "doc": {
       "title": "Simplified tax invoice",
       "print": "Print",
@@ -84,7 +83,9 @@
       "methodInstalments": "{method} · {n} instalments",
       "txn": "Transaction",
       "nabdiFee": "Nabdi {rate}",
+      "nabdiFeeVat": "VAT on Nabdi commission ({rate})",
       "processingFee": "Payment {rate}",
+      "processingFeeVat": "VAT on payment fees ({rate})",
       "refunded": "Refunded",
       "youReceive": "You receive",
       "note": {

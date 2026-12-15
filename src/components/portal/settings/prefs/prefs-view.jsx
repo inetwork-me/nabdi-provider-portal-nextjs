@@ -1,7 +1,7 @@
 'use client'
 
 // Notification settings (AR 2025:4511 / EN 2031:19212; 768 2025:5195 / 2031:20079; WAVE6_MAP Pass B, §7.5, Q24, Q25, Q35).
-// Head toggle «إشعاراتي» / «للمنشأة كلها» = two sm Buttons with aria-pressed (active Secondary, inactive Outline; Q35),
+// Head toggle «لي» / «للمنشأة كلها» = DS Tabs Segmented (v1.1 #3; was two sm Buttons with aria-pressed, Q35),
 // `?scope=facility` (admin on every branch only; a branch admin sees it disabled with the read-only tip, other roles
 // don't see the toggle — Q24 / Q28). Matrix: event × channel switches, one grid mirrored by `dir` (Figma's AR frame is
 // not mirrored, map §0.4). Locked cells are on + disabled with the lock note as their tooltip. Each switch saves at once
@@ -13,17 +13,23 @@ import { usePathname, useRouter } from '@/i18n/navigation'
 import { cn } from '@/lib/utils'
 import { formatTime } from '@/lib/format'
 import { useModuleAction } from '@/hooks/use-module-action'
-import { Button } from '@/components/ui/button'
+import { Tabs, TabsList, TabsTrigger } from '@/components/ui/tabs'
 import { Card } from '@/components/ui/card'
 import { Switch } from '@/components/ui/switch'
 import { ResponsiveSelect } from '@/components/nabdi/responsive-select'
 import { Blocked } from '@/components/portal/bookings/case/blocked'
-import { InfoRow, ReadOnlyTip } from '@/components/portal/settings/shared/settings-card'
+import { InfoRow } from '@/components/portal/settings/shared/settings-card'
 import { CardHead } from '../contract/section-frame'
 
-/** Head toggle (rendered in the Section head's action slot). show: 'none' | 'disabled' | 'full'. */
+/**
+ * Head toggle (rendered in the Section head's action slot). show: 'none' | 'disabled' | 'full'.
+ * v1.1 #3: DS Tabs Segmented with two tabs «لي» / «للمنشأة كلها» (DS example 134:900); the facility tab of a branch admin
+ * is aria-disabled but focusable with the tooltip «هذي لمدير النظام بس» (TabsTrigger disabledReason). The C 2025:4511
+ * head has no visible label, so «الإشعارات تنطبق على» is the list's aria-label.
+ */
 export function ScopeToggle({ scope, show }) {
   const t = useTranslations('settings.prefs.scope')
+  const ts = useTranslations('settings')
   const router = useRouter()
   const pathname = usePathname()
   const search = useSearchParams()
@@ -36,32 +42,15 @@ export function ScopeToggle({ scope, show }) {
     const q = sp.toString()
     router.replace(q ? `${pathname}?${q}` : pathname, { scroll: false })
   }
-  const facility = (
-    <Button
-      size="sm"
-      variant={scope === 'facility' ? 'secondary' : 'outline'}
-      aria-pressed={scope === 'facility'}
-      onClick={() => go('facility')}
-      disabled={show === 'disabled'}
-      tabIndex={show === 'disabled' ? -1 : undefined}
-      aria-hidden={show === 'disabled' ? true : undefined}
-    >
-      {t('facility')}
-    </Button>
-  )
   return (
-    <div role="group" data-tour="prefs-scope" aria-label={t('label')} className="flex items-center gap-2">
-      <Button size="sm" variant={scope === 'mine' ? 'secondary' : 'outline'} aria-pressed={scope === 'mine'} onClick={() => go('mine')}>
-        {t('mine')}
-      </Button>
-      {show === 'disabled' ? (
-        <ReadOnlyTip reason label={t('facility')}>
-          {facility}
-        </ReadOnlyTip>
-      ) : (
-        facility
-      )}
-    </div>
+    <Tabs value={scope} onValueChange={go} className="gap-0">
+      <TabsList data-tour="prefs-scope" aria-label={t('label')}>
+        <TabsTrigger value="mine">{t('mine')}</TabsTrigger>
+        <TabsTrigger value="facility" disabledReason={show === 'disabled' ? ts('readOnlyTip') : undefined}>
+          {t('facility')}
+        </TabsTrigger>
+      </TabsList>
+    </Tabs>
   )
 }
 

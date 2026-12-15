@@ -11,6 +11,8 @@ import { riyadhDate } from '@/lib/domain/settlement'
 import { withBase } from '@/lib/demo'
 
 export const dayMonth = (iso, locale) => formatHijri(riyadhDate(iso), locale, { year: false })
+/** «الأحد 11 رجب» / "Sun 11 Rajab" (v1.1 #15 bank note). */
+export const weekdayDayMonth = (iso, locale) => `${weekdayName(riyadhDate(iso), locale, locale === 'ar' ? 'long' : 'short')} ${dayMonth(iso, locale)}`
 
 /** t = useTranslations('finance') (needs `range`). */
 export function hijriRange(from, to, locale, t) {

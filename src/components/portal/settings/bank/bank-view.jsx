@@ -3,7 +3,8 @@
 // Bank & collection (AR 2024:4369 / EN 2031:17922; 768 2024:4839 / 2031:18645; WAVE6_MAP Pass B, §7.2, Q29–Q31, Q45).
 // Two equal-height cards (account 440 / methods 392 wide, as drawn): «حساب التسويات» (masked IBAN only, last / next settlement, change steps, «غيّر الحساب» pinned bottom)
 // and «طرق الدفع للمرضى» (6 method switches that save at once; bank transfer locked; at least one online method stays on).
-// A pending change shows a warning note and disables «غيّر الحساب»; a rejected one shows the destructive note.
+// A pending change shows a warning note right under the card head (v1.1 #16, C 2049:29624), the next settlement gets the
+// «تنزل في الحساب القديم اللي آخره …» caption, and «غيّر الحساب» is disabled; a rejected one shows the destructive note.
 // Org-wide controls are disabled with «هذي لمدير النظام بس» for everyone but an admin on every branch (Q28).
 import * as React from 'react'
 import { useLocale, useTranslations } from 'next-intl'
@@ -61,6 +62,11 @@ function AccountCard({ data, onChange }) {
           ) : null
         }
       />
+      {bank && pending && (
+        <Alert variant="warning">
+          <AlertDescription>{t('account.pending', { last4: change.last4 })}</AlertDescription>
+        </Alert>
+      )}
       {bank ? (
         <>
           <div className="flex items-center gap-3">
@@ -77,16 +83,18 @@ function AccountCard({ data, onChange }) {
               <InfoRow
                 label={t('account.next', { date: dayMonth(next.payday, locale) })}
                 // Q29: verified, but the new account starts with a later payday → this one still goes to the old account.
-                hint={next.payout?.kind === 'starts' ? t('account.nextOld', { last4: next.payout.previousLast4 }) : undefined}
+                // While a change is pending the next settlement still goes to the current (old) account.
+                hint={
+                  next.payout?.kind === 'starts'
+                    ? t('account.nextOld', { last4: next.payout.previousLast4 })
+                    : pending && bank.last4
+                      ? t('account.nextOld', { last4: bank.last4 })
+                      : undefined
+                }
                 value={formatMoney(next.amountHalalas, locale)}
               />
             )}
           </div>
-          {pending && (
-            <Alert variant="warning">
-              <AlertDescription>{t('account.pending', { last4: change.last4 })}</AlertDescription>
-            </Alert>
-          )}
           {change?.status === 'rejected' && (
             <Alert variant="destructive">
               <AlertDescription>{t('account.rejected')}</AlertDescription>

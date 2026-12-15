@@ -5,16 +5,20 @@
 //   Outline format badges · title · period caption · (Nabdi invoice: Warning badge «تنخصم من تسوية 11 رجب»).
 //   «حمّل»: a card with two formats opens the Statement dialog preset to its type (D17); one format downloads at once.
 //   Charts row (2 equal cards, stacked below 1024): «الإيرادات حسب الخدمة» (chart-1) · «حسب قناة الحجز» (Nabdi /
-//   Online / Walk-in = chart-1/2/3), horizontal bar lists (BarList, value / max), one chart per card. Period = a plain
-//   caption of the Hijri month (as drawn; URL ?month=YYYY-MM picks another, D6); numbers computed by statementsTab (revenueFor).
+//   Online / Walk-in = chart-1/2/3), horizontal bar lists (BarList, value / max), one chart per card. Period = a small
+//   month Select in each chart card header (v1.1 §6a.3; both bound to the one ?month=YYYY-MM, D6: this month + the 5
+//   before); numbers computed by statementsTab (revenueFor).
 import * as React from 'react'
 import { useLocale, useTranslations } from 'next-intl'
+import { useSearchParams } from 'next/navigation'
+import { usePathname, useRouter } from '@/i18n/navigation'
 import { hijriMonthName } from '@/lib/dates'
 import { formatMoney } from '@/lib/money'
 import { Icon } from '@/components/icons'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
 import { Card, CardTitle } from '@/components/ui/card'
+import { ResponsiveSelect } from '@/components/nabdi/responsive-select'
 import { BarList } from '@/components/portal/bar-list'
 import { useStatementDialog } from '../top/statement-dialog'
 import { dayMonth, hijriRange } from '../top/format'
@@ -79,14 +83,37 @@ function useDocs(types) {
   })
 }
 
-function ChartCard({ title, rows, period, emptyText, tour }) {
+/** The chart cards' month picker: ?month=YYYY-MM (router.replace, no scroll). */
+function MonthSelect({ months, month, title }) {
+  const t = useTranslations('finance.statements.charts')
+  const locale = useLocale()
+  const router = useRouter()
+  const pathname = usePathname()
+  const search = useSearchParams()
+  const go = (key) => {
+    const sp = new URLSearchParams(search)
+    sp.set('month', key)
+    router.replace(`${pathname}?${sp}`, { scroll: false })
+  }
+  return (
+    <ResponsiveSelect
+      value={month}
+      onValueChange={go}
+      title={t('month')}
+      aria-label={t('monthAria', { chart: title })}
+      options={months.map((m) => ({ value: m.key, label: monthLabel(m, locale) }))}
+      className="h-8 w-40 max-lg:h-11"
+    />
+  )
+}
+
+function ChartCard({ title, rows, months, month, emptyText, tour }) {
   const empty = rows.every((r) => r.amount === 0)
   return (
     <Card data-tour={tour} className="h-full gap-5">
-      <div className="flex flex-wrap items-baseline justify-between gap-3">
+      <div className="flex flex-wrap items-center justify-between gap-3">
         <CardTitle as="h2">{title}</CardTitle>
-        {/* N3: as drawn, the period is a plain caption (one period for both cards, ?month=YYYY-MM). */}
-        <span className="type-caption text-muted-foreground">{period}</span>
+        <MonthSelect months={months} month={month} title={title} />
       </div>
       {empty ? <p className="py-6 text-center type-body-sm text-muted-foreground">{emptyText}</p> : <BarList rows={rows} />}
     </Card>
@@ -97,10 +124,7 @@ function ChartCard({ title, rows, period, emptyText, tour }) {
 export function StatementsView({ data, months, month }) {
   const t = useTranslations('finance.statements')
   const tf = useTranslations('finance')
-  const locale = useLocale()
   const docs = useDocs(data.types)
-  const chosen = months.find((m) => m.key === month)
-  const period = chosen ? monthLabel(chosen, locale) : ''
   const byService = data.revenue.byService.map((r) => ({ ...r, label: tf(`revenueGroups.${r.key}`) }))
   const byChannel = data.revenue.byChannel.map((r, i) => ({ ...r, label: t(`channels.${r.key}`), color: `chart-${i + 1}` }))
   return (
@@ -113,8 +137,8 @@ export function StatementsView({ data, months, month }) {
         ))}
       </div>
       <div className="grid gap-4 lg:grid-cols-2">
-        <ChartCard title={t('charts.byService')} rows={byService} period={period} emptyText={t('charts.empty')} />
-        <ChartCard tour="report-channels" title={t('charts.byChannel')} rows={byChannel} period={period} emptyText={t('charts.empty')} />
+        <ChartCard title={t('charts.byService')} rows={byService} months={months} month={month} emptyText={t('charts.empty')} />
+        <ChartCard tour="report-channels" title={t('charts.byChannel')} rows={byChannel} months={months} month={month} emptyText={t('charts.empty')} />
       </div>
     </div>
   )

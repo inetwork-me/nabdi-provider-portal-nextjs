@@ -3,7 +3,9 @@
 // Facility info (AR 2019:55 / 768 2019:925 · EN 2031:8469 / 2031:9596; map Pass A "Facility info", §7.9, Q32–Q34, Q37,
 // Q47). Section head (no actions) · Nabdi profile card (logo tile 64 · name · «مستشفى عام · 3 فروع · 27 عيادة» · 5
 // stars + «4.6 · 1,284 تقييم» + Badge «موثّق من نبضي» · Outline sm «شوف ملفك في نبضي» → the public profile, new tab) ·
-// Basic details (2-up fields; MOH licence disabled) · Logo and photos (mock uploads, D15) · Contact and address (+ the
+// Basic details (2-up fields; MOH licence disabled) · Logo and photos (mock uploads, D15; v1.1 #2: DS Logo Tile with
+// change / remove (AlertDialog confirm → settings/logo { file: null }) + Photo Strip whose ⋯ menu removes a photo or makes
+// it the main one → settings/photo { remove | main }) · Contact and address (+ the
 // staff-numbers note) · About (AR + EN textareas; the EN frame's Arabic box holds Arabic, §0.4) · the save bar card
 // (not sticky, Q34): «آخر تعديل: …» + «تراجع» (Outline) + «احفظ التغييرات» (Primary, tick-circle), both disabled until
 // something changes. Org-wide (D11): a branch admin or any other role sees every control disabled; the buttons carry
@@ -16,7 +18,7 @@ import { Icon } from '@/components/icons'
 import { useModuleAction } from '@/hooks/use-module-action'
 import { notify } from '@/components/nabdi/notify'
 import { CR_RE, EMAIL_RE, UNIFIED_RE, VAT_RE, WEBSITE_RE, ABOUT_MAX } from '@/lib/domain/settings'
-import { IMAGE_MAX_BYTES, IMAGE_TYPES } from '@/lib/domain/help'
+import { IMAGE_MAX_BYTES } from '@/lib/domain/help'
 import { Alert, AlertTitle } from '@/components/ui/alert'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
@@ -26,13 +28,26 @@ import { Input } from '@/components/ui/input'
 import { Textarea } from '@/components/ui/textarea'
 import { ResponsiveSelect } from '@/components/nabdi/responsive-select'
 import { ActionGroup } from '@/components/nabdi/page-header'
-import { FilePickButton, useFilePick } from '@/components/portal/file-pick-button'
+import { LogoTile, LOGO_MAX_BYTES } from '@/components/nabdi/logo-tile'
+import { PhotoStrip, PHOTO_TYPES } from '@/components/nabdi/photo-tile'
+import { RatingStars } from '@/components/nabdi/rating-stars'
+import {
+  AlertDialog,
+  AlertDialogAction,
+  AlertDialogCancel,
+  AlertDialogContent,
+  AlertDialogDescription,
+  AlertDialogFooter,
+  AlertDialogHeader,
+  AlertDialogTitle,
+} from '@/components/ui/alert-dialog'
 import { ReadOnlyTip } from '@/components/portal/settings/shared/settings-card'
 import { hijriShort } from '@/components/portal/services/shared/format'
 import { SettingsHead } from './section-head'
 
 const camel = (k) => k.replace(/-([a-z])/g, (_, c) => c.toUpperCase())
-const PHOTO_ACCEPT = IMAGE_TYPES.join(',')
+// The logo route stores PNG / JPEG only (settings-actions saveLogo), so the picker offers PNG (≤ 2 MB, DS hint).
+const LOGO_PICK_TYPES = ['image/png']
 
 function formOf(org, locale) {
   return {
@@ -50,8 +65,8 @@ function formOf(org, locale) {
   }
 }
 
-/** Logo letter tile (the shell's hospital tile, primary bg, white letter). */
-export function LogoTile({ letter, size = 64, className }) {
+/** Profile preview letter tile (the shell's hospital tile, primary bg, white letter). */
+function ProfileTile({ letter, size = 64, className }) {
   return (
     <span
       aria-hidden="true"
@@ -62,16 +77,6 @@ export function LogoTile({ letter, size = 64, className }) {
       )}
     >
       {letter}
-    </span>
-  )
-}
-
-function Stars({ value }) {
-  return (
-    <span className="inline-flex items-center gap-0.5" aria-hidden="true">
-      {Array.from({ length: 5 }, (_, i) => (
-        <Icon key={i} name="star-1" size={14} className={i < Math.round(value) ? 'text-warning' : 'text-muted-foreground'} />
-      ))}
     </span>
   )
 }
@@ -142,20 +147,17 @@ export function FacilityView({ data }) {
     await run('facility-save', body, { success: [t('toasts.saved.title'), t('toasts.saved.body')] })
   }
 
-  const pickLogo = (file) => {
-    if (!file) return
-    if (!IMAGE_TYPES.includes(file.type)) return notify.error(te('fileType'))
-    if (file.size > IMAGE_MAX_BYTES) return notify.error(te('fileTooBig'))
-    upload.run('logo', { file }, { success: [t('toasts.saved.title'), t('toasts.saved.body')] })
+  const saved = [t('toasts.saved.title'), t('toasts.saved.body')]
+  const reject = (reason) => notify.error(te(reason === 'type' ? 'fileType' : 'fileTooBig'))
+  const [confirmLogo, setConfirmLogo] = React.useState(false)
+  const removeLogo = async () => {
+    const res = await upload.run('logo', { file: null }, { success: saved })
+    if (res) setConfirmLogo(false)
   }
-  const photoPick = useFilePick({
-    accept: PHOTO_ACCEPT,
-    onPick: (f) => {
-      if (!IMAGE_TYPES.includes(f.type)) return notify.error(te('fileType'))
-      if (f.size > IMAGE_MAX_BYTES) return notify.error(te('fileTooBig'))
-      upload.run('photo', { file: f }, { success: [t('toasts.saved.title'), t('toasts.saved.body')] })
-    },
-  })
+  const photoMenu = (p, i) => [
+    { key: 'main', label: tf('photos.main'), icon: 'star-1', disabled: i === 0 || upload.pending, onSelect: () => upload.run('photo', { main: i }, { success: saved }) },
+    { key: 'remove', label: tf('photos.remove'), icon: 'trash', variant: 'destructive', disabled: upload.pending, onSelect: () => upload.run('photo', { remove: i }, { success: saved }) },
+  ]
 
   const field = (key, label, { help, ltr, input, className } = {}) => {
     const id = `${uid}-${key}`
@@ -193,7 +195,6 @@ export function FacilityView({ data }) {
 
   const name = pick(org.name, locale)
   const typeLabel = (k) => tf(`types.${camel(k)}`)
-  const addDisabled = !can || org.photos.length >= 8
 
   return (
     <div className="flex min-w-0 flex-col gap-4">
@@ -201,14 +202,14 @@ export function FacilityView({ data }) {
 
       {/* Nabdi profile card */}
       <Card data-tour="facility-preview" className="flex-row flex-wrap items-center gap-4">
-        <LogoTile letter={org.initial?.[locale] ?? name.charAt(0)} />
+        <ProfileTile letter={org.initial?.[locale] ?? name.charAt(0)} />
         <div className="flex min-w-0 flex-1 basis-56 flex-col gap-1">
           <h2 className="type-title text-foreground">{name}</h2>
           <p className="type-body-sm text-muted-foreground">
             {tf('profile.sub', { type: pick(org.type, locale), branches: counts.branches, clinics: counts.clinics })}
           </p>
           <div className="flex flex-wrap items-center gap-2">
-            <Stars value={rating.avg} />
+            <RatingStars value={rating.avg} size={12} />
             <span className="type-caption text-muted-foreground">
               <bdi>{tf('profile.rating', { rating: rating.avg.toFixed(1), count: rating.count })}</bdi>
             </span>
@@ -289,52 +290,55 @@ export function FacilityView({ data }) {
 
       {/* Logo and photos */}
       <TitleCard title={tf('logo.title')}>
-        <div className="flex flex-wrap items-start gap-4">
-          <LogoTile letter={org.initial?.[locale] ?? name.charAt(0)} size={72} />
-          <div className="flex min-w-0 flex-1 basis-56 flex-col items-start gap-2">
-            <div className="flex flex-col gap-0.5">
-              <span className="type-label text-foreground">{tf('logo.label')}</span>
-              <span className="type-caption text-muted-foreground">{tf('logo.help')}</span>
-              {org.logo?.name && (
-                <span className="type-caption text-muted-foreground">
-                  <bdi>{org.logo.name}</bdi>
-                </span>
-              )}
-            </div>
-            <ReadOnlyTip reason={readOnly} label={tf('logo.change')}>
-              <FilePickButton
-                label={tf('logo.change')}
-                icon="export"
-                accept={PHOTO_ACCEPT}
-                value={null}
-                size="sm"
-                disabled={!can || upload.pending}
-                onChange={pickLogo}
-                {...(readOnly ? { tabIndex: -1, 'aria-hidden': true } : {})}
-              />
-            </ReadOnlyTip>
-          </div>
-        </div>
-        <div className="grid grid-cols-3 gap-3 md:grid-cols-5">
-          {photoPick.input}
-          <ReadOnlyTip reason={readOnly} label={tf('photos.add')} className="w-full">
-            <button
-              type="button"
-              disabled={addDisabled || upload.pending}
-              onClick={photoPick.open}
-              className="flex h-20 w-full flex-col items-center justify-center gap-1 rounded-lg border border-dashed border-border text-primary outline-none transition-colors hover:bg-accent focus-visible:ring-[3px] focus-visible:ring-ring/50 disabled:pointer-events-none disabled:opacity-50"
-              {...(readOnly ? { tabIndex: -1, 'aria-hidden': true } : {})}
-            >
-              <Icon name="add" size={18} />
-              <span className="type-caption">{tf('photos.add')}</span>
-            </button>
-          </ReadOnlyTip>
-          {org.photos.map((p, i) => (
-            <div key={p.id ?? `${p.name}-${i}`} role="img" aria-label={p.name} className="flex h-20 items-center justify-center rounded-lg bg-muted text-muted-foreground">
-              <Icon name="gallery" size={20} aria-hidden="true" />
-            </div>
-          ))}
-        </div>
+        <ReadOnlyTip reason={readOnly} label={tf('logo.label')} className="self-start">
+          {/* No uploaded logo → the hospital letter (as the shell shows it) with «غيّر الشعار»; an uploaded one can be removed. */}
+          <LogoTile
+            fallback={org.initial?.[locale] ?? name.charAt(0)}
+            title={tf('logo.label')}
+            hint={tf('logo.help')}
+            types={LOGO_PICK_TYPES}
+            maxBytes={LOGO_MAX_BYTES}
+            disabled={!can}
+            pending={upload.pending}
+            onPick={(file) => upload.run('logo', { file }, { success: saved })}
+            onReject={reject}
+            onRemove={org.logo ? () => setConfirmLogo(true) : undefined}
+          />
+        </ReadOnlyTip>
+        <ReadOnlyTip reason={readOnly} label={tf('photos.add')} className="self-start">
+          <PhotoStrip
+            photos={org.photos.map((p, i) => ({ key: p.id ?? `${p.name}-${i}`, src: p.src, alt: p.name }))}
+            menuFor={can ? photoMenu : undefined}
+            menuLabel={tf('photos.menu')}
+            className="max-md:grid-cols-[repeat(auto-fill,72px)]"
+            types={PHOTO_TYPES}
+            maxBytes={IMAGE_MAX_BYTES}
+            disabled={!can || upload.pending}
+            onPick={(file) => upload.run('photo', { file }, { success: saved })}
+            onReject={reject}
+          />
+        </ReadOnlyTip>
+        <AlertDialog open={confirmLogo} onOpenChange={(o) => !upload.pending && setConfirmLogo(o)}>
+          <AlertDialogContent size="md">
+            <AlertDialogHeader>
+              <AlertDialogTitle>{tf('logo.removeConfirm.title')}</AlertDialogTitle>
+              <AlertDialogDescription>{tf('logo.removeConfirm.body')}</AlertDialogDescription>
+            </AlertDialogHeader>
+            <AlertDialogFooter>
+              <AlertDialogCancel disabled={upload.pending}>{tf('logo.removeConfirm.cancel')}</AlertDialogCancel>
+              <AlertDialogAction
+                variant="destructive"
+                disabled={upload.pending}
+                onClick={(e) => {
+                  e.preventDefault()
+                  removeLogo()
+                }}
+              >
+                {tf('logo.removeConfirm.confirm')}
+              </AlertDialogAction>
+            </AlertDialogFooter>
+          </AlertDialogContent>
+        </AlertDialog>
       </TitleCard>
 
       {/* Contact and address */}

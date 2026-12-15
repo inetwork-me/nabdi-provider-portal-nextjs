@@ -1,7 +1,4 @@
 {
-  "top": {
-    "more": "More actions"
-  },
   "range": "{from} to {to}",
   "settlements": {
     "stats": {
@@ -16,7 +13,8 @@
         "subInvoice": "SAR · paid Sun {date} · after the {amount} Nabdi invoice"
       },
       "held": {
-        "label": "Held for upcoming sessions",
+        "label": "Held for completed visits",
+        "prepaid": "Prepaid for upcoming appointments · {amount}",
         "sub": "SAR · released once the patient confirms"
       },
       "refunds": {
@@ -62,6 +60,7 @@
       "value": "Sessions value",
       "comm": "Nabdi {rate}",
       "fees": "Payment {rate}",
+      "vatIncl": "(incl. VAT)",
       "refunds": "Refunds",
       "net": "Net",
       "status": "Status",
@@ -126,12 +125,14 @@
       "title": "How your net is worked out",
       "value": "Sessions value",
       "comm": "Nabdi {rate}",
+      "commVat": "VAT on Nabdi commission ({rate})",
       "fees": "Payment {rate}",
+      "feesVat": "VAT on payment fees ({rate})",
       "refunds": "Refunds",
       "nabdiInvoice": "Monthly Nabdi invoice",
       "net": "Your net",
       "cashNote": "Cash-payment commission ({amount}) isn’t deducted here; it comes on the monthly Nabdi invoice.",
-      "invoiceNote": "The monthly Nabdi invoice {id} ({amount}) is deducted here."
+      "invoiceNote": "The monthly Nabdi invoice {id} ({amount}, incl. {vat} VAT) is deducted here."
     },
     "transfer": {
       "title": "Transfer",
@@ -160,7 +161,7 @@
         "period": "{month} · all settlements and invoices"
       },
       "nabdi-invoice": {
-        "period": "Cash-payment commission · {month} · {amount}",
+        "period": "Cash-payment commission · {month} · {amount} incl. VAT",
         "periodNone": "Cash-payment commission · {month} · no invoice",
         "badge": "Deducted from the {date} settlement",
         "badgePaid": "Deducted from the {date} settlement"
@@ -181,7 +182,9 @@
     "charts": {
       "byService": "Revenue by service",
       "byChannel": "Revenue by booking channel",
-      "empty": "No revenue in this month."
+      "empty": "No revenue in this month.",
+      "month": "Month",
+      "monthAria": "Month for {chart}"
     },
     "channels": {
       "nabdi": "Booked through Nabdi",
@@ -247,7 +250,7 @@
     "weeks": "Settlements",
     "invoices": "Invoices ({count})",
     "month": "Month",
-    "nabdiInvoiceRow": "{rate} commission on Nabdi bookings paid at the clinic ({count} payments)",
+    "nabdiInvoiceRow": "{rate} commission + {vat} VAT on Nabdi bookings paid at the clinic ({count} payments)",
     "noRows": "Nothing in this period.",
     "sales": "Sales",
     "salesVat": "VAT on sales",

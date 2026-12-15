@@ -4,19 +4,18 @@
 //   Top: crumbs «الرئيسية › المالية والتسويات › INV-…» (no Finance tabs) + actions-only row: secondary «استرداد»
 //   (refresh; Outline per house rule — Figma draws Secondary, logged) and primary «أرسل للمريض» (send-2) → Send dialog.
 //   Refund is hidden on a fully refunded / failed invoice; without the refund flow it stays visible, disabled, with
-//   the tooltip. Below 1024 (D15): the round primary + ⋯ (Bottom Sheet below 768) holding «استرداد».
+//   the tooltip. Below 1024: the shared PageActions ⋯ «المزيد» (v1.1 #9; Bottom Sheet below 768) holds «استرداد».
 //   Body ≥ 1024: invoice document (flex) + side column 380 (Payment card, then the Send card), equal height; AR has the
 //   side column on the left. Below 1024: one column — document, Payment, Send.
-//   Payment card: title + status badge, Method · Transaction · Nabdi fee · Payment fee · (Refunded) · You receive, note.
+//   Payment card: title + status badge, Method · Transaction · Nabdi fee · its 15 % VAT · Payment fee · its VAT ·
+//   (Refunded) · You receive (v1.1 §6a.1: refunds return the commission and its VAT pro rata; the fee and its VAT stay), note.
 //   Send card: shared SendToPatient (layout end, «أرسل الحين»), channels from the profile (never app-only).
 import * as React from 'react'
-import { useLocale, useTranslations } from 'next-intl'
+import { useTranslations } from 'next-intl'
 import { Icon } from '@/components/icons'
-import { formatPercent } from '@/lib/money'
-import { primaryRightmost } from '@/lib/reading-order'
+import { formatPercent, VAT_RATE } from '@/lib/money'
 import { Button } from '@/components/ui/button'
 import { Card } from '@/components/ui/card'
-import { ResponsiveMenu } from '@/components/nabdi/responsive-dialog'
 import { PageCrumbs } from '@/components/portal/app-shell/page-crumbs'
 import { PageActions } from '@/components/portal/page-top'
 import { useRouteTop } from '@/components/portal/pages/route-top'
@@ -37,8 +36,6 @@ const target = (detail) => ({
 })
 
 function DetailTop({ detail }) {
-  const t = useTranslations('finance.invoice')
-  const locale = useLocale()
   const top = useRouteTop({ crumbLabel: ltr(detail.invoice.id) })
   const overlays = useInvoiceOverlays()
   if (!top) return null
@@ -46,24 +43,11 @@ function DetailTop({ detail }) {
   const refundVisible = !detail.rights.refund || detail.canRefund
   const secondary = base.secondary && refundVisible ? { ...base.secondary, href: undefined, onClick: () => overlays.refund(target(detail)) } : undefined
   const primary = base.primary && { ...base.primary, href: undefined, onClick: () => overlays.send(target(detail)) }
-  const more = secondary && (
-    <div key="more" className="lg:hidden">
-      <ResponsiveMenu
-        title={t('more')}
-        trigger={
-          <Button variant="outline" size="icon" shape="round" aria-label={t('more')}>
-            <Icon name="more" size={16} />
-          </Button>
-        }
-        items={[{ key: 'refund', label: secondary.label, icon: 'refresh', disabled: Boolean(secondary.disabledReason), onSelect: secondary.onClick }]}
-      />
-    </div>
-  )
   return (
     <>
       <PageCrumbs items={top.crumbs} />
       <div className="flex min-w-0 items-center justify-end gap-2">
-        {primaryRightmost([more, <PageActions key="actions" actions={{ secondary, primary }} />].filter(Boolean), locale)}
+        <PageActions actions={{ secondary: secondary && { ...secondary, icon: secondary.icon ?? 'refresh' }, primary }} />
       </div>
     </>
   )
@@ -86,10 +70,13 @@ function PaymentCard({ detail }) {
   const { invoice, payment } = detail
   if (!payment) return null
   const b = payment.breakdown ?? { gross: invoice.totalHalalas, commission: 0, paymentFee: 0 }
+  const commissionVat = b.commissionVat ?? 0
+  const feeVat = b.paymentFeeVat ?? 0
   const refunded = invoice.refundedHalalas ?? 0
   const left = b.gross - refunded
   const commissionLeft = b.gross ? Math.round((b.commission * left) / b.gross) : 0
-  const receive = left - commissionLeft - b.paymentFee
+  const commissionVatLeft = b.gross ? Math.round((commissionVat * left) / b.gross) : 0
+  const receive = left - commissionLeft - commissionVatLeft - b.paymentFee - feeVat
   const rate = (r) => formatPercent(r * 100, { locale: f.locale })
   const note =
     payment.payment === 'clinic' ? (b.billedMonthly ? 'clinicNabdi' : 'clinic') : payment.method === 'tamara' ? 'tamara' : 'online'
@@ -103,7 +90,9 @@ function PaymentCard({ detail }) {
         <Row label={t('method')}>{f.method(payment.method, payment.instalments)}</Row>
         <Row label={t('txn')}>{ltr(payment.gatewayRef ?? '—')}</Row>
         {b.commission > 0 && <Row label={t('nabdiFee', { rate: rate(payment.rates?.commission ?? b.commission / b.gross) })}>{f.money(-b.commission)}</Row>}
+        {commissionVat > 0 && <Row label={t('nabdiFeeVat', { rate: rate(VAT_RATE) })}>{f.money(-commissionVat)}</Row>}
         {b.paymentFee > 0 && <Row label={t('processingFee', { rate: rate(payment.rates?.paymentFee ?? b.paymentFee / b.gross) })}>{f.money(-b.paymentFee)}</Row>}
+        {feeVat > 0 && <Row label={t('processingFeeVat', { rate: rate(VAT_RATE) })}>{f.money(-feeVat)}</Row>}
         {refunded > 0 && <Row label={t('refunded')}>{f.money(-refunded)}</Row>}
         <Row label={t('youReceive')} strong>
           {f.money(receive)}

@@ -104,9 +104,14 @@ export async function savePhoto({ body, s, now, user }) {
   requireOrgAdmin(s)
   const org = await readCollection('org')
   const photos = [...(org.photos ?? [])]
+  const index = (i) => Number.isInteger(i) && i >= 0 && i < photos.length
   if (body.remove != null) {
-    check(Number.isInteger(body.remove) && body.remove >= 0 && body.remove < photos.length, 'invalidBody')
+    check(index(body.remove), 'invalidBody')
     photos.splice(body.remove, 1)
+  } else if (body.main != null) {
+    // v1.1 #2 «خلّها الصورة الرئيسية»: photo i moves to index 0 (the Nabdi profile shows photos[0] first).
+    check(index(body.main), 'invalidBody')
+    photos.unshift(...photos.splice(body.main, 1))
   } else {
     check(photos.length < PHOTOS_MAX, 'invalidBody')
     photos.push({ ...fileMeta(body.file, { types: IMAGE_TYPES, max: IMAGE_MAX_BYTES }), addedAt: now })

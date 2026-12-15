@@ -17,13 +17,15 @@ import { pick } from '@/lib/format'
  *   opened in a new tab; the browser prints / saves it as PDF).
  * from / to default to the type's period (statementRange). 400 invalidBody (type) · formatNotOffered (the type has no
  * such format, e.g. Nabdi invoice → Excel) · rangeRequired / invalidRange / futureRange / tooLong; 403 forbidden.
+ * v1.1 §6a.1: the 15 % VAT on the Nabdi commission and on the payment fee are their own columns, so every row adds up:
+ * value − commission − its VAT − fee − its VAT − refunds − Nabdi invoice = net.
  */
 const HEAD = {
   invoices: { ar: ['رقم الفاتورة', 'التاريخ (هجري)', 'التاريخ (ميلادي)', 'المريض', 'الإجمالي (ر.س)', 'الضريبة (ر.س)', 'المسترد (ر.س)', 'طريقة الدفع'], en: ['Invoice', 'Date (Hijri)', 'Date (Gregorian)', 'Patient', 'Total (SAR)', 'VAT (SAR)', 'Refunded (SAR)', 'Method'] },
-  weeks: { ar: ['الأسبوع (هجري)', 'الأسبوع (ميلادي)', 'الجلسات', 'قيمة الجلسات (ر.س)', 'عمولة نبضي (ر.س)', 'رسوم الدفع (ر.س)', 'المرتجعات (ر.س)', 'فاتورة نبضي (ر.س)', 'الصافي (ر.س)', 'رقم التحويل'], en: ['Week (Hijri)', 'Week (Gregorian)', 'Sessions', 'Sessions value (SAR)', 'Nabdi commission (SAR)', 'Payment fee (SAR)', 'Refunds (SAR)', 'Nabdi invoice (SAR)', 'Net (SAR)', 'Transfer'] },
-  lines: { ar: ['الأسبوع', 'رقم الدفعة', 'التأكيد (ميلادي)', 'المريض', 'الخدمة', 'القيمة (ر.س)', 'عمولة نبضي (ر.س)', 'رسوم الدفع (ر.س)', 'لك (ر.س)', 'الفاتورة'], en: ['Week', 'Payment', 'Confirmed (Gregorian)', 'Patient', 'Service', 'Value (SAR)', 'Nabdi commission (SAR)', 'Payment fee (SAR)', 'Yours (SAR)', 'Invoice'] },
+  weeks: { ar: ['الأسبوع (هجري)', 'الأسبوع (ميلادي)', 'الجلسات', 'قيمة الجلسات (ر.س)', 'عمولة نبضي (ر.س)', 'ضريبة عمولة نبضي (ر.س)', 'رسوم الدفع (ر.س)', 'ضريبة رسوم الدفع (ر.س)', 'المرتجعات (ر.س)', 'فاتورة نبضي (ر.س)', 'الصافي (ر.س)', 'رقم التحويل'], en: ['Week (Hijri)', 'Week (Gregorian)', 'Sessions', 'Sessions value (SAR)', 'Nabdi commission (SAR)', 'VAT on Nabdi commission (SAR)', 'Payment fee (SAR)', 'VAT on payment fee (SAR)', 'Refunds (SAR)', 'Nabdi invoice (SAR)', 'Net (SAR)', 'Transfer'] },
+  lines: { ar: ['الأسبوع', 'رقم الدفعة', 'التأكيد (ميلادي)', 'المريض', 'الخدمة', 'القيمة (ر.س)', 'عمولة نبضي (ر.س)', 'ضريبة عمولة نبضي (ر.س)', 'رسوم الدفع (ر.س)', 'ضريبة رسوم الدفع (ر.س)', 'لك (ر.س)', 'الفاتورة'], en: ['Week', 'Payment', 'Confirmed (Gregorian)', 'Patient', 'Service', 'Value (SAR)', 'Nabdi commission (SAR)', 'VAT on Nabdi commission (SAR)', 'Payment fee (SAR)', 'VAT on payment fee (SAR)', 'Yours (SAR)', 'Invoice'] },
   creditNotes: { ar: ['إشعار دائن', 'الفاتورة', 'التاريخ (ميلادي)', 'المبلغ (ر.س)', 'الضريبة (ر.س)'], en: ['Credit note', 'Invoice', 'Date (Gregorian)', 'Amount (SAR)', 'VAT (SAR)'] },
-  months: { ar: ['الشهر', 'قيمة الجلسات (ر.س)', 'عمولة نبضي (ر.س)', 'رسوم الدفع (ر.س)', 'المرتجعات (ر.س)', 'الصافي (ر.س)'], en: ['Month', 'Sessions value (SAR)', 'Nabdi commission (SAR)', 'Payment fee (SAR)', 'Refunds (SAR)', 'Net (SAR)'] },
+  months: { ar: ['الشهر', 'قيمة الجلسات (ر.س)', 'عمولة نبضي (ر.س)', 'ضريبة عمولة نبضي (ر.س)', 'رسوم الدفع (ر.س)', 'ضريبة رسوم الدفع (ر.س)', 'المرتجعات (ر.س)', 'فاتورة نبضي (ر.س)', 'الصافي (ر.س)'], en: ['Month', 'Sessions value (SAR)', 'Nabdi commission (SAR)', 'VAT on Nabdi commission (SAR)', 'Payment fee (SAR)', 'VAT on payment fee (SAR)', 'Refunds (SAR)', 'Nabdi invoice (SAR)', 'Net (SAR)'] },
   refunds: { ar: ['رقم الاسترداد', 'التاريخ (هجري)', 'التاريخ (ميلادي)', 'المريض', 'الفاتورة', 'المبلغ (ر.س)', 'السبب', 'تلقائي', 'ينقص من صافيك (ر.س)'], en: ['Refund', 'Date (Hijri)', 'Date (Gregorian)', 'Patient', 'Invoice', 'Amount (SAR)', 'Reason', 'Automatic', 'Off your net (SAR)'] },
 }
 const REASON = {
@@ -65,11 +67,11 @@ export async function GET(request) {
   const dates = (iso) => [formatHijri(iso.slice(0, 10), locale), formatGregorian(iso.slice(0, 10), 'en')]
   if (data.weeks) {
     rows.push(HEAD.weeks[locale])
-    for (const w of data.weeks) rows.push([`${formatHijri(w.week, locale)} – ${formatHijri(w.end, locale)}`, `${formatGregorian(w.week, 'en')} – ${formatGregorian(w.end, 'en')}`, w.sessions, sar(w.gross), sar(w.commission), sar(w.paymentFee), sar(w.refunds), sar(w.nabdiInvoice), sar(w.net), w.transfer?.ref ?? ''])
+    for (const w of data.weeks) rows.push([`${formatHijri(w.week, locale)} – ${formatHijri(w.end, locale)}`, `${formatGregorian(w.week, 'en')} – ${formatGregorian(w.end, 'en')}`, w.sessions, sar(w.gross), sar(w.commission), sar(w.commissionVat ?? 0), sar(w.paymentFee), sar(w.paymentFeeVat ?? 0), sar(w.refunds), sar(w.nabdiInvoice), sar(w.net), w.transfer?.ref ?? ''])
   }
   if (data.lines) {
     rows.push([], HEAD.lines[locale])
-    for (const l of data.lines) rows.push([l.week, l.paymentId, formatGregorian(l.confirmedAt.slice(0, 10), 'en'), pick(l.patient?.name, locale), pick(l.service, locale), sar(l.amountHalalas), sar(l.commission), sar(l.paymentFee), sar(l.earn), l.invoiceId ?? ''])
+    for (const l of data.lines) rows.push([l.week, l.paymentId, formatGregorian(l.confirmedAt.slice(0, 10), 'en'), pick(l.patient?.name, locale), pick(l.service, locale), sar(l.amountHalalas), sar(l.commission), sar(l.commissionVat ?? 0), sar(l.paymentFee), sar(l.paymentFeeVat ?? 0), sar(l.earn), l.invoiceId ?? ''])
   }
   if (data.invoices) {
     if (rows.length) rows.push([])
@@ -82,7 +84,7 @@ export async function GET(request) {
   }
   if (data.months) {
     rows.push(HEAD.months[locale])
-    for (const m of data.months) rows.push([m.month, sar(m.gross), sar(m.commission), sar(m.paymentFee), sar(m.refunds), sar(m.net)])
+    for (const m of data.months) rows.push([m.month, sar(m.gross), sar(m.commission), sar(m.commissionVat ?? 0), sar(m.paymentFee), sar(m.paymentFeeVat ?? 0), sar(m.refunds), sar(m.nabdiInvoice ?? 0), sar(m.net)])
   }
   if (data.refunds) {
     rows.push(HEAD.refunds[locale])

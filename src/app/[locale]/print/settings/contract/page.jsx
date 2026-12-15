@@ -79,7 +79,7 @@ async function ContractPrint({ params }) {
         }))}
       />
       <p className="type-body-sm text-foreground">
-        {tc('example', { price: num(example.gross), commission: num(example.commission), fee: num(example.paymentFee), net: num(example.earn) })}
+        {tc('example', { price: num(example.gross), commission: num(example.commission), commissionVat: num(example.commissionVat ?? 0), fee: num(example.paymentFee), feeVat: num(example.paymentFeeVat ?? 0), net: num(example.earn) })}
       </p>
       <section className="flex flex-col gap-2">
         <h2 className="type-label text-foreground">{tc('print.parties')}</h2>

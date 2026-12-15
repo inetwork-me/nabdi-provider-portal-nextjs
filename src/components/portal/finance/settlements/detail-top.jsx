@@ -3,17 +3,13 @@
 // Settlement detail page top (2007:2914 / EN 2011:12310; map §1.3): crumbs «الرئيسية › المالية والتسويات › تسوية 26
 // جمادى الآخرة» + the actions-only row: Outline «عندي ملاحظة» (message-question) → Issue dialog, Primary «حمّل PDF»
 // (document-download) → the A4 print view in a new tab + toast «نزل الملف» «PDF · تسوية 26 جمادى الآخرة».
-// Below 1024 (D15): ⋯ menu holding «عندي ملاحظة» + the round PDF button (Figma 768 draws only the PDF button).
+// Below 1024: the shared PageActions ⋯ «المزيد» (v1.1 #9, C 2007:3697 → menu 2039:10239) holds «عندي ملاحظة», next to
+// the round PDF primary (tour anchor page-more; `page-secondary` falls back to it).
 // A week still collecting: «عندي ملاحظة» disabled with the reason (server 409 weekOpen). No provider (loading
 // fallback) → both inert, disabled.
 import * as React from 'react'
 import { useLocale, useTranslations } from 'next-intl'
-import { Icon } from '@/components/icons'
-import { primaryRightmost } from '@/lib/reading-order'
 import { formatHijri } from '@/lib/dates'
-import { Button } from '@/components/ui/button'
-import { SimpleTooltip } from '@/components/ui/tooltip'
-import { ResponsiveMenu } from '@/components/nabdi/responsive-dialog'
 import { notify } from '@/components/nabdi/notify'
 import { PageCrumbs } from '@/components/portal/app-shell/page-crumbs'
 import { PageActions } from '@/components/portal/page-top'
@@ -66,32 +62,11 @@ export function SettlementDetailTop({ crumbLabel }) {
       notify.success(t('toasts.pdf.title'), { description: t('toasts.pdf.body', { format: 'PDF', label: ctx.crumbLabel }) })
     },
   }
-  const more = t('top.more')
-  const menu = (
-    <ResponsiveMenu
-      key="more"
-      title={more}
-      trigger={
-        <Button variant="outline" size="icon" shape="round" aria-label={more} disabled={!week} data-tour="page-secondary" className="after:absolute after:-inset-1">
-          <Icon name="more" size={16} />
-        </Button>
-      }
-      items={[{ key: 'issue', label: issue.label, icon: issue.icon, disabled: Boolean(issue.disabledReason || issue.disabled), onSelect: issue.onClick }]}
-    />
-  )
-  const round = (
-    <SimpleTooltip key="pdf" label={pdf.label}>
-      <Button size="icon" shape="round" aria-label={pdf.label} disabled={pdf.disabled} onClick={pdf.onClick} className="after:absolute after:-inset-1">
-        <Icon name="document-download" size={16} />
-      </Button>
-    </SimpleTooltip>
-  )
   return (
     <>
       <PageCrumbs items={crumbs} />
       <div data-slot="tabs-row" className="flex min-w-0 items-center justify-end gap-4">
-        <PageActions actions={{ secondary: issue, primary: pdf }} collapse={false} className="max-lg:hidden" />
-        <div className="flex items-center gap-2 lg:hidden">{primaryRightmost([menu, round], locale)}</div>
+        <PageActions actions={{ secondary: issue, primary: pdf }} />
       </div>
     </>
   )

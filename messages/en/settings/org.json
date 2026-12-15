@@ -26,12 +26,21 @@
     },
     "logo": {
       "title": "Logo and photos",
-      "label": "Hospital logo",
-      "help": "Square PNG or SVG under 2 MB. Shown on your profile and printed invoices.",
-      "change": "Change logo"
+      "label": "Facility logo",
+      "help": "Square PNG or SVG · up to 2 MB",
+      "change": "Change logo",
+      "removeConfirm": {
+        "title": "Remove the logo?",
+        "body": "Your Nabdi profile and printed invoices show the first letter of your facility name until you upload a new logo.",
+        "cancel": "Keep it",
+        "confirm": "Remove logo"
+      }
     },
     "photos": {
-      "add": "Add photo"
+      "add": "Add photo",
+      "menu": "Photo options",
+      "remove": "Remove photo",
+      "main": "Make it the main photo"
     },
     "contact": {
       "title": "Contact and address",
@@ -132,7 +141,8 @@
         "services": "Services & prices",
         "servicesDesc": "You can copy {branch} prices"
       },
-      "openVisits": "{count, plural, one {There’s # open visit in this branch; it carries on until it’s done.} other {There are # open visits in this branch; they carry on until they’re done.}}",
+      "openVisits": "{count, plural, one {This branch has # open visit. It’ll carry on until it’s done.} other {This branch has # open visits. They’ll carry on until they’re done.}}",
+      "openVisitsBody": "Your team still sees Home care until the last visit, but nothing new can be booked on it.",
       "cities": {
         "riyadh": "Riyadh",
         "jeddah": "Jeddah",
