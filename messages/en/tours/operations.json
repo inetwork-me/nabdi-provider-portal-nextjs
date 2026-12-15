@@ -1,66 +1,350 @@
 {
   "substitute": {
     "title": "Assign a substitute",
-    "steps": {}
+    "steps": {
+      "1": {
+        "title": "Current practitioner",
+        "body": "See who is on this visit, and call or message them from here."
+      },
+      "2": {
+        "title": "Swap the practitioner",
+        "body": "Tap here to pick a substitute and give the reason."
+      },
+      "3": {
+        "title": "Patient approval",
+        "body": "Choose how we ask the patient to agree: SMS, WhatsApp or the Nabdi app."
+      },
+      "4": {
+        "title": "Follow the answer",
+        "body": "The visit only changes once the patient agrees. Follow the answer here."
+      }
+    }
   },
   "track-visit": {
     "title": "Track a visit live",
-    "steps": {}
+    "steps": {
+      "1": {
+        "title": "Visits",
+        "body": "Tap here to see today's visits and where each one stands."
+      },
+      "2": {
+        "title": "Open a visit",
+        "body": "Tap a visit to open its details."
+      },
+      "3": {
+        "title": "Visit timeline",
+        "body": "See where the visit is: on the way, arrived, started, finished."
+      },
+      "4": {
+        "title": "Tracking link",
+        "body": "Tap here to send the patient a link to follow the practitioner until they arrive."
+      }
+    }
   },
   "visit-status": {
     "title": "Update your visit status",
-    "steps": {}
+    "steps": {
+      "1": {
+        "title": "Your visits",
+        "body": "Your visits for today, in order."
+      },
+      "2": {
+        "title": "Open your visit",
+        "body": "Tap a visit to see the address and patient details."
+      },
+      "3": {
+        "title": "Visit status",
+        "body": "Every status you update on your phone shows here: on the way, arrived, started, done."
+      },
+      "4": {
+        "title": "Tracking link",
+        "body": "Tap here to send the patient a link to follow you on your way."
+      },
+      "5": {
+        "title": "Patient code",
+        "body": "When you finish, ask the patient for the code they received to confirm the visit is done."
+      }
+    }
   },
   "care-plans": {
     "title": "Care plans",
-    "steps": {}
+    "steps": {
+      "1": {
+        "title": "Care plans",
+        "body": "Tap here to see each patient's home care plan."
+      },
+      "2": {
+        "title": "Plan card",
+        "body": "Each card shows the patient, sessions done and the next session."
+      },
+      "3": {
+        "title": "New plan",
+        "body": "Tap here to create a new plan and set its sessions."
+      },
+      "4": {
+        "title": "Sessions",
+        "body": "All the plan's sessions in order. You can add one here."
+      },
+      "5": {
+        "title": "Pause the plan",
+        "body": "If the patient travels or is admitted, tap here to pause the plan."
+      }
+    }
   },
   "practitioners": {
     "title": "Practitioners",
-    "steps": {}
+    "steps": {
+      "1": {
+        "title": "Practitioners",
+        "body": "Tap here to see your home care team."
+      },
+      "2": {
+        "title": "Practitioner",
+        "body": "Each row shows the practitioner, their branch and today's visits."
+      },
+      "3": {
+        "title": "Status and licence",
+        "body": "Their status right now. Anyone whose licence isn't verified with SCFHS gets no visits."
+      },
+      "4": {
+        "title": "Add a practitioner",
+        "body": "Tap here to add a practitioner with their SCFHS licence number."
+      }
+    }
   },
   "settlement": {
     "title": "Review the weekly settlement",
-    "steps": {}
+    "steps": {
+      "1": {
+        "title": "Settlements",
+        "body": "Tap here to see what Nabdi pays you each week."
+      },
+      "2": {
+        "title": "Weeks",
+        "body": "Each week shows sessions, commission, fees and your net."
+      },
+      "3": {
+        "title": "Payout account",
+        "body": "Settlements land in this account every Sunday."
+      },
+      "4": {
+        "title": "Week statement",
+        "body": "Tap here to download the week's statement as a PDF."
+      },
+      "5": {
+        "title": "Something off?",
+        "body": "If anything in a settlement looks wrong, tap here to tell Nabdi."
+      }
+    }
   },
   "invoices": {
     "title": "Invoices and sending them",
-    "steps": {}
+    "steps": {
+      "1": {
+        "title": "Invoices",
+        "body": "Tap here to see all patient invoices."
+      },
+      "2": {
+        "title": "An invoice",
+        "body": "Tap an invoice to open it in full."
+      },
+      "3": {
+        "title": "Quick actions",
+        "body": "Send it, download a PDF or refund it from here."
+      },
+      "4": {
+        "title": "Send to patient",
+        "body": "Tap here to send the invoice to the patient."
+      },
+      "5": {
+        "title": "Channels",
+        "body": "Pick SMS, WhatsApp, email or print, not the app alone."
+      }
+    }
   },
   "refund": {
     "title": "Refunds",
-    "steps": {}
+    "steps": {
+      "1": {
+        "title": "Payments and refunds",
+        "body": "Tap here to see payments and refund requests."
+      },
+      "2": {
+        "title": "Refund request",
+        "body": "Each request shows the patient, the amount and their reason."
+      },
+      "3": {
+        "title": "Approve",
+        "body": "Tap here to approve. The money goes back the way the patient paid."
+      },
+      "4": {
+        "title": "Refund from an invoice",
+        "body": "You can also refund from the invoice itself: set the amount and reason."
+      }
+    }
   },
   "reports": {
     "title": "Financial reports",
-    "steps": {}
+    "steps": {
+      "1": {
+        "title": "Statements and reports",
+        "body": "Tap here for your statements and financial reports."
+      },
+      "2": {
+        "title": "Statements",
+        "body": "Each statement shows the period it covers. Download it from its button."
+      },
+      "3": {
+        "title": "By channel",
+        "body": "Your income split by Nabdi, your website and walk-ins."
+      },
+      "4": {
+        "title": "Download a statement",
+        "body": "Tap here to pick the statement type, period and branch."
+      },
+      "5": {
+        "title": "Format",
+        "body": "Choose PDF or Excel."
+      }
+    }
   },
   "reply-review": {
     "title": "Reply to a review",
-    "steps": {}
+    "steps": {
+      "1": {
+        "title": "Awaiting reply",
+        "body": "Tap here to see reviews waiting for your reply."
+      },
+      "2": {
+        "title": "The review",
+        "body": "The patient's rating and words, and the time left to reply."
+      },
+      "3": {
+        "title": "Write your reply",
+        "body": "Pick a ready reply or write your own."
+      },
+      "4": {
+        "title": "Post the reply",
+        "body": "Tap here to post it. The patient gets a notification."
+      }
+    }
   },
   "report-review": {
     "title": "Report a review",
-    "steps": {}
+    "steps": {
+      "1": {
+        "title": "The review",
+        "body": "If a review is abusive or fake, you can report it."
+      },
+      "2": {
+        "title": "Report",
+        "body": "Tap here to report the review to Nabdi."
+      },
+      "3": {
+        "title": "Reason",
+        "body": "Pick a reason and the Nabdi team reviews it."
+      },
+      "4": {
+        "title": "Reported",
+        "body": "Follow your reports and Nabdi's decision here."
+      }
+    }
   },
   "facility": {
     "title": "Facility, branches and clinics",
-    "steps": {}
+    "steps": {
+      "1": {
+        "title": "Settings sections",
+        "body": "Move between the settings sections from here."
+      },
+      "2": {
+        "title": "Your Nabdi profile",
+        "body": "This is how patients see your facility in the Nabdi app."
+      },
+      "3": {
+        "title": "Branches",
+        "body": "Tap here to edit a branch or pause its bookings."
+      },
+      "4": {
+        "title": "Shown on Nabdi",
+        "body": "Turn this on to show the clinic to patients on Nabdi."
+      }
+    }
   },
   "users-permissions": {
     "title": "Invite a user and set permissions",
-    "steps": {}
+    "steps": {
+      "1": {
+        "title": "Invite a user",
+        "body": "Tap here to invite a staff member and set their role and branches."
+      },
+      "2": {
+        "title": "Users",
+        "body": "Everyone who uses the portal, and their status."
+      },
+      "3": {
+        "title": "Permissions",
+        "body": "Tap here to set what each role can do."
+      },
+      "4": {
+        "title": "Permissions grid",
+        "body": "For each role choose can, view only or can't. Then save."
+      }
+    }
   },
   "contract-bank": {
     "title": "Contract and bank account",
-    "steps": {}
+    "steps": {
+      "1": {
+        "title": "Commission",
+        "body": "Nabdi's rate for each channel, from your contract."
+      },
+      "2": {
+        "title": "Payout account",
+        "body": "Settlements are paid into this account."
+      },
+      "3": {
+        "title": "Change account",
+        "body": "Tap here to ask for a new account. Nabdi verifies it first."
+      },
+      "4": {
+        "title": "Payment methods",
+        "body": "Choose how patients can pay online."
+      }
+    }
   },
   "booking-channels": {
     "title": "Booking channels",
-    "steps": {}
+    "steps": {
+      "1": {
+        "title": "Booking channels",
+        "body": "Turn each channel on or off for the whole facility."
+      },
+      "2": {
+        "title": "Per branch",
+        "body": "Or control the channels for each branch here."
+      },
+      "3": {
+        "title": "Booking link",
+        "body": "Tap here to copy the booking link for your website."
+      }
+    }
   },
   "notification-prefs": {
     "title": "Notification settings",
-    "steps": {}
+    "steps": {
+      "1": {
+        "title": "Whose settings",
+        "body": "Switch between your notifications and the whole facility's."
+      },
+      "2": {
+        "title": "What reaches you",
+        "body": "For each notification choose: portal, SMS, WhatsApp or email."
+      },
+      "3": {
+        "title": "Quiet hours",
+        "body": "Set a time with no messages, except new Nabdi bookings."
+      }
+    }
   }
 }
