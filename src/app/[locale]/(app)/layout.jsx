@@ -5,6 +5,7 @@ import { accessOverrides, can, ROLE_LABELS } from '@/lib/domain/roles'
 import { CrumbsProvider } from '@/components/portal/app-shell/page-crumbs'
 import { AppShell } from '@/components/portal/app-shell/app-shell'
 import { ShellSkeleton } from '@/components/portal/app-shell/shell-skeleton'
+import { SupportProvider } from '@/components/portal/help/support-provider'
 
 /**
  * The portal shell around every page (brief §5d, WAVE1_MAP §1 + §6): sidebar / rail, header with crumbs, bookings
@@ -24,7 +25,12 @@ export default function AppLayout({ children }) {
 async function SessionShell({ children }) {
   await connection()
   const s = await getSession()
-  return <AppShell shell={toShellProps(s)}>{children}</AppShell>
+  const shell = toShellProps(s)
+  return (
+    <SupportProvider branches={shell.branches} branchId={shell.branchId}>
+      <AppShell shell={shell}>{children}</AppShell>
+    </SupportProvider>
+  )
 }
 
 /** Only what the client shell needs (no full settings / user records on the wire). */
