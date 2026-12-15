@@ -132,7 +132,7 @@ export function RefundDialog({ invoice, open, onOpenChange, onDone }) {
             {t('sub', { id: ltr(invoice.id), name: f.name(invoice.patient?.name), amount: f.money(invoice.totalHalalas, { inline: true }) })}
           </ResponsiveDialogDescription>
         </ResponsiveDialogHeader>
-        <ResponsiveDialogBody className="gap-4">
+        <ResponsiveDialogBody data-tour="refund-form" className="gap-4">
           {error ? (
             <Alert variant="destructive" live>
               <AlertTitle>{error}</AlertTitle>

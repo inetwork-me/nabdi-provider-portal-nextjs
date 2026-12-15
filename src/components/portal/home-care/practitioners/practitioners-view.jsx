@@ -194,21 +194,27 @@ export function PractitionersView({ data, options, branchNames, defaultBranch })
   }
   const current = overlay?.id ? data.rows.find((r) => r.id === overlay.id) : null
 
+  // Wave 7 tour anchors (tour 21): the first row, and the licence badge (the first row with a licence state, else the
+  // first row's status). Both table layouts carry them; the tour takes the visible one.
+  const firstId = data.rows[0]?.id
+  const licenceId = (data.rows.find((r) => String(r.live?.key ?? '').startsWith('licence-')) ?? data.rows[0])?.id
   const columns = [
     {
       key: 'practitioner',
       header: tp('cols.practitioner'),
       mobile: 'title',
       cell: (r) => (
-        <PractitionerCell
-          practitioner={r}
-          sub={
-            <>
-              {role(r)}
-              <span className="lg:hidden"> · {branchOf(r)}</span>
-            </>
-          }
-        />
+        <div data-tour={r.id === firstId ? 'practitioner-row' : undefined} className="min-w-0">
+          <PractitionerCell
+            practitioner={r}
+            sub={
+              <>
+                {role(r)}
+                <span className="lg:hidden"> · {branchOf(r)}</span>
+              </>
+            }
+          />
+        </div>
       ),
     },
     {
@@ -255,7 +261,14 @@ export function PractitionersView({ data, options, branchNames, defaultBranch })
       header: tp('cols.status'),
       width: 180,
       mobile: 'status',
-      cell: (r) => <PracStatusBadge status={r.live?.key} sex={sexOf(r)} leaveUntil={r.leave?.to} />,
+      cell: (r) =>
+        r.id === licenceId ? (
+          <span data-tour="practitioner-licence" className="inline-flex">
+            <PracStatusBadge status={r.live?.key} sex={sexOf(r)} leaveUntil={r.leave?.to} />
+          </span>
+        ) : (
+          <PracStatusBadge status={r.live?.key} sex={sexOf(r)} leaveUntil={r.leave?.to} />
+        ),
     },
   ]
   const filtered = Boolean(data.q) || data.profession !== 'all'

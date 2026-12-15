@@ -78,6 +78,9 @@ export function VisitsView({ data, filters, today }) {
       <span className="block truncate type-body-sm text-muted-foreground">{t('unassigned')}</span>
     )
 
+  // Wave 7 tour anchor (tours 18, 19): the first row only. Both layouts carry it; the tour takes the visible one.
+  const rowTour = (r) => (r.id === rows[0]?.id ? 'visit-row' : undefined)
+
   const columns = [
     { key: 'id', header: t('cols.id'), width: 110, hideBelow: 'lg', cell: (r) => <span className="whitespace-nowrap type-label-sm text-primary">{ltr(r.id)}</span> },
     { key: 'when', header: t('cols.when'), width: 150, hideBelow: 'lg', cell: (r) => <span className="whitespace-nowrap type-body-sm text-foreground">{f.when(r, today)}</span> },
@@ -87,11 +90,11 @@ export function VisitsView({ data, filters, today }) {
       mobile: 'title',
       cell: (r) => (
         <>
-          <span className="flex min-w-0 flex-col max-lg:hidden">
+          <span data-tour={rowTour(r)} className="flex min-w-0 flex-col max-lg:hidden">
             <span className="truncate type-label-sm text-foreground">{f.name(r.patient?.name)}</span>
             <span className="truncate type-caption text-muted-foreground">{f.name(r.district?.name)}</span>
           </span>
-          <span className="flex min-w-0 flex-col gap-0.5 lg:hidden">
+          <span data-tour={rowTour(r)} className="flex min-w-0 flex-col gap-0.5 lg:hidden">
             <span className="truncate type-label-sm text-foreground">
               {f.name(r.patient?.name)} · {f.name(r.district?.name)}
             </span>

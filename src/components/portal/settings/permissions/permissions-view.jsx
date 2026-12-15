@@ -60,14 +60,17 @@ export function PermissionsView({ data }) {
         }}
       />
       <PermissionKey labels={levels} />
-      <PermissionsMatrix
-        groups={groups}
-        roles={roles}
-        value={draft}
-        onChange={setDraft}
-        readOnly={readOnly || pending}
-        labels={{ action: t('colAction'), locked: t('adminLocked'), levels, cell: (action, role, level) => t('cellLabel', { action, role, level }) }}
-      />
+      {/* Wave 7 tour anchor (tour 29): the shared matrix takes no extra props, so a plain wrapper carries it. */}
+      <div data-tour="permissions-matrix" className="min-w-0">
+        <PermissionsMatrix
+          groups={groups}
+          roles={roles}
+          value={draft}
+          onChange={setDraft}
+          readOnly={readOnly || pending}
+          labels={{ action: t('colAction'), locked: t('adminLocked'), levels, cell: (action, role, level) => t('cellLabel', { action, role, level }) }}
+        />
+      </div>
       <Alert variant="info">
         <AlertTitle className="whitespace-normal">{t('note')}</AlertTitle>
       </Alert>

@@ -12,5 +12,10 @@ export function SettingsNav({ role, className }) {
   const t = useTranslations('settings')
   const pathname = usePathname()
   const items = visibleSections(role, access).map((s) => ({ key: s.key, label: t(`sections.${s.key}`), icon: s.icon, href: s.href }))
-  return <SectionNav items={items} value={activeSection(pathname)} label={t('sectionLabel')} className={className} />
+  // Wave 7 tour anchor (tour 28): SectionNav takes no extra props, so the wrapper carries it (and the layout className).
+  return (
+    <div data-tour="settings-nav" className={className}>
+      <SectionNav items={items} value={activeSection(pathname)} label={t('sectionLabel')} />
+    </div>
+  )
 }

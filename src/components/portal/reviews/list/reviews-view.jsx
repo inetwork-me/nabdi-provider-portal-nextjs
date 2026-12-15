@@ -126,9 +126,9 @@ function AllTab({ data, filters, org }) {
     <div className="flex min-w-0 flex-col gap-4">
       {data.rows.length ? (
         <ul aria-label={t('card.listLabel')} className="flex flex-col gap-4">
-          {data.rows.map((r) => (
+          {data.rows.map((r, i) => (
             <li key={r.id}>
-              <ReviewCard review={r} org={org} focused={focusId === r.id} actions={<ReviewActions review={r} />} />
+              <ReviewCard review={r} org={org} focused={focusId === r.id} tour={i === 0} actions={<ReviewActions review={r} tour={i === 0} />} />
             </li>
           ))}
         </ul>
@@ -211,6 +211,7 @@ function AwaitingTab({ data, org, extras }) {
                   org={org}
                   withWindow
                   focused={focusId === r.id}
+                  tour={r.id === (openId ?? data.rows[0]?.id)}
                   actions={
                     open ? null : (
                       <ReviewActions

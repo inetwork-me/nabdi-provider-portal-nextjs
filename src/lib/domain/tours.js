@@ -102,7 +102,8 @@ export const TOURS = [
     S(1, 'tab-statements'), S(2, 'report-range'), S(3, 'report-channels'), S(4, 'page-primary'), S(5, 'statement-format', { optional: true }),
   ] },
   { id: 26, key: 'reply-review', module: 'reviews', start: '/reviews?tab=awaiting', steps: [
-    S(1, 'tab-awaiting'), S(2, 'review-card'), S(3, 'review-reply'), S(4, 'review-composer', { optional: true }),
+    // Builder C: the first repliable card opens with the composer (no «رد» button there) → composer, then its send.
+    S(1, 'tab-awaiting'), S(2, 'review-card'), S(3, 'review-composer'), S(4, 'review-send', { optional: true }),
   ] },
   { id: 27, key: 'report-review', module: 'reviews', start: '/reviews', steps: [
     S(1, 'review-card'), S(2, 'review-report'), S(3, 'report-reason', { optional: true }), S(4, 'tab-reported'),
@@ -111,7 +112,8 @@ export const TOURS = [
     S(1, 'settings-nav'), S(2, 'facility-preview'), S(3, 'branch-menu', { route: '/settings/branches' }), S(4, 'clinic-visible', { route: '/settings/clinics' }),
   ] },
   { id: 29, key: 'users-permissions', module: 'settings', start: '/settings/users', steps: [
-    S(1, 'users-invite'), S(2, 'users-table'), S(3, 'permissions-link'), S(4, 'permissions-matrix', { route: '/settings/users/permissions' }),
+    // Builder C: invite / permissions are the Section head's PageActions, which already carry page-primary / page-secondary.
+    S(1, 'page-primary'), S(2, 'users-table'), S(3, 'page-secondary'), S(4, 'permissions-matrix', { route: '/settings/users/permissions' }),
   ] },
   { id: 30, key: 'contract-bank', module: 'settings', start: '/settings/contract', steps: [
     S(1, 'contract-rates'), S(2, 'bank-account', { route: '/settings/bank' }), S(3, 'bank-change'), S(4, 'bank-methods'),

@@ -36,7 +36,7 @@ function DoctorLine({ row }) {
 }
 
 /** «تطلع في نبضي»: off always allowed; on only when nabdi.allowed (else disabled + the reason as a tooltip). */
-function VisibilitySwitch({ row, onToggle, pending }) {
+function VisibilitySwitch({ row, onToggle, pending, tour }) {
   const t = useTranslations('settings')
   const te = useTranslations('settings.errors')
   const locale = useLocale()
@@ -53,7 +53,7 @@ function VisibilitySwitch({ row, onToggle, pending }) {
     />
   )
   return (
-    <span className="relative z-10 inline-flex min-h-11 items-center md:min-h-0">
+    <span data-tour={tour} className="relative z-10 inline-flex min-h-11 items-center md:min-h-0">
       {reason ? (
         <SimpleTooltip label={reason}>
           <span tabIndex={0} role="switch" aria-checked={row.onNabdi} aria-disabled="true" aria-label={`${label}. ${reason}`} className="inline-flex rounded-full outline-none focus-visible:ring-2 focus-visible:ring-ring">
@@ -151,7 +151,7 @@ export function ClinicsView({ data }) {
     },
     { key: 'doctors', header: t('col.doctors'), width: 72, hideBelow: 'lg', cell: (r) => <span className="type-body-sm tabular-nums text-foreground">{r.therapists ?? r.doctors?.count ?? 0}</span> },
     { key: 'services', header: t('col.services'), width: 72, mobile: 'meta', cell: (r) => <span className="type-body-sm tabular-nums text-foreground">{r.services}</span> },
-    { key: 'onNabdi', header: t('col.onNabdi'), width: 110, mobile: 'status', cell: (r) => <VisibilitySwitch row={r} onToggle={toggle} pending={pending} /> },
+    { key: 'onNabdi', header: t('col.onNabdi'), width: 110, mobile: 'status', cell: (r) => <VisibilitySwitch row={r} onToggle={toggle} pending={pending} tour={r.id === rows[0]?.id ? 'clinic-visible' : undefined} /> },
   ]
 
   return (

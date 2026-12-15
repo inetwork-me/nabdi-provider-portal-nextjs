@@ -50,7 +50,7 @@ export function ScopeToggle({ scope, show }) {
     </Button>
   )
   return (
-    <div role="group" aria-label={t('label')} className="flex items-center gap-2">
+    <div role="group" data-tour="prefs-scope" aria-label={t('label')} className="flex items-center gap-2">
       <Button size="sm" variant={scope === 'mine' ? 'secondary' : 'outline'} aria-pressed={scope === 'mine'} onClick={() => go('mine')}>
         {t('mine')}
       </Button>
@@ -92,7 +92,7 @@ function Matrix({ data }) {
   }
   return (
     <div className="flex flex-col gap-3">
-      <Card className="gap-0 overflow-x-auto p-0 md:p-0">
+      <Card data-tour="prefs-matrix" className="gap-0 overflow-x-auto p-0 md:p-0">
         <div role="table" aria-label={t('col.event')} className="min-w-[27rem]">
           <div role="row" className={cn(COLS, 'bg-muted px-4 py-2.5')}>
             <span role="columnheader" className="type-label-sm text-muted-foreground">
@@ -175,7 +175,7 @@ function QuietCard({ data }) {
     })
   }
   return (
-    <Card className="h-full gap-4">
+    <Card data-tour="prefs-quiet" className="h-full gap-4">
       <CardHead title={t('title')} actions={<Switch size="sm" checked={quiet.on} onCheckedChange={(on) => save({ on })} aria-label={t('title')} />} />
       <p className="type-body-sm text-muted-foreground">{t('desc')}</p>
       <div className="grid grid-cols-2 gap-3">

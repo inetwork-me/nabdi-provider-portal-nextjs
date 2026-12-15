@@ -69,7 +69,7 @@ function Forbidden({ children }) {
   )
 }
 
-function RequestCard({ rq, canRefund, focused = false, onApprove, onDecline }) {
+function RequestCard({ rq, canRefund, focused = false, onApprove, onDecline, tour = false }) {
   const t = useTranslations('finance.refunds')
   const locale = useLocale()
   const f = useFinanceFormat()
@@ -81,12 +81,12 @@ function RequestCard({ rq, canRefund, focused = false, onApprove, onDecline }) {
     </Button>
   )
   const approve = (
-    <Button size="sm" onClick={() => onApprove(rq)} disabled={!canRefund} tabIndex={canRefund ? undefined : -1}>
+    <Button size="sm" data-tour={tour ? 'refund-approve' : undefined} onClick={() => onApprove(rq)} disabled={!canRefund} tabIndex={canRefund ? undefined : -1}>
       {t('approve')}
     </Button>
   )
   return (
-    <li data-focus-id={rq.id} aria-current={focused || undefined} className={cn('flex min-w-0 flex-col gap-2.5 rounded-xl border border-border bg-background p-4 shadow-xs', focused && FOCUS_RING)}>
+    <li data-focus-id={rq.id} data-tour={tour ? 'refund-request' : undefined} aria-current={focused || undefined} className={cn('flex min-w-0 flex-col gap-2.5 rounded-xl border border-border bg-background p-4 shadow-xs', focused && FOCUS_RING)}>
       <div className="flex items-start justify-between gap-3">
         <h3 className="min-w-0 truncate type-label text-foreground">{f.name(rq.patient?.name)}</h3>
         <RequestStatusBadge status={rq.display} className="shrink-0" />
@@ -123,6 +123,8 @@ function Requests({ requests, canRefund }) {
   const [decline, setDecline] = React.useState(null)
   // ?request=RQ-… (notification «راجع الطلب», Q38): scroll to that request card and ring it.
   const focusId = useFocusParam('request', requests.map((rq) => rq.id))
+  // Wave 7 tour anchors (tour 24): the first awaiting request (else the first card) and its approve button.
+  const tourId = (requests.find((rq) => rq.display === 'awaiting') ?? requests[0])?.id
   return (
     <Card className="gap-4 p-6 md:p-6">
       <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
@@ -132,7 +134,7 @@ function Requests({ requests, canRefund }) {
       {requests.length ? (
         <ul aria-label={t('list')} className="grid grid-cols-1 gap-4 lg:grid-cols-3">
           {requests.map((rq) => (
-            <RequestCard key={rq.id} rq={rq} canRefund={canRefund} focused={focusId === rq.id} onApprove={setApprove} onDecline={setDecline} />
+            <RequestCard key={rq.id} rq={rq} canRefund={canRefund} focused={focusId === rq.id} onApprove={setApprove} onDecline={setDecline} tour={rq.id === tourId} />
           ))}
         </ul>
       ) : (

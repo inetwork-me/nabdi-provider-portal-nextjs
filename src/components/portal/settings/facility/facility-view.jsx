@@ -200,7 +200,7 @@ export function FacilityView({ data }) {
       <SettingsHead section="facility" />
 
       {/* Nabdi profile card */}
-      <Card className="flex-row flex-wrap items-center gap-4">
+      <Card data-tour="facility-preview" className="flex-row flex-wrap items-center gap-4">
         <LogoTile letter={org.initial?.[locale] ?? name.charAt(0)} />
         <div className="flex min-w-0 flex-1 basis-56 flex-col gap-1">
           <h2 className="type-title text-foreground">{name}</h2>

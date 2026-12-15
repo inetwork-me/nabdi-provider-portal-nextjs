@@ -247,7 +247,7 @@ export function ReportDialog({ review, open, onOpenChange }) {
           <ResponsiveDialogDescription>{sub}</ResponsiveDialogDescription>
         </ResponsiveDialogHeader>
         <ResponsiveDialogBody className="gap-4">
-          <FieldSet className="gap-0">
+          <FieldSet data-tour="report-reason" className="gap-0">
             <FieldLegend variant="label" className="mb-2">
               {td('group')}
             </FieldLegend>

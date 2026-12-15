@@ -85,6 +85,8 @@ export function InvoicesView({ data, filters, rights }) {
     )
   }
 
+  // Wave 7 tour anchors (tour 23): the first row only. Both layouts carry them; the tour takes the visible one.
+  const firstId = rows[0]?.id
   const columns = [
     { key: 'id', header: t('cols.id'), width: 130, hideBelow: 'lg', cell: (r) => <span className="whitespace-nowrap type-label-sm text-primary">{ltr(r.id)}</span> },
     {
@@ -93,11 +95,11 @@ export function InvoicesView({ data, filters, rights }) {
       mobile: 'title',
       cell: (r) => (
         <>
-          <span className="flex min-w-0 flex-col gap-0.5 max-lg:hidden">
+          <span data-tour={r.id === firstId ? 'invoice-row' : undefined} className="flex min-w-0 flex-col gap-0.5 max-lg:hidden">
             <span className="truncate type-label-sm text-foreground">{f.name(r.patient?.name)}</span>
             <span className="truncate type-caption text-muted-foreground">{service(r)}</span>
           </span>
-          <span className="flex min-w-0 flex-col gap-0.5 lg:hidden">
+          <span data-tour={r.id === firstId ? 'invoice-row' : undefined} className="flex min-w-0 flex-col gap-0.5 lg:hidden">
             <span className="truncate type-label-sm text-foreground">{f.name(r.patient?.name)}</span>
             <span className="truncate type-caption text-muted-foreground">
               {service(r)} · {f.when(r.issuedAt)}
@@ -172,7 +174,7 @@ export function InvoicesView({ data, filters, rights }) {
         rows={rows}
         rowHref={(r) => `/finance/invoices/${r.id}`}
         rowLabel={(r) => `${r.id} · ${f.name(r.patient?.name)}`}
-        rowActions={(r) => <InvoiceRowActions row={r} rights={rights} />}
+        rowActions={(r) => <InvoiceRowActions row={r} rights={rights} tour={r.id === firstId ? 'invoice-actions' : undefined} />}
         actionsHeader={t('cols.actions')}
         headerHideBelow="lg"
         cellClassName="h-[71px] max-lg:h-[93px] max-lg:py-2"

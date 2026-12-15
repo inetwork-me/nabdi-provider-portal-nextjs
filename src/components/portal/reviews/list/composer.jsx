@@ -43,7 +43,7 @@ export function ReplyComposer({ review, sex, onCancel, autoFocus = false }) {
   }
 
   return (
-    <div role="group" aria-label={t('composer.label', { name: f.name(review) })} className="flex flex-col gap-2.5 rounded-lg border border-border p-3">
+    <div role="group" data-tour="review-composer" aria-label={t('composer.label', { name: f.name(review) })} className="flex flex-col gap-2.5 rounded-lg border border-border p-3">
       <div className="flex flex-wrap items-center gap-2">
         {/* N4, as drawn: EN label + Thanks · Apology · We'll follow up; AR «بنتواصل معك · اعتذار · شكر» from the right,
             then the label at the end. */}
@@ -110,7 +110,7 @@ export function ReplyComposer({ review, sex, onCancel, autoFocus = false }) {
         <Button variant="outline" size="sm" onClick={onCancel} disabled={pending}>
           {t('composer.cancel')}
         </Button>
-        <Button size="sm" onClick={send} disabled={pending} loading={pending}>
+        <Button size="sm" data-tour="review-send" onClick={send} disabled={pending} loading={pending}>
           <Icon name="send-2" size={16} />
           {t('composer.post')}
         </Button>

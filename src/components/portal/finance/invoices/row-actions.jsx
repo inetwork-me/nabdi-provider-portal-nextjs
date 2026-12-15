@@ -30,7 +30,7 @@ export function useDownloadPdf() {
 }
 
 /** rights: { refund, send } from the page (financeRights). */
-export function InvoiceRowActions({ row, rights }) {
+export function InvoiceRowActions({ row, rights, tour }) {
   const t = useTranslations('finance.invoices')
   const tm = useTranslations('finance.rowMenu')
   const tc = useTranslations('common.errors')
@@ -45,7 +45,7 @@ export function InvoiceRowActions({ row, rights }) {
     </Button>
   )
   return (
-    <div className="flex items-center justify-end gap-2">
+    <div data-tour={tour} className="flex items-center justify-end gap-2">
       {rights.send ? (
         <SimpleTooltip label={tm('send')}>{sendBtn}</SimpleTooltip>
       ) : (

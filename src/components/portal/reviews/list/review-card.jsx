@@ -77,7 +77,7 @@ export function ReviewMenu({ review }) {
 }
 
 /** Reply / Edit reply · Report · ⋯ (All tab and Awaiting cards without the composer). onReply: inline composer. */
-export function ReviewActions({ review, onReply }) {
+export function ReviewActions({ review, onReply, tour = false }) {
   const t = useTranslations('reviews')
   const overlays = useReviewOverlays()
   const { replyBlocked, reportBlocked } = useBlockers(review)
@@ -98,7 +98,7 @@ export function ReviewActions({ review, onReply }) {
         )}
       </Gated>
       <Gated reason={reportBlocked} label={t('card.report')}>
-        <Button variant="outline" size="sm" disabled={Boolean(reportBlocked)} onClick={() => overlays.open('report', review)}>
+        <Button variant="outline" size="sm" data-tour={tour ? 'review-report' : undefined} disabled={Boolean(reportBlocked)} onClick={() => overlays.open('report', review)}>
           <Icon name="warning-2" size={16} />
           {t('card.report')}
         </Button>
@@ -141,13 +141,13 @@ function DateLine({ review, withWindow }) {
   return <span className="type-caption text-muted-foreground">{date}</span>
 }
 
-export function ReviewCard({ review, org, withWindow = false, showStatus = false, dimmed = false, focused = false, actions, children }) {
+export function ReviewCard({ review, org, withWindow = false, showStatus = false, dimmed = false, focused = false, tour = false, actions, children }) {
   const f = useReviewFormat()
   const name = f.name(review)
   const caption = f.caption(review)
   const headId = React.useId()
   return (
-    <Card role="article" aria-labelledby={headId} data-review={review.id} data-focus-id={review.id} aria-current={focused || undefined} className={cn('gap-3', focused && FOCUS_RING)}>
+    <Card role="article" aria-labelledby={headId} data-review={review.id} data-focus-id={review.id} data-tour={tour ? 'review-card' : undefined} aria-current={focused || undefined} className={cn('gap-3', focused && FOCUS_RING)}>
       <div className="flex items-start gap-3">
         <div className="flex min-w-0 flex-1 items-start gap-3">
           <ReviewerAvatar reviewer={review.reviewer} />

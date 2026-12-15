@@ -72,7 +72,7 @@ export function SettlementDetailTop({ crumbLabel }) {
       key="more"
       title={more}
       trigger={
-        <Button variant="outline" size="icon" shape="round" aria-label={more} disabled={!week} className="after:absolute after:-inset-1">
+        <Button variant="outline" size="icon" shape="round" aria-label={more} disabled={!week} data-tour="page-secondary" className="after:absolute after:-inset-1">
           <Icon name="more" size={16} />
         </Button>
       }

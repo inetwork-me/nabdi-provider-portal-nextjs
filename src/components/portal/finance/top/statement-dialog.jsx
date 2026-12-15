@@ -199,7 +199,7 @@ function StatementDialog({ open, onOpenChange, preset, today, branches, run }) {
             <FieldLabel htmlFor={`${id}-branch`}>{td('branch')}</FieldLabel>
             <ResponsiveSelect id={`${id}-branch`} title={td('branch')} aria-label={td('branch')} value={branch} onValueChange={setBranch} options={branchOptions} />
           </Field>
-          <FieldSet className="gap-2">
+          <FieldSet data-tour="statement-format" className="gap-2">
             <FieldLegend variant="label">{td('format')}</FieldLegend>
             <RadioGroup value={format} onValueChange={setFormat} aria-label={td('format')} className="gap-1">
               {['pdf', 'excel'].map((f) => {

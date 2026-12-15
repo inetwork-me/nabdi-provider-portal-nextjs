@@ -82,7 +82,7 @@ function useBranchBookings(current) {
   }
 }
 
-function RowMenu({ row, canPause, onEdit, onPause, onResume }) {
+function RowMenu({ row, canPause, onEdit, onPause, onResume, tour }) {
   const t = useTranslations('settings')
   const tm = useTranslations('settings.menus.branch')
   const tsh = useTranslations('shell.paused')
@@ -107,7 +107,7 @@ function RowMenu({ row, canPause, onEdit, onPause, onResume }) {
       <ResponsiveMenu
         title={t('branches.rowMenu', { branch: name })}
         trigger={
-          <Button variant="outline" size="icon-sm" aria-label={t('branches.rowMenu', { branch: name })} className="relative z-10">
+          <Button variant="outline" size="icon-sm" aria-label={t('branches.rowMenu', { branch: name })} data-tour={tour} className="relative z-10">
             <Icon name="more" size={16} />
           </Button>
         }
@@ -193,6 +193,7 @@ export function BranchesView({ data }) {
         rowActions={(r) => (
           <RowMenu
             row={r}
+            tour={r.id === rows[0]?.id ? 'branch-menu' : undefined}
             canPause={canPause}
             onEdit={() => setOverlay({ kind: 'edit', id: r.id })}
             onPause={() => setOverlay({ kind: 'pause', id: r.id })}

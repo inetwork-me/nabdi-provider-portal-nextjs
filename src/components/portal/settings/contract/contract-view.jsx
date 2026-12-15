@@ -93,7 +93,7 @@ export function ContractView({ data }) {
         </Card>
       </div>
 
-      <Card className="gap-0 overflow-hidden p-0 md:p-0">
+      <Card data-tour="contract-rates" className="gap-0 overflow-hidden p-0 md:p-0">
         <h2 className="px-5 py-5 type-title text-foreground md:px-6">{t('commission.title')}</h2>
         <ul>
           {commissionRows(rates).map((r) => (

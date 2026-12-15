@@ -123,22 +123,26 @@ function SendCard({ detail }) {
   const [keys, setKeys] = React.useState(() => defaultKeys(rows))
   const { send, pending } = useSendInvoice()
   const onlyApp = appOnly(keys)
+  // Wave 7 tour anchor (tour 23, send-channels): SendToPatient takes no extra props, so a flex wrapper carries it and
+  // passes the column's remaining height through (the card keeps flex-1).
   return (
-    <SendToPatient
-      title={t('title')}
-      description={t('sub')}
-      channels={rows.map((r) => ({ ...r, label: f.channels([r.key]) }))}
-      value={keys}
-      onChange={setKeys}
-      sendLabel={t('now')}
-      layout="end"
-      onSend={async (k) => {
-        if (pending) return
-        await send(target(detail), k)
-      }}
-      sendDisabledReason={!detail.rights.send ? tc('forbidden') : onlyApp ? te('appOnly') : undefined}
-      className="flex-1"
-    />
+    <div data-tour="send-channels" className="flex min-w-0 flex-1 flex-col">
+      <SendToPatient
+        title={t('title')}
+        description={t('sub')}
+        channels={rows.map((r) => ({ ...r, label: f.channels([r.key]) }))}
+        value={keys}
+        onChange={setKeys}
+        sendLabel={t('now')}
+        layout="end"
+        onSend={async (k) => {
+          if (pending) return
+          await send(target(detail), k)
+        }}
+        sendDisabledReason={!detail.rights.send ? tc('forbidden') : onlyApp ? te('appOnly') : undefined}
+        className="flex-1"
+      />
+    </div>
   )
 }
 

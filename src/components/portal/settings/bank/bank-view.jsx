@@ -44,13 +44,13 @@ function AccountCard({ data, onChange }) {
   const pending = change?.status === 'pending'
   const reason = !rights.bankChange ? ts('readOnlyTip') : pending ? t('account.pending', { last4: change.last4 }) : null
   const button = (
-    <Button variant="outline" size="sm" onClick={onChange} disabled={Boolean(reason)} tabIndex={reason ? -1 : undefined} aria-hidden={reason ? true : undefined}>
+    <Button variant="outline" size="sm" data-tour="bank-change" onClick={onChange} disabled={Boolean(reason)} tabIndex={reason ? -1 : undefined} aria-hidden={reason ? true : undefined}>
       <Icon name="edit-2" size={16} />
       {t('change')}
     </Button>
   )
   return (
-    <Card className="h-full gap-3">
+    <Card data-tour="bank-account" className="h-full gap-3">
       <CardHead
         title={t('account.title')}
         badge={
@@ -135,7 +135,7 @@ function MethodsCard({ data }) {
     if (!res) setState(server)
   }
   return (
-    <Card className="h-full gap-0 overflow-hidden px-0 pb-0 md:px-0 md:pb-0">
+    <Card data-tour="bank-methods" className="h-full gap-0 overflow-hidden px-0 pb-0 md:px-0 md:pb-0">
       <CardHead
         title={t('title')}
         badge={

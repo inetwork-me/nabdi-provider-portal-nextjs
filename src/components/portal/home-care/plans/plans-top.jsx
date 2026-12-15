@@ -103,7 +103,7 @@ export function PlanDetailTop({ detail, crumbLabel }) {
       key="more"
       title={more}
       trigger={
-        <Button variant="outline" size="icon" shape="round" aria-label={more} className="after:absolute after:-inset-1">
+        <Button variant="outline" size="icon" shape="round" aria-label={more} data-tour="page-secondary" className="after:absolute after:-inset-1">
           <Icon name="more" size={16} />
         </Button>
       }

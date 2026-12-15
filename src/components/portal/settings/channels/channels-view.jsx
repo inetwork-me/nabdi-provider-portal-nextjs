@@ -49,7 +49,7 @@ function CopyLink({ url }) {
   return (
     // Figma 2025:5723 / EN 2031:20786: «انسخ» / Copy at the start, the URL after it.
     <div className="flex items-center gap-2 rounded-md bg-muted px-2.5 py-2">
-      <Button variant="outline" size="sm" onClick={copy}>
+      <Button variant="outline" size="sm" data-tour="channel-copy" onClick={copy}>
         <Icon name="copy" size={16} />
         {t('channels.online.copy')}
       </Button>
@@ -60,7 +60,7 @@ function CopyLink({ url }) {
   )
 }
 
-function ChannelCard({ card, on, canMaster, onToggle }) {
+function ChannelCard({ card, on, canMaster, onToggle, tour }) {
   const t = useTranslations('settings.channels')
   const ts = useTranslations('settings')
   const m = MSG[card.key]
@@ -77,7 +77,7 @@ function ChannelCard({ card, on, canMaster, onToggle }) {
     />
   )
   return (
-    <Card className="h-full gap-3">
+    <Card data-tour={tour} className="h-full gap-3">
       <CardHead icon={ICON[card.key]} title={t(`${m}.title`)} />
       <p className="type-body-sm text-muted-foreground">{t(`${m}.desc`)}</p>
       <p className="type-label-sm text-primary">{t('stat', { count: card.bookings30d, pct: String(card.share) })}</p>
@@ -135,8 +135,8 @@ export function ChannelsView({ data }) {
   return (
     <div className="flex min-w-0 flex-col gap-4">
       <div className="grid gap-4 xl:grid-cols-3">
-        {data.cards.map((card) => (
-          <ChannelCard key={card.key} card={card} on={onAnywhere(card.key)} canMaster={data.rights.channelsMaster} onToggle={(on) => save(card.key, on)} />
+        {data.cards.map((card, i) => (
+          <ChannelCard key={card.key} tour={i === 0 ? 'channel-card' : undefined} card={card} on={onAnywhere(card.key)} canMaster={data.rights.channelsMaster} onToggle={(on) => save(card.key, on)} />
         ))}
       </div>
 
@@ -152,10 +152,10 @@ export function ChannelsView({ data }) {
               </span>
             ))}
           </div>
-          {branches.map((b) => {
+          {branches.map((b, i) => {
             const name = pick(b.name, locale)
             return (
-              <div key={b.id} role="row" className={cn(COLS, 'min-h-11 border-t border-border px-4 py-3')}>
+              <div key={b.id} role="row" data-tour={i === 0 ? 'channel-branch' : undefined} className={cn(COLS, 'min-h-11 border-t border-border px-4 py-3')}>
                 <div role="rowheader" className="flex min-w-0 flex-col gap-0.5 pe-3">
                   <span className="type-label-sm text-foreground">{name}</span>
                   {b.paused && <span className="type-caption text-muted-foreground">{t('table.pausedNote', { date: dayMonth(b.paused.until, locale) })}</span>}

@@ -48,10 +48,10 @@ import { availableKeys, useChannelList, useChannelRows, useNames } from './forma
 const sexOf = (x) => x?.sex ?? 'm'
 
 /** Channel checkboxes (Choice Row + Checkbox); unavailable rows disabled with their reason as the description. */
-function ChannelChoices({ legend, patient, value, onChange }) {
+function ChannelChoices({ legend, patient, value, onChange, tour }) {
   const rows = useChannelRows(patient)
   return (
-    <FieldSet className="gap-0">
+    <FieldSet data-tour={tour} className="gap-0">
       <FieldLegend variant="label" className="mb-2">
         {legend}
       </FieldLegend>
@@ -243,7 +243,7 @@ export function SubstituteDialog({ visit, open, onOpenChange, onDone }) {
               })}
             </AlertTitle>
           </Alert>
-          <ChannelChoices legend={td('channels', { sex: patientSex })} patient={visit.patient} value={channels} onChange={setChannels} />
+          <ChannelChoices tour="substitute-channels" legend={td('channels', { sex: patientSex })} patient={visit.patient} value={channels} onChange={setChannels} />
         </ResponsiveDialogBody>
         <ResponsiveDialogFooter>
           <ResponsiveDialogClose asChild>

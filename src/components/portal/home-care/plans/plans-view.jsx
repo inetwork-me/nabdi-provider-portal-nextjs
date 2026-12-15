@@ -155,8 +155,8 @@ export function PlansView({ data, filters, today }) {
       </div>
       {data.rows.length ? (
         <ul aria-label={tl('gridLabel')} className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
-          {data.rows.map((row) => (
-            <li key={row.id} className="min-w-0">
+          {data.rows.map((row, i) => (
+            <li key={row.id} data-tour={i === 0 ? 'plan-card' : undefined} className="min-w-0">
               <PlanCard row={row} today={today} />
             </li>
           ))}

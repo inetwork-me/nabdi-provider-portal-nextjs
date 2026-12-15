@@ -79,10 +79,10 @@ function useDocs(types) {
   })
 }
 
-function ChartCard({ title, rows, period, emptyText }) {
+function ChartCard({ title, rows, period, emptyText, tour }) {
   const empty = rows.every((r) => r.amount === 0)
   return (
-    <Card className="h-full gap-5">
+    <Card data-tour={tour} className="h-full gap-5">
       <div className="flex flex-wrap items-baseline justify-between gap-3">
         <CardTitle as="h2">{title}</CardTitle>
         {/* N3: as drawn, the period is a plain caption (one period for both cards, ?month=YYYY-MM). */}
@@ -105,14 +105,16 @@ export function StatementsView({ data, months, month }) {
   const byChannel = data.revenue.byChannel.map((r, i) => ({ ...r, label: t(`channels.${r.key}`), color: `chart-${i + 1}` }))
   return (
     <div className="flex min-w-0 flex-col gap-4">
-      <div className="grid grid-cols-2 gap-4 lg:grid-cols-3">
+      {/* Wave 7 tour anchor (tour 25, report-range): no period field is drawn on the page, so the statement cards (each
+          with its period) carry it. */}
+      <div data-tour="report-range" className="grid grid-cols-2 gap-4 lg:grid-cols-3">
         {docs.map((d) => (
           <DocCard key={d.type.key} {...d} />
         ))}
       </div>
       <div className="grid gap-4 lg:grid-cols-2">
         <ChartCard title={t('charts.byService')} rows={byService} period={period} emptyText={t('charts.empty')} />
-        <ChartCard title={t('charts.byChannel')} rows={byChannel} period={period} emptyText={t('charts.empty')} />
+        <ChartCard tour="report-channels" title={t('charts.byChannel')} rows={byChannel} period={period} emptyText={t('charts.empty')} />
       </div>
     </div>
   )

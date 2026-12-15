@@ -156,13 +156,16 @@ export function UsersView({ data }) {
         />
         <StatCard label={t('stats.twoStep.label')} icon="lock" value={t('stats.twoStep.value')} caption={t('stats.twoStep.sub')} />
       </div>
-      <DataTable
-        columns={columns}
-        rows={rows}
-        rowActions={(r) => <RowMenu row={r} actions={actions} onEdit={() => setOverlay({ kind: 'edit', id: r.id })} onPause={() => setOverlay({ kind: 'pause', id: r.id })} />}
-        cellClassName="h-[69px]"
-        caption={t('caption')}
-      />
+      {/* Wave 7 tour anchor (tour 29): DataTable takes no extra props, so a plain wrapper carries it. */}
+      <div data-tour="users-table" className="min-w-0">
+        <DataTable
+          columns={columns}
+          rows={rows}
+          rowActions={(r) => <RowMenu row={r} actions={actions} onEdit={() => setOverlay({ kind: 'edit', id: r.id })} onPause={() => setOverlay({ kind: 'pause', id: r.id })} />}
+          cellClassName="h-[69px]"
+          caption={t('caption')}
+        />
+      </div>
       <div className="flex flex-wrap items-center justify-between gap-3">
         <span className="type-caption text-muted-foreground">{caption}</span>
         {data.pages > 1 && (

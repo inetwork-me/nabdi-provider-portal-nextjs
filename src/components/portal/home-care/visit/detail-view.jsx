@@ -230,7 +230,7 @@ function TimelineCard({ detail }) {
     return { key: s.key, state: s.state, title, sub }
   })
   return (
-    <Card className="gap-4 md:p-6">
+    <Card data-tour="visit-timeline" className="gap-4 md:p-6">
       <h2 className="type-title text-foreground">{t('title')}</h2>
       <VisitTimeline steps={steps} label={t('title')} />
     </Card>
@@ -313,7 +313,7 @@ function PractitionerCard({ detail, onMessage }) {
   const { visit, practitioner: prac, rights } = detail
   if (!prac) {
     return (
-      <Card className="gap-4 md:p-6">
+      <Card data-tour="visit-practitioner" className="gap-4 md:p-6">
         <h2 className="type-title text-foreground">{tp('title')}</h2>
         <p className="type-body-sm text-muted-foreground">{tp('none')}</p>
       </Card>
@@ -346,7 +346,7 @@ function PractitionerCard({ detail, onMessage }) {
     )
   }
   return (
-    <Card className="gap-4 md:p-6">
+    <Card data-tour="visit-practitioner" className="gap-4 md:p-6">
       <h2 className="type-title text-foreground">{tp('title')}</h2>
       <div className="flex min-w-0 items-center gap-3">
         <PractitionerAvatar practitioner={prac} />
@@ -372,17 +372,20 @@ function SendLinkCard({ detail }) {
   const rows = useChannelRows(patient)
   const why = useReasonText(sex)
   const { send } = useSendTrackingLink()
+  // Wave 7 tour anchor (tours 18, 19): SendToPatient takes no extra props, so a plain block wrapper carries it.
   return (
-    <SendToPatient
-      title={t('title', { sex })}
-      description={t('desc', { sex })}
-      channels={rows}
-      sendLabel={t('submit')}
-      layout="start"
-      onSend={(keys) => send(visit, keys)}
-      sendDisabledReason={why.sendLink(reasons.sendLink)}
-      className="h-auto"
-    />
+    <div data-tour="visit-sendlink" className="min-w-0">
+      <SendToPatient
+        title={t('title', { sex })}
+        description={t('desc', { sex })}
+        channels={rows}
+        sendLabel={t('submit')}
+        layout="start"
+        onSend={(keys) => send(visit, keys)}
+        sendDisabledReason={why.sendLink(reasons.sendLink)}
+        className="h-auto"
+      />
+    </div>
   )
 }
 

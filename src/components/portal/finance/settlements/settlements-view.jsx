@@ -104,7 +104,7 @@ function BankCard({ bank, note }) {
   const t = useTranslations('finance.settlements.bank')
   const locale = useLocale()
   return (
-    <Card className="h-full gap-5">
+    <Card data-tour="settle-bank" className="h-full gap-5">
       <div className="flex items-center justify-between gap-3">
         <CardTitle as="h2">{t('title')}</CardTitle>
         {bank && (
@@ -164,7 +164,7 @@ function CollectCard({ methods }) {
   )
 }
 
-function PdfButton({ week }) {
+function PdfButton({ week, tour }) {
   const t = useTranslations('finance')
   const locale = useLocale()
   const date = dayMonth(week.week, locale)
@@ -175,6 +175,7 @@ function PdfButton({ week }) {
         variant="outline"
         size="icon-sm"
         aria-label={label}
+        data-tour={tour}
         className="relative z-10"
         onClick={() => {
           openPrint(settlementPdfHref(week.week, locale))
@@ -214,7 +215,7 @@ function WeekTable({ rows, commission }) {
         </TableRow>
       </TableHeader>
       <TableBody>
-        {rows.map((w) => {
+        {rows.map((w, i) => {
           const range = hijriRange(w.week, w.end, locale, t)
           return (
             <TableRow key={w.week} className={cn('relative h-[67px]', w.status === 'paying-today' && 'bg-primary-soft/50 hover:bg-primary-soft/60')}>
@@ -256,7 +257,7 @@ function WeekTable({ rows, commission }) {
                 <WeekStatusBadge status={w.status} />
               </TableCell>
               <TableCell className="pe-6 text-end">
-                <PdfButton week={w} />
+                <PdfButton week={w} tour={i === 0 ? 'settle-pdf' : undefined} />
               </TableCell>
             </TableRow>
           )
@@ -271,7 +272,7 @@ function WeekList({ rows }) {
   const locale = useLocale()
   return (
     <ul className="lg:hidden" aria-label={t('settlements.table.caption')}>
-      {rows.map((w) => {
+      {rows.map((w, i) => {
         const range = hijriRange(w.week, w.end, locale, t)
         return (
           <li key={w.week} className={cn('relative flex items-center gap-4 border-t border-border px-6 py-4', w.status === 'paying-today' && 'bg-primary-soft/50')}>
@@ -292,7 +293,7 @@ function WeekList({ rows }) {
               <span className="type-caption text-muted-foreground">{t('settlements.row.netCaption')}</span>
             </span>
             <WeekStatusBadge status={w.status} className="shrink-0" />
-            <PdfButton week={w} />
+            <PdfButton week={w} tour={i === 0 ? 'settle-pdf' : undefined} />
           </li>
         )
       })}
@@ -304,7 +305,7 @@ function WeeksCard({ data, all }) {
   const t = useTranslations('finance.settlements')
   const rows = all ? data.allWeeks.rows : data.weeks
   return (
-    <Card className="gap-0 overflow-hidden p-0 md:p-0">
+    <Card data-tour="settle-weeks" className="gap-0 overflow-hidden p-0 md:p-0">
       <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-1 px-6 py-5">
         <CardTitle as="h2">{t(all ? 'table.titleAll' : 'table.title')}</CardTitle>
         <span className="type-caption text-muted-foreground">

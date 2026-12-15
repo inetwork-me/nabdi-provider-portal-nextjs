@@ -69,7 +69,7 @@ function SessionsCard({ detail, today }) {
     </Button>
   )
   return (
-    <Card className="gap-0 overflow-hidden p-0 md:p-0">
+    <Card data-tour="plan-sessions" className="gap-0 overflow-hidden p-0 md:p-0">
       <div className="flex items-center justify-between gap-3 px-5 py-4">
         <h2 className="type-title text-foreground">{td('sessions.title')}</h2>
         {reason ? (
