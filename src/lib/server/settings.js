@@ -68,7 +68,7 @@ export async function facilityPage(s) {
       logo: org.logo ?? null, photos: org.photos ?? [], profileUrl: org.profileUrl, verified: Boolean(org.verified),
     },
     counts: { branches: branches.length, clinics: clinics.length },
-    rating: { avg: Math.round(ratingAverage(stats?.dist) * 10) / 10, count: stats?.count ?? 0 },
+    rating: { avg: ratingAverage(stats?.dist).avg, count: stats?.count ?? 0 },
     lastEdit: org.lastEdit ? { at: org.lastEdit.at, by: by ? { id: by.id, name: by.name } : null } : null,
     types: FACILITY_TYPES,
     rights: settingsRights(s),

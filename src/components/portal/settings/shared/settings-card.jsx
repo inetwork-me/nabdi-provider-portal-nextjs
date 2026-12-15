@@ -13,7 +13,7 @@ export function SettingsCard({ icon, tone, title, description, badge, actions, c
   return (
     <Card data-slot="settings-card" className={cn('h-full gap-4', className)} {...props}>
       {(title || actions) && (
-        <div className="flex flex-wrap items-start gap-3 px-6">
+        <div className="flex flex-wrap items-start gap-3">
           {icon && <IconTile icon={icon} tone={tone} />}
           <div className="flex min-w-0 flex-1 flex-col gap-0.5">
             <div className="flex flex-wrap items-center gap-2">
