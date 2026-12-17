@@ -58,6 +58,8 @@
     },
     "statusAll": "كل الحالات",
     "statusLabel": "الحالة",
+    "channelAll": "كل القنوات",
+    "channelLabel": "القناة",
     "cols": {
       "patient": "المريض",
       "doctor": "الطبيب",

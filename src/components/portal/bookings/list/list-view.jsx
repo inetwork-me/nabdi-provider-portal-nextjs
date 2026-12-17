@@ -1,7 +1,8 @@
 'use client'
 
 // List tab body (18:5994 / EN 33:13108; WAVE2_MAP §2.2). DS FilterBar (search with the drawn ⌘K hint · clinic Select ·
-// period Select · status Select · reset; channel chips + Clear all + count), DataTable (Patient · Doctor · Time ·
+// period Select · status Select · channel Select · reset; one chip per dropdown that isn't on its default + Clear all +
+// count; user fix 2026-12-17: the drawn channel chips read as filters but weren't the dropdowns' choices), DataTable (Patient · Doctor · Time ·
 // Status · Amount · ⋯), footer «عرض 8 من 78 حجز» + Pager. The server filters and pages (URL state, list-params.js);
 // below lg (768 frame 18:6784 / 33:14278) the bar is search + filter icon button and the table keeps Patient · Time ·
 // Status. The header search owns ⌘K; this one only shows the hint as drawn. A row opens /bookings/:id; the ⋯ menu
@@ -20,7 +21,7 @@ import { Button } from '@/components/ui/button'
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select'
 import { DataTable, TwoLine } from '@/components/nabdi/data-table'
 import { Empty } from '@/components/ui/empty'
-import { FilterBar } from '@/components/nabdi/filter-bar'
+import { FilterBar, filterChips } from '@/components/nabdi/filter-bar'
 import { Pager } from '@/components/nabdi/pager'
 import { ResponsiveMenu } from '@/components/nabdi/responsive-dialog'
 import { StatusBadge } from '@/components/portal/status-badge'
@@ -144,44 +145,37 @@ export function ListView({ data, filters, serverNow }) {
     go({ q: '', clinic: 'all', range: 'week', status: 'all', channels: LIST_CHANNELS })
   }
 
+  // One option list per dropdown, shared by the Select and its chip.
+  const clinicOptions = [{ value: 'all', label: tl('clinicAll') }, ...facets.clinics.map((c) => ({ value: c.id, label: pick(c.specialty, locale) || pick(c.name, locale) }))]
+  const rangeOptions = Object.entries(ranges).map(([value, r]) => ({ value, label: r.label }))
+  const statusOptions = [{ value: 'all', label: tl('statusAll') }, ...LIST_STATUSES.map((s) => ({ value: s, label: t(`status.${s}`) }))]
+  const channelOptions = [{ value: 'all', label: tl('channelAll') }, ...LIST_CHANNELS.map((c) => ({ value: c, label: t(`channel.${c}`) }))]
+  // The channel dropdown picks one channel (or all); an old link with two channels reads as «all».
+  const channel = filters.channels.length === 1 ? filters.channels[0] : 'all'
+  const chips = filterChips([
+    { key: 'clinic', value: filters.clinic, defaultValue: 'all', options: clinicOptions, onRemove: () => set({ clinic: 'all' }) },
+    { key: 'range', value: filters.range, defaultValue: 'week', options: rangeOptions, onRemove: () => set({ range: 'week' }) },
+    { key: 'status', value: filters.status, defaultValue: 'all', options: statusOptions, onRemove: () => set({ status: 'all' }) },
+    { key: 'channel', value: channel, defaultValue: 'all', options: channelOptions, onRemove: () => set({ channels: LIST_CHANNELS }) },
+  ])
+
   return (
     <div className={cn('flex min-w-0 flex-col gap-6 transition-opacity', pending && 'opacity-60')} aria-busy={pending || undefined}>
       <FilterBar
         breakpoint="lg"
         labels={{ reset: tl('reset') }}
-        activeCount={[filters.clinic !== 'all', filters.range !== 'week', filters.status !== 'all', filters.channels.length !== LIST_CHANNELS.length].filter(Boolean).length}
         compactChipsOnly
         search={{ value: draft ?? filters.q, onChange: onSearch, placeholder: tl('search'), shortcut: 'hint' }}
         controls={[
-          <FilterSelect
-            key="clinic"
-            label={tl('clinicLabel')}
-            value={filters.clinic}
-            onValueChange={(v) => set({ clinic: v })}
-            options={[{ value: 'all', label: tl('clinicAll') }, ...facets.clinics.map((c) => ({ value: c.id, label: pick(c.specialty, locale) || pick(c.name, locale) }))]}
-            className="w-full lg:w-[180px]"
-          />,
-          <FilterSelect
-            key="range"
-            label={tl('range.label')}
-            value={filters.range}
-            onValueChange={(v) => set({ range: v })}
-            options={Object.entries(ranges).map(([value, r]) => ({ value, label: r.label }))}
-            className="w-full lg:w-[200px]"
-          />,
-          <FilterSelect
-            key="status"
-            label={tl('statusLabel')}
-            value={filters.status}
-            onValueChange={(v) => set({ status: v })}
-            options={[{ value: 'all', label: tl('statusAll') }, ...LIST_STATUSES.map((s) => ({ value: s, label: t(`status.${s}`) }))]}
-            className="w-full lg:w-[160px]"
-          />,
+          <FilterSelect key="clinic" label={tl('clinicLabel')} value={filters.clinic} onValueChange={(v) => set({ clinic: v })} options={clinicOptions} className="w-full lg:w-[170px]" />,
+          <FilterSelect key="range" label={tl('range.label')} value={filters.range} onValueChange={(v) => set({ range: v })} options={rangeOptions} className="w-full lg:w-[190px]" />,
+          <FilterSelect key="status" label={tl('statusLabel')} value={filters.status} onValueChange={(v) => set({ status: v })} options={statusOptions} className="w-full lg:w-[150px]" />,
+          <FilterSelect key="channel" label={tl('channelLabel')} value={channel} onValueChange={(v) => set({ channels: v === 'all' ? LIST_CHANNELS : [v] })} options={channelOptions} className="w-full lg:w-[150px]" />,
         ]}
         onReset={reset}
         results={f.bookings(total)}
-        chips={filters.channels.map((c) => ({ key: c, label: t(`channel.${c}`), onRemove: () => set({ channels: filters.channels.filter((x) => x !== c) }) }))}
-        onClearAll={() => set({ channels: [] })}
+        chips={chips}
+        onClearAll={reset}
       />
 
       <DataTable

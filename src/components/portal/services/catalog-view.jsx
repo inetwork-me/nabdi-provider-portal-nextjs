@@ -21,7 +21,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@
 import { Switch } from '@/components/ui/switch'
 import { SimpleTooltip } from '@/components/ui/tooltip'
 import { DataTable, TwoLine } from '@/components/nabdi/data-table'
-import { FilterBar } from '@/components/nabdi/filter-bar'
+import { FilterBar, filterChips } from '@/components/nabdi/filter-bar'
 import { Pager } from '@/components/nabdi/pager'
 import { ResponsiveMenu } from '@/components/nabdi/responsive-dialog'
 import { StatCard } from '@/components/nabdi/stat-card'
@@ -174,7 +174,15 @@ export function CatalogView({ data, filters }) {
   const { rows, total, page, pages, stats, clinic } = data
   const filtered = filters.q || filters.category !== 'all' || filters.visit !== 'all' || Boolean(clinic)
   // ?clinic= (Settings › Clinics «خدمات العيادة», Q11): no clinic Select is drawn, so the filter shows as a removable chip.
-  const chips = clinic ? [{ key: 'clinic', label: f.name(clinic.name), onRemove: () => go({ clinic: '' }) }] : []
+  const categoryOptions = [{ value: 'all', label: tl('filters.categoryAll') }, ...CATEGORIES.map((c) => ({ value: c, label: t(`category.${c}`) }))]
+  const visitOptions = [{ value: 'all', label: tl('filters.visitAll') }, { value: 'clinic', label: t('visitType.clinic') }, { value: 'home', label: t('visitType.home') }]
+  const chips = [
+    ...filterChips([
+      { key: 'category', value: filters.category, defaultValue: 'all', options: categoryOptions, onRemove: () => go({ category: 'all' }) },
+      { key: 'visit', value: filters.visit, defaultValue: 'all', options: visitOptions, onRemove: () => go({ visit: 'all' }) },
+    ]),
+    ...(clinic ? [{ key: 'clinic', label: f.name(clinic.name), onRemove: () => go({ clinic: '' }) }] : []),
+  ]
 
   const columns = [
     {
@@ -211,7 +219,7 @@ export function CatalogView({ data, filters }) {
             label={tl('filters.categoryLabel')}
             value={filters.category}
             onValueChange={(v) => go({ category: v })}
-            options={[{ value: 'all', label: tl('filters.categoryAll') }, ...CATEGORIES.map((c) => ({ value: c, label: t(`category.${c}`) }))]}
+            options={categoryOptions}
             className="w-full md:w-[160px] lg:w-[200px]"
           />,
           <FilterSelect
@@ -219,11 +227,13 @@ export function CatalogView({ data, filters }) {
             label={tl('filters.visitLabel')}
             value={filters.visit}
             onValueChange={(v) => go({ visit: v })}
-            options={[{ value: 'all', label: tl('filters.visitAll') }, { value: 'clinic', label: t('visitType.clinic') }, { value: 'home', label: t('visitType.home') }]}
+            options={visitOptions}
             className="w-full md:w-[160px] lg:w-[200px]"
           />,
         ]}
+        onReset={reset}
         chips={chips}
+        onClearAll={reset}
       />
       <DataTable
         columns={columns}

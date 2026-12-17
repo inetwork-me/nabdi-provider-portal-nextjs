@@ -13,7 +13,7 @@ import { useLocale, useTranslations } from 'next-intl'
 import { cn } from '@/lib/utils'
 import { Icon } from '@/components/icons'
 import { usePathname, useRouter } from '@/i18n/navigation'
-import { FilterBar } from '@/components/nabdi/filter-bar'
+import { FilterBar, filterChips } from '@/components/nabdi/filter-bar'
 import { Alert, AlertTitle } from '@/components/ui/alert'
 import { Button } from '@/components/ui/button'
 import { Card } from '@/components/ui/card'
@@ -98,20 +98,28 @@ function AllTab({ data, filters, org }) {
 
   if (data.counts.total === 0 && !filtered) return <ModuleEmpty moduleKey="reviews" />
 
+  // One option list per dropdown, shared by the Select and its chip (the sort order is not a filter: no chip).
+  const ratingOptions = data.filters.ratings.map((r) => ({ value: r, label: r === 'all' ? t('filters.rating') : t('filters.stars', { n: Number(r) }) }))
+  const practitionerOptions = [{ value: 'all', label: t('filters.doctor') }, ...data.practitioners.map((p) => ({ value: p.id, label: pick(p.name, f.locale) }))]
+  const chips = filterChips([
+    { key: 'rating', value: filters.rating, defaultValue: 'all', options: ratingOptions, onRemove: () => go({ rating: 'all' }) },
+    { key: 'practitioner', value: filters.practitioner, defaultValue: 'all', options: practitionerOptions, onRemove: () => go({ practitioner: 'all' }) },
+  ])
+
   const controls = [
     <FilterSelect
       key="rating"
       label={t('filters.ratingLabel')}
       value={filters.rating}
       onValueChange={(v) => go({ rating: v })}
-      options={data.filters.ratings.map((r) => ({ value: r, label: r === 'all' ? t('filters.rating') : t('filters.stars', { n: Number(r) }) }))}
+      options={ratingOptions}
     />,
     <FilterSelect
       key="practitioner"
       label={t('filters.doctorLabel')}
       value={filters.practitioner}
       onValueChange={(v) => go({ practitioner: v })}
-      options={[{ value: 'all', label: t('filters.doctor') }, ...data.practitioners.map((p) => ({ value: p.id, label: pick(p.name, f.locale) }))]}
+      options={practitionerOptions}
     />,
     <FilterSelect
       key="sort"
@@ -162,6 +170,9 @@ function AllTab({ data, filters, org }) {
         search={{ value: draft ?? filters.q, onChange: onSearch, placeholder: t('filters.search') }}
         controls={controls}
         slotClassNames={controls.map((c) => (c.key === 'sort' ? 'w-[180px] max-lg:hidden' : c.key === 'rating' ? 'w-[150px] lg:w-[180px]' : 'w-[180px]'))}
+        onReset={reset}
+        chips={chips}
+        onClearAll={reset}
       />
       <div className="grid min-w-0 grid-cols-1 items-start gap-4 lg:grid-cols-[minmax(0,1fr)_340px]">
         {list}

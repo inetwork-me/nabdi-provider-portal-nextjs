@@ -58,6 +58,8 @@
     },
     "statusAll": "All statuses",
     "statusLabel": "Status",
+    "channelAll": "All channels",
+    "channelLabel": "Channel",
     "cols": {
       "patient": "Patient",
       "doctor": "Doctor",

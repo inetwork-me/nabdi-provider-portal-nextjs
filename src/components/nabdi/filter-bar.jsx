@@ -40,8 +40,18 @@ const T = {
 }
 
 /**
+ * The chips for a page's filters: one per dropdown that isn't on its default, labelled with the picked option; removing
+ * a chip puts that filter back to its default. items: [{ key, value, defaultValue, options: [{ value, label }], onRemove }].
+ */
+export function filterChips(items) {
+  return items
+    .filter((i) => i.value != null && i.value !== i.defaultValue)
+    .map((i) => ({ key: i.key, label: i.options?.find((o) => o.value === i.value)?.label ?? String(i.value), onRemove: i.onRemove }))
+}
+
+/**
  * search: { value, onChange, placeholder, shortcut }
- * controls: array of up to 3 nodes (Select / DateField). slotClassNames: widths per slot at desktop.
+ * controls: array of up to 4 nodes (Select / DateField). slotClassNames: widths per slot at desktop.
  * results: text ("248 منتج"). chips: [{ key, label, onRemove }]. onReset / onClearAll.
  * mode: 'auto' | 'desktop' | 'mobile' (showcase only).
  * breakpoint: 'md' (default, DS: desktop ≥768) | 'lg' (desktop ≥1024 — pages whose 768 frame draws the compact bar,
@@ -67,7 +77,7 @@ export function FilterBar({
 }) {
   const locale = useLocale()
   const t = (k) => labels?.[k] ?? T[k][locale]
-  const slots = controls.slice(0, 3)
+  const slots = controls.slice(0, 4)
   const count = chips.length
   const active = activeCount ?? count
   const lg = breakpoint === 'lg'

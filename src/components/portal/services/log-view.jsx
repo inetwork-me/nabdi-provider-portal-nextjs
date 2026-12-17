@@ -14,7 +14,7 @@ import { Card } from '@/components/ui/card'
 import { Empty } from '@/components/ui/empty'
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select'
 import { DataTable } from '@/components/nabdi/data-table'
-import { FilterBar } from '@/components/nabdi/filter-bar'
+import { FilterBar, filterChips } from '@/components/nabdi/filter-bar'
 import { LogResultBadge } from './shared/service-badges'
 import { useServicesFormat } from './shared/format'
 import { LOG_PERIODS, logQuery } from './params'
@@ -60,6 +60,22 @@ export function LogView({ rows, filters, linkable, serviceName }) {
     timer.current = setTimeout(() => go({ q: v }, { replace: true }), 300)
   }
 
+  const reset = () => {
+    clearTimeout(timer.current)
+    setDraft(null)
+    go({ q: '', result: 'all', days: '30', service: '' })
+  }
+  // One option list per dropdown, shared by the Select and its chip.
+  const resultOptions = [{ value: 'all', label: tl('resultAll') }, ...LOG_RESULTS.map((x) => ({ value: x, label: t(`logResult.${x}`) }))]
+  const periodOptions = LOG_PERIODS.map((x) => ({ value: x, label: tl(`period.${x}`) }))
+  const chips = [
+    ...filterChips([
+      { key: 'result', value: filters.result, defaultValue: 'all', options: resultOptions, onRemove: () => go({ result: 'all' }) },
+      { key: 'days', value: filters.days, defaultValue: '30', options: periodOptions, onRemove: () => go({ days: '30' }) },
+    ]),
+    ...(filters.service ? [{ key: 'service', label: serviceName || filters.service, onRemove: () => go({ service: '' }) }] : []),
+  ]
+
   const by = (r) => (r.by === 'nabdi' ? tl('nabdi') : f.name(r.byPerson?.name) || '—')
   const href = (r) => (linkable.includes(r.serviceId) ? `/services/${r.serviceId}` : undefined)
 
@@ -83,7 +99,7 @@ export function LogView({ rows, filters, linkable, serviceName }) {
             label={tl('resultLabel')}
             value={filters.result}
             onValueChange={(v) => go({ result: v })}
-            options={[{ value: 'all', label: tl('resultAll') }, ...LOG_RESULTS.map((x) => ({ value: x, label: t(`logResult.${x}`) }))]}
+            options={resultOptions}
             className="w-full md:w-[160px] lg:w-[200px]"
           />,
           <FilterSelect
@@ -91,11 +107,13 @@ export function LogView({ rows, filters, linkable, serviceName }) {
             label={tl('periodLabel')}
             value={filters.days}
             onValueChange={(v) => go({ days: v })}
-            options={LOG_PERIODS.map((x) => ({ value: x, label: tl(`period.${x}`) }))}
+            options={periodOptions}
             className="w-full md:w-[160px] lg:w-[200px]"
           />,
         ]}
-        chips={filters.service ? [{ key: 'service', label: serviceName || filters.service, onRemove: () => go({ service: '' }) }] : []}
+        onReset={reset}
+        chips={chips}
+        onClearAll={reset}
       />
 
       {/* lg+: the table (2019:2212) */}

@@ -17,7 +17,7 @@ import { Button } from '@/components/ui/button'
 import { Empty } from '@/components/ui/empty'
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select'
 import { DataTable } from '@/components/nabdi/data-table'
-import { FilterBar } from '@/components/nabdi/filter-bar'
+import { FilterBar, filterChips } from '@/components/nabdi/filter-bar'
 import { Pager } from '@/components/nabdi/pager'
 import { VisitStatusBadge } from '@/components/portal/home-care/shared'
 import { ltr, useHomeCareFormat } from '../dispatch/format'
@@ -111,13 +111,23 @@ export function VisitsView({ data, filters, today }) {
     { key: 'status', header: t('cols.status'), width: 160, mobile: 'status', cell: (r) => <VisitStatusBadge row={r} /> },
   ]
 
+  // One option list per dropdown, shared by the Select and its chip.
+  const rangeOptions = facets.ranges.map((r) => ({ value: r, label: t(`range.${r}`) }))
+  const statusOptions = facets.statuses.map((s) => ({ value: s, label: s === 'all' ? t('statusAll') : t(`statusFilter.${s}`) }))
+  const practitionerOptions = [{ value: 'all', label: t('practitionerAll') }, ...facets.practitioners.map((p) => ({ value: p.id, label: f.name(p.name) }))]
+  const chips = filterChips([
+    { key: 'range', value: filters.range, defaultValue: 'today-yesterday', options: rangeOptions, onRemove: () => go({ range: 'today-yesterday' }) },
+    { key: 'status', value: filters.status, defaultValue: 'all', options: statusOptions, onRemove: () => go({ status: 'all' }) },
+    { key: 'practitioner', value: filters.practitioner, defaultValue: 'all', options: practitionerOptions, onRemove: () => go({ practitioner: 'all' }) },
+  ])
+
   const controls = [
     <FilterSelect
       key="range"
       label={t('rangeLabel')}
       value={filters.range}
       onValueChange={(v) => go({ range: v })}
-      options={facets.ranges.map((r) => ({ value: r, label: t(`range.${r}`) }))}
+      options={rangeOptions}
       className="w-full md:w-auto md:min-w-[150px] lg:min-w-[180px]"
     />,
     <FilterSelect
@@ -125,7 +135,7 @@ export function VisitsView({ data, filters, today }) {
       label={t('statusLabel')}
       value={filters.status}
       onValueChange={(v) => go({ status: v })}
-      options={facets.statuses.map((s) => ({ value: s, label: s === 'all' ? t('statusAll') : t(`statusFilter.${s}`) }))}
+      options={statusOptions}
       className="w-full md:w-[150px] lg:w-[180px]"
     />,
   ]
@@ -136,7 +146,7 @@ export function VisitsView({ data, filters, today }) {
         label={t('practitionerLabel')}
         value={filters.practitioner}
         onValueChange={(v) => go({ practitioner: v })}
-        options={[{ value: 'all', label: t('practitionerAll') }, ...facets.practitioners.map((p) => ({ value: p.id, label: f.name(p.name) }))]}
+        options={practitionerOptions}
         className="w-full lg:w-[180px]"
       />,
     )
@@ -148,7 +158,9 @@ export function VisitsView({ data, filters, today }) {
         search={{ value: draft ?? filters.q, onChange: onSearch, placeholder: t('search') }}
         controls={controls}
         slotClassNames={[undefined, undefined, 'max-lg:hidden']}
-        chips={[]}
+        onReset={reset}
+        chips={chips}
+        onClearAll={reset}
       />
       <DataTable
         columns={columns}

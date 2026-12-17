@@ -20,7 +20,7 @@ import { Button } from '@/components/ui/button'
 import { Empty } from '@/components/ui/empty'
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select'
 import { DataTable } from '@/components/nabdi/data-table'
-import { FilterBar } from '@/components/nabdi/filter-bar'
+import { FilterBar, filterChips } from '@/components/nabdi/filter-bar'
 import { Pager } from '@/components/nabdi/pager'
 import { InvoiceStatusBadge, MethodBadge, MoneyCell } from '@/components/portal/finance/shared'
 import { DEFAULT_RANGE, INVOICE_METHODS, INVOICE_STATUSES, invoicesQuery } from './params'
@@ -131,13 +131,23 @@ export function InvoicesView({ data, filters, rights }) {
     { key: 'sent', header: t('cols.sent'), width: 120, hideBelow: 'lg', cell: sent },
   ]
 
+  // One option list per dropdown, shared by the Select and its chip.
+  const rangeOptions = data.filters.ranges.map((r) => ({ value: r, label: t(`range.${r}`) }))
+  const statusOptions = INVOICE_STATUSES.map((s) => ({ value: s, label: s === 'all' ? t('statusAll') : ts(s) }))
+  const methodOptions = INVOICE_METHODS.map((m) => ({ value: m, label: m === 'all' ? t('methodAll') : tm(m) }))
+  const chips = filterChips([
+    { key: 'range', value: filters.range, defaultValue: DEFAULT_RANGE, options: rangeOptions, onRemove: () => go({ range: DEFAULT_RANGE }) },
+    { key: 'status', value: filters.status, defaultValue: 'all', options: statusOptions, onRemove: () => go({ status: 'all' }) },
+    { key: 'method', value: filters.method, defaultValue: 'all', options: methodOptions, onRemove: () => go({ method: 'all' }) },
+  ])
+
   const controls = [
     <FilterSelect
       key="range"
       label={t('rangeLabel')}
       value={filters.range}
       onValueChange={(v) => go({ range: v })}
-      options={data.filters.ranges.map((r) => ({ value: r, label: t(`range.${r}`) }))}
+      options={rangeOptions}
       className="w-full"
     />,
     <FilterSelect
@@ -145,7 +155,7 @@ export function InvoicesView({ data, filters, rights }) {
       label={t('statusLabel')}
       value={filters.status}
       onValueChange={(v) => go({ status: v })}
-      options={INVOICE_STATUSES.map((s) => ({ value: s, label: s === 'all' ? t('statusAll') : ts(s) }))}
+      options={statusOptions}
       className="w-full"
     />,
     <FilterSelect
@@ -153,7 +163,7 @@ export function InvoicesView({ data, filters, rights }) {
       label={t('methodLabel')}
       value={filters.method}
       onValueChange={(v) => go({ method: v })}
-      options={INVOICE_METHODS.map((m) => ({ value: m, label: m === 'all' ? t('methodAll') : tm(m) }))}
+      options={methodOptions}
       className="w-full"
     />,
   ]
@@ -167,7 +177,9 @@ export function InvoicesView({ data, filters, rights }) {
         search={{ value: draft ?? filters.q, onChange: onSearch, placeholder: t('search') }}
         controls={controls}
         slotClassNames={['md:w-[150px] lg:w-[180px]', 'md:w-[150px] lg:w-[180px]', 'max-lg:hidden lg:w-[180px]']}
-        chips={[]}
+        onReset={reset}
+        chips={chips}
+        onClearAll={reset}
       />
       <DataTable
         columns={columns}

@@ -18,7 +18,7 @@ import { Card } from '@/components/ui/card'
 import { Empty } from '@/components/ui/empty'
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select'
 import { DataTable } from '@/components/nabdi/data-table'
-import { FilterBar } from '@/components/nabdi/filter-bar'
+import { FilterBar, filterChips } from '@/components/nabdi/filter-bar'
 import { ResponsiveMenu } from '@/components/nabdi/responsive-dialog'
 import { PageCrumbs } from '@/components/portal/app-shell/page-crumbs'
 import { TabsRow } from '@/components/portal/page-top'
@@ -181,6 +181,8 @@ export function PractitionersView({ data, options, branchNames, defaultBranch })
     setDraft(null)
     go({ q: '', profession: 'all' })
   }
+  // The role dropdown's options, shared by the Select and its chip.
+  const roleOptions = data.professions.map((p) => ({ value: p, label: p === 'all' ? tp('roleAll') : t(`profession.${p}`, { sex: 'm' }) }))
 
   // S4 / D2: the label branch (Turki, Hind «النسيم») is shown; scope still uses branchId.
   const branchOf = (r) => {
@@ -291,14 +293,13 @@ export function PractitionersView({ data, options, branchNames, defaultBranch })
               label={tp('roleLabel')}
               value={data.profession}
               onValueChange={(v) => go({ profession: v })}
-              options={data.professions.map((p) => ({
-                value: p,
-                label: p === 'all' ? tp('roleAll') : t(`profession.${p}`, { sex: 'm' }),
-              }))}
+              options={roleOptions}
               className="w-full md:w-[150px] lg:w-[200px]"
             />,
           ]}
-          chips={[]}
+          onReset={reset}
+          chips={filterChips([{ key: 'role', value: data.profession, defaultValue: 'all', options: roleOptions, onRemove: () => go({ profession: 'all' }) }])}
+          onClearAll={reset}
         />
         <DataTable
           columns={columns}
