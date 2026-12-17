@@ -31,6 +31,6 @@ async function Rules({ searchParams }) {
   const [s, sp] = await Promise.all([getSession(), searchParams])
   const data = await rulesFor(s, { branchId: typeof sp?.branch === 'string' ? sp.branch : undefined })
   const branches = s.branches.map((b) => ({ id: b.id, name: b.name, short: b.short }))
-  // key: a branch change (or a save) starts the form again from the stored values.
-  return <RulesView key={`${data.branchId}|${data.rules?.updatedAt ?? ''}`} data={data} branches={branches} />
+  // key: a branch change starts the view again. A save only reloads the form values (dialogs stay open).
+  return <RulesView key={data.branchId} data={data} branches={branches} />
 }

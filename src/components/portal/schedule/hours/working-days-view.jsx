@@ -63,6 +63,14 @@ export function WorkingDaysView({ data, today }) {
   const [rows, setRows] = React.useState(() => toRows(data.days))
   const [tried, setTried] = React.useState(false)
   const [period, setPeriod] = React.useState(null)
+  // A save (here or in a dialog) rewrote the stored week: the form starts again from it, open dialogs stay as they are.
+  const stamp = data.schedule?.updatedAt ?? ''
+  const [loaded, setLoaded] = React.useState(stamp)
+  if (loaded !== stamp) {
+    setLoaded(stamp)
+    setRows(toRows(data.days))
+    setTried(false)
+  }
   const branch = data.branches.find((b) => b.id === data.branchId)
   const ro = !data.canEdit
 

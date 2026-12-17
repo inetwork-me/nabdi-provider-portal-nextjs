@@ -32,6 +32,7 @@ async function WorkingDays({ searchParams }) {
   await connection()
   const [s, sp] = await Promise.all([getSession(), searchParams])
   const data = await workingDaysFor(s, { branchId: typeof sp?.branch === 'string' ? sp.branch : undefined })
-  // key: a branch change (or a save that rewrote the rows) starts the form again from the stored values.
-  return <WorkingDaysView key={`${data.branchId}|${data.schedule?.updatedAt ?? ''}`} data={data} today={dayOf(nowOf(s))} />
+  // key: a branch change starts the view again. A save only reloads the form values (the view stays mounted, so a
+  // dialog opened right after a save stays open).
+  return <WorkingDaysView key={data.branchId} data={data} today={dayOf(nowOf(s))} />
 }

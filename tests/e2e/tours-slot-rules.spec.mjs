@@ -40,22 +40,20 @@ for (const locale of ['ar', 'en']) {
     await pick(page, 'rule-slot-length', 0)
 
     await atStep(page, TOUR, 'save')
-    // Mark the form: the save's refresh remounts it (key = rules.updatedAt), and the mark is gone once it has.
-    await page.locator('[data-tour="rule-card"]').evaluate((el) => { el.dataset.e2eOld = '1' })
+    // One «عدّل» per clinic with its own length (the rules save doesn't change them).
+    const edits = page.locator('[data-tour="rule-card"] button[data-slot="button"][aria-label]:not([data-tour])')
+    const before = await edits.count()
     await page.locator('[data-tour="page-primary"]:visible').first().click()
 
     await atStep(page, TOUR, 'clinic')
-    // The save refreshes and remounts the form (key = rules.updatedAt): let it land before opening the dialog.
-    await expect(page.getByText(/انحفظت القواعد|Rules saved/).first()).toBeVisible()
-    await expect(page.locator('[data-tour="rule-card"][data-e2e-old]')).toHaveCount(0)
-    // One «عدّل» per clinic with its own length.
-    const edits = page.locator('[data-tour="rule-card"] button[data-slot="button"][aria-label]:not([data-tour])')
-    const before = await edits.count()
-    await waiting(page)
     await shot(page, info, locale, '2-waiting')
+    // Straight away, before the save has landed: the refresh reloads the form values but keeps the dialog open.
     await page.locator('[data-tour="rule-slot-add"]').click()
 
     await atStep(page, TOUR, 'pick')
+    await expect(page.getByText(/انحفظت القواعد|Rules saved/).first()).toBeVisible()
+    await page.waitForTimeout(1500)
+    await expect(page.locator('[data-tour="slot-clinic"]')).toBeVisible()
     await pick(page, 'slot-clinic', 0)
 
     await atStep(page, TOUR, 'length')

@@ -72,6 +72,13 @@ export function RulesView({ data, branches }) {
   const id = React.useId()
   const [f, setF] = React.useState(() => initial(data.rules, data.channels, locale))
   const [slotTarget, setSlotTarget] = React.useState(null)
+  // A save rewrote the stored rules: the form starts again from them, an open dialog stays open.
+  const stamp = data.rules?.updatedAt ?? ''
+  const [loaded, setLoaded] = React.useState(stamp)
+  if (loaded !== stamp) {
+    setLoaded(stamp)
+    setF(initial(data.rules, data.channels, locale))
+  }
   const set = (patch) => setF((x) => ({ ...x, ...patch }))
   const ro = !data.canEdit
   const branch = branches.find((b) => b.id === data.branchId)

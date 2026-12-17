@@ -41,13 +41,13 @@ for (const locale of ['ar', 'en']) {
     await page.locator('[data-tour="page-primary"]:visible').first().click()
 
     await atStep(page, TOUR, 'special')
-    // Let the save land first: the refreshed rows remount the view (key = schedule.updatedAt), which would close a
-    // dialog opened before it. Friday is open now, so no closed-day hook is left.
-    await expect(page.getByText(/انحفظت ساعات العمل|Working hours saved/).first()).toBeVisible()
-    await expect(page.locator('[data-tour="hours-closed"]')).toHaveCount(0)
+    // Straight away, before the save has landed: the refresh reloads the form values but keeps the dialog open.
     await page.locator('[data-tour="hours-special-add"]').click()
 
     await atStep(page, TOUR, 'dates')
+    await expect(page.getByText(/انحفظت ساعات العمل|Working hours saved/).first()).toBeVisible()
+    await expect(page.locator('[data-tour="hours-closed"]')).toHaveCount(0)
+    await page.waitForTimeout(1500)
     await expect(page.locator('[data-tour="date-range"]')).toBeVisible()
     await next(page)
 
