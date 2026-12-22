@@ -5,6 +5,7 @@ import { candidatesFor, suggestFor } from '@/lib/domain/homecare'
 import { patchRow } from '@/lib/server/booking-actions'
 import { assignPreview, readVehicleCtx, vehicleForAssign } from '@/lib/server/vehicle-actions'
 import { vehicleOfPractitioner } from '@/lib/domain/coverage'
+import { assignRowFor } from '@/lib/server/homecare'
 
 /**
  * POST { id, practitionerId?, check? } (flow dispatch) — Assign dialog «وزّعها» / Dispatch «عيّنها» (map §7.1).
@@ -17,6 +18,7 @@ import { vehicleOfPractitioner } from '@/lib/domain/coverage'
  * v1.2 (§7.7): body.vehicleCode (the «المركبة» Select) or the practitioner's vehicle today. check: true also returns
  * vehicles[{ code, type, ok, reason, coverage, crew }] for `practitionerId` (the live coverage line) and each
  * candidate's `vehicleCode`. An explicit vehicle without the service's kit → 409 vehicleMissingKit.
+ * { check: true, row: true } → { row } — the Assign dialog's row for this visit (Visits row menu «وزّعها»).
  * → { visit, channels }
  */
 export const POST = actionRoute('dispatch', async ({ body, s, now, branchIds, user, access }) => {
@@ -25,6 +27,7 @@ export const POST = actionRoute('dispatch', async ({ body, s, now, branchIds, us
   // left still need a practitioner to finish).
   check(homeCareReadIds(s, [v.branchId]).length === 1, 'forbidden', 403)
   check(v.status === 'awaiting-assignment', 'wrongStatus')
+  if (body.check && body.row) return { row: await assignRowFor(s, v.id) }
   const ctx = await readCtx()
   const c = { practitioners: ctx.practitioners.filter((p) => p.branchId === v.branchId), visits: ctx.visits, districts: ctx.districts, now }
   const vctx = await readVehicleCtx()

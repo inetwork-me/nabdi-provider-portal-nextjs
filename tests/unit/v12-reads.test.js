@@ -193,6 +193,14 @@ describe('actions (brief §9)', () => {
     expect(due).toHaveLength(1)
     expect(due[0].data).toMatchObject({ doc: 'inspection', date: '2026-12-23', days: 10 })
   })
+  it('assign from the Visits list / visit page: check + row gives the Assign dialog row; visit detail carries it', async () => {
+    const r = await call('assign', { id: 'NB-HV-4824', check: true, row: true })
+    expect(r.json.row).toMatchObject({ id: 'NB-HV-4824', suggestion: { practitionerId: 'pr-rima', vehicle: { code: 'HC-03' } } })
+    expect(r.json.row.candidates.length).toBeGreaterThan(0)
+    expect((await HC.visitDetail(await sessionAs('admin'), 'NB-HV-4824')).assign).toMatchObject({ id: 'NB-HV-4824' })
+    expect((await HC.visitDetail(await sessionAs('admin'), 'NB-HV-4826')).assign).toBeNull()
+    expect((await call('assign', { id: 'NB-HV-4826', check: true, row: true })).json.error).toBe('wrongStatus')
+  })
   it('tracking link: the vehicle line once the vehicle has started (Q6)', async () => {
     await call('send-tracking-link', { id: 'NB-HV-4826' })
     expect((await outboxOf('tracking-link')).at(-1).vehicle).toMatchObject({ code: 'HC-04', type: 'equipped', plate: { number: '4821', latin: 'B N D' } })

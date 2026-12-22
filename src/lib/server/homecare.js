@@ -177,6 +177,31 @@ const candidateView = (c, L) => ({ ...c, practitioner: pracSlim(L.prac.get(c.pra
  * Counts: visitsToday = today's visits except cancelled; onTheWay excludes late ones (late is its own KPI);
  * avgEtaMin = mean field.etaMin of the on-the-way ones; onShift = verified, not paused, not on leave.
  */
+/**
+ * The Assign dialog's row for one awaiting visit (Dispatch queue, Visits row menu, visit page): visitRow + closing +
+ * suggestion + candidates (each with the practitioner's vehicle on the visit's date) + kit.
+ */
+function assignRowOf(s, v, { data, L, ctx, date }) {
+  const withVehicle = (c) => (c ? { ...c, vehicle: L.C ? vehicleOfPrac(c.practitionerId, data, date) : null } : c)
+  const sug = suggestFor(v, ctx)
+  const needed = L.service.get(v.serviceId)?.kitIds ?? []
+  return {
+    ...visitRow(v, L), closing: homeCareClosing(s, v.branchId), suggestion: sug && withVehicle(candidateView(sug, L)),
+    candidates: candidatesFor(v, ctx).map((c) => withVehicle(candidateView(c, L))),
+    kit: L.C && needed.length ? kitFor(needed[0], needed, L) : null, // «فيها {kitShort}»
+  }
+}
+/** assignRowOf for visit `id` when it is awaiting and the role may dispatch, else null (Visits row menu «وزّعها»). */
+export async function assignRowFor(s, id) {
+  if (!canReadHomeCare(s) || !can(s.role, 'dispatch')) return null
+  const data = await readHomeCare()
+  const v = scopedVisits(s, data).find((x) => x.id === id)
+  if (!v || v.status !== 'awaiting-assignment') return null
+  const L = lookupsWithCoverage(s, data, v.date)
+  const ctx = { practitioners: scopedPracs(s, data), visits: data.visits, districts: data.districts, now: nowFor(s.settings) }
+  return assignRowOf(s, v, { data, L, ctx, date: v.date })
+}
+
 export async function homeCareToday(s) {
   if (!canReadHomeCare(s) || !can(s.role, 'dispatch')) return null
   const data = await readHomeCare()
@@ -209,20 +234,7 @@ export async function homeCareToday(s) {
   const vehicleCards = L.C ? vehicleCardsOf(L, data, date) : []
   kpis.vehiclesOut = vehicleCards.filter((c) => c.status === 'route' || c.status === 'visit').length
   kpis.vehiclesTotal = vehicleCards.length
-  const withVehicle = (c) => {
-    if (!c) return c
-    const veh = L.C ? vehicleOfPrac(c.practitionerId, data, date) : null
-    return { ...c, vehicle: veh }
-  }
-  const awaiting = awaitingRaw.map((v) => {
-    const sug = suggestFor(v, ctx)
-    const needed = L.service.get(v.serviceId)?.kitIds ?? []
-    return {
-      ...visitRow(v, L), closing: homeCareClosing(s, v.branchId), suggestion: sug && withVehicle(candidateView(sug, L)),
-      candidates: candidatesFor(v, ctx).map((c) => withVehicle(candidateView(c, L))),
-      kit: L.C && needed.length ? kitFor(needed[0], needed, L) : null, // «فيها {kitShort}»
-    }
-  })
+  const awaiting = awaitingRaw.map((v) => assignRowOf(s, v, { data, L, ctx, date }))
   const assigned = rows.filter((v) => v.status !== 'awaiting-assignment' && v.status !== 'cancelled').sort((a, b) => toMin(a.time) - toMin(b.time) || a.id.localeCompare(b.id)).map((v) => visitRow(v, L))
   const practitioners = pracs.filter((p) => canReceive(p, date) || rows.some((v) => v.practitionerId === p.id)).map((p) => pracCard(p, data, date))
   const branch = data.districts.find((d) => d.id === (s.branch?.districtId ?? s.branch?.id ?? 'aziziyah')) ?? data.districts.find((d) => d.id === 'aziziyah')
@@ -407,6 +419,8 @@ export async function visitDetail(s, id) {
     },
     reasons,
     vehicle: vehicleCardOf(s, v, L, data),
+    // Awaiting + dispatch role: the Assign dialog's row («وزّعها» replaces «بدّل الممارس», code-side addition).
+    assign: roleCancel && status === 'awaiting-assignment' ? assignRowOf(s, v, { data, L: v.date === date ? L : lookupsWithCoverage(s, data, v.date), ctx, date: v.date }) : null,
   }
 }
 /**

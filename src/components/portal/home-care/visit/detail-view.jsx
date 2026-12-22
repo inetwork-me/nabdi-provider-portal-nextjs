@@ -31,6 +31,7 @@ import { useRouteTop } from '@/components/portal/pages/route-top'
 import { SendToPatient } from '@/components/portal/send-to-patient'
 import { VisitTimeline } from '@/components/portal/visit-timeline'
 import { MapPlaceholder, PractitionerAvatar, VisitStatusBadge } from '@/components/portal/home-care/shared'
+import { AssignDialog } from '@/components/portal/home-care/dispatch/assign-dialog'
 import { CancelVisitAlert, MessageDialog, SubstituteDialog, useCallPractitioner, useSendTrackingLink } from './overlays'
 import { useChannelList, useChannelRows, useNames } from './format'
 import { VisitVehicleCard } from './vehicle-card'
@@ -77,8 +78,9 @@ function useReasonText(patientSex) {
 
 /* ---------------- Page top ---------------- */
 
-function VisitTop({ visit, reasons, onCancel, onSubstitute }) {
+function VisitTop({ visit, reasons, onCancel, onSubstitute, onAssign }) {
   const top = useRouteTop({ crumbLabel: visit.id })
+  const tv = useTranslations('homeCare.visits')
   const why = useReasonText(sexOf(visit.patient))
   if (!top) return null
   const base = top.actions ?? {}
@@ -89,12 +91,15 @@ function VisitTop({ visit, reasons, onCancel, onSubstitute }) {
     disabledReason: why.cancel(reasons.cancel),
     variant: 'destructive', // ⋯ menu row only (the full button stays Outline)
   }
-  const primary = base.primary && {
-    ...base.primary,
-    href: undefined,
-    onClick: onSubstitute,
-    disabledReason: why.substitute(reasons.substitute),
-  }
+  // Awaiting visit + dispatch role (code-side addition): «وزّعها» opens the Assign dialog instead of «بدّل الممارس».
+  const primary = onAssign
+    ? { ...(base.primary ?? {}), href: undefined, label: tv('menu.assign'), icon: 'user-add', onClick: onAssign, disabled: false, disabledReason: null }
+    : base.primary && {
+        ...base.primary,
+        href: undefined,
+        onClick: onSubstitute,
+        disabledReason: why.substitute(reasons.substitute),
+      }
   return (
     <>
       <PageCrumbs items={top.crumbs} />
@@ -455,7 +460,7 @@ export function VisitDetailView({ detail }) {
   const pathname = usePathname()
   const canChangeVehicle = Boolean(detail.vehicle && detail.rights?.changeVehicle)
   // ?changeVehicle (notification «غيّر المركبة») opens the dialog once on load.
-  const [open, setOpen] = React.useState(() => (canChangeVehicle && search?.get('changeVehicle') ? 'vehicle' : null)) // 'cancel' | 'substitute' | 'message' | 'vehicle'
+  const [open, setOpen] = React.useState(() => (canChangeVehicle && search?.get('changeVehicle') ? 'vehicle' : null)) // 'cancel' | 'substitute' | 'message' | 'vehicle' | 'assign'
   const visit = {
     ...detail.visit,
     patient: detail.patient ?? detail.visit.patient,
@@ -467,7 +472,7 @@ export function VisitDetailView({ detail }) {
   }
   return (
     <>
-      <VisitTop visit={visit} reasons={detail.reasons} onCancel={() => setOpen('cancel')} onSubstitute={() => setOpen('substitute')} />
+      <VisitTop visit={visit} reasons={detail.reasons} onCancel={() => setOpen('cancel')} onSubstitute={() => setOpen('substitute')} onAssign={detail.assign ? () => setOpen('assign') : undefined} />
       <PendingAlert detail={detail} />
       <SubstituteEndedAlert detail={detail} />
       {/* Below lg both columns become `contents`: Map · Timeline · Patient · Practitioner · Vehicle · Send (Figma 2027:3486). */}
@@ -495,6 +500,7 @@ export function VisitDetailView({ detail }) {
       </div>
       <SubstituteDialog visit={visit} open={open === 'substitute'} onOpenChange={set('substitute')} />
       <CancelVisitAlert visit={visit} open={open === 'cancel'} onOpenChange={set('cancel')} />
+      {detail.assign && <AssignDialog key={detail.assign.id} row={detail.assign} open={open === 'assign'} onClose={() => setOpen(null)} />}
       <MessageDialog visit={visit} open={open === 'message'} onOpenChange={set('message')} />
       {canChangeVehicle && (
         <ChangeVehicleDialog

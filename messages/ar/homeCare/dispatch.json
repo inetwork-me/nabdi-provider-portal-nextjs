@@ -111,7 +111,8 @@
       "changePractitioner": "بدّل الممارس",
       "sendTracking": "أرسل رابط التتبع",
       "cancel": "ألغِ الزيارة",
-      "changeVehicle": "غيّر المركبة"
+      "changeVehicle": "غيّر المركبة",
+      "assign": "وزّعها"
     },
     "noResults": {
       "title": "ما لقينا زيارات",

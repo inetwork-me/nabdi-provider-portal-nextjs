@@ -33,6 +33,8 @@ export function VisitRowMenu({ row, vehicles = false }) {
   const canLink = (role === undefined || access(role, 'track-visit') !== 'none') && LIVE.includes(row.status)
   const canChangeVehicle = allowed(role, { flow: 'vehicle-change' }) && LIVE.includes(row.status)
   const canCancel = allowed(role, { flow: 'dispatch' }) && ['awaiting-assignment', ...LIVE].includes(row.status)
+  // Code-side addition: an awaiting visit can be assigned from here too (same Assign dialog as Daily dispatch).
+  const canAssign = allowed(role, { flow: 'dispatch' }) && row.status === 'awaiting-assignment'
 
   const sendLink = () => link.send(row)
 
@@ -46,7 +48,8 @@ export function VisitRowMenu({ row, vehicles = false }) {
       }
       items={[
         { key: 'open', label: tv('menu.open'), icon: 'eye', onSelect: () => router.push(`/home-care/visits/${row.id}`) },
-        { key: 'substitute', label: tv('menu.changePractitioner'), icon: 'arrow-swap-horizontal', disabled: !canSubstitute, onSelect: () => overlays.substitute(row) },
+        canAssign && { key: 'assign', label: tv('menu.assign'), icon: 'user-add', onSelect: () => overlays.assign(row) },
+        !canAssign && { key: 'substitute', label: tv('menu.changePractitioner'), icon: 'arrow-swap-horizontal', disabled: !canSubstitute, onSelect: () => overlays.substitute(row) },
         vehicles && { key: 'vehicle', label: tv('menu.changeVehicle'), icon: 'car', disabled: !canChangeVehicle, onSelect: () => overlays.changeVehicle(row) },
         { key: 'link', label: tv('menu.sendTracking'), icon: 'send-2', disabled: !canLink || link.pending, onSelect: sendLink },
         { key: 'cancel', label: tv('menu.cancel'), icon: 'close-circle', variant: 'destructive', disabled: !canCancel, onSelect: () => overlays.cancel(row) },

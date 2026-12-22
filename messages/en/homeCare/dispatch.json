@@ -111,7 +111,8 @@
       "changePractitioner": "Change practitioner",
       "sendTracking": "Send tracking link",
       "cancel": "Cancel visit",
-      "changeVehicle": "Change vehicle"
+      "changeVehicle": "Change vehicle",
+      "assign": "Assign"
     },
     "noResults": {
       "title": "No visits found",
