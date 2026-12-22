@@ -191,3 +191,12 @@ describe('kit rows (D6)', () => {
     expect(kitShortId('iv-kit', ['iv-kit'])).toBe('iv-kit')
   })
 })
+
+describe('kit check ties (demo clock stands still)', () => {
+  it('two checks at the same minute: the one written last wins', async () => {
+    const { latestKitCheck } = await import('@/lib/domain/coverage')
+    const at = '2026-12-13T10:40:00+03:00'
+    const rows = [{ vehicleCode: 'HC-04', date: '2026-12-13', at, items: { 'iv-kit': 'ok' } }, { vehicleCode: 'HC-04', date: '2026-12-13', at, items: { 'iv-kit': 'missing' } }]
+    expect(latestKitCheck(rows, 'HC-04', '2026-12-13').items['iv-kit']).toBe('missing')
+  })
+})

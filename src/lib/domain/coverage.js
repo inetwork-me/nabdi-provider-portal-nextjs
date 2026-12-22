@@ -65,9 +65,13 @@ export function docsDue(vehicle, today, within = DOC_DUE_DAYS) {
 /** The vehicle's row for `date` in vehicleDays (or null). */
 export const dayOf = (days, code, date) => (days ?? []).find((d) => d.vehicleCode === code && d.date === date) ?? null
 
-/** Today's latest kit check of a vehicle (by `at`), or null. */
+/** Today's latest kit check of a vehicle (by `at`; on equal times the one written last wins — the demo clock stands still), or null. */
 export function latestKitCheck(kitChecks, code, date) {
-  return (kitChecks ?? []).filter((c) => c.vehicleCode === code && c.date === date).sort((a, b) => String(b.at).localeCompare(String(a.at)))[0] ?? null
+  let best = null
+  for (const c of kitChecks ?? []) {
+    if (c.vehicleCode === code && c.date === date && (!best || String(c.at) >= String(best.at))) best = c
+  }
+  return best
 }
 /**
  * Each of the vehicle's kits on `date`: 'ok' (today's latest check says ok) · 'missing' (flagged) · 'unchecked' (no

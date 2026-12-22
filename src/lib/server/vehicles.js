@@ -2,7 +2,7 @@ import 'server-only'
 import { nowFor } from './clock'
 import { can } from '@/lib/domain/roles'
 import { fromMin, hhmmOf, SERVICE_KEY } from '@/lib/domain/homecare'
-import { DOC_KEYS, VEHICLE_STATUSES, VEHICLE_TYPES, VISITS_PER_DAY, docsDue, nextVehicleCode } from '@/lib/domain/coverage'
+import { DOC_KEYS, VEHICLE_STATUSES, VEHICLE_TYPES, VISITS_PER_DAY, docsDue, latestKitCheck, nextVehicleCode } from '@/lib/domain/coverage'
 import { plateSearchText } from '@/lib/domain/plate'
 import { homeCareClosing } from './homecare-actions'
 import { hcScope, lookupsWithCoverage, ownPractitioner, readHomeCare, requireHomeCare, requireHomeCareTab, vehicleAccess } from './homecare'
@@ -146,7 +146,7 @@ export async function vehicleDetail(s, code) {
   if (base?.pin) pins.push({ key: 'base', kind: 'base', x: base.pin.x, y: base.pin.y, label: true })
   for (const r of routeRows) if (r.pin && !['done', 'cancelled', 'not-home'].includes(r.status)) pins.push({ key: r.visitId, kind: 'stop', x: r.pin.x, y: r.pin.y, label: String(r.no), name: r.patient?.name ?? null })
   if (source?.location?.pin && (b.status === 'route' || b.status === 'visit')) pins.push({ key: v.code, kind: 'vehicle', x: source.location.pin.x, y: source.location.pin.y, label: v.code })
-  const check = [...(data.kitChecks ?? [])].filter((c) => c.vehicleCode === v.code && c.date === date).sort((x, y) => String(y.at).localeCompare(String(x.at)))[0] ?? null
+  const check = latestKitCheck(data.kitChecks ?? [], v.code, date)
   const docs = docsOf(v, date)
   const nearest = docs.filter((d) => d.due).sort((x, y) => x.daysLeft - y.daysLeft)[0] ?? null
   return {
