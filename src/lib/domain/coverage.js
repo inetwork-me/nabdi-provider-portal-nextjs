@@ -82,6 +82,12 @@ export function kitStates(vehicle, kitChecks, date) {
   return Object.fromEntries((vehicle?.kitIds ?? []).map((k) => [k, check?.items?.[k] === 'ok' ? 'ok' : check?.items?.[k] === 'missing' ? 'missing' : 'unchecked']))
 }
 export const kitsOnBoard = (vehicle, kitChecks, date) => new Set(Object.entries(kitStates(vehicle, kitChecks, date)).filter(([, s]) => s === 'ok').map(([k]) => k))
+/**
+ * Kits that count for coverage on `date`: today = only what today's check says ok; any other day nobody has checked
+ * yet, so the kits the vehicle carries count (the morning check decides on the day).
+ */
+export const kitsOkOn = (vehicle, kitChecks, date, now) =>
+  now && String(now).slice(0, 10) !== date ? new Set(vehicle?.kitIds ?? []) : kitsOnBoard(vehicle, kitChecks, date)
 
 /** May this person do the service? Drivers never count. */
 export const canDoService = (prac, serviceId) => Boolean(prac && prac.type !== 'driver' && (prac.serviceIds ?? []).includes(serviceId))
@@ -219,7 +225,7 @@ export function coverageForDate(ctx) {
     const drivesId = day?.location?.practitionerId ?? crew[0]?.id ?? null
     const startGrid = pracById.get(drivesId)?.location?.grid ?? null
     const etas = routeEtas(route, { districts, now, date, startGrid })
-    const kitsOk = kitsOnBoard(vehicle, kitChecks, date)
+    const kitsOk = kitsOkOn(vehicle, kitChecks, date, now)
     for (const v of route) {
       const cov = coverageOf(v, { vehicle, kitsOk, crew, service: svc.get(v.serviceId), eta: etas.get(v.id), date })
       if (cov) byVisit.set(v.id, cov)
@@ -293,7 +299,7 @@ export function vehicleCandidates(visit, ctx) {
       const drivesId = day?.location?.practitionerId ?? crew[0]?.id ?? null
       const startGrid = practitioners.find((p) => p.id === drivesId)?.location?.grid ?? null
       const etas = routeEtas(ordered, { districts, now, date, startGrid })
-      const coverage = coverageOf(moved, { vehicle, kitsOk: kitsOnBoard(vehicle, kitChecks, date), crew, service, eta: etas.get(visit.id), date })
+      const coverage = coverageOf(moved, { vehicle, kitsOk: kitsOkOn(vehicle, kitChecks, date, now), crew, service, eta: etas.get(visit.id), date })
       const reason = !crew.length ? 'off' : coverage.missing
       return { code: vehicle.code, ok: coverage.state === 'covered' || coverage.state === 'late', reason: coverage.state === 'covered' || coverage.state === 'late' ? null : reason, coverage, crew }
     })

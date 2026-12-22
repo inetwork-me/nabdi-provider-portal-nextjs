@@ -90,8 +90,18 @@ export function ChangeVehicleDialog({ open, onOpenChange, visit, onDone }) {
       return t('reason.current')
     }
     if (c.reason === 'maintenance') return t('reason.maintenance', { date: hijriShort(c.outOfService?.until, locale) })
+    // Kit + crew together when both fail (Figma: «ما فيها عدة المحلول، وطاقمها علاج طبيعي»); service alone otherwise.
+    const ch = c.coverage?.checks
+    if (ch && c.crew?.length && (ch.kit === false || ch.crew === false)) {
+      const fields = [...new Set(c.crew.map((p) => p.profession).filter((p) => p && t.has(`reason.field.${p}`)))]
+      const crewText = fields.length === 1 ? t('reason.crewField', { field: t(`reason.field.${fields[0]}`) }) : t('reason.crew')
+      const k = kitText(c.kit, locale) || kit
+      if (ch.kit === false && ch.crew === false) return t('reason.pair', { a: t('reason.kit', { kit: k }), b: crewText })
+      if (ch.kit === false) return t('reason.kit', { kit: k })
+      return crewText
+    }
     if (c.reason === 'service') return t('reason.service', { service: svcNo })
-    if (c.reason === 'kit') return t('reason.kit', { kit })
+    if (c.reason === 'kit') return t('reason.kit', { kit: kitText(c.kit, locale) || kit })
     if (c.reason === 'crew') return t('reason.crew')
     return t('reason.off')
   }
@@ -103,7 +113,7 @@ export function ChangeVehicleDialog({ open, onOpenChange, visit, onDone }) {
   }
   const metaOf = (c) => {
     const p = c.crew.find((x) => x.id === c.practitionerId)
-    const vals = { kit, name: firstName(p?.name, locale), sex: p?.sex ?? 'm', eta: time12(c.coverage?.eta, locale), n: c.coverage?.lateMin ?? 0 }
+    const vals = { kit: kitText(c.kit, locale) || kit, name: firstName(p?.name, locale), sex: p?.sex ?? 'm', eta: time12(c.coverage?.eta, locale), n: c.coverage?.lateMin ?? 0 }
     return c.coverage?.state === 'late' ? t('canMetaLate', vals) : t('canMeta', vals)
   }
 
@@ -125,7 +135,9 @@ export function ChangeVehicleDialog({ open, onOpenChange, visit, onDone }) {
     }
   }
 
-  const sameEta = sel && cov?.eta && sel.coverage?.eta === cov.eta
+  // Same as the server: told only when the arrival time changes (no vehicle before → always told).
+  const etaNow = data && 'etaBefore' in data ? data.etaBefore : cov?.eta
+  const sameEta = sel && etaNow && sel.coverage?.eta === etaNow
   const desc = visit ? t('desc', { visitId: id, patient: pick(visit.patient?.name, locale), service: pick(visit.serviceName, locale), time: time12(visit.time, locale) }) : ''
 
   return (

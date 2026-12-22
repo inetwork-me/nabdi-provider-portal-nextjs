@@ -89,6 +89,8 @@ export function lookups(data) {
 export function lookupsWithCoverage(s, data, date) {
   const L = lookups(data)
   L.C = vehicleAccess(s) === 'none' ? null : coverageFor(data, { date, now: nowFor(s.settings), branchIds: hcScope(s) })
+  // The «HC-01 can cover it» fix line is for people who can change vehicles (not the field role).
+  L.withFix = vehicleAccess(s) === 'full'
   return L
 }
 const districtOf = (L, id) => {
@@ -139,7 +141,7 @@ export function visitRow(v, L) {
     trackingSentAt: v.trackingSentAt ?? null,
     // v1.2: the vehicle (code + type + plate) and today's coverage (null on other dates / cancelled / not-home / no access).
     vehicleCode: v.vehicleCode ?? null, vehicle: vehicleSlim(L.vehicle?.get(v.vehicleCode)),
-    coverage: L.C && v.date === L.C.ctx.date ? coverageView(v, L.C, L) : null,
+    coverage: L.C && v.date === L.C.ctx.date ? coverageView(v, L.C, L, { withFix: L.withFix !== false }) : null,
   }
 }
 /** Branches of the session scope where Home care is on, or off but still closing down (S5, M3). */
@@ -422,7 +424,7 @@ function vehicleCardOf(s, v, L, data) {
   const startedAt = b?.day?.startedAt ?? null
   return {
     ...(vehicleSlim(veh) ?? { code: null }), driver: whoView(driverId, L), startedAt,
-    coverage: L.C && v.date === L.C.ctx.date ? coverageView(v, L.C, L) : null,
+    coverage: L.C && v.date === L.C.ctx.date ? coverageView(v, L.C, L, { withFix: L.withFix !== false }) : null,
     own: a === 'own', href: veh && (a === 'full' || a === 'own') ? `/home-care/vehicles/${veh.code}` : null,
   }
 }

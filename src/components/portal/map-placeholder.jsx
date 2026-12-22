@@ -19,7 +19,8 @@ export const PIN_KINDS = {
   branch: { icon: 'hospital', bg: 'bg-primary', label: { ar: 'الفرع', en: 'Branch' } },
   // v1.2 vehicles: a vehicle is a rounded square (label = its code); a route stop shows its number; base = «المقر».
   vehicle: { icon: 'car', bg: 'bg-primary', square: true, label: { ar: 'مركبة', en: 'Vehicle' } },
-  stop: { icon: null, bg: 'bg-warning', label: { ar: 'محطة', en: 'Stop' } },
+  // Figma: the current stop is blue, later stops grey.
+  stop: { icon: null, bg: 'bg-muted-foreground', label: { ar: 'محطة', en: 'Stop' } },
   base: { icon: 'hospital', bg: 'bg-primary', label: { ar: 'المقر', en: 'Base' } },
 }
 
@@ -57,7 +58,7 @@ export function MapPlaceholder({ pins = [], height = 280, legend, stats, ariaLab
               className={cn('absolute flex -translate-y-1/2 items-center gap-1', p.x > 78 ? 'flex-row-reverse translate-x-[calc(-100%+0.75rem)]' : '-translate-x-3')}
               style={{ left: `${p.x}%`, top: `${p.y}%` }}
             >
-              <span className={cn('flex size-6 items-center justify-center text-primary-foreground ring-2 ring-card', k.square ? 'rounded-md' : 'rounded-full', p.late && p.kind === 'vehicle' ? 'bg-destructive' : k.bg)}>
+              <span className={cn('flex size-6 items-center justify-center text-primary-foreground ring-2 ring-card', k.square ? 'rounded-md' : 'rounded-full', p.late && p.kind === 'vehicle' ? 'bg-destructive' : p.current && p.kind === 'stop' ? 'bg-info' : k.bg)}>
                 {k.icon ? <Icon name={k.icon} size={14} /> : <span className="type-caption font-semibold">{p.label}</span>}
               </span>
               {text && (

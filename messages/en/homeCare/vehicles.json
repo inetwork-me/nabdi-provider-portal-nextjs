@@ -181,7 +181,14 @@
       "kit": "No {kit}",
       "crew": "Its crew can’t do it",
       "off": "No crew today",
-      "maintenance": "Maintenance until {date}"
+      "maintenance": "Maintenance until {date}",
+      "crewField": "its crew is {field}",
+      "pair": "{a}, and {b}",
+      "field": {
+        "nurse": "nursing",
+        "physio": "physiotherapy",
+        "phlebotomist": "phlebotomy"
+      }
     },
     "noneCan": "No other vehicle can cover it today.",
     "noteSame": "{patient}’s time stays the same, so we won’t message {sex, select, f {her} other {him}}.",

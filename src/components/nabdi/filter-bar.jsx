@@ -59,6 +59,7 @@ export function filterChips(items) {
  * labels: optional copy overrides { reset, clearAll } (e.g. the page's own "Reset filters").
  * activeCount: the number on the compact Filters button (default = chips.length; pass the non-default filters when
  *   the chips start all selected). compactChipsOnly: the compact active row shows the chips only (Bookings List 768).
+ * searchRowBelowLg: between md and lg the search takes its own row and the controls sit under it (Visits EN 768 2037:8683).
  */
 export function FilterBar({
   search,
@@ -73,6 +74,7 @@ export function FilterBar({
   labels,
   activeCount,
   compactChipsOnly = false,
+  searchRowBelowLg = false,
   className,
 }) {
   const locale = useLocale()
@@ -98,10 +100,10 @@ export function FilterBar({
     <div data-slot="filter-bar" className={cn('flex flex-col gap-3', className)}>
       {/* Desktop */}
       <div className={cn(desktopCls, 'flex-col gap-3')}>
-        <div className="flex items-center gap-2">
-          <div className="min-w-0 flex-1">{searchEl}</div>
+        <div className={cn('flex items-center gap-2', searchRowBelowLg && 'max-lg:flex-wrap')}>
+          <div className={cn('min-w-0 flex-1', searchRowBelowLg && 'max-lg:basis-full')}>{searchEl}</div>
           {slots.map((c, i) => (
-            <div key={i} className={cn('shrink-0', slotClassNames[i])}>
+            <div key={i} className={cn('shrink-0', searchRowBelowLg && 'max-lg:min-w-0 max-lg:flex-1 max-lg:[&_[data-slot=select-trigger]]:w-full! max-lg:[&>div]:flex-1', slotClassNames[i])}>
               {c}
             </div>
           ))}

@@ -62,6 +62,8 @@ function OosForm({ vehicle, today, onClose }) {
   const visits = preview?.visits ?? []
   const moves = preview?.moves ?? []
   const unplaced = (preview?.unplaced ?? []).map((id) => visits.find((v) => v.visitId === id)).filter(Boolean)
+  // Nothing can take them → «خلّها عليها» is the only choice (the move row is disabled).
+  const modeNow = preview && !moves.length ? 'keep' : mode
   const movesText = moves.map((m) => `${pick(m.patient?.name, locale)} ${time12(m.time, locale)} → ${m.to}`).join(' · ')
 
   const submit = async () => {
@@ -71,7 +73,7 @@ function OosForm({ vehicle, today, onClose }) {
     }
     const res = await run(
       'out-of-service',
-      { code, until, reason, todayVisits: visits.length ? mode : 'keep' },
+      { code, until, reason, todayVisits: visits.length ? modeNow : 'keep' },
       {
         success: (r) => {
           const n = r.moved?.length ?? 0
@@ -139,7 +141,7 @@ function OosForm({ vehicle, today, onClose }) {
         {visits.length > 0 && (
           <fieldset className="flex flex-col gap-3">
             <legend className="mb-3 type-label-sm text-foreground">{t('today')}</legend>
-            <RadioGroup value={mode} onValueChange={setMode} className="gap-3">
+            <RadioGroup value={modeNow} onValueChange={setMode} className="gap-3">
               <ChoiceRow
                 control="radio"
                 value="move"

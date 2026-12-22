@@ -76,6 +76,9 @@ function KitForm({ detail, today, onClose }) {
   const day = hijriDay(today, locale)
   const type = th(`vehicle.type.${detail.vehicle.type}`)
   const firstKit = missingRows[0]?.kit
+  // The kit each affected visit needs (not just the first one ticked off).
+  const kitOfVisit = (x) => missingRows.find((k) => k.ids.includes(x.kitId))?.kit ?? firstKit
+  const kitsOfVisits = (xs) => [...new Set(xs.map((x) => kitText(kitOfVisit(x), locale)).filter(Boolean))].join(locale === 'ar' ? '، ' : ', ')
   const last = detail.lastCheck
 
   const back = () => {
@@ -100,12 +103,12 @@ function KitForm({ detail, today, onClose }) {
 
   const warning =
     visits.length === 1
-      ? t('flagged.warningOne', { patient: pick(visits[0].patient?.name, locale), time: time12(visits[0].time, locale), kit: kitText(firstKit, locale) })
+      ? t('flagged.warningOne', { patient: pick(visits[0].patient?.name, locale), time: time12(visits[0].time, locale), kit: kitText(kitOfVisit(visits[0]), locale) })
       : visits.length > 1
         ? t('flagged.warningMany', {
             n: visits.length,
             list: visits.map((v) => `${pick(v.patient?.name, locale)} ${time12(v.time, locale)}`).join('، '),
-            kit: kitText(firstKit, locale),
+            kit: kitsOfVisits(visits),
           })
         : null
 

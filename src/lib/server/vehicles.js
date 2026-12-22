@@ -19,12 +19,12 @@ const today = (s) => nowFor(s.settings).slice(0, 10)
 const STATUS_FILTERS = ['all', ...VEHICLE_STATUSES]
 const TYPE_FILTERS = ['all', ...VEHICLE_TYPES]
 
-/** Home services of the scope (the Add / Edit sheet «الخدمات اللي تغطيها», Services filter): [{ id, key, name, status, kitIds }]. */
+/** Home services of the scope (the Add / Edit sheet «الخدمات اللي تغطيها», Services filter): [{ id, branchId, key, name, status, kitIds }]. */
 function homeServices(data, branchIds) {
   const ids = new Set(branchIds)
   return data.services
     .filter((x) => x.visitType === 'home' && ids.has(x.branchId) && !x.deletedAt)
-    .map((x) => ({ id: x.id, key: SERVICE_KEY[x.id] ?? null, name: x.name, status: x.status, kitIds: x.kitIds ?? [] }))
+    .map((x) => ({ id: x.id, branchId: x.branchId, key: SERVICE_KEY[x.id] ?? null, name: x.name, status: x.status, kitIds: x.kitIds ?? [] }))
 }
 
 /** One list row / card. */
@@ -40,7 +40,7 @@ function vehicleRow(b, L, date) {
 
 /**
  * vehiclesPage(s, { q, status = 'all', type = 'all', serviceId = 'all' }) →
- * { stats: { out, total, maintenanceCode, covered, withVehicle, attention, late, missing, docsDue, nearestDoc{ code, key, date } | null },
+ * { stats: { out, total, maintenanceCode, covered, withVehicle, attention, late, missing, kitMissing (caption: kit only), docsDue, nearestDoc{ code, key, date } | null },
  *   rows[vehicleRow], total, shown, q, status, type, serviceId,
  *   facets{ statuses, types, services[{ id, key, name }] }, branch{ id, name } | null (caption «فرع العزيزية»),
  *   rights{ add, edit, kitCheck, outOfService }, reasons{ add: null | 'closing' } }
@@ -62,7 +62,7 @@ export async function vehiclesPage(s, { q = '', status = 'all', type = 'all', se
     out: all.filter((b) => b.status === 'route' || b.status === 'visit').length, total: all.length,
     maintenanceCode: all.find((b) => b.status === 'maintenance')?.vehicle.code ?? null,
     covered: covs.filter((c) => c.state === 'covered').length, withVehicle: todays.length,
-    attention: late + missing, late, missing, docsDue: due.length, nearestDoc: due[0] ? { code: due[0].code, key: due[0].key, date: due[0].date } : null,
+    attention: late + missing, late, missing, kitMissing: covs.filter((c) => c.state === 'missing' && c.missing === 'kit').length, docsDue: due.length, nearestDoc: due[0] ? { code: due[0].code, key: due[0].key, date: due[0].date } : null,
   }
   const st = STATUS_FILTERS.includes(status) ? status : 'all'
   const ty = TYPE_FILTERS.includes(type) ? type : 'all'
@@ -144,7 +144,7 @@ export async function vehicleDetail(s, code) {
   const source = data.practitioners.find((p) => p.id === sourceId)
   const pins = []
   if (base?.pin) pins.push({ key: 'base', kind: 'base', x: base.pin.x, y: base.pin.y, label: true })
-  for (const r of routeRows) if (r.pin && !['done', 'cancelled', 'not-home'].includes(r.status)) pins.push({ key: r.visitId, kind: 'stop', x: r.pin.x, y: r.pin.y, label: String(r.no), name: r.patient?.name ?? null })
+  for (const r of routeRows) if (r.pin && !['done', 'cancelled', 'not-home'].includes(r.status)) pins.push({ key: r.visitId, kind: 'stop', x: r.pin.x, y: r.pin.y, label: String(r.no), name: r.patient?.name ?? null, current: r.current })
   if (source?.location?.pin && (b.status === 'route' || b.status === 'visit')) pins.push({ key: v.code, kind: 'vehicle', x: source.location.pin.x, y: source.location.pin.y, label: v.code })
   const check = latestKitCheck(data.kitChecks ?? [], v.code, date)
   const docs = docsOf(v, date)

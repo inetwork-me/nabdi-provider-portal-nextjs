@@ -5,9 +5,9 @@ import { check, patchRow } from './booking-actions'
 import { act, assertHomeCareOn, homeCareReadIds, notifyPatient, patchPlanSession, patientChannels } from './homecare-actions'
 import { addNotification } from './notifications'
 import { outbox } from './schedule-actions'
-import { hhmmOf, initialsOf, maskMobile, normalizeMobile } from '@/lib/domain/homecare'
+import { fromMin, hhmmOf, initialsOf, maskMobile, normalizeMobile } from '@/lib/domain/homecare'
 import {
-  DOC_KEYS, VEHICLE_TYPES, VISITS_PER_DAY, coverageForDate, crewFor, dayOf, etaChanges, kitsOnBoard,
+  DOC_KEYS, VEHICLE_TYPES, VISITS_PER_DAY, coverageForDate, crewFor, dayOf, docsDue, kitShortId, etaChanges, kitsOnBoard,
   nextVehicleCode, outOfServiceOn, routeEtas, routeOf, validReorder, vehicleCandidates, vehicleOfPractitioner, workingCrew,
 } from '@/lib/domain/coverage'
 import { isPlate, normalizeLetters, normalizePlateNumber, samePlate } from '@/lib/domain/plate'
@@ -135,12 +135,29 @@ export function vehicleFields(body, ctx, { s, branchIds, self = null }) {
   }
 }
 
+/**
+ * Raise `vehicle-doc-due` for each of the vehicle's documents due within DOC_DUE_DAYS (expired too), once per
+ * (vehicle, document, date): a new date (renewed) raises again when it is due. Run after Add / Edit (the saved dates).
+ */
+export async function raiseDocsDue(vehicle, { now }) {
+  const due = docsDue(vehicle, now.slice(0, 10))
+  if (!due.length) return []
+  const rows = await readCollection('notifications')
+  const out = []
+  for (const d of due) {
+    if (rows.some((n) => n.kind === 'vehicle-doc-due' && n.ref === vehicle.code && n.data?.doc === d.key && n.data?.date === d.date)) continue
+    out.push(await addNotification({ kind: 'vehicle-doc-due', ref: vehicle.code, branchId: vehicle.branchId, data: { vehicleCode: vehicle.code, doc: d.key, date: d.date, days: d.days } }, { now }))
+  }
+  return out
+}
+
 export async function addVehicle(body, { s, branchIds, now, user }) {
   const ctx = await readVehicleCtx()
   const f = vehicleFields(body, ctx, { s, branchIds })
   assertHomeCareOn(s, f.branchId) // M3: closing down → no new vehicles
   const row = { code: nextVehicleCode(ctx.vehicles), ...f, model: f.model ?? null, extras: [], outOfService: null, createdAt: now, createdBy: user.id }
   await updateCollection('vehicles', (xs) => [...xs, row])
+  await raiseDocsDue(row, { now })
   return { vehicle: row, toast: 'vehicleAdded' }
 }
 
@@ -151,6 +168,7 @@ export async function editVehicle(body, { s, branchIds, now, user, date }) {
   if (f.branchId !== v.branchId) assertHomeCareOn(s, f.branchId)
   let next = null
   await updateCollection('vehicles', (xs) => xs.map((x) => (x.code === v.code ? (next = { ...x, ...f, model: f.model ?? x.model ?? null, updatedAt: now, updatedBy: user.id }) : x)))
+  await raiseDocsDue(next, { now })
   return { vehicle: next, toast: 'vehicleSaved' }
 }
 
@@ -206,10 +224,13 @@ function candidatesView(visit, ctx, opts) {
   const svc = ctx.services.find((x) => x.id === visit.serviceId)
   return vehicleCandidates(visit, c).map((r) => {
     const veh = ctx.vehicles.find((x) => x.code === r.code)
+    // The kit this row is about: the one it lacks, else the service's (pair → one name, D6).
+    const kitId = r.coverage?.missing === 'kit' && r.coverage.what ? r.coverage.what : (svc?.kitIds ?? [])[0] ?? null
+    const k = kitId ? ctx.kits.find((x) => x.id === kitShortId(kitId, svc?.kitIds ?? [])) ?? ctx.kits.find((x) => x.id === kitId) : null
     return {
       code: r.code, type: veh?.type ?? null, ok: r.ok, reason: r.reason, coverage: r.coverage,
       crew: r.crew.map((p) => ({ id: p.id, name: p.name, sex: p.sex, profession: p.profession ?? null })),
-      practitionerId: r.ok ? crewFor(visit, r.crew) : null, kitId: (svc?.kitIds ?? [])[0] ?? null,
+      practitionerId: r.ok ? crewFor(visit, r.crew) : null, kitId, kit: k ? { name: k.name, short: k.short ?? k.name } : null,
       outOfService: veh && outOfServiceOn(veh, visit.date) ? { until: veh.outOfService?.until ?? null } : null,
     }
   })
@@ -231,12 +252,17 @@ export async function changeVehicle(body, { s, branchIds, now, user }) {
   check(['assigned', 'on-the-way'].includes(v.status), 'wrongStatus')
   const opts = { date: v.date, now }
   const candidates = candidatesView(v, ctx, opts)
-  if (body.check) return { candidates, current: { code: v.vehicleCode ?? null, practitioner: pracName(ctx, v.practitionerId) } }
+  const before = allEtas(ctx, { ...opts, branchIds: [v.branchId] })
+  if (body.check) {
+    // etaBefore: the arrival time the patient has now (null = no vehicle → any time is news); the dialog's note compares to it.
+    const b = before.get(v.id)
+    const etaBefore = b?.etaMin != null && v.date === date ? fromMin(b.etaMin) : null
+    return { candidates, current: { code: v.vehicleCode ?? null, practitioner: pracName(ctx, v.practitionerId) }, etaBefore }
+  }
   check(typeof body.vehicleCode === 'string')
   const target = candidates.find((r) => r.code === body.vehicleCode)
   check(target, 'notFound')
   if (!target.ok) throw new ActionError('cantCover', 409, { reason: target.reason })
-  const before = allEtas(ctx, { ...opts, branchIds: [v.branchId] })
   const pid = target.practitionerId ?? v.practitionerId
   const moved = { ...v, vehicleCode: target.code, practitionerId: pid }
   const after = allEtas({ ...ctx, visits: ctx.visits.map((x) => (x.id === v.id ? moved : x)) }, { ...opts, branchIds: [v.branchId] })
@@ -252,6 +278,10 @@ export async function changeVehicle(body, { s, branchIds, now, user }) {
   }
   // Only this patient's time can change here (other stops on both routes keep theirs unless the move shifts them).
   const changes = etaChanges(before, after).filter((c) => date === v.date)
+  // No vehicle before → no ETA before: the patient only knew the visit time, so the first ETA is news too.
+  if (date === v.date && !etaBefore && etaAfter?.etaMin != null && !etaAfter.locked && !changes.some((c) => c.visitId === v.id)) {
+    changes.push({ visitId: v.id, from: String(v.time).slice(0, 5), to: fromMin(etaAfter.etaMin) })
+  }
   const told = await tellEtaChanges(changes, ctx, { now, by: user.id })
   const { code, ...safe } = row
   void code
@@ -295,7 +325,7 @@ export async function reorderRoute(body, { s, branchIds, now, user }) {
 /**
  * out-of-service { code, until (ISO, today or later), reason (OOS_REASONS), todayVisits: 'move' | 'keep', check? }
  * (flow vehicle-add). check → { visits[{ visitId, time, patient }], moves[{ visitId, time, patient, to, eta, practitionerId }],
- * unplaced[visitId] } (today's not-started visits on it; the best covering vehicle each, in time order, as they go).
+ * unplaced[visitId] } (today's assigned and on-the-way visits on it; the best covering vehicle each, in time order, as they go).
  * Run: vehicle.outOfService set; 'move' → moves applied (practitioner follows the crew), ETA changes told;
  * 'keep' (or nothing covers) → those visits lose their vehicle («بدون مركبة») and `vehicle-out-of-service` is raised.
  * 409 wrongStatus when already out of service. → { vehicle, moved, kept, told, toast: 'vehicleOutOfService' }
@@ -310,7 +340,7 @@ export async function outOfService(body, { s, branchIds, now, user }) {
   check(['move', 'keep'].includes(body.todayVisits))
   const out = { ...v, outOfService: { until: body.until, reason: body.reason, todayVisits: body.todayVisits, by: user.id, at: now } }
   let work = { ...ctx, vehicles: ctx.vehicles.map((x) => (x.code === v.code ? out : x)) }
-  const mine = ctx.visits.filter((x) => x.vehicleCode === v.code && x.date === date && x.status === 'assigned').sort((a, b) => a.time.localeCompare(b.time))
+  const mine = ctx.visits.filter((x) => x.vehicleCode === v.code && x.date === date && ['assigned', 'on-the-way'].includes(x.status)).sort((a, b) => a.time.localeCompare(b.time))
   const visits = mine.map((x) => ({ visitId: x.id, time: x.time, patient: patientName(ctx, x.patientId) }))
   const moves = []
   const unplaced = []
@@ -336,7 +366,10 @@ export async function outOfService(body, { s, branchIds, now, user }) {
       ...x, vehicleCode: m.to, practitionerId: m.practitionerId,
       activity: [...(x.activity ?? []), act('vehicle-changed', now, user.id, { from: v.code, to: m.to, practitionerFrom: prev.practitionerId, practitionerTo: m.practitionerId, reason: 'out-of-service' })],
     }))
-    if (m.practitionerId !== prev.practitionerId) await patchPlanSession(row, (sx) => ({ ...sx, practitionerId: m.practitionerId, visitId: row.id }))
+    if (m.practitionerId !== prev.practitionerId) {
+      await patchPlanSession(row, (sx) => ({ ...sx, practitionerId: m.practitionerId, visitId: row.id }))
+      await outbox([{ at: now, kind: 'visit-assigned-practitioner', ref: m.visitId, to: { practitionerId: m.practitionerId }, channels: ['app'] }])
+    }
   }
   for (const id of kept) {
     await patchRow('visits', id, (x) => ({ ...x, vehicleCode: null, activity: [...(x.activity ?? []), act('vehicle-removed', now, user.id, { from: v.code, reason: 'out-of-service' })] }))
@@ -371,15 +404,19 @@ export async function backInService(body, { s, branchIds, now, user }) {
 export function vehicleForAssign(visit, prac, ctx, { now, wanted }) {
   const date = visit.date
   const svc = ctx.services.find((x) => x.id === visit.serviceId)
-  const carries = (veh) => {
+  const hasKit = (veh) => {
     if (!veh || outOfServiceOn(veh, date) || !(veh.serviceIds ?? []).includes(visit.serviceId)) return false
     const ok = kitsOnBoard(veh, ctx.kitChecks, date)
     return (svc?.kitIds ?? []).every((k) => (veh.kitIds ?? []).includes(k) && (date !== now.slice(0, 10) || ok.has(k)))
   }
+  // The practitioner rides it that day (its working crew) — else they'd be on a vehicle they aren't on.
+  const rides = (veh) => workingCrew(veh, dayOf(ctx.vehicleDays, veh.code, date), ctx.practitioners, date).some((p) => p.id === prac.id)
+  const carries = (veh) => hasKit(veh) && rides(veh)
   if (wanted) {
     const veh = ctx.vehicles.find((x) => x.code === wanted && x.branchId === visit.branchId)
     check(veh, 'notFound')
-    if (!carries(veh)) throw new ActionError('vehicleMissingKit', 409, { vehicleCode: wanted })
+    if (!hasKit(veh)) throw new ActionError('vehicleMissingKit', 409, { vehicleCode: wanted })
+    if (!rides(veh)) throw new ActionError('cantCover', 409, { reason: 'crew', vehicleCode: wanted })
     return veh.code
   }
   const own = vehicleOfPractitioner(prac.id, { vehicles: ctx.vehicles.filter((x) => x.branchId === visit.branchId), days: ctx.vehicleDays, date })
@@ -389,5 +426,8 @@ export function vehicleForAssign(visit, prac, ctx, { now, wanted }) {
 /** Assign dialog preview: the coverage each vehicle would give the visit with `practitionerId` → [{ code, type, ok, reason, coverage, crew }]. */
 export function assignPreview(visit, practitionerId, ctx, { now }) {
   const v = { ...visit, status: 'assigned', practitionerId: practitionerId ?? null, vehicleCode: null }
-  return candidatesView(v, ctx, { date: v.date, now })
+  // Only a vehicle the picked practitioner rides that day can take the visit with them (else: reason 'crew').
+  return candidatesView(v, ctx, { date: v.date, now }).map((r) =>
+    r.ok && practitionerId && !r.crew.some((p) => p.id === practitionerId) ? { ...r, ok: false, reason: 'crew', practitionerId: null } : r,
+  )
 }

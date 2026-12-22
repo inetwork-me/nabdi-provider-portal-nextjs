@@ -219,7 +219,7 @@ export function VehiclesView({ data, gaps = {}, today, defaultBranch }) {
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4 lg:gap-6">
             <StatCard label={t('stats.out')} icon="car" value={s.out} caption={<LtrCodes text={s.maintenanceCode ? t('stats.outSubMaintenance', { total: s.total, code: s.maintenanceCode }) : t('stats.outSub', { total: s.total })} />} />
             <StatCard label={t('stats.covered')} icon="tick-circle" value={s.covered} caption={t('stats.coveredSub', { total: s.withVehicle })} />
-            <StatCard label={t('stats.attention')} icon="danger" value={s.attention} caption={t('stats.attentionSub', { late: s.late, missing: s.missing })} />
+            <StatCard label={t('stats.attention')} icon="danger" value={s.attention} caption={t('stats.attentionSub', { late: s.late, missing: s.kitMissing ?? s.missing })} />
             <StatCard
               label={t('stats.docs')}
               icon="document-text"

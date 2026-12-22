@@ -352,6 +352,7 @@ function KitsCard({ detail }) {
       <ul data-tour="vehicle-kit-last" className="flex flex-col gap-4">
         {detail.kits.map((k) => {
           const missing = k.state === 'missing'
+          const ok = k.state === 'ok'
           const sub = missing
             ? report
               ? t('missing', {
@@ -359,7 +360,7 @@ function KitsCard({ detail }) {
                   time: time12(report.time, locale),
                 })
               : null
-            : last
+            : ok && last
               ? t('last', {
                   time: time12(last.time, locale),
                   name: firstName(last.by?.name, locale),
@@ -368,9 +369,9 @@ function KitsCard({ detail }) {
           return (
             <li key={k.id} className="flex items-start gap-3">
               <Icon
-                name={missing ? 'close-circle' : last ? 'tick-circle' : 'clock'}
+                name={missing ? 'close-circle' : ok ? 'tick-circle' : 'clock'}
                 size={20}
-                className={cn('mt-0.5 shrink-0', missing ? 'text-destructive' : last ? 'text-success' : 'text-muted-foreground')}
+                className={cn('mt-0.5 shrink-0', missing ? 'text-destructive' : ok ? 'text-success' : 'text-muted-foreground')}
               />
               <div className="flex min-w-0 flex-col">
                 <span className="type-label text-foreground">{pick(k.kit?.name, locale)}</span>

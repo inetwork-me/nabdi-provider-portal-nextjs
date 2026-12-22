@@ -137,7 +137,8 @@ describe('actions (brief §9)', () => {
   })
   it('out of service: check shows the moves; move applies them; keep leaves «No vehicle» + notification; back in service', async () => {
     const chk = await call('out-of-service', { code: 'HC-04', until: '2026-12-17', reason: 'maintenance', todayVisits: 'move', check: true })
-    expect(chk.json.visits.map((v) => v.visitId)).toEqual(['NB-HV-4810', 'NB-HV-4826'])
+    // Assigned and on-the-way visits both move (review fix): 4822 is on its way in HC-04.
+    expect(chk.json.visits.map((v) => v.visitId)).toEqual(['NB-HV-4822', 'NB-HV-4810', 'NB-HV-4826'])
     expect(chk.json.moves.find((m) => m.visitId === 'NB-HV-4826')).toMatchObject({ to: 'HC-01' })
     const run = await call('out-of-service', { code: 'HC-04', until: '2026-12-17', reason: 'maintenance', todayVisits: 'move' })
     expect(run.json).toMatchObject({ ok: true, toast: 'vehicleOutOfService' })
@@ -175,6 +176,22 @@ describe('actions (brief §9)', () => {
     expect((await call('assign', { id: 'NB-HV-4823', practitionerId: 'pr-mona' })).json.visit.vehicleCode).toBe('HC-01')
     const auto = await call('auto-assign', {})
     expect(auto.json.assigned.map((x) => [x.id, x.vehicleCode])).toEqual([['NB-HV-4824', 'HC-03'], ['NB-HV-4825', 'HC-02']])
+  })
+  it('review fixes: another day counts the kits a vehicle carries; assign needs the crew; doc-due raised once on save', async () => {
+    // Tomorrow nobody has checked yet: HC-01 still covers 4826 (it carries the IV kit).
+    await updateCollection('visits', (xs) => xs.map((x) => (x.id === 'NB-HV-4826' ? { ...x, date: '2026-12-14' } : x)))
+    const c = await call('change-vehicle', { id: 'NB-HV-4826', check: true })
+    expect(c.json.candidates.find((x) => x.code === 'HC-01')).toMatchObject({ ok: true })
+    // Assign: HC-01 carries the kit but Turki isn't in its crew → refused; the preview marks it 'crew'.
+    const chk = await call('assign', { id: 'NB-HV-4823', practitionerId: 'pr-turki', check: true })
+    expect(chk.json.vehicles.filter((v) => v.ok).every((v) => v.crew.some((p) => p.id === 'pr-turki'))).toBe(true)
+    // Doc due: saving a vehicle whose inspection is 10 days away raises one notification, not two.
+    const body = { type: 'car', plate: { letters: 'ر س ص', number: '77' }, branchId: 'aziziyah', visitsPerDay: 6, serviceIds: ['svc-hhc-nursing'], kitIds: ['nursing-bag'], defaultCrew: [], docs: { registration: '2027-05-01', insurance: '2027-02-01', inspection: '2026-12-23' } }
+    const a = await call('add-vehicle', body)
+    await call('edit-vehicle', { ...body, code: a.json.vehicle.code })
+    const due = (await readCollection('notifications')).filter((n) => n.kind === 'vehicle-doc-due' && n.ref === a.json.vehicle.code)
+    expect(due).toHaveLength(1)
+    expect(due[0].data).toMatchObject({ doc: 'inspection', date: '2026-12-23', days: 10 })
   })
   it('tracking link: the vehicle line once the vehicle has started (Q6)', async () => {
     await call('send-tracking-link', { id: 'NB-HV-4826' })

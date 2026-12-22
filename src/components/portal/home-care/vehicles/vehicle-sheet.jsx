@@ -166,7 +166,7 @@ function SheetForm({ mode, code, data, defaultBranch, onClose }) {
         <div className="grid grid-cols-2 gap-3 max-sm:grid-cols-1">
           <Field className="min-w-0">
             <FieldLabel htmlFor={`${uid}-code`}>{t('code')}</FieldLabel>
-            <Input id={`${uid}-code`} size={size} dir="ltr" className="text-start" value={mode === 'edit' ? code : (options?.nextCode ?? '')} disabled aria-describedby={`${uid}-code-hint`} />
+            <Input id={`${uid}-code`} size={size} dir="ltr" className={locale === 'ar' ? 'text-end' : 'text-start'} value={mode === 'edit' ? code : (options?.nextCode ?? '')} disabled aria-describedby={`${uid}-code-hint`} />
             {hint(`${uid}-code-hint`, t('codeHint'))}
           </Field>
           <Field className="min-w-0">
@@ -221,7 +221,7 @@ function SheetForm({ mode, code, data, defaultBranch, onClose }) {
               size={size}
               dir="ltr"
               inputMode="numeric"
-              className="min-w-0 flex-1 text-start tabular-nums"
+              className={cn('min-w-0 flex-1 tabular-nums', locale === 'ar' ? 'text-end' : 'text-start')}
               aria-label={t('plateNumber')}
               placeholder={t('plateNumberPlaceholder')}
               value={f.number}
@@ -244,7 +244,7 @@ function SheetForm({ mode, code, data, defaultBranch, onClose }) {
               aria-label={t('branch')}
               size={size}
               value={f.branchId || undefined}
-              onValueChange={(v) => set({ branchId: v, defaultCrew: [] })}
+              onValueChange={(v) => set({ branchId: v, defaultCrew: [], serviceIds: [] })}
               options={(branch && !branches.some((b) => b.id === branch.id) ? [branch, ...branches] : branches).map((b) => ({ value: b.id, label: pick(b.name, locale).replace(/^فرع\s+/, '').replace(/\s+branch$/i, '') }))}
             />
           </Field>

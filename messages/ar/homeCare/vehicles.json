@@ -181,7 +181,14 @@
       "kit": "ما فيها {kit}",
       "crew": "طاقمها ما يقدر يسويها",
       "off": "ما عليها طاقم اليوم",
-      "maintenance": "في الصيانة لين {date}"
+      "maintenance": "في الصيانة لين {date}",
+      "crewField": "طاقمها {field}",
+      "pair": "{a}، و{b}",
+      "field": {
+        "nurse": "تمريض",
+        "physio": "علاج طبيعي",
+        "phlebotomist": "سحب عينات"
+      }
     },
     "noneCan": "ما فيه مركبة ثانية تقدر تغطيها اليوم.",
     "noteSame": "وقت {patient} ما تغيّر، فما بنرسل {sex, select, f {لها} other {له}} شي.",

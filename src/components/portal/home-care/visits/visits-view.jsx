@@ -13,7 +13,7 @@
 // after status (?coverage= incl. gaps · ?vehicle= code | none); below 1024 the badge sits under the status badge and the
 // meta line ends «· HC-0x». Tour 34 anchor: `visit-coverage` + data-state on the badge trigger.
 import * as React from 'react'
-import { useTranslations } from 'next-intl'
+import { useLocale, useTranslations } from 'next-intl'
 import { cn } from '@/lib/utils'
 import { Icon } from '@/components/icons'
 import { usePathname, useRouter } from '@/i18n/navigation'
@@ -72,6 +72,7 @@ function FilterSelect({ value, onValueChange, label, options, className }) {
 
 export function VisitsView({ data, filters, today }) {
   const t = useTranslations('homeCare.visits')
+  const locale = useLocale()
   const f = useHomeCareFormat()
   const router = useRouter()
   const pathname = usePathname()
@@ -260,6 +261,7 @@ export function VisitsView({ data, filters, today }) {
         controls={controls}
         slotClassNames={vehicles ? [] : [undefined, undefined, 'max-lg:hidden']}
         onReset={vehicles && !wide ? undefined : reset}
+        searchRowBelowLg={vehicles && locale === 'en'}
         chips={chips}
         onClearAll={reset}
       />
