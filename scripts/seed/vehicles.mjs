@@ -90,6 +90,11 @@ const vehicles = [
     docs: { registration: H(1449, 5, 18), insurance: H(1449, 2, 26), inspection: H(1448, 12, 12) },
     outOfService: { until: H(1448, 7, 8), reason: 'maintenance', todayVisits: 'keep', note: null, by: 'u-faisal-h', at: at(H(1448, 7, 2), '09:15') },
     filled: ['model', 'docs', 'driver'] }),
+  // Demo spare (user ask 2026-12-22, not in Figma): a free equipped car with a free nurse, so Change vehicle can be
+  // completed for nursing / wound / IV / sample visits (HC-01 ⇄ HC-06, HC-04 ⇄ HC-06 …).
+  V('HC-06', { type: 'equipped', model: t('كيا كرنفال 2024', 'Kia Carnival 2024'), plate: { letters: 'ع ق ل', number: '6634' },
+    serviceIds: ['svc-hhc-nursing', 'svc-hhc-wound', 'svc-hhc-sample', 'svc-hhc-iv'], kitIds: ['nursing-bag', 'wound-kit', 'sample-kit', 'sample-cooler', 'iv-kit'], crew: ['pr-yasser'], visitsPerDay: 6,
+    docs: { registration: H(1449, 4, 2), insurance: H(1449, 2, 14), inspection: H(1449, 1, 25) }, filled: ['model', 'docs'] }),
 ]
 out('vehicles', vehicles)
 
@@ -100,6 +105,7 @@ const vehicleDays = [
   D('HC-02', ['pr-nawaf'], '07:40'),
   D('HC-03', ['pr-majed', 'pr-rima'], '07:15'),
   D('HC-04', ['pr-turki'], '07:45'),
+  D('HC-06', ['pr-yasser'], '08:00'),
 ]
 out('vehicleDays', vehicleDays)
 
@@ -113,6 +119,7 @@ const kitChecks = [
   { vehicleCode: 'HC-04', date: TODAY, at: at(TODAY, '06:55'), by: 'pr-turki', items: ok(kitOf('HC-04')), note: null },
   { vehicleCode: 'HC-04', date: TODAY, at: at(TODAY, '07:05'), by: 'pr-turki', items: { ...ok(kitOf('HC-04')), 'iv-kit': 'missing' },
     note: t('ما فيه حامل محلول، والمحاليل خلصت أمس.', 'No drip stand, and the bags ran out yesterday.') },
+  { vehicleCode: 'HC-06', date: TODAY, at: at(TODAY, '07:50'), by: 'pr-yasser', items: ok(kitOf('HC-06')), note: null },
 ]
 out('kitChecks', kitChecks)
 
@@ -129,7 +136,17 @@ const visits = read('visits').map((v) => {
 out('visits', visits)
 
 // ── Practitioners: everyone is a practitioner (drivers are records on the ambulance, Q3).
-out('practitioners', read('practitioners').map((p) => ({ ...p, type: p.type ?? 'practitioner' })))
+// Yasser (demo spare, HC-06): a nurse with no visits today, in Al Rawdah. Same row shape as homecare.mjs PR().
+const SETUP = at('2026-09-01', '09:00')
+const yasser = {
+  id: 'pr-yasser', userId: null, type: 'practitioner', branchId: BRANCH, name: t('ياسر المالكي', 'Yasser Al-Malki'), initials: t('يم', 'YM'), sex: 'm',
+  profession: 'nurse', scfhs: '13-RN-70418', licence: { status: 'verified', sentAt: SETUP, dueBy: '2026-09-02', verifiedAt: at('2026-09-02', '11:00') },
+  mobile: '+966 55 410 6628', mobileMasked: '+966 5• ••• 6628', areas: ['rawdah', 'naseem', 'manar'],
+  serviceIds: ['svc-hhc-nursing', 'svc-hhc-wound', 'svc-hhc-sample', 'svc-hhc-iv'], dailyLimit: 5, shiftStart: '07:00',
+  rating: { value: 4.7, count: 38 }, paused: null, leave: null, location: { grid: { x: 8, y: 9 }, pin: { x: 88, y: 40 }, at: at(TODAY, '10:30') },
+  appLinkSentAt: SETUP, createdAt: SETUP, createdBy: 'u-sarah', order: 7, filled: ['scfhs', 'mobile', 'rating.count'],
+}
+out('practitioners', [...read('practitioners').filter((p) => p.id !== yasser.id), yasser].map((p) => ({ ...p, type: p.type ?? 'practitioner' })))
 
 // ── Settings › Permissions rows (labels; values come from roles.js defaults).
 const PERM = [

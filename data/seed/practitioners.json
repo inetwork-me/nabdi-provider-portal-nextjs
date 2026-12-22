@@ -362,5 +362,69 @@
       "mobile",
       "rating.count"
     ]
+  },
+  {
+    "id": "pr-yasser",
+    "userId": null,
+    "type": "practitioner",
+    "branchId": "aziziyah",
+    "name": {
+      "ar": "ياسر المالكي",
+      "en": "Yasser Al-Malki"
+    },
+    "initials": {
+      "ar": "يم",
+      "en": "YM"
+    },
+    "sex": "m",
+    "profession": "nurse",
+    "scfhs": "13-RN-70418",
+    "licence": {
+      "status": "verified",
+      "sentAt": "2026-09-01T09:00:00+03:00",
+      "dueBy": "2026-09-02",
+      "verifiedAt": "2026-09-02T11:00:00+03:00"
+    },
+    "mobile": "+966 55 410 6628",
+    "mobileMasked": "+966 5• ••• 6628",
+    "areas": [
+      "rawdah",
+      "naseem",
+      "manar"
+    ],
+    "serviceIds": [
+      "svc-hhc-nursing",
+      "svc-hhc-wound",
+      "svc-hhc-sample",
+      "svc-hhc-iv"
+    ],
+    "dailyLimit": 5,
+    "shiftStart": "07:00",
+    "rating": {
+      "value": 4.7,
+      "count": 38
+    },
+    "paused": null,
+    "leave": null,
+    "location": {
+      "grid": {
+        "x": 8,
+        "y": 9
+      },
+      "pin": {
+        "x": 88,
+        "y": 40
+      },
+      "at": "2026-12-13T10:30:00+03:00"
+    },
+    "appLinkSentAt": "2026-09-01T09:00:00+03:00",
+    "createdAt": "2026-09-01T09:00:00+03:00",
+    "createdBy": "u-sarah",
+    "order": 7,
+    "filled": [
+      "scfhs",
+      "mobile",
+      "rating.count"
+    ]
   }
 ]

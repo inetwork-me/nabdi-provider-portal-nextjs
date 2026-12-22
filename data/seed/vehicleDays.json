@@ -52,5 +52,18 @@
       "source": "practitioner-app",
       "practitionerId": "pr-turki"
     }
+  },
+  {
+    "vehicleCode": "HC-06",
+    "date": "2026-12-13",
+    "crew": [
+      "pr-yasser"
+    ],
+    "startedAt": "2026-12-13T08:00:00+03:00",
+    "routeOrder": null,
+    "location": {
+      "source": "practitioner-app",
+      "practitionerId": "pr-yasser"
+    }
   }
 ]

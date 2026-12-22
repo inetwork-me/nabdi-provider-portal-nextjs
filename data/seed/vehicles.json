@@ -209,5 +209,49 @@
       "docs",
       "driver"
     ]
+  },
+  {
+    "code": "HC-06",
+    "branchId": "aziziyah",
+    "type": "equipped",
+    "model": {
+      "ar": "كيا كرنفال 2024",
+      "en": "Kia Carnival 2024"
+    },
+    "plate": {
+      "letters": "ع ق ل",
+      "number": "6634"
+    },
+    "serviceIds": [
+      "svc-hhc-nursing",
+      "svc-hhc-wound",
+      "svc-hhc-sample",
+      "svc-hhc-iv"
+    ],
+    "extras": [],
+    "kitIds": [
+      "nursing-bag",
+      "wound-kit",
+      "sample-kit",
+      "sample-cooler",
+      "iv-kit"
+    ],
+    "defaultCrew": [
+      "pr-yasser"
+    ],
+    "visitsPerDay": 6,
+    "driver": null,
+    "docs": {
+      "registration": "2027-09-03",
+      "insurance": "2027-07-18",
+      "inspection": "2027-06-30"
+    },
+    "outOfService": null,
+    "createdAt": "2026-09-01T09:00:00+03:00",
+    "createdBy": "u-sarah",
+    "filled": [
+      "model",
+      "docs"
+    ]
   }
 ]

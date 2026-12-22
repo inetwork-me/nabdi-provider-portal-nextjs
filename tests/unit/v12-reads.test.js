@@ -51,10 +51,10 @@ const outboxOf = async (kind) => (await readCollection('outbox')).filter((r) => 
 const covOf = async (id) => (await HC.visitsPage(await sessionAs('admin'), { range: 'today', perPage: 50 })).rows.find((r) => r.id === id)?.coverage
 
 describe('reads (seed story, brief §5)', () => {
-  it('Vehicles tab: 4 of 5 out, HC-05 in maintenance, 3 need attention (2 late, 1 kit), 2 documents due (HC-02 inspection first)', async () => {
+  it('Vehicles tab: 4 of 6 out (HC-06 = demo spare, not started), HC-05 in maintenance, 3 need attention (2 late, 1 kit), 2 documents due (HC-02 inspection first)', async () => {
     const p = await VH.vehiclesPage(await sessionAs('admin'))
-    expect(p.stats).toMatchObject({ out: 4, total: 5, maintenanceCode: 'HC-05', attention: 3, late: 2, missing: 1, docsDue: 2, nearestDoc: { code: 'HC-02', key: 'inspection', date: '2026-12-29' } })
-    expect(p.rows.map((r) => [r.code, r.status, r.summary.state])).toEqual([['HC-01', 'route', 'covered'], ['HC-02', 'route', 'late'], ['HC-03', 'visit', 'covered'], ['HC-04', 'route', 'missing'], ['HC-05', 'maintenance', 'empty']])
+    expect(p.stats).toMatchObject({ out: 4, total: 6, maintenanceCode: 'HC-05', attention: 3, late: 2, missing: 1, docsDue: 2, nearestDoc: { code: 'HC-02', key: 'inspection', date: '2026-12-29' } })
+    expect(p.rows.map((r) => [r.code, r.status, r.summary.state])).toEqual([['HC-01', 'route', 'covered'], ['HC-02', 'route', 'late'], ['HC-03', 'visit', 'covered'], ['HC-04', 'route', 'missing'], ['HC-05', 'maintenance', 'empty'], ['HC-06', 'base', 'empty']])
     expect(p.rows[0].crew.map((c) => [c.id, c.drives, c.onLeave])).toEqual([['pr-mona', true, false], ['pr-hind', false, true]])
     expect((await VH.vehiclesPage(await sessionAs('admin'), { q: 'R S E' })).rows.map((r) => r.code)).toEqual(['HC-01'])
     expect((await VH.vehiclesPage(await sessionAs('admin'), { q: 'رسع' })).rows.map((r) => r.code)).toEqual(['HC-01'])
@@ -69,7 +69,7 @@ describe('reads (seed story, brief §5)', () => {
   })
   it('dispatch: Coverage gaps 3 (1 kit · 2 late), 4 of 5 vehicles out, suggestions carry the vehicle + kit', async () => {
     const t = await HC.homeCareToday(await sessionAs('admin'))
-    expect(t.kpis).toMatchObject({ gaps: { total: 3, missing: 1, late: 2 }, vehiclesOut: 4, vehiclesTotal: 5 })
+    expect(t.kpis).toMatchObject({ gaps: { total: 3, missing: 1, late: 2 }, vehiclesOut: 4, vehiclesTotal: 6 })
     expect(t.awaiting.map((a) => [a.id, a.suggestion?.vehicle?.code, a.kit?.short?.en])).toEqual([['NB-HV-4823', 'HC-01', 'nursing bag'], ['NB-HV-4824', 'HC-03', 'physio kit'], ['NB-HV-4825', 'HC-02', 'sample kit and cooler']])
     expect(t.vehicles.find((v) => v.code === 'HC-04').missingKit.short.en).toBe('IV kit')
     expect(t.map.pins.filter((p) => p.kind === 'vehicle').map((p) => p.label).sort()).toEqual(['HC-01', 'HC-02', 'HC-03', 'HC-04'])
@@ -139,10 +139,10 @@ describe('actions (brief §9)', () => {
     const chk = await call('out-of-service', { code: 'HC-04', until: '2026-12-17', reason: 'maintenance', todayVisits: 'move', check: true })
     // Assigned and on-the-way visits both move (review fix): 4822 is on its way in HC-04.
     expect(chk.json.visits.map((v) => v.visitId)).toEqual(['NB-HV-4822', 'NB-HV-4810', 'NB-HV-4826'])
-    expect(chk.json.moves.find((m) => m.visitId === 'NB-HV-4826')).toMatchObject({ to: 'HC-01' })
+    expect(chk.json.moves.find((m) => m.visitId === 'NB-HV-4826')).toMatchObject({ to: 'HC-06' }) // the demo spare is free
     const run = await call('out-of-service', { code: 'HC-04', until: '2026-12-17', reason: 'maintenance', todayVisits: 'move' })
     expect(run.json).toMatchObject({ ok: true, toast: 'vehicleOutOfService' })
-    expect((await visit('NB-HV-4826')).vehicleCode).toBe('HC-01')
+    expect((await visit('NB-HV-4826')).vehicleCode).toBe('HC-06')
     expect((await call('out-of-service', { code: 'HC-04', until: '2026-12-17', reason: 'maintenance', todayVisits: 'move' })).json.error).toBe('wrongStatus')
     expect((await call('back-in-service', { code: 'HC-04' })).json.vehicle.outOfService).toBeNull()
     await call('out-of-service', { code: 'HC-02', until: '2026-12-13', reason: 'accident', todayVisits: 'keep' })
@@ -154,7 +154,7 @@ describe('actions (brief §9)', () => {
   it('add / edit vehicle: next code, plate rules, ambulance driver, services must be home services', async () => {
     const body = { type: 'equipped', plate: { letters: 'ا ب د', number: '٤٥' }, branchId: 'aziziyah', visitsPerDay: 6, serviceIds: ['svc-hhc-nursing'], kitIds: ['nursing-bag'], defaultCrew: ['pr-turki'], docs: { registration: '2027-05-01', insurance: '2027-02-01', inspection: null } }
     const a = await call('add-vehicle', body)
-    expect(a.json).toMatchObject({ ok: true, toast: 'vehicleAdded', vehicle: { code: 'HC-06', plate: { letters: 'أ ب د', number: '45' } } })
+    expect(a.json).toMatchObject({ ok: true, toast: 'vehicleAdded', vehicle: { code: 'HC-07', plate: { letters: 'أ ب د', number: '45' } } })
     expect((await call('add-vehicle', body)).json.error).toBe('plateTaken')
     expect((await call('add-vehicle', { ...body, plate: { letters: 'ف', number: '1' } })).json.error).toBe('plateInvalid')
     expect((await call('add-vehicle', { ...body, plate: { letters: 'ر', number: '1' }, type: 'ambulance' })).json.error).toBe('driverRequired')
@@ -164,8 +164,8 @@ describe('actions (brief §9)', () => {
     const amb = await call('add-vehicle', { ...body, plate: { letters: 'ر', number: '1' }, type: 'ambulance', driver: { name: 'سعد', mobile: '0551112233' } })
     expect(amb.json.vehicle.driver.mobileMasked).toBe('+966 5• ••• 2233')
     expect(JSON.stringify(amb.json)).not.toContain('1112233')
-    const e = await call('edit-vehicle', { ...body, code: 'HC-06', visitsPerDay: 8 })
-    expect(e.json).toMatchObject({ toast: 'vehicleSaved', vehicle: { code: 'HC-06', visitsPerDay: 8 } })
+    const e = await call('edit-vehicle', { ...body, code: 'HC-07', visitsPerDay: 8 })
+    expect(e.json).toMatchObject({ toast: 'vehicleSaved', vehicle: { code: 'HC-07', visitsPerDay: 8 } })
     expect((await call('add-vehicle', body, { role: 'field' })).status).toBe(403)
   })
   it("assign: default = the practitioner's vehicle; an explicit vehicle without the kit → 409; check returns the coverage line", async () => {

@@ -59,7 +59,7 @@ afterAll(async () => {
 describe('reads (D3)', () => {
   it('homeCareToday: 18 today (v1.2), 5 on shift, 3 awaiting from 11:00, 1 on the way (ETA 24), Nawaf 12 min late', async () => {
     const t = await HC.homeCareToday(await sessionAs('admin'))
-    expect(t.kpis).toMatchObject({ visitsToday: 18, onShift: 5, awaiting: 3, nextAwaitingTime: '11:00', onTheWay: 1, avgEtaMin: 24, late: 1 })
+    expect(t.kpis).toMatchObject({ visitsToday: 18, onShift: 6, awaiting: 3, nextAwaitingTime: '11:00', onTheWay: 1, avgEtaMin: 24, late: 1 })
     expect(t.kpis.lateTop).toMatchObject({ visitId: 'NB-HV-4821', lateMin: 12 })
     expect(t.awaiting.map((v) => v.id)).toEqual(['NB-HV-4823', 'NB-HV-4824', 'NB-HV-4825'])
     // v1.2: vehicles carry a `code` (HC-01); the visit confirmation codes (6 digits) must still never leak.

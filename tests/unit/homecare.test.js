@@ -25,7 +25,7 @@ describe('seed shape (D1, D4)', () => {
     expect(visitDisplayStatus(V('NB-HV-4821'))).toBe('late')
     expect(V('NB-HV-4821').field.lateMin).toBe(12)
     expect(visitDisplayStatus(V('NB-HV-4822'))).toBe('on-the-way')
-    expect(practitioners.map((p) => p.id).sort()).toEqual(['pr-hind', 'pr-majed', 'pr-mona', 'pr-nawaf', 'pr-rima', 'pr-turki'])
+    expect(practitioners.map((p) => p.id).sort()).toEqual(['pr-hind', 'pr-majed', 'pr-mona', 'pr-nawaf', 'pr-rima', 'pr-turki', 'pr-yasser'])
     expect(practitioners.find((p) => p.id === 'pr-mona').rating).toMatchObject({ value: 4.9, count: 126 })
   })
 })

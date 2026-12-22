@@ -86,7 +86,7 @@ describe('v1.2 services · kit needed', () => {
   it('home service detail: kits + practitioners (on leave today left out), no doctors', async () => {
     const d = await SVC.serviceDetail(await sessionAs('admin'), 'svc-hhc-nursing')
     expect(d.kits.map((k) => k.id)).toEqual(['nursing-bag'])
-    expect(d.practitioners.map((p) => p.id)).toEqual(['pr-mona', 'pr-turki'])
+    expect(d.practitioners.map((p) => p.id)).toEqual(['pr-mona', 'pr-turki', 'pr-yasser'])
     expect(d.practitioners[0]).toMatchObject({ days: [0, 1, 2, 3, 4], from: '07:00', to: '15:00' })
     expect(d.breakdown.gross).toBe(30000)
     const clinic = await SVC.serviceDetail(await sessionAs('admin'), 'svc-derm-consult')

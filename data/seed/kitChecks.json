@@ -62,5 +62,19 @@
       "ar": "ما فيه حامل محلول، والمحاليل خلصت أمس.",
       "en": "No drip stand, and the bags ran out yesterday."
     }
+  },
+  {
+    "vehicleCode": "HC-06",
+    "date": "2026-12-13",
+    "at": "2026-12-13T07:50:00+03:00",
+    "by": "pr-yasser",
+    "items": {
+      "nursing-bag": "ok",
+      "wound-kit": "ok",
+      "sample-kit": "ok",
+      "sample-cooler": "ok",
+      "iv-kit": "ok"
+    },
+    "note": null
   }
 ]
