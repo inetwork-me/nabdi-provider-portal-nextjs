@@ -161,3 +161,34 @@ export function tourProgress(prefs) {
     dismissed: t.dismissed ?? {},
   }
 }
+
+/**
+ * The tour module of a page (user menu «جولة سريعة», like Nabdi Supply's account menu), or null on pages without one
+ * (Dashboard, notifications, Help). Booking cases (/bookings/cases/…) are part of Bookings.
+ */
+export const PAGE_TOUR_MODULES = ['bookings', 'schedule', 'services', 'home-care', 'finance', 'reviews', 'settings']
+export function pageTourModule(pathname) {
+  const first = String(pathname ?? '/').split('?')[0].split('/').filter(Boolean)[0]
+  return PAGE_TOUR_MODULES.includes(first) ? first : null
+}
+
+/**
+ * User menu «جولة سريعة» on every page (no trip to Help): the flows of this page's module the user can run
+ * (`available` = toursFor keys), in registry order, plus tours that start on this very page, with the page's own tour
+ * (`first`, from tourForPage) on top. Pages without a module get `fallback` (the role's suggested tours) plus the tours
+ * that start there; so do module pages where the role runs none of the module's flows (a receptionist on Services).
+ */
+export function sectionTours(pathname, available = TOUR_KEYS, first = null, fallback = []) {
+  const mod = pageTourModule(pathname)
+  const path = String(pathname ?? '/').split('?')[0].replace(/\/+$/, '') || '/'
+  const startsHere = (t) => {
+    const r = t.steps[0]?.route?.split('?')[0]
+    return !!r && !r.includes(':') && r === path
+  }
+  const ok = TOURS.filter((t) => available.includes(t.key))
+  const own = mod ? ok.filter((t) => t.module === mod || startsHere(t)).map((t) => t.key) : []
+  const list = own.length
+    ? own
+    : [...fallback.filter((k) => available.includes(k)), ...ok.filter((t) => startsHere(t) && !fallback.includes(t.key)).map((t) => t.key)]
+  return first && list.includes(first) ? [first, ...list.filter((k) => k !== first)] : list
+}

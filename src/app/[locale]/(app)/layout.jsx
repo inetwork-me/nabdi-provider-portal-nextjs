@@ -2,13 +2,13 @@ import { Suspense } from 'react'
 import { connection } from 'next/server'
 import { getSession } from '@/lib/server/session'
 import { accessOverrides, can, ROLE_LABELS } from '@/lib/domain/roles'
-import { toursFor } from '@/lib/domain/tours'
+import { suggestedFor, toursFor, tourProgress } from '@/lib/domain/tours'
 import { CrumbsProvider } from '@/components/portal/app-shell/page-crumbs'
 import { AppShell } from '@/components/portal/app-shell/app-shell'
 import { ShellSkeleton } from '@/components/portal/app-shell/shell-skeleton'
 import { SupportProvider } from '@/components/portal/help/support-provider'
 import { TourProvider } from '@/components/portal/tours/tour-host'
-import { activeTourFor } from '@/lib/server/help'
+import { activeTourFor, tourCardFor } from '@/lib/server/help'
 
 /**
  * The portal shell around every page (brief §5d, WAVE1_MAP §1 + §6): sidebar / rail, header with crumbs, bookings
@@ -32,7 +32,16 @@ async function SessionShell({ children }) {
   // Guided tours v2: the running tour (resumes after a reload) and the tour keys this user can run (quick tour, resume
   // check); a failing read never breaks the shell.
   const tour = await activeTourFor(s).catch(() => null)
-  const tours = { userId: s.user?.id ?? null, available: s.role ? toursFor(s.role, { hiddenModules: s.hiddenModules ?? [] }).map((t) => t.key) : [] }
+  // The user menu «جولة سريعة» lists the page's module flows (done ones ticked), the Dashboard the suggested ones, and
+  // «كل الجولات» opens the Help Sheet in place.
+  const opts = { hiddenModules: s.hiddenModules ?? [] }
+  const tours = {
+    userId: s.user?.id ?? null,
+    available: s.role ? toursFor(s.role, opts).map((t) => t.key) : [],
+    suggested: s.role ? suggestedFor(s.role, opts).map((t) => t.key) : [],
+    done: Object.keys(tourProgress(s.user?.prefs).done),
+    card: s.role ? tourCardFor(s) : null,
+  }
   return (
     <SupportProvider branches={shell.branches} branchId={shell.branchId}>
       <TourProvider value={tours} initial={tour}>

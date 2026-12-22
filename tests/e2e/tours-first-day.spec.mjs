@@ -17,7 +17,9 @@ for (const locale of ['ar', 'en']) {
       if (!(await quick.isVisible())) await page.locator('header [data-tour="user-menu"]').click()
       await expect(quick).toBeVisible({ timeout: 1000 })
     }).toPass({ timeout: 20000 })
+    // The Dashboard lists the role's suggested tours in a sub-menu.
     await quick.click()
+    await page.locator('[data-quick-tour="firstDay"]').click()
 
     await atStep(page, 'firstDay', 'nav')
     await next(page)

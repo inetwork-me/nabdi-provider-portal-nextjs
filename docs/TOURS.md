@@ -17,7 +17,7 @@ are unchanged.
 |---|---|
 | Pure logic: advancing, quick-tour pick, runs, placement, registry checks (unit-tested) | `src/components/portal/tours/logic.js` · `tests/unit/tours-logic.test.js` |
 | Runner (ring + dim + card) and context: `useTours()`, `useTourText()`, `useRoleBadges()` | `src/components/portal/tours/tour-host.jsx` (mounted once by `src/app/[locale]/(app)/layout.jsx` as `<TourProvider>`) |
-| «جولة سريعة» in the account menu | `src/components/portal/tours/entry-points.jsx` (`useQuickTourItem`, used by `user-menu.jsx`) |
+| «جولة سريعة» in the account menu (every page: the module's flows, ✓ done, «كل الجولات» in place; Dashboard = suggested) | `src/components/portal/tours/quick-tour-menu.jsx` (`useQuickTours`, used by `user-menu.jsx`; `sectionTours` in tours.js) |
 | `useTourStart()` (Dashboard «ابدأ الجولة», Help «جولة سريعة», tours card) | `src/components/portal/tours/use-tour-start.js` |
 | Help tours card rows + «كل الجولات (N)» Sheet | `src/components/portal/tours/tours-sheet.jsx`, `components/portal/help/help-view.jsx` |
 | Registry: ids, access, tokens, progress helpers | `src/lib/domain/tours.js` |

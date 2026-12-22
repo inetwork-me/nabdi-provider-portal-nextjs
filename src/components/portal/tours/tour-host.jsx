@@ -57,7 +57,8 @@ export const RUN_KEY = 'pp.tour.run'
 const TourContext = React.createContext(null)
 
 /**
- * Tours for the signed-in user: { ready, available (keys), start(key), pending, active, forPage(pathname) }. null
+ * Tours for the signed-in user: { ready, available (keys), start(key), resume(key), pending, active, forPage(pathname),
+ * suggested (keys), done (keys), card (tourCard for the «كل الجولات» Sheet) }. null
  * outside the app shell (the DS showcase).
  */
 export function useTours() {
@@ -112,13 +113,20 @@ const saveRun = (r) => {
 }
 
 /**
- * value = { userId, available: [tour key] (toursFor(role, hiddenModules) on the server) }; initial = activeTourFor(s).
- * Without a userId tours stay idle.
+ * value = { userId, available: [tour key] (toursFor(role, hiddenModules) on the server), suggested: [tour key] (the
+ * role's suggested tours), done: [tour key] (finished by this user), card: tourCardFor(s) (the «كل الجولات» Sheet) };
+ * initial = activeTourFor(s). Without a userId tours stay idle.
  */
 export function TourProvider({ value, initial = null, children }) {
-  const { userId = null, available = [] } = value ?? {}
+  const { userId = null, available = [], suggested: suggestedIn = [], done: doneIn = [], card = null } = value ?? {}
   const availableKey = available.join(',')
   const keys = React.useMemo(() => (availableKey ? availableKey.split(',') : []), [availableKey])
+  const suggestedKey = suggestedIn.join(',')
+  const suggested = React.useMemo(() => (suggestedKey ? suggestedKey.split(',') : []), [suggestedKey])
+  // Done = the server's list + tours finished in this tab since (tour-end saves without a refresh).
+  const [finished, setFinished] = React.useState([])
+  const doneKey = [...new Set([...doneIn, ...finished])].join(',')
+  const done = React.useMemo(() => (doneKey ? doneKey.split(',') : []), [doneKey])
   const { run: post, pending } = useModuleAction('help')
   const router = useRouter()
   const [run, setRunState] = React.useState(null)
@@ -159,7 +167,10 @@ export function TourProvider({ value, initial = null, children }) {
     (r) => {
       const was = cur.current
       if (!was || was.key !== r.key) return
-      if (r.status === 'done' && was.status !== 'done') save('tour-end', { tour: r.key, outcome: 'done' })
+      if (r.status === 'done' && was.status !== 'done') {
+        save('tour-end', { tour: r.key, outcome: 'done' })
+        setFinished((f) => (f.includes(r.key) ? f : [...f, r.key]))
+      }
       else if (r.status === 'active' && r.i !== was.i) save('tour-step', { tour: r.key, step: r.i })
       // at = the page the current step was last shown on («كمّل» goes back there); a stale run object keeps it.
       apply({ ...r, at: r.at?.i === r.i ? r.at : was.at, userId })
@@ -220,8 +231,11 @@ export function TourProvider({ value, initial = null, children }) {
       pending,
       active: run && run.status === 'active' ? { tour: run.key, step: run.i, total: run.steps.length } : null,
       forPage: (pathname) => tourForPage(TOURS, keys, pathname),
+      suggested,
+      done,
+      card,
     }),
-    [userId, keys, start, resume, pending, run],
+    [userId, keys, start, resume, pending, run, suggested, done, card],
   )
 
   return (

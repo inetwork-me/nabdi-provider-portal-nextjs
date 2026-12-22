@@ -25,7 +25,8 @@
     "notificationPrefs": "Notification preferences",
     "help": "Help",
     "logout": "Log out",
-    "quickTour": "Quick tour"
+    "quickTour": "Quick tour",
+    "quickTourDesc": "Pick a task and the tour walks you through it step by step."
   },
   "header": {
     "search": "Search patients or bookings",
