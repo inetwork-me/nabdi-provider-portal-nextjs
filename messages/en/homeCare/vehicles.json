@@ -1,1 +1,295 @@
-{}
+{
+  "vehicles": {
+    "stats": {
+      "out": "Vehicles out",
+      "outSub": "of {total}",
+      "outSubMaintenance": "of {total} · {code} in maintenance",
+      "covered": "Visits covered",
+      "coveredSub": "of {total} visits with a vehicle",
+      "attention": "Need attention",
+      "attentionSub": "{late} late · {missing} missing a kit",
+      "docs": "Documents due soon",
+      "docsSub": "Nearest: {code} {doc} · {date}",
+      "docsNone": "Nothing due soon",
+      "doc": {
+        "registration": "registration",
+        "insurance": "insurance",
+        "inspection": "inspection"
+      }
+    },
+    "filters": {
+      "search": "Search by vehicle or plate",
+      "status": "All statuses",
+      "type": "All types",
+      "service": "All services",
+      "statusLabel": "Status",
+      "typeLabel": "Type",
+      "serviceLabel": "Service"
+    },
+    "cols": {
+      "vehicle": "Vehicle",
+      "status": "Status",
+      "crew": "Crew today",
+      "services": "Services",
+      "load": "Today’s load",
+      "coverage": "Coverage",
+      "actions": "Actions"
+    },
+    "load": "{n} of {max} visits",
+    "crewLeave": "{name} on leave",
+    "crewNone": "No crew today",
+    "caption": "Showing {n} of {total} vehicles · {branch}",
+    "captionAll": "Showing {n} of {total} vehicles",
+    "tableCaption": "Home care vehicles",
+    "card": {
+      "open": "Open vehicle"
+    },
+    "rowMenu": "Actions for {code}",
+    "menu": {
+      "open": "Open vehicle",
+      "edit": "Edit details",
+      "kitCheck": "Kit check",
+      "outOfService": "Take out of service",
+      "backInService": "Back in service"
+    },
+    "empty": {
+      "title": "No vehicles yet",
+      "body": "Add the cars and ambulances that go out to visits and the kits on board, so we can check every visit is covered before it’s due.",
+      "action": "Add your first vehicle"
+    },
+    "noResults": {
+      "title": "No vehicle matches your search",
+      "body": "Try another number or clear the filters.",
+      "action": "Clear filters"
+    },
+    "error": {
+      "title": "We couldn’t load the vehicles",
+      "body": "A connection problem. Visits carry on as planned and practitioners see their vehicles in their app. Try again; if it keeps happening, contact support."
+    },
+    "detail": {
+      "title": "{code} · {type}",
+      "outSince": "Out since {time} · {branch}",
+      "crewTitle": "Crew today",
+      "drives": "{profession} · drives the vehicle",
+      "onLeave": "{profession} · on leave until {date}",
+      "noteMove": "Move it to {code}",
+      "noteChange": "Change vehicle",
+      "noteInfo": "{from} is missing its {kit}; {code} can cover {patient} at {time} (arrives {eta}).",
+      "noteWarning": "The {kit} is missing and {patient}’s {time} visit needs it. Change the vehicle or complete the kit before then.",
+      "route": {
+        "title": "Today’s route",
+        "done": "Done {time}",
+        "eta": "Arrives {time}",
+        "etaFuture": "ETA about {time}",
+        "now": "With {sex, select, f {her} other {him}} now",
+        "empty": "No visits on it today.",
+        "note": "If you reorder the route, only patients whose arrival time changes get an SMS and WhatsApp.",
+        "noteField": "The coordinator sets the route order; any change reaches you in the practitioner app."
+      },
+      "map": {
+        "title": "Where the vehicle is now",
+        "chip": "From {name}’s phone"
+      },
+      "kits": {
+        "title": "Services and kits",
+        "last": "Last checked {time} · {name}",
+        "missing": "Missing · reported by {name} at {time}",
+        "unchecked": "Not checked yet today"
+      },
+      "info": {
+        "title": "Vehicle details",
+        "type": "Type",
+        "typeModel": "{type} · {model}",
+        "perDay": "Visits per day",
+        "perDayValue": "{n} visits",
+        "driver": "Driver",
+        "registration": "Registration expires",
+        "insurance": "Insurance expires",
+        "inspection": "Periodic inspection",
+        "dueWarning": "{code} {doc} expires on {date}, in {n} days. Renew it so the vehicle doesn’t stop.",
+        "dueDoc": {
+          "registration": "registration",
+          "insurance": "insurance",
+          "inspection": "inspection"
+        }
+      },
+      "field": {
+        "info": "This is your vehicle today. You can run the kit check and report anything missing; other changes are up to the coordinator."
+      },
+      "maintenance": "{code} is in maintenance until {date} and stays out of dispatch until it’s back.",
+      "menu": {
+        "edit": "Edit details",
+        "reorder": "Reorder route",
+        "outOfService": "Take out of service",
+        "backInService": "Back in service"
+      },
+      "error": {
+        "title": "We couldn’t load the vehicle",
+        "body": "A connection problem. Visits carry on as planned. Try again; if it keeps happening, contact support."
+      }
+    }
+  },
+  "coverageInfo": {
+    "desc": "{visitId} · {service} · {code}",
+    "serviceOk": "{code} covers {service}",
+    "serviceOkCard": "The vehicle covers {service}",
+    "serviceNo": "Doesn’t cover {service}",
+    "kitOk": "{kit} · checked {time} · {name}",
+    "kitOkPlain": "{kit}",
+    "kitNo": "{kit} missing · reported by {name} at {time}",
+    "kitNoPlain": "{kit} missing",
+    "crewOk": "{name} can do it",
+    "crewNo": "No one in the crew can do it",
+    "time": "Arrives {eta}, due {due}",
+    "noVehicle": "No vehicle on it today",
+    "fix": "{code} has the kit and arrives at {eta}.",
+    "changePractitioner": "Change practitioner",
+    "changeVehicle": "Change vehicle",
+    "serviceShort": {
+      "nursing": "home nursing",
+      "wound": "wound care",
+      "sample": "blood samples",
+      "physio": "physiotherapy",
+      "iv": "IV drip"
+    },
+    "serviceShortNo": {
+      "nursing": "home nursing",
+      "wound": "wound care",
+      "sample": "blood samples",
+      "physio": "physiotherapy",
+      "iv": "IV drips"
+    }
+  },
+  "changeVehicle": {
+    "title": "Change vehicle",
+    "desc": "{visitId} · {patient} · {service} · {time}",
+    "fixInfo": "{code} carries the {kit} and arrives at {eta}. {name} takes the visit instead of {old}.",
+    "fixInfoSame": "{code} carries the {kit} and arrives at {eta}.",
+    "canCover": "Can cover it",
+    "cantCover": "Can’t cover it",
+    "rowTitle": "{code} · {type}",
+    "current": "Current vehicle",
+    "crewPair": "{a} and {b}",
+    "canMeta": "Has the {kit} · {name} can do it · arrives {eta}",
+    "canMetaLate": "Has the {kit} · {name} can do it · arrives {eta} (late by ~{n} min)",
+    "reason": {
+      "currentKit": "No {kit} ({name} reported it at {time})",
+      "currentKitPlain": "No {kit}",
+      "currentLate": "Late by ~{n} min",
+      "current": "The visit is on it now",
+      "service": "Doesn’t cover {service}",
+      "kit": "No {kit}",
+      "crew": "Its crew can’t do it",
+      "off": "No crew today",
+      "maintenance": "Maintenance until {date}"
+    },
+    "noneCan": "No other vehicle can cover it today.",
+    "noteSame": "{patient}’s time stays the same, so we won’t message {sex, select, f {her} other {him}}.",
+    "noteChanged": "{patient}’s time changes to {eta}, so we’ll tell {sex, select, f {her} other {him}} by SMS and WhatsApp.",
+    "notePractitioner": "{name} gets the visit in the practitioner app.",
+    "cancel": "Cancel",
+    "submit": "Move it",
+    "loadError": "We couldn’t load the vehicles. Try again."
+  },
+  "kitCheck": {
+    "title": "Kit check · {code}",
+    "desc": "{type} · {name} · {day}",
+    "descNoCrew": "{type} · {day}",
+    "legend": "Tick what’s on board",
+    "missingRow": "Missing",
+    "lastCheck": "Last check",
+    "lastToday": "Today {time} · {name}",
+    "lastNone": "Not checked yet today",
+    "hint": "If something’s missing, tap «Something’s missing» and we’ll flag the visits that need it.",
+    "flag": "Something’s missing",
+    "complete": "Kit is complete",
+    "flagged": {
+      "note": "What’s missing?",
+      "notePlaceholder": "e.g. The IV bags and cannulas ran out yesterday; we need them before 2:30 PM",
+      "warningOne": "One visit today needs this kit: {patient} at {time}. We’ll mark it «Missing: {kit}» until the kit is complete or the vehicle changes.",
+      "warningMany": "{n} visits today need this kit: {list}. We’ll mark them «Missing: {kit}» until the kit is complete or the vehicle changes.",
+      "pickOne": "Untick what’s missing.",
+      "back": "Back",
+      "submit": "Report missing item"
+    },
+    "loadError": "We couldn’t load the vehicle’s kit. Try again."
+  },
+  "outOfService": {
+    "title": "Take {code} out of service?",
+    "visits": "{n, plural, =0 {No visits on it today} one {# visit on it today} other {# visits on it today}}",
+    "until": "Until",
+    "reason": "Reason",
+    "today": "What happens to today’s visits?",
+    "move": "Move them to vehicles that cover them",
+    "moveNone": "No vehicle can cover them today",
+    "unplaced": "{names}: no vehicle can cover it, so it shows «No vehicle»",
+    "keep": "Keep them on it",
+    "keepHint": "They show «No vehicle» until you change them yourself",
+    "note": "If a patient’s arrival time changes, we tell them by SMS and WhatsApp.",
+    "untilRequired": "Pick an end date.",
+    "back": "Back",
+    "submit": "Take out of service"
+  },
+  "reorder": {
+    "title": "Reorder {code} route",
+    "desc": "Drag the visits that haven’t started into the order you want",
+    "row": "{patient} · {time}",
+    "done": "Done",
+    "now": "With {sex, select, f {her} other {him}} now",
+    "eta": "Arrives {eta}",
+    "etaChanged": "Arrives {new} instead of {old}",
+    "handle": "Move {patient}. Use the up and down arrows",
+    "locked": "{patient} can’t move",
+    "moved": "{patient} is now number {n}",
+    "info": "Only patients whose arrival time changes get an SMS and WhatsApp: {names}.",
+    "infoNone": "No arrival times change, so nobody gets a message.",
+    "cancel": "Cancel",
+    "submit": "Save order"
+  },
+  "vehicleForm": {
+    "addTitle": "Add vehicle",
+    "addDesc": "Shows in dispatch as soon as you save",
+    "editTitle": "Edit {code}",
+    "editDesc": "{type} · {branch}",
+    "code": "Vehicle code",
+    "codeHint": "Set automatically",
+    "type": "Type",
+    "typeHint": "For an ambulance we ask for the driver’s name and mobile",
+    "driverName": "Driver name",
+    "driverMobile": "Driver mobile",
+    "driverMobileKeep": "Leave it empty to keep {masked}",
+    "plate": "Plate",
+    "plateLetters": "Plate letters",
+    "plateNumber": "Plate number",
+    "plateLettersPlaceholder": "ص ع د",
+    "plateNumberPlaceholder": "3361",
+    "plateHint": "Arabic letters; we fill in the Latin ones: {latin}",
+    "plateHintEmpty": "Arabic letters; we fill in the Latin ones",
+    "branch": "Branch",
+    "perDay": "Visits per day",
+    "perDayValue": "{n} visits",
+    "services": "Services it covers",
+    "servicesHint": "From the {branch} home services",
+    "servicesPlaceholder": "Pick services",
+    "servicesSearch": "Search services",
+    "servicesEmpty": "No service with that name",
+    "kits": "Kits on board",
+    "crew": "Default crew",
+    "crewHint": "You can change it for a single day on the vehicle page",
+    "crewPlaceholder": "Pick the crew",
+    "crewSearch": "Search practitioners",
+    "crewEmpty": "No practitioner with that name",
+    "registration": "Registration expires",
+    "insurance": "Insurance expires",
+    "inspection": "Periodic inspection",
+    "cancel": "Cancel",
+    "addSubmit": "Add vehicle",
+    "editSubmit": "Save changes",
+    "errors": {
+      "plate": "Enter a valid plate: Arabic letters (up to 3) and numbers (up to 4).",
+      "services": "Pick at least one service.",
+      "driverName": "Enter the driver’s name.",
+      "driverMobile": "Enter a Saudi mobile number starting with 05."
+    }
+  }
+}

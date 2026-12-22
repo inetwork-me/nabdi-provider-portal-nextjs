@@ -1,1 +1,295 @@
-{}
+{
+  "vehicles": {
+    "stats": {
+      "out": "المركبات الطالعة",
+      "outSub": "من {total}",
+      "outSubMaintenance": "من {total} · {code} في الصيانة",
+      "covered": "زيارات مغطّاة",
+      "coveredSub": "من {total} زيارات عليها مركبة",
+      "attention": "فيها ملاحظة",
+      "attentionSub": "{late} بتتأخر · {missing} ناقصها عدة",
+      "docs": "وثائق تنتهي قريب",
+      "docsSub": "أقربها {doc} {code} · {date}",
+      "docsNone": "ما فيه شي قريب",
+      "doc": {
+        "registration": "الاستمارة",
+        "insurance": "التأمين",
+        "inspection": "فحص"
+      }
+    },
+    "filters": {
+      "search": "دوّر برقم المركبة أو اللوحة",
+      "status": "كل الحالات",
+      "type": "كل الأنواع",
+      "service": "كل الخدمات",
+      "statusLabel": "الحالة",
+      "typeLabel": "النوع",
+      "serviceLabel": "الخدمة"
+    },
+    "cols": {
+      "vehicle": "المركبة",
+      "status": "الحالة",
+      "crew": "طاقم اليوم",
+      "services": "الخدمات",
+      "load": "زيارات اليوم",
+      "coverage": "التغطية",
+      "actions": "إجراءات"
+    },
+    "load": "{n} من {max} زيارات",
+    "crewLeave": "{name} إجازة",
+    "crewNone": "ما فيه طاقم اليوم",
+    "caption": "يعرض {n} من {total} مركبات · {branch}",
+    "captionAll": "يعرض {n} من {total} مركبات",
+    "tableCaption": "مركبات الرعاية المنزلية",
+    "card": {
+      "open": "افتح المركبة"
+    },
+    "rowMenu": "إجراءات {code}",
+    "menu": {
+      "open": "افتح المركبة",
+      "edit": "عدّل البيانات",
+      "kitCheck": "فحص العدة",
+      "outOfService": "وقّفها عن الخدمة",
+      "backInService": "رجّعها للخدمة"
+    },
+    "empty": {
+      "title": "لسه ما أضفت مركبات",
+      "body": "أضف السيارات والإسعاف اللي تطلع للزيارات، ووش فيها من عدة، عشان نتأكد إن كل زيارة مغطّاة قبل موعدها.",
+      "action": "أضف أول مركبة"
+    },
+    "noResults": {
+      "title": "ما لقينا مركبة بهالبحث",
+      "body": "جرّب رقم ثاني أو امسح الفلاتر.",
+      "action": "امسح الفلاتر"
+    },
+    "error": {
+      "title": "ما قدرنا نجيب المركبات",
+      "body": "صار خلل بالاتصال. الزيارات ماشية زي ما هي، والممارسين يشوفون مركباتهم في تطبيقهم. جرّب مرة ثانية، وإذا تكرر كلّم الدعم."
+    },
+    "detail": {
+      "title": "{code} · {type}",
+      "outSince": "طالعة من {time} · {branch}",
+      "crewTitle": "طاقم اليوم",
+      "drives": "{profession} · {sex, select, f {تسوق المركبة} other {يسوق المركبة}}",
+      "onLeave": "{profession} · إجازة لين {date}",
+      "noteMove": "انقلها لـ {code}",
+      "noteChange": "غيّر المركبة",
+      "noteInfo": "{from} ناقصها {kit}، و{code} تقدر تغطي زيارة {patient} {time} (توصل {eta}).",
+      "noteWarning": "{kit} ناقصة، وزيارة {patient} {time} تحتاجها. غيّر المركبة أو كمّل العدة قبل الموعد.",
+      "route": {
+        "title": "جولة اليوم",
+        "done": "خلصت {time}",
+        "eta": "{sex, select, f {توصل} other {يوصل}} {time}",
+        "etaFuture": "توصل تقريبًا {time}",
+        "now": "{sex, select, f {الحين عندها} other {الحين عنده}}",
+        "empty": "ما عليها زيارات اليوم.",
+        "note": "لو رتّبت الجولة، نبلّغ بس المرضى اللي يتغيّر وقت وصولهم برسالة نصية وواتساب.",
+        "noteField": "ترتيب الجولة يحدده المنسّق، وأي تغيير يوصلك على تطبيق الممارس."
+      },
+      "map": {
+        "title": "وين المركبة الحين",
+        "chip": "من موقع جوال {name}"
+      },
+      "kits": {
+        "title": "الخدمات والعدة",
+        "last": "آخر فحص {time} · {name}",
+        "missing": "ناقصة · بلّغ عنها {name} {time}",
+        "unchecked": "لسه ما انفحصت اليوم"
+      },
+      "info": {
+        "title": "بيانات المركبة",
+        "type": "النوع",
+        "typeModel": "{type} · {model}",
+        "perDay": "الزيارات باليوم",
+        "perDayValue": "{n} زيارات",
+        "driver": "السائق",
+        "registration": "الاستمارة تنتهي",
+        "insurance": "التأمين ينتهي",
+        "inspection": "الفحص الدوري",
+        "dueWarning": "{doc} {code} ينتهي {date}، باقي {n} يوم. جدّده قبلها عشان ما توقف المركبة.",
+        "dueDoc": {
+          "registration": "استمارة",
+          "insurance": "تأمين",
+          "inspection": "فحص"
+        }
+      },
+      "field": {
+        "info": "هذي مركبتك اليوم. تقدر تفحص العدة وتبلّغ عن أي نقص، وباقي التعديل عند المنسّق."
+      },
+      "maintenance": "{code} في الصيانة لين {date}، وما تطلع في التوزيع لين ترجع.",
+      "menu": {
+        "edit": "عدّل البيانات",
+        "reorder": "رتّب الجولة",
+        "outOfService": "وقّفها عن الخدمة",
+        "backInService": "رجّعها للخدمة"
+      },
+      "error": {
+        "title": "ما قدرنا نجيب المركبة",
+        "body": "صار خلل بالاتصال. الزيارات ماشية زي ما هي. جرّب مرة ثانية، وإذا تكرر كلّم الدعم."
+      }
+    }
+  },
+  "coverageInfo": {
+    "desc": "{visitId} · {service} · {code}",
+    "serviceOk": "{code} تغطي {service}",
+    "serviceOkCard": "المركبة تغطي {service}",
+    "serviceNo": "ما تغطي {service}",
+    "kitOk": "{kit} · آخر فحص {time} · {name}",
+    "kitOkPlain": "{kit}",
+    "kitNo": "{kit} ناقصة · بلّغ عنها {name} {time}",
+    "kitNoPlain": "{kit} ناقصة",
+    "crewOk": "{name} {sex, select, f {تقدر تسويها} other {يقدر يسويها}}",
+    "crewNo": "ما في الطاقم أحد يقدر يسويها",
+    "time": "توصل {eta} والموعد {due}",
+    "noVehicle": "ما عليها مركبة اليوم",
+    "fix": "{code} فيها العدة وتوصل {eta}.",
+    "changePractitioner": "غيّر الممارس",
+    "changeVehicle": "غيّر المركبة",
+    "serviceShort": {
+      "nursing": "التمريض المنزلي",
+      "wound": "غيار الجروح",
+      "sample": "سحب العينات",
+      "physio": "العلاج الطبيعي",
+      "iv": "المحلول الوريدي"
+    },
+    "serviceShortNo": {
+      "nursing": "التمريض المنزلي",
+      "wound": "غيار الجروح",
+      "sample": "سحب العينات",
+      "physio": "العلاج الطبيعي",
+      "iv": "المحلول الوريدي"
+    }
+  },
+  "changeVehicle": {
+    "title": "غيّر المركبة",
+    "desc": "{visitId} · {patient} · {service} · {time}",
+    "fixInfo": "{code} فيها {kit} وتوصل {eta}، و{name} {sex, select, f {بتسوي} other {بيسوي}} الزيارة بدال {old}.",
+    "fixInfoSame": "{code} فيها {kit} وتوصل {eta}.",
+    "canCover": "تقدر تغطيها",
+    "cantCover": "ما تقدر تغطيها",
+    "rowTitle": "{code} · {type}",
+    "current": "المركبة الحالية",
+    "crewPair": "{a} و{b}",
+    "canMeta": "فيها {kit} · {name} {sex, select, f {تقدر تسويه} other {يقدر يسويه}} · توصل {eta}",
+    "canMetaLate": "فيها {kit} · {name} {sex, select, f {تقدر تسويه} other {يقدر يسويه}} · توصل {eta} (بتتأخر ~{n} د)",
+    "reason": {
+      "currentKit": "ما فيها {kit} (بلّغ عنها {name} {time})",
+      "currentKitPlain": "ما فيها {kit}",
+      "currentLate": "بتتأخر ~{n} د",
+      "current": "هي اللي عليها الزيارة الحين",
+      "service": "ما تغطي {service}",
+      "kit": "ما فيها {kit}",
+      "crew": "طاقمها ما يقدر يسويها",
+      "off": "ما عليها طاقم اليوم",
+      "maintenance": "في الصيانة لين {date}"
+    },
+    "noneCan": "ما فيه مركبة ثانية تقدر تغطيها اليوم.",
+    "noteSame": "وقت {patient} ما تغيّر، فما بنرسل {sex, select, f {لها} other {له}} شي.",
+    "noteChanged": "وقت {patient} بيتغيّر إلى {eta}، فبنبلّغ{sex, select, f {ها} other {ه}} برسالة نصية وواتساب.",
+    "notePractitioner": "{name} {sex, select, f {توصلها} other {توصله}} الزيارة على تطبيق الممارس.",
+    "cancel": "إلغاء",
+    "submit": "انقلها",
+    "loadError": "ما قدرنا نجيب المركبات. جرّب مرة ثانية."
+  },
+  "kitCheck": {
+    "title": "فحص عدة {code}",
+    "desc": "{type} · {name} · {day}",
+    "descNoCrew": "{type} · {day}",
+    "legend": "علّم على اللي موجود",
+    "missingRow": "ناقصة",
+    "lastCheck": "آخر فحص",
+    "lastToday": "اليوم {time} · {name}",
+    "lastNone": "لسه ما انفحصت اليوم",
+    "hint": "لو فيه شي ناقص، اضغط «فيه شي ناقص» وننبّه على الزيارات اللي تحتاجه.",
+    "flag": "فيه شي ناقص",
+    "complete": "الشنطة كاملة",
+    "flagged": {
+      "note": "وش الناقص؟",
+      "notePlaceholder": "مثلًا: المحاليل والكانيولا خلصت أمس، ونحتاجها قبل 2:30 م",
+      "warningOne": "زيارة وحدة اليوم تحتاج هالعدة: {patient} {time}. بنعلّمها «ناقصها: {kit}» لين تكمل العدة أو تغيّر المركبة.",
+      "warningMany": "{n} زيارات اليوم تحتاج هالعدة: {list}. بنعلّمها «ناقصها: {kit}» لين تكمل العدة أو تغيّر المركبة.",
+      "pickOne": "شيل العلامة عن اللي ناقص.",
+      "back": "رجوع",
+      "submit": "بلّغ عن النقص"
+    },
+    "loadError": "ما قدرنا نجيب عدة المركبة. جرّب مرة ثانية."
+  },
+  "outOfService": {
+    "title": "توقّف {code} عن الخدمة؟",
+    "visits": "{n, plural, =0 {ما عليها زيارات اليوم} one {عليها زيارة اليوم} two {عليها زيارتين اليوم} other {عليها # زيارات اليوم}}",
+    "until": "لين متى",
+    "reason": "السبب",
+    "today": "وش نسوي بزيارات اليوم؟",
+    "move": "انقلها لمركبات تغطيها",
+    "moveNone": "ما فيه مركبة تقدر تغطيها اليوم",
+    "unplaced": "{names}: ما لقينا مركبة تغطيها، فتطلع «بدون مركبة»",
+    "keep": "خلّها عليها",
+    "keepHint": "تطلع «بدون مركبة» لين تغيّرها بنفسك",
+    "note": "لو تغيّر وقت وصول أي مريض، نبلّغه برسالة نصية وواتساب.",
+    "untilRequired": "اختر لين متى.",
+    "back": "تراجع",
+    "submit": "وقّفها"
+  },
+  "reorder": {
+    "title": "رتّب جولة {code}",
+    "desc": "اسحب الزيارات اللي ما بدأت بالترتيب اللي تبيه",
+    "row": "{patient} · {time}",
+    "done": "خلصت",
+    "now": "{sex, select, f {الحين عندها} other {الحين عنده}}",
+    "eta": "توصل {eta}",
+    "etaChanged": "توصل {new} بدل {old}",
+    "handle": "حرّك {patient}. استخدم الأسهم فوق وتحت",
+    "locked": "{patient} ما تتحرك",
+    "moved": "{patient} صارت رقم {n}",
+    "info": "نبلّغ بس اللي يتغيّر وقت وصوله برسالة نصية وواتساب: {names}.",
+    "infoNone": "ما تغيّر وقت وصول أحد، فما بنبلّغ أحد.",
+    "cancel": "إلغاء",
+    "submit": "احفظ الترتيب"
+  },
+  "vehicleForm": {
+    "addTitle": "أضف مركبة",
+    "addDesc": "تطلع في التوزيع أول ما تحفظها",
+    "editTitle": "عدّل {code}",
+    "editDesc": "{type} · {branch}",
+    "code": "رقم المركبة",
+    "codeHint": "يطلع تلقائي",
+    "type": "النوع",
+    "typeHint": "لو إسعاف، نطلب اسم السائق وجواله",
+    "driverName": "اسم السائق",
+    "driverMobile": "جوال السائق",
+    "driverMobileKeep": "خلّه فاضي عشان يبقى الرقم {masked}",
+    "plate": "اللوحة",
+    "plateLetters": "حروف اللوحة",
+    "plateNumber": "أرقام اللوحة",
+    "plateLettersPlaceholder": "ص ع د",
+    "plateNumberPlaceholder": "3361",
+    "plateHint": "الحروف بالعربي والإنجليزي يطلع تلقائي: {latin}",
+    "plateHintEmpty": "الحروف بالعربي والإنجليزي يطلع تلقائي",
+    "branch": "الفرع",
+    "perDay": "الزيارات باليوم",
+    "perDayValue": "{n} زيارات",
+    "services": "الخدمات اللي تغطيها",
+    "servicesHint": "من الخدمات المنزلية في {branch}",
+    "servicesPlaceholder": "اختر الخدمات",
+    "servicesSearch": "دوّر على خدمة",
+    "servicesEmpty": "ما لقينا خدمة بهالاسم",
+    "kits": "العدة اللي فيها",
+    "crew": "الطاقم الافتراضي",
+    "crewHint": "تقدر تغيّره ليوم واحد من صفحة المركبة",
+    "crewPlaceholder": "اختر الطاقم",
+    "crewSearch": "دوّر على ممارس",
+    "crewEmpty": "ما لقينا ممارس بهالاسم",
+    "registration": "الاستمارة تنتهي",
+    "insurance": "التأمين ينتهي",
+    "inspection": "الفحص الدوري",
+    "cancel": "إلغاء",
+    "addSubmit": "أضف المركبة",
+    "editSubmit": "احفظ التعديلات",
+    "errors": {
+      "plate": "اكتب اللوحة صح: حروف عربية (لين 3) وأرقام (لين 4).",
+      "services": "اختر خدمة وحدة على الأقل.",
+      "driverName": "اكتب اسم السائق.",
+      "driverMobile": "رقم الجوال لازم يكون سعودي ويبدأ بـ 05."
+    }
+  }
+}
