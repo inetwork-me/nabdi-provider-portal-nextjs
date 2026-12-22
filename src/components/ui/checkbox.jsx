@@ -10,6 +10,8 @@ import { Check } from '@/components/icons'
  * checked / indeterminate bg-primary border-primary with a primary-foreground mark.
  * Focus ring · disabled 50% · invalid (aria-invalid) destructive border (+ ring when checked).
  * Pass checked="indeterminate" for the mixed state. Hit area grows to 44 below md via an invisible ::after.
+ * The mark carries its own `text-primary-foreground` so a parent that recolours bare icons (Command rows:
+ * `[&_svg:not([class*='text-'])]:text-muted-foreground`) can't turn it grey/black.
  */
 function Checkbox({ className, ...props }) {
   return (
@@ -28,8 +30,8 @@ function Checkbox({ className, ...props }) {
       {...props}
     >
       <CheckboxPrimitive.Indicator data-slot="checkbox-indicator" className="grid place-content-center text-current">
-        <Check size={12} strokeWidth={2.25} className="group-data-[state=indeterminate]/checkbox:hidden" />
-        <span className="hidden h-0.5 w-2 rounded-full bg-current group-data-[state=indeterminate]/checkbox:block" />
+        <Check size={12} strokeWidth={2.25} className="text-primary-foreground group-data-[state=indeterminate]/checkbox:hidden" />
+        <span className="hidden h-0.5 w-2 rounded-full bg-primary-foreground group-data-[state=indeterminate]/checkbox:block" />
       </CheckboxPrimitive.Indicator>
     </CheckboxPrimitive.Root>
   )
