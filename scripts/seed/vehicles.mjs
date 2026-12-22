@@ -136,11 +136,11 @@ const at5 = permissions.findIndex((r) => r.key === 'visit-status')
 permissions.splice(at5 + 1, 0, ...PERM)
 out('permissions', permissions)
 
-// ── Notifications (file C All list): three read Home care items, so the unread count stays 5.
-const SARAH = ['u-sarah']
+// Seeded as read by every seed user (brief §7.10: the unread count stays 5).
+const EVERYONE = read('users').map((u) => u.id)
 const notifications = read('notifications').filter((n) => !String(n.kind).startsWith('vehicle-'))
 const nextNo = notifications.reduce((m, n) => Math.max(m, Number(String(n.id).slice(3)) || 0), 0)
-const N = (i, kind, ref, time, flow, data) => ({ id: `NT-${String(nextNo + i).padStart(4, '0')}`, kind, ref, flow, branchId: BRANCH, userId: null, at: time, readBy: SARAH, data })
+const N = (i, kind, ref, time, flow, data) => ({ id: `NT-${String(nextNo + i).padStart(4, '0')}`, kind, ref, flow, branchId: BRANCH, userId: null, at: time, readBy: EVERYONE, data })
 notifications.push(
   N(1, 'vehicle-kit-missing', 'NB-HV-4826', at(TODAY, '07:06'), 'vehicle-change', { vehicleCode: 'HC-04', kitId: 'iv-kit', visitTime: '14:30' }),
   N(2, 'vehicle-out-of-service', 'HC-05', at(H(1448, 7, 2), '09:16'), 'dispatch', { vehicleCode: 'HC-05', until: H(1448, 7, 8), visitDate: H(1448, 7, 5), visitService: 'transfer' }),

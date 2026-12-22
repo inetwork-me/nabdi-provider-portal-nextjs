@@ -2,6 +2,9 @@ import { actionRoute } from '@/lib/server/actions'
 import { check } from '@/lib/server/booking-actions'
 import { assertEligible, assignVisit, clientVisit, findVisit, homeCareReadIds, readCtx } from '@/lib/server/homecare-actions'
 import { candidatesFor, suggestFor } from '@/lib/domain/homecare'
+import { patchRow } from '@/lib/server/booking-actions'
+import { assignPreview, readVehicleCtx, vehicleForAssign } from '@/lib/server/vehicle-actions'
+import { vehicleOfPractitioner } from '@/lib/domain/coverage'
 
 /**
  * POST { id, practitionerId?, check? } (flow dispatch) — Assign dialog «وزّعها» / Dispatch «عيّنها» (map §7.1).
@@ -11,6 +14,9 @@ import { candidatesFor, suggestFor } from '@/lib/domain/homecare'
  * Eligibility uses live state (S7: on a live visit that runs past the needed time → busy, candidate.busyWith).
  * Else the practitioner must be eligible (409 unavailable { reason }); the visit becomes `assigned`, money held,
  * activity `assigned { auto: false }`, the patient is told on her profile channels (outbox visit-assigned).
+ * v1.2 (§7.7): body.vehicleCode (the «المركبة» Select) or the practitioner's vehicle today. check: true also returns
+ * vehicles[{ code, type, ok, reason, coverage, crew }] for `practitionerId` (the live coverage line) and each
+ * candidate's `vehicleCode`. An explicit vehicle without the service's kit → 409 vehicleMissingKit.
  * → { visit, channels }
  */
 export const POST = actionRoute('dispatch', async ({ body, s, now, branchIds, user, access }) => {
@@ -21,10 +27,23 @@ export const POST = actionRoute('dispatch', async ({ body, s, now, branchIds, us
   check(v.status === 'awaiting-assignment', 'wrongStatus')
   const ctx = await readCtx()
   const c = { practitioners: ctx.practitioners.filter((p) => p.branchId === v.branchId), visits: ctx.visits, districts: ctx.districts, now }
-  if (body.check) return { suggestion: suggestFor(v, c), candidates: candidatesFor(v, c) }
+  const vctx = await readVehicleCtx()
+  const vehOf = (pid) => vehicleOfPractitioner(pid, { vehicles: vctx.vehicles.filter((x) => x.branchId === v.branchId), days: vctx.vehicleDays, date: v.date })?.code ?? null
+  if (body.check) {
+    const sug = suggestFor(v, c)
+    const pid = typeof body.practitionerId === 'string' ? body.practitionerId : sug?.practitionerId ?? null
+    return {
+      suggestion: sug && { ...sug, vehicleCode: vehOf(sug.practitionerId) },
+      candidates: candidatesFor(v, c).map((x) => ({ ...x, vehicleCode: vehOf(x.practitionerId) })),
+      vehicles: assignPreview(v, pid, vctx, { now }), defaultVehicle: pid ? vehOf(pid) : null,
+    }
+  }
   check(typeof body.practitionerId === 'string')
+  check(body.vehicleCode == null || typeof body.vehicleCode === 'string')
   const prac = c.practitioners.find((p) => p.id === body.practitionerId)
   assertEligible(prac, v, c)
+  const vehicleCode = vehicleForAssign(v, prac, vctx, { now, wanted: body.vehicleCode ?? null })
   const { visit, channels } = await assignVisit(v, prac, { now, by: user.id, patients: ctx.patients })
-  return { visit: clientVisit(visit), channels }
+  const row = await patchRow('visits', v.id, (x) => ({ ...x, vehicleCode }))
+  return { visit: clientVisit({ ...visit, vehicleCode: row.vehicleCode }), channels }
 }, { module: 'home-care' })

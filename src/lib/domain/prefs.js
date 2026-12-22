@@ -4,7 +4,7 @@
 export const PREF_CHANNELS = ['portal', 'sms', 'whatsapp', 'email']
 export const PREF_GROUPS = [
   { key: 'bookings', events: ['newNabdiBooking', 'bookingChanged', 'noShow'] },
-  { key: 'homeCare', events: ['visitLate', 'substituteAnswered'] },
+  { key: 'homeCare', events: ['visitLate', 'substituteAnswered', 'vehicleKitMissing', 'vehicleOutOfService', 'vehicleDocDue'] },
   { key: 'finance', events: ['settlementPaid', 'refundRequest'] },
   { key: 'reviews', events: ['newReview', 'reportOutcome'] },
   { key: 'security', events: ['newDevice'] },
@@ -19,6 +19,10 @@ export const DEFAULT_PREFS = {
   noShow: { portal: true, sms: false, whatsapp: false, email: false },
   visitLate: { portal: true, sms: true, whatsapp: true, email: false },
   substituteAnswered: { portal: true, sms: false, whatsapp: true, email: false },
+  // v1.2 (D11, not drawn): portal only by default.
+  vehicleKitMissing: { portal: true, sms: false, whatsapp: false, email: false },
+  vehicleOutOfService: { portal: true, sms: false, whatsapp: false, email: false },
+  vehicleDocDue: { portal: true, sms: false, whatsapp: false, email: false },
   settlementPaid: { portal: true, sms: false, whatsapp: false, email: true },
   refundRequest: { portal: true, sms: true, whatsapp: false, email: true },
   newReview: { portal: true, sms: false, whatsapp: false, email: false },

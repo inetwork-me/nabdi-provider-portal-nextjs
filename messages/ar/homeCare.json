@@ -5,7 +5,8 @@
     "dispatch": "التوزيع اليومي",
     "visits": "الزيارات",
     "plans": "خطط الرعاية",
-    "practitioners": "الممارسون"
+    "practitioners": "الممارسون",
+    "vehicles": "المركبات"
   },
   "actions": {
     "autoAssign": "وزّع تلقائي",
@@ -26,7 +27,15 @@
     "resumePractitioner": "رجّع الاستقبال",
     "editPractitioner": "عدّل البيانات",
     "cancel": "إلغاء",
-    "back": "تراجع"
+    "back": "تراجع",
+    "addVehicle": "أضف مركبة",
+    "kitCheck": "فحص العدة",
+    "editVehicle": "عدّل البيانات",
+    "reorder": "رتّب الجولة",
+    "changeVehicle": "غيّر المركبة",
+    "outOfService": "وقّفها عن الخدمة",
+    "backInService": "رجّعها للخدمة",
+    "openVehicle": "افتح المركبة"
   },
   "empty": {
     "title": "ما فيه زيارات منزلية اليوم",
@@ -188,7 +197,25 @@
     "pracPaused": "توقّف الاستقبال",
     "pracPausedDesc": "{sex, select, f {{name} ما تستلم زيارات جديدة} other {{name} ما يستلم زيارات جديدة}}",
     "pracResumed": "رجع الاستقبال",
-    "pracResumedDesc": "{sex, select, f {{name} تستلم زيارات جديدة} other {{name} يستلم زيارات جديدة}}"
+    "pracResumedDesc": "{sex, select, f {{name} تستلم زيارات جديدة} other {{name} يستلم زيارات جديدة}}",
+    "vehicleKitOk": "انحفظ فحص العدة",
+    "vehicleKitOkDesc": "{code} · الشنطة كاملة · {time}",
+    "vehicleKitFlagged": "وصلنا بلاغ النقص",
+    "vehicleKitFlaggedDesc": "{code} · {kit} · نبّهنا على {n, plural, =0 {ولا زيارة} one {زيارة وحدة} two {زيارتين} other {# زيارات}}",
+    "vehicleOutOfService": "وقّفنا {code} عن الخدمة",
+    "vehicleOutOfServiceDesc": "لين {date} · انتقلت {n, plural, one {زيارة} two {زيارتين} other {# زيارات}} لـ {to}",
+    "vehicleOutOfServiceKeptDesc": "لين {date} · تطلع «بدون مركبة» لين تغيّرها",
+    "vehicleBackInService": "رجعت {code} للخدمة",
+    "vehicleBackInServiceDesc": "تطلع في التوزيع من جديد",
+    "vehicleAdded": "انضافت المركبة",
+    "vehicleAddedDesc": "{code} · {type}",
+    "vehicleSaved": "انحفظت التعديلات",
+    "vehicleSavedDesc": "{code} · {type}",
+    "vehicleReordered": "انحفظ ترتيب الجولة",
+    "vehicleReorderedDesc": "{code} · بلّغنا {names} بوقتها الجديد",
+    "vehicleReorderedNoneDesc": "{code} · ما تغيّر وقت أحد، فما بلّغنا أحد",
+    "vehicleChanged": "نقلنا الزيارة إلى {code}",
+    "vehicleChangedDesc": "{visitId} · {patient} · مع {practitioner}"
   },
   "errors": {
     "previewChanged": "تغيّر التوزيع من آخر معاينة، راجع الاقتراح الجديد.",
@@ -211,10 +238,75 @@
     "appOnly": "ما نرسل على التطبيق بس، اختر طريقة ثانية معه.",
     "noChange": "ما فيه تغيير.",
     "moduleOff": "الرعاية المنزلية مقفلة بهالفرع.",
-    "devOnly": "هذا متاح بس في بيئة التطوير."
+    "devOnly": "هذا متاح بس في بيئة التطوير.",
+    "plateInvalid": "اكتب اللوحة صح: حروف عربية (لين 3) وأرقام (لين 4).",
+    "plateTaken": "هذي اللوحة مسجّلة على مركبة ثانية.",
+    "driverRequired": "الإسعاف يحتاج اسم السائق وجواله.",
+    "serviceNotHome": "اختر من الخدمات المنزلية بس.",
+    "kitUnknown": "فيه عدة مو موجودة بالقائمة.",
+    "crewUnknown": "فيه ممارس مو من هالفرع.",
+    "dateInvalid": "اختر تاريخ صحيح.",
+    "notYours": "تقدر تفحص عدة مركبتك بس.",
+    "nothingMissing": "علّم على اللي ناقص أول.",
+    "lockedMoved": "الزيارات اللي خلصت أو بدأت ما تتحرك.",
+    "cantCover": "هالمركبة ما تقدر تغطي الزيارة.",
+    "vehicleMissingKit": "هالمركبة ما فيها العدة اللي تحتاجها الزيارة."
   },
   "closing": {
     "title": "الرعاية المنزلية مقفلة ب{branch}",
     "body": "{count, plural, =0 {ما فيه زيارات مفتوحة، بس خطط الرعاية الشغالة تكمل لين تخلص، وما تقدر تضيف زيارات أو خطط جديدة. ترجّعها من بيانات المنشأة › الفروع.} one {فيه زيارة وحدة مفتوحة تكمل لين تخلص، وما تقدر تضيف زيارات أو خطط جديدة. ترجّعها من بيانات المنشأة › الفروع.} two {فيه زيارتين مفتوحة تكمل لين تخلص، وما تقدر تضيف زيارات أو خطط جديدة. ترجّعها من بيانات المنشأة › الفروع.} few {فيه # زيارات مفتوحة تكمل لين تخلص، وما تقدر تضيف زيارات أو خطط جديدة. ترجّعها من بيانات المنشأة › الفروع.} other {فيه # زيارة مفتوحة تكمل لين تخلص، وما تقدر تضيف زيارات أو خطط جديدة. ترجّعها من بيانات المنشأة › الفروع.}}"
+  },
+  "vehicle": {
+    "type": {
+      "car": "سيارة",
+      "equipped": "سيارة مجهزة",
+      "ambulance": "إسعاف"
+    },
+    "status": {
+      "route": "في جولة",
+      "visit": "عند زيارة",
+      "base": "بالمقر",
+      "off": "مو طالعة اليوم",
+      "maintenance": "في الصيانة لين {date}",
+      "maintenanceShort": "في الصيانة"
+    },
+    "oosReason": {
+      "maintenance": "صيانة",
+      "accident": "حادث",
+      "other": "سبب ثاني"
+    },
+    "docs": {
+      "registration": "الاستمارة",
+      "insurance": "التأمين",
+      "inspection": "الفحص"
+    },
+    "serviceChips": {
+      "nursing": "تمريض",
+      "wound": "جروح",
+      "iv": "محلول",
+      "sample": "عينات",
+      "physio": "علاج طبيعي",
+      "oxygen": "أكسجين",
+      "transfer": "نقل مريض"
+    },
+    "driver": "سائق"
+  },
+  "coverage": {
+    "covered": "مغطّاة",
+    "missing": "ناقصها: {what}",
+    "late": "بتتأخر ~{n} د",
+    "none": "بدون مركبة",
+    "summary": {
+      "covered": "كل زياراتها مغطّاة",
+      "missing": "{n, plural, one {زيارة ناقصها شي} two {زيارتين ناقصها شي} other {# زيارات ناقصها شي}}",
+      "late": "بتتأخر ~{n} د",
+      "empty": "ما عليها زيارات"
+    },
+    "checks": {
+      "service": "الخدمة",
+      "kit": "العدة",
+      "crew": "الطاقم",
+      "time": "الوقت"
+    }
   }
 }

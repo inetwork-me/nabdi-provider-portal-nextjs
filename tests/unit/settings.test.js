@@ -178,9 +178,9 @@ describe('notifications (Q40–Q42)', () => {
     expect(timeLine('2026-12-13T10:37:40+03:00', NOW)).toEqual({ kind: 'minutes', n: 2 })
     expect(hrefOf(rows.find((n) => n.kind === 'settlement-sent'))).toBe('/finance/settlements/2026-12-06')
   })
-  it('Sarah sees all 10; the accountant no bookings / reviews; a doctor no refunds; security rows only their user', () => {
+  it('Sarah sees all 13 (10 + 3 v1.2 vehicle rows); the accountant no bookings / reviews; a doctor no refunds; security rows only their user', () => {
     const sarah = users.find((u) => u.id === 'u-sarah')
-    expect(rows.filter(visibleTo({ role: 'admin', user: sarah, branches: mine(sarah) }))).toHaveLength(10)
+    expect(rows.filter(visibleTo({ role: 'admin', user: sarah, branches: mine(sarah) }))).toHaveLength(13)
     const acc = users.find((u) => u.id === 'u-abdulaziz')
     const seen = rows.filter(visibleTo({ role: 'accountant', user: acc, branches: mine(acc) })).map((n) => n.kind)
     expect(seen).toEqual(expect.arrayContaining(['settlement-sent', 'refund-request', 'news']))

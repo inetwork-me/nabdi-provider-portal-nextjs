@@ -290,15 +290,17 @@ export function suggestFor(visit, ctx) {
  * Auto-assign preview (map §7.2): greedy over the awaiting visits by time; each pick updates the loads before the next.
  * → { assigned[{ id, practitionerId, km }], unplaced[{ id, reason }], lateNotes[{ practitionerId, lateMin, visitId }] }
  */
-export function autoAssignPlan(awaiting, { practitioners, visits, districts, now = null }) {
+/** v1.2: `skip(visit, prac)` → true leaves a practitioner out for that visit (their vehicle misses the service's kit). */
+export function autoAssignPlan(awaiting, { practitioners, visits, districts, now = null, skip = null }) {
   const work = visits.map((v) => ({ ...v }))
   const assigned = []
   const unplaced = []
   for (const visit of [...awaiting].sort((a, b) => toMin(a.time) - toMin(b.time) || a.id.localeCompare(b.id))) {
     const ranked = candidatesFor(visit, { practitioners, visits: work, districts, now })
-    const best = ranked.find((c) => c.ok)
+    const left = (c) => skip && skip(visit, practitioners.find((p) => p.id === c.practitionerId))
+    const best = ranked.find((c) => c.ok && !left(c))
     if (!best) {
-      unplaced.push({ id: visit.id, reason: ranked[0]?.reason ?? 'none' })
+      unplaced.push({ id: visit.id, reason: ranked.some((c) => c.ok) ? 'kit' : ranked[0]?.reason ?? 'none' })
       continue
     }
     const seeded = visit.suggest?.find((x) => x.practitionerId === best.practitionerId)

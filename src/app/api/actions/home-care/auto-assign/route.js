@@ -3,6 +3,8 @@ import { check } from '@/lib/server/booking-actions'
 import { ActionError } from '@/lib/server/http'
 import { assignVisit, homeCareReadIds, readCtx } from '@/lib/server/homecare-actions'
 import { autoAssignPlan, eligibility } from '@/lib/domain/homecare'
+import { patchRow } from '@/lib/server/booking-actions'
+import { readVehicleCtx, vehicleForAssign } from '@/lib/server/vehicle-actions'
 
 /**
  * POST { check?, ids? } (flow dispatch) — «وزّع تلقائي» (map §7.2). Today's awaiting visits in scope (or `ids` of them),
@@ -14,6 +16,8 @@ import { autoAssignPlan, eligibility } from '@/lib/domain/homecare'
  * written (the dialog shows the new preview).
  * → { assigned[{ id, practitionerId, km, time, patient{ id, name, sex }, practitioner{ id, name, sex } }],
  *     unplaced[{ id, reason }], lateNotes[{ practitionerId, lateMin, visitId }] (D5: ≥ 10 min late → note only), count }
+ * v1.2 (§6): practitioner AND vehicle together. A practitioner whose vehicle today doesn't carry the service's kit (or
+ * has it flagged) is left out for that visit; each row gets `vehicleCode` (their vehicle, or null with no vehicle).
  */
 export const POST = actionRoute('dispatch', async ({ body, s, now, branchIds, user }) => {
   // v1.1 decision 5: branches with Home care on, and those «closing down» (their open visits still get assigned).
@@ -26,13 +30,26 @@ export const POST = actionRoute('dispatch', async ({ body, s, now, branchIds, us
     awaiting = awaiting.filter((v) => body.ids.includes(v.id))
   }
   check(awaiting.length > 0, 'nothingToAssign')
-  const c = { practitioners: ctx.practitioners.filter((p) => ids.includes(p.branchId)), visits: ctx.visits, districts: ctx.districts, now }
+  const vctx = await readVehicleCtx()
+  const pracs = ctx.practitioners.filter((p) => ids.includes(p.branchId))
+  // Vehicles missing the kit are left out (Auto-assign description): drop those practitioners per visit by planning
+  // each service group with only the practitioners whose vehicle carries its kit (or who ride no vehicle).
+  const noKit = (v, p) => {
+    try {
+      const own = vehicleForAssign(v, p, vctx, { now, wanted: null })
+      const rides = vctx.vehicles.some((x) => x.branchId === v.branchId && ((x.defaultCrew ?? []).includes(p.id) || vctx.vehicleDays.some((d) => d.vehicleCode === x.code && d.date === v.date && (d.crew ?? []).includes(p.id))))
+      return rides && !own
+    } catch {
+      return false
+    }
+  }
+  const c = { practitioners: pracs, visits: ctx.visits, districts: ctx.districts, now, skip: noKit }
   const plan = autoAssignPlan(awaiting, c)
   const rows = plan.assigned.map((a) => {
     const v = awaiting.find((x) => x.id === a.id)
     const p = ctx.patients.find((x) => x.id === v.patientId)
     const pr = c.practitioners.find((x) => x.id === a.practitionerId)
-    return { ...a, time: v.time, patient: { id: p?.id ?? null, name: p?.name ?? null, sex: p?.sex ?? null }, practitioner: { id: pr.id, name: pr.name, sex: pr.sex } }
+    return { ...a, time: v.time, patient: { id: p?.id ?? null, name: p?.name ?? null, sex: p?.sex ?? null }, practitioner: { id: pr.id, name: pr.name, sex: pr.sex }, vehicleCode: vehicleForAssign(v, pr, vctx, { now, wanted: null }) }
   })
   const result = { assigned: rows, unplaced: plan.unplaced, lateNotes: plan.lateNotes, count: rows.length }
   if (body.check) return result
@@ -54,6 +71,7 @@ export const POST = actionRoute('dispatch', async ({ body, s, now, branchIds, us
     const v = awaiting.find((x) => x.id === a.id)
     const prac = c.practitioners.find((x) => x.id === a.practitionerId)
     await assignVisit(v, prac, { now, by: user.id, auto: true, patients: ctx.patients })
+    await patchRow('visits', v.id, (x) => ({ ...x, vehicleCode: rows.find((r) => r.id === v.id)?.vehicleCode ?? null }))
   }
   return result
 }, { module: 'home-care' })

@@ -17,6 +17,10 @@ export const PIN_KINDS = {
   awaiting: { icon: 'location', bg: 'bg-warning', label: { ar: 'بانتظار التوزيع', en: 'Awaiting assignment' } },
   late: { icon: 'car', bg: 'bg-destructive', label: { ar: 'متأخر', en: 'Late' } },
   branch: { icon: 'hospital', bg: 'bg-primary', label: { ar: 'الفرع', en: 'Branch' } },
+  // v1.2 vehicles: a vehicle is a rounded square (label = its code); a route stop shows its number; base = «المقر».
+  vehicle: { icon: 'car', bg: 'bg-primary', square: true, label: { ar: 'مركبة', en: 'Vehicle' } },
+  stop: { icon: null, bg: 'bg-warning', label: { ar: 'محطة', en: 'Stop' } },
+  base: { icon: 'hospital', bg: 'bg-primary', label: { ar: 'المقر', en: 'Base' } },
 }
 
 // Blocks: 4 columns × 3 rows (fr), as drawn on the visit map.
@@ -44,7 +48,7 @@ export function MapPlaceholder({ pins = [], height = 280, legend, stats, ariaLab
         </div>
         {pins.map((p, i) => {
           const k = PIN_KINDS[p.kind] ?? PIN_KINDS.practitioner
-          const text = p.label === true ? k.label[locale] : p.label
+          const text = p.kind === 'stop' ? (p.name ? `${p.label} · ${p.name[locale] ?? p.name}` : null) : p.label === true ? k.label[locale] : p.label
           return (
             <span
               key={p.key ?? i}
@@ -52,8 +56,8 @@ export function MapPlaceholder({ pins = [], height = 280, legend, stats, ariaLab
               className="absolute flex -translate-x-3 -translate-y-1/2 items-center gap-1"
               style={{ left: `${p.x}%`, top: `${p.y}%` }}
             >
-              <span className={cn('flex size-6 items-center justify-center rounded-full text-primary-foreground ring-2 ring-card', k.bg)}>
-                <Icon name={k.icon} size={14} />
+              <span className={cn('flex size-6 items-center justify-center text-primary-foreground ring-2 ring-card', k.square ? 'rounded-md' : 'rounded-full', p.late && p.kind === 'vehicle' ? 'bg-destructive' : k.bg)}>
+                {k.icon ? <Icon name={k.icon} size={14} /> : <span className="type-caption font-semibold">{p.label}</span>}
               </span>
               {text && (
                 <span dir="auto" className="whitespace-nowrap rounded-full bg-card px-1.5 type-caption text-foreground">

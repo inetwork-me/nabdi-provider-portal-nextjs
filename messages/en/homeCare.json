@@ -5,7 +5,8 @@
     "dispatch": "Daily dispatch",
     "visits": "Visits",
     "plans": "Care plans",
-    "practitioners": "Practitioners"
+    "practitioners": "Practitioners",
+    "vehicles": "Vehicles"
   },
   "actions": {
     "autoAssign": "Auto-assign",
@@ -26,7 +27,15 @@
     "resumePractitioner": "Resume visits",
     "editPractitioner": "Edit details",
     "cancel": "Cancel",
-    "back": "Back"
+    "back": "Back",
+    "addVehicle": "Add vehicle",
+    "kitCheck": "Kit check",
+    "editVehicle": "Edit details",
+    "reorder": "Reorder route",
+    "changeVehicle": "Change vehicle",
+    "outOfService": "Take out of service",
+    "backInService": "Back in service",
+    "openVehicle": "Open vehicle"
   },
   "empty": {
     "title": "No home visits today",
@@ -188,7 +197,25 @@
     "pracPaused": "Visits paused",
     "pracPausedDesc": "{name} gets no new visits",
     "pracResumed": "Visits resumed",
-    "pracResumedDesc": "{name} gets new visits again"
+    "pracResumedDesc": "{name} gets new visits again",
+    "vehicleKitOk": "Kit check saved",
+    "vehicleKitOkDesc": "{code} · kit complete · {time}",
+    "vehicleKitFlagged": "Missing item reported",
+    "vehicleKitFlaggedDesc": "{code} · {kit} · {n, plural, =0 {no visits flagged} one {# visit flagged} other {# visits flagged}}",
+    "vehicleOutOfService": "{code} is out of service",
+    "vehicleOutOfServiceDesc": "Until {date} · {n, plural, one {# visit} other {# visits}} moved to {to}",
+    "vehicleOutOfServiceKeptDesc": "Until {date} · they show «No vehicle» until you change them",
+    "vehicleBackInService": "{code} is back in service",
+    "vehicleBackInServiceDesc": "It shows in dispatch again",
+    "vehicleAdded": "Vehicle added",
+    "vehicleAddedDesc": "{code} · {type}",
+    "vehicleSaved": "Changes saved",
+    "vehicleSavedDesc": "{code} · {type}",
+    "vehicleReordered": "Route order saved",
+    "vehicleReorderedDesc": "{code} · {names} told their new time",
+    "vehicleReorderedNoneDesc": "{code} · No arrival times changed, so nobody was told",
+    "vehicleChanged": "Visit moved to {code}",
+    "vehicleChangedDesc": "{visitId} · {patient} · with {practitioner}"
   },
   "errors": {
     "previewChanged": "Assignments changed since the preview. Check the new suggestion.",
@@ -211,10 +238,75 @@
     "appOnly": "We don't send through the app alone; add another channel.",
     "noChange": "Nothing changed.",
     "moduleOff": "Home care is off at this branch.",
-    "devOnly": "Only available in development."
+    "devOnly": "Only available in development.",
+    "plateInvalid": "Enter the plate: up to 3 Arabic letters and up to 4 digits.",
+    "plateTaken": "This plate is already on another vehicle.",
+    "driverRequired": "An ambulance needs the driver’s name and mobile.",
+    "serviceNotHome": "Pick home services only.",
+    "kitUnknown": "One of the kits isn’t in the list.",
+    "crewUnknown": "One of the crew isn’t at this branch.",
+    "dateInvalid": "Pick a valid date.",
+    "notYours": "You can only check your own vehicle’s kit.",
+    "nothingMissing": "Untick what’s missing first.",
+    "lockedMoved": "Visits that are done or under way can’t move.",
+    "cantCover": "This vehicle can’t cover the visit.",
+    "vehicleMissingKit": "This vehicle doesn’t carry the kit the visit needs."
   },
   "closing": {
     "title": "Home care is closed at {branch}",
     "body": "{count, plural, =0 {No open visits, but active care plans will carry on until they’re done. You can’t add new visits or plans. Turn it back on in Settings › Branches.} one {# open visit will carry on until it’s done. You can’t add new visits or plans. Turn it back on in Settings › Branches.} other {# open visits will carry on until they’re done. You can’t add new visits or plans. Turn it back on in Settings › Branches.}}"
+  },
+  "vehicle": {
+    "type": {
+      "car": "Car",
+      "equipped": "Equipped car",
+      "ambulance": "Ambulance"
+    },
+    "status": {
+      "route": "On a route",
+      "visit": "At a visit",
+      "base": "At the base",
+      "off": "Off today",
+      "maintenance": "Maintenance until {date}",
+      "maintenanceShort": "Maintenance"
+    },
+    "oosReason": {
+      "maintenance": "Maintenance",
+      "accident": "Accident",
+      "other": "Other"
+    },
+    "docs": {
+      "registration": "registration",
+      "insurance": "insurance",
+      "inspection": "inspection"
+    },
+    "serviceChips": {
+      "nursing": "Nursing",
+      "wound": "Wounds",
+      "iv": "IV",
+      "sample": "Samples",
+      "physio": "Physio",
+      "oxygen": "Oxygen",
+      "transfer": "Transfer"
+    },
+    "driver": "Driver"
+  },
+  "coverage": {
+    "covered": "Covered",
+    "missing": "Missing: {what}",
+    "late": "Late by ~{n} min",
+    "none": "No vehicle",
+    "summary": {
+      "covered": "All visits covered",
+      "missing": "{n, plural, one {# visit missing something} other {# visits missing something}}",
+      "late": "Late by ~{n} min",
+      "empty": "No visits"
+    },
+    "checks": {
+      "service": "Service",
+      "kit": "Kit",
+      "crew": "Crew",
+      "time": "Time"
+    }
   }
 }

@@ -177,6 +177,24 @@
         "whatsapp": true,
         "email": false
       },
+      "vehicleKitMissing": {
+        "portal": true,
+        "sms": false,
+        "whatsapp": false,
+        "email": false
+      },
+      "vehicleOutOfService": {
+        "portal": true,
+        "sms": false,
+        "whatsapp": false,
+        "email": false
+      },
+      "vehicleDocDue": {
+        "portal": true,
+        "sms": false,
+        "whatsapp": false,
+        "email": false
+      },
       "settlementPaid": {
         "portal": true,
         "sms": false,

@@ -11,6 +11,8 @@ import {
   lateMinOf, lateNotesFor, newestFirst, nextSession, onLeave, pageOf, planAttendance, planProgress, planTotal, pracLiveStatus,
   pracLoad, rangeDates, suggestFor, timelineSteps, toMin, visitDisplayStatus,
 } from '@/lib/domain/homecare'
+import { COVERAGE_FILTERS } from '@/lib/domain/coverage'
+import { coverageFor, coverageView, kitFor, personSlim, vehicleLookups, vehicleOfPrac, vehicleSlim, whoView } from './vehicle-views'
 
 /**
  * Server reads of Home care (Wave 4, docs/WAVE4_MAP.md; contracts in docs/WAVE4_PLUMBING.md). Server pages pass the
@@ -31,8 +33,10 @@ import {
  * Field users see their OWN visits only (practitioners[].userId === user.id); nothing else of the module.
  * Every number is computed from the store (D3).
  */
-export const HOME_CARE_TABS = ['dispatch', 'visits', 'plans', 'practitioners']
-export const HOME_CARE_TAB_HREF = { dispatch: '/home-care', visits: '/home-care/visits', plans: '/home-care/plans', practitioners: '/home-care/practitioners' }
+export const HOME_CARE_TABS = ['dispatch', 'visits', 'plans', 'practitioners', 'vehicles']
+export const HOME_CARE_TAB_HREF = { dispatch: '/home-care', visits: '/home-care/visits', plans: '/home-care/plans', practitioners: '/home-care/practitioners', vehicles: '/home-care/vehicles' }
+/** v1.2: may the role see vehicles at all (tab, columns, cards)? Field = own vehicle only ('own'). */
+export const vehicleAccess = (s) => access(s.role, 'vehicle-kit-check')
 
 export const canReadHomeCare = (s) => Boolean(s && s.role && !(s.hiddenModules ?? []).includes('home-care'))
 export async function requireHomeCare(s) {
@@ -46,6 +50,8 @@ export function homeCareTabsFor(s) {
   if (access(s.role, 'track-visit') !== 'none') tabs.push('visits')
   if (access(s.role, 'care-plans') !== 'none') tabs.push('plans')
   if (can(s.role, 'practitioners')) tabs.push('practitioners')
+  // v1.2 D9: the Vehicles tab is for full vehicle access; field users reach their own vehicle from their visit.
+  if (vehicleAccess(s) === 'full') tabs.push('vehicles')
   return tabs
 }
 /** Guard of a tab read: hidden module → Dashboard; refused tab → the first allowed tab (or the Dashboard). */
@@ -57,10 +63,10 @@ export async function requireHomeCareTab(s, tab) {
 
 // ── Store + joins ──────────────────────────────────────────────────────────────────────────────────────────────
 export async function readHomeCare() {
-  const [visits, practitioners, plans, districts, patients, services, users, clinics] = await Promise.all(
-    ['visits', 'practitioners', 'carePlans', 'districts', 'patients', 'services', 'users', 'clinics'].map((c) => readCollection(c)),
+  const [visits, practitioners, plans, districts, patients, services, users, clinics, vehicles, vehicleDays, kits, kitChecks] = await Promise.all(
+    ['visits', 'practitioners', 'carePlans', 'districts', 'patients', 'services', 'users', 'clinics', 'vehicles', 'vehicleDays', 'kits', 'kitChecks'].map((c) => readCollection(c)),
   )
-  return { visits, practitioners, plans, districts, patients, services, users, clinics }
+  return { visits, practitioners, plans, districts, patients, services, users, clinics, vehicles, vehicleDays, kits, kitChecks }
 }
 /** The session's own practitioner row (field users), or null. */
 export const ownPractitioner = (s, practitioners) => practitioners.find((p) => p.userId && p.userId === s.user?.id) ?? null
@@ -73,8 +79,17 @@ export function lookups(data) {
   const byId = (rows) => new Map(rows.map((r) => [r.id, r]))
   return {
     district: byId(data.districts), patient: byId(data.patients), prac: byId(data.practitioners), service: byId(data.services),
-    user: byId(data.users), clinic: byId(data.clinics), plan: byId(data.plans),
+    user: byId(data.users), clinic: byId(data.clinics), plan: byId(data.plans), ...vehicleLookups(data),
   }
+}
+/**
+ * v1.2: lookups + today's coverage (L.C) for the session's Home care branches. visitRow then carries vehicle + coverage
+ * for today's visits. Roles without vehicle access get no coverage (L.C null), so nothing vehicle-related is computed.
+ */
+export function lookupsWithCoverage(s, data, date) {
+  const L = lookups(data)
+  L.C = vehicleAccess(s) === 'none' ? null : coverageFor(data, { date, now: nowFor(s.settings), branchIds: hcScope(s) })
+  return L
 }
 const districtOf = (L, id) => {
   const d = L.district.get(id)
@@ -106,6 +121,7 @@ export function pracCard(p, data, date) {
     dailyLimit: p.dailyLimit, shiftStart: p.shiftStart ?? null, areas: p.areas ?? [], serviceIds: p.serviceIds ?? [],
     paused: p.paused ?? null, leave: p.leave ?? null, licence: { status: p.licence?.status ?? 'pending', dueBy: p.licence?.dueBy ?? null },
     live: pracLiveStatus(p, data.visits, date), load: pracLoad(p, data.visits, date), onShift: canReceive(p, date), pin: p.location?.pin ?? null,
+    type: p.type ?? 'practitioner', vehicle: data.vehicles ? vehicleOfPrac(p.id, data, date) : null, // v1.2 «مركبة اليوم»
   }
 }
 /** Visit row of lists and dialogs (no code, no contacts). */
@@ -121,6 +137,9 @@ export function visitRow(v, L) {
     practitioner: pracSlim(L.prac.get(v.practitionerId)), substitution: v.substitution ? { status: v.substitution.status, to: pracSlim(L.prac.get(v.substitution.to)), requestedAt: v.substitution.requestedAt } : null,
     money: { status: v.money?.status ?? 'held', via: v.money?.via ?? 'settlement', weekStart: v.money?.weekStart ?? null, paymentId: v.money?.paymentId ?? null },
     trackingSentAt: v.trackingSentAt ?? null,
+    // v1.2: the vehicle (code + type + plate) and today's coverage (null on other dates / cancelled / not-home / no access).
+    vehicleCode: v.vehicleCode ?? null, vehicle: vehicleSlim(L.vehicle?.get(v.vehicleCode)),
+    coverage: L.C && v.date === L.C.ctx.date ? coverageView(v, L.C, L) : null,
   }
 }
 /** Branches of the session scope where Home care is on, or off but still closing down (S5, M3). */
@@ -159,8 +178,8 @@ const candidateView = (c, L) => ({ ...c, practitioner: pracSlim(L.prac.get(c.pra
 export async function homeCareToday(s) {
   if (!canReadHomeCare(s) || !can(s.role, 'dispatch')) return null
   const data = await readHomeCare()
-  const L = lookups(data)
   const date = today(s)
+  const L = lookupsWithCoverage(s, data, date)
   const rows = scopedVisits(s, data).filter((v) => v.date === date)
   const pracs = scopedPracs(s, data)
   const awaitingRaw = rows.filter((v) => v.status === 'awaiting-assignment').sort((a, b) => toMin(a.time) - toMin(b.time))
@@ -181,27 +200,77 @@ export async function homeCareToday(s) {
     inSession: rows.filter((v) => v.status === 'in-session').length,
     assigned: rows.filter((v) => v.status === 'assigned').length,
   }
+  // v1.2 (§7.4): coverage gaps of today's placed visits (awaiting ones aren't placed yet) + vehicles out.
+  const gapRows = rows.filter((v) => v.status !== 'awaiting-assignment').map((v) => L.C?.byVisit.get(v.id)).filter((c) => c && !c.closed && c.state !== 'covered')
+  const gapMissing = gapRows.filter((c) => c.state !== 'late').length
+  kpis.gaps = { total: gapRows.length, missing: gapMissing, late: gapRows.length - gapMissing }
+  const vehicleCards = L.C ? vehicleCardsOf(L, data, date) : []
+  kpis.vehiclesOut = vehicleCards.filter((c) => c.status === 'route' || c.status === 'visit').length
+  kpis.vehiclesTotal = vehicleCards.length
+  const withVehicle = (c) => {
+    if (!c) return c
+    const veh = L.C ? vehicleOfPrac(c.practitionerId, data, date) : null
+    return { ...c, vehicle: veh }
+  }
   const awaiting = awaitingRaw.map((v) => {
     const sug = suggestFor(v, ctx)
-    return { ...visitRow(v, L), closing: homeCareClosing(s, v.branchId), suggestion: sug && candidateView(sug, L), candidates: candidatesFor(v, ctx).map((c) => candidateView(c, L)) }
+    const needed = L.service.get(v.serviceId)?.kitIds ?? []
+    return {
+      ...visitRow(v, L), closing: homeCareClosing(s, v.branchId), suggestion: sug && withVehicle(candidateView(sug, L)),
+      candidates: candidatesFor(v, ctx).map((c) => withVehicle(candidateView(c, L))),
+      kit: L.C && needed.length ? kitFor(needed[0], needed, L) : null, // «فيها {kitShort}»
+    }
   })
   const assigned = rows.filter((v) => v.status !== 'awaiting-assignment' && v.status !== 'cancelled').sort((a, b) => toMin(a.time) - toMin(b.time) || a.id.localeCompare(b.id)).map((v) => visitRow(v, L))
   const practitioners = pracs.filter((p) => canReceive(p, date) || rows.some((v) => v.practitionerId === p.id)).map((p) => pracCard(p, data, date))
   const branch = data.districts.find((d) => d.id === (s.branch?.districtId ?? s.branch?.id ?? 'aziziyah')) ?? data.districts.find((d) => d.id === 'aziziyah')
   const pins = [{ key: 'branch', kind: 'branch', x: branch?.pin?.x ?? 50, y: branch?.pin?.y ?? 50, label: true }]
+  // v1.2: vehicle pins (HC codes) replace the practitioner car pins of practitioners riding a vehicle that's out.
+  const onVehicle = new Set()
+  for (const c of vehicleCards) {
+    if (!(c.status === 'route' || c.status === 'visit') || !c.pin) continue
+    c.crew.forEach((p) => onVehicle.add(p.id))
+    pins.push({ key: c.code, kind: 'vehicle', x: c.pin.x, y: c.pin.y, label: c.code, late: c.summary.state === 'late' })
+  }
   for (const p of practitioners) {
     const live = p.live.key
-    if (!p.pin || !['late', 'on-the-way', 'on-visit'].includes(live)) continue
+    if (!p.pin || !['late', 'on-the-way', 'on-visit'].includes(live) || onVehicle.has(p.id)) continue
     pins.push({ key: p.id, kind: live === 'late' ? 'late' : live === 'on-the-way' ? 'practitioner' : 'idle', x: p.pin.x, y: p.pin.y, name: p.name })
   }
   for (const v of awaiting) if (v.district?.pin) pins.push({ key: v.id, kind: 'awaiting', x: v.district.pin.x, y: v.district.pin.y, name: v.patient?.name })
   const plan = autoAssignPlan(awaitingRaw, ctx)
   return {
     date, now: nowFor(s.settings), kpis, awaiting, assigned, practitioners,
-    map: { pins, legend: ['awaiting', 'late', 'practitioner'] },
+    map: { pins, legend: L.C ? ['awaiting', 'late', 'vehicle'] : ['awaiting', 'late', 'practitioner'] },
+    vehicles: vehicleCards,
     lateNotes: lateNotesFor(plan.assigned.map((a) => a.practitionerId), data.visits),
     canAutoAssign: awaitingRaw.length > 0, // v1.1 decision 5: closing branches still assign
   }
+}
+/**
+ * «المركبات اليوم» rows (§7.4): [{ code, type, plate, status, crew[person], load{ count, of }, next{ time, patient } | null,
+ *   current{ patient } | null (at a visit), missingKit: kit | null (a stop missing a kit), outOfService{ until } | null,
+ *   summary, pin{ x, y } | null }] in code order.
+ */
+function vehicleCardsOf(L, data, date) {
+  const rows = []
+  for (const [code, b] of L.C.byVehicle) {
+    const open = b.route.filter((v) => !['done', 'cancelled', 'not-home'].includes(v.status))
+    const cur = b.route.find((v) => v.status === 'in-session')
+    const nxt = open.find((v) => v.status !== 'in-session')
+    const miss = b.route.map((v) => L.C.byVisit.get(v.id)).find((c) => c && c.missing === 'kit')
+    const needed = miss ? (L.service.get(b.route.find((v) => L.C.byVisit.get(v.id) === miss)?.serviceId)?.kitIds ?? []) : []
+    const driver = data.practitioners.find((p) => p.id === b.day?.location?.practitionerId) ?? b.crew[0]
+    rows.push({
+      ...vehicleSlim(b.vehicle), status: b.status, crew: b.crew.map(personSlim), load: b.load,
+      next: nxt ? { time: nxt.time, patient: personSlim(L.patient.get(nxt.patientId)) } : null,
+      current: cur ? { patient: personSlim(L.patient.get(cur.patientId)) } : null,
+      missingKit: miss ? kitFor(miss.what, needed, L) : null,
+      outOfService: b.vehicle.outOfService && b.status === 'maintenance' ? { until: b.vehicle.outOfService.until ?? null, reason: b.vehicle.outOfService.reason ?? null } : null,
+      summary: b.summary, pin: driver?.location?.pin ?? null,
+    })
+  }
+  return rows.sort((a, b) => a.code.localeCompare(b.code))
 }
 /** Daily dispatch tab read (guarded): homeCareToday(s). */
 export async function dispatchFor(s) {
@@ -217,11 +286,12 @@ export async function dispatchFor(s) {
  * Newest first (D8). q matches the visit id or the patient's name (AR / EN). status = a display key (late counts as
  * its own status; 'upcoming' = assigned). Field users get their own visits (own: true) and no facets of others.
  */
-export async function visitsPage(s, { q = '', range = 'today-yesterday', status = 'all', practitionerId = 'all', page = 1, perPage = VISITS_PER_PAGE } = {}) {
+export async function visitsPage(s, { q = '', range = 'today-yesterday', status = 'all', practitionerId = 'all', vehicle = 'all', coverage = 'all', page = 1, perPage = VISITS_PER_PAGE } = {}) {
   await requireHomeCareTab(s, 'visits')
   const data = await readHomeCare()
-  const L = lookups(data)
   const date = today(s)
+  const L = lookupsWithCoverage(s, data, date)
+  const vAccess = vehicleAccess(s)
   const r = VISIT_RANGES.includes(range) ? range : 'today-yesterday'
   const st = VISIT_FILTER_STATUSES.includes(status) ? status : 'all'
   const window = rangeDates(r, date)
@@ -230,6 +300,19 @@ export async function visitsPage(s, { q = '', range = 'today-yesterday', status 
   let rows = base.filter((v) => !window || (v.date >= window.from && v.date <= window.to))
   if (st !== 'all') rows = rows.filter((v) => visitDisplayStatus(v) === st)
   if (practitionerId && practitionerId !== 'all') rows = rows.filter((v) => v.practitionerId === practitionerId)
+  // v1.2 filters (§7.5): vehicle = code | 'none' (no vehicle); coverage = a state | 'gaps' (missing + late + none, open only).
+  const veh = vAccess === 'full' && vehicle && vehicle !== 'all' ? String(vehicle) : 'all'
+  const cov = vAccess === 'full' && (COVERAGE_FILTERS.includes(coverage) || coverage === 'gaps') ? coverage : 'all'
+  if (veh === 'none') rows = rows.filter((v) => !v.vehicleCode && v.status !== 'cancelled')
+  else if (veh !== 'all') rows = rows.filter((v) => v.vehicleCode === veh)
+  if (cov !== 'all') {
+    rows = rows.filter((v) => {
+      const c = L.C?.byVisit.get(v.id)
+      if (!c) return false
+      if (cov === 'gaps') return !c.closed && c.state !== 'covered' && v.status !== 'awaiting-assignment'
+      return c.state === cov
+    })
+  }
   if (needle) {
     rows = rows.filter((v) => {
       const p = L.patient.get(v.patientId)
@@ -241,8 +324,12 @@ export async function visitsPage(s, { q = '', range = 'today-yesterday', status 
   const own = isOwnScope(s)
   return {
     rows: rows.slice(pg.offset, pg.offset + pg.perPage).map((v) => visitRow(v, L)), ...pg,
-    q: String(q ?? ''), range: r, status: st, practitionerId: practitionerId || 'all',
-    facets: { ranges: VISIT_RANGES, statuses: VISIT_FILTER_STATUSES, practitioners: own ? [] : scopedPracs(s, data).map(pracSlim) },
+    q: String(q ?? ''), range: r, status: st, practitionerId: practitionerId || 'all', vehicle: veh, coverage: cov,
+    facets: {
+      ranges: VISIT_RANGES, statuses: VISIT_FILTER_STATUSES, practitioners: own ? [] : scopedPracs(s, data).map(pracSlim),
+      vehicles: vAccess === 'full' ? (L.C?.ctx.vehicles ?? []).map(vehicleSlim) : [], coverage: vAccess === 'full' ? COVERAGE_FILTERS : [],
+    },
+    rights: { vehicles: vAccess === 'full', changeVehicle: can(s.role, 'vehicle-change') }, // v1.2 column / filters / row menu
     canAutoAssign: can(s.role, 'dispatch') && base.some((v) => v.date === date && v.status === 'awaiting-assignment'),
     canExport: can(s.role, 'track-visit'),
     awaitingToday: base.filter((v) => v.date === date && v.status === 'awaiting-assignment').length,
@@ -272,8 +359,8 @@ export async function visitDetail(s, id) {
   const data = await readHomeCare()
   const v = scopedVisits(s, data).find((x) => x.id === id)
   if (!v) return null
-  const L = lookups(data)
   const date = today(s)
+  const L = lookupsWithCoverage(s, data, date)
   const prac = L.prac.get(v.practitionerId)
   const patient = L.patient.get(v.patientId)
   const plan = v.planId ? L.plan.get(v.planId) : null
@@ -311,8 +398,31 @@ export async function visitDetail(s, id) {
     sendChannels: patientChannelRows(patient),
     substituteCandidates: roleSub && !reasons.substitute ? candidatesFor(v, { ...ctx, excludeId: v.practitionerId }).map((c) => candidateView(c, L)) : [],
     substituteReasons: SUBSTITUTE_REASONS,
-    rights: { cancel: !reasons.cancel, substitute: !reasons.substitute, sendLink: !reasons.sendLink, message: can(s.role, 'track-visit') && Boolean(prac), call: can(s.role, 'track-visit') && Boolean(prac) },
+    rights: {
+      cancel: !reasons.cancel, substitute: !reasons.substitute, sendLink: !reasons.sendLink, message: can(s.role, 'track-visit') && Boolean(prac), call: can(s.role, 'track-visit') && Boolean(prac),
+      changeVehicle: can(s.role, 'vehicle-change') && ['assigned', 'on-the-way', 'awaiting-assignment'].includes(status),
+    },
     reasons,
+    vehicle: vehicleCardOf(s, v, L, data),
+  }
+}
+/**
+ * v1.2 visit detail «المركبة» card (§7.6) → null (no vehicle access, or no vehicle and not today) or
+ * { ...vehicleSlim | null, driver: person | null, startedAt, coverage (coverageView, with checks), own: boolean (field: their
+ *   vehicle → link to it), href: '/home-care/vehicles/<code>' | null }
+ */
+function vehicleCardOf(s, v, L, data) {
+  const a = vehicleAccess(s)
+  if (a === 'none') return null
+  const veh = v.vehicleCode ? L.vehicle.get(v.vehicleCode) : null
+  if (!veh && !(L.C && v.date === L.C.ctx.date)) return null
+  const b = veh ? L.C?.byVehicle.get(veh.code) : null
+  const driverId = b?.day?.location?.practitionerId ?? b?.crew?.[0]?.id ?? null
+  const startedAt = b?.day?.startedAt ?? null
+  return {
+    ...(vehicleSlim(veh) ?? { code: null }), driver: whoView(driverId, L), startedAt,
+    coverage: L.C && v.date === L.C.ctx.date ? coverageView(v, L.C, L) : null,
+    own: a === 'own', href: veh && (a === 'full' || a === 'own') ? `/home-care/vehicles/${veh.code}` : null,
   }
 }
 
@@ -380,7 +490,7 @@ export async function planDetail(s, id) {
     plan: { ...planCard(p, L), startDate: p.startDate, time: p.time, sessionsTotal: p.sessionsTotal, goals: p.goals ?? [], surgery: p.surgery ?? null, payment: p.payment ?? null, createdAt: p.createdAt, updatedAt: p.updatedAt },
     patient: patientView(L.patient.get(p.patientId), L),
     practitioner: pracSlim(L.prac.get(p.practitionerId)),
-    sessions: (p.sessions ?? []).map((x) => ({ ...x, practitioner: pracSlim(L.prac.get(x.practitionerId)), current: x.status === 'in-session' })),
+    sessions: (p.sessions ?? []).map((x) => ({ ...x, practitioner: pracSlim(L.prac.get(x.practitionerId)), current: x.status === 'in-session', vehicleCode: (x.visitId && data.visits.find((vv) => vv.id === x.visitId)?.vehicleCode) || null })),
     stats: { progress: planProgress(p), next: nextSession(p) && { date: nextSession(p).date, time: nextSession(p).time, no: nextSession(p).no }, attendance: planAttendance(p), total: planTotal(p), perSessionHalalas: p.priceHalalas, count: (p.sessions ?? []).filter((x) => x.status !== 'cancelled').length },
     referrer: ref ? { id: ref.id, name: ref.name, specialty: refClinic?.specialty ?? null } : null,
     rights: Object.fromEntries(Object.entries(reasons).map(([k, r]) => [k, !r])),
@@ -460,7 +570,14 @@ export async function formOptions(s) {
     services: PRAC_SERVICES.map((id) => L.service.get(id)).filter(Boolean).map((x) => ({ id: x.id, key: SERVICE_KEY[x.id], name: x.name, durationMin: x.durationMin, priceHalalas: x.priceHalalas })),
     times: timeOptions({ from: '06:00', to: '22:00', stepMin: 30 }),
     substituteReasons: SUBSTITUTE_REASONS,
+    // v1.2 Assign «المركبة» Select: today's vehicles in scope with their working crew (first names in the UI).
+    vehicles: vehicleAccess(s) === 'full' ? vehicleOptions(s, data, date) : [],
   }
+}
+function vehicleOptions(s, data, date) {
+  const C = coverageFor(data, { date, now: nowFor(s.settings), branchIds: hcScope(s) })
+  return [...C.byVehicle.values()].map((b) => ({ ...vehicleSlim(b.vehicle), status: b.status, crew: b.crew.map(personSlim), serviceIds: b.vehicle.serviceIds ?? [], load: b.load }))
+    .sort((a, b) => a.code.localeCompare(b.code))
 }
 
 /** Is `v` one of today's open visits (helper for UIs that gate row menus). */

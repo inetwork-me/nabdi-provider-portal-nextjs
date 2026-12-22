@@ -19,6 +19,10 @@ export const KINDS = {
   'invite-pending': { flow: 'users-permissions', icon: 'user-add', tone: 'accent', event: null, source: 'users', action: 'resend' },
   news: { flow: null, icon: 'info-circle', tone: 'accent', event: null, source: 'nabdi', action: null },
   'bank-change': { flow: 'contract-bank', icon: 'building-3', tone: 'accent', event: null, source: 'finance', action: 'viewAccount' },
+  // v1.2 vehicles (brief §7.10): module «الرعاية المنزلية».
+  'vehicle-kit-missing': { flow: 'vehicle-change', icon: 'box', tone: 'warning', event: 'vehicleKitMissing', source: 'homeCare', action: 'changeVehicle' },
+  'vehicle-out-of-service': { flow: 'dispatch', icon: 'car', tone: 'warning', event: 'vehicleOutOfService', source: 'homeCare', action: 'assign' },
+  'vehicle-doc-due': { flow: 'vehicle-add', icon: 'document-text', tone: 'warning', event: 'vehicleDocDue', source: 'homeCare', action: 'openVehicle' },
 }
 export const NOTIFICATION_KINDS = Object.keys(KINDS)
 export const NOTIFICATION_TABS = ['all', 'unread']
@@ -41,6 +45,9 @@ export function hrefOf(n) {
     case 'service-decision': return '/services/log'
     case 'invite-pending': return '/settings/users'
     case 'bank-change': return '/settings/bank'
+    case 'vehicle-kit-missing': return `/home-care/visits/${n.ref}?changeVehicle=${n.ref}`
+    case 'vehicle-out-of-service': return '/home-care/visits?vehicle=none'
+    case 'vehicle-doc-due': return `/home-care/vehicles/${n.ref}`
     default: return null
   }
 }

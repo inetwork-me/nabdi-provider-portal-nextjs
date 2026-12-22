@@ -66,6 +66,8 @@ export const MODULES = {
       { value: 'visits', label: 'tabs.visits', href: '/home-care/visits', flow: 'track-visit', need: 'any' },
       { value: 'plans', label: 'tabs.plans', href: '/home-care/plans', flow: 'care-plans', need: 'any' },
       { value: 'practitioners', label: 'tabs.practitioners', href: '/home-care/practitioners', flow: 'practitioners' },
+      // v1.2 (D9): full vehicle access only — field users reach their own vehicle from their visit.
+      { value: 'vehicles', label: 'tabs.vehicles', href: '/home-care/vehicles', flow: 'vehicle-kit-check' },
     ],
     empty: { icon: 'home-2', href: '/home-care/plans' },
     skeleton: 'homeCare',
@@ -221,6 +223,17 @@ export const ROUTES = [
     module: 'home-care',
     tab: 'practitioners',
     actions: { primary: { label: 'actions.addPractitioner', icon: 'user-add', flow: 'practitioners', create: 'home-care' } },
+  },
+  // v1.2 vehicles (B 2068:12687, 2070:13473). Detail: primary = kit check (field too, own vehicle), secondary = edit.
+  { path: '/home-care/vehicles', module: 'home-care', tab: 'vehicles', actions: { primary: { label: 'actions.addVehicle', icon: 'add', flow: 'vehicle-add', create: 'home-care' } } },
+  {
+    path: '/home-care/vehicles/:code',
+    module: 'home-care',
+    crumbs: [{ param: 'code' }],
+    actions: {
+      secondary: { label: 'actions.editVehicle', icon: 'edit-2', flow: 'vehicle-add' },
+      primary: { label: 'actions.kitCheck', icon: 'task-square', compactIcon: 'task-square', flow: 'vehicle-kit-check', need: 'any' },
+    },
   },
   {
     path: '/home-care/visits/:id',

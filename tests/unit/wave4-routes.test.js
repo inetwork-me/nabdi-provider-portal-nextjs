@@ -62,7 +62,9 @@ describe('reads (D3)', () => {
     expect(t.kpis).toMatchObject({ visitsToday: 18, onShift: 5, awaiting: 3, nextAwaitingTime: '11:00', onTheWay: 1, avgEtaMin: 24, late: 1 })
     expect(t.kpis.lateTop).toMatchObject({ visitId: 'NB-HV-4821', lateMin: 12 })
     expect(t.awaiting.map((v) => v.id)).toEqual(['NB-HV-4823', 'NB-HV-4824', 'NB-HV-4825'])
-    expect(JSON.stringify(t)).not.toMatch(/"code"|"mobile"|"phone"|"email":"/)
+    // v1.2: vehicles carry a `code` (HC-01); the visit confirmation codes (6 digits) must still never leak.
+    expect(JSON.stringify(t)).not.toMatch(/"code":"\d{6}"|"mobile"|"phone"|"email":"/)
+    for (const v of (await readCollection("visits")).filter((x) => x.code)) expect(JSON.stringify(t)).not.toContain(`"${v.code}"`)
   })
   it('homeCareToday is null where the module is hidden; field sees own visits only', async () => {
     expect(await HC.homeCareToday(await sessionAs('receptionist'))).toBeNull()
