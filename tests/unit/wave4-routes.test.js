@@ -57,9 +57,9 @@ afterAll(async () => {
 })
 
 describe('reads (D3)', () => {
-  it('homeCareToday: 16 today, 5 on shift, 3 awaiting from 11:00, 1 on the way (ETA 14), Nawaf 12 min late', async () => {
+  it('homeCareToday: 18 today (v1.2), 5 on shift, 3 awaiting from 11:00, 1 on the way (ETA 24), Nawaf 12 min late', async () => {
     const t = await HC.homeCareToday(await sessionAs('admin'))
-    expect(t.kpis).toMatchObject({ visitsToday: 16, onShift: 5, awaiting: 3, nextAwaitingTime: '11:00', onTheWay: 1, avgEtaMin: 14, late: 1 })
+    expect(t.kpis).toMatchObject({ visitsToday: 18, onShift: 5, awaiting: 3, nextAwaitingTime: '11:00', onTheWay: 1, avgEtaMin: 24, late: 1 })
     expect(t.kpis.lateTop).toMatchObject({ visitId: 'NB-HV-4821', lateMin: 12 })
     expect(t.awaiting.map((v) => v.id)).toEqual(['NB-HV-4823', 'NB-HV-4824', 'NB-HV-4825'])
     expect(JSON.stringify(t)).not.toMatch(/"code"|"mobile"|"phone"|"email":"/)
@@ -224,7 +224,7 @@ describe('export', () => {
     expect([...bytes.slice(0, 3)]).toEqual([0xef, 0xbb, 0xbf])
     const text = new TextDecoder().decode(bytes)
     const lines = text.trim().split('\r\n')
-    expect(lines).toHaveLength(17)
+    expect(lines).toHaveLength(19)
     expect(lines[0]).toContain('Date (Hijri)')
     expect(text).toContain('12 min late')
     // N7: the Arabic file writes the Gregorian date Latin-only («13 Dec 2026»).
@@ -237,6 +237,7 @@ describe('export', () => {
 })
 
 describe('Wave 4 review fixes', () => {
+  const freeTurki = () => updateCollection('visits', (rows) => rows.map((v) => (v.id === 'NB-HV-4826' ? { ...v, time: '18:00' } : v)))
   const outboxOf = async (kind, ref) => (await readCollection('outbox')).filter((r) => r.kind === kind && (!ref || r.ref === ref))
   async function runToDone(id) {
     expect((await call('field-event', { id, event: 'left' })).json.visit.status).toBe('on-the-way')
@@ -247,6 +248,7 @@ describe('Wave 4 review fixes', () => {
   }
 
   it('B1 repro: request → arrive → confirm → done → accept ⇒ visit stays done (Nawaf), money stays due, payment row kept', async () => {
+    await freeTurki() // v1.2: Turki's 14:30 IV drip (4826) would make him busy at 4814's time
     const sub = await call('substitute-request', { id: 'NB-HV-4814', practitionerId: 'pr-turki', reason: 'load', channels: ['sms'] })
     expect(sub.json.visit.substitution).toMatchObject({ status: 'pending', to: 'pr-turki' })
     await call('field-event', { id: 'NB-HV-4814', event: 'left' })
@@ -260,6 +262,7 @@ describe('Wave 4 review fixes', () => {
     expect(await visit('NB-HV-4814')).toMatchObject({ status: 'done', practitionerId: 'pr-nawaf', money: { status: 'due', weekStart: '2026-12-13' } })
   })
   it('B1: a late yes after the visit started (or the substitute became unavailable) → expired, nothing on the visit changes', async () => {
+    await freeTurki() // v1.2: Turki's 14:30 IV drip (4826) would make him busy at 4814's time
     await call('substitute-request', { id: 'NB-HV-4814', practitionerId: 'pr-turki', reason: 'load', channels: ['sms'] })
     // A race the webhook can still see: the request is pending while the visit is already in session.
     await updateCollection('visits', (rows) => rows.map((v) => (v.id === 'NB-HV-4814' ? { ...v, status: 'in-session' } : v)))

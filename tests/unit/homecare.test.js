@@ -18,9 +18,9 @@ const ctx = { practitioners: practitioners.filter((p) => p.branchId === 'aziziya
 const V = (id) => visits.find((v) => v.id === id)
 
 describe('seed shape (D1, D4)', () => {
-  it('today: 16 visits, 3 awaiting, Nawaf 12 min late, Turki on the way and not late', () => {
+  it('today: 18 visits (v1.2 adds 4826 + 4827), 3 awaiting, Nawaf 12 min late, Turki on the way and not late', () => {
     const today = visits.filter((v) => v.date === TODAY)
-    expect(today).toHaveLength(16)
+    expect(today).toHaveLength(18)
     expect(today.filter((v) => v.status === 'awaiting-assignment').map((v) => v.id).sort()).toEqual(['NB-HV-4823', 'NB-HV-4824', 'NB-HV-4825'])
     expect(visitDisplayStatus(V('NB-HV-4821'))).toBe('late')
     expect(V('NB-HV-4821').field.lateMin).toBe(12)
@@ -118,8 +118,8 @@ describe('lists, ids and formatting', () => {
     expect([...rows].sort(newestFirst).map((r) => r.id)).toEqual(['B', 'A', 'C'])
   })
   it('ids, initials (first + last letter), masked mobiles', () => {
-    // S6: plan sessions became visits (history NB-HV-4761…4789, upcoming NB-HV-4826…4859).
-    expect(nextVisitNo(visits)).toBe('NB-HV-4860')
+    // S6: plan sessions became visits (history NB-HV-4761…4789, upcoming NB-HV-4828…4861; 4826–4827 = v1.2 IV drips).
+    expect(nextVisitNo(visits)).toBe('NB-HV-4862')
     expect(nextPlanNo(plans)).toBe('CP-0118')
     expect(initialsOf('تركي الدوسري')).toBe('تد')
     expect(initialsOf('Turki Al-Dosari')).toBe('TD')
@@ -132,7 +132,7 @@ describe('lists, ids and formatting', () => {
 describe('Wave 4 review (S3, S6, S7)', () => {
   it('S6 seed: every live plan session has its visit; every done visit has one home-care payment row (Wave 2 shape)', () => {
     const payments = seed('payments')
-    expect(visits).toHaveLength(99)
+    expect(visits).toHaveLength(101)
     for (const p of plans) {
       for (const s of p.sessions) {
         if (s.status === 'on-hold') expect(s.visitId).toBeNull()

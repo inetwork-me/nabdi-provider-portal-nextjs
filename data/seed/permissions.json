@@ -296,6 +296,63 @@
     }
   },
   {
+    "id": "vehicles",
+    "group": "services-home-care",
+    "key": "vehicles",
+    "label": {
+      "ar": "إدارة المركبات وتغيير مركبة الزيارة",
+      "en": "Manage vehicles and change a visit’s vehicle"
+    },
+    "flows": [
+      "vehicle-add",
+      "vehicle-change"
+    ],
+    "values": {
+      "admin": "can",
+      "receptionist": "none",
+      "doctor": "none",
+      "coordinator": "can",
+      "field": "none",
+      "accountant": "none"
+    },
+    "defaults": {
+      "admin": "can",
+      "receptionist": "none",
+      "doctor": "none",
+      "coordinator": "can",
+      "field": "none",
+      "accountant": "none"
+    }
+  },
+  {
+    "id": "vehicle-kit-check",
+    "group": "services-home-care",
+    "key": "vehicle-kit-check",
+    "label": {
+      "ar": "فحص عدة المركبة",
+      "en": "Vehicle kit check"
+    },
+    "flows": [
+      "vehicle-kit-check"
+    ],
+    "values": {
+      "admin": "can",
+      "receptionist": "none",
+      "doctor": "none",
+      "coordinator": "can",
+      "field": "view",
+      "accountant": "none"
+    },
+    "defaults": {
+      "admin": "can",
+      "receptionist": "none",
+      "doctor": "none",
+      "coordinator": "can",
+      "field": "view",
+      "accountant": "none"
+    }
+  },
+  {
     "id": "settlements",
     "group": "finance-reviews",
     "key": "settlements",

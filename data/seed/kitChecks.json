@@ -1,0 +1,66 @@
+[
+  {
+    "vehicleCode": "HC-01",
+    "date": "2026-12-13",
+    "at": "2026-12-13T07:10:00+03:00",
+    "by": "pr-mona",
+    "items": {
+      "nursing-bag": "ok",
+      "wound-kit": "ok",
+      "iv-kit": "ok"
+    },
+    "note": null
+  },
+  {
+    "vehicleCode": "HC-02",
+    "date": "2026-12-13",
+    "at": "2026-12-13T07:05:00+03:00",
+    "by": "pr-nawaf",
+    "items": {
+      "sample-kit": "ok",
+      "sample-cooler": "ok"
+    },
+    "note": null
+  },
+  {
+    "vehicleCode": "HC-03",
+    "date": "2026-12-13",
+    "at": "2026-12-13T07:00:00+03:00",
+    "by": "pr-majed",
+    "items": {
+      "physio-kit": "ok"
+    },
+    "note": null
+  },
+  {
+    "vehicleCode": "HC-04",
+    "date": "2026-12-13",
+    "at": "2026-12-13T06:55:00+03:00",
+    "by": "pr-turki",
+    "items": {
+      "nursing-bag": "ok",
+      "wound-kit": "ok",
+      "sample-kit": "ok",
+      "sample-cooler": "ok",
+      "iv-kit": "ok"
+    },
+    "note": null
+  },
+  {
+    "vehicleCode": "HC-04",
+    "date": "2026-12-13",
+    "at": "2026-12-13T07:05:00+03:00",
+    "by": "pr-turki",
+    "items": {
+      "nursing-bag": "ok",
+      "wound-kit": "ok",
+      "sample-kit": "ok",
+      "sample-cooler": "ok",
+      "iv-kit": "missing"
+    },
+    "note": {
+      "ar": "ما فيه حامل محلول، والمحاليل خلصت أمس.",
+      "en": "No drip stand, and the bags ran out yesterday."
+    }
+  }
+]

@@ -128,5 +128,58 @@
       "u-sarah"
     ],
     "data": {}
+  },
+  {
+    "id": "NT-0011",
+    "kind": "vehicle-kit-missing",
+    "ref": "NB-HV-4826",
+    "flow": "vehicle-change",
+    "branchId": "aziziyah",
+    "userId": null,
+    "at": "2026-12-13T07:06:00+03:00",
+    "readBy": [
+      "u-sarah"
+    ],
+    "data": {
+      "vehicleCode": "HC-04",
+      "kitId": "iv-kit",
+      "visitTime": "14:30"
+    }
+  },
+  {
+    "id": "NT-0012",
+    "kind": "vehicle-out-of-service",
+    "ref": "HC-05",
+    "flow": "dispatch",
+    "branchId": "aziziyah",
+    "userId": null,
+    "at": "2026-12-11T09:16:00+03:00",
+    "readBy": [
+      "u-sarah"
+    ],
+    "data": {
+      "vehicleCode": "HC-05",
+      "until": "2026-12-17",
+      "visitDate": "2026-12-14",
+      "visitService": "transfer"
+    }
+  },
+  {
+    "id": "NT-0013",
+    "kind": "vehicle-doc-due",
+    "ref": "HC-02",
+    "flow": "vehicle-add",
+    "branchId": "aziziyah",
+    "userId": null,
+    "at": "2026-12-13T06:00:00+03:00",
+    "readBy": [
+      "u-sarah"
+    ],
+    "data": {
+      "vehicleCode": "HC-02",
+      "doc": "inspection",
+      "date": "2026-12-29",
+      "days": 16
+    }
   }
 ]

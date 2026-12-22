@@ -2,6 +2,7 @@
   {
     "id": "pr-mona",
     "userId": "u-mona",
+    "type": "practitioner",
     "branchId": "aziziyah",
     "name": {
       "ar": "منى القحطاني",
@@ -29,7 +30,8 @@
     ],
     "serviceIds": [
       "svc-hhc-nursing",
-      "svc-hhc-wound"
+      "svc-hhc-wound",
+      "svc-hhc-iv"
     ],
     "dailyLimit": 5,
     "shiftStart": "07:00",
@@ -58,6 +60,7 @@
   {
     "id": "pr-majed",
     "userId": "u-majed-s",
+    "type": "practitioner",
     "branchId": "aziziyah",
     "name": {
       "ar": "ماجد السبيعي",
@@ -117,6 +120,7 @@
   {
     "id": "pr-nawaf",
     "userId": "u-nawaf",
+    "type": "practitioner",
     "branchId": "aziziyah",
     "name": {
       "ar": "نواف الزهراني",
@@ -176,6 +180,7 @@
   {
     "id": "pr-turki",
     "userId": null,
+    "type": "practitioner",
     "branchId": "aziziyah",
     "homeBranchId": "naseem",
     "name": {
@@ -204,7 +209,8 @@
     "serviceIds": [
       "svc-hhc-nursing",
       "svc-hhc-wound",
-      "svc-hhc-sample"
+      "svc-hhc-sample",
+      "svc-hhc-iv"
     ],
     "dailyLimit": 5,
     "shiftStart": "07:00",
@@ -238,6 +244,7 @@
   {
     "id": "pr-rima",
     "userId": "u-rima",
+    "type": "practitioner",
     "branchId": "aziziyah",
     "name": {
       "ar": "ريما الحارثي",
@@ -297,6 +304,7 @@
   {
     "id": "pr-hind",
     "userId": null,
+    "type": "practitioner",
     "branchId": "aziziyah",
     "homeBranchId": "naseem",
     "name": {
@@ -323,7 +331,8 @@
     ],
     "serviceIds": [
       "svc-hhc-nursing",
-      "svc-hhc-wound"
+      "svc-hhc-wound",
+      "svc-hhc-iv"
     ],
     "dailyLimit": 5,
     "shiftStart": "07:00",

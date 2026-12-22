@@ -86,13 +86,15 @@
     "nursing": "Home nursing visit",
     "wound": "Wound dressing",
     "sample": "Blood sample",
-    "physio": "Physiotherapy session"
+    "physio": "Physiotherapy session",
+    "iv": "IV drip"
   },
   "servicesOffered": {
     "nursing": "Home nursing visit",
     "wound": "Wound dressing",
     "sample": "Blood sample",
-    "physio": "Home physiotherapy"
+    "physio": "Home physiotherapy",
+    "iv": "IV drip at home"
   },
   "frequency": {
     "daily": "Daily",

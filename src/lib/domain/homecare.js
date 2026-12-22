@@ -37,9 +37,9 @@ export const VISIT_RANGES = ['today-yesterday', 'today', '7d', '30d', 'all']
 
 export const PROFESSIONS = ['nurse', 'physio', 'phlebotomist']
 /** Home-care catalog rows → short keys (messages homeCare.services.<key> / homeCare.servicesOffered.<key>). */
-export const SERVICE_KEY = { 'svc-hhc-nursing': 'nursing', 'svc-hhc-wound': 'wound', 'svc-hhc-sample': 'sample', 'svc-hhc-physio': 'physio' }
+export const SERVICE_KEY = { 'svc-hhc-nursing': 'nursing', 'svc-hhc-wound': 'wound', 'svc-hhc-sample': 'sample', 'svc-hhc-physio': 'physio', 'svc-hhc-iv': 'iv' }
 /** Practitioner form checkboxes, in drawn order + the 4th option (D6). */
-export const PRAC_SERVICES = ['svc-hhc-nursing', 'svc-hhc-wound', 'svc-hhc-sample', 'svc-hhc-physio']
+export const PRAC_SERVICES = ['svc-hhc-nursing', 'svc-hhc-wound', 'svc-hhc-sample', 'svc-hhc-physio', 'svc-hhc-iv']
 
 export const PRAC_STATUSES = ['on-leave', 'paused', 'licence-pending', 'licence-rejected', 'late', 'on-the-way', 'on-visit', 'available']
 export const PRAC_BADGE = {

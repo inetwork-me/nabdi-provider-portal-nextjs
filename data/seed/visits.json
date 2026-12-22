@@ -1,6 +1,6 @@
 [
   {
-    "id": "NB-HV-4859",
+    "id": "NB-HV-4861",
     "branchId": "aziziyah",
     "patientId": "p-215013",
     "serviceId": "svc-hhc-nursing",
@@ -64,10 +64,11 @@
     ],
     "createdAt": "2026-11-08T11:00:00+03:00",
     "source": "plan",
-    "filled": true
+    "filled": true,
+    "vehicleCode": "HC-04"
   },
   {
-    "id": "NB-HV-4858",
+    "id": "NB-HV-4860",
     "branchId": "aziziyah",
     "patientId": "p-215013",
     "serviceId": "svc-hhc-nursing",
@@ -131,10 +132,11 @@
     ],
     "createdAt": "2026-11-08T11:00:00+03:00",
     "source": "plan",
-    "filled": true
+    "filled": true,
+    "vehicleCode": "HC-04"
   },
   {
-    "id": "NB-HV-4857",
+    "id": "NB-HV-4859",
     "branchId": "aziziyah",
     "patientId": "p-215006",
     "serviceId": "svc-hhc-physio",
@@ -198,10 +200,11 @@
     ],
     "createdAt": "2026-11-26T11:00:00+03:00",
     "source": "plan",
-    "filled": true
+    "filled": true,
+    "vehicleCode": null
   },
   {
-    "id": "NB-HV-4856",
+    "id": "NB-HV-4858",
     "branchId": "aziziyah",
     "patientId": "p-215007",
     "serviceId": "svc-hhc-wound",
@@ -265,10 +268,11 @@
     ],
     "createdAt": "2026-11-25T11:00:00+03:00",
     "source": "plan",
-    "filled": true
+    "filled": true,
+    "vehicleCode": "HC-01"
   },
   {
-    "id": "NB-HV-4855",
+    "id": "NB-HV-4857",
     "branchId": "aziziyah",
     "patientId": "p-215012",
     "serviceId": "svc-hhc-physio",
@@ -332,10 +336,11 @@
     ],
     "createdAt": "2026-11-09T11:00:00+03:00",
     "source": "plan",
-    "filled": true
+    "filled": true,
+    "vehicleCode": "HC-03"
   },
   {
-    "id": "NB-HV-4854",
+    "id": "NB-HV-4856",
     "branchId": "aziziyah",
     "patientId": "p-215006",
     "serviceId": "svc-hhc-physio",
@@ -399,10 +404,11 @@
     ],
     "createdAt": "2026-11-26T11:00:00+03:00",
     "source": "plan",
-    "filled": true
+    "filled": true,
+    "vehicleCode": null
   },
   {
-    "id": "NB-HV-4853",
+    "id": "NB-HV-4855",
     "branchId": "aziziyah",
     "patientId": "p-215007",
     "serviceId": "svc-hhc-wound",
@@ -466,10 +472,11 @@
     ],
     "createdAt": "2026-11-25T11:00:00+03:00",
     "source": "plan",
-    "filled": true
+    "filled": true,
+    "vehicleCode": "HC-01"
   },
   {
-    "id": "NB-HV-4852",
+    "id": "NB-HV-4854",
     "branchId": "aziziyah",
     "patientId": "p-215012",
     "serviceId": "svc-hhc-physio",
@@ -533,10 +540,11 @@
     ],
     "createdAt": "2026-11-09T11:00:00+03:00",
     "source": "plan",
-    "filled": true
+    "filled": true,
+    "vehicleCode": "HC-03"
   },
   {
-    "id": "NB-HV-4851",
+    "id": "NB-HV-4853",
     "branchId": "aziziyah",
     "patientId": "p-215007",
     "serviceId": "svc-hhc-wound",
@@ -600,10 +608,11 @@
     ],
     "createdAt": "2026-11-25T11:00:00+03:00",
     "source": "plan",
-    "filled": true
+    "filled": true,
+    "vehicleCode": "HC-01"
   },
   {
-    "id": "NB-HV-4850",
+    "id": "NB-HV-4852",
     "branchId": "aziziyah",
     "patientId": "p-215013",
     "serviceId": "svc-hhc-nursing",
@@ -667,10 +676,11 @@
     ],
     "createdAt": "2026-11-08T11:00:00+03:00",
     "source": "plan",
-    "filled": true
+    "filled": true,
+    "vehicleCode": "HC-04"
   },
   {
-    "id": "NB-HV-4849",
+    "id": "NB-HV-4851",
     "branchId": "aziziyah",
     "patientId": "p-215012",
     "serviceId": "svc-hhc-physio",
@@ -734,10 +744,11 @@
     ],
     "createdAt": "2026-11-09T11:00:00+03:00",
     "source": "plan",
-    "filled": true
+    "filled": true,
+    "vehicleCode": "HC-03"
   },
   {
-    "id": "NB-HV-4848",
+    "id": "NB-HV-4850",
     "branchId": "aziziyah",
     "patientId": "p-215007",
     "serviceId": "svc-hhc-wound",
@@ -801,10 +812,11 @@
     ],
     "createdAt": "2026-11-25T11:00:00+03:00",
     "source": "plan",
-    "filled": true
+    "filled": true,
+    "vehicleCode": "HC-01"
   },
   {
-    "id": "NB-HV-4847",
+    "id": "NB-HV-4849",
     "branchId": "aziziyah",
     "patientId": "p-215006",
     "serviceId": "svc-hhc-physio",
@@ -868,10 +880,11 @@
     ],
     "createdAt": "2026-11-26T11:00:00+03:00",
     "source": "plan",
-    "filled": true
+    "filled": true,
+    "vehicleCode": null
   },
   {
-    "id": "NB-HV-4846",
+    "id": "NB-HV-4848",
     "branchId": "aziziyah",
     "patientId": "p-215012",
     "serviceId": "svc-hhc-physio",
@@ -935,10 +948,11 @@
     ],
     "createdAt": "2026-11-09T11:00:00+03:00",
     "source": "plan",
-    "filled": true
+    "filled": true,
+    "vehicleCode": "HC-03"
   },
   {
-    "id": "NB-HV-4845",
+    "id": "NB-HV-4847",
     "branchId": "aziziyah",
     "patientId": "p-215007",
     "serviceId": "svc-hhc-wound",
@@ -1002,10 +1016,11 @@
     ],
     "createdAt": "2026-11-25T11:00:00+03:00",
     "source": "plan",
-    "filled": true
+    "filled": true,
+    "vehicleCode": "HC-01"
   },
   {
-    "id": "NB-HV-4844",
+    "id": "NB-HV-4846",
     "branchId": "aziziyah",
     "patientId": "p-215006",
     "serviceId": "svc-hhc-physio",
@@ -1069,10 +1084,11 @@
     ],
     "createdAt": "2026-11-26T11:00:00+03:00",
     "source": "plan",
-    "filled": true
+    "filled": true,
+    "vehicleCode": null
   },
   {
-    "id": "NB-HV-4843",
+    "id": "NB-HV-4845",
     "branchId": "aziziyah",
     "patientId": "p-215007",
     "serviceId": "svc-hhc-wound",
@@ -1136,10 +1152,11 @@
     ],
     "createdAt": "2026-11-25T11:00:00+03:00",
     "source": "plan",
-    "filled": true
+    "filled": true,
+    "vehicleCode": "HC-01"
   },
   {
-    "id": "NB-HV-4842",
+    "id": "NB-HV-4844",
     "branchId": "aziziyah",
     "patientId": "p-215012",
     "serviceId": "svc-hhc-physio",
@@ -1203,10 +1220,11 @@
     ],
     "createdAt": "2026-11-09T11:00:00+03:00",
     "source": "plan",
-    "filled": true
+    "filled": true,
+    "vehicleCode": "HC-03"
   },
   {
-    "id": "NB-HV-4841",
+    "id": "NB-HV-4843",
     "branchId": "aziziyah",
     "patientId": "p-215013",
     "serviceId": "svc-hhc-nursing",
@@ -1270,10 +1288,11 @@
     ],
     "createdAt": "2026-11-08T11:00:00+03:00",
     "source": "plan",
-    "filled": true
+    "filled": true,
+    "vehicleCode": "HC-04"
   },
   {
-    "id": "NB-HV-4840",
+    "id": "NB-HV-4842",
     "branchId": "aziziyah",
     "patientId": "p-215007",
     "serviceId": "svc-hhc-wound",
@@ -1337,10 +1356,11 @@
     ],
     "createdAt": "2026-11-25T11:00:00+03:00",
     "source": "plan",
-    "filled": true
+    "filled": true,
+    "vehicleCode": "HC-01"
   },
   {
-    "id": "NB-HV-4839",
+    "id": "NB-HV-4841",
     "branchId": "aziziyah",
     "patientId": "p-215012",
     "serviceId": "svc-hhc-physio",
@@ -1404,10 +1424,11 @@
     ],
     "createdAt": "2026-11-09T11:00:00+03:00",
     "source": "plan",
-    "filled": true
+    "filled": true,
+    "vehicleCode": "HC-03"
   },
   {
-    "id": "NB-HV-4838",
+    "id": "NB-HV-4840",
     "branchId": "aziziyah",
     "patientId": "p-215006",
     "serviceId": "svc-hhc-physio",
@@ -1471,10 +1492,11 @@
     ],
     "createdAt": "2026-11-26T11:00:00+03:00",
     "source": "plan",
-    "filled": true
+    "filled": true,
+    "vehicleCode": null
   },
   {
-    "id": "NB-HV-4837",
+    "id": "NB-HV-4839",
     "branchId": "aziziyah",
     "patientId": "p-215007",
     "serviceId": "svc-hhc-wound",
@@ -1538,10 +1560,11 @@
     ],
     "createdAt": "2026-11-25T11:00:00+03:00",
     "source": "plan",
-    "filled": true
+    "filled": true,
+    "vehicleCode": "HC-01"
   },
   {
-    "id": "NB-HV-4836",
+    "id": "NB-HV-4838",
     "branchId": "aziziyah",
     "patientId": "p-215012",
     "serviceId": "svc-hhc-physio",
@@ -1605,10 +1628,11 @@
     ],
     "createdAt": "2026-11-09T11:00:00+03:00",
     "source": "plan",
-    "filled": true
+    "filled": true,
+    "vehicleCode": "HC-03"
   },
   {
-    "id": "NB-HV-4835",
+    "id": "NB-HV-4837",
     "branchId": "aziziyah",
     "patientId": "p-215006",
     "serviceId": "svc-hhc-physio",
@@ -1672,10 +1696,11 @@
     ],
     "createdAt": "2026-11-26T11:00:00+03:00",
     "source": "plan",
-    "filled": true
+    "filled": true,
+    "vehicleCode": null
   },
   {
-    "id": "NB-HV-4834",
+    "id": "NB-HV-4836",
     "branchId": "aziziyah",
     "patientId": "p-215007",
     "serviceId": "svc-hhc-wound",
@@ -1739,10 +1764,11 @@
     ],
     "createdAt": "2026-11-25T11:00:00+03:00",
     "source": "plan",
-    "filled": true
+    "filled": true,
+    "vehicleCode": "HC-01"
   },
   {
-    "id": "NB-HV-4833",
+    "id": "NB-HV-4835",
     "branchId": "aziziyah",
     "patientId": "p-215012",
     "serviceId": "svc-hhc-physio",
@@ -1806,10 +1832,11 @@
     ],
     "createdAt": "2026-11-09T11:00:00+03:00",
     "source": "plan",
-    "filled": true
+    "filled": true,
+    "vehicleCode": "HC-03"
   },
   {
-    "id": "NB-HV-4832",
+    "id": "NB-HV-4834",
     "branchId": "aziziyah",
     "patientId": "p-215007",
     "serviceId": "svc-hhc-wound",
@@ -1873,10 +1900,11 @@
     ],
     "createdAt": "2026-11-25T11:00:00+03:00",
     "source": "plan",
-    "filled": true
+    "filled": true,
+    "vehicleCode": "HC-01"
   },
   {
-    "id": "NB-HV-4831",
+    "id": "NB-HV-4833",
     "branchId": "aziziyah",
     "patientId": "p-215013",
     "serviceId": "svc-hhc-nursing",
@@ -1940,10 +1968,11 @@
     ],
     "createdAt": "2026-11-08T11:00:00+03:00",
     "source": "plan",
-    "filled": true
+    "filled": true,
+    "vehicleCode": "HC-04"
   },
   {
-    "id": "NB-HV-4830",
+    "id": "NB-HV-4832",
     "branchId": "aziziyah",
     "patientId": "p-215012",
     "serviceId": "svc-hhc-physio",
@@ -2007,10 +2036,11 @@
     ],
     "createdAt": "2026-11-09T11:00:00+03:00",
     "source": "plan",
-    "filled": true
+    "filled": true,
+    "vehicleCode": "HC-03"
   },
   {
-    "id": "NB-HV-4829",
+    "id": "NB-HV-4831",
     "branchId": "aziziyah",
     "patientId": "p-215007",
     "serviceId": "svc-hhc-wound",
@@ -2074,10 +2104,11 @@
     ],
     "createdAt": "2026-11-25T11:00:00+03:00",
     "source": "plan",
-    "filled": true
+    "filled": true,
+    "vehicleCode": "HC-01"
   },
   {
-    "id": "NB-HV-4828",
+    "id": "NB-HV-4830",
     "branchId": "aziziyah",
     "patientId": "p-215006",
     "serviceId": "svc-hhc-physio",
@@ -2141,10 +2172,11 @@
     ],
     "createdAt": "2026-11-26T11:00:00+03:00",
     "source": "plan",
-    "filled": true
+    "filled": true,
+    "vehicleCode": "HC-03"
   },
   {
-    "id": "NB-HV-4827",
+    "id": "NB-HV-4829",
     "branchId": "aziziyah",
     "patientId": "p-215012",
     "serviceId": "svc-hhc-physio",
@@ -2208,10 +2240,11 @@
     ],
     "createdAt": "2026-11-09T11:00:00+03:00",
     "source": "plan",
-    "filled": true
+    "filled": true,
+    "vehicleCode": "HC-03"
   },
   {
-    "id": "NB-HV-4826",
+    "id": "NB-HV-4828",
     "branchId": "aziziyah",
     "patientId": "p-215007",
     "serviceId": "svc-hhc-wound",
@@ -2275,7 +2308,74 @@
     ],
     "createdAt": "2026-11-25T11:00:00+03:00",
     "source": "plan",
-    "filled": true
+    "filled": true,
+    "vehicleCode": "HC-01"
+  },
+  {
+    "id": "NB-HV-4827",
+    "branchId": "aziziyah",
+    "patientId": "p-215022",
+    "serviceId": "svc-hhc-iv",
+    "districtId": "naseem",
+    "date": "2026-12-13",
+    "time": "16:00",
+    "durationMin": 45,
+    "channel": "nabdi",
+    "payment": "clinic",
+    "paid": false,
+    "priceHalalas": 22000,
+    "planId": null,
+    "sessionNo": null,
+    "practitionerId": "pr-mona",
+    "status": "assigned",
+    "field": null,
+    "suggest": null,
+    "substitution": null,
+    "code": "582639",
+    "confirmedAt": null,
+    "doneAt": null,
+    "cancelledAt": null,
+    "cancelReason": null,
+    "cancelledBy": null,
+    "refund": null,
+    "money": {
+      "status": "held",
+      "breakdown": {
+        "gross": 22000,
+        "net": 19130,
+        "vat": 2870,
+        "commission": 2200,
+        "commissionVat": 330,
+        "commissionWithVat": 2530,
+        "paymentFee": 0,
+        "paymentFeeVat": 0,
+        "paymentFeeWithVat": 0,
+        "billedMonthly": true,
+        "earn": 19470
+      },
+      "weekStart": null,
+      "via": "monthly-invoice"
+    },
+    "note": null,
+    "trackingSentAt": null,
+    "activity": [
+      {
+        "at": "2026-12-12T18:25:00+03:00",
+        "type": "requested",
+        "by": null,
+        "channel": "nabdi"
+      },
+      {
+        "at": "2026-12-13T07:40:00+03:00",
+        "type": "assigned",
+        "by": "u-faisal-h",
+        "auto": true,
+        "practitionerId": "pr-mona"
+      }
+    ],
+    "createdAt": "2026-12-12T18:25:00+03:00",
+    "source": "nabdi",
+    "vehicleCode": "HC-01"
   },
   {
     "id": "NB-HV-4813",
@@ -2341,7 +2441,74 @@
     ],
     "createdAt": "2026-12-12T19:30:00+03:00",
     "source": "portal",
-    "filled": true
+    "filled": true,
+    "vehicleCode": "HC-02"
+  },
+  {
+    "id": "NB-HV-4826",
+    "branchId": "aziziyah",
+    "patientId": "p-215021",
+    "serviceId": "svc-hhc-iv",
+    "districtId": "rawdah",
+    "date": "2026-12-13",
+    "time": "14:30",
+    "durationMin": 45,
+    "channel": "nabdi",
+    "payment": "clinic",
+    "paid": false,
+    "priceHalalas": 22000,
+    "planId": null,
+    "sessionNo": null,
+    "practitionerId": "pr-turki",
+    "status": "assigned",
+    "field": null,
+    "suggest": null,
+    "substitution": null,
+    "code": "582614",
+    "confirmedAt": null,
+    "doneAt": null,
+    "cancelledAt": null,
+    "cancelReason": null,
+    "cancelledBy": null,
+    "refund": null,
+    "money": {
+      "status": "held",
+      "breakdown": {
+        "gross": 22000,
+        "net": 19130,
+        "vat": 2870,
+        "commission": 2200,
+        "commissionVat": 330,
+        "commissionWithVat": 2530,
+        "paymentFee": 0,
+        "paymentFeeVat": 0,
+        "paymentFeeWithVat": 0,
+        "billedMonthly": true,
+        "earn": 19470
+      },
+      "weekStart": null,
+      "via": "monthly-invoice"
+    },
+    "note": null,
+    "trackingSentAt": null,
+    "activity": [
+      {
+        "at": "2026-12-12T19:40:00+03:00",
+        "type": "requested",
+        "by": null,
+        "channel": "nabdi"
+      },
+      {
+        "at": "2026-12-12T20:10:00+03:00",
+        "type": "assigned",
+        "by": "u-faisal-h",
+        "auto": true,
+        "practitionerId": "pr-turki"
+      }
+    ],
+    "createdAt": "2026-12-12T19:40:00+03:00",
+    "source": "nabdi",
+    "vehicleCode": "HC-04"
   },
   {
     "id": "NB-HV-4814",
@@ -2408,7 +2575,8 @@
     ],
     "createdAt": "2026-12-12T19:30:00+03:00",
     "source": "nabdi",
-    "filled": true
+    "filled": true,
+    "vehicleCode": "HC-02"
   },
   {
     "id": "NB-HV-4825",
@@ -2473,7 +2641,8 @@
       }
     ],
     "createdAt": "2026-12-13T08:05:00+03:00",
-    "source": "nabdi"
+    "source": "nabdi",
+    "vehicleCode": null
   },
   {
     "id": "NB-HV-4818",
@@ -2539,7 +2708,8 @@
       }
     ],
     "createdAt": "2026-12-12T21:05:00+03:00",
-    "source": "nabdi"
+    "source": "nabdi",
+    "vehicleCode": "HC-01"
   },
   {
     "id": "NB-HV-4816",
@@ -2606,7 +2776,8 @@
     ],
     "createdAt": "2026-12-12T19:30:00+03:00",
     "source": "nabdi",
-    "filled": true
+    "filled": true,
+    "vehicleCode": "HC-03"
   },
   {
     "id": "NB-HV-4810",
@@ -2673,7 +2844,8 @@
     ],
     "createdAt": "2026-12-12T19:30:00+03:00",
     "source": "portal",
-    "filled": true
+    "filled": true,
+    "vehicleCode": "HC-04"
   },
   {
     "id": "NB-HV-4824",
@@ -2738,7 +2910,8 @@
       }
     ],
     "createdAt": "2026-12-13T07:52:00+03:00",
-    "source": "nabdi"
+    "source": "nabdi",
+    "vehicleCode": null
   },
   {
     "id": "NB-HV-4823",
@@ -2803,7 +2976,8 @@
       }
     ],
     "createdAt": "2026-12-13T07:31:00+03:00",
-    "source": "nabdi"
+    "source": "nabdi",
+    "vehicleCode": null
   },
   {
     "id": "NB-HV-4822",
@@ -2824,8 +2998,8 @@
     "status": "on-the-way",
     "field": {
       "leftAt": "2026-12-13T10:02:00+03:00",
-      "etaAt": "2026-12-13T10:30:00+03:00",
-      "etaMin": 14,
+      "etaAt": "2026-12-13T10:40:00+03:00",
+      "etaMin": 24,
       "km": 5.2,
       "lateMin": 0,
       "pin": {
@@ -2887,7 +3061,8 @@
       }
     ],
     "createdAt": "2026-12-12T19:30:00+03:00",
-    "source": "nabdi"
+    "source": "nabdi",
+    "vehicleCode": "HC-04"
   },
   {
     "id": "NB-HV-4821",
@@ -2984,7 +3159,8 @@
       }
     ],
     "createdAt": "2026-12-12T20:12:00+03:00",
-    "source": "nabdi"
+    "source": "nabdi",
+    "vehicleCode": "HC-02"
   },
   {
     "id": "NB-HV-4820",
@@ -3074,7 +3250,8 @@
       }
     ],
     "createdAt": "2026-11-28T12:00:00+03:00",
-    "source": "plan"
+    "source": "plan",
+    "vehicleCode": "HC-03"
   },
   {
     "id": "NB-HV-4808",
@@ -3175,7 +3352,8 @@
     ],
     "createdAt": "2026-12-12T19:30:00+03:00",
     "source": "nabdi",
-    "filled": true
+    "filled": true,
+    "vehicleCode": "HC-03"
   },
   {
     "id": "NB-HV-4815",
@@ -3276,7 +3454,8 @@
     ],
     "createdAt": "2026-12-12T19:30:00+03:00",
     "source": "nabdi",
-    "filled": true
+    "filled": true,
+    "vehicleCode": "HC-02"
   },
   {
     "id": "NB-HV-4819",
@@ -3376,7 +3555,8 @@
       }
     ],
     "createdAt": "2026-12-12T17:20:00+03:00",
-    "source": "nabdi"
+    "source": "nabdi",
+    "vehicleCode": "HC-01"
   },
   {
     "id": "NB-HV-4812",
@@ -3477,7 +3657,8 @@
     ],
     "createdAt": "2026-12-12T19:30:00+03:00",
     "source": "nabdi",
-    "filled": true
+    "filled": true,
+    "vehicleCode": "HC-04"
   },
   {
     "id": "NB-HV-4817",
@@ -3578,7 +3759,8 @@
     ],
     "createdAt": "2026-12-12T19:30:00+03:00",
     "source": "nabdi",
-    "filled": true
+    "filled": true,
+    "vehicleCode": "HC-03"
   },
   {
     "id": "NB-HV-4811",
@@ -3678,7 +3860,8 @@
       }
     ],
     "createdAt": "2026-12-11T19:30:00+03:00",
-    "source": "nabdi"
+    "source": "nabdi",
+    "vehicleCode": "HC-03"
   },
   {
     "id": "NB-HV-4807",
@@ -3776,7 +3959,8 @@
     ],
     "createdAt": "2026-12-11T19:30:00+03:00",
     "source": "nabdi",
-    "filled": true
+    "filled": true,
+    "vehicleCode": "HC-01"
   },
   {
     "id": "NB-HV-4809",
@@ -3853,7 +4037,8 @@
       }
     ],
     "createdAt": "2026-12-11T19:30:00+03:00",
-    "source": "nabdi"
+    "source": "nabdi",
+    "vehicleCode": "HC-01"
   },
   {
     "id": "NB-HV-4805",
@@ -3954,7 +4139,8 @@
     ],
     "createdAt": "2026-12-11T19:30:00+03:00",
     "source": "nabdi",
-    "filled": true
+    "filled": true,
+    "vehicleCode": "HC-02"
   },
   {
     "id": "NB-HV-4804",
@@ -4055,7 +4241,8 @@
     ],
     "createdAt": "2026-12-11T19:30:00+03:00",
     "source": "nabdi",
-    "filled": true
+    "filled": true,
+    "vehicleCode": "HC-02"
   },
   {
     "id": "NB-HV-4803",
@@ -4156,7 +4343,8 @@
     ],
     "createdAt": "2026-12-11T19:30:00+03:00",
     "source": "plan",
-    "filled": true
+    "filled": true,
+    "vehicleCode": "HC-01"
   },
   {
     "id": "NB-HV-4806",
@@ -4260,7 +4448,8 @@
       }
     ],
     "createdAt": "2026-12-10T19:30:00+03:00",
-    "source": "nabdi"
+    "source": "nabdi",
+    "vehicleCode": "HC-02"
   },
   {
     "id": "NB-HV-4802",
@@ -4361,7 +4550,8 @@
     ],
     "createdAt": "2026-12-10T19:30:00+03:00",
     "source": "plan",
-    "filled": true
+    "filled": true,
+    "vehicleCode": "HC-03"
   },
   {
     "id": "NB-HV-4801",
@@ -4462,7 +4652,8 @@
     ],
     "createdAt": "2026-12-09T19:30:00+03:00",
     "source": "nabdi",
-    "filled": true
+    "filled": true,
+    "vehicleCode": "HC-03"
   },
   {
     "id": "NB-HV-4800",
@@ -4563,7 +4754,8 @@
     ],
     "createdAt": "2026-12-09T19:30:00+03:00",
     "source": "plan",
-    "filled": true
+    "filled": true,
+    "vehicleCode": "HC-04"
   },
   {
     "id": "NB-HV-4799",
@@ -4664,7 +4856,8 @@
     ],
     "createdAt": "2026-12-09T19:30:00+03:00",
     "source": "plan",
-    "filled": true
+    "filled": true,
+    "vehicleCode": "HC-01"
   },
   {
     "id": "NB-HV-4798",
@@ -4765,7 +4958,8 @@
     ],
     "createdAt": "2026-12-08T19:30:00+03:00",
     "source": "plan",
-    "filled": true
+    "filled": true,
+    "vehicleCode": "HC-03"
   },
   {
     "id": "NB-HV-4797",
@@ -4866,7 +5060,8 @@
     ],
     "createdAt": "2026-12-08T19:30:00+03:00",
     "source": "nabdi",
-    "filled": true
+    "filled": true,
+    "vehicleCode": "HC-01"
   },
   {
     "id": "NB-HV-4796",
@@ -4967,7 +5162,8 @@
     ],
     "createdAt": "2026-12-07T19:30:00+03:00",
     "source": "plan",
-    "filled": true
+    "filled": true,
+    "vehicleCode": "HC-03"
   },
   {
     "id": "NB-HV-4795",
@@ -5068,7 +5264,8 @@
     ],
     "createdAt": "2026-12-07T19:30:00+03:00",
     "source": "plan",
-    "filled": true
+    "filled": true,
+    "vehicleCode": "HC-03"
   },
   {
     "id": "NB-HV-4794",
@@ -5169,7 +5366,8 @@
     ],
     "createdAt": "2026-12-07T19:30:00+03:00",
     "source": "plan",
-    "filled": true
+    "filled": true,
+    "vehicleCode": "HC-01"
   },
   {
     "id": "NB-HV-4793",
@@ -5270,7 +5468,8 @@
     ],
     "createdAt": "2026-12-06T19:30:00+03:00",
     "source": "plan",
-    "filled": true
+    "filled": true,
+    "vehicleCode": "HC-03"
   },
   {
     "id": "NB-HV-4792",
@@ -5371,7 +5570,8 @@
     ],
     "createdAt": "2026-12-06T19:30:00+03:00",
     "source": "plan",
-    "filled": true
+    "filled": true,
+    "vehicleCode": "HC-04"
   },
   {
     "id": "NB-HV-4791",
@@ -5472,7 +5672,8 @@
     ],
     "createdAt": "2026-12-05T19:30:00+03:00",
     "source": "plan",
-    "filled": true
+    "filled": true,
+    "vehicleCode": "HC-04"
   },
   {
     "id": "NB-HV-4790",
@@ -5573,7 +5774,8 @@
     ],
     "createdAt": "2026-12-05T19:30:00+03:00",
     "source": "plan",
-    "filled": true
+    "filled": true,
+    "vehicleCode": "HC-01"
   },
   {
     "id": "NB-HV-4789",
@@ -5674,7 +5876,8 @@
     ],
     "createdAt": "2026-11-05T11:00:00+03:00",
     "source": "plan",
-    "filled": true
+    "filled": true,
+    "vehicleCode": "HC-03"
   },
   {
     "id": "NB-HV-4788",
@@ -5775,7 +5978,8 @@
     ],
     "createdAt": "2026-11-26T11:00:00+03:00",
     "source": "plan",
-    "filled": true
+    "filled": true,
+    "vehicleCode": "HC-03"
   },
   {
     "id": "NB-HV-4787",
@@ -5876,7 +6080,8 @@
     ],
     "createdAt": "2026-11-09T11:00:00+03:00",
     "source": "plan",
-    "filled": true
+    "filled": true,
+    "vehicleCode": "HC-03"
   },
   {
     "id": "NB-HV-4786",
@@ -5977,7 +6182,8 @@
     ],
     "createdAt": "2026-11-25T11:00:00+03:00",
     "source": "plan",
-    "filled": true
+    "filled": true,
+    "vehicleCode": "HC-01"
   },
   {
     "id": "NB-HV-4785",
@@ -6078,7 +6284,8 @@
     ],
     "createdAt": "2026-11-08T11:00:00+03:00",
     "source": "plan",
-    "filled": true
+    "filled": true,
+    "vehicleCode": "HC-04"
   },
   {
     "id": "NB-HV-4784",
@@ -6179,7 +6386,8 @@
     ],
     "createdAt": "2026-11-09T11:00:00+03:00",
     "source": "plan",
-    "filled": true
+    "filled": true,
+    "vehicleCode": "HC-03"
   },
   {
     "id": "NB-HV-4783",
@@ -6280,7 +6488,8 @@
     ],
     "createdAt": "2026-11-25T11:00:00+03:00",
     "source": "plan",
-    "filled": true
+    "filled": true,
+    "vehicleCode": "HC-01"
   },
   {
     "id": "NB-HV-4782",
@@ -6381,7 +6590,8 @@
     ],
     "createdAt": "2026-11-05T11:00:00+03:00",
     "source": "plan",
-    "filled": true
+    "filled": true,
+    "vehicleCode": "HC-03"
   },
   {
     "id": "NB-HV-4781",
@@ -6482,7 +6692,8 @@
     ],
     "createdAt": "2026-11-26T11:00:00+03:00",
     "source": "plan",
-    "filled": true
+    "filled": true,
+    "vehicleCode": "HC-03"
   },
   {
     "id": "NB-HV-4780",
@@ -6583,7 +6794,8 @@
     ],
     "createdAt": "2026-11-09T11:00:00+03:00",
     "source": "plan",
-    "filled": true
+    "filled": true,
+    "vehicleCode": "HC-03"
   },
   {
     "id": "NB-HV-4779",
@@ -6684,7 +6896,8 @@
     ],
     "createdAt": "2026-11-25T11:00:00+03:00",
     "source": "plan",
-    "filled": true
+    "filled": true,
+    "vehicleCode": "HC-01"
   },
   {
     "id": "NB-HV-4778",
@@ -6785,7 +6998,8 @@
     ],
     "createdAt": "2026-11-05T11:00:00+03:00",
     "source": "plan",
-    "filled": true
+    "filled": true,
+    "vehicleCode": "HC-03"
   },
   {
     "id": "NB-HV-4777",
@@ -6886,7 +7100,8 @@
     ],
     "createdAt": "2026-11-26T11:00:00+03:00",
     "source": "plan",
-    "filled": true
+    "filled": true,
+    "vehicleCode": "HC-03"
   },
   {
     "id": "NB-HV-4776",
@@ -6987,7 +7202,8 @@
     ],
     "createdAt": "2026-11-25T11:00:00+03:00",
     "source": "plan",
-    "filled": true
+    "filled": true,
+    "vehicleCode": "HC-01"
   },
   {
     "id": "NB-HV-4775",
@@ -7088,7 +7304,8 @@
     ],
     "createdAt": "2026-11-09T11:00:00+03:00",
     "source": "plan",
-    "filled": true
+    "filled": true,
+    "vehicleCode": "HC-03"
   },
   {
     "id": "NB-HV-4774",
@@ -7189,7 +7406,8 @@
     ],
     "createdAt": "2026-11-08T11:00:00+03:00",
     "source": "plan",
-    "filled": true
+    "filled": true,
+    "vehicleCode": "HC-04"
   },
   {
     "id": "NB-HV-4773",
@@ -7290,7 +7508,8 @@
     ],
     "createdAt": "2026-11-09T11:00:00+03:00",
     "source": "plan",
-    "filled": true
+    "filled": true,
+    "vehicleCode": "HC-03"
   },
   {
     "id": "NB-HV-4772",
@@ -7391,7 +7610,8 @@
     ],
     "createdAt": "2026-11-05T11:00:00+03:00",
     "source": "plan",
-    "filled": true
+    "filled": true,
+    "vehicleCode": "HC-03"
   },
   {
     "id": "NB-HV-4771",
@@ -7492,7 +7712,8 @@
     ],
     "createdAt": "2026-11-09T11:00:00+03:00",
     "source": "plan",
-    "filled": true
+    "filled": true,
+    "vehicleCode": "HC-03"
   },
   {
     "id": "NB-HV-4770",
@@ -7593,7 +7814,8 @@
     ],
     "createdAt": "2026-11-05T11:00:00+03:00",
     "source": "plan",
-    "filled": true
+    "filled": true,
+    "vehicleCode": "HC-03"
   },
   {
     "id": "NB-HV-4769",
@@ -7694,7 +7916,8 @@
     ],
     "createdAt": "2026-11-09T11:00:00+03:00",
     "source": "plan",
-    "filled": true
+    "filled": true,
+    "vehicleCode": "HC-03"
   },
   {
     "id": "NB-HV-4768",
@@ -7795,7 +8018,8 @@
     ],
     "createdAt": "2026-11-09T11:00:00+03:00",
     "source": "plan",
-    "filled": true
+    "filled": true,
+    "vehicleCode": "HC-03"
   },
   {
     "id": "NB-HV-4767",
@@ -7896,7 +8120,8 @@
     ],
     "createdAt": "2026-11-05T11:00:00+03:00",
     "source": "plan",
-    "filled": true
+    "filled": true,
+    "vehicleCode": "HC-03"
   },
   {
     "id": "NB-HV-4766",
@@ -7997,7 +8222,8 @@
     ],
     "createdAt": "2026-11-09T11:00:00+03:00",
     "source": "plan",
-    "filled": true
+    "filled": true,
+    "vehicleCode": "HC-03"
   },
   {
     "id": "NB-HV-4765",
@@ -8098,7 +8324,8 @@
     ],
     "createdAt": "2026-11-05T11:00:00+03:00",
     "source": "plan",
-    "filled": true
+    "filled": true,
+    "vehicleCode": "HC-03"
   },
   {
     "id": "NB-HV-4764",
@@ -8199,7 +8426,8 @@
     ],
     "createdAt": "2026-11-09T11:00:00+03:00",
     "source": "plan",
-    "filled": true
+    "filled": true,
+    "vehicleCode": "HC-03"
   },
   {
     "id": "NB-HV-4763",
@@ -8300,7 +8528,8 @@
     ],
     "createdAt": "2026-11-09T11:00:00+03:00",
     "source": "plan",
-    "filled": true
+    "filled": true,
+    "vehicleCode": "HC-03"
   },
   {
     "id": "NB-HV-4762",
@@ -8401,7 +8630,8 @@
     ],
     "createdAt": "2026-11-05T11:00:00+03:00",
     "source": "plan",
-    "filled": true
+    "filled": true,
+    "vehicleCode": "HC-03"
   },
   {
     "id": "NB-HV-4761",
@@ -8502,6 +8732,7 @@
     ],
     "createdAt": "2026-11-05T11:00:00+03:00",
     "source": "plan",
-    "filled": true
+    "filled": true,
+    "vehicleCode": "HC-03"
   }
 ]

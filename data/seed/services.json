@@ -777,7 +777,10 @@
     "deletedAt": null,
     "order": 7,
     "approved": true,
-    "approvedPriceHalalas": 30000
+    "approvedPriceHalalas": 30000,
+    "kitIds": [
+      "nursing-bag"
+    ]
   },
   {
     "id": "svc-hhc-iv",
@@ -816,7 +819,10 @@
     "deletedAt": null,
     "order": 8,
     "approved": false,
-    "approvedPriceHalalas": null
+    "approvedPriceHalalas": null,
+    "kitIds": [
+      "iv-kit"
+    ]
   },
   {
     "id": "svc-dent-fluoride",
@@ -1196,7 +1202,10 @@
     "deletedAt": null,
     "filled": true,
     "approved": true,
-    "approvedPriceHalalas": 35000
+    "approvedPriceHalalas": 35000,
+    "kitIds": [
+      "physio-kit"
+    ]
   },
   {
     "id": "svc-hhc-sample",
@@ -1234,7 +1243,11 @@
     "deletedAt": null,
     "filled": true,
     "approved": true,
-    "approvedPriceHalalas": 15000
+    "approvedPriceHalalas": 15000,
+    "kitIds": [
+      "sample-kit",
+      "sample-cooler"
+    ]
   },
   {
     "id": "svc-hhc-wound",
@@ -1272,6 +1285,9 @@
     "deletedAt": null,
     "filled": true,
     "approved": true,
-    "approvedPriceHalalas": 12000
+    "approvedPriceHalalas": 12000,
+    "kitIds": [
+      "wound-kit"
+    ]
   }
 ]

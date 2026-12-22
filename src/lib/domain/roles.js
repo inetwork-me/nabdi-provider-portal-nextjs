@@ -18,7 +18,7 @@ export const ROLE_LABELS = {
 
 const ALL = ROLES
 /**
- * Flows: id (1–32, the log's numbering), key, module, roles (full access), partial ({ role: scope }) where the log
+ * Flows: id (1–32, the log's numbering; 33–35 v1.2 vehicles), key, module, roles (full access), partial ({ role: scope }) where the log
  * gives a narrower right: 'open-case-only', 'request-only', 'home-services', 'own', 'read'.
  */
 export const FLOWS = [
@@ -56,6 +56,12 @@ export const FLOWS = [
   { id: 30, key: 'contract-bank', module: 'settings', roles: ['admin'], partial: { accountant: 'read' } },
   { id: 31, key: 'booking-channels', module: 'settings', roles: ['admin'] },
   { id: 32, key: 'notification-prefs', module: 'settings', roles: ['admin'], partial: { receptionist: 'own', doctor: 'own', coordinator: 'own', field: 'own', accountant: 'own' } },
+  // v1.2 vehicles (brief §8; ids = the tour ids 33–35). vehicle-add = view + manage (add, edit, out of service, reorder
+  // route); vehicle-change = change a visit's vehicle; vehicle-kit-check = the kit check (field: their own vehicle
+  // today, read-only otherwise). Receptionist, doctor and accountant get none of them (no Vehicles tab, no columns).
+  { id: 33, key: 'vehicle-add', module: 'home-care', roles: ['admin', 'coordinator'] },
+  { id: 34, key: 'vehicle-change', module: 'home-care', roles: ['admin', 'coordinator'] },
+  { id: 35, key: 'vehicle-kit-check', module: 'home-care', roles: ['admin', 'coordinator'], partial: { field: 'own' } },
 ]
 export const FLOW_BY_KEY = Object.fromEntries(FLOWS.map((f) => [f.key, f]))
 
@@ -95,6 +101,9 @@ export const PERMISSION_ROWS = [
   { key: 'services-prices', group: 'services-home-care', flows: ['edit-service', 'hide-service'] },
   { key: 'dispatch', group: 'services-home-care', flows: ['dispatch', 'substitute', 'practitioners'] },
   { key: 'visit-status', group: 'services-home-care', flows: ['visit-status', 'track-visit'] },
+  // v1.2: vehicles.view + vehicles.manage + vehicles.reorder + visits.changeVehicle → 'vehicles'; vehicles.kitCheck → 'vehicle-kit-check'.
+  { key: 'vehicles', group: 'services-home-care', flows: ['vehicle-add', 'vehicle-change'] },
+  { key: 'vehicle-kit-check', group: 'services-home-care', flows: ['vehicle-kit-check'] },
   { key: 'settlements', group: 'finance-reviews', flows: ['settlement', 'reports'] },
   { key: 'refunds', group: 'finance-reviews', flows: ['refund'] },
   { key: 'invoices', group: 'finance-reviews', flows: ['invoices', 'pay-at-clinic'] },

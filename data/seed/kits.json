@@ -1,0 +1,144 @@
+[
+  {
+    "id": "nursing-bag",
+    "name": {
+      "ar": "شنطة التمريض",
+      "en": "Nursing bag"
+    },
+    "short": {
+      "ar": "عدة التمريض",
+      "en": "nursing bag"
+    },
+    "contents": {
+      "ar": "جهاز ضغط · جهاز سكر · قفازات · كمامات",
+      "en": "BP monitor · glucometer · gloves · masks"
+    }
+  },
+  {
+    "id": "wound-kit",
+    "name": {
+      "ar": "عدة الجروح",
+      "en": "Wound kit"
+    },
+    "short": {
+      "ar": "عدة الجروح",
+      "en": "wound kit"
+    },
+    "contents": {
+      "ar": "شاش · ضمادات · محلول ملحي · مقص معقّم",
+      "en": "Gauze · dressings · saline · sterile scissors"
+    }
+  },
+  {
+    "id": "iv-kit",
+    "name": {
+      "ar": "عدة المحلول الوريدي وحامل المحلول",
+      "en": "IV kit and drip stand"
+    },
+    "short": {
+      "ar": "عدة المحلول",
+      "en": "IV kit"
+    },
+    "contents": {
+      "ar": "كانيولا · أنابيب · 4 محاليل 500 مل · حامل",
+      "en": "Cannulas · lines · 4 × 500 ml bags · stand"
+    }
+  },
+  {
+    "id": "sample-kit",
+    "name": {
+      "ar": "عدة سحب العينات",
+      "en": "Sample kit"
+    },
+    "short": {
+      "ar": "عدة العينات",
+      "en": "sample kit"
+    },
+    "contents": {
+      "ar": "أنابيب · إبر · ملصقات",
+      "en": "Tubes · needles · labels"
+    }
+  },
+  {
+    "id": "sample-cooler",
+    "name": {
+      "ar": "ثلاجة عينات 2–8 °م",
+      "en": "Sample cooler 2–8 °C"
+    },
+    "short": {
+      "ar": "ثلاجة العينات",
+      "en": "sample cooler"
+    },
+    "contents": null
+  },
+  {
+    "id": "physio-kit",
+    "name": {
+      "ar": "عدة العلاج الطبيعي المتنقلة",
+      "en": "Portable physio kit"
+    },
+    "short": {
+      "ar": "عدة العلاج الطبيعي",
+      "en": "physio kit"
+    },
+    "contents": null
+  },
+  {
+    "id": "stretcher",
+    "name": {
+      "ar": "نقالة",
+      "en": "Stretcher"
+    },
+    "short": {
+      "ar": "نقالة",
+      "en": "Stretcher"
+    },
+    "contents": null,
+    "ambulance": true
+  },
+  {
+    "id": "oxygen",
+    "name": {
+      "ar": "أسطوانة أكسجين",
+      "en": "Oxygen cylinder"
+    },
+    "short": {
+      "ar": "أسطوانة أكسجين",
+      "en": "Oxygen cylinder"
+    },
+    "contents": null,
+    "ambulance": true
+  },
+  {
+    "id": "aed",
+    "name": {
+      "ar": "جهاز الصدمات AED",
+      "en": "AED"
+    },
+    "short": {
+      "ar": "جهاز الصدمات AED",
+      "en": "AED"
+    },
+    "contents": null,
+    "ambulance": true
+  },
+  {
+    "id": "sample-pair",
+    "pair": [
+      "sample-kit",
+      "sample-cooler"
+    ],
+    "name": {
+      "ar": "عدة سحب العينات وثلاجة 2–8 °م",
+      "en": "Sample kit and 2–8 °C cooler"
+    },
+    "short": {
+      "ar": "عدة العينات والمبرّد",
+      "en": "sample kit and cooler"
+    },
+    "contents": {
+      "ar": "أنابيب · إبر · ملصقات · ثلاجة صغيرة",
+      "en": "Tubes · needles · labels · small cooler"
+    }
+  }
+]

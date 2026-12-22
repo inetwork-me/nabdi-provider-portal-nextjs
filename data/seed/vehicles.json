@@ -1,0 +1,213 @@
+[
+  {
+    "code": "HC-01",
+    "branchId": "aziziyah",
+    "type": "equipped",
+    "model": {
+      "ar": "تويوتا هايس 2024",
+      "en": "Toyota Hiace 2024"
+    },
+    "plate": {
+      "letters": "ر س ع",
+      "number": "2307"
+    },
+    "serviceIds": [
+      "svc-hhc-nursing",
+      "svc-hhc-wound",
+      "svc-hhc-iv"
+    ],
+    "extras": [],
+    "kitIds": [
+      "nursing-bag",
+      "wound-kit",
+      "iv-kit"
+    ],
+    "defaultCrew": [
+      "pr-mona",
+      "pr-hind"
+    ],
+    "visitsPerDay": 6,
+    "driver": null,
+    "docs": {
+      "registration": "2027-04-22",
+      "insurance": "2027-01-06",
+      "inspection": "2027-07-07"
+    },
+    "outOfService": null,
+    "createdAt": "2026-09-01T09:00:00+03:00",
+    "createdBy": "u-sarah"
+  },
+  {
+    "code": "HC-02",
+    "branchId": "aziziyah",
+    "type": "car",
+    "model": {
+      "ar": "تويوتا كورولا 2023",
+      "en": "Toyota Corolla 2023"
+    },
+    "plate": {
+      "letters": "ك ل م",
+      "number": "5190"
+    },
+    "serviceIds": [
+      "svc-hhc-sample"
+    ],
+    "extras": [],
+    "kitIds": [
+      "sample-kit",
+      "sample-cooler"
+    ],
+    "defaultCrew": [
+      "pr-nawaf"
+    ],
+    "visitsPerDay": 8,
+    "driver": null,
+    "docs": {
+      "registration": "2027-06-15",
+      "insurance": "2027-05-11",
+      "inspection": "2026-12-29"
+    },
+    "outOfService": null,
+    "createdAt": "2026-09-01T09:00:00+03:00",
+    "createdBy": "u-sarah",
+    "filled": [
+      "model",
+      "docs"
+    ]
+  },
+  {
+    "code": "HC-03",
+    "branchId": "aziziyah",
+    "type": "car",
+    "model": {
+      "ar": "هيونداي أكسنت 2024",
+      "en": "Hyundai Accent 2024"
+    },
+    "plate": {
+      "letters": "ح ط ص",
+      "number": "7742"
+    },
+    "serviceIds": [
+      "svc-hhc-physio"
+    ],
+    "extras": [],
+    "kitIds": [
+      "physio-kit"
+    ],
+    "defaultCrew": [
+      "pr-majed",
+      "pr-rima"
+    ],
+    "visitsPerDay": 6,
+    "driver": null,
+    "docs": {
+      "registration": "2027-08-24",
+      "insurance": "2027-04-09",
+      "inspection": "2027-03-22"
+    },
+    "outOfService": null,
+    "createdAt": "2026-09-01T09:00:00+03:00",
+    "createdBy": "u-sarah",
+    "filled": [
+      "model",
+      "docs"
+    ]
+  },
+  {
+    "code": "HC-04",
+    "branchId": "aziziyah",
+    "type": "equipped",
+    "model": {
+      "ar": "هيونداي ستاريا 2025",
+      "en": "Hyundai Staria 2025"
+    },
+    "plate": {
+      "letters": "ب ن د",
+      "number": "4821"
+    },
+    "serviceIds": [
+      "svc-hhc-nursing",
+      "svc-hhc-wound",
+      "svc-hhc-sample",
+      "svc-hhc-iv"
+    ],
+    "extras": [],
+    "kitIds": [
+      "nursing-bag",
+      "wound-kit",
+      "sample-kit",
+      "sample-cooler",
+      "iv-kit"
+    ],
+    "defaultCrew": [
+      "pr-turki"
+    ],
+    "visitsPerDay": 6,
+    "driver": null,
+    "docs": {
+      "registration": "2027-08-11",
+      "insurance": "2027-06-06",
+      "inspection": "2027-03-28"
+    },
+    "outOfService": null,
+    "createdAt": "2026-09-01T09:00:00+03:00",
+    "createdBy": "u-sarah"
+  },
+  {
+    "code": "HC-05",
+    "branchId": "aziziyah",
+    "type": "ambulance",
+    "model": {
+      "ar": "فورد ترانزيت إسعاف 2022",
+      "en": "Ford Transit ambulance 2022"
+    },
+    "plate": {
+      "letters": "أ ه و",
+      "number": "1180"
+    },
+    "serviceIds": [
+      "svc-hhc-nursing",
+      "svc-hhc-iv"
+    ],
+    "extras": [
+      "oxygen",
+      "transfer"
+    ],
+    "kitIds": [
+      "nursing-bag",
+      "iv-kit",
+      "stretcher",
+      "oxygen",
+      "aed"
+    ],
+    "defaultCrew": [],
+    "visitsPerDay": 4,
+    "driver": {
+      "name": {
+        "ar": "سعد المطيري",
+        "en": "Saad Al-Mutairi"
+      },
+      "mobileMasked": "+966 5• ••• 7314"
+    },
+    "docs": {
+      "registration": "2027-10-18",
+      "insurance": "2027-07-30",
+      "inspection": "2027-05-18"
+    },
+    "outOfService": {
+      "until": "2026-12-17",
+      "reason": "maintenance",
+      "todayVisits": "keep",
+      "note": null,
+      "by": "u-faisal-h",
+      "at": "2026-12-11T09:15:00+03:00"
+    },
+    "createdAt": "2026-09-01T09:00:00+03:00",
+    "createdBy": "u-sarah",
+    "filled": [
+      "model",
+      "docs",
+      "driver"
+    ]
+  }
+]

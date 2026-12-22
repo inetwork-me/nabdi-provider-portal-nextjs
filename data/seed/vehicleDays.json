@@ -1,0 +1,56 @@
+[
+  {
+    "vehicleCode": "HC-01",
+    "date": "2026-12-13",
+    "crew": [
+      "pr-mona",
+      "pr-hind"
+    ],
+    "startedAt": "2026-12-13T07:30:00+03:00",
+    "routeOrder": null,
+    "location": {
+      "source": "practitioner-app",
+      "practitionerId": "pr-mona"
+    }
+  },
+  {
+    "vehicleCode": "HC-02",
+    "date": "2026-12-13",
+    "crew": [
+      "pr-nawaf"
+    ],
+    "startedAt": "2026-12-13T07:40:00+03:00",
+    "routeOrder": null,
+    "location": {
+      "source": "practitioner-app",
+      "practitionerId": "pr-nawaf"
+    }
+  },
+  {
+    "vehicleCode": "HC-03",
+    "date": "2026-12-13",
+    "crew": [
+      "pr-majed",
+      "pr-rima"
+    ],
+    "startedAt": "2026-12-13T07:15:00+03:00",
+    "routeOrder": null,
+    "location": {
+      "source": "practitioner-app",
+      "practitionerId": "pr-majed"
+    }
+  },
+  {
+    "vehicleCode": "HC-04",
+    "date": "2026-12-13",
+    "crew": [
+      "pr-turki"
+    ],
+    "startedAt": "2026-12-13T07:45:00+03:00",
+    "routeOrder": null,
+    "location": {
+      "source": "practitioner-app",
+      "practitionerId": "pr-turki"
+    }
+  }
+]

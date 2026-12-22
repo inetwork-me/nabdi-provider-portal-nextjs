@@ -88,7 +88,7 @@ const districts = [
 const SETUP = at('2026-09-01', '09:00')
 const verified = { status: 'verified', sentAt: SETUP, dueBy: '2026-09-02', verifiedAt: at('2026-09-02', '11:00') }
 const PR = (id, o) => ({
-  id, userId: o.userId ?? null, branchId: BRANCH, ...(o.homeBranchId ? { homeBranchId: o.homeBranchId } : {}),
+  id, userId: o.userId ?? null, type: 'practitioner', branchId: BRANCH, ...(o.homeBranchId ? { homeBranchId: o.homeBranchId } : {}),
   name: o.name, initials: o.initials, sex: o.sex, profession: o.profession,
   scfhs: o.scfhs, licence: { ...verified }, mobile: o.mobile, mobileMasked: `+966 ${o.mobile.replace(/\D/g, '').slice(3)[0]}• ••• ${o.mobile.replace(/\D/g, '').slice(-4)}`,
   areas: o.areas, serviceIds: o.serviceIds, dailyLimit: o.dailyLimit, shiftStart: o.shiftStart ?? '07:00',
@@ -97,7 +97,7 @@ const PR = (id, o) => ({
 })
 const practitioners = [
   PR('pr-mona', { userId: 'u-mona', order: 1, name: t('منى القحطاني', 'Mona Al-Qahtani'), initials: t('مق', 'MQ'), sex: 'f', profession: 'nurse', scfhs: '12-RN-45821', mobile: '+966 50 238 6614',
-    areas: ['shifa', 'badr', 'namar'], serviceIds: ['svc-hhc-nursing', 'svc-hhc-wound'], dailyLimit: 5, shiftStart: '07:00', rating: { value: 4.9, count: 126 },
+    areas: ['shifa', 'badr', 'namar'], serviceIds: ['svc-hhc-nursing', 'svc-hhc-wound', 'svc-hhc-iv'], dailyLimit: 5, shiftStart: '07:00', rating: { value: 4.9, count: 126 },
     location: { grid: { x: -3, y: 3 }, pin: { x: 88, y: 58 }, at: at(TODAY, '10:30') } }),
   PR('pr-majed', { userId: 'u-majed-s', order: 2, name: t('ماجد السبيعي', 'Majed Al-Subaie'), initials: t('مس', 'MS'), sex: 'm', profession: 'physio', scfhs: '13-PT-20514', mobile: '+966 54 771 3302',
     areas: ['badr', 'aziziyah'], serviceIds: ['svc-hhc-physio'], dailyLimit: 4, rating: { value: 4.8, count: 94 },
@@ -106,15 +106,16 @@ const practitioners = [
     areas: ['aziziyah', 'shifa'], serviceIds: ['svc-hhc-sample'], dailyLimit: 6, rating: { value: 4.7, count: 81 },
     location: { grid: { x: -1.45, y: -4.37 }, pin: { x: 29.1, y: 30 }, at: at(TODAY, '10:00') }, filled: ['scfhs', 'mobile', 'rating.count'] }),
   // Turki also takes blood samples (nurses do): the drawn Substitute dialog offers him for blood sample 4821.
+// v1.2: the nurses (Mona, Hind, Turki) also do IV drips at home (vehicles log «Nurses can do IV drips»).
   PR('pr-turki', { order: 4, homeBranchId: 'naseem', name: t('تركي الدوسري', 'Turki Al-Dosari'), initials: t('تد', 'TD'), sex: 'm', profession: 'nurse', scfhs: '11-RN-58213', mobile: '+966 55 903 4410',
-    areas: ['dar-baida', 'mansuriyah'], serviceIds: ['svc-hhc-nursing', 'svc-hhc-wound', 'svc-hhc-sample'], dailyLimit: 5, rating: { value: 4.6, count: 57 },
+    areas: ['dar-baida', 'mansuriyah'], serviceIds: ['svc-hhc-nursing', 'svc-hhc-wound', 'svc-hhc-sample', 'svc-hhc-iv'], dailyLimit: 5, rating: { value: 4.6, count: 57 },
     location: { grid: { x: 1, y: 2.6 }, pin: { x: 19.4, y: 78 }, at: at(TODAY, '10:16') }, filled: ['scfhs', 'mobile', 'rating.count'] }),
   PR('pr-rima', { userId: 'u-rima', order: 5, name: t('ريما الحارثي', 'Rima Al-Harthi'), initials: t('رح', 'RH'), sex: 'f', profession: 'physio', scfhs: '14-PT-41190', mobile: '+966 53 227 8051',
     areas: ['mansuriyah', 'aziziyah'], serviceIds: ['svc-hhc-physio'], dailyLimit: 4, rating: { value: 4.9, count: 63 },
     location: { grid: { x: 0.5, y: -2.75 }, pin: { x: 40, y: 45 }, at: at(TODAY, '10:30') }, filled: ['scfhs', 'mobile', 'rating.count'] }),
   // Hind: «إجازة لين 6 رجب» (on leave 4–6 Rajab); app-only like Turki.
   PR('pr-hind', { order: 6, homeBranchId: 'naseem', name: t('هند العمري', 'Hind Al-Omari'), initials: t('هع', 'HO'), sex: 'f', profession: 'nurse', scfhs: '12-RN-67045', mobile: '+966 50 618 9923',
-    areas: ['namar'], serviceIds: ['svc-hhc-nursing', 'svc-hhc-wound'], dailyLimit: 5, rating: { value: 4.8, count: 72 }, leave: { from: R(4), to: R(6) },
+    areas: ['namar'], serviceIds: ['svc-hhc-nursing', 'svc-hhc-wound', 'svc-hhc-iv'], dailyLimit: 5, rating: { value: 4.8, count: 72 }, leave: { from: R(4), to: R(6) },
     location: { grid: { x: 9, y: 7 }, pin: null, at: at(R(3), '18:00') }, filled: ['scfhs', 'mobile', 'rating.count'] }),
 ]
 
@@ -131,11 +132,11 @@ const initialsOf = (name) => {
 let fileSeq = 215001
 const PB = {}
 const HP = (key, ar, en, sex, age, districtId, o = {}) => {
-  const fileNo = String(fileSeq++)
+  const fileNo = o.fileNo ?? String(fileSeq++)
   const row = {
     id: `p-${fileNo}`, fileNo, name: t(ar, en), initials: t(initialsOf(ar), initialsOf(en)), age, sex, guardian: false,
     channels: { sms: true, whatsapp: true, email: o.email ?? true, app: true }, phoneMasked: `+966 5• ••• ${fileNo.slice(-4)}`,
-    nabdiCode: code6(), visits: { count: 0, lastHijri: null }, insurance: null, districtId, homeCare: true,
+    nabdiCode: o.nabdiCode ?? code6(), visits: { count: 0, lastHijri: null }, insurance: null, districtId, homeCare: true,
     ...(o.filled ? { filled: o.filled } : {}),
   }
   patients.push(row)
@@ -156,6 +157,10 @@ HP('hessaD', 'حصة الدوسري', 'Hessa Al-Dosari', 'f', 71, 'aziziyah', { 
 HP('fahdS', 'فهد السلمي', 'Fahd Al-Salmi', 'm', 64, 'dar-baida', { filled: ['age', 'districtId'] })
 HP('ibrahimS', 'إبراهيم الشهراني', 'Ibrahim Al-Shahrani', 'm', 59, 'mansuriyah', { filled: ['age', 'districtId'] })
 HP('nawalA', 'نوال العنزي', 'Nawal Al-Anazi', 'f', 48, 'badr', { filled: ['age', 'districtId'] })
+// v1.2 vehicles: Abeer (IV drip on HC-04, missing the IV kit → NB-HV-4826) and Nouf (IV drip on HC-01's route, 4:00 PM).
+// 215016–215020 are Wave 2 patients, so these two take 215021–215022.
+HP('abeerQ', 'عبير القرني', 'Abeer Al-Qarni', 'f', 57, 'rawdah', { fileNo: '215021', nabdiCode: '730418', filled: ['age'] })
+HP('noufO', 'نوف العتيبي', 'Nouf Al-Otaibi', 'f', 49, 'naseem', { fileNo: '215022', nabdiCode: '730426', filled: ['age'] })
 // Filled visits of today reuse 7 Wave 2 patients (they get a district; no other field changes).
 const W2 = { naifH: ['Naif Al-Harbi', 'badr'], mahaA: ['Maha Al-Asiri', 'aziziyah'], sarahZ: ['Sarah Al-Zahrani', 'aziziyah'], badrSh: ['Badr Al-Shahrani', 'dar-baida'], sultanO: ['Sultan Al-Omari', 'mansuriyah'], faisalD: ['Faisal Al-Dosari', 'aziziyah'], rahafS: ['Rahaf Al-Sulami', 'shifa'] }
 for (const [key, [en, districtId]] of Object.entries(W2)) {
@@ -172,6 +177,7 @@ const SVC = {
   wound: { id: 'svc-hhc-wound', min: 45, price: 12000 },
   sample: { id: 'svc-hhc-sample', min: 30, price: 15000 },
   physio: { id: 'svc-hhc-physio', min: 60, price: 35000 },
+  iv: { id: 'svc-hhc-iv', min: 45, price: 22000 },
 }
 const PIN = Object.fromEntries(practitioners.map((p) => [p.id, p.location.pin]))
 
@@ -203,7 +209,7 @@ const V = (o) => {
     channel, payment, paid: o.paid ?? payment === 'online', priceHalalas: price,
     planId: o.planId ?? null, sessionNo: o.sessionNo ?? null,
     practitionerId: o.pr ?? null, status, field: o.field ?? null, suggest: o.suggest ?? null, substitution: null,
-    code: code6(), confirmedAt, doneAt: o.doneAt ?? null,
+    code: o.code ?? code6(), confirmedAt, doneAt: o.doneAt ?? null,
     cancelledAt: o.cancelledAt ?? null, cancelReason: o.cancelReason ?? null, cancelledBy: o.cancelledBy ?? null, refund: o.refund ?? null,
     money, note: o.note ?? null, trackingSentAt: o.trackingSentAt ?? null, activity,
     createdAt, source: o.source ?? (channel === 'nabdi' ? 'nabdi' : 'portal'),
@@ -242,7 +248,9 @@ V({ id: 'NB-HV-4823', date: D4, time: '11:00', patient: 'hayaM', svc: 'nursing',
   suggest: [{ practitionerId: 'pr-mona', km: 2.8, freeFrom: '10:30' }] })
 // D4 (lead): Turki is on the way, NOT late (snapshot at 10:16: ETA 10:30, 14 min, 5.2 km).
 V({ id: 'NB-HV-4822', date: D4, time: '10:30', patient: 'faisalQ', svc: 'wound', pr: 'pr-turki', status: 'on-the-way', assignedAt: at(D4, '07:40'), auto: true,
-  field: { leftAt: at(D4, '10:02'), etaAt: at(D4, '10:30'), etaMin: 14, km: 5.2, lateMin: 0, pin: PIN['pr-turki'], at: at(D4, '10:16'), arrivedAt: null, checkInBy: null },
+  // v1.2: the app's ETA moved to 10:40 (vehicles log: HC-04 «بتتأخر ~10 د»); lateMin stays 0, so the visit status and
+  // the Late stat (only 4821) don't change — the delay shows as coverage on the vehicle.
+  field: { leftAt: at(D4, '10:02'), etaAt: at(D4, '10:40'), etaMin: 24, km: 5.2, lateMin: 0, pin: PIN['pr-turki'], at: at(D4, '10:16'), arrivedAt: null, checkInBy: null },
   extra: [{ at: at(D4, '10:02'), type: 'left', by: 'pr-turki' }] })
 // D4 (lead): Nawaf is late 12 min on 4821 (visit detail frame, file A late strip, Auto-assign note), still on the way;
 // ETA as drawn (left 9:48, ETA 10:12, 4.6 km, «يوصل بعد 12 دقيقة»). The late strip says the tracking link was sent.
@@ -261,6 +269,10 @@ V({ id: 'NB-HV-4819', date: D4, time: '08:00', patient: 'salmaS', svc: 'nursing'
   ...finished(D4, '08:00', 'pr-mona', 'nursing') })
 // Mona's sheet row «فيصل الحربي · بدر · جاية». Moved 10:30 → 12:30 so Haya at 11:00 fits Mona («فاضية من 10:30»).
 V({ id: 'NB-HV-4818', date: D4, time: '12:30', patient: 'faisalH', svc: 'nursing', pr: 'pr-mona', status: 'assigned', createdAt: at(R(3), '21:05'), assignedAt: at(D4, '07:40'), auto: true })
+// v1.2 vehicles (log «Seed»): Abeer's IV drip 2:30 PM on Turki / HC-04, whose IV kit Turki flagged missing at 7:05 →
+// «ناقصها: عدة المحلول»; the fix is HC-01. Nouf's IV drip 4:00 PM closes Mona's HC-01 route.
+V({ id: 'NB-HV-4826', date: D4, time: '14:30', patient: 'abeerQ', svc: 'iv', pr: 'pr-turki', status: 'assigned', code: '582614', createdAt: at(R(3), '19:40'), assignedAt: at(R(3), '20:10'), auto: true, payment: 'clinic', paid: false })
+V({ id: 'NB-HV-4827', date: D4, time: '16:00', patient: 'noufO', svc: 'iv', pr: 'pr-mona', status: 'assigned', code: '582639', createdAt: at(R(3), '18:25'), assignedAt: at(D4, '07:40'), auto: true, payment: 'clinic', paid: false })
 // Today · filled (D8)
 V({ id: 'NB-HV-4817', date: D4, time: '07:45', patient: 'naifH', svc: 'physio', pr: 'pr-majed', ...finished(D4, '07:45', 'pr-majed', 'physio'), filled: true })
 V({ id: 'NB-HV-4816', date: D4, time: '12:30', patient: 'badrH', svc: 'physio', pr: 'pr-majed', status: 'assigned', filled: true })
@@ -396,7 +408,7 @@ hist.forEach((h, i) => {
 
 // S6 (lead Q2): every plan session is a visit, so each one runs visit → done → payment → settlement. Sessions without a
 // visit yet: done ones older than the settlement week get history visits NB-HV-47xx (chronological, ending at 4789);
-// scheduled ones (all after today) get assigned visits NB-HV-4826+ with the plan's practitioner. On-hold sessions
+// scheduled ones (all after today) get assigned visits NB-HV-4828+ (4826–4827 are v1.2's IV drips) with the plan's practitioner. On-hold sessions
 // (paused CP-0117) have none: pause cancels them, resume re-creates them. Today's dispatch counts don't change.
 const olderDone = []
 const upcoming = []
@@ -421,7 +433,7 @@ olderDone.forEach(({ p, s }, i) => {
   s.visitId = id
 })
 upcoming.forEach(({ p, s }, i) => {
-  const id = `NB-HV-${4826 + i}`
+  const id = `NB-HV-${4828 + i}`
   V({ id, date: s.date, time: s.time, patient: keyOfPatient(p.patientId), svc: PLAN_SERVICE[p.type], pr: s.practitionerId, price: s.priceHalalas, planId: p.id, sessionNo: s.no,
     source: 'plan', status: 'assigned', createdAt: p.createdAt, assignedAt: p.createdAt, filled: true })
   s.visitId = id
