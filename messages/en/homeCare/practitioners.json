@@ -10,7 +10,8 @@
       "load": "Visits today",
       "rating": "Rating",
       "status": "Status",
-      "actions": "Actions"
+      "actions": "Actions",
+      "vehicle": "Vehicle today"
     },
     "noRating": "No rating",
     "rowMenu": "Actions for {name}",
@@ -63,7 +64,8 @@
         "sample": "blood samples",
         "physio": "home physiotherapy",
         "iv": "IV drips"
-      }
+      },
+      "vehicleToday": "Vehicle today"
     },
     "pracForm": {
       "addTitle": "Add practitioner",

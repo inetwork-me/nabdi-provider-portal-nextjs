@@ -47,7 +47,7 @@ import {
 } from '@/components/nabdi/responsive-dialog'
 import { usePageContext } from '@/components/portal/pages/page-context'
 import { LoadTrack, MultiSelect, PracStatusBadge, PractitionerAvatar, VisitStatusBadge, time12 } from '@/components/portal/home-care/shared'
-import { can } from '@/lib/domain/roles'
+import { access, can } from '@/lib/domain/roles'
 import { branchShort } from '@/components/portal/services/shared/format'
 
 const sexOf = (x) => x?.sex ?? 'm'
@@ -163,6 +163,8 @@ export function PractitionerSheet({ id, open, onOpenChange, onChanged, branchNam
     setVersion((v) => v + 1)
     onChanged?.()
   }
+  const { role: sessionRole } = usePageContext()
+  const withVehicles = sessionRole === undefined || access(sessionRole, 'vehicle-kit-check') === 'full'
 
   const p = data?.practitioner
   const sex = sexOf(p)
@@ -247,7 +249,7 @@ export function PractitionerSheet({ id, open, onOpenChange, onChanged, branchNam
                   <div className="flex min-w-0 flex-col">
                     <span className="truncate type-label text-foreground">{pick(p.name, locale)}</span>
                     <span className="type-caption text-muted-foreground">
-                      {[t(`profession.${p.profession}`, { sex }), servicesLine(p.serviceIds)].filter(Boolean).join(' · ')}
+                      {[p.type === 'driver' ? t('vehicle.driver') : t(`profession.${p.profession}`, { sex }), servicesLine(p.serviceIds)].filter(Boolean).join(' · ')}
                     </span>
                   </div>
                 </div>
@@ -302,6 +304,12 @@ export function PractitionerSheet({ id, open, onOpenChange, onChanged, branchNam
                   </KV>
                   <KV label={td('areas', { sex })}>{p.areaNames.map((a) => pick(a.name, locale)).join(' · ')}</KV>
                   <KV label={td('dailyLimit')}>{td('visits', { n: p.dailyLimit })}</KV>
+                  {/* v1.2 (2033:4413): «مركبة اليوم · HC-01 · سيارة مجهزة» — roles with vehicles only. */}
+                  {withVehicles && p.vehicle?.code && p.live?.key !== 'on-leave' && !p.paused && (
+                    <KV label={td('vehicleToday')}>
+                      <bdi dir="ltr">{p.vehicle.code}</bdi> · {t(`vehicle.type.${p.vehicle.type}`)}
+                    </KV>
+                  )}
                 </dl>
                 <div className="flex flex-col gap-3 rounded-lg border border-border p-4">
                   <dl>

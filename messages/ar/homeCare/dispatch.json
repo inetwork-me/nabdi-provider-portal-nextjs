@@ -11,7 +11,10 @@
       "onTheWayNone": "ما فيه أحد بالطريق",
       "late": "متأخرة",
       "lateSub": "{name} · {n} دقايق",
-      "lateNone": "كل الزيارات على وقتها"
+      "lateNone": "كل الزيارات على وقتها",
+      "gaps": "ناقصها تغطية",
+      "gapsSub": "{missing} ناقصها عدة · {late} بتتأخر",
+      "gapsNone": "كل الزيارات مغطّاة"
     },
     "awaiting": {
       "title": "بانتظار التوزيع",
@@ -21,7 +24,9 @@
       "noSuggestion": "ما فيه ممارس متاح لهالزيارة الحين",
       "assign": "عيّنها",
       "choose": "اختر ممارس",
-      "none": "كل زيارات اليوم توزّعت"
+      "none": "كل زيارات اليوم توزّعت",
+      "suggestVehicle": "الأقرب: {name} · {code}",
+      "suggestMetaKit": "{km} كم · {sex, select, f {فاضية} other {فاضي}} من {time} · فيها {kit}"
     },
     "assigned": {
       "title": "زيارات اليوم الموزّعة",
@@ -46,6 +51,20 @@
         "physio": "علاج طبيعي",
         "phlebotomist": "سحب عينات"
       }
+    },
+    "vehicles": {
+      "title": "المركبات اليوم",
+      "all": "كل المركبات",
+      "open": "افتح المركبة {code}",
+      "none": "ما فيه مركبات بهالفرع",
+      "crewPair": "{a} و{b}",
+      "meta": "{n} من {max}",
+      "next": "{n} من {max} · التالية {time}",
+      "atVisit": "{n} من {max} · عند {patient}",
+      "missing": "{n} من {max} · ناقصها {kit}",
+      "maintenance": "لين {date} · بدون طاقم",
+      "maintenanceCrew": "لين {date}",
+      "noCrew": "بدون طاقم"
     }
   },
   "visits": {
@@ -79,7 +98,8 @@
       "service": "الخدمة",
       "practitioner": "الممارس",
       "status": "الحالة",
-      "actions": "إجراءات"
+      "actions": "إجراءات",
+      "vehicle": "المركبة والتغطية"
     },
     "caption": "زيارات الرعاية المنزلية",
     "today": "اليوم",
@@ -90,7 +110,8 @@
       "open": "افتح الزيارة",
       "changePractitioner": "بدّل الممارس",
       "sendTracking": "أرسل رابط التتبع",
-      "cancel": "ألغِ الزيارة"
+      "cancel": "ألغِ الزيارة",
+      "changeVehicle": "غيّر المركبة"
     },
     "noResults": {
       "title": "ما لقينا زيارات",
@@ -100,6 +121,18 @@
     "ownEmpty": {
       "title": "ما عندك زيارات بهالفترة",
       "body": "أول ما تتوزّع عليك زيارة تطلع هنا."
+    },
+    "vehicleLabel": "المركبة",
+    "vehicleAll": "كل المركبات",
+    "vehicleNone": "بدون مركبة",
+    "coverageLabel": "التغطية",
+    "coverageAll": "كل التغطية",
+    "coverageFilter": {
+      "gaps": "ناقصها تغطية",
+      "covered": "مغطّاة",
+      "missing": "ناقصها شي",
+      "late": "بتتأخر",
+      "none": "بدون مركبة"
     }
   },
   "dialogs": {
@@ -111,16 +144,25 @@
       "meta": "{km} كم · {count} من {limit} زيارات اليوم",
       "closest": "الأقرب",
       "notify": "{sex, select, f {نبلغ المريضة باسم الممارس ووقت الوصول بالقنوات اللي في ملفها.} other {نبلغ المريض باسم الممارس ووقت الوصول بالقنوات اللي في ملفه.}}",
-      "submit": "وزّعها"
+      "submit": "وزّعها",
+      "suggestVehicle": "نقترح {name} و{psex, select, f {مركبتها} other {مركبته}} {code} {psex, select, f {لأنها} other {لأنه}} {sex, select, f {الأقرب للمريضة} other {الأقرب للمريض}} و{psex, select, f {عندها} other {عنده}} مكان من {time}.",
+      "vehicle": "المركبة",
+      "vehiclePick": "اختر المركبة",
+      "vehicleOption": "{code} · {type} · مع {crew}",
+      "vehicleOptionNoCrew": "{code} · {type}",
+      "coverageLine": "فيها {kit} · توصل {eta}",
+      "coverageLate": "توصل {eta}",
+      "vehicleLoading": "نشيّك على المركبات…"
     },
     "auto": {
       "title": "توزيع تلقائي",
-      "desc": "{n, plural, one {نوزّع زيارة وحدة تنتظر} two {نوزّع زيارتين تنتظر} few {نوزّع {m} زيارات تنتظر} other {نوزّع {m} زيارة تنتظر}} حسب القرب والزيارات اللي عند كل ممارس",
+      "desc": "{n, plural, one {نوزّع زيارة وحدة تنتظر} two {نوزّع زيارتين تنتظر} few {نوزّع {m} زيارات تنتظر} other {نوزّع {m} زيارة تنتظر}} على ممارس ومركبة فيها عدة الخدمة، حسب القرب والزيارات اللي عند كل واحد. المركبة اللي ناقصها العدة ما ندخلها.",
       "listLabel": "التوزيع المقترح",
       "unplaced": "ما لقينا ممارس: {reason}",
       "change": "تقدر تغيّر أي توزيع بعدين من صفحة الزيارة.",
       "none": "ما فيه زيارات تنتظر التوزيع الحين.",
-      "submit": "وزّع الكل"
+      "submit": "وزّع الكل",
+      "row": "{name} · {code}"
     }
   }
 }

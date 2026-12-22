@@ -241,7 +241,7 @@ export async function homeCareToday(s) {
   const plan = autoAssignPlan(awaitingRaw, ctx)
   return {
     date, now: nowFor(s.settings), kpis, awaiting, assigned, practitioners,
-    map: { pins, legend: L.C ? ['awaiting', 'late', 'vehicle'] : ['awaiting', 'late', 'practitioner'] },
+    map: { pins, legend: L.C ? ['awaiting', 'late', 'practitioner', 'vehicle'] : ['awaiting', 'late', 'practitioner'] },
     vehicles: vehicleCards,
     lateNotes: lateNotesFor(plan.assigned.map((a) => a.practitionerId), data.visits),
     canAutoAssign: awaitingRaw.length > 0, // v1.1 decision 5: closing branches still assign
@@ -400,7 +400,8 @@ export async function visitDetail(s, id) {
     substituteReasons: SUBSTITUTE_REASONS,
     rights: {
       cancel: !reasons.cancel, substitute: !reasons.substitute, sendLink: !reasons.sendLink, message: can(s.role, 'track-visit') && Boolean(prac), call: can(s.role, 'track-visit') && Boolean(prac),
-      changeVehicle: can(s.role, 'vehicle-change') && ['assigned', 'on-the-way', 'awaiting-assignment'].includes(status),
+      // Figma 2027:2910 draws «غيّر المركبة» on NB-HV-4821 (on the way): assigned and on-the-way visits can move.
+      changeVehicle: can(s.role, 'vehicle-change') && ['assigned', 'on-the-way'].includes(status),
     },
     reasons,
     vehicle: vehicleCardOf(s, v, L, data),

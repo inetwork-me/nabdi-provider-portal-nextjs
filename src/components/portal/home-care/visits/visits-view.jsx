@@ -8,6 +8,10 @@
 // when unassigned) · Status 160 · ⋯ (row menu). Below 1024 one stacked cell: «patient · district» / «service · when» /
 // id, then status + ⋯ (the practitioner isn't drawn at 768). Foot: «يعرض 10 من 31 زيارة» + Pager (computed pages,
 // arrows outward — map flags).
+// v1.2 (brief §7.5; only with data.rights.vehicles): column «المركبة والتغطية» (after Practitioner, 162) = code + coverage
+// badge (CoverageBadge in CoveragePopover; past / cancelled: the code or «—», no badge); filters «كل التغطية» + «كل المركبات»
+// after status (?coverage= incl. gaps · ?vehicle= code | none); below 1024 the badge sits under the status badge and the
+// meta line ends «· HC-0x». Tour 34 anchor: `visit-coverage` + data-state on the badge trigger.
 import * as React from 'react'
 import { useTranslations } from 'next-intl'
 import { cn } from '@/lib/utils'
@@ -23,6 +27,31 @@ import { VisitStatusBadge } from '@/components/portal/home-care/shared'
 import { ltr, useHomeCareFormat } from '../dispatch/format'
 import { VisitRowMenu } from './visit-row-menu'
 import { visitsQuery } from './params'
+import { useVisitOverlays } from './visit-overlays'
+import { useMediaQuery } from '@/hooks/use-media-query'
+import { CoverageBadge } from '@/components/portal/home-care/vehicles/coverage-badge'
+import { CoveragePopover } from '@/components/portal/home-care/vehicles/coverage-popover'
+
+/** The coverage badge of a visit row (opens the coverage popover when it can be acted on). */
+function RowCoverage({ row, canChange, className }) {
+  const overlays = useVisitOverlays()
+  if (!row.coverage) return null
+  const badge = <CoverageBadge coverage={row.coverage} />
+  return (
+    <span data-tour="visit-coverage" data-state={row.coverage.state} data-visit={row.id} className={cn('relative z-10 inline-flex', className)}>
+      <CoveragePopover
+        visit={row}
+        canChangeVehicle={Boolean(canChange && row.status === 'assigned')}
+        onChangeVehicle={() => overlays.changeVehicle(row)}
+        onChangePractitioner={() => overlays.substitute(row)}
+      >
+        <button type="button" className="inline-flex rounded-md outline-none focus-visible:ring-2 focus-visible:ring-ring">
+          {badge}
+        </button>
+      </CoveragePopover>
+    </span>
+  )
+}
 
 function FilterSelect({ value, onValueChange, label, options, className }) {
   return (
@@ -65,11 +94,16 @@ export function VisitsView({ data, filters, today }) {
   const reset = () => {
     clearTimeout(timer.current)
     setDraft(null)
-    go({ q: '', range: 'today-yesterday', status: 'all', practitioner: 'all' })
+    go({ q: '', range: 'today-yesterday', status: 'all', practitioner: 'all', vehicle: 'all', coverage: 'all' })
   }
 
   const { rows, total, page, pages, facets, own } = data
-  const filtered = filters.q || filters.range !== 'today-yesterday' || filters.status !== 'all' || filters.practitioner !== 'all'
+  const vehicles = Boolean(data.rights?.vehicles)
+  const canChangeVehicle = Boolean(data.rights?.changeVehicle)
+  // Figma 2026:1942: at 768 the row holds search + 4 Selects with no reset button (chips keep «مسح الكل»).
+  const wide = useMediaQuery('(min-width: 1024px)')
+  const filtered =
+    filters.q || filters.range !== 'today-yesterday' || filters.status !== 'all' || filters.practitioner !== 'all' || (vehicles && (filters.vehicle !== 'all' || filters.coverage !== 'all'))
 
   const pracCell = (r) =>
     r.practitioner ? (
@@ -100,6 +134,7 @@ export function VisitsView({ data, filters, today }) {
             </span>
             <span className="truncate type-caption text-muted-foreground">
               {f.service(r)} · {f.when(r, today)}
+              {vehicles && r.vehicleCode ? <> · {ltr(r.vehicleCode)}</> : null}
             </span>
             <span className="type-caption font-medium text-primary">{ltr(r.id)}</span>
           </span>
@@ -108,17 +143,58 @@ export function VisitsView({ data, filters, today }) {
     },
     { key: 'service', header: t('cols.service'), width: 180, hideBelow: 'lg', cell: (r) => <span className="block truncate type-body-sm text-foreground">{f.service(r)}</span> },
     { key: 'practitioner', header: t('cols.practitioner'), width: 160, hideBelow: 'lg', cell: pracCell },
-    { key: 'status', header: t('cols.status'), width: 160, mobile: 'status', cell: (r) => <VisitStatusBadge row={r} /> },
-  ]
+    vehicles && {
+      key: 'vehicle',
+      header: t('cols.vehicle'),
+      width: 162,
+      hideBelow: 'lg',
+      cell: (r) => (
+        <span className="flex min-w-0 flex-col items-start gap-1">
+          <span className="type-body-sm text-foreground">{r.vehicleCode ? ltr(r.vehicleCode) : '—'}</span>
+          <RowCoverage row={r} canChange={canChangeVehicle} />
+        </span>
+      ),
+    },
+    {
+      key: 'status',
+      header: t('cols.status'),
+      width: vehicles ? 150 : 160,
+      mobile: 'status',
+      cell: (r) =>
+        vehicles && r.coverage ? (
+          <span className="flex flex-col items-start gap-1.5">
+            <VisitStatusBadge row={r} />
+            <RowCoverage row={r} canChange={canChangeVehicle} className="lg:hidden" />
+          </span>
+        ) : (
+          <VisitStatusBadge row={r} />
+        ),
+    },
+  ].filter(Boolean)
 
   // One option list per dropdown, shared by the Select and its chip.
   const rangeOptions = facets.ranges.map((r) => ({ value: r, label: t(`range.${r}`) }))
   const statusOptions = facets.statuses.map((s) => ({ value: s, label: s === 'all' ? t('statusAll') : t(`statusFilter.${s}`) }))
   const practitionerOptions = [{ value: 'all', label: t('practitionerAll') }, ...facets.practitioners.map((p) => ({ value: p.id, label: f.name(p.name) }))]
+  const coverageOptions = [
+    { value: 'all', label: t('coverageAll') },
+    ...['gaps', ...(facets.coverage ?? []).filter((c) => c !== 'all')].map((c) => ({ value: c, label: t(`coverageFilter.${c}`) })),
+  ]
+  const vehicleOptions = [
+    { value: 'all', label: t('vehicleAll') },
+    ...(facets.vehicles ?? []).map((v) => ({ value: v.code, label: v.code })),
+    { value: 'none', label: t('vehicleNone') },
+  ]
   const chips = filterChips([
     { key: 'range', value: filters.range, defaultValue: 'today-yesterday', options: rangeOptions, onRemove: () => go({ range: 'today-yesterday' }) },
     { key: 'status', value: filters.status, defaultValue: 'all', options: statusOptions, onRemove: () => go({ status: 'all' }) },
     { key: 'practitioner', value: filters.practitioner, defaultValue: 'all', options: practitionerOptions, onRemove: () => go({ practitioner: 'all' }) },
+    ...(vehicles
+      ? [
+          { key: 'coverage', value: filters.coverage, defaultValue: 'all', options: coverageOptions, onRemove: () => go({ coverage: 'all' }) },
+          { key: 'vehicle', value: filters.vehicle, defaultValue: 'all', options: vehicleOptions, onRemove: () => go({ vehicle: 'all' }) },
+        ]
+      : []),
   ])
 
   const controls = [
@@ -128,7 +204,7 @@ export function VisitsView({ data, filters, today }) {
       value={filters.range}
       onValueChange={(v) => go({ range: v })}
       options={rangeOptions}
-      className="w-full md:w-auto md:min-w-[150px] lg:min-w-[180px]"
+      className={vehicles ? 'w-full md:w-[120px] lg:w-[150px]' : 'w-full md:w-auto md:min-w-[150px] lg:min-w-[180px]'}
     />,
     <FilterSelect
       key="status"
@@ -136,20 +212,45 @@ export function VisitsView({ data, filters, today }) {
       value={filters.status}
       onValueChange={(v) => go({ status: v })}
       options={statusOptions}
-      className="w-full md:w-[150px] lg:w-[180px]"
+      className={vehicles ? 'w-full md:w-[120px] lg:w-[150px]' : 'w-full md:w-[150px] lg:w-[180px]'}
     />,
   ]
-  if (!own && facets.practitioners.length) {
-    controls.push(
+  const practitionerSelect =
+    !own && facets.practitioners.length ? (
       <FilterSelect
         key="practitioner"
         label={t('practitionerLabel')}
         value={filters.practitioner}
         onValueChange={(v) => go({ practitioner: v })}
         options={practitionerOptions}
-        className="w-full lg:w-[180px]"
+        className={vehicles ? 'w-full lg:w-[150px]' : 'w-full lg:w-[180px]'}
+      />
+    ) : null
+  if (vehicles) {
+    // Figma 2026:1105: search · period · status · coverage · vehicles · practitioners (practitioners dropped below 1024).
+    // The Filter Bar holds 4 slots, so vehicles + practitioners share the last one.
+    controls.push(
+      <FilterSelect
+        key="coverage"
+        label={t('coverageLabel')}
+        value={filters.coverage}
+        onValueChange={(v) => go({ coverage: v })}
+        options={coverageOptions}
+        className="w-full md:w-[120px] lg:w-[150px]"
       />,
+      <div key="vehicle" className="flex flex-col gap-3 md:flex-row md:gap-2">
+        <FilterSelect
+          label={t('vehicleLabel')}
+          value={filters.vehicle}
+          onValueChange={(v) => go({ vehicle: v })}
+          options={vehicleOptions}
+          className="w-full md:w-[120px] lg:w-[150px]"
+        />
+        {practitionerSelect && <div className="max-lg:hidden">{practitionerSelect}</div>}
+      </div>,
     )
+  } else if (practitionerSelect) {
+    controls.push(practitionerSelect)
   }
 
   return (
@@ -157,8 +258,8 @@ export function VisitsView({ data, filters, today }) {
       <FilterBar
         search={{ value: draft ?? filters.q, onChange: onSearch, placeholder: t('search') }}
         controls={controls}
-        slotClassNames={[undefined, undefined, 'max-lg:hidden']}
-        onReset={reset}
+        slotClassNames={vehicles ? [] : [undefined, undefined, 'max-lg:hidden']}
+        onReset={vehicles && !wide ? undefined : reset}
         chips={chips}
         onClearAll={reset}
       />
@@ -167,7 +268,7 @@ export function VisitsView({ data, filters, today }) {
         rows={rows}
         rowHref={(r) => `/home-care/visits/${r.id}`}
         rowLabel={(r) => `${r.id} · ${f.name(r.patient?.name)}`}
-        rowActions={(r) => <VisitRowMenu row={r} />}
+        rowActions={(r) => <VisitRowMenu row={r} vehicles={vehicles} />}
         actionsHeader={t('cols.actions')}
         headerHideBelow="lg"
         cellClassName="h-[71px] max-lg:h-20 max-lg:py-2"

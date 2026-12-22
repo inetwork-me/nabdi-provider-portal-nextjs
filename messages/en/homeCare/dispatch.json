@@ -11,7 +11,10 @@
       "onTheWayNone": "No one on the way",
       "late": "Late",
       "lateSub": "{name} · {n} min",
-      "lateNone": "All visits on time"
+      "lateNone": "All visits on time",
+      "gaps": "Coverage gaps",
+      "gapsSub": "{missing} missing a kit · {late} running late",
+      "gapsNone": "All visits covered"
     },
     "awaiting": {
       "title": "Awaiting assignment",
@@ -21,7 +24,9 @@
       "noSuggestion": "No practitioner free for this visit right now",
       "assign": "Assign",
       "choose": "Choose practitioner",
-      "none": "All of today's visits are assigned"
+      "none": "All of today's visits are assigned",
+      "suggestVehicle": "Nearest: {name} · {code}",
+      "suggestMetaKit": "{km} km · free from {time} · has the {kit}"
     },
     "assigned": {
       "title": "Assigned visits today",
@@ -46,6 +51,20 @@
         "physio": "Physiotherapist",
         "phlebotomist": "Phlebotomist"
       }
+    },
+    "vehicles": {
+      "title": "Vehicles today",
+      "all": "All vehicles",
+      "open": "Open vehicle {code}",
+      "none": "No vehicles at this branch",
+      "crewPair": "{a} +1",
+      "meta": "{n} of {max}",
+      "next": "{n} of {max} · next {time}",
+      "atVisit": "{n} of {max} · in session",
+      "missing": "{n} of {max} · no {kit}",
+      "maintenance": "Until {date}",
+      "maintenanceCrew": "Until {date}",
+      "noCrew": "No crew"
     }
   },
   "visits": {
@@ -79,7 +98,8 @@
       "service": "Service",
       "practitioner": "Practitioner",
       "status": "Status",
-      "actions": "Actions"
+      "actions": "Actions",
+      "vehicle": "Vehicle & coverage"
     },
     "caption": "Home care visits",
     "today": "Today",
@@ -90,7 +110,8 @@
       "open": "Open visit",
       "changePractitioner": "Change practitioner",
       "sendTracking": "Send tracking link",
-      "cancel": "Cancel visit"
+      "cancel": "Cancel visit",
+      "changeVehicle": "Change vehicle"
     },
     "noResults": {
       "title": "No visits found",
@@ -100,6 +121,18 @@
     "ownEmpty": {
       "title": "No visits in this period",
       "body": "Once a visit is assigned to you, it shows here."
+    },
+    "vehicleLabel": "Vehicle",
+    "vehicleAll": "All vehicles",
+    "vehicleNone": "No vehicle",
+    "coverageLabel": "Coverage",
+    "coverageAll": "Any coverage",
+    "coverageFilter": {
+      "gaps": "Coverage gaps",
+      "covered": "Covered",
+      "missing": "Missing something",
+      "late": "Running late",
+      "none": "No vehicle"
     }
   },
   "dialogs": {
@@ -111,16 +144,25 @@
       "meta": "{km} km · {count} of {limit} visits today",
       "closest": "Closest",
       "notify": "{sex, select, f {We tell the patient the practitioner name and arrival time on the channels in her profile.} other {We tell the patient the practitioner name and arrival time on the channels in his profile.}}",
-      "submit": "Assign"
+      "submit": "Assign",
+      "suggestVehicle": "We suggest {name} and {psex, select, f {her} other {his}} vehicle {code}: nearest to the patient and free from {time}.",
+      "vehicle": "Vehicle",
+      "vehiclePick": "Choose vehicle",
+      "vehicleOption": "{code} · {type} · with {crew}",
+      "vehicleOptionNoCrew": "{code} · {type}",
+      "coverageLine": "Has the {kit} · arrives {eta}",
+      "coverageLate": "Arrives {eta}",
+      "vehicleLoading": "Checking the vehicles…"
     },
     "auto": {
       "title": "Auto-assign",
-      "desc": "{n, plural, one {We assign # waiting visit} other {We assign # waiting visits}} by distance and each practitioner’s load",
+      "desc": "{n, plural, one {We assign the # waiting visit} other {We assign the # waiting visits}} to a practitioner and a vehicle that carries the service kit, by distance and each person’s load. Vehicles missing the kit are left out.",
       "listLabel": "Proposed assignments",
       "unplaced": "No practitioner found: {reason}",
       "change": "You can change any assignment later from the visit page.",
       "none": "No visits are waiting for assignment right now.",
-      "submit": "Assign all"
+      "submit": "Assign all",
+      "row": "{name} · {code}"
     }
   }
 }

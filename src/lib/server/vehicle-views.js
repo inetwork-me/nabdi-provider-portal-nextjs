@@ -105,6 +105,9 @@ export function crewRows(vehicle, day, practitioners, date) {
 
 /** The vehicle a practitioner rides today (code + slim) or null. */
 export function vehicleOfPrac(pracId, data, date) {
+  // Crew on leave or paused don't ride today («—», B's report: Hind).
+  const p = (data.practitioners ?? []).find((x) => x.id === pracId)
+  if (p && (p.paused || (p.leave && p.leave.from <= date && date <= p.leave.to))) return null
   const v = vehicleOfPractitioner(pracId, { vehicles: data.vehicles ?? [], days: data.vehicleDays ?? [], date })
   return vehicleSlim(v)
 }

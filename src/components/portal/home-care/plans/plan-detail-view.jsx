@@ -20,6 +20,8 @@ import { StatCard } from '@/components/nabdi/stat-card'
 import { SessionRow } from '@/components/portal/home-care/shared'
 import { usePlanFormat } from './format'
 import { usePlans } from './overlays'
+import { usePageContext } from '@/components/portal/pages/page-context'
+import { access } from '@/lib/domain/roles'
 import { PlanBar } from './plans-view'
 
 function Stats({ detail, today }) {
@@ -56,6 +58,8 @@ function SessionsCard({ detail, today }) {
   const th = useTranslations('homeCare')
   const tl = useTranslations('homeCare.plans.list')
   const f = usePlanFormat(today)
+  const { role } = usePageContext()
+  const withVehicles = role === undefined || access(role, 'vehicle-kit-check') === 'full'
   const plans = usePlans()
   const sex = detail.patient?.sex ?? 'm'
   const rows = [...detail.sessions].filter((x) => x.status !== 'cancelled').sort((a, b) => (a.date + a.time).localeCompare(b.date + b.time) || a.no - b.no)
@@ -82,6 +86,7 @@ function SessionsCard({ detail, today }) {
           btn
         )}
       </div>
+      {/* v1.2 (2028:3478): sessions with a vehicle end «· HC-03» — roles with vehicles only. */}
       <ol aria-label={td('sessions.listLabel')} className="divide-y divide-border border-t border-border">
         {rows.map((s) => {
           const current = s.status === 'in-session'
@@ -98,6 +103,7 @@ function SessionsCard({ detail, today }) {
                 showPractitioner={showPractitioner}
                 time={['done', 'missed', 'cancelled'].includes(s.status) ? 'none' : current || s.date === today ? 'title' : 'caption'}
                 dateLabel={s.date === today ? tl('today') : undefined}
+                vehicleCode={withVehicles ? s.vehicleCode : null}
                 className="px-5"
               />
             </li>

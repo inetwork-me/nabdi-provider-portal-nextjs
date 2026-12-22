@@ -89,7 +89,8 @@
   "profession": {
     "nurse": "Nurse",
     "physio": "Physiotherapist",
-    "phlebotomist": "Phlebotomist"
+    "phlebotomist": "Phlebotomist",
+    "driver": "Driver"
   },
   "services": {
     "nursing": "Home nursing visit",

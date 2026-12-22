@@ -216,7 +216,7 @@ function candidatesView(visit, ctx, opts) {
 }
 
 /**
- * change-vehicle { id, vehicleCode, check? } (flow vehicle-change). Assigned visits only (409 wrongStatus).
+ * change-vehicle { id, vehicleCode, check? } (flow vehicle-change). Assigned or on-the-way visits (409 wrongStatus).
  * check → { candidates, current: { code, practitioner }, eta: { before } }. Run: the target must be able to cover it
  * (409 cantCover { reason }); the visit moves (vehicleCode; practitioner = the crew member who can do it); the patient is
  * told only when her ETA changed (SMS + WhatsApp); a new practitioner gets it in the app (outbox, practitioner only).
@@ -228,7 +228,7 @@ export async function changeVehicle(body, { s, branchIds, now, user }) {
   check(typeof body?.id === 'string')
   const v = ctx.visits.find((x) => x.id === body.id)
   check(v && homeCareReadIds(s, branchIds).includes(v.branchId), 'notFound')
-  check(v.status === 'assigned', 'wrongStatus')
+  check(['assigned', 'on-the-way'].includes(v.status), 'wrongStatus')
   const opts = { date: v.date, now }
   const candidates = candidatesView(v, ctx, opts)
   if (body.check) return { candidates, current: { code: v.vehicleCode ?? null, practitioner: pracName(ctx, v.practitionerId) } }

@@ -5,6 +5,8 @@
 // «patient · time» ↔ practitioner (primary, medium), visits nobody can take (builder copy, not drawn), the Warning Alert
 // per late practitioner (D5, base `lateNote`) and the Default Alert «تقدر تغيّر …». «وزّع الكل» assigns the previewed
 // visits (ids of the preview, so a visit that arrives meanwhile isn't assigned unseen) → toast auto.
+// v1.2 (brief §7.7): practitioner AND vehicle — rows read «منى القحطاني · HC-01» (row.vehicleCode from the preview);
+// the description says vehicles missing the kit are left out.
 import * as React from 'react'
 import { useTranslations } from 'next-intl'
 import { Alert, AlertTitle } from '@/components/ui/alert'
@@ -107,7 +109,9 @@ export function AutoAssignDialog({ open, onClose }) {
                     <span className="min-w-0 truncate type-body-sm text-foreground">
                       {f.name(a.patient?.name)} · {f.time(a.time)}
                     </span>
-                    <span className="shrink-0 type-label-sm text-primary">{f.name(a.practitioner?.name)}</span>
+                    <span className="shrink-0 type-label-sm text-primary">
+                      {a.vehicleCode ? td('row', { name: f.name(a.practitioner?.name), code: ltr(a.vehicleCode) }) : f.name(a.practitioner?.name)}
+                    </span>
                   </li>
                 ))}
                 {preview.unplaced.map((u) => (

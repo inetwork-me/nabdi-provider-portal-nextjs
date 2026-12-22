@@ -53,7 +53,8 @@
     "send": {
       "title": "Send tracking link to patient",
       "desc": "Channels from the patient’s profile",
-      "submit": "Send link"
+      "submit": "Send link",
+      "vehicleNote": "{sex, select, f {The link shows her the vehicle type and plate once it’s on the way, so she knows it when it arrives.} other {The link shows him the vehicle type and plate once it’s on the way, so he knows it when it arrives.}}"
     },
     "channelDesc": {
       "sms": "{sex, select, f {To her registered mobile} other {To his registered mobile}}",
@@ -84,6 +85,13 @@
         "title": "{sub} was no longer available when the patient agreed",
         "body": "{sex, select, f {Nothing changed: the visit stays with {name}, and we let her know.} other {Nothing changed: the visit stays with {name}, and we let him know.}}"
       }
+    },
+    "vehicle": {
+      "title": "Vehicle",
+      "drives": "{name} drives",
+      "out": "out since {time}",
+      "none": "No vehicle on this visit",
+      "own": "Your vehicle today"
     }
   },
   "dialogs": {

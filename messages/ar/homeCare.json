@@ -89,7 +89,8 @@
   "profession": {
     "nurse": "{sex, select, f {ممرضة} other {ممرض}}",
     "physio": "{sex, select, f {أخصائية علاج طبيعي} other {أخصائي علاج طبيعي}}",
-    "phlebotomist": "سحب عينات"
+    "phlebotomist": "سحب عينات",
+    "driver": "سائق"
   },
   "services": {
     "nursing": "زيارة تمريض منزلية",

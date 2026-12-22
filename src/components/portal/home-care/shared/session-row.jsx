@@ -43,8 +43,9 @@ export function Time12({ hhmm, locale }) {
  * caption «ماجد السبيعي · 9:30 ص» (upcoming rows) · 'none' (done rows show the date only).
  * dateLabel: word before the time on the title line, e.g. «4 رجب · اليوم 9:30 ص» / "4 Rajab · Today 9:30 AM".
  * timeInCaption: legacy alias of time="caption".
+ * vehicleCode (v1.2, Figma 2028:3478): the session visit's vehicle; the title line ends «· HC-03» (LTR isolate).
  */
-export function SessionRow({ session, showPractitioner = true, time, timeInCaption = false, dateLabel, trailing, className }) {
+export function SessionRow({ session, showPractitioner = true, time, timeInCaption = false, dateLabel, vehicleCode, trailing, className }) {
   const locale = useLocale()
   const tone = SESSION_TONE[session.status] ?? 'muted'
   const caption = pick(session.caption, locale)
@@ -63,6 +64,12 @@ export function SessionRow({ session, showPractitioner = true, time, timeInCapti
               {' · '}
               {dateLabel ? `${dateLabel} ` : null}
               <Time12 hhmm={session.time} locale={locale} />
+            </>
+          ) : null}
+          {vehicleCode ? (
+            <>
+              {' · '}
+              <bdi dir="ltr">{vehicleCode}</bdi>
             </>
           ) : null}
         </span>

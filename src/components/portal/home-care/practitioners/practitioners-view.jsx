@@ -6,6 +6,8 @@
 // role; 768: «role · branch») · Branch 130 · Visits today 170 (load caption + bar, amber ≥ 75 %) · Rating 90 (amber star,
 // hidden at 768 as drawn) · Status 180 · ⋯ (Open profile · Edit details · View schedule · Pause / Resume visits).
 // The whole row opens the Practitioner sheet. Deep link: ?open=<id> opens the sheet on load.
+// v1.2 (brief §7.8, roles with vehicles only): column «مركبة اليوم» 120 after Branch (code or «—»); 768 meta line
+// «role · branch · HC-0x». Drivers (Q3, type 'driver') read «سائق» with no visits and no load bar.
 import * as React from 'react'
 import { useLocale, useTranslations } from 'next-intl'
 import { useSearchParams } from 'next/navigation'
@@ -24,6 +26,7 @@ import { PageCrumbs } from '@/components/portal/app-shell/page-crumbs'
 import { TabsRow } from '@/components/portal/page-top'
 import { useRouteTop, useVisibleTabs } from '@/components/portal/pages/route-top'
 import { usePageContext } from '@/components/portal/pages/page-context'
+import { access } from '@/lib/domain/roles'
 import { branchShort } from '@/components/portal/services/shared/format'
 import { HomeCareClosingAlert } from '@/components/portal/home-care/shared/closing-alert'
 import { LoadBar, PracStatusBadge, PractitionerCell, Rating } from '@/components/portal/home-care/shared'
@@ -189,7 +192,12 @@ export function PractitionersView({ data, options, branchNames, defaultBranch })
     const id = r.branchLabelId ?? r.homeBranchId ?? r.branchId
     return branchShort(branchNames[id], locale) || id
   }
-  const role = (r) => t(`profession.${r.profession}`, { sex: sexOf(r) })
+  const role = (r) => (r.type === 'driver' ? t('vehicle.driver') : t(`profession.${r.profession}`, { sex: sexOf(r) }))
+  const { role: sessionRole } = usePageContext()
+  const vehicles = sessionRole === undefined || access(sessionRole, 'vehicle-kit-check') === 'full'
+  const ltrCode = (c) => `\u2066${c}\u2069`
+  // A practitioner on leave rides no vehicle today (Figma 2026:3712: Hind «—»), even when she is a vehicle's default crew.
+  const vehicleOf = (r) => (r.live?.key === 'on-leave' || r.paused ? null : r.vehicle?.code ?? null)
   // ?open=<id> (Dispatch rows of builder A): opened on load above (only ids in this role's scoped rows); closing clears it.
   const close = (o) => {
     if (o) return
@@ -214,7 +222,11 @@ export function PractitionersView({ data, options, branchNames, defaultBranch })
             sub={
               <>
                 {role(r)}
-                <span className="lg:hidden"> · {branchOf(r)}</span>
+                <span className="lg:hidden">
+                  {' · '}
+                  {branchOf(r)}
+                  {vehicles && vehicleOf(r) ? ` · ${ltrCode(vehicleOf(r))}` : null}
+                </span>
               </>
             }
           />
@@ -228,13 +240,22 @@ export function PractitionersView({ data, options, branchNames, defaultBranch })
       hideBelow: 'lg',
       cell: (r) => <span className="type-body-sm text-foreground">{branchOf(r)}</span>,
     },
+    vehicles && {
+      key: 'vehicle',
+      header: tp('cols.vehicle'),
+      width: 120,
+      hideBelow: 'lg',
+      cell: (r) => <span className="type-body-sm text-foreground">{vehicleOf(r) ? ltrCode(vehicleOf(r)) : '—'}</span>,
+    },
     {
       key: 'load',
       header: tp('cols.load'),
       width: 170,
       mobile: 'meta',
       cell: (r) =>
-        r.load.count === 0 ? (
+        r.type === 'driver' ? (
+          <span className="type-caption text-muted-foreground">—</span>
+        ) : r.load.count === 0 ? (
           <span className="type-caption text-muted-foreground">{t('load.none', { sex: sexOf(r) })}</span>
         ) : (
           <LoadBar
@@ -274,7 +295,7 @@ export function PractitionersView({ data, options, branchNames, defaultBranch })
           <PracStatusBadge status={r.live?.key} sex={sexOf(r)} leaveUntil={r.leave?.to} />
         ),
     },
-  ]
+  ].filter(Boolean)
   const filtered = Boolean(data.q) || data.profession !== 'all'
 
   return (

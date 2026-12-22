@@ -53,7 +53,8 @@ export function MapPlaceholder({ pins = [], height = 280, legend, stats, ariaLab
             <span
               key={p.key ?? i}
               aria-hidden="true"
-              className="absolute flex -translate-x-3 -translate-y-1/2 items-center gap-1"
+              // Near the right edge the chip goes before the pin so it isn't cut off (the canvas clips overflow).
+              className={cn('absolute flex -translate-y-1/2 items-center gap-1', p.x > 78 ? 'flex-row-reverse translate-x-[calc(-100%+0.75rem)]' : '-translate-x-3')}
               style={{ left: `${p.x}%`, top: `${p.y}%` }}
             >
               <span className={cn('flex size-6 items-center justify-center text-primary-foreground ring-2 ring-card', k.square ? 'rounded-md' : 'rounded-full', p.late && p.kind === 'vehicle' ? 'bg-destructive' : k.bg)}>
@@ -73,7 +74,7 @@ export function MapPlaceholder({ pins = [], height = 280, legend, stats, ariaLab
         <ul className="flex flex-wrap items-center gap-x-4 gap-y-1">
           {legend.map((kind) => (
             <li key={kind} className="flex items-center gap-1.5 type-caption text-muted-foreground">
-              <span aria-hidden="true" className={cn('size-2 rounded-full', PIN_KINDS[kind].bg)} />
+              <span aria-hidden="true" className={cn('size-2', PIN_KINDS[kind].square ? 'rounded-[2px]' : 'rounded-full', PIN_KINDS[kind].bg)} />
               {PIN_KINDS[kind].label[locale]}
             </li>
           ))}

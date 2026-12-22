@@ -8,6 +8,9 @@
 // Practitioner, Send tracking link). 768: one column in that order. A pending substitute request shows an Info Alert
 // above the body (not drawn, map §7.3 builder copy). Role-only / status-blocked actions stay visible, disabled + tooltip.
 // Privacy: no phone, address or e-mail of the patient anywhere (only channel availability).
+// v1.2 (brief §7.6): «المركبة» card (vehicle-card.jsx) after the Timeline (1440) / after the Practitioner card (768:
+// the two columns become `contents` below lg and the cards take an order); Send card Info «الرابط يوريها نوع المركبة
+// ولوحتها…» (Q6) above «أرسل الرابط»; ?changeVehicle=1 (or the visit id) opens Change vehicle (notification deep link).
 import * as React from 'react'
 import { useLocale, useTranslations } from 'next-intl'
 import { cn } from '@/lib/utils'
@@ -30,6 +33,10 @@ import { VisitTimeline } from '@/components/portal/visit-timeline'
 import { MapPlaceholder, PractitionerAvatar, VisitStatusBadge } from '@/components/portal/home-care/shared'
 import { CancelVisitAlert, MessageDialog, SubstituteDialog, useCallPractitioner, useSendTrackingLink } from './overlays'
 import { useChannelList, useChannelRows, useNames } from './format'
+import { VisitVehicleCard } from './vehicle-card'
+import { usePathname, useRouter } from '@/i18n/navigation'
+import { useSearchParams } from 'next/navigation'
+import { ChangeVehicleDialog } from '@/components/portal/home-care/vehicles/change-vehicle-dialog'
 
 const sexOf = (x) => x?.sex ?? 'm'
 
@@ -331,27 +338,65 @@ function PractitionerCard({ detail, onMessage }) {
   )
 }
 
-function SendLinkCard({ detail }) {
+function SendLinkCard({ detail, className }) {
   const t = useTranslations('homeCare.detail.send')
   const { visit, patient, reasons } = detail
   const sex = sexOf(patient)
   const rows = useChannelRows(patient)
   const why = useReasonText(sex)
-  const { send } = useSendTrackingLink()
-  // Wave 7 tour anchor (tours 18, 19): SendToPatient takes no extra props, so a plain block wrapper carries it.
+  const { send, pending } = useSendTrackingLink()
+  const [picked, setPicked] = React.useState(() => rows.filter((c) => c.checked && !c.disabledReason).map((c) => c.key))
+  const blocked = why.sendLink(reasons.sendLink)
+  // v1.2 (Q6): with vehicle access the card carries the Info note above the button, so the shared block runs without its
+  // own actions inside this card (same channels, same send).
+  if (!detail.vehicle) {
+    // Wave 7 tour anchor (tours 18, 19): SendToPatient takes no extra props, so a plain block wrapper carries it.
+    return (
+      <div data-tour="visit-sendlink" className={cn('min-w-0', className)}>
+        <SendToPatient
+          title={t('title', { sex })}
+          description={t('desc', { sex })}
+          channels={rows}
+          sendLabel={t('submit')}
+          layout="start"
+          onSend={(keys) => send(visit, keys)}
+          sendDisabledReason={blocked}
+          className="h-auto"
+        />
+      </div>
+    )
+  }
+  const label = t('submit')
+  const btn = (
+    <Button size="sm" onClick={() => send(visit, picked)} loading={pending} disabled={!picked.length || Boolean(blocked)} tabIndex={blocked ? -1 : undefined} aria-hidden={blocked ? 'true' : undefined}>
+      <Icon name="send-2" />
+      {label}
+    </Button>
+  )
   return (
-    <div data-tour="visit-sendlink" className="min-w-0">
+    <Card data-tour="visit-sendlink" className={cn('min-w-0 gap-4 md:p-6', className)}>
       <SendToPatient
         title={t('title', { sex })}
         description={t('desc', { sex })}
         channels={rows}
-        sendLabel={t('submit')}
-        layout="start"
-        onSend={(keys) => send(visit, keys)}
-        sendDisabledReason={why.sendLink(reasons.sendLink)}
-        className="h-auto"
+        value={picked}
+        onChange={setPicked}
+        hideActions
+        className="h-auto gap-4 border-0 bg-transparent p-0 shadow-none md:p-0"
       />
-    </div>
+      <Alert>
+        <AlertTitle>{t('vehicleNote', { sex })}</AlertTitle>
+      </Alert>
+      <div className="flex items-center justify-start">
+        {blocked ? (
+          <Blocked reason={blocked} label={label}>
+            {btn}
+          </Blocked>
+        ) : (
+          btn
+        )}
+      </div>
+    </Card>
   )
 }
 
@@ -405,31 +450,59 @@ function SubstituteEndedAlert({ detail }) {
 /* ---------------- View ---------------- */
 
 export function VisitDetailView({ detail }) {
-  const [open, setOpen] = React.useState(null) // 'cancel' | 'substitute' | 'message'
+  const search = useSearchParams()
+  const router = useRouter()
+  const pathname = usePathname()
+  const canChangeVehicle = Boolean(detail.vehicle && detail.rights?.changeVehicle)
+  // ?changeVehicle (notification «غيّر المركبة») opens the dialog once on load.
+  const [open, setOpen] = React.useState(() => (canChangeVehicle && search?.get('changeVehicle') ? 'vehicle' : null)) // 'cancel' | 'substitute' | 'message' | 'vehicle'
   const visit = {
     ...detail.visit,
     patient: detail.patient ?? detail.visit.patient,
   }
   const set = (k) => (o) => setOpen(o ? k : null)
+  const closeVehicle = (o) => {
+    setOpen(o ? 'vehicle' : null)
+    if (!o && search?.get('changeVehicle')) router.replace(pathname, { scroll: false })
+  }
   return (
     <>
       <VisitTop visit={visit} reasons={detail.reasons} onCancel={() => setOpen('cancel')} onSubstitute={() => setOpen('substitute')} />
       <PendingAlert detail={detail} />
       <SubstituteEndedAlert detail={detail} />
+      {/* Below lg both columns become `contents`: Map · Timeline · Patient · Practitioner · Vehicle · Send (Figma 2027:3486). */}
       <div className="flex min-w-0 flex-col gap-4 lg:flex-row lg:items-start">
-        <div className="flex min-w-0 flex-1 flex-col gap-4">
-          <MapCard detail={detail} />
-          <TimelineCard detail={detail} />
+        <div className="contents lg:flex lg:min-w-0 lg:flex-1 lg:flex-col lg:gap-4">
+          <div className="min-w-0 max-lg:order-1">
+            <MapCard detail={detail} />
+          </div>
+          <div className="min-w-0 max-lg:order-2">
+            <TimelineCard detail={detail} />
+          </div>
+          {detail.vehicle && (
+            <VisitVehicleCard vehicle={detail.vehicle} serviceKey={detail.visit.serviceKey} canChange={canChangeVehicle} onChange={() => setOpen('vehicle')} className="min-w-0 gap-4 max-lg:order-5 md:p-6" />
+          )}
         </div>
-        <div className="flex w-full min-w-0 flex-col gap-4 lg:w-[380px] lg:shrink-0">
-          <PatientCard detail={detail} />
-          <PractitionerCard detail={detail} onMessage={() => setOpen('message')} />
-          <SendLinkCard detail={detail} />
+        <div className="contents lg:flex lg:w-[380px] lg:min-w-0 lg:shrink-0 lg:flex-col lg:gap-4">
+          <div className="min-w-0 max-lg:order-3">
+            <PatientCard detail={detail} />
+          </div>
+          <div className="min-w-0 max-lg:order-4">
+            <PractitionerCard detail={detail} onMessage={() => setOpen('message')} />
+          </div>
+          <SendLinkCard detail={detail} className="max-lg:order-6" />
         </div>
       </div>
       <SubstituteDialog visit={visit} open={open === 'substitute'} onOpenChange={set('substitute')} />
       <CancelVisitAlert visit={visit} open={open === 'cancel'} onOpenChange={set('cancel')} />
       <MessageDialog visit={visit} open={open === 'message'} onOpenChange={set('message')} />
+      {canChangeVehicle && (
+        <ChangeVehicleDialog
+          visit={{ id: visit.id, time: visit.time, patient: visit.patient, serviceName: visit.serviceName, serviceKey: visit.serviceKey }}
+          open={open === 'vehicle'}
+          onOpenChange={closeVehicle}
+        />
+      )}
     </>
   )
 }

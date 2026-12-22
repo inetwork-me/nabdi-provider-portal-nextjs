@@ -2,7 +2,10 @@
 
 // Daily dispatch tab (AR 1440 2025:54 / 768 2025:1151 / EN 2037:5402 / 2037:6738; map §2.1, 12.3). Data:
 // dispatchFor(s) (D3: every number computed). Layout:
-//   4 Stat Cards (equal height; 2×2 below 1024): Visits today · Awaiting · On the way · Late.
+//   4 Stat Cards (equal height; 2×2 below 1024): Visits today · Awaiting · Coverage gaps (v1.2, replaces On the way for
+//   roles with vehicles; click → Visits ?coverage=gaps) · Late.
+// v1.2 (brief §7.4): suggestions name the vehicle («الأقرب: منى القحطاني · HC-01») + «فيها {kit}»; map vehicle pins +
+// legend «مركبة»; «المركبات اليوم» card last in the side column (1440) / after Practitioners (768).
 //   1440: main column (flex) = Awaiting card + «زيارات اليوم الموزّعة»; side column 380 = Map (240) + «الممارسون اليوم".
 //   Columns are independent heights (as drawn). Below 1024 one column: Awaiting → Map → Assigned → Practitioners
 //   (the column wrappers become `contents` and the cards take an order).
@@ -25,16 +28,27 @@ import { allowed } from '@/components/portal/pages/route-top'
 import { LoadBar, MapPlaceholder, PracStatusBadge, PractitionerCell, VisitStatusBadge } from '@/components/portal/home-care/shared'
 import { assignedToast } from './assign-dialog'
 import { useHomeCareDispatch } from './provider'
-import { km1, useHomeCareFormat } from './format'
+import { km1, ltr, useHomeCareFormat } from './format'
+import { VehiclesTodayCard } from './vehicles-today-card'
+import { access } from '@/lib/domain/roles'
 import { CLOSED_VISIT } from '@/lib/domain/homecare'
 
-function DispatchStats({ kpis }) {
+function DispatchStats({ kpis, vehicles = false }) {
   const t = useTranslations('homeCare.dispatch.stats')
   const f = useHomeCareFormat()
+  const gaps = kpis.gaps ?? { total: 0, missing: 0, late: 0 }
   const items = [
     { key: 'visitsToday', icon: 'routing-2', value: kpis.visitsToday, caption: t('visitsTodaySub', { n: kpis.onShift, m: String(kpis.onShift) }) },
     { key: 'awaiting', icon: 'timer-1', value: kpis.awaiting, caption: kpis.nextAwaitingTime ? t('awaitingSub', { time: f.time(kpis.nextAwaitingTime) }) : t('awaitingNone') },
-    { key: 'onTheWay', icon: 'car', value: kpis.onTheWay, caption: kpis.avgEtaMin != null ? t('onTheWaySub', { n: String(kpis.avgEtaMin) }) : t('onTheWayNone') },
+    vehicles
+      ? {
+          key: 'gaps',
+          icon: 'danger',
+          value: gaps.total,
+          caption: gaps.total ? t('gapsSub', { missing: String(gaps.missing), late: String(gaps.late) }) : t('gapsNone'),
+          href: '/home-care/visits?coverage=gaps',
+        }
+      : { key: 'onTheWay', icon: 'car', value: kpis.onTheWay, caption: kpis.avgEtaMin != null ? t('onTheWaySub', { n: String(kpis.avgEtaMin) }) : t('onTheWayNone') },
     {
       key: 'late',
       icon: 'danger',
@@ -45,9 +59,20 @@ function DispatchStats({ kpis }) {
   return (
     // §6d 390: one column on phones (2 at 768, 4 at 1440).
     <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
-      {items.map((x) => (
-        <StatCard key={x.key} label={t(x.key)} icon={x.icon} value={String(x.value)} caption={x.caption} />
-      ))}
+      {items.map((x) =>
+        x.href ? (
+          <Link
+            key={x.key}
+            href={x.href}
+            data-tour="dispatch-gaps"
+            className="flex rounded-xl outline-none transition-shadow hover:shadow-md focus-visible:ring-[3px] focus-visible:ring-ring/50 [&>*]:flex-1"
+          >
+            <StatCard label={t(x.key)} icon={x.icon} value={String(x.value)} caption={x.caption} />
+          </Link>
+        ) : (
+          <StatCard key={x.key} label={t(x.key)} icon={x.icon} value={String(x.value)} caption={x.caption} />
+        ),
+      )}
     </div>
   )
 }
@@ -93,8 +118,14 @@ function AwaitingVisit({ row, canDispatch, tour = false }) {
         <div className="flex items-start gap-2 rounded-md bg-primary-soft px-3 py-2.5 text-primary">
           <Icon name="magic-star" size={16} className="mt-0.5 shrink-0" />
           <div className="flex min-w-0 flex-col gap-0.5">
-            <span className="type-label-sm">{ta('suggest', { name: f.name(s.practitioner?.name) })}</span>
-            <span className="type-caption">{ta('suggestMeta', { km: km1(s.km), sex: s.practitioner?.sex ?? 'm', time: f.time(s.freeFrom) })}</span>
+            <span className="type-label-sm">
+              {s.vehicle?.code ? ta('suggestVehicle', { name: f.name(s.practitioner?.name), code: ltr(s.vehicle.code) }) : ta('suggest', { name: f.name(s.practitioner?.name) })}
+            </span>
+            <span className="type-caption">
+              {row.kit && s.vehicle?.code
+                ? ta('suggestMetaKit', { km: km1(s.km), sex: s.practitioner?.sex ?? 'm', time: f.time(s.freeFrom), kit: f.name(row.kit.short ?? row.kit.name) })
+                : ta('suggestMeta', { km: km1(s.km), sex: s.practitioner?.sex ?? 'm', time: f.time(s.freeFrom) })}
+            </span>
           </div>
         </div>
       ) : (
@@ -212,7 +243,10 @@ function AssignedCard({ rows, className }) {
 
 function MapCard({ map, className }) {
   const t = useTranslations('homeCare.dispatch.map')
+  // Vehicle pins stay purple even when the vehicle runs late (Figma 2025:54 HC-02); lateness reads in the card.
   const pins = map.pins.map(({ key, kind, x, y, label }) => ({ key, kind, x, y, label }))
+  // Figma 2025:54 legend (v1.2): بانتظار التوزيع · متأخر · ممارس · مركبة — practitioners without a vehicle keep their pin.
+  const legend = map.legend.includes('vehicle') && !map.legend.includes('practitioner') ? map.legend.flatMap((k) => (k === 'vehicle' ? ['practitioner', 'vehicle'] : [k])) : map.legend
   return (
     <Card data-tour="dispatch-map" className={cn('gap-4 md:p-6', className)}>
       <CardHead title={t('title')}>
@@ -220,7 +254,7 @@ function MapCard({ map, className }) {
           {t('live')}
         </Badge>
       </CardHead>
-      <MapPlaceholder pins={pins} height={240} legend={map.legend} />
+      <MapPlaceholder pins={pins} height={240} legend={legend} />
     </Card>
   )
 }
@@ -289,9 +323,11 @@ function assignedWindow(rows) {
 export function DispatchView({ data }) {
   const { role } = usePageContext()
   const canDispatch = allowed(role, { flow: 'dispatch' })
+  // v1.2: vehicle UI only for roles with full vehicle access (admin, coordinator); others keep the v1.1 screen.
+  const vehicles = (role === undefined || access(role, 'vehicle-kit-check') === 'full') && Array.isArray(data.vehicles) && data.map.legend.includes('vehicle')
   return (
     <div className="flex min-w-0 flex-col gap-6">
-      <DispatchStats kpis={data.kpis} />
+      <DispatchStats kpis={data.kpis} vehicles={vehicles} />
       <div className="flex min-w-0 flex-col gap-4 lg:grid lg:grid-cols-[minmax(0,1fr)_380px] lg:items-start">
         <div className="contents lg:flex lg:min-w-0 lg:flex-col lg:gap-4">
           <AwaitingCard rows={data.awaiting} count={data.kpis.awaiting} canDispatch={canDispatch} className="max-lg:order-1" />
@@ -300,6 +336,7 @@ export function DispatchView({ data }) {
         <div className="contents lg:flex lg:min-w-0 lg:flex-col lg:gap-4">
           <MapCard map={data.map} className="max-lg:order-2" />
           <PractitionersCard rows={data.practitioners} className="max-lg:order-4" />
+          {vehicles && <VehiclesTodayCard rows={data.vehicles} className="max-lg:order-5" />}
         </div>
       </div>
     </div>

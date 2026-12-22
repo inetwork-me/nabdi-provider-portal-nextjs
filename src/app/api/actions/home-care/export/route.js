@@ -17,8 +17,8 @@ const EXPORT_STATUS = {
   en: { awaiting: 'Awaiting assignment', upcoming: 'Upcoming', 'on-the-way': 'On the way', late: (n) => `${n} min late`, 'in-session': 'In session', done: 'Done', cancelled: 'Cancelled', 'not-home': () => 'Patient not home' },
 }
 const SERVICE = {
-  ar: { nursing: 'زيارة تمريض منزلية', wound: 'تغيير ضماد جرح', sample: 'سحب عينة دم', physio: 'جلسة علاج طبيعي' },
-  en: { nursing: 'Home nursing visit', wound: 'Wound dressing', sample: 'Blood sample', physio: 'Physiotherapy session' },
+  ar: { nursing: 'زيارة تمريض منزلية', wound: 'تغيير ضماد جرح', sample: 'سحب عينة دم', physio: 'جلسة علاج طبيعي', iv: 'محلول وريدي' },
+  en: { nursing: 'Home nursing visit', wound: 'Wound dressing', sample: 'Blood sample', physio: 'Physiotherapy session', iv: 'IV drip' },
 }
 const UNASSIGNED = { ar: 'ما تعيّن', en: 'Not assigned' }
 const time12 = (hhmm, locale) => {
@@ -49,6 +49,8 @@ export async function GET(request) {
   const { rows } = await visitsPage(s, {
     q: u.searchParams.get('q') ?? '', range: u.searchParams.get('range') ?? 'today-yesterday', status: u.searchParams.get('status') ?? 'all',
     practitionerId: u.searchParams.get('practitioner') ?? 'all', page: 1, perPage: 100000,
+    // v1.2: the Visits vehicle + coverage filters apply to the file too.
+    vehicle: u.searchParams.get('vehicle') ?? 'all', coverage: u.searchParams.get('coverage') ?? 'all',
   })
   const lines = rows.map((r) => [
     // §6a / N7: the Gregorian date is Latin-only, also in the Arabic file («13 Dec 2026»).
