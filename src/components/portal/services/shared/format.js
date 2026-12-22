@@ -60,6 +60,8 @@ export function useServicesFormat() {
         if (r.from == null) return t('log.change.new', { to: moneyInline(r.to) })
         return t('log.change.price', { from: locale === 'ar' ? amount(r.from) : money(r.from), to: moneyInline(r.to) })
       }
+      // v1.2: «أضفنا العدة المطلوبة: شنطة التمريض» (kit names from the server, `kitNames`).
+      if (r.kind === 'kits') return t('log.change.kits', { kits: (r.kitNames ?? []).map((k) => pick(k, locale)).join(locale === 'ar' ? '، ' : ', ') })
       if (r.kind === 'duration') return t('log.change.duration', { from: String(r.from), to: minutes(Number(r.to)) })
       if (t.has(`log.change.${r.kind}`)) return t(`log.change.${r.kind}`)
       return r.kind

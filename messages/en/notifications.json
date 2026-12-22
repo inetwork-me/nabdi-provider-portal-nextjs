@@ -28,7 +28,10 @@
     "signInNewDevice": "New-device sign-in",
     "invitePending": "Pending invite",
     "news": "What’s new",
-    "bankChange": "Bank account change"
+    "bankChange": "Bank account change",
+    "vehicleKitMissing": "Visit missing a kit",
+    "vehicleOutOfService": "Vehicle out of service",
+    "vehicleDocDue": "Vehicle document due"
   },
   "errors": {
     "alreadyEnded": "That session has already ended",

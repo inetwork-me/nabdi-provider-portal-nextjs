@@ -259,5 +259,121 @@
         "text": "Press \"Reported\" to follow your reports and Nabdi's decision."
       }
     }
+  },
+  "vehicle-add": {
+    "title": "Add a vehicle",
+    "summary": "Add a car or ambulance to home care: the plate, the services it covers, the kits on board and the document dates. Adds a real vehicle on the demo data.",
+    "done": "The vehicle is added. It shows in dispatch and in the vehicles list, and we check its visits are covered before they're due.",
+    "steps": {
+      "vehicles": {
+        "title": "Vehicles",
+        "text": "All the branch's vehicles: today's status, crew, visits and whether those visits are covered. This tour adds a real vehicle on the demo data. Press \"Next\"."
+      },
+      "add": {
+        "title": "Add vehicle",
+        "text": "Press \"Add vehicle\" to open the form.",
+        "missing": "Adding vehicles is stopped at this branch right now. Press \"Next\" to carry on."
+      },
+      "letters": {
+        "title": "Plate letters",
+        "text": "Type the plate letters in Arabic, like ص ع د. Then press \"Next\"."
+      },
+      "number": {
+        "title": "Plate number",
+        "text": "Type the plate number, 1 to 4 digits. Then press \"Next\"."
+      },
+      "preview": {
+        "title": "The plate",
+        "text": "This is how the plate shows; we fill in the Latin letters for you. Press \"Next\"."
+      },
+      "services": {
+        "title": "Services it covers",
+        "text": "Choose the home services this vehicle goes out for. We never assign it a visit for any other service."
+      },
+      "kits": {
+        "title": "Kits on board",
+        "text": "Tick the kits the vehicle carries. Each service has a kit it needs, and we only assign a visit to a vehicle that carries it. Then press \"Next\"."
+      },
+      "insurance": {
+        "title": "Insurance date",
+        "text": "Pick the insurance expiry date in the calendar. We remind you a month before so you can renew it."
+      },
+      "save": {
+        "title": "Add vehicle",
+        "text": "Check the rest, then press \"Add vehicle\"."
+      },
+      "added": {
+        "title": "Vehicle ready",
+        "text": "The new vehicle is in the list and in \"Vehicles today\" on dispatch. Open it any time to see its route and kits. Press \"Finish\"."
+      }
+    }
+  },
+  "vehicle-change": {
+    "title": "Change a visit's vehicle",
+    "summary": "Move a visit that is missing a kit to a vehicle that covers it; the patient only hears from us if her arrival time changes. Moves a real visit on the demo data.",
+    "done": "The visit is on a vehicle that carries the kit and shows \"Covered\". The practitioner gets it in the practitioner app; the patient is only messaged if her time changed.",
+    "steps": {
+      "gap": {
+        "title": "A visit with a gap",
+        "text": "This visit's vehicle doesn't carry the kit it needs. Press the \"Missing\" badge to see what's missing. This tour moves a real visit on the demo data.",
+        "missing": "All of today's visits are covered right now, so no visit needs another vehicle. Press \"Next\" to carry on."
+      },
+      "checks": {
+        "title": "The four checks",
+        "text": "We check four things: the vehicle covers the service, carries the kit, has a crew who can do it, and arrives on time. Below is the vehicle that can cover it. Press \"Next\"."
+      },
+      "change": {
+        "title": "Change vehicle",
+        "text": "Press \"Change vehicle\" to choose another one."
+      },
+      "pick": {
+        "title": "Choose the vehicle",
+        "text": "Choose a vehicle under \"Can cover it\". The ones that can't are locked, with the reason."
+      },
+      "move": {
+        "title": "Move it",
+        "text": "Read the note: it tells you whether we'll message the patient. Then press \"Move it\"."
+      },
+      "covered": {
+        "title": "Covered",
+        "text": "The visit is on the new vehicle and shows \"Covered\". Press \"Finish\"."
+      }
+    }
+  },
+  "vehicle-kit-check": {
+    "title": "Kit check",
+    "summary": "Check a vehicle's kits before it goes out and report anything missing, so we flag the visits that need it. Saves a real check on the demo data.",
+    "done": "The check is saved and \"Last checked\" is updated. If you reported something missing, the visits that need it show \"Missing\" until the kit is complete or the vehicle changes.",
+    "steps": {
+      "kits": {
+        "title": "Kits on board",
+        "text": "The vehicle's kits and their last check. A missing kit is marked \"Missing\". This tour saves a real check on the demo data. Press \"Next\".",
+        "missing": "You have no vehicle today, so there's no kit to check right now. Press \"Next\" to carry on."
+      },
+      "open": {
+        "title": "Open the check",
+        "text": "Press \"Kit check\"."
+      },
+      "list": {
+        "title": "Tick what's on board",
+        "text": "Go through each kit and tick what's really in the vehicle. Press \"Next\"."
+      },
+      "flag": {
+        "title": "Complete or missing something?",
+        "text": "If everything is there, press \"Next\". If something's missing, press \"Something's missing\", then press \"Next\"."
+      },
+      "note": {
+        "title": "What's missing?",
+        "text": "Untick the missing kit and write exactly what's missing so the coordinator knows what to restock, then press \"Next\"."
+      },
+      "submit": {
+        "title": "Save the check",
+        "text": "Press \"Kit is complete\", or \"Report missing item\" if you reported something."
+      },
+      "last": {
+        "title": "Last check",
+        "text": "When the last check was and who did it, and any missing kit. Press \"Finish\"."
+      }
+    }
   }
 }

@@ -28,7 +28,10 @@
     "signInNewDevice": "دخول من جهاز جديد",
     "invitePending": "دعوة معلّقة",
     "news": "جديد في البوابة",
-    "bankChange": "تغيير الحساب البنكي"
+    "bankChange": "تغيير الحساب البنكي",
+    "vehicleKitMissing": "زيارة ناقصها عدة",
+    "vehicleOutOfService": "مركبة وقفت عن الخدمة",
+    "vehicleDocDue": "وثيقة مركبة تنتهي"
   },
   "errors": {
     "alreadyEnded": "هالجلسة انقفلت من قبل",

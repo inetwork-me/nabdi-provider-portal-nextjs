@@ -3,6 +3,7 @@ import { readCollection, updateCollection } from './store'
 import { check } from './booking-actions'
 import { canEditService, canHideService } from './services'
 import { CATEGORIES, DURATIONS, VISIT_TYPES, logEntry, logSeq, nextSeqId, replyByFor, serviceBranchIds } from '@/lib/domain/services'
+import { KIT_IDS } from '@/lib/domain/coverage'
 
 /**
  * Shared plumbing of POST /api/actions/services/<name> (Wave 3). Call inside an actionRoute handler (store lock held).
@@ -63,11 +64,23 @@ export const MAX_PRICE_HALALAS = 5000000
 export const isPrice = (v) => Number.isInteger(v) && v >= 100 && v <= MAX_PRICE_HALALAS
 
 /**
+ * v1.2 (brief §7.9, Q5): «العدة المطلوبة» = kit ids of the catalogue (lib/domain/coverage KIT_IDS; the display-only
+ * pair row is never stored). Home visits only: a clinic service always carries []. Unique, at most KIT_IDS.length.
+ */
+export function kitIdsOf(body, visitType, current = []) {
+  // Not sent (older callers): a home service keeps its current kits.
+  if (body.kitIds === undefined) return visitType === 'home' ? [...(current ?? [])] : []
+  const raw = body.kitIds ?? []
+  check(Array.isArray(raw) && raw.length <= KIT_IDS.length && raw.every((k) => KIT_IDS.includes(k)) && new Set(raw).size === raw.length)
+  return visitType === 'home' ? KIT_IDS.filter((k) => raw.includes(k)) : []
+}
+
+/**
  * Validate the Add service sheet body (add / resend) and return the clean fields:
  * { name {ar,en}, category, nabdiSpecialty {ar,en}|null, visitType, clinicId|null, durationMin, priceHalalas,
- *   branchIds (session branches), description {ar,en}|string|null }
+ *   branchIds (session branches), description {ar,en}|string|null, kitIds [kit id] (home only, v1.2; not sent → `current`'s) }
  */
-export async function serviceFields(body, s) {
+export async function serviceFields(body, s, current = null) {
   check(isName(body.name) && CATEGORIES.includes(body.category) && VISIT_TYPES.includes(body.visitType ?? 'clinic'))
   check(DURATIONS.includes(body.durationMin) && isPrice(body.priceHalalas))
   check(body.nabdiSpecialty == null || isName(body.nabdiSpecialty) || (typeof body.nabdiSpecialty === 'string' && body.nabdiSpecialty.length <= 80))
@@ -80,9 +93,13 @@ export async function serviceFields(body, s) {
     const c = clinics.find((x) => x.id === clinicId)
     check(c && branchIds.includes(c.branchId), 'notFound')
   }
+  const kitIds = kitIdsOf(body, body.visitType ?? 'clinic', current?.kitIds)
   const trim = (v) => (v == null ? null : typeof v === 'string' ? v.trim() : { ar: v.ar.trim(), en: v.en.trim() })
   return {
     name: trim(body.name), category: body.category, nabdiSpecialty: trim(body.nabdiSpecialty), visitType: body.visitType ?? 'clinic',
-    clinicId, durationMin: body.durationMin, priceHalalas: body.priceHalalas, branchIds, description: trim(body.description),
+    clinicId, durationMin: body.durationMin, priceHalalas: body.priceHalalas, branchIds, description: trim(body.description), kitIds,
   }
 }
+
+/** Same kit list (order-free)? A service without `kitIds` has none. */
+export const sameKits = (a, b) => [...(a ?? [])].sort().join('|') === [...(b ?? [])].sort().join('|')

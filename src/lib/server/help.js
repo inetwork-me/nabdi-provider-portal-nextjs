@@ -18,6 +18,8 @@ import { weekStart } from '@/lib/domain/settlement'
 import { nowFor } from './clock'
 import { scopeIds } from './bookings'
 import { dashboardRedirect } from './dashboard'
+import { ownVehicleCode } from './vehicles'
+import { outOfServiceOn } from '@/lib/domain/coverage'
 
 /**
  * Help centre reads + writes (Wave 6 map §6.8–§6.9, §7.7, Q18–Q23). Pages pass `await getSession()`.
@@ -187,6 +189,14 @@ async function tokenValues(s, user, tokens) {
     out.week = sent[0]?.weekStart ?? null
   }
   if (need('invoice')) out.invoice = (await readCollection('invoices')).filter(mine).sort((a, b) => b.id.localeCompare(a.id))[0]?.id ?? null
+  // v1.2 (tour 35): the field user's own vehicle today; everyone else the first vehicle of the scope not out of service.
+  if (need('vehicle')) {
+    if (access(s.role, 'vehicle-kit-check') === 'own') out.vehicle = await ownVehicleCode(s)
+    else {
+      const vehicles = (await readCollection('vehicles')).filter((v) => mine(v) && !outOfServiceOn(v, today)).sort((a, b) => a.code.localeCompare(b.code))
+      out.vehicle = vehicles[0]?.code ?? null
+    }
+  }
   return out
 }
 

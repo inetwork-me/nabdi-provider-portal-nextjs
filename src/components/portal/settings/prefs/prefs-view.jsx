@@ -20,6 +20,21 @@ import { ResponsiveSelect } from '@/components/nabdi/responsive-select'
 import { Blocked } from '@/components/portal/bookings/case/blocked'
 import { InfoRow } from '@/components/portal/settings/shared/settings-card'
 import { CardHead } from '../contract/section-frame'
+import { access } from '@/lib/domain/roles'
+import { KINDS } from '@/lib/domain/notifications'
+import { usePageContext } from '@/components/portal/pages/page-context'
+
+/**
+ * v1.2 (brief §7.10, map D11): the vehicle events sit under Home care. On «لي» a role that can't see a kind's rows
+ * (receptionist, doctor, accountant: no vehicle UI) doesn't get its row; the facility matrix keeps every event.
+ */
+const VEHICLE_EVENT_FLOW = Object.fromEntries(Object.values(KINDS).filter((k) => k.event?.startsWith('vehicle')).map((k) => [k.event, k.flow]))
+function groupsFor(groups, scope, role) {
+  if (scope === 'facility' || !role) return groups
+  return groups
+    .map((g) => ({ ...g, events: g.events.filter((e) => !VEHICLE_EVENT_FLOW[e] || access(role, VEHICLE_EVENT_FLOW[e]) !== 'none') }))
+    .filter((g) => g.events.length)
+}
 
 /**
  * Head toggle (rendered in the Section head's action slot). show: 'none' | 'disabled' | 'full'.
@@ -67,8 +82,10 @@ function useSynced(server) {
 
 const COLS = 'grid grid-cols-[minmax(9rem,1fr)_repeat(4,4.5rem)] items-center md:grid-cols-[minmax(0,1fr)_repeat(4,6rem)]'
 
-function Matrix({ data }) {
+function Matrix({ data: raw }) {
   const t = useTranslations('settings.prefs')
+  const { role } = usePageContext() ?? {}
+  const data = React.useMemo(() => ({ ...raw, groups: groupsFor(raw.groups, raw.scope, role) }), [raw, role])
   const { run } = useModuleAction('settings')
   const [events, setEvents] = useSynced(data.events)
   const isLocked = (e, c) => Boolean(data.locked[e]?.includes(c))

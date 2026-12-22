@@ -60,6 +60,10 @@ export function ServiceDetailView({ data, branches }) {
   const f = useServicesFormat()
   const { locale } = f
   const { service: s, stats, breakdown: b, range, doctors, channels, recent } = data
+  // v1.2 (B 2079:27502 / EN 2083:29797): a home service lists its practitioners («مين يزور ومتى») and its kit.
+  const home = (s.visitType ?? 'clinic') === 'home'
+  const people = home ? (data.practitioners ?? []) : doctors
+  const kits = data.kits ?? []
   const name = f.name(s.name)
   const hidden = s.visible === false
   const on = CH.filter((k) => channels[k])
@@ -106,16 +110,17 @@ export function ServiceDetailView({ data, branches }) {
                 <KV label={td('details.visitType')}>{t(`visitType.${s.visitType ?? 'clinic'}`)}</KV>
                 <KV label={td('details.duration')}>{f.minutes(s.durationMin)}</KV>
                 <KV label={td('details.branches')}>{f.branches(svcBranches)}</KV>
+                {home && kits.length > 0 && <KV label={td('details.kits')}>{kits.map((k) => f.name(k.name)).join(locale === 'ar' ? '، ' : ', ')}</KV>}
               </dl>
               {s.description && <p className="type-body-sm text-muted-foreground">{f.name(s.description)}</p>}
             </Card>
 
             {/* When it can be booked */}
             <Card className="gap-4 p-6 md:p-6 max-lg:order-3" aria-labelledby="svc-when">
-              <CardTitle id="svc-when">{td('availability.title')}</CardTitle>
-              {doctors.length ? (
+              <CardTitle id="svc-when">{home ? td('availability.homeTitle') : td('availability.title')}</CardTitle>
+              {people.length ? (
                 <ul className="flex flex-col gap-3">
-                  {doctors.map((d) => {
+                  {people.map((d) => {
                     const days = daysText(d.days ?? [], locale, (from, to) => td('availability.range', { from, to }))
                     return (
                       <li key={d.id} className="flex items-center gap-3">
@@ -131,7 +136,7 @@ export function ServiceDetailView({ data, branches }) {
                   })}
                 </ul>
               ) : (
-                <p className="type-body-sm text-muted-foreground">{td('availability.noDoctors')}</p>
+                <p className="type-body-sm text-muted-foreground">{home ? td('availability.noPractitioners') : td('availability.noDoctors')}</p>
               )}
               {on.length > 0 && (
                 <ul className="flex flex-wrap gap-2" aria-label={td('stats.visibleOn')}>

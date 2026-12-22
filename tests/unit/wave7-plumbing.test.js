@@ -208,14 +208,14 @@ describe('dashboardFor (map §1.3, §6.1) — never redirects', () => {
 })
 
 describe('tour registry (map §2.9, Q18–Q21)', () => {
-  it('33 tours, ids 0–32, keys = flow keys (tours v2: all 33 re-authored; 210 steps in all)', () => {
-    expect(T.TOURS).toHaveLength(33)
-    expect(T.STEP_COUNT).toBe(210)
-    expect(T.TOURS.map((t) => t.id)).toEqual(Array.from({ length: 33 }, (_, i) => i))
+  it('36 tours, ids 0–35, keys = flow keys (tours v2: 33 re-authored + 3 v1.2 vehicle tours; 233 steps in all)', () => {
+    expect(T.TOURS).toHaveLength(36)
+    expect(T.STEP_COUNT).toBe(233)
+    expect(T.TOURS.map((t) => t.id)).toEqual(Array.from({ length: 36 }, (_, i) => i))
   })
   it('Q18: full or doing partials, never read', () => {
     const keys = (role) => T.toursFor(role).map((t) => t.key)
-    expect(keys('field')).toEqual(['firstDay', 'leave-holidays', 'track-visit', 'visit-status', 'notification-prefs'])
+    expect(keys('field')).toEqual(['firstDay', 'leave-holidays', 'track-visit', 'visit-status', 'notification-prefs', 'vehicle-kit-check'])
     expect(keys('accountant')).not.toContain('contract-bank')
     expect(keys('accountant')).not.toContain('edit-service')
     expect(keys('receptionist')).toContain('case-plan')
@@ -261,6 +261,11 @@ describe('help/tour-* actions (Q22)', () => {
     expect(f.json.steps.at(-1).target).toBeUndefined()
     expect(f.json.steps[0].route).toBe('/home-care/visits')
     expect((await call('tour-start', { tour: 'dispatch' }, { role: 'field' })).status).toBe(403)
+    // v1.2 :vehicle — admin: the first vehicle in service (HC-01); field (Mona): her own vehicle today (HC-01 on the seed).
+    expect((await call('tour-start', { tour: 'vehicle-kit-check' })).json).toMatchObject({ href: '/home-care/vehicles/HC-01', missing: [] })
+    expect((await call('tour-start', { tour: 'vehicle-kit-check' }, { role: 'field' })).json).toMatchObject({ href: '/home-care/vehicles/HC-01', missing: [] })
+    expect((await call('tour-start', { tour: 'vehicle-add' }, { role: 'field' })).status).toBe(403)
+    expect((await call('tour-start', { tour: 'vehicle-change' }, { role: 'receptionist' })).status).toBe(403)
     expect((await call('tour-start', { tour: 'contract-bank' }, { role: 'accountant' })).status).toBe(403)
     expect((await call('tour-start', { tour: 'nope' })).json.error).toBe('invalidBody')
   })
@@ -304,7 +309,7 @@ describe('help/tour-* actions (Q22)', () => {
     await call('tour-start', { tour: 'firstDay' })
     await call('tour-end', { tour: 'firstDay', outcome: 'done' })
     const card = (await HELP.helpPage(await sessionAs('admin'))).tourCard
-    expect(card.total).toBe(32) // visit-status is the field user's only
+    expect(card.total).toBe(35) // every tour but visit-status (field only); v1.2 adds the 3 vehicle tours
     expect(card.suggested.map((t) => t.key)).toEqual(['firstDay', 'reply-request', 'case-plan', 'dispatch'])
     expect(card.suggested[0]).toMatchObject({ done: true, minutes: 3, steps: 7 })
     expect(card.groups.map((g) => g.module)).toEqual(T.TOUR_MODULES)

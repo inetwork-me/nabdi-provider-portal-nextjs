@@ -113,7 +113,12 @@
     "practitioners": "Practitioners today",
     "load": "{done} of {total, plural, one {# visit} other {# visits}}",
     "dispatch": "Open dispatch",
-    "auto": "Auto-assign"
+    "auto": "Auto-assign",
+    "vehicles": {
+      "out": "{n} of {total} vehicles out",
+      "gaps": "{n, plural, one {# visit} other {# visits}} not fully covered · see them in dispatch",
+      "gapsNone": "All of today’s visits are covered · see them in dispatch"
+    }
   },
   "alerts": {
     "title": "Needs your attention",

@@ -10,6 +10,7 @@ import { settlementWeek } from '@/lib/domain/settlement'
 import { closingModulesOf, deliveryFor, inviteDaysLeft, prefsFor, userStatus } from '@/lib/domain/settings'
 import { KINDS, groupByDay, hrefOf, isRead, timeLine, visibleTo } from '@/lib/domain/notifications'
 import { nextSeqNo } from '@/lib/domain/ids'
+import { daysLeft } from '@/lib/domain/coverage'
 import { ActionError } from './http'
 
 const check = (cond, code = 'invalidBody', status = 400) => {
@@ -75,9 +76,10 @@ export async function unreadFilter({ role, user, branches }) {
 
 const nameOf = (x) => x?.name ?? null
 async function lookups() {
-  const names = ['requests', 'visits', 'reviews', 'refundRequests', 'serviceLog', 'services', 'patients', 'practitioners', 'users', 'branches', 'securityEvents', 'transfers']
-  const rows = await Promise.all(names.map((c) => readCollection(c)))
-  return Object.fromEntries(names.map((c, i) => [c, new Map((rows[i] ?? []).map((r) => [r.id ?? r.weekStart, r]))]))
+  const names = ['requests', 'visits', 'reviews', 'refundRequests', 'serviceLog', 'services', 'patients', 'practitioners', 'users', 'branches', 'securityEvents', 'transfers', 'kits']
+  const [rows, vehicles] = await Promise.all([Promise.all(names.map((c) => readCollection(c))), readCollection('vehicles')])
+  // v1.2: vehicles are keyed by their code (HC-01).
+  return { ...Object.fromEntries(names.map((c, i) => [c, new Map((rows[i] ?? []).map((r) => [r.id ?? r.weekStart, r]))])), vehicles: new Map(vehicles.map((v) => [v.code, v])) }
 }
 
 /** The `data` of one row from its item (Q15). Missing item → {} (the row still shows its kind). */
@@ -134,6 +136,24 @@ async function dataOf(n, L, now) {
       return { key: n.ref }
     case 'bank-change':
       return { outcome: n.data?.outcome ?? null, last4: n.data?.last4 ?? null, fromWeek: n.data?.fromWeek ?? null }
+    // v1.2 vehicles (brief §7.10): never patient contacts, the name only.
+    case 'vehicle-kit-missing': {
+      const v = L.visits.get(n.ref)
+      const d = n.data ?? {}
+      const k = L.kits.get(d.kitId)
+      return { patient: v ? patient(v.patientId) : null, visitTime: d.visitTime ?? v?.time ?? null, vehicleCode: d.vehicleCode ?? v?.vehicleCode ?? null, kit: k?.short ?? k?.name ?? null, visitId: v?.id ?? n.ref }
+    }
+    case 'vehicle-out-of-service': {
+      const d = n.data ?? {}
+      const v = L.vehicles.get(d.vehicleCode ?? n.ref)
+      return { vehicleCode: v?.code ?? d.vehicleCode ?? n.ref, type: v?.type ?? null, until: d.until ?? v?.outOfService?.until ?? null, visitDate: d.visitDate ?? null, visitService: d.visitService ?? null }
+    }
+    case 'vehicle-doc-due': {
+      const d = n.data ?? {}
+      const v = L.vehicles.get(d.vehicleCode ?? n.ref)
+      const date = d.date ?? v?.docs?.[d.doc] ?? null
+      return { vehicleCode: v?.code ?? d.vehicleCode ?? n.ref, doc: d.doc ?? null, date, days: date ? daysLeft(date, now.slice(0, 10)) : (d.days ?? null) }
+    }
     default:
       return {}
   }

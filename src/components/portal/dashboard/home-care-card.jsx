@@ -6,6 +6,9 @@
 // «الممارسين اليوم»: 3 rows (late first, then by load) with the LoadBar «1 من 4 زيارات». Foot: outline «افتح التوزيع»
 // → /home-care · primary «وزّع تلقائي» (magic-star) → the Home care AutoAssignDialog in place (dispatch flow; disabled
 // with nothing to assign). Arabic: primary rightmost.
+// v1.2 (A 105:11663 / EN 107:11657): «Vehicles line» under the late strip (muted tile, car icon): «4 من 5 مركبات طالعة» ·
+// «3 زيارات ناقصها تغطية · شوفها في التوزيع» → Dispatch. Shown when the read passes `homeCare.vehicles { out, total, gaps }`
+// (homeCareToday kpis.vehiclesOut / vehiclesTotal / gaps.total; roles with vehicle access only).
 import * as React from 'react'
 import { useTranslations } from 'next-intl'
 import { cn } from '@/lib/utils'
@@ -69,6 +72,22 @@ export function HomeCareCard({ homeCare, dispatch, className }) {
             </span>
             <span className="type-caption text-destructive-soft-foreground">
               {t(late.trackingSent ? 'late.tracking' : 'late.noTracking', { id: late.visitId })}
+            </span>
+          </span>
+        </Link>
+      )}
+
+      {homeCare.vehicles?.total > 0 && (
+        <Link
+          href="/home-care"
+          data-slot="dashboard-vehicles"
+          className="flex items-center gap-3 rounded-lg bg-muted px-3.5 py-3 outline-none transition-colors hover:bg-muted/70 focus-visible:ring-2 focus-visible:ring-ring max-lg:min-h-11"
+        >
+          <Icon name="car" size={18} className="shrink-0 text-destructive-soft-foreground" aria-hidden="true" />
+          <span className="flex min-w-0 flex-1 flex-col gap-0.5">
+            <span className="type-label-sm text-foreground">{t('vehicles.out', { n: homeCare.vehicles.out, total: homeCare.vehicles.total })}</span>
+            <span className="type-caption text-muted-foreground">
+              {homeCare.vehicles.gaps > 0 ? t('vehicles.gaps', { n: homeCare.vehicles.gaps }) : t('vehicles.gapsNone')}
             </span>
           </span>
         </Link>

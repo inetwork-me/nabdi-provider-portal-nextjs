@@ -113,7 +113,12 @@
     "practitioners": "الممارسين اليوم",
     "load": "{done} من {total} {total, plural, one {زيارة} two {زيارات} few {زيارات} other {زيارة}}",
     "dispatch": "افتح التوزيع",
-    "auto": "وزّع تلقائي"
+    "auto": "وزّع تلقائي",
+    "vehicles": {
+      "out": "{n} من {total, plural, few {{total} مركبات} other {{total} مركبة}} طالعة",
+      "gaps": "{n, plural, one {زيارة وحدة ناقصها تغطية} two {زيارتين ناقصها تغطية} few {{n} زيارات ناقصها تغطية} other {{n} زيارة ناقصها تغطية}} · شوفها في التوزيع",
+      "gapsNone": "كل زيارات اليوم مغطّاة · شوفها في التوزيع"
+    }
   },
   "alerts": {
     "title": "يحتاج انتباهك",

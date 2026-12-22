@@ -11,6 +11,7 @@ import { allowedRange } from '@/lib/domain/pricing'
 import { CATEGORIES, canToggleVisible, logNewestFirst, priceBaseline, serviceBranchIds } from '@/lib/domain/services'
 import { leaveOn, shiftTone, weekdayOf } from '@/lib/domain/availability'
 import { addDays } from '@/lib/dates'
+import { fromMin, toMin } from '@/lib/domain/homecare'
 
 /**
  * Server reads of Services & prices (Wave 3, docs/WAVE3_MAP.md §5.6, §9.3; contracts in docs/WAVE3_PLUMBING.md).
@@ -166,7 +167,8 @@ export async function pendingFor(s) {
 export async function logFor(s, { days = 30, serviceId = null, result = 'all' } = {}) {
   await requireServices(s)
   const now = nowOf(s)
-  const [log, all, P] = await Promise.all([readCollection('serviceLog'), readCollection('services'), readPeople()])
+  const [log, all, P, kits] = await Promise.all([readCollection('serviceLog'), readCollection('services'), readPeople(), readKits()])
+  const kitById = new Map(kits.map((k) => [k.id, k]))
   const ids = new Set(scopeIds(s))
   const inScope = new Set(all.filter((x) => serviceBranchIds(x).some((b) => ids.has(b))).map((x) => x.id))
   const since = days === 'all' ? null : addDays(dayOf(now), -Number(days || 30))
@@ -176,11 +178,23 @@ export async function logFor(s, { days = 30, serviceId = null, result = 'all' } 
     .filter((r) => !serviceId || r.serviceId === serviceId)
     .filter((r) => result === 'all' || r.result === result)
     .sort(logNewestFirst)
-    .map((r) => ({ ...r, byPerson: person(P.byId.get(r.by), P.clinics) }))
+    .map((r) => withKitNames({ ...r, byPerson: person(P.byId.get(r.by), P.clinics) }, kitById))
   const names = new Map()
   mine.forEach((r) => names.set(r.serviceId, r.serviceName))
   return { rows, total: rows.length, services: [...names].map(([id, name]) => ({ id, name })) }
 }
+
+/** v1.2 kit catalogue rows (data/seed kits.json) by id; the display-only pair row (`pair`) is left out. */
+async function readKits() {
+  return (await readCollection('kits')).filter((k) => !k.pair)
+}
+const kitName = (k) => ({ id: k.id, name: k.name, short: k.short ?? k.name })
+/** Log rows of kind 'kits' (`to` = kit ids) get `kitNames` [{ ar, en }] for «أضفنا العدة المطلوبة: {kits}». */
+const withKitNames = (r, kitById) => (r.kind === 'kits' ? { ...r, kitNames: (Array.isArray(r.to) ? r.to : []).map((id) => kitById.get(id)?.name).filter(Boolean) } : r)
+
+/** Home care working week (Sun–Thu) and shift length behind «مين يزور ومتى» (Figma 2079:27502: «الأحد إلى الخميس · 7:00 ص إلى 3:00 م»). */
+const HOME_WEEK = [0, 1, 2, 3, 4]
+const HOME_SHIFT_MIN = 8 * 60
 
 const WEEK = [0, 1, 2, 3, 4, 5, 6]
 /**
@@ -188,7 +202,10 @@ const WEEK = [0, 1, 2, 3, 4, 5, 6]
  *   revenueMonthHalalas, rating, ratingCount, channels, demo }, breakdown: commission.breakdown(price, nabdi online)
  *   (earn = «يوصلك من كل حجز»), range: allowedRange(baseline) (±15% of the last Nabdi-approved price, S5), doctors: [person + { branchId, days: [weekday],
  *   from, to, tone }] (the clinic's doctors and this week's shifts, «متى تنحجز»), channels: { nabdi, online, walkin }
- *   (on for at least one branch of the service), recent: last 3 log rows, branches: [{ id, name }] }
+ *   (on for at least one branch of the service), recent: last 3 log rows, branches: [{ id, name }],
+ *   v1.2 (brief §7.9): kits [{ id, name, short }] (the service's «العدة المطلوبة»), practitioners [{ id, name, initials,
+ *   days, from, to }] for a home service («مين يزور ومتى»: practitioners who do the service in its branches, drivers and
+ *   those on leave today left out; hours = their shift start + 8 h, Sun–Thu) }
  * stats: the seed demo block when present (Dermatology, map §6.2), else computed from active bookings this
  * Gregorian month of today (bookings + Σ stored prices); rating null until Reviews (Wave 6).
  */
@@ -199,9 +216,12 @@ export async function serviceDetail(s, id) {
   if (!svc) return null
   const now = nowOf(s)
   const today = dayOf(now)
-  const [requests, log, bookings, branches, sets, P, rates] = await Promise.all([
+  const home = (svc.visitType ?? 'clinic') === 'home'
+  const [requests, log, bookings, branches, sets, P, rates, kits, pracs] = await Promise.all([
     readCollection('serviceRequests'), readCollection('serviceLog'), readCollection('bookings'), readCollection('branches'), readScheduleSets(), readPeople(), contractRates(),
+    readKits(), home ? readCollection('practitioners') : [],
   ])
+  const kitById = new Map(kits.map((k) => [k.id, k]))
   const svcBranches = serviceBranchIds(svc).filter((b) => scopeIds(s).includes(b) || s.branches.some((x) => x.id === b))
   const offOn = (k) => svcBranches.some((b) => !(branches.find((x) => x.id === b)?.channelsOff ?? []).includes(k))
   const channels = { nabdi: offOn('nabdi'), online: offOn('online'), walkin: offOn('walkin') }
@@ -239,16 +259,29 @@ export async function serviceDetail(s, id) {
     range: allowedRange(priceBaseline(svc)),
     doctors,
     channels,
-    recent: log.filter((r) => r.serviceId === svc.id).sort(logNewestFirst).slice(0, 3).map((r) => ({ ...r, byPerson: person(P.byId.get(r.by), P.clinics) })),
+    recent: log.filter((r) => r.serviceId === svc.id).sort(logNewestFirst).slice(0, 3).map((r) => withKitNames({ ...r, byPerson: person(P.byId.get(r.by), P.clinics) }, kitById)),
     branches: svcBranches.map((b) => ({ id: b, name: branches.find((x) => x.id === b)?.name ?? null })),
+    kits: (svc.kitIds ?? []).map((id) => kitById.get(id)).filter(Boolean).map(kitName),
+    practitioners: home
+      ? pracs
+          .filter((p) => p.type !== 'driver' && (p.serviceIds ?? []).includes(svc.id) && svcBranches.includes(p.branchId) && !(p.leave && p.leave.from <= today && today <= p.leave.to))
+          .sort((a, b) => (a.order ?? 99) - (b.order ?? 99) || a.id.localeCompare(b.id))
+          .map((p) => {
+            const from = p.shiftStart ?? '07:00'
+            return { id: p.id, name: p.name, initials: p.initials ?? null, days: HOME_WEEK, from, to: fromMin(toMin(from) + HOME_SHIFT_MIN) }
+          })
+      : [],
   }
 }
 
-/** Clinics + Nabdi specialties the Add service sheet offers (session branches). → { clinics: [{ id, name, branchId, specialty }] } */
+/**
+ * Clinics + Nabdi specialties the Add service sheet offers (session branches). → { clinics: [{ id, name, branchId, specialty }],
+ * branches, rates, kits: [{ id, name, short }] (v1.2 «العدة المطلوبة» Multi-select; the pair row left out) }
+ */
 export async function serviceFormOptions(s) {
   await requireServices(s)
-  const clinics = await readCollection('clinics')
+  const [clinics, kits] = await Promise.all([readCollection('clinics'), readKits()])
   const ids = new Set(scopeIds(s))
   // §6.11 (d): the contract rates for the Edit price «يوصلك» preview (one source, never the client default).
-  return { clinics: clinics.filter((c) => ids.has(c.branchId)).map((c) => ({ id: c.id, name: c.name, branchId: c.branchId, specialty: c.specialty ?? null })), branches: s.branches.map((b) => ({ id: b.id, name: b.name })), rates: await contractRates() }
+  return { clinics: clinics.filter((c) => ids.has(c.branchId)).map((c) => ({ id: c.id, name: c.name, branchId: c.branchId, specialty: c.specialty ?? null })), branches: s.branches.map((b) => ({ id: b.id, name: b.name })), rates: await contractRates(), kits: kits.map(kitName) }
 }

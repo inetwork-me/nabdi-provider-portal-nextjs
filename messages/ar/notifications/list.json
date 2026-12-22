@@ -74,6 +74,26 @@
       "security": "الأمان",
       "users": "المستخدمون",
       "nabdi": "نبضي"
+    },
+    "vehicleKitMissing": {
+      "title": "زيارة اليوم ناقصها عدة",
+      "meta": "{patient} {time} · ما فيها {kit} على {code}",
+      "action": "غيّر المركبة"
+    },
+    "vehicleOutOfService": {
+      "title": "مركبة وقفت عن الخدمة وعليها زيارة",
+      "meta": "{type} {code} في الصيانة لين {until}",
+      "visit": "زيارة {service, select, transfer {نقل} oxygen {أكسجين} other {}} يوم {day} تحتاج مركبة",
+      "action": "وزّعها"
+    },
+    "vehicleDocDue": {
+      "title": "وثيقة مركبة تنتهي قريب",
+      "meta": {
+        "inspection": "فحص {code} الدوري ينتهي {date}، باقي {n} يوم",
+        "insurance": "تأمين {code} ينتهي {date}، باقي {n} يوم",
+        "registration": "استمارة {code} تنتهي {date}، باقي {n} يوم"
+      },
+      "action": "افتح المركبة"
     }
   },
   "day": {

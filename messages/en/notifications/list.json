@@ -74,6 +74,26 @@
       "security": "Security",
       "users": "Users",
       "nabdi": "Nabdi"
+    },
+    "vehicleKitMissing": {
+      "title": "Today’s visit is missing a kit",
+      "meta": "{patient} {time} · {code} has no {kit}",
+      "action": "Change vehicle"
+    },
+    "vehicleOutOfService": {
+      "title": "A vehicle with a visit is out of service",
+      "meta": "{type} {code} in maintenance until {until}",
+      "visit": "a {service, select, transfer {transfer} oxygen {oxygen} other {}} visit on {day} needs a vehicle",
+      "action": "Assign it"
+    },
+    "vehicleDocDue": {
+      "title": "A vehicle document is due soon",
+      "meta": {
+        "inspection": "{code} periodic inspection ends {date}, {n, plural, one {# day} other {# days}} left",
+        "insurance": "{code} insurance ends {date}, {n, plural, one {# day} other {# days}} left",
+        "registration": "{code} registration ends {date}, {n, plural, one {# day} other {# days}} left"
+      },
+      "action": "Open vehicle"
     }
   },
   "day": {

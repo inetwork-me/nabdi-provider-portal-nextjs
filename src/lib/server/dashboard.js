@@ -125,6 +125,8 @@ export async function dashboardFor(s, { forceEmpty = false } = {}) {
         late: k.lateTop ? { ...k.lateTop, trackingSent: Boolean(lateVisit?.trackingSentAt) } : null,
         practitioners: topPractitioners(hc.practitioners, hc.assigned),
         canAutoAssign: hc.canAutoAssign && k.awaiting > 0,
+        // v1.2 (brief §7.10): «4 من 5 مركبات طالعة» · «3 زيارات ناقصها تغطية» (roles with the Vehicles tab only).
+        vehicles: k.vehiclesTotal != null && homeCareTabsFor(s).includes('vehicles') ? { out: k.vehiclesOut ?? 0, total: k.vehiclesTotal, gaps: k.gaps?.total ?? 0 } : null,
       }
       if (!bookingsOn) kpis.homeCare = minis
     }

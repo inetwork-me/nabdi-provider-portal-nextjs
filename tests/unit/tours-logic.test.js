@@ -208,10 +208,11 @@ function hookExists(id) {
 }
 
 describe('every registered tour', () => {
-  it('33 tours, ids 0–32, keys = firstDay + the 32 flow keys', () => {
-    expect(TOURS).toHaveLength(33)
-    expect(TOURS.map((t) => t.id)).toEqual(Array.from({ length: 33 }, (_, i) => i))
-    expect(new Set(TOURS.map((t) => t.key)).size).toBe(33)
+  it('36 tours, ids 0–35, keys = firstDay + the 35 flow keys (v1.2: vehicle-add, vehicle-change, vehicle-kit-check)', () => {
+    expect(TOURS).toHaveLength(36)
+    expect(TOURS.map((t) => t.id)).toEqual(Array.from({ length: 36 }, (_, i) => i))
+    expect(new Set(TOURS.map((t) => t.key)).size).toBe(36)
+    expect(TOURS.slice(33).map((t) => [t.key, t.module])).toEqual([['vehicle-add', 'home-care'], ['vehicle-change', 'home-care'], ['vehicle-kit-check', 'home-care']])
   })
   it('the UI copy is complete in AR and EN', () => {
     for (const l of ['ar', 'en']) {

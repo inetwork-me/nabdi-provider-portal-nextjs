@@ -16,6 +16,7 @@ const NEWS = { 'whats-new-modules': 'modules' }
 export function useNotificationText(now) {
   const locale = useLocale()
   const t = useTranslations('notifications.rows')
+  const th = useTranslations('homeCare.vehicle')
   return React.useMemo(() => {
     const hijri = (iso, weekday = false) => (iso ? formatHijri(riyadhDate(iso), locale, { year: false, weekday }) : '')
     const money = (h) => (h == null ? '' : formatMoney(h, locale, { inline: true }))
@@ -77,6 +78,31 @@ export function useNotificationText(now) {
           return d.outcome === 'rejected'
             ? { title: t('bankChange.titleRejected'), meta: t('bankChange.metaRejected', { last4: d.last4 ?? '' }) }
             : { title: t('bankChange.titleVerified'), meta: t('bankChange.metaVerified', { last4: d.last4 ?? '', date: hijri(d.fromWeek) }) }
+        // v1.2 vehicles (C 2058:19647 / 19666 / 19683 · EN 2059:19667 / 19686 / 19703). Codes stay Latin; Hijri day + month.
+        case 'vehicle-kit-missing':
+          return {
+            title: t('vehicleKitMissing.title'),
+            meta: d.patient
+              ? t('vehicleKitMissing.meta', { patient: name(d.patient), time: d.visitTime ? formatTime(`2026-01-01T${d.visitTime}:00+03:00`, locale) : '', kit: name(d.kit) || '', code: d.vehicleCode ?? '' })
+              : '',
+          }
+        case 'vehicle-out-of-service':
+          return {
+            title: t('vehicleOutOfService.title'),
+            meta: d.vehicleCode
+              ? [
+                  t('vehicleOutOfService.meta', { type: d.type ? th(`type.${d.type}`) : '', code: d.vehicleCode, until: hijri(d.until) }).trim(),
+                  d.visitDate ? t('vehicleOutOfService.visit', { service: d.visitService ?? 'other', day: hijri(d.visitDate) }) : null,
+                ]
+                  .filter(Boolean)
+                  .join(' · ')
+              : '',
+          }
+        case 'vehicle-doc-due':
+          return {
+            title: t('vehicleDocDue.title'),
+            meta: d.vehicleCode && d.doc ? t(`vehicleDocDue.meta.${d.doc}`, { code: d.vehicleCode, date: hijri(d.date), n: Math.max(0, d.days ?? 0) }) : '',
+          }
         default:
           return { title: '', meta: '' }
       }
@@ -94,12 +120,12 @@ export function useNotificationText(now) {
     const actionLabel = (row) => {
       const a = row.action
       if (!a) return null
-      const ns = { 'booking-request': 'bookingRequest', 'visit-late': 'visitLate', 'review-new': 'reviewNew', 'settlement-sent': 'settlementSent', 'refund-request': 'refundRequest', 'schedule-conflict': 'scheduleConflict', 'sign-in-new-device': 'signInNewDevice', 'invite-pending': 'invitePending', 'bank-change': 'bankChange' }[row.kind]
+      const ns = { 'booking-request': 'bookingRequest', 'visit-late': 'visitLate', 'review-new': 'reviewNew', 'settlement-sent': 'settlementSent', 'refund-request': 'refundRequest', 'schedule-conflict': 'scheduleConflict', 'sign-in-new-device': 'signInNewDevice', 'invite-pending': 'invitePending', 'bank-change': 'bankChange', 'vehicle-kit-missing': 'vehicleKitMissing', 'vehicle-out-of-service': 'vehicleOutOfService', 'vehicle-doc-due': 'vehicleDocDue' }[row.kind]
       if (!ns) return null
       if (a.key === 'notMe' && a.disabled) return t('signInNewDevice.done')
       return t(`${ns}.action`)
     }
 
     return { text, timeLine, actionLabel, name, dayDate: (iso) => hijri(iso) }
-  }, [locale, t, now])
+  }, [locale, t, th, now])
 }

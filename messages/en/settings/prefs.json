@@ -30,7 +30,10 @@
       "refundRequest": "New refund request",
       "newReview": "New review",
       "reportOutcome": "Report outcome",
-      "newDevice": "Sign-in from a new device"
+      "newDevice": "Sign-in from a new device",
+      "vehicleKitMissing": "Today’s visit is missing a kit",
+      "vehicleOutOfService": "A vehicle with a visit is out of service",
+      "vehicleDocDue": "A vehicle document is due soon"
     },
     "lockedNote": "Locked ones stay on: Nabdi bookings need a reply within 15 minutes, and security alerts protect your account.",
     "quiet": {

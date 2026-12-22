@@ -119,7 +119,8 @@
       "shown": "Service shown to patients again",
       "duration": "Duration {from} → {to}",
       "edited": "Description edited",
-      "deleted": "Service removed from the list"
+      "deleted": "Service removed from the list",
+      "kits": "Kit needed added: {kits}"
     },
     "nabdi": "Nabdi",
     "empty": {
@@ -150,7 +151,8 @@
       "specialty": "Nabdi specialty",
       "visitType": "Visit type",
       "duration": "Duration",
-      "branches": "Branches"
+      "branches": "Branches",
+      "kits": "Kit needed"
     },
     "availability": {
       "title": "When it can be booked",
@@ -161,7 +163,9 @@
         "nabdi": "Book through Nabdi",
         "online": "Online",
         "walkin": "Walk-in"
-      }
+      },
+      "homeTitle": "Who visits and when",
+      "noPractitioners": "No practitioners offer this service"
     },
     "pricing": {
       "title": "Price and what you earn",
@@ -209,7 +213,12 @@
         "nameOther": "Enter the service name in Arabic.",
         "price": "Enter a valid price, like 220.00.",
         "branches": "Choose at least one branch."
-      }
+      },
+      "kits": "Kit needed",
+      "kitsHint": "For home visits. We only assign the visit to a vehicle that carries this kit.",
+      "kitsPlaceholder": "Choose kits",
+      "kitsSearch": "Search kits",
+      "kitsEmpty": "No kit matches that name"
     },
     "price": {
       "title": "Edit price",

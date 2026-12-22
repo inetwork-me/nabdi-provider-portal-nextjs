@@ -13,7 +13,8 @@ import { SETTINGS_TOURS } from './tour-flows/settings'
  * (help.js) and the client runner (components/portal/tours/**) both read it. Each module owns its list in
  * src/lib/domain/tour-flows/<module>.js, so module builders work in parallel.
  *
- * TOURS = 33 entries: `firstDay` (id 0) + one per flow (ids 1–32 = the DESIGN_LOG flow numbers, key = the flow key).
+ * TOURS = 36 entries: `firstDay` (id 0) + one per flow (ids 1–32 = the DESIGN_LOG flow numbers, 33–35 = the v1.2 vehicle
+ *   flows; key = the flow key).
  *   { id, key, module (shell|bookings|schedule|services|home-care|finance|reviews|settings), pages? (quick-tour page
  *     patterns: '/bookings', '/bookings/:id', '/settings/*'; default = the first step's route), minutes?, steps: [Step] }
  *   derived: flow (null for firstDay = everyone), start (the first step's route), minutes (from the step count).
@@ -64,8 +65,10 @@ export const normalizeTourKey = (key) => (typeof key === 'string' ? (TOUR_ALIASE
  *   :plan          first active care plan                                   → /home-care/plans/<id>
  *   :week          the week paid today (else the latest closed week)        → /finance/settlements/<week>
  *   :invoice       newest invoice                                           → /finance/invoices/<id>
+ *   :vehicle       v1.2: admin / coordinator → the first vehicle of the scope in service today (HC-01 on the seed);
+ *                  field → their own vehicle today (D9), none → noRow        → /home-care/vehicles/<code>
  */
-export const TOUR_TOKENS = ['booking', 'case', 'payCase', 'conflictWeek', 'assignedVisit', 'ownVisit', 'plan', 'week', 'invoice']
+export const TOUR_TOKENS = ['booking', 'case', 'payCase', 'conflictWeek', 'assignedVisit', 'ownVisit', 'plan', 'week', 'invoice', 'vehicle']
 export const tokensOf = (href) => [...String(href ?? '').matchAll(/:([a-zA-Z]+)/g)].map((m) => m[1]).filter((k) => TOUR_TOKENS.includes(k))
 /** Fill the :tokens of `href` from `values` ({ token: value|null }); any token without a value → null. */
 export function fillRoute(href, values) {

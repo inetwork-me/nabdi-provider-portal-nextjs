@@ -47,7 +47,7 @@ import {
   ResponsiveDialogTitle,
 } from '@/components/nabdi/responsive-dialog'
 import { usePageContext } from '@/components/portal/pages/page-context'
-import { BranchesMultiSelect } from './shared/branches-multi-select'
+import { BranchesMultiSelect, MultiSelect } from './shared/branches-multi-select'
 import { branchShort, useServicesFormat } from './shared/format'
 
 const Ctx = React.createContext(null)
@@ -125,6 +125,7 @@ function initialForm(service, locale, branches, homeOnly) {
       durationMin: String(DURATIONS.includes(service.durationMin) ? service.durationMin : 30),
       price: amountText(service.priceHalalas ?? 0),
       branchIds: (service.branchIds?.length ? service.branchIds : [service.branchId]).filter((b) => branches.some((x) => x.id === b)),
+      kitIds: service.kitIds ?? [],
     }
   }
   return {
@@ -136,6 +137,7 @@ function initialForm(service, locale, branches, homeOnly) {
     durationMin: '30',
     price: '',
     branchIds: branches.length === 1 ? [branches[0].id] : [],
+    kitIds: [],
   }
 }
 
@@ -147,6 +149,7 @@ function AddServiceSheet({ open, mode = 'add', service, options, homeOnly, onClo
   const id = React.useId()
   const { run, pending } = useModuleAction('services')
   const branches = React.useMemo(() => options?.branches ?? [], [options])
+  const kits = options?.kits ?? []
   const nursing = td.raw('nursing')
   const specialties = React.useMemo(() => specialtyOptions(options?.clinics ?? [], nursing), [options, nursing])
   const [form, setForm] = React.useState(() => initialForm(service, locale, branches, homeOnly))
@@ -194,6 +197,8 @@ function AddServiceSheet({ open, mode = 'add', service, options, homeOnly, onClo
       priceHalalas,
       branchIds: form.branchIds,
       description: service?.description ?? null,
+      // v1.2 (brief §7.9): «العدة المطلوبة» only for home visits; the server drops it for clinic services too.
+      kitIds: form.visitType === 'home' ? form.kitIds : [],
     }
     const success = [t('toasts.sent.title'), t('toasts.sent.body', { name: typed })]
     setBusy(true)
@@ -279,6 +284,26 @@ function AddServiceSheet({ open, mode = 'add', service, options, homeOnly, onClo
               <ChoiceRow control="radio" value="home" label={t('visitType.home')} className="min-h-0 py-1.5 max-lg:min-h-11" />
             </RadioGroup>
           </Field>
+          {/* v1.2 Q5 (B 2021:3127 / EN 2023:12377): the kit a home visit needs, under «نوع الزيارة»; home visits only. */}
+          {form.visitType === 'home' && (
+            <Field data-tour="service-kits">
+              <FieldLabel id={`${id}-kits-label`} htmlFor={`${id}-kits`}>
+                {td('kits')}
+              </FieldLabel>
+              <MultiSelect
+                id={`${id}-kits`}
+                aria-labelledby={`${id}-kits-label`}
+                aria-describedby={`${id}-kits-hint`}
+                options={kits.map((k) => ({ value: k.id, label: pick(k.name, locale) }))}
+                value={form.kitIds}
+                onChange={(v) => set({ kitIds: v })}
+                labels={{ placeholder: td('kitsPlaceholder'), search: td('kitsSearch'), empty: td('kitsEmpty'), title: td('kits') }}
+              />
+              <span id={`${id}-kits-hint`} className="type-caption text-muted-foreground">
+                {td('kitsHint')}
+              </span>
+            </Field>
+          )}
           <div className="grid grid-cols-2 gap-3">
             <Field className="min-w-0">
               <FieldLabel htmlFor={`${id}-dur`}>{td('duration')}</FieldLabel>

@@ -95,4 +95,60 @@ export const HOME_CARE_TOURS = [
       { key: 'save', target: 'prac-save', advanceOn: 'gone', optional: true },
     ],
   },
+  // v1.2 vehicles (brief §10, map §4.7; ids = flows 33–35 in roles.js). Targets are on the real controls of the Vehicles
+  // tab (builder A) and the Visits coverage badge / Change vehicle dialog (builders A + B).
+  {
+    id: 33,
+    key: 'vehicle-add',
+    module: 'home-care',
+    pages: ['/home-care/vehicles'],
+    // Adds a real vehicle (HC-06 on the seed). Closing down: adding is blocked, so the form steps are optional (skipped).
+    steps: [
+      { key: 'vehicles', route: '/home-care/vehicles', target: 'tab-vehicles', advanceOn: 'manual' },
+      { key: 'add', target: 'page-primary', advanceOn: 'click' },
+      { key: 'letters', target: 'vehicle-plate-letters', advanceOn: 'input', optional: true },
+      { key: 'number', target: 'vehicle-plate-number', advanceOn: 'input', match: '^\\d{1,4}$', optional: true },
+      { key: 'preview', target: 'vehicle-plate-preview', advanceOn: 'manual', optional: true },
+      { key: 'services', target: 'vehicle-services', advanceOn: 'input', optional: true },
+      { key: 'kits', target: 'vehicle-kits', advanceOn: 'manual', optional: true },
+      { key: 'insurance', target: 'vehicle-doc-insurance', advanceOn: 'input', optional: true },
+      { key: 'save', target: 'vehicle-save', advanceOn: 'gone', optional: true },
+      // Closes on the newest row (vehicle-row = highest code, the one just added).
+      { key: 'added', target: 'vehicle-row', advanceOn: 'manual' },
+    ],
+  },
+  {
+    id: 34,
+    key: 'vehicle-change',
+    module: 'home-care',
+    pages: ['/home-care/visits', '/home-care/visits/:id'],
+    // Moves the visit that is missing a kit (NB-HV-4826, IV kit on HC-04 flagged) to a vehicle that covers it (HC-01).
+    // The badge carries data-state = the coverage state (visits-view.jsx), so the tour finds the row with a gap.
+    steps: [
+      { key: 'gap', route: '/home-care/visits', target: '[data-tour="visit-coverage"][data-state="missing"]', advanceOn: 'click' },
+      { key: 'checks', target: 'coverage-popover', advanceOn: 'manual', optional: true },
+      { key: 'change', target: 'coverage-change-vehicle', advanceOn: 'click', optional: true },
+      { key: 'pick', target: 'change-vehicle-option', advanceOn: 'input', optional: true },
+      { key: 'move', target: 'change-vehicle-submit', advanceOn: 'gone', optional: true },
+      { key: 'covered', target: '[data-tour="visit-coverage"][data-state="covered"]', advanceOn: 'manual' },
+    ],
+  },
+  {
+    id: 35,
+    key: 'vehicle-kit-check',
+    module: 'home-care',
+    pages: ['/home-care/vehicles/:id'],
+    // :vehicle = HC-01 for admin / coordinator, the field user's own vehicle today (help.js tokenValues). Saves a real
+    // kit check: «الشنطة كاملة», or «فيه شي ناقص» → note → «بلّغ عن النقص» (the flag step is a choice, so it's manual).
+    steps: [
+      { key: 'kits', route: '/home-care/vehicles/:vehicle', target: 'vehicle-kits', advanceOn: 'manual' },
+      { key: 'open', target: 'page-primary', advanceOn: 'click' },
+      { key: 'list', target: 'kit-check-list', advanceOn: 'manual' },
+      // Pressing «فيه شي ناقص» (or unticking a kit) swaps that button for «رجوع»; the ring then moves to «بلّغ عن النقص».
+      { key: 'flag', target: '[data-tour="kit-check-flag"], [data-tour="kit-check-submit"]', advanceOn: 'manual', optional: true },
+      { key: 'note', target: 'kit-check-note', advanceOn: 'input', optional: true, waitFor: 1500 },
+      { key: 'submit', target: 'kit-check-submit', advanceOn: 'gone' },
+      { key: 'last', target: 'vehicle-kit-last', advanceOn: 'manual' },
+    ],
+  },
 ]

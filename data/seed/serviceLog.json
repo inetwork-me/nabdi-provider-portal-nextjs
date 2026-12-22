@@ -1,5 +1,23 @@
 [
   {
+    "id": "SL-9",
+    "at": "2026-12-13T10:20:00+03:00",
+    "serviceId": "svc-hhc-nursing",
+    "serviceName": {
+      "ar": "زيارة تمريض منزلية",
+      "en": "Home nursing visit"
+    },
+    "kind": "kits",
+    "from": [],
+    "to": [
+      "nursing-bag"
+    ],
+    "by": "u-sarah",
+    "result": "applied",
+    "requestId": null,
+    "seq": 9
+  },
+  {
     "id": "SL-8",
     "at": "2026-12-13T10:12:00+03:00",
     "serviceId": "svc-derm-consult",

@@ -57,6 +57,13 @@ const SERVICE_KITS = {
 const services = read('services').map((s) => (SERVICE_KITS[s.id] ? { ...s, kitIds: SERVICE_KITS[s.id] } : s.kitIds ? (({ kitIds, ...rest }) => rest)(s) : s))
 out('services', services)
 
+// Services log (Figma home service detail): «أضفنا العدة المطلوبة: شنطة التمريض» · 4 Rajab · Sarah Al-Otaibi.
+const log = read('serviceLog').filter((r) => !(r.kind === 'kits' && r.serviceId === 'svc-hhc-nursing'))
+const nursing = services.find((s) => s.id === 'svc-hhc-nursing')
+const seq = log.reduce((m, r) => Math.max(m, r.seq ?? 0), 0) + 1
+log.unshift({ id: `SL-${seq}`, at: at(TODAY, '10:20'), serviceId: nursing.id, serviceName: nursing.name, kind: 'kits', from: [], to: ['nursing-bag'], by: 'u-sarah', result: 'applied', requestId: null, seq })
+out('serviceLog', log)
+
 // ── Vehicles (log «Seed»). Plates: 3 Arabic letters + Latin digits; the Latin letters are derived, never stored.
 // extras = what an ambulance offers beyond the bookable services (chips «أكسجين» · «نقل مريض», not services).
 const V = (code, o) => ({
@@ -143,7 +150,7 @@ const nextNo = notifications.reduce((m, n) => Math.max(m, Number(String(n.id).sl
 const N = (i, kind, ref, time, flow, data) => ({ id: `NT-${String(nextNo + i).padStart(4, '0')}`, kind, ref, flow, branchId: BRANCH, userId: null, at: time, readBy: EVERYONE, data })
 notifications.push(
   N(1, 'vehicle-kit-missing', 'NB-HV-4826', at(TODAY, '07:06'), 'vehicle-change', { vehicleCode: 'HC-04', kitId: 'iv-kit', visitTime: '14:30' }),
-  N(2, 'vehicle-out-of-service', 'HC-05', at(H(1448, 7, 2), '09:16'), 'dispatch', { vehicleCode: 'HC-05', until: H(1448, 7, 8), visitDate: H(1448, 7, 5), visitService: 'transfer' }),
+  N(2, 'vehicle-out-of-service', 'HC-05', at(TODAY, '06:30'), 'dispatch', { vehicleCode: 'HC-05', until: H(1448, 7, 8), visitDate: H(1448, 7, 5), visitService: 'transfer' }),
   N(3, 'vehicle-doc-due', 'HC-02', at(TODAY, '06:00'), 'vehicle-add', { vehicleCode: 'HC-02', doc: 'inspection', date: H(1448, 7, 20), days: 16 }),
 )
 out('notifications', notifications)
