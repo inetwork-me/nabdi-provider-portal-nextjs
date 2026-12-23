@@ -1,1 +1,193 @@
-{}
+{
+  "offers": {
+    "dialog": {
+      "title": "What do you want to do with {name}’s visit?",
+      "when": "{sex, select, f {Her} other {His}} visit is {when} · {service} · {practitioner} · {vehicle}",
+      "whenNoVehicle": "{sex, select, f {Her} other {His}} visit is {when} · {service} · {practitioner}",
+      "whenNoPrac": "{sex, select, f {Her} other {His}} visit is {when} · {service}",
+      "whenOnWay": "{sex, select, f {Her} other {His}} visit is {when} · {service} · {practitioner} is on {pracSex, select, f {her} other {his}} way",
+      "today": "today at {time}",
+      "onDay": "{day} at {time}",
+      "whatLabel": "What do you want to do?",
+      "suggest": {
+        "title": "Suggest another time",
+        "desc": "{sex, select, f {We send her times to pick from, or she declines.} other {We send him times to pick from, or he declines.}}",
+        "tooLate": "Too late to suggest: {pracFirst} is on {pracSex, select, f {her} other {his}} way and the visit is less than 2 hours away.",
+        "tooLateSoon": "Too late to suggest: the visit is less than 2 hours away.",
+        "plan": "You can’t suggest here: a care-plan session’s time changes from the plan itself.",
+        "noTimes": "No free times coming up. You can cancel the visit."
+      },
+      "cancel": {
+        "title": "Cancel it",
+        "desc": "The visit is cancelled now and {pracFirst} and the vehicle are free again.",
+        "descNoVehicle": "The visit is cancelled now and {pracFirst} is free again for other visits.",
+        "descNone": "The visit is cancelled now."
+      },
+      "loading": "Getting the free times…",
+      "loadError": "We couldn’t get the times. Close this and try again.",
+      "pickLabel": "Pick up to 3 times",
+      "optionTitle": "{day} · {time}",
+      "optionMeta": "{practitioner} · {vehicle} · arrives {eta}",
+      "takenBadge": "No longer free",
+      "pickHint": "These times have a practitioner and a vehicle with the {kit}, best first.",
+      "pickHintNoKit": "These times have a practitioner and a vehicle that covers the service, best first.",
+      "kitOf": {
+        "sample": "sample kit",
+        "iv": "IV kit",
+        "nursing": "nursing bag",
+        "wound": "wound kit",
+        "physio": "physio kit"
+      },
+      "pickedSummary": "{n} of {max} picked",
+      "pickedSummaryFull": "{n} of {max} picked · each time comes with its practitioner and vehicle",
+      "pickOne": "Pick at least one time.",
+      "pickMax": "You can pick 3 times at most. Untick one to pick this one.",
+      "noteLabel": "Note to the patient (optional)",
+      "notePlaceholder": "Add a few words if you like…",
+      "deadline": {
+        "title": "{sex, select, f {She} other {He}} has until {deadline} to reply",
+        "body": "That’s 2 hours before {sex, select, f {her} other {his}} visit. Until then {sex, select, f {her visit and the suggested times stay held for her} other {his visit and the suggested times stay held for him}}, with the practitioner and the vehicle.",
+        "body24": "That’s 24 hours from now. Until then {sex, select, f {her visit and the suggested times stay held for her} other {his visit and the suggested times stay held for him}}, with the practitioner and the vehicle."
+      },
+      "ifDeclineLabel": "{sex, select, f {If she declines or doesn’t reply, where does the money go?} other {If he declines or doesn’t reply, where does the money go?}}",
+      "destLabel": "Where does the money go?",
+      "dest": {
+        "wallet": { "title": "Nabdi wallet", "desc": "Arrives right away · recommended" },
+        "card": { "title": "Card ({method})", "titlePlain": "Card", "desc": "Arrives in 5 to 14 working days" },
+        "tamara": { "title": "Tamara", "desc": "Taken off the Tamara instalments" }
+      },
+      "destRequired": "Pick where the money goes.",
+      "methods": { "mada": "mada", "card": "card", "tamara": "Tamara", "visa": "Visa", "mastercard": "Mastercard", "applepay": "Apple Pay", "cash": "cash" },
+      "paidHint": "{sex, select, f {She} other {He}} paid {amount} online by {method}. We tell {sex, select, f {her} other {him}} where it went.",
+      "channelsSuggest": "We send the times {channels}.",
+      "send": "Send suggestion",
+      "back": "Back",
+      "taken": {
+        "title": "{dayTime} no longer works",
+        "body": "{pracFirst} took another visit at that time. Pick another one instead; {count, plural, one {the other one is still held} other {the other {count} are still held}} for {sex, select, f {her} other {him}}.",
+        "bodyNone": "{pracFirst} took another visit at that time. Pick another one instead."
+      },
+      "reasonLabel": "Reason",
+      "reasonPlaceholder": "Pick a reason",
+      "reasonHint": "The patient gets the reason with the cancel message.",
+      "reasonRequired": "Pick a reason.",
+      "summary": {
+        "backTo": "Back to {first}",
+        "arrivesLabel": "Arrives",
+        "arrives": {
+          "wallet": "Right away in {sex, select, f {her} other {his}} Nabdi wallet",
+          "card": "In 5 to 14 working days on {sex, select, f {her} other {his}} card ({method})",
+          "tamara": "Taken off the Tamara instalments"
+        }
+      },
+      "channelsCancel": "We tell {sex, select, f {her} other {him}} about the cancel and where the money went {channels}.",
+      "channelsCancelNone": "We tell {sex, select, f {her} other {him}} about the cancel {channels}.",
+      "freeAgain": "{pracFirst} and vehicle {vehicle} are free again for other visits.",
+      "freeAgainNoVehicle": "{pracFirst} is free again for other visits.",
+      "nothingPaid": "{sex, select, f {She} other {He}} pays at the clinic, so there’s no money to send back.",
+      "confirmCancel": "Cancel visit",
+      "closed": "The suggestion isn’t open any more. Refresh the page to see what happened."
+    },
+    "channels": {
+      "by": "by {list}",
+      "and": " and ",
+      "names": { "sms": "SMS", "whatsapp": "WhatsApp", "email": "email", "app": "the Nabdi app" }
+    },
+    "reasons": {
+      "practitioner-away": "The practitioner can’t make it",
+      "clinic-closed": "The clinic is closed",
+      "emergency": "An emergency",
+      "other": "Another reason"
+    },
+    "cancelNow": {
+      "title": "Cancel {first}’s visit now?",
+      "desc": "{sex, select, f {She hasn’t} other {He hasn’t}} replied to the times you suggested yet. If you cancel, the times are withdrawn and the visit is cancelled."
+    },
+    "withdraw": {
+      "title": "Withdraw the suggestion?",
+      "desc": "{first}’s visit stays as it was, {when} with {pracFirst}, and we tell {sex, select, f {her} other {him}} the suggested times are off.",
+      "descNoPrac": "{first}’s visit stays as it was, {when}, and we tell {sex, select, f {her} other {him}} the suggested times are off.",
+      "keep": "Back",
+      "confirm": "Withdraw suggestion"
+    },
+    "waiting": {
+      "title": "Times you suggested",
+      "desc": "{first} picks one or declines. {sex, select, f {She} other {He}} has until {deadline}.",
+      "rowMeta": "{practitioner} · {vehicle} · held until {sex, select, f {she} other {he}} replies",
+      "heldLine": "{sex, select, f {Her} other {His}} current visit, {when} with {pracFirst}, stays held until {sex, select, f {she} other {he}} replies.",
+      "heldLineNoPrac": "{sex, select, f {Her} other {His}} current visit, {when}, stays held until {sex, select, f {she} other {he}} replies.",
+      "refundLine": {
+        "wallet": "If {sex, select, f {she} other {he}} declines or doesn’t reply, {amount} goes back to {sex, select, f {her} other {his}} Nabdi wallet.",
+        "card": "If {sex, select, f {she} other {he}} declines or doesn’t reply, {amount} goes back to {sex, select, f {her} other {his}} card ({method}) in 5 to 14 working days.",
+        "tamara": "If {sex, select, f {she} other {he}} declines or doesn’t reply, {amount} is taken off the Tamara instalments."
+      },
+      "noteLine": "Your note: {note}",
+      "cancelNow": "Cancel now",
+      "withdraw": "Withdraw suggestion",
+      "demoTime": "{day} · {time}"
+    },
+    "cancelled": {
+      "title": "Times you suggested",
+      "expired": "The visit was cancelled because {first} didn’t reply to the times by {deadline}.",
+      "declined": "The visit was cancelled because {first} declined the times you suggested.",
+      "rowMeta": "{practitioner} · {vehicle}",
+      "refund": {
+        "wallet": "We put {amount} back in {sex, select, f {her} other {his}} Nabdi wallet.",
+        "card": "{amount} is going back to {sex, select, f {her} other {his}} card ({method}), in 5 to 14 working days.",
+        "tamara": "We took {amount} off the Tamara instalments."
+      }
+    }
+  },
+  "toasts": {
+    "visitOffer": {
+      "sent": {
+        "title": "We sent {first} the times",
+        "body": "{sex, select, f {She} other {He}} has until {deadline} to reply. The times are held for {sex, select, f {her} other {him}} with the practitioner and vehicle."
+      },
+      "accepted": {
+        "title": "{first} picked {when}",
+        "body": "We moved the visit to that time with {pracFirst} and sent {sex, select, f {her} other {him}} the confirmation."
+      },
+      "declined": {
+        "title": "{first} declined the times",
+        "wallet": "The visit is cancelled and {amount} went back to {sex, select, f {her} other {his}} Nabdi wallet.",
+        "card": "The visit is cancelled and {amount} goes back to {sex, select, f {her} other {his}} card ({method}) in 5 to 14 working days.",
+        "tamara": "The visit is cancelled and {amount} is taken off the Tamara instalments.",
+        "none": "The visit is cancelled, and we told {sex, select, f {her} other {him}}."
+      },
+      "expired": {
+        "title": "{first} didn’t reply to the times",
+        "wallet": "Time ran out at {deadline}, so the visit is cancelled and {amount} went back to {sex, select, f {her} other {his}} Nabdi wallet.",
+        "card": "Time ran out at {deadline}, so the visit is cancelled and {amount} goes back to {sex, select, f {her} other {his}} card ({method}) in 5 to 14 working days.",
+        "tamara": "Time ran out at {deadline}, so the visit is cancelled and {amount} is taken off the Tamara instalments.",
+        "none": "Time ran out at {deadline}, so the visit is cancelled."
+      },
+      "withdrawn": {
+        "title": "Suggestion withdrawn",
+        "body": "{first}’s visit stays {when} with {pracFirst}.",
+        "bodyNoPrac": "{first}’s visit stays {when}."
+      },
+      "cancelled": {
+        "title": "{first}’s visit is cancelled",
+        "wallet": "{amount} went back to {sex, select, f {her} other {his}} Nabdi wallet, and we told {sex, select, f {her} other {him}}.",
+        "card": "{amount} goes back to {sex, select, f {her} other {his}} card ({method}) in 5 to 14 working days, and we told {sex, select, f {her} other {him}}.",
+        "tamara": "{amount} is taken off the Tamara instalments, and we told {sex, select, f {her} other {him}}.",
+        "none": "We told {sex, select, f {her} other {him}}, and {pracFirst} and vehicle {vehicle} are free again.",
+        "noneNoVehicle": "We told {sex, select, f {her} other {him}}, and {pracFirst} is free again.",
+        "noneNoPrac": "We told {sex, select, f {her} other {him}}.",
+        "tooLate": "{amount} went back to {sex, select, f {her} other {his}} Nabdi wallet, and we told {sex, select, f {her} other {him}}. {pracFirst} is free again."
+      }
+    }
+  },
+  "detail": {
+    "timeline": {
+      "offerSent": "We suggested {n, plural, one {another time} other {# other times}}",
+      "awaitingPatient": "Waiting for {first}’s reply",
+      "until": "Until {deadline}",
+      "offerAccepted": "{first} picked {when}",
+      "offerDeclined": "{first} declined the suggested times",
+      "offerExpired": "{first} didn’t reply by {deadline}",
+      "offerWithdrawn": "We withdrew the suggestion and the visit is back as it was"
+    }
+  }
+}

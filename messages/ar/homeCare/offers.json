@@ -1,1 +1,193 @@
-{}
+{
+  "offers": {
+    "dialog": {
+      "title": "وش تبي تسوي بزيارة {name}؟",
+      "when": "{sex, select, f {زيارتها} other {زيارته}} {when} · {service} · {practitioner} · {vehicle}",
+      "whenNoVehicle": "{sex, select, f {زيارتها} other {زيارته}} {when} · {service} · {practitioner}",
+      "whenNoPrac": "{sex, select, f {زيارتها} other {زيارته}} {when} · {service}",
+      "whenOnWay": "{sex, select, f {زيارتها} other {زيارته}} {when} · {service} · {practitioner} في الطريق {sex, select, f {لها} other {له}}",
+      "today": "اليوم {time}",
+      "onDay": "{day} {time}",
+      "whatLabel": "وش تبي تسوي؟",
+      "suggest": {
+        "title": "اقترح موعد ثاني",
+        "desc": "{sex, select, f {نرسل لها أوقات تختار منها، أو ترفض.} other {نرسل له أوقات يختار منها، أو يرفض.}}",
+        "tooLate": "ما يمديك تقترح: {pracFirst} في الطريق {sex, select, f {لها} other {له}}، وباقي أقل من ساعتين على الموعد.",
+        "tooLateSoon": "ما يمديك تقترح: باقي أقل من ساعتين على الموعد.",
+        "plan": "ما يمديك تقترح هنا: وقت جلسة الخطة يتغيّر من الخطة نفسها.",
+        "noTimes": "ما فيه أوقات فاضية قريبة، تقدر تلغي الموعد."
+      },
+      "cancel": {
+        "title": "ألغِ الموعد",
+        "desc": "تنلغى الزيارة الحين ويرجع {pracFirst} والمركبة متاحين.",
+        "descNoVehicle": "تنلغى الزيارة الحين ويرجع {pracFirst} متاح لزيارات ثانية.",
+        "descNone": "تنلغى الزيارة الحين."
+      },
+      "loading": "نجيب الأوقات المتاحة…",
+      "loadError": "ما قدرنا نجيب الأوقات. سكّر النافذة وجرّب مرة ثانية.",
+      "pickLabel": "اختر لين 3 أوقات",
+      "optionTitle": "{day} · {time}",
+      "optionMeta": "{practitioner} · {vehicle} · توصل {eta}",
+      "takenBadge": "ما عاد متاح",
+      "pickHint": "هذي الأوقات فيها ممارس ومركبة فيها {kit}، الأفضل أول.",
+      "pickHintNoKit": "هذي الأوقات فيها ممارس ومركبة تغطي الخدمة، الأفضل أول.",
+      "kitOf": {
+        "sample": "عدة العينات",
+        "iv": "عدة المحلول",
+        "nursing": "عدة التمريض",
+        "wound": "عدة الجروح",
+        "physio": "عدة العلاج الطبيعي"
+      },
+      "pickedSummary": "اخترت {n} من {max}",
+      "pickedSummaryFull": "اخترت {n} من {max} · كل وقت معه الممارس والمركبة",
+      "pickOne": "اختر وقت واحد على الأقل.",
+      "pickMax": "تقدر تختار 3 أوقات بس. شيل وقت عشان تختار هذا.",
+      "noteLabel": "ملاحظة للمريض (اختياري)",
+      "notePlaceholder": "اكتب {sex, select, f {لها} other {له}} كلمتين لو حاب…",
+      "deadline": {
+        "title": "{sex, select, f {عندها لين {deadline} ترد} other {عنده لين {deadline} يرد}}",
+        "body": "يعني ساعتين قبل {sex, select, f {زيارتها} other {زيارته}}. لين ذاك الوقت تبقى {sex, select, f {زيارتها والأوقات المقترحة محجوزة لها} other {زيارته والأوقات المقترحة محجوزة له}}، مع الممارس والمركبة.",
+        "body24": "يعني 24 ساعة من الحين. لين ذاك الوقت تبقى {sex, select, f {زيارتها والأوقات المقترحة محجوزة لها} other {زيارته والأوقات المقترحة محجوزة له}}، مع الممارس والمركبة."
+      },
+      "ifDeclineLabel": "{sex, select, f {لو رفضت أو ما ردت، وين يرجع المبلغ؟} other {لو رفض أو ما رد، وين يرجع المبلغ؟}}",
+      "destLabel": "وين يرجع المبلغ؟",
+      "dest": {
+        "wallet": { "title": "محفظة نبضي", "desc": "{sex, select, f {يوصلها} other {يوصله}} على طول · ننصح فيه" },
+        "card": { "title": "البطاقة ({method})", "titlePlain": "البطاقة", "desc": "{sex, select, f {يوصلها} other {يوصله}} خلال 5 إلى 14 يوم عمل" },
+        "tamara": { "title": "تمارا", "desc": "ينلغى من أقساط تمارا" }
+      },
+      "destRequired": "اختر وين يرجع المبلغ.",
+      "methods": { "mada": "مدى", "card": "بطاقة", "tamara": "تمارا", "visa": "فيزا", "mastercard": "ماستركارد", "applepay": "Apple Pay", "cash": "كاش" },
+      "paidHint": "{sex, select, f {دفعت} other {دفع}} {amount} أونلاين ب{method}. {sex, select, f {نبلغها} other {نبلغه}} وين راح.",
+      "channelsSuggest": "{sex, select, f {نرسل لها} other {نرسل له}} الأوقات {channels}.",
+      "send": "أرسل الاقتراح",
+      "back": "رجوع",
+      "taken": {
+        "title": "وقت {dayTime} ما عاد ينفع",
+        "body": "{pracFirst} أخذ زيارة ثانية بهالوقت. اختر وقت بداله، {count, plural, one {والوقت الباقي محجوز} two {والوقتين الباقيين محجوزين} other {والأوقات الباقية محجوزة}} {sex, select, f {لها} other {له}}.",
+        "bodyNone": "{pracFirst} أخذ زيارة ثانية بهالوقت. اختر وقت بداله."
+      },
+      "reasonLabel": "السبب",
+      "reasonPlaceholder": "اختر السبب",
+      "reasonHint": "يوصل السبب للمريض مع رسالة الإلغاء.",
+      "reasonRequired": "اختر السبب.",
+      "summary": {
+        "backTo": "يرجع ل{first}",
+        "arrivesLabel": "يوصل",
+        "arrives": {
+          "wallet": "على طول في {sex, select, f {محفظتها} other {محفظته}} في نبضي",
+          "card": "خلال 5 إلى 14 يوم عمل على {sex, select, f {بطاقتها} other {بطاقته}} ({method})",
+          "tamara": "ينلغى من أقساط تمارا"
+        }
+      },
+      "channelsCancel": "{sex, select, f {نبلغها} other {نبلغه}} بالإلغاء ووين راح المبلغ {channels}.",
+      "channelsCancelNone": "{sex, select, f {نبلغها} other {نبلغه}} بالإلغاء {channels}.",
+      "freeAgain": "{pracFirst} والمركبة {vehicle} يرجعون متاحين لزيارات ثانية.",
+      "freeAgainNoVehicle": "{pracFirst} يرجع متاح لزيارات ثانية.",
+      "nothingPaid": "{sex, select, f {دفعت} other {دفع}} في العيادة، فما فيه مبلغ يرجع.",
+      "confirmCancel": "ألغِ الزيارة",
+      "closed": "الاقتراح ما عاد مفتوح. حدّث الصفحة وشوف وش صار."
+    },
+    "channels": {
+      "by": "ب{list}",
+      "and": " و",
+      "names": { "sms": "رسالة نصية", "whatsapp": "واتساب", "email": "البريد", "app": "تطبيق نبضي" }
+    },
+    "reasons": {
+      "practitioner-away": "الممارس معتذر",
+      "clinic-closed": "العيادة مقفلة",
+      "emergency": "ظرف طارئ",
+      "other": "سبب ثاني"
+    },
+    "cancelNow": {
+      "title": "تلغي زيارة {first} الحين؟",
+      "desc": "للحين {sex, select, f {ما ردت} other {ما رد}} على الأوقات اللي اقترحتها. لو ألغيت، تنسحب الأوقات وتنلغى الزيارة."
+    },
+    "withdraw": {
+      "title": "تسحب الاقتراح؟",
+      "desc": "تبقى زيارة {first} {when} مع {pracFirst} زي ما هي، و{sex, select, f {نبلغها} other {نبلغه}} إن الأوقات المقترحة انلغت.",
+      "descNoPrac": "تبقى زيارة {first} {when} زي ما هي، و{sex, select, f {نبلغها} other {نبلغه}} إن الأوقات المقترحة انلغت.",
+      "keep": "رجوع",
+      "confirm": "اسحب الاقتراح"
+    },
+    "waiting": {
+      "title": "الأوقات اللي اقترحتها",
+      "desc": "{first} {sex, select, f {تختار واحد أو ترفض. عندها} other {يختار واحد أو يرفض. عنده}} لين {deadline}.",
+      "rowMeta": "{practitioner} · {vehicle} · محجوز لين {sex, select, f {ترد} other {يرد}}",
+      "heldLine": "{sex, select, f {زيارتها} other {زيارته}} الحالية، {when} مع {pracFirst}، محجوزة لين {sex, select, f {ترد} other {يرد}}.",
+      "heldLineNoPrac": "{sex, select, f {زيارتها} other {زيارته}} الحالية، {when}، محجوزة لين {sex, select, f {ترد} other {يرد}}.",
+      "refundLine": {
+        "wallet": "{sex, select, f {لو رفضت أو ما ردت، يرجع {amount} لمحفظتها في نبضي.} other {لو رفض أو ما رد، يرجع {amount} لمحفظته في نبضي.}}",
+        "card": "{sex, select, f {لو رفضت أو ما ردت، يرجع {amount} لبطاقتها ({method}) خلال 5 إلى 14 يوم عمل.} other {لو رفض أو ما رد، يرجع {amount} لبطاقته ({method}) خلال 5 إلى 14 يوم عمل.}}",
+        "tamara": "{sex, select, f {لو رفضت أو ما ردت، ينلغى {amount} من أقساط تمارا.} other {لو رفض أو ما رد، ينلغى {amount} من أقساط تمارا.}}"
+      },
+      "noteLine": "ملاحظتك: {note}",
+      "cancelNow": "ألغِ الحين",
+      "withdraw": "اسحب الاقتراح",
+      "demoTime": "{day} · {time}"
+    },
+    "cancelled": {
+      "title": "الأوقات اللي اقترحتها",
+      "expired": "انلغت الزيارة لأن {first} {sex, select, f {ما ردت} other {ما رد}} على الأوقات لين {deadline}.",
+      "declined": "انلغت الزيارة لأن {first} {sex, select, f {رفضت} other {رفض}} الأوقات اللي اقترحتها.",
+      "rowMeta": "{practitioner} · {vehicle}",
+      "refund": {
+        "wallet": "رجّعنا {amount} {sex, select, f {لمحفظتها} other {لمحفظته}} في نبضي.",
+        "card": "رجّعنا {amount} {sex, select, f {لبطاقتها} other {لبطاقته}} ({method})، {sex, select, f {توصلها} other {توصله}} خلال 5 إلى 14 يوم عمل.",
+        "tamara": "ألغينا {amount} من أقساط تمارا."
+      }
+    }
+  },
+  "toasts": {
+    "visitOffer": {
+      "sent": {
+        "title": "أرسلنا الأوقات ل{first}",
+        "body": "{sex, select, f {عندها لين {deadline} ترد. الأوقات محجوزة لها} other {عنده لين {deadline} يرد. الأوقات محجوزة له}} مع الممارس والمركبة."
+      },
+      "accepted": {
+        "title": "{first} {sex, select, f {اختارت} other {اختار}} {when}",
+        "body": "نقلنا الزيارة لهالوقت مع {pracFirst}، وأرسلنا {sex, select, f {لها} other {له}} التأكيد."
+      },
+      "declined": {
+        "title": "{first} {sex, select, f {رفضت} other {رفض}} الأوقات",
+        "wallet": "انلغت الزيارة ورجع {amount} {sex, select, f {لمحفظتها} other {لمحفظته}} في نبضي.",
+        "card": "انلغت الزيارة ويرجع {amount} على {sex, select, f {بطاقتها} other {بطاقته}} ({method}) خلال 5 إلى 14 يوم عمل.",
+        "tamara": "انلغت الزيارة وينلغى {amount} من أقساط تمارا.",
+        "none": "انلغت الزيارة، و{sex, select, f {بلغناها} other {بلغناه}}."
+      },
+      "expired": {
+        "title": "{first} {sex, select, f {ما ردت} other {ما رد}} على الأوقات",
+        "wallet": "خلص الوقت {deadline}، فانلغت الزيارة ورجع {amount} {sex, select, f {لمحفظتها} other {لمحفظته}} في نبضي.",
+        "card": "خلص الوقت {deadline}، فانلغت الزيارة ويرجع {amount} على {sex, select, f {بطاقتها} other {بطاقته}} ({method}) خلال 5 إلى 14 يوم عمل.",
+        "tamara": "خلص الوقت {deadline}، فانلغت الزيارة وينلغى {amount} من أقساط تمارا.",
+        "none": "خلص الوقت {deadline}، فانلغت الزيارة."
+      },
+      "withdrawn": {
+        "title": "سحبنا الاقتراح",
+        "body": "زيارة {first} باقية {when} مع {pracFirst}.",
+        "bodyNoPrac": "زيارة {first} باقية {when}."
+      },
+      "cancelled": {
+        "title": "انلغت زيارة {first}",
+        "wallet": "رجع {amount} {sex, select, f {لمحفظتها} other {لمحفظته}} في نبضي، و{sex, select, f {بلغناها} other {بلغناه}}.",
+        "card": "يرجع {sex, select, f {لها} other {له}} {amount} على {sex, select, f {بطاقتها} other {بطاقته}} ({method}) خلال 5 إلى 14 يوم عمل، و{sex, select, f {بلغناها} other {بلغناه}}.",
+        "tamara": "ينلغى {amount} من أقساط تمارا، و{sex, select, f {بلغناها} other {بلغناه}}.",
+        "none": "{sex, select, f {بلغناها} other {بلغناه}}، و{pracFirst} والمركبة {vehicle} رجعوا متاحين.",
+        "noneNoVehicle": "{sex, select, f {بلغناها} other {بلغناه}}، و{pracFirst} رجع متاح.",
+        "noneNoPrac": "{sex, select, f {بلغناها} other {بلغناه}}.",
+        "tooLate": "رجع {amount} {sex, select, f {لمحفظتها} other {لمحفظته}} في نبضي، و{sex, select, f {بلغناها} other {بلغناه}}. {pracFirst} رجع متاح."
+      }
+    }
+  },
+  "detail": {
+    "timeline": {
+      "offerSent": "اقترحنا {sex, select, f {عليها} other {عليه}} {n, plural, one {وقت ثاني} two {وقتين ثانيين} other {{n} أوقات ثانية}}",
+      "awaitingPatient": "بانتظار رد {first}",
+      "until": "لين {deadline}",
+      "offerAccepted": "{first} {sex, select, f {اختارت} other {اختار}} {when}",
+      "offerDeclined": "{first} {sex, select, f {رفضت} other {رفض}} الأوقات المقترحة",
+      "offerExpired": "{first} {sex, select, f {ما ردت} other {ما رد}} لين {deadline}",
+      "offerWithdrawn": "سحبنا الاقتراح ورجعت الزيارة مثل ما كانت"
+    }
+  }
+}

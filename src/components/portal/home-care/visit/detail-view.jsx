@@ -11,6 +11,13 @@
 // v1.2 (brief §7.6): «المركبة» card (vehicle-card.jsx) after the Timeline (1440) / after the Practitioner card (768:
 // the two columns become `contents` below lg and the cards take an order); Send card Info «الرابط يوريها نوع المركبة
 // ولوحتها…» (Q6) above «أرسل الرابط»; ?changeVehicle=1 (or the visit id) opens Change vehicle (notification deep link).
+// v1.3 (brief §7.4–7.5): «ألغِ الزيارة» opens the Cancel-with-options dialog (VisitCancelOptionsDialog). A visit waiting for
+// the patient (status awaiting-patient, open timeOffer) swaps the Map card for «الأوقات اللي اقترحتها» (WaitingOfferCard,
+// B 2092:20070) with «ألغِ الحين» (dialog mode cancel-now) / «اسحب الاقتراح» (WithdrawOfferAlert) + the demo-only
+// «جرّب رد المريض» controls; the page-top actions are hidden in that state (as drawn). Roles without the
+// offer-time-visit flow (doctor, field, …) keep the Map card with the status badge only. A visit cancelled after the
+// patient declined / didn't reply shows OfferOutcomeCard. Timeline: offer steps from the activity («اقترحنا عليه 3 أوقات
+// ثانية · 4 رجب · 10:40 ص · سارة العتيبي», «بانتظار رد سعود · لين اليوم 12:30 م» current).
 import * as React from 'react'
 import { useLocale, useTranslations } from 'next-intl'
 import { cn } from '@/lib/utils'
@@ -32,7 +39,15 @@ import { SendToPatient } from '@/components/portal/send-to-patient'
 import { VisitTimeline } from '@/components/portal/visit-timeline'
 import { MapPlaceholder, PractitionerAvatar, VisitStatusBadge } from '@/components/portal/home-care/shared'
 import { AssignDialog } from '@/components/portal/home-care/dispatch/assign-dialog'
-import { CancelVisitAlert, MessageDialog, SubstituteDialog, useCallPractitioner, useSendTrackingLink } from './overlays'
+import { MessageDialog, SubstituteDialog, useCallPractitioner, useSendTrackingLink } from './overlays'
+import { VisitCancelOptionsDialog, useVisitToasts } from './cancel-options-dialog'
+import { WithdrawOfferAlert } from './withdraw-offer-alert'
+import { OfferOutcomeCard, WaitingOfferCard } from './offer-card'
+import { useOfferFormat } from './offer-format'
+import { OfferDemoControls } from '@/components/portal/offer-demo-controls'
+import { notify } from '@/components/nabdi/notify'
+import { usePageContext } from '@/components/portal/pages/page-context'
+import { allowed } from '@/components/portal/pages/route-top'
 import { useChannelList, useChannelRows, useNames } from './format'
 import { VisitVehicleCard } from './vehicle-card'
 import { usePathname, useRouter } from '@/i18n/navigation'
@@ -78,11 +93,13 @@ function useReasonText(patientSex) {
 
 /* ---------------- Page top ---------------- */
 
-function VisitTop({ visit, reasons, onCancel, onSubstitute, onAssign }) {
+function VisitTop({ visit, reasons, onCancel, onSubstitute, onAssign, waiting = false }) {
   const top = useRouteTop({ crumbLabel: visit.id })
   const tv = useTranslations('homeCare.visits')
   const why = useReasonText(sexOf(visit.patient))
   if (!top) return null
+  // v1.3: the waiting state has no page-top actions (B 2092:20070, "tabs row hidden"): the card carries them.
+  if (waiting) return <PageCrumbs items={top.crumbs} />
   const base = top.actions ?? {}
   const secondary = base.secondary && {
     ...base.secondary,
@@ -152,11 +169,40 @@ function MapCard({ detail }) {
 
 /* ---------------- Timeline ---------------- */
 
+const OFFER_EVENTS = ['offer-sent', 'offer-accepted', 'offer-declined', 'offer-expired', 'offer-withdrawn']
+
+/**
+ * v1.3: the domain steps (timelineSteps) + the offer events of the activity, after «توزّعت» in time order. Waiting for
+ * the patient: «بانتظار رد …» is the current step and the drive steps (left / on the way) drop out until there is a time
+ * (B 2092:20070 draws requested · assigned · suggested · waiting · arrived · confirmed · done).
+ */
+function withOfferSteps(detail) {
+  const { visit, timeline = [], offer } = detail
+  const actors = offer?.actors ?? {}
+  const activity = visit.activity ?? []
+  const assignedBy = [...activity].reverse().find((a) => a.type === 'assigned')
+  let steps = timeline.map((s) => (s.key === 'assigned' && assignedBy?.by && !s.auto ? { ...s, by: actors[assignedBy.by] ?? null } : s))
+  const events = activity
+    .filter((a) => OFFER_EVENTS.includes(a.type))
+    .map((a, i) => ({ key: a.type, id: `${a.type}-${i}`, state: 'done', at: a.at, by: actors[a.by] ?? null, count: a.count, to: a.to, deadline: a.deadline }))
+  const waiting = visit.status === 'awaiting-patient' && offer?.status === 'open'
+  if (!events.length && !waiting) return steps
+  if (waiting) {
+    steps = steps.filter((s) => s.key !== 'left' && s.key !== 'on-the-way').map((s) => (s.state === 'current' ? { ...s, state: 'upcoming' } : s))
+    events.push({ key: 'offer-waiting', id: 'offer-waiting', state: 'current', deadline: offer.deadline })
+  }
+  const at = steps.findIndex((s) => s.key === 'assigned')
+  const cut = at >= 0 ? at + 1 : Math.min(1, steps.length)
+  return [...steps.slice(0, cut), ...events, ...steps.slice(cut)]
+}
+
 function TimelineCard({ detail }) {
   const t = useTranslations('homeCare.detail.timeline')
   const locale = useLocale()
   const n = useNames()
-  const { visit, timeline } = detail
+  const fo = useOfferFormat(String(detail.now ?? '').slice(0, 10))
+  const { visit } = detail
+  const timeline = withOfferSteps(detail)
   const prac = visit.practitioner
   const sex = sexOf(visit.patient)
   const ps = sexOf(prac)
@@ -172,7 +218,32 @@ function TimelineCard({ detail }) {
         break
       case 'assigned':
         title = prac && s.state !== 'current' ? t('assigned', { name: n.full(prac.name) }) : t('assignedPending')
-        sub = s.at ? [dated(s.at), s.auto ? t('auto') : null].filter(Boolean).join(' · ') : null
+        sub = s.at ? [dated(s.at), s.auto ? t('auto') : s.by ? n.full(s.by) : null].filter(Boolean).join(' · ') : null
+        break
+      // v1.3 offer steps (B 2092:20070 timeline; actor in the meta line).
+      case 'offer-sent':
+        title = t('offerSent', { sex, n: s.count ?? 0 })
+        sub = [dated(s.at), s.by ? n.full(s.by) : null].filter(Boolean).join(' · ')
+        break
+      case 'offer-waiting':
+        title = t('awaitingPatient', { first: n.first(detail.patient?.name ?? visit.patient?.name) })
+        sub = t('until', { deadline: fo.deadlineLong(s.deadline) })
+        break
+      case 'offer-accepted':
+        title = t('offerAccepted', { first: n.first(detail.patient?.name ?? visit.patient?.name), sex, when: s.to ? fo.when(s.to.date, s.to.time) : '' })
+        sub = dated(s.at)
+        break
+      case 'offer-declined':
+        title = t('offerDeclined', { first: n.first(detail.patient?.name ?? visit.patient?.name), sex })
+        sub = dated(s.at)
+        break
+      case 'offer-expired':
+        title = t('offerExpired', { first: n.first(detail.patient?.name ?? visit.patient?.name), sex, deadline: fo.deadline(s.deadline ?? s.at) })
+        sub = dated(s.at)
+        break
+      case 'offer-withdrawn':
+        title = t('offerWithdrawn')
+        sub = [dated(s.at), s.by ? n.full(s.by) : null].filter(Boolean).join(' · ')
         break
       case 'left':
         title = t('left', { prac: ps, sex })
@@ -205,7 +276,7 @@ function TimelineCard({ detail }) {
       default:
         title = s.key
     }
-    return { key: s.key, state: s.state, title, sub }
+    return { key: s.id ?? s.key, state: s.state, title, sub }
   })
   return (
     <Card data-tour="visit-timeline" className="gap-4 md:p-6">
@@ -466,20 +537,48 @@ export function VisitDetailView({ detail }) {
     patient: detail.patient ?? detail.visit.patient,
   }
   const set = (k) => (o) => setOpen(o ? k : null)
+  // v1.3 offer state + roles (Suggest / Cancel / Withdraw: admin + coordinator; others see the badge only).
+  const { role } = usePageContext()
+  const canOffer = allowed(role, { flow: 'offer-time-visit' })
+  const today = String(detail.now ?? '').slice(0, 10)
+  const offer = detail.offer?.id ? detail.offer : null
+  const waiting = visit.status === 'awaiting-patient' && offer?.status === 'open'
+  const outcome = visit.status === 'cancelled' && ['declined', 'expired'].includes(offer?.status)
+  const toasts = useVisitToasts(today)
+  const fo = useOfferFormat(today)
+  const practitioners = Object.fromEntries((offer?.times ?? []).map((o) => [o.practitionerId, o.practitioner]))
+  const onAnswered = (json) => {
+    const [title, body] = toasts.answered(visit, json, { offer, practitioners, method: offer?.money?.method })
+    notify[json?.toast === 'accepted' ? 'success' : 'info'](title, { description: body })
+  }
+  const mainCard = waiting && canOffer ? (
+    <WaitingOfferCard visit={visit} offer={offer} now={detail.now} today={today} canAct={canOffer} onCancelNow={() => setOpen('cancel')} onWithdraw={() => setOpen('withdraw')}>
+      <OfferDemoControls
+        offerId={offer.id}
+        sex={visit.patient?.sex === 'f' ? 'f' : 'm'}
+        times={offer.times.map((o) => ({ label: `${fo.day(o.date)} · ${fo.time(o.time)}` }))}
+        onAnswered={onAnswered}
+      />
+    </WaitingOfferCard>
+  ) : outcome ? (
+    <OfferOutcomeCard visit={visit} offer={offer} today={today} />
+  ) : (
+    <MapCard detail={detail} />
+  )
   const closeVehicle = (o) => {
     setOpen(o ? 'vehicle' : null)
     if (!o && search?.get('changeVehicle')) router.replace(pathname, { scroll: false })
   }
   return (
     <>
-      <VisitTop visit={visit} reasons={detail.reasons} onCancel={() => setOpen('cancel')} onSubstitute={() => setOpen('substitute')} onAssign={detail.assign ? () => setOpen('assign') : undefined} />
+      <VisitTop visit={visit} waiting={waiting} reasons={detail.reasons} onCancel={() => setOpen('cancel')} onSubstitute={() => setOpen('substitute')} onAssign={detail.assign ? () => setOpen('assign') : undefined} />
       <PendingAlert detail={detail} />
       <SubstituteEndedAlert detail={detail} />
       {/* Below lg both columns become `contents`: Map · Timeline · Patient · Practitioner · Vehicle · Send (Figma 2027:3486). */}
       <div className="flex min-w-0 flex-col gap-4 lg:flex-row lg:items-start">
         <div className="contents lg:flex lg:min-w-0 lg:flex-1 lg:flex-col lg:gap-4">
           <div className="min-w-0 max-lg:order-1">
-            <MapCard detail={detail} />
+            {mainCard}
           </div>
           <div className="min-w-0 max-lg:order-2">
             <TimelineCard detail={detail} />
@@ -499,7 +598,8 @@ export function VisitDetailView({ detail }) {
         </div>
       </div>
       <SubstituteDialog visit={visit} open={open === 'substitute'} onOpenChange={set('substitute')} />
-      <CancelVisitAlert visit={visit} open={open === 'cancel'} onOpenChange={set('cancel')} />
+      <VisitCancelOptionsDialog visit={visit} today={today} open={open === 'cancel'} mode={waiting ? 'cancel-now' : 'choose'} onOpenChange={(o) => !o && setOpen(null)} />
+      {waiting && <WithdrawOfferAlert visit={visit} today={today} open={open === 'withdraw'} onOpenChange={set('withdraw')} />}
       {detail.assign && <AssignDialog key={detail.assign.id} row={detail.assign} open={open === 'assign'} onClose={() => setOpen(null)} />}
       <MessageDialog visit={visit} open={open === 'message'} onOpenChange={set('message')} />
       {canChangeVehicle && (

@@ -146,7 +146,7 @@ export function ListView({ data, filters, serverNow }) {
       : [
           { key: 'open', label: tl('menu.open'), icon: 'eye', onSelect: () => router.push(`/bookings/${r.id}`) },
           { key: 'reschedule', label: tl('menu.reschedule'), icon: 'calendar', disabled: !open || !canChange, onSelect: () => setDialog({ kind: 'reschedule', booking: r }) },
-          { key: 'cancel', label: tl('menu.cancel'), icon: 'close-circle', variant: 'destructive', disabled: !open || !canChange, onSelect: () => setDialog({ kind: 'cancel', booking: r }) },
+          { key: 'cancel', label: tl('menu.cancel'), icon: 'close-circle', variant: 'destructive', disabled: !open || !canChange, onSelect: () => setDialog({ kind: 'cancel', booking: r }), dataTour: 'bk-cancel-item' },
         ]
     return (
       <ResponsiveMenu

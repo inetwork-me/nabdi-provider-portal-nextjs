@@ -44,7 +44,7 @@ async function Visits({ searchParams }) {
   const today = nowFor(s.settings).slice(0, 10)
   return (
     <DispatchProvider>
-      <VisitOverlaysProvider key={changeVehicle?.id ?? '-'} initialChangeVehicle={changeVehicle}>
+      <VisitOverlaysProvider key={changeVehicle?.id ?? '-'} initialChangeVehicle={changeVehicle} today={today}>
         <HomeCareDevState kind="visits">
           <HomeCareTop
             autoAssign={data.own ? 'hidden' : data.canAutoAssign ? 'ready' : 'none'}

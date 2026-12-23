@@ -9,6 +9,7 @@
 //           missed destructive · cancelled secondary
 import { useLocale, useTranslations } from 'next-intl'
 import { Badge } from '@/components/ui/badge'
+import { Icon } from '@/components/icons'
 import { PLAN_BADGE, PRAC_BADGE, SESSION_BADGE, VISIT_BADGE } from '@/lib/domain/homecare'
 import { formatHijri } from '@/lib/dates'
 
@@ -28,7 +29,13 @@ export function VisitStatusBadge({ row, status, lateMin, sex, className }) {
   if (!tone) return null
   const n = lateMin ?? row?.lateMin ?? 0
   const text = key === 'late' ? t('late', { n }) : key === 'not-home' ? t('not-home', { sex: sex ?? row?.patient?.sex ?? 'm' }) : t(key)
-  return <Tone tone={tone} status={key} className={className}>{text}</Tone>
+  // v1.3: tones with an icon (patient-reply «بانتظار رد المريض» + timer-1, B 2094:20671) draw it after the label.
+  return (
+    <Tone tone={tone} status={key} className={className}>
+      {text}
+      {tone.icon && <Icon name={tone.icon} size={12} aria-hidden="true" />}
+    </Tone>
+  )
 }
 
 /** The late badge alone («متأخر 12 دقايق»), e.g. next to a practitioner in Dispatch. Nothing when n ≤ 0. */

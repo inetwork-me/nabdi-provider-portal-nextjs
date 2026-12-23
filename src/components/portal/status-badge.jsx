@@ -5,6 +5,7 @@
 // (`status`). Case badges: <CaseStatusBadge status="draft|sent|paid" />. Works in server and client components.
 import { useTranslations } from 'next-intl'
 import { Badge } from '@/components/ui/badge'
+import { Icon } from '@/components/icons'
 import { CASE_BADGE, STATUS_BADGE, listBadgeStatus } from '@/lib/domain/bookings'
 
 /** <StatusBadge row={booking} /> or <StatusBadge status="checked-in" />. Renders nothing for an unknown status. */
@@ -16,6 +17,8 @@ export function StatusBadge({ row, status, className }) {
   return (
     <Badge variant={tone.variant} tone={tone.tone} data-status={key} className={className}>
       {t(key)}
+      {/* v1.3: «بانتظار رد المريض» draws timer-1 after the label (A 116:29268). */}
+      {tone.icon && <Icon name={tone.icon} size={12} aria-hidden="true" />}
     </Badge>
   )
 }

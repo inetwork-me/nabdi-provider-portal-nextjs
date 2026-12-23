@@ -6,7 +6,10 @@
 //   v1.2 «غيّر المركبة» (car, AR 2033:5244 / EN 2037:17999) → Change vehicle (roles with the vehicle-change flow only;
 //   assigned visits) ·
 //   «أرسل رابط التتبع» (send-2) → POST send-tracking-link on every available profile channel → toast link ·
-//   «ألغِ الزيارة» (close-circle, destructive item per map flag) → Cancel visit alert.
+//   «ألغِ الزيارة» (close-circle, destructive item per map flag) → v1.3 Cancel with options (B 2033:5250 / EN 2037:18003).
+//   v1.3 a row waiting for the patient (awaiting-patient): «اسحب الاقتراح» (refresh-2) → Withdraw alert, and the cancel
+//   item opens the dialog on «ألغِ الحين» (cancel-now). Suggest / cancel / withdraw: flow offer-time-visit (admin +
+//   coordinator); the cancel route itself is flow dispatch (same roles).
 // Items the visit's status or the role doesn't allow stay visible, disabled.
 import * as React from 'react'
 import { useTranslations } from 'next-intl'
@@ -24,6 +27,7 @@ const LIVE = ['assigned', 'on-the-way']
 
 export function VisitRowMenu({ row, vehicles = false }) {
   const tv = useTranslations('homeCare.visits')
+  const to = useTranslations('homeCare.offers')
   const router = useRouter()
   const { role } = usePageContext()
   const overlays = useVisitOverlays()
@@ -32,7 +36,8 @@ export function VisitRowMenu({ row, vehicles = false }) {
   const canSubstitute = allowed(role, { flow: 'substitute' }) && LIVE.includes(row.status) && row.substitution?.status !== 'pending'
   const canLink = (role === undefined || access(role, 'track-visit') !== 'none') && LIVE.includes(row.status)
   const canChangeVehicle = allowed(role, { flow: 'vehicle-change' }) && LIVE.includes(row.status)
-  const canCancel = allowed(role, { flow: 'dispatch' }) && ['awaiting-assignment', ...LIVE].includes(row.status)
+  const waiting = row.status === 'awaiting-patient'
+  const canCancel = allowed(role, { flow: 'dispatch' }) && allowed(role, { flow: 'offer-time-visit' }) && ['awaiting-assignment', 'awaiting-patient', ...LIVE].includes(row.status)
   // Code-side addition: an awaiting visit can be assigned from here too (same Assign dialog as Daily dispatch).
   const canAssign = allowed(role, { flow: 'dispatch' }) && row.status === 'awaiting-assignment'
 
@@ -52,7 +57,8 @@ export function VisitRowMenu({ row, vehicles = false }) {
         !canAssign && { key: 'substitute', label: tv('menu.changePractitioner'), icon: 'arrow-swap-horizontal', disabled: !canSubstitute, onSelect: () => overlays.substitute(row) },
         vehicles && { key: 'vehicle', label: tv('menu.changeVehicle'), icon: 'car', disabled: !canChangeVehicle, onSelect: () => overlays.changeVehicle(row) },
         { key: 'link', label: tv('menu.sendTracking'), icon: 'send-2', disabled: !canLink || link.pending, onSelect: sendLink },
-        { key: 'cancel', label: tv('menu.cancel'), icon: 'close-circle', variant: 'destructive', disabled: !canCancel, onSelect: () => overlays.cancel(row) },
+        waiting && { key: 'withdraw', tour: 'hv-withdraw-item', label: to('waiting.withdraw'), icon: 'refresh-2', disabled: !canCancel, onSelect: () => overlays.withdraw(row) },
+        { key: 'cancel', tour: 'hv-cancel-item', label: waiting ? to('waiting.cancelNow') : tv('menu.cancel'), icon: 'close-circle', variant: 'destructive', disabled: !canCancel, onSelect: () => overlays.cancel(row) },
       ].filter(Boolean)}
     />
   )

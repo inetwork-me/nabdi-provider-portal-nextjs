@@ -298,7 +298,7 @@ export async function expireStaleOffers(now) {
 
 // ── dialog reads (POST … { check: true }) ─────────────────────────────────────────────────────────────────────────
 /** Names of practitioners for the options list (no contacts). */
-const pracNames = (pracs, ids) => Object.fromEntries(pracs.filter((p) => ids.includes(p.id)).map((p) => [p.id, { name: p.name, nameEn: p.nameEn ?? null }]))
+const pracNames = (pracs, ids) => Object.fromEntries(pracs.filter((p) => ids.includes(p.id)).map((p) => [p.id, { name: p.name, nameEn: p.nameEn ?? null, sex: p.sex ?? 'm' }]))
 
 /**
  * Booking dialog facts: money (paid online? amount, method), block ('soon' | 'sent' | null), minutesToStart, deadline

@@ -393,7 +393,7 @@ export async function visitDetail(s, id) {
   const reasons = {
     cancel: !roleCancel ? 'role' : !['awaiting-assignment', 'assigned', 'on-the-way'].includes(status) ? 'status' : null,
     substitute: !roleSub ? 'role' : !['assigned', 'on-the-way'].includes(status) ? 'status' : pendingSub ? 'pending' : null,
-    sendLink: !roleLink ? 'role' : !['assigned', 'on-the-way'].includes(status) ? 'status' : null,
+    sendLink: !roleLink ? 'role' : !['assigned', 'awaiting-patient', 'on-the-way'].includes(status) ? 'status' : null,
   }
   const ctx = { practitioners: scopedPracs(s, data), visits: data.visits, districts: data.districts, now: nowFor(s.settings) }
   return {

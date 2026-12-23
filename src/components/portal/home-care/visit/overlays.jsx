@@ -6,7 +6,7 @@
 //   SubstituteDialog        «بدّل الممارس» (2031:4636 / EN 2037:17443): substitute + reason Selects, expected arrival,
 //                           approval note, channels from the patient's profile (no Printed, never app-only). The visit
 //                           stays with the original practitioner until the patient agrees (substitute-request).
-//   CancelVisitAlert        «تلغي زيارة …؟» (2031:4975 / EN 2037:17625): destructive AlertDialog (cancel-visit).
+//   (v1.3: the Wave 4 CancelVisitAlert is gone; cancel = VisitCancelOptionsDialog in cancel-options-dialog.jsx.)
 //   SendTrackingLinkDialog  channel picker for «أرسل رابط التتبع» outside the detail page (send-tracking-link).
 //   MessageDialog           «راسل نواف» (2035:5679 / EN 2037:18530): to the practitioner app (message).
 //   useSendTrackingLink()   → send(visit): one click, every available profile channel (row menu, map §7.5).
@@ -16,16 +16,6 @@ import { useLocale, useTranslations } from 'next-intl'
 import { pick } from '@/lib/format'
 import { useModuleAction } from '@/hooks/use-module-action'
 import { Alert, AlertTitle } from '@/components/ui/alert'
-import {
-  AlertDialog,
-  AlertDialogAction,
-  AlertDialogCancel,
-  AlertDialogContent,
-  AlertDialogDescription,
-  AlertDialogFooter,
-  AlertDialogHeader,
-  AlertDialogTitle,
-} from '@/components/ui/alert-dialog'
 import { Button } from '@/components/ui/button'
 import { Field, FieldLabel, FieldLegend, FieldSet } from '@/components/ui/field'
 import { Skeleton } from '@/components/ui/skeleton'
@@ -257,55 +247,6 @@ export function SubstituteDialog({ visit, open, onOpenChange, onDone }) {
         </ResponsiveDialogFooter>
       </ResponsiveDialogContent>
     </ResponsiveDialog>
-  )
-}
-
-/* ---------------- Cancel visit ---------------- */
-
-export function CancelVisitAlert({ visit, open, onOpenChange, onDone }) {
-  const t = useTranslations('homeCare')
-  const td = useTranslations('homeCare.dialogs.cancelVisit')
-  const n = useNames()
-  const { run, pending } = useModuleAction('homeCare')
-  if (!visit) return null
-  const sex = sexOf(visit.patient)
-  const prac = visit.practitioner
-  const confirm = async (e) => {
-    e.preventDefault()
-    const res = await run(
-      'cancel-visit',
-      { id: visit.id },
-      {
-        success: [t('toasts.cancelled'), t('toasts.cancelledDesc', { id: visit.id, sex })],
-      },
-    )
-    if (res) {
-      onOpenChange?.(false)
-      onDone?.(res)
-    }
-  }
-  return (
-    <AlertDialog open={open} onOpenChange={(o) => !pending && onOpenChange?.(o)}>
-      <AlertDialogContent size="md" tone="destructive">
-        <AlertDialogHeader>
-          <AlertDialogTitle>{td('title', { id: visit.id })}</AlertDialogTitle>
-          <AlertDialogDescription>
-            {td('desc', {
-              sex,
-              hasPrac: prac ? 'yes' : 'no',
-              name: prac ? n.first(prac.name) : '',
-              prac: sexOf(prac),
-            })}
-          </AlertDialogDescription>
-        </AlertDialogHeader>
-        <AlertDialogFooter>
-          <AlertDialogCancel disabled={pending}>{td('back')}</AlertDialogCancel>
-          <AlertDialogAction onClick={confirm} disabled={pending}>
-            {td('confirm')}
-          </AlertDialogAction>
-        </AlertDialogFooter>
-      </AlertDialogContent>
-    </AlertDialog>
   )
 }
 

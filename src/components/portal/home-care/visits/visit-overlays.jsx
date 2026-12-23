@@ -9,19 +9,20 @@
 import * as React from 'react'
 import { usePathname, useRouter } from '@/i18n/navigation'
 import { useSearchParams } from 'next/navigation'
-import { CancelVisitAlert, SubstituteDialog } from '@/components/portal/home-care/visit'
+import { SubstituteDialog, VisitCancelOptionsDialog, WithdrawOfferAlert } from '@/components/portal/home-care/visit'
 import { ChangeVehicleDialog } from '@/components/portal/home-care/vehicles/change-vehicle-dialog'
 import { AssignDialog } from '@/components/portal/home-care/dispatch/assign-dialog'
 import { useModuleAction } from '@/hooks/use-module-action'
 
-const Ctx = React.createContext({ substitute: () => {}, cancel: () => {}, changeVehicle: () => {}, assign: () => {} })
+// v1.3: .cancel(row) opens Cancel with options (a waiting row: «ألغِ الحين», mode cancel-now); .withdraw(row) «تسحب الاقتراح؟».
+const Ctx = React.createContext({ substitute: () => {}, cancel: () => {}, withdraw: () => {}, changeVehicle: () => {}, assign: () => {} })
 
 export const useVisitOverlays = () => React.useContext(Ctx)
 
 /** The slim visit Change vehicle needs ({ id, time, patient, serviceName, serviceKey }). */
 export const vehicleVisit = (row) => (row ? { id: row.id, time: row.time, patient: row.patient, serviceName: row.serviceName, serviceKey: row.serviceKey } : null)
 
-export function VisitOverlaysProvider({ children, initialChangeVehicle = null }) {
+export function VisitOverlaysProvider({ children, initialChangeVehicle = null, today }) {
   const [state, setState] = React.useState(() => (initialChangeVehicle ? { kind: 'changeVehicle', row: initialChangeVehicle } : { kind: null, row: null }))
   const router = useRouter()
   const pathname = usePathname()
@@ -32,6 +33,7 @@ export function VisitOverlaysProvider({ children, initialChangeVehicle = null })
     () => ({
       substitute: (row) => setState({ kind: 'substitute', row }),
       cancel: (row) => setState({ kind: 'cancel', row }),
+      withdraw: (row) => setState({ kind: 'withdraw', row }),
       changeVehicle: (row) => setState({ kind: 'changeVehicle', row }),
       assign: async (row) => {
         try {
@@ -62,7 +64,14 @@ export function VisitOverlaysProvider({ children, initialChangeVehicle = null })
       {state.row && (
         <>
           <SubstituteDialog visit={state.row} open={state.kind === 'substitute'} onOpenChange={close} />
-          <CancelVisitAlert visit={state.row} open={state.kind === 'cancel'} onOpenChange={close} />
+          <VisitCancelOptionsDialog
+            visit={state.row}
+            today={today}
+            mode={state.row.status === 'awaiting-patient' ? 'cancel-now' : 'choose'}
+            open={state.kind === 'cancel'}
+            onOpenChange={close}
+          />
+          {state.row.status === 'awaiting-patient' && <WithdrawOfferAlert visit={state.row} today={today} open={state.kind === 'withdraw'} onOpenChange={close} />}
           <ChangeVehicleDialog visit={vehicleVisit(state.row)} open={state.kind === 'changeVehicle'} onOpenChange={close} />
         </>
       )}
