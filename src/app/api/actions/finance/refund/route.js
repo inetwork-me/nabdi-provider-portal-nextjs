@@ -4,6 +4,7 @@ import { assertRefundable, findInvoice, isRefundReason, refundAndTell } from '@/
 import { contractRates } from '@/lib/server/contract'
 import { breakdown } from '@/lib/domain/commission'
 import { etaKeyOf, gatewayOf, refundPlan } from '@/lib/domain/finance'
+import { DESTINATIONS } from '@/lib/domain/time-offer'
 
 /**
  * POST (flow refund) — Refund dialog «استرداد» on an invoice (map §7.4, D4).
@@ -15,6 +16,8 @@ import { etaKeyOf, gatewayOf, refundPlan } from '@/lib/domain/finance'
  * 409 paymentFailed (no money taken) / fullyRefunded. Held money is taken first and costs the provider 0; the
  * confirmed part comes off the settlement of this week (commission returned pro rata, fee kept). Credit note CN-…;
  * the patient is told on the profile channels.
+ * v1.3: optional destination 'wallet' (Nabdi wallet, done right away) | 'original' (default: the card / Tamara, 5 to 14
+ * working days); anything else → 422 destinationRequired. Stored on the refund row (Finance destination line).
  */
 export const POST = actionRoute('refund', async ({ body, now, branchIds, user }) => {
   const { payment } = await findInvoice(body.invoiceId, branchIds)
@@ -32,8 +35,10 @@ export const POST = actionRoute('refund', async ({ body, now, branchIds, user })
   check(isRefundReason(body.reason), 'reasonRequired')
   check(shortText(body.note, 500))
   if (body.reason === 'other') check(typeof body.note === 'string' && body.note.trim().length > 0, 'noteRequired')
+  const destination = body.destination ?? undefined
+  check(destination === undefined || DESTINATIONS.includes(destination), 'destinationRequired')
   const amount = body.kind === 'full' ? rest : body.amountHalalas
   if (body.kind === 'partial') check(Number.isInteger(amount) && amount > 0 && amount <= rest, 'amountRange', 422, { max: rest })
-  const out = await refundAndTell(payment, amount, { now, reason: body.reason, note: body.note?.trim() || null, by: user.id, kind: body.kind, causedBy: 'provider' })
+  const out = await refundAndTell(payment, amount, { now, reason: body.reason, note: body.note?.trim() || null, by: user.id, kind: body.kind, causedBy: 'provider', destination })
   return { refund: out.refund, creditNote: out.creditNote, invoice: out.invoice, effect: out.effect, channels: out.channels }
 }, { module: 'finance' })
