@@ -2335,14 +2335,15 @@
     "doneAt": null,
     "cancelledAt": "2026-12-13T08:30:00+03:00",
     "cancelReason": "practitioner-away",
-    "cancelledBy": "patient",
+    "cancelledBy": null,
     "refund": {
       "auto": true,
       "reason": "provider-caused",
       "amountHalalas": 30000,
       "status": "refunding",
       "at": "2026-12-13T08:30:00+03:00",
-      "destination": "original"
+      "destination": "original",
+      "method": "mada"
     },
     "money": {
       "status": "refunded",

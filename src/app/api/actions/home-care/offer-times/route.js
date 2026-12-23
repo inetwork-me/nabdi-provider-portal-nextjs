@@ -1,4 +1,5 @@
 import { actionRoute } from '@/lib/server/actions'
+import { ActionError } from '@/lib/server/http'
 import { findVisit } from '@/lib/server/homecare-actions'
 import { offerVisitTimes, offerVisitCheck } from '@/lib/server/time-offer-actions'
 
@@ -12,5 +13,9 @@ import { offerVisitTimes, offerVisitCheck } from '@/lib/server/time-offer-action
 export const POST = actionRoute('offer-time-visit', async ({ body, s, now, branchIds, access }) => {
   const v = await findVisit(body.id, { s, branchIds, access })
   if (body.check) return offerVisitCheck(v, { now })
+  // A new suggestion is not a finishing action (review S10): refused when Home care is off or closing at the branch.
+  // Withdraw / cancel / the patient's answer stay open so an existing offer still finishes.
+  const closing = (s.closingBranches?.['home-care'] ?? []).some((b) => b.id === v.branchId)
+  if (closing || (s.hiddenModules ?? []).includes('home-care')) throw new ActionError('forbidden', 403)
   return offerVisitTimes(v, body, { now, user: s.user })
-}) // finishing action, not module-gated (an open offer still finishes when Home care closes at the branch)
+})

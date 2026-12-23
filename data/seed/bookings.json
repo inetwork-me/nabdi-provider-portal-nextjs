@@ -24640,7 +24640,7 @@
       "answeredAt": "2026-12-13T09:20:00+03:00",
       "answer": null
     },
-    "cancelledBy": "patient",
+    "cancelledBy": null,
     "cancelReason": "doctor-away",
     "cancelNote": null
   }

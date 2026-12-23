@@ -16,7 +16,7 @@ import { addDays } from '@/lib/dates'
 import {
   AWAITING_PATIENT, BEFORE_MIN, BOOKING_REASONS, VISIT_REASONS, DESTINATIONS, newOffer, nextOfferId, linkCode, offerLink, validTimes,
   suggestBlock, acceptBooking, acceptVisit, withdrawOffer, endOffer, offerDue, refundEtaKey, checkVisitOption, startOf, minutesToStart,
-  offerDeadline, visitOptions, defaultChecked,
+  offerDeadline, offerEarliestMs, visitOptions, defaultChecked,
 } from '@/lib/domain/time-offer'
 
 /**
@@ -89,7 +89,7 @@ async function takenBookingTimes(b, times, now) {
     const want = { doctorId: b.doctorId, startsAt: t.startsAt, durationMin: b.durationMin ?? 30, ignoreId: b.id }
     const closed = closedReason(ctx, { date: dayOf(t.startsAt), doctorId: b.doctorId, clinicId: b.clinicId ?? null })
     const slot = ['closed', 'holiday', 'leave'].includes(closed) ? null : offeredSlot(rows, now, { ...want, clinicId: b.clinicId ?? null }, ctx)
-    const soon = Date.parse(t.startsAt) < Date.parse(now) + BEFORE_MIN * MIN
+    const soon = Date.parse(t.startsAt) < offerEarliestMs(startOf(b), now)
     if (soon || !slot || slot.disabled || slotTaken(rows, want)) out.push(i)
   })
   return out
@@ -143,7 +143,7 @@ export async function cancelBookingWith(b, { now, by, reason = null, note = null
     const closed = x.timeOffer?.status === 'open' ? endOffer(x, after ?? 'cancelled', now) : x
     const ev = after ? [activity(`offer-${after}`, now, 'patient', after === 'expired' ? { deadline: x.timeOffer?.deadline ?? null } : {})] : []
     return {
-      ...closed, status: 'cancelled', cancelledAt: now, cancelledBy: after ? 'patient' : by, cancelReason: reason ?? x.timeOffer?.reason ?? null, cancelNote: note ?? null,
+      ...closed, status: 'cancelled', cancelledAt: now, cancelledBy: after ? null : by, cancelReason: reason ?? x.timeOffer?.reason ?? null, cancelNote: note ?? null,
       activity: [...x.activity, ...ev, activity('cancelled', now, after ? null : by, { reason: reason ?? x.timeOffer?.reason ?? null, note, destination: money.destination, etaKey: money.etaKey, refundHalalas: money.amountHalalas, channels, after })],
     }
   })
@@ -206,7 +206,7 @@ export async function cancelVisitWith(v, { now, by, reason = null, note = null, 
     const closed = x.timeOffer?.status === 'open' ? endOffer(x, after ?? 'cancelled', now) : x
     const ev = after ? [act(`offer-${after}`, now, 'patient', after === 'expired' ? { deadline: x.timeOffer?.deadline ?? null } : {})] : []
     return {
-      ...closed, status: 'cancelled', cancelledAt: now, cancelledBy: after ? 'patient' : by, cancelReason: reason ?? x.timeOffer?.reason ?? 'provider', cancelNote: note ?? null,
+      ...closed, status: 'cancelled', cancelledAt: now, cancelledBy: after ? null : by, cancelReason: reason ?? x.timeOffer?.reason ?? 'provider', cancelNote: note ?? null,
       refund, money: moneyClosed(x, rates), substitution: withdrawSub(x, now),
       activity: [...(x.activity ?? []), ...ev, act('cancelled', now, after ? null : by, { refundHalalas: money.amountHalalas, reason: reason ?? x.timeOffer?.reason ?? null, destination: money.destination, etaKey: money.etaKey, after })],
     }
@@ -227,19 +227,19 @@ export async function findOffer(offerId) {
 
 const NOTIFY_KIND = { booking: { accepted: 'offer-accepted', declined: 'offer-declined', expired: 'offer-expired' }, visit: { accepted: 'visit-offer-accepted', declined: 'visit-offer-declined', expired: 'visit-offer-expired' } }
 async function notifyProvider(kind, how, row, { now, money = null, index = null }) {
-  await addNotification({ kind: NOTIFY_KIND[kind][how], ref: row.id, branchId: row.branchId, data: { patientId: row.patientId, index, amountHalalas: money?.amountHalalas ?? 0, destination: money?.destination ?? null, etaKey: money?.etaKey ?? null, at: now } }, { now })
+  await addNotification({ kind: NOTIFY_KIND[kind][how], ref: row.id, branchId: row.branchId, data: { patientId: row.patientId, index, amountHalalas: money?.amountHalalas ?? 0, destination: money?.destination ?? null, etaKey: money?.etaKey ?? null, method: money?.method ?? null, at: now } }, { now })
 }
 
 /**
  * answer: an index (0–2) = picked that time · 'decline' · 'expire' (the demo «خلّه ينتهي»: the same as the expiry job,
- * stamped at the deadline). → { kind, booking | visit, toast, money? }.
+ * stamped now: the demo clock stays fixed, so nothing lands in the future; review S4). → { kind, booking | visit, toast, money? }.
  */
 export async function answerOffer(offerId, answer, { now }) {
   const hit = await findOffer(offerId)
   check(hit, 'notFound')
   const { kind, row } = hit
   check(row.timeOffer.status === 'open' && row.status === AWAITING_PATIENT, 'offerClosed', 409)
-  if (answer === 'expire') return expireOne(kind, row, row.timeOffer.deadline)
+  if (answer === 'expire') return expireOne(kind, row, now)
   check(Date.parse(now) < Date.parse(row.timeOffer.deadline), 'offerClosed', 409)
   if (answer === 'decline') {
     const r = kind === 'booking' ? await cancelBookingWith(row, { now, by: null, destination: row.timeOffer.refundDestination, after: 'declined' }) : await cancelVisitWith(row, { now, by: null, destination: row.timeOffer.refundDestination, after: 'declined' })
@@ -251,7 +251,8 @@ export async function answerOffer(offerId, answer, { now }) {
   if (kind === 'booking') {
     const t = row.timeOffer.times[answer]
     const taken = slotTaken([...(await readCollection('bookings')), ...(await readCollection('requests'))].filter((x) => x.id !== row.id), { doctorId: row.doctorId, startsAt: t.startsAt, durationMin: row.durationMin ?? 30 })
-    check(!taken, 'slotTaken', 409)
+    // A time that has already passed can't be taken (review B1).
+    check(!taken && Date.parse(t.startsAt) > Date.parse(now), 'slotTaken', 409)
     const channels = await sendPatient('time-offer-accepted', patient, { ref: row.id, at: now, offerId, startsAt: t.startsAt })
     const booking = await patchRow('bookings', row.id, (x) => ({ ...acceptBooking(x, answer, now), activity: [...x.activity, activity('offer-accepted', now, 'patient', { index: answer, from: x.startsAt, to: t.startsAt, channels })] }))
     await notifyProvider(kind, 'accepted', booking, { now, index: answer })
@@ -308,7 +309,7 @@ export async function offerBookingCheck(s, b, { now }) {
   const patient = await patientOf(b.patientId)
   return {
     money: await moneyOf('booking', b), block: suggestBlock(b, now), minutesToStart: minutesToStart(b, now), deadline: offerDeadline(startOf(b), now),
-    earliest: riyadhIso(Date.parse(now) + BEFORE_MIN * MIN), channels: patientChannels(patient), offer: b.timeOffer ?? null,
+    earliest: riyadhIso(offerEarliestMs(startOf(b), now)), channels: patientChannels(patient), offer: b.timeOffer ?? null,
   }
 }
 

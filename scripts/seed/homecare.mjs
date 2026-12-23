@@ -470,8 +470,8 @@ upcoming.forEach(({ p, s }, i) => {
   V({ id: 'NB-HV-4862', date: D5, time: '12:00', patient: 'rakanT', svc: 'sample', pr: 'pr-nawaf', status: 'assigned', payment: 'clinic', paid: false, code: '730452', createdAt: at(D4, '10:10'), assignedAt: at(D4, '10:15'), filled: true })
   const sent = at(R(3), '08:30')
   const a = V({ id: 'NB-HV-4863', date: D5, time: '09:00', patient: 'amalH', svc: 'nursing', pr: 'pr-mona', status: 'cancelled', code: '730460', createdAt: at(R(2), '20:40'), assignedAt: at(R(2), '21:00'),
-    cancelledAt: at(D4, '08:30'), cancelReason: 'practitioner-away', cancelledBy: 'patient',
-    refund: { auto: true, reason: 'provider-caused', amountHalalas: 30000, status: 'refunding', at: at(D4, '08:30'), destination: 'original' }, filled: true })
+    cancelledAt: at(D4, '08:30'), cancelReason: 'practitioner-away', cancelledBy: null,
+    refund: { auto: true, reason: 'provider-caused', amountHalalas: 30000, status: 'refunding', at: at(D4, '08:30'), destination: 'original', method: 'mada' }, filled: true })
   a.timeOffer = {
     id: 'TO-0005', createdAt: sent, createdBy: 'u-sarah', deadline: at(D4, '08:30'),
     times: [{ date: D5, time: '15:00', practitionerId: 'pr-mona', vehicleCode: 'HC-01', eta: '14:55' }, { date: addDays(D4, 2), time: '09:00', practitionerId: 'pr-yasser', vehicleCode: 'HC-06', eta: '08:55' }],

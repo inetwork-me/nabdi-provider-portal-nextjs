@@ -107,7 +107,7 @@ export function OfferCard({ booking: b, serverNow, onWithdraw, onCancelNow, clas
           </GatedButton>
         </div>
       )}
-      <OfferDemoControls offerId={offer.id} times={offer.times.map((x) => ({ label: f.whenShort(x.startsAt) }))} sex={sex} onAnswered={(json) => toast(json, b)} />
+      {canAct && <OfferDemoControls offerId={offer.id} times={offer.times.map((x) => ({ label: f.whenShort(x.startsAt) }))} sex={sex} onAnswered={(json) => toast(json, b)} />}
     </Card>
   )
 }

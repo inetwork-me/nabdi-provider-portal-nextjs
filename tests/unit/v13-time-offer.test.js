@@ -3,6 +3,7 @@ import { describe, it, expect } from 'vitest'
 import { readFileSync } from 'node:fs'
 import path from 'node:path'
 import {
+  offerEarliestMs,
   offerDeadline, suggestBlock, refundEtaKey, offerLive, offerDue, offerLeft, newOffer, acceptBooking, acceptVisit, withdrawOffer,
   endOffer, visitOptions, defaultChecked, validTimes, linkCode, nextOfferId, holdIds, withBookingHolds, withVisitHolds,
 } from '@/lib/domain/time-offer'
@@ -124,5 +125,17 @@ describe('visit options (Q6) on the seed', () => {
     const checked = defaultChecked(opts)
     expect(checked.filter(Boolean).length).toBeLessThanOrEqual(3)
     opts.forEach((o, i) => o.coverage === 'late' && expect(checked[i]).toBe(false))
+  })
+})
+
+describe('review B1: every suggested time is still ahead when the patient answers', () => {
+  it('earliest = max(now + 2 h, reply deadline)', () => {
+    const now = '2026-12-13T10:40:00+03:00'
+    // Rayan (Mon 10:00): deadline Mon 8:00 AM → nothing before it.
+    expect(offerEarliestMs('2026-12-14T10:00:00+03:00', now)).toBe(Date.parse('2026-12-14T08:00:00+03:00'))
+    // Saud (today 2:30 PM): deadline 12:30 PM is before now + 2 h (12:40 PM) → now + 2 h.
+    expect(offerEarliestMs('2026-12-13T14:30:00+03:00', now)).toBe(Date.parse('2026-12-13T12:40:00+03:00'))
+    // A booking a week away: 24 h deadline → tomorrow 10:40 AM.
+    expect(offerEarliestMs('2026-12-20T10:00:00+03:00', now)).toBe(Date.parse('2026-12-14T10:40:00+03:00'))
   })
 })

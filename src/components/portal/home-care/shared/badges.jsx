@@ -24,16 +24,20 @@ function Tone({ tone, status, className, children }) {
 /** <VisitStatusBadge row={visitRow} /> (uses row.display, row.lateMin, row.patient.sex) or status / lateMin / sex props. */
 export function VisitStatusBadge({ row, status, lateMin, sex, className }) {
   const t = useTranslations('homeCare.status')
+  const locale = useLocale()
   const key = status ?? row?.display
   const tone = VISIT_BADGE[key]
   if (!tone) return null
   const n = lateMin ?? row?.lateMin ?? 0
   const text = key === 'late' ? t('late', { n }) : key === 'not-home' ? t('not-home', { sex: sex ?? row?.patient?.sex ?? 'm' }) : t(key)
-  // v1.3: tones with an icon (patient-reply «بانتظار رد المريض» + timer-1, B 2094:20671) draw it after the label.
+  // v1.3: tones with an icon (patient-reply + timer-1) draw it on the physical left: after the label in Arabic
+  // (B 2094:20671), before it in English (Figma EN 33:13119).
+  const icon = tone.icon ? <Icon name={tone.icon} size={12} aria-hidden="true" /> : null
   return (
     <Tone tone={tone} status={key} className={className}>
+      {locale === 'en' && icon}
       {text}
-      {tone.icon && <Icon name={tone.icon} size={12} aria-hidden="true" />}
+      {locale !== 'en' && icon}
     </Tone>
   )
 }

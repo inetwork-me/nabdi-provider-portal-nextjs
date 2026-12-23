@@ -66,7 +66,7 @@ async function offerView(id, now) {
   })
   const money = open ? await moneyOf('visit', v) : { paidOnline: Boolean(v.refund?.amountHalalas), amountHalalas: v.refund?.amountHalalas ?? 0, method: null }
   const payments = !open && v.refund ? await readCollection('payments') : []
-  if (!open) money.method = payments.find((p) => p.visitId === v.id)?.method ?? null
+  if (!open) money.method = payments.find((p) => p.visitId === v.id)?.method ?? v.refund?.method ?? null
   return {
     id: o.id, status: o.status, createdAt: o.createdAt, createdBy: o.createdBy, deadline: o.deadline, note: o.note, reason: o.reason,
     refundDestination: o.refundDestination, answeredAt: o.answeredAt, answer: o.answer, times, money, actors,

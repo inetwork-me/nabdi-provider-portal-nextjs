@@ -65,6 +65,8 @@ export function BookingDetailView({ booking: b, users, serverNow }) {
   const top = useRouteTop()
   const canCheckIn = useAllowed('check-in')
   const canChange = useAllowed('reschedule-cancel')
+  // v1.3 §10: doctor / field / accountant see the status badge only, not the suggestion card.
+  const canOffer = useAllowed('offer-time-booking')
   // «أرسل التفاصيل» runs `send-details`, which the server checks on the `new-booking` flow (doctor / accountant: 403).
   const canSend = useAllowed('new-booking')
   const { run } = useBookingAction()
@@ -218,7 +220,7 @@ export function BookingDetailView({ booking: b, users, serverNow }) {
 
       <div className="flex flex-col gap-4 lg:grid lg:grid-cols-[minmax(0,1fr)_380px] lg:items-start">
         <div className="contents lg:flex lg:min-w-0 lg:flex-col lg:gap-4">
-          {waiting && <OfferCard className="order-0 lg:order-none" booking={b} serverNow={serverNow} onWithdraw={() => setDialog('withdraw')} onCancelNow={() => setDialog('cancelNow')} />}
+          {waiting && canOffer && <OfferCard className="order-0 lg:order-none" booking={b} serverNow={serverNow} onWithdraw={() => setDialog('withdraw')} onCancelNow={() => setDialog('cancelNow')} />}
           {outcome && <OfferOutcomeCard className="order-0 lg:order-none" booking={b} />}
           <Card className="order-1 gap-5 lg:order-none">
             <SectionTitle>{td('details.title')}</SectionTitle>

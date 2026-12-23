@@ -236,7 +236,8 @@ export function eligibility(prac, visit, ctx) {
   const visits = withVisitHolds(ctx.visits ?? []).filter((v) => v.holdOf !== visit.id) // v1.3: open offer holds are busy
   const districtOf = (id) => (Array.isArray(ctx.districts) ? ctx.districts.find((d) => d.id === id) : ctx.districts?.[id])
   const others = visits.filter((v) => v.id !== visit.id)
-  const load = pracLoad(prac, others, visit.date)
+  // Holds block the time (busy) but don't count as visits against the daily limit (review S8).
+  const load = pracLoad(prac, others.filter((v) => !v.hold), visit.date)
   const km = kmBetween(prac.location?.grid, districtOf(visit.districtId)?.grid)
   const base = { practitionerId: prac.id, km, inArea: (prac.areas ?? []).includes(visit.districtId), load, freeFrom: freeFrom(prac, others, visit) }
   let reason = null

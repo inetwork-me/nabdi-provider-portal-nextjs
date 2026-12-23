@@ -37,6 +37,11 @@ export const startOf = (row) => ms(row.startsAt ?? `${row.date}T${row.time}:00+0
 
 /** Deadline (ISO +03:00) = min(createdAt + 24 h, start − 2 h). */
 export const offerDeadline = (start, createdAt) => riyadhIso(Math.min(ms(createdAt) + DEADLINE_HOURS * 60 * MIN, ms(start) - BEFORE_MIN * MIN))
+/**
+ * Earliest start a suggested time may have (review B1): at least 2 h from now AND not before the reply deadline, so
+ * every time is still ahead when the patient answers (a time before the deadline could be picked after it passed).
+ */
+export const offerEarliestMs = (start, now) => Math.max(ms(now) + BEFORE_MIN * MIN, ms(offerDeadline(start, now)))
 
 /**
  * Why Suggest is disabled: 'live' (a visit already on the way / in session) · 'soon' (less than 2 h to the start) ·
@@ -151,7 +156,7 @@ export function visitOptions(visit, ctx) {
   const { vehicles = [], services = [], visits = [], now, dates = [] } = ctx
   const service = services.find((s) => s.id === visit.serviceId) ?? null
   const others = withVisitHolds(visits.filter((v) => v.id !== visit.id && v.holdOf !== visit.id))
-  const earliest = ms(now) + BEFORE_MIN * MIN
+  const earliest = offerEarliestMs(startOf(visit), now)
   const perTime = []
   for (const date of dates) {
     for (let m = DAY_FROM; m <= DAY_TO; m += 30) {
@@ -210,7 +215,7 @@ export function checkVisitOption(visit, pick, ctx, { accept = false } = {}) {
   const vehicle = (ctx.vehicles ?? []).find((v) => v.code === pick?.vehicleCode)
   if (!vehicle || typeof pick.date !== 'string' || !/^\d{2}:\d{2}$/.test(pick.time ?? '')) return null
   const t = ms(`${pick.date}T${pick.time}:00+03:00`)
-  if (Number.isNaN(t) || t <= ms(ctx.now) || (!accept && t < ms(ctx.now) + BEFORE_MIN * MIN)) return null
+  if (Number.isNaN(t) || t <= ms(ctx.now) || (!accept && t < offerEarliestMs(startOf(visit), ctx.now))) return null
   const service = (ctx.services ?? []).find((s) => s.id === visit.serviceId) ?? null
   const others = withVisitHolds((ctx.visits ?? []).filter((v) => v.id !== visit.id && v.holdOf !== visit.id))
   return tryOption(visit, { date: pick.date, time: pick.time, vehicle, practitionerId: pick.practitionerId }, { ...ctx, service, others })

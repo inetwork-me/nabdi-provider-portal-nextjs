@@ -534,7 +534,7 @@ bookings.sort((a, b) => a.startsAt.localeCompare(b.startsAt) || a.doctorId.local
   const m = B({ no: 4769, p: PT_BY.majedQ, doc: 'khalid', date: rajab(12), time: '09:30', svc: 'svc-ortho-visit', channel: 'nabdi', price: 200, status: 'cancelled',
     cancelledAt: at(D, '09:20'), code: '640149', createdAt: '2026-12-11T21:40:00+03:00' })
   m.timeOffer = offer('TO-0004', sentM, m.startsAt, [at(rajab(12), '12:00'), at(rajab(13), '10:15')], 'declined', at(D, '09:20'), { deadline: '2026-12-13T19:10:00+03:00', link: 'nabdi.sa/r/M9TC' })
-  Object.assign(m, { cancelledBy: 'patient', cancelReason: 'doctor-away', cancelNote: null })
+  Object.assign(m, { cancelledBy: null, cancelReason: 'doctor-away', cancelNote: null })
   m.activity.push({ at: sentM, type: 'offer-sent', by: 'u-sarah', count: 2, channels: ['sms', 'whatsapp', 'app'] },
     { at: at(D, '09:20'), type: 'offer-declined', by: 'patient' },
     { at: at(D, '09:20'), type: 'cancelled', by: null, reason: 'doctor-away', note: null, destination: 'wallet', etaKey: 'wallet', refundHalalas: 20000, channels: ['sms', 'whatsapp', 'app'], after: 'declined' })

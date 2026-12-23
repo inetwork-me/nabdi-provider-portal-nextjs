@@ -23,6 +23,7 @@ const { resetStore, readCollection } = await import('@/lib/server/store')
 const { getSession } = await import('@/lib/server/session')
 const { slotsForDays } = await import('@/lib/server/bookings')
 const { expireStaleOffers } = await import('@/lib/server/time-offer-actions')
+const { offerEarliestMs } = await import('@/lib/domain/time-offer')
 const { eligibility } = await import('@/lib/domain/homecare')
 const { slotTaken } = await import('@/lib/domain/bookings')
 
@@ -53,14 +54,15 @@ afterAll(async () => {
   rmSync(process.env.PP_DATA_DIR, { recursive: true, force: true })
 })
 
-/** Free slots of the booking's doctor (≥ now + 2 h) from the shared grid. */
+/** Free slots of the booking's doctor, at or after the earliest suggestable start (now + 2 h and the reply deadline). */
 async function freeTimes(id, n = 2) {
   env.role = 'admin'
   const s = await getSession()
   const b = await row('bookings', id)
   const dates = ['2026-12-14', '2026-12-15']
   const g = await slotsForDays(s, { doctorId: b.doctorId, dates, durationMin: b.durationMin ?? 30, ignoreId: b.id, branchId: b.branchId })
-  const all = dates.flatMap((d) => [...g[d].morning, ...g[d].evening]).filter((x) => !x.disabled && Date.parse(x.startsAt) > Date.parse(NOW) + 2 * 3600e3)
+  const earliest = offerEarliestMs(b.startsAt, NOW)
+  const all = dates.flatMap((d) => [...g[d].morning, ...g[d].evening]).filter((x) => !x.disabled && Date.parse(x.startsAt) >= earliest)
   // spaced 2 h apart so two picks never overlap (grid step can be shorter than the service)
   const out = []
   for (const x of all) if (out.length < n && out.every((y) => Math.abs(Date.parse(y) - Date.parse(x.startsAt)) >= 2 * 3600e3)) out.push(x.startsAt)
@@ -140,9 +142,9 @@ describe('bookings', () => {
 })
 
 describe('home care visits', () => {
-  it('(c) Saud lets it expire → cancelled at 12:30, 150.00 to his wallet', async () => {
+  it('(c) Saud lets it expire (demo: stamped now, never in the future) → cancelled, 150.00 to his wallet', async () => {
     const a = await call('patient/answer-offer', { offerId: 'TO-0002', answer: 'expire' })
-    expect(a.json).toMatchObject({ ok: true, kind: 'visit', toast: 'expired', visit: { status: 'cancelled', cancelledAt: '2026-12-13T12:30:00+03:00', timeOffer: { status: 'expired' } } })
+    expect(a.json).toMatchObject({ ok: true, kind: 'visit', toast: 'expired', visit: { status: 'cancelled', cancelledAt: NOW, timeOffer: { status: 'expired' } } })
     expect(a.json.money).toMatchObject({ amountHalalas: 15000, destination: 'wallet', etaKey: 'wallet' })
     expect((await readCollection('notifications')).some((n) => n.kind === 'visit-offer-expired' && n.ref === 'NB-HV-4814')).toBe(true)
   })

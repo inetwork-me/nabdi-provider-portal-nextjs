@@ -28,6 +28,8 @@ export function useOfferFormat(today) {
   const td = useTranslations('homeCare.offers.dialog')
   const tch = useTranslations('homeCare.offers.channels')
   const time = (hhmm) => time12(hhmm, locale)
+  // Weekday only (B 2091:20451 slot-taken title «وقت الاثنين 11:00 ص…»).
+  const weekday = (date) => (date === today ? t('visits.today') : weekdayName(date, locale, 'long'))
   const day = (date, style = 'short') => (date === today ? t('visits.today') : `${weekdayName(date, locale, style)} ${formatHijri(date, locale, { year: false })}`)
   const when = (date, time_) => (date === today ? td('today', { time: time(time_) }) : td('onDay', { day: day(date, 'long'), time: time(time_) }))
   const deadline = (iso) => (dateOfIso(iso) === today ? time(hhmmOfIso(iso)) : `${day(dateOfIso(iso))} · ${time(hhmmOfIso(iso))}`)
@@ -46,6 +48,7 @@ export function useOfferFormat(today) {
     locale,
     time,
     day,
+    weekday,
     when,
     deadline,
     deadlineLong,

@@ -244,7 +244,7 @@ export function VisitCancelOptionsDialog({ visit, open, onOpenChange, mode = 'ch
         setPicked((cur) => cur.map((p, i) => (hit.includes(i) ? false : p)))
         return
       }
-      notify.error(e.code === 'tooLate' ? suggestDesc : errorText(e.code))
+      notify.error(e.code === 'tooLate' ? (block ? suggestDesc : td('suggest.tooLateSoon')) : errorText(e.code))
     }
   }
 
@@ -337,7 +337,7 @@ export function VisitCancelOptionsDialog({ visit, open, onOpenChange, mode = 'ch
             <>
               {taken.length > 0 && takenFirst && (
                 <Alert variant="destructive" live>
-                  <AlertTitle>{td('taken.title', { dayTime: `${f.day(takenFirst.date)} ${f.time(takenFirst.time)}` })}</AlertTitle>
+                  <AlertTitle>{td('taken.title', { dayTime: `${f.weekday(takenFirst.date)} ${f.time(takenFirst.time)}` })}</AlertTitle>
                   <AlertDescription>
                     {heldLeft
                       ? td('taken.body', { pracFirst: f.first(takenPrac?.name), count: heldLeft, sex })

@@ -3,7 +3,7 @@
 //   تغيّر موعده warning-soft · بانتظار ردك warning-soft.
 // Pass a booking / request row (`row`, mapped with listBadgeStatus: in-session / done read «حضر») or a list status key
 // (`status`). Case badges: <CaseStatusBadge status="draft|sent|paid" />. Works in server and client components.
-import { useTranslations } from 'next-intl'
+import { useLocale, useTranslations } from 'next-intl'
 import { Badge } from '@/components/ui/badge'
 import { Icon } from '@/components/icons'
 import { CASE_BADGE, STATUS_BADGE, listBadgeStatus } from '@/lib/domain/bookings'
@@ -11,14 +11,16 @@ import { CASE_BADGE, STATUS_BADGE, listBadgeStatus } from '@/lib/domain/bookings
 /** <StatusBadge row={booking} /> or <StatusBadge status="checked-in" />. Renders nothing for an unknown status. */
 export function StatusBadge({ row, status, className }) {
   const t = useTranslations('bookings.status')
+  const locale = useLocale()
   const key = status ?? listBadgeStatus(row)
   const tone = STATUS_BADGE[key]
   if (!tone) return null
   return (
     <Badge variant={tone.variant} tone={tone.tone} data-status={key} className={className}>
+      {/* v1.3: «بانتظار رد المريض» draws timer-1 on the physical left: after the label in AR (18:6567), before in EN (33:13119). */}
+      {locale === 'en' && tone.icon && <Icon name={tone.icon} size={12} aria-hidden="true" />}
       {t(key)}
-      {/* v1.3: «بانتظار رد المريض» draws timer-1 after the label (A 116:29268). */}
-      {tone.icon && <Icon name={tone.icon} size={12} aria-hidden="true" />}
+      {locale !== 'en' && tone.icon && <Icon name={tone.icon} size={12} aria-hidden="true" />}
     </Badge>
   )
 }

@@ -33,7 +33,7 @@
       "ifDeclineLabel": "{sex, select, f {لو رفضت أو ما ردت} other {لو رفض أو ما رد}}، وين يرجع المبلغ؟",
       "paidHint": "{sex, select, f {دفعت} other {دفع}} {amount} أونلاين ب{method}. {sex, select, f {نبلغها} other {نبلغه}} وين رجعت.",
       "tamaraHint": "{sex, select, f {دفعت} other {دفع}} {amount} بتمارا على {n} أقساط.",
-      "channelsSuggest": "نرسل {sex, select, f {لها} other {له}} الأوقات {channels}{noEmail, select, yes { (ما {sex, select, f {عندها} other {عنده}} بريد في ملفه)} other {}}.",
+      "channelsSuggest": "نرسل {sex, select, f {لها} other {له}} الأوقات {channels}{noEmail, select, yes { (ما {sex, select, f {عندها} other {عنده}} بريد في {sex, select, f {ملفها} other {ملفه}})} other {}}.",
       "send": "أرسل الاقتراح",
       "back": "تراجع",
       "taken": {

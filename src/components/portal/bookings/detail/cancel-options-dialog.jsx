@@ -150,7 +150,8 @@ export function CancelOptionsDialog({ booking, serverNow, mode = 'options', onOp
   const suggestOff = block === 'soon' || noFree
   // Preselect once both reads are in: Suggest unless it can't be used.
   if (!cancelNow && check && slots && choice === null) setChoice(suggestOff ? 'cancel' : 'suggest')
-  if (slots && date === null && freeDays.length) setDate(freeDays[0])
+  // Wait for the check too: its earliest (deadline) can push the first free day past today (review B1).
+  if (slots && check && date === null && freeDays.length) setDate(freeDays[0])
   const ready = Boolean(check) && (cancelNow || (slots && choice))
 
   const reset = () => {
