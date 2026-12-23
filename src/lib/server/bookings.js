@@ -283,7 +283,7 @@ const slimBoardRow = (b) => ({
   ...(b.demoCode ? { demoCode: b.demoCode } : {}),
   patient: slimPatient(b.patient), doctor: slimDoctor(b.doctor),
   // v1.3: the open suggestion (waiting rows' ⋯ menu: withdraw / cancel now).
-  timeOffer: b.timeOffer ? { id: b.timeOffer.id, status: b.timeOffer.status, deadline: b.timeOffer.deadline, destination: b.timeOffer.destination ?? null } : null,
+  timeOffer: b.timeOffer ? { id: b.timeOffer.id, status: b.timeOffer.status, deadline: b.timeOffer.deadline, refundDestination: b.timeOffer.refundDestination ?? null } : null,
 })
 
 /** A List row: only the fields the List table, its ⋯ menu and the Reschedule / Cancel dialogs read. */
