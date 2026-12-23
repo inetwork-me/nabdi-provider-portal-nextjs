@@ -33,6 +33,7 @@
     "gateway": "myfatoorah",
     "gatewayRef": "MF-88300007",
     "etaKey": "card",
+    "destination": "original",
     "filled": true
   },
   {
@@ -69,6 +70,7 @@
     "gateway": "myfatoorah",
     "gatewayRef": "MF-88300038",
     "etaKey": "card",
+    "destination": "original",
     "filled": true
   },
   {
@@ -105,6 +107,7 @@
     "gateway": "myfatoorah",
     "gatewayRef": "MF-88300069",
     "etaKey": "card",
+    "destination": "original",
     "filled": true
   },
   {
@@ -140,7 +143,8 @@
     "method": "mada",
     "gateway": "myfatoorah",
     "gatewayRef": "MF-88300100",
-    "etaKey": "card"
+    "etaKey": "card",
+    "destination": "original"
   },
   {
     "id": "RF-0005",
@@ -175,7 +179,8 @@
     "method": "mada",
     "gateway": "myfatoorah",
     "gatewayRef": "MF-88409770",
-    "etaKey": "card",
+    "etaKey": "wallet",
+    "destination": "wallet",
     "filled": true
   },
   {
@@ -211,7 +216,8 @@
     "method": "mada",
     "gateway": "myfatoorah",
     "gatewayRef": "MF-88300131",
-    "etaKey": "card"
+    "etaKey": "card",
+    "destination": "original"
   },
   {
     "id": "RF-0007",
@@ -247,6 +253,7 @@
     "gateway": "myfatoorah",
     "gatewayRef": "MF-88409915",
     "etaKey": "card",
+    "destination": "original",
     "filled": true
   }
 ]

@@ -2244,6 +2244,211 @@
     "vehicleCode": "HC-03"
   },
   {
+    "id": "NB-HV-4862",
+    "branchId": "aziziyah",
+    "patientId": "p-215031",
+    "serviceId": "svc-hhc-sample",
+    "districtId": "aziziyah",
+    "date": "2026-12-14",
+    "time": "12:00",
+    "durationMin": 30,
+    "channel": "nabdi",
+    "payment": "clinic",
+    "paid": false,
+    "priceHalalas": 15000,
+    "planId": null,
+    "sessionNo": null,
+    "practitionerId": "pr-nawaf",
+    "status": "assigned",
+    "field": null,
+    "suggest": null,
+    "substitution": null,
+    "code": "730452",
+    "confirmedAt": null,
+    "doneAt": null,
+    "cancelledAt": null,
+    "cancelReason": null,
+    "cancelledBy": null,
+    "refund": null,
+    "money": {
+      "status": "held",
+      "breakdown": {
+        "gross": 15000,
+        "net": 13043,
+        "vat": 1957,
+        "commission": 1500,
+        "commissionVat": 225,
+        "commissionWithVat": 1725,
+        "paymentFee": 0,
+        "paymentFeeVat": 0,
+        "paymentFeeWithVat": 0,
+        "billedMonthly": true,
+        "earn": 13275
+      },
+      "weekStart": null,
+      "via": "monthly-invoice"
+    },
+    "note": null,
+    "trackingSentAt": null,
+    "activity": [
+      {
+        "at": "2026-12-13T10:10:00+03:00",
+        "type": "requested",
+        "by": null,
+        "channel": "nabdi"
+      },
+      {
+        "at": "2026-12-13T10:15:00+03:00",
+        "type": "assigned",
+        "by": "u-faisal-h",
+        "auto": false,
+        "practitionerId": "pr-nawaf"
+      }
+    ],
+    "createdAt": "2026-12-13T10:10:00+03:00",
+    "source": "nabdi",
+    "filled": true,
+    "vehicleCode": "HC-02"
+  },
+  {
+    "id": "NB-HV-4863",
+    "branchId": "aziziyah",
+    "patientId": "p-215032",
+    "serviceId": "svc-hhc-nursing",
+    "districtId": "aziziyah",
+    "date": "2026-12-14",
+    "time": "09:00",
+    "durationMin": 60,
+    "channel": "nabdi",
+    "payment": "online",
+    "paid": true,
+    "priceHalalas": 30000,
+    "planId": null,
+    "sessionNo": null,
+    "practitionerId": "pr-mona",
+    "status": "cancelled",
+    "field": null,
+    "suggest": null,
+    "substitution": null,
+    "code": "730460",
+    "confirmedAt": null,
+    "doneAt": null,
+    "cancelledAt": "2026-12-13T08:30:00+03:00",
+    "cancelReason": "practitioner-away",
+    "cancelledBy": "patient",
+    "refund": {
+      "auto": true,
+      "reason": "provider-caused",
+      "amountHalalas": 30000,
+      "status": "refunding",
+      "at": "2026-12-13T08:30:00+03:00",
+      "destination": "original"
+    },
+    "money": {
+      "status": "refunded",
+      "breakdown": {
+        "gross": 30000,
+        "net": 26087,
+        "vat": 3913,
+        "commission": 3000,
+        "commissionVat": 450,
+        "commissionWithVat": 3450,
+        "paymentFee": 750,
+        "paymentFeeVat": 113,
+        "paymentFeeWithVat": 863,
+        "billedMonthly": false,
+        "earn": 25687
+      },
+      "weekStart": null,
+      "via": "settlement"
+    },
+    "note": null,
+    "trackingSentAt": null,
+    "activity": [
+      {
+        "at": "2026-12-11T20:40:00+03:00",
+        "type": "requested",
+        "by": null,
+        "channel": "nabdi"
+      },
+      {
+        "at": "2026-12-11T21:00:00+03:00",
+        "type": "assigned",
+        "by": "u-faisal-h",
+        "auto": false,
+        "practitionerId": "pr-mona"
+      },
+      {
+        "at": "2026-12-12T08:30:00+03:00",
+        "type": "offer-sent",
+        "by": "u-sarah",
+        "count": 2,
+        "channels": [
+          "sms",
+          "whatsapp",
+          "email",
+          "app"
+        ]
+      },
+      {
+        "at": "2026-12-13T08:30:00+03:00",
+        "type": "offer-expired",
+        "by": "patient",
+        "deadline": "2026-12-13T08:30:00+03:00"
+      },
+      {
+        "at": "2026-12-13T08:30:00+03:00",
+        "type": "cancelled",
+        "by": null,
+        "refundHalalas": 30000,
+        "reason": "practitioner-away",
+        "destination": "original",
+        "etaKey": "card",
+        "after": "expired"
+      }
+    ],
+    "createdAt": "2026-12-11T20:40:00+03:00",
+    "source": "nabdi",
+    "filled": true,
+    "timeOffer": {
+      "id": "TO-0005",
+      "createdAt": "2026-12-12T08:30:00+03:00",
+      "createdBy": "u-sarah",
+      "deadline": "2026-12-13T08:30:00+03:00",
+      "times": [
+        {
+          "date": "2026-12-14",
+          "time": "15:00",
+          "practitionerId": "pr-mona",
+          "vehicleCode": "HC-01",
+          "eta": "14:55"
+        },
+        {
+          "date": "2026-12-15",
+          "time": "09:00",
+          "practitionerId": "pr-yasser",
+          "vehicleCode": "HC-06",
+          "eta": "08:55"
+        }
+      ],
+      "note": null,
+      "reason": "practitioner-away",
+      "reasonNote": null,
+      "refundDestination": "original",
+      "link": "nabdi.sa/r/A6HD",
+      "holds": [
+        "TO-0005:original",
+        "TO-0005:t0",
+        "TO-0005:t1"
+      ],
+      "prevStatus": "assigned",
+      "status": "expired",
+      "answeredAt": "2026-12-13T08:30:00+03:00",
+      "answer": null
+    },
+    "vehicleCode": "HC-01"
+  },
+  {
     "id": "NB-HV-4828",
     "branchId": "aziziyah",
     "patientId": "p-215007",

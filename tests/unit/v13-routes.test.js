@@ -164,18 +164,19 @@ describe('home care visits', () => {
   })
 
   it('suggest on a prepaid visit: options covered/late; send; too late for Noura (on the way)', async () => {
-    const chk = await call('home-care/offer-times', { id: 'NB-HV-4828', check: true })
+    expect((await call('home-care/offer-times', { id: 'NB-HV-4828', check: true })).json.block).toBe('plan') // care-plan session
+    const chk = await call('home-care/offer-times', { id: 'NB-HV-4862', check: true })
     expect(chk.json.ok).toBe(true)
     expect(chk.json.options.length).toBeGreaterThan(0)
     const picks = chk.json.options.filter((_, i) => chk.json.checked[i])
-    const r = await call('home-care/offer-times', { id: 'NB-HV-4828', times: picks, reason: 'practitioner-away', refundDestination: 'wallet' })
+    const r = await call('home-care/offer-times', { id: 'NB-HV-4862', times: picks, reason: 'practitioner-away' })
     expect(r.json).toMatchObject({ ok: true, toast: 'sent', visit: { status: 'awaiting-patient' } })
     expect(r.json.visit.timeOffer.times.every((t) => t.eta)).toBe(true)
     expect((await call('home-care/offer-times', { id: 'NB-HV-4821', check: true })).json.block).toBe('live')
     expect((await call('home-care/offer-times', { id: 'NB-HV-4821', times: picks })).json.error).toBe('tooLate')
-    // Cancel now on the waiting visit: money to the offer's wallet destination.
-    const c = await call('home-care/cancel-visit', { id: 'NB-HV-4828', reason: 'emergency' })
-    expect(c.json).toMatchObject({ ok: true, toast: 'cancelled.wallet', visit: { status: 'cancelled', timeOffer: { status: 'cancelled' } } })
+    // Cancel now on the waiting visit (paid at home: nothing to refund).
+    const c = await call('home-care/cancel-visit', { id: 'NB-HV-4862', reason: 'emergency' })
+    expect(c.json).toMatchObject({ ok: true, toast: 'cancelled.none', visit: { status: 'cancelled', timeOffer: { status: 'cancelled' } } })
   })
 })
 
@@ -189,7 +190,7 @@ describe('(f) roles', () => {
     expect((await call('home-care/withdraw-offer', { id: 'NB-HV-4814' }, { role: 'coordinator' })).json.ok).toBe(true)
     for (const role of ['accountant', 'doctor', 'field']) {
       expect((await call('bookings/offer-times', { id: 'NB-B-4813', check: true }, { role })).status).toBe(403)
-      expect((await call('home-care/offer-times', { id: 'NB-HV-4828', check: true }, { role })).status).toBe(403)
+      expect((await call('home-care/offer-times', { id: 'NB-HV-4862', check: true }, { role })).status).toBe(403)
     }
   })
 })

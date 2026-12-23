@@ -87,7 +87,7 @@ describe('transitions', () => {
     const a = linkCode('TO-0003')
     expect(a).toMatch(/^[A-Z2-9]{4}$/)
     expect(linkCode('TO-0003', new Set([a]))).not.toBe(a)
-    expect(nextOfferId(seed('bookings').concat(seed('visits')))).toBe('TO-0003')
+    expect(nextOfferId(seed('bookings').concat(seed('visits')))).toBe('TO-0006') // seed TO-0001…0005
   })
 })
 

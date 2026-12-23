@@ -161,6 +161,9 @@ HP('nawalA', 'نوال العنزي', 'Nawal Al-Anazi', 'f', 48, 'badr', { fille
 // 215016–215020 are Wave 2 patients, so these two take 215021–215022.
 HP('abeerQ', 'عبير القرني', 'Abeer Al-Qarni', 'f', 57, 'rawdah', { fileNo: '215021', nabdiCode: '730418', filled: ['age'] })
 HP('noufO', 'نوف العتيبي', 'Nouf Al-Otaibi', 'f', 49, 'naseem', { fileNo: '215022', nabdiCode: '730426', filled: ['age'] })
+// v1.3: Rakan (tour 37 visit) and Amal Al-Harbi (the «didn't reply» notification), 215031–215032.
+HP('rakanT', 'راكان التميمي', 'Rakan Al-Tamimi', 'm', 38, 'aziziyah', { fileNo: '215031', nabdiCode: '730434', filled: ['age'] })
+HP('amalH', 'أمل الحربي', 'Amal Al-Harbi', 'f', 46, 'aziziyah', { fileNo: '215032', nabdiCode: '730443', filled: ['age'] })
 // Filled visits of today reuse 7 Wave 2 patients (they get a district; no other field changes).
 const W2 = { naifH: ['Naif Al-Harbi', 'badr'], mahaA: ['Maha Al-Asiri', 'aziziyah'], sarahZ: ['Sarah Al-Zahrani', 'aziziyah'], badrSh: ['Badr Al-Shahrani', 'dar-baida'], sultanO: ['Sultan Al-Omari', 'mansuriyah'], faisalD: ['Faisal Al-Dosari', 'aziziyah'], rahafS: ['Rahaf Al-Sulami', 'shifa'] }
 for (const [key, [en, districtId]] of Object.entries(W2)) {
@@ -456,6 +459,29 @@ upcoming.forEach(({ p, s }, i) => {
     source: 'plan', status: 'assigned', createdAt: p.createdAt, assignedAt: p.createdAt, filled: true })
   s.visitId = id
 })
+
+// ── v1.3 Cancel with options (appended last: no earlier id / code moves).
+// NB-HV-4862 = tour 37 «اقترح موعد ثاني للزيارة» target: a single blood sample tomorrow 12:00 (Nawaf · HC-02), paid at
+// home (a prepaid one would move the drawn Finance / Dashboard «prepaid» total).
+// NB-HV-4863 = Amal Al-Harbi's notification story: she didn't answer a suggestion by 8:30 AM → cancelled, SAR 300.00
+// going back to her card (mada) in 5 to 14 working days (no payment / refund row: see finance.mjs V13_LATE).
+{
+  const D5 = addDays(D4, 1)
+  V({ id: 'NB-HV-4862', date: D5, time: '12:00', patient: 'rakanT', svc: 'sample', pr: 'pr-nawaf', status: 'assigned', payment: 'clinic', paid: false, code: '730452', createdAt: at(D4, '10:10'), assignedAt: at(D4, '10:15'), filled: true })
+  const sent = at(R(3), '08:30')
+  const a = V({ id: 'NB-HV-4863', date: D5, time: '09:00', patient: 'amalH', svc: 'nursing', pr: 'pr-mona', status: 'cancelled', code: '730460', createdAt: at(R(2), '20:40'), assignedAt: at(R(2), '21:00'),
+    cancelledAt: at(D4, '08:30'), cancelReason: 'practitioner-away', cancelledBy: 'patient',
+    refund: { auto: true, reason: 'provider-caused', amountHalalas: 30000, status: 'refunding', at: at(D4, '08:30'), destination: 'original' }, filled: true })
+  a.timeOffer = {
+    id: 'TO-0005', createdAt: sent, createdBy: 'u-sarah', deadline: at(D4, '08:30'),
+    times: [{ date: D5, time: '15:00', practitionerId: 'pr-mona', vehicleCode: 'HC-01', eta: '14:55' }, { date: addDays(D4, 2), time: '09:00', practitionerId: 'pr-yasser', vehicleCode: 'HC-06', eta: '08:55' }],
+    note: null, reason: 'practitioner-away', reasonNote: null, refundDestination: 'original', link: 'nabdi.sa/r/A6HD',
+    holds: ['TO-0005:original', 'TO-0005:t0', 'TO-0005:t1'], prevStatus: 'assigned', status: 'expired', answeredAt: at(D4, '08:30'), answer: null,
+  }
+  a.activity.push({ at: sent, type: 'offer-sent', by: 'u-sarah', count: 2, channels: ['sms', 'whatsapp', 'email', 'app'] },
+    { at: at(D4, '08:30'), type: 'offer-expired', by: 'patient', deadline: at(D4, '08:30') },
+    { at: at(D4, '08:30'), type: 'cancelled', by: null, refundHalalas: 30000, reason: 'practitioner-away', destination: 'original', etaKey: 'card', after: 'expired' })
+}
 
 // S6: one `payments` row per done visit, same collection and shape as Wave 2 (mirror of visitPayment in
 // src/lib/domain/homecare.js). NB-P-5401… by confirmation time (below Wave 2's NB-P-5531, so its numbering is untouched).

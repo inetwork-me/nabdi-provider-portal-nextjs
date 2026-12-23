@@ -276,7 +276,7 @@ B({ p: PT_BY.dana, doc: 'nouf', date: D, time: '17:00', svc: 'svc-dent-check', c
   r.timeOffer = {
     id: 'TO-0001', createdAt: sent, createdBy: 'u-sarah', deadline: at(rajab(5), '08:00'),
     times: [{ startsAt: at(rajab(5), '16:30') }, { startsAt: at(rajab(5), '18:00') }, { startsAt: at(rajab(6), '12:30') }],
-    note: null, reason: 'doctor-away', reasonNote: null, refundDestination: 'wallet', link: 'nabdi.sa/r/K7Q2',
+    note: { text: 'د. ريم عندها عملية الصبح، فاخترنا لك أوقات قريبة.', lang: 'ar' }, reason: 'doctor-away', reasonNote: null, refundDestination: 'wallet', link: 'nabdi.sa/r/K7Q2',
     holds: ['TO-0001:original', 'TO-0001:t0', 'TO-0001:t1', 'TO-0001:t2'], prevStatus: 'confirmed', status: 'open', answeredAt: null, answer: null,
   }
   r.activity.push({ at: sent, type: 'offer-sent', by: 'u-sarah', count: 3, channels: ['sms', 'whatsapp', 'app'] })
@@ -510,6 +510,34 @@ bookings.sort((a, b) => a.startsAt.localeCompare(b.startsAt) || a.doctorId.local
   const share = (c) => Math.round((all.filter((b) => b.channel === c).length * 100) / all.length)
   console.log(`Wave 7 backfill: +${added.length} bookings (NB-B-${first}…4559) · 7 days ${per.map((x) => x.length).join(' · ')} = ${all.length} · ` +
     `nabdi ${share('nabdi')}% · online ${share('online')}% · walk-in ${share('walkin')}%`)
+}
+
+// ── v1.3 Cancel with options: the notification stories (C 2026:5575). Appended last so no earlier id, code or rand()
+// draw moves. Hind picked a suggested time (45 min ago); Majed declined (SAR 200.00 back to his Nabdi wallet, refund in
+// finance.mjs). Both pay / paid as drawn; Hind pays at the clinic so no payment row shifts the NB-P numbering.
+{
+  DOC.ahmed = { id: 'u-ahmed', clinicId: 'cl-az-dent' }
+  P('hindO', 'هند العمري', 'Hind Al-Omari', 33, 'f', { fileNo: '219301', nabdiCode: '640118', email: true, visits: { count: 1, lastHijri: null } })
+  P('majedQ', 'ماجد القرني', 'Majed Al-Qarni', 44, 'm', { fileNo: '219302', nabdiCode: '640126', visits: { count: 2, lastHijri: null } })
+  const offer = (id, createdAt, startsAt, times, status, answeredAt, extra = {}) => ({
+    id, createdAt, createdBy: 'u-sarah', deadline: extra.deadline, times: times.map((s) => ({ startsAt: s })), note: null, reason: 'doctor-away', reasonNote: null,
+    refundDestination: extra.dest ?? 'wallet', link: extra.link, holds: [`${id}:original`, ...times.map((_, i) => `${id}:t${i}`)], prevStatus: 'confirmed',
+    status, answeredAt, answer: extra.answer ?? null,
+  })
+  const sentH = '2026-12-12T18:30:00+03:00'
+  const h = B({ no: 4768, p: PT_BY.hindO, doc: 'ahmed', date: rajab(6), time: '11:00', svc: 'svc-dent-check', channel: 'nabdi', payment: 'clinic', status: 'rescheduled',
+    rescheduledFrom: at(rajab(5), '12:00'), code: '640131', createdAt: '2026-12-11T20:05:00+03:00' })
+  h.timeOffer = offer('TO-0003', sentH, at(rajab(5), '12:00'), [at(rajab(6), '11:00'), at(rajab(6), '17:00')], 'accepted', at(D, '09:55'), { deadline: at(rajab(5), '10:00'), link: 'nabdi.sa/r/P4XW', answer: { index: 0 } })
+  h.activity.push({ at: sentH, type: 'offer-sent', by: 'u-sarah', count: 2, channels: ['sms', 'whatsapp', 'email', 'app'] },
+    { at: at(D, '09:55'), type: 'offer-accepted', by: 'patient', index: 0, from: at(rajab(5), '12:00'), to: at(rajab(6), '11:00'), channels: ['sms', 'whatsapp', 'email', 'app'] })
+  const sentM = '2026-12-12T19:10:00+03:00'
+  const m = B({ no: 4769, p: PT_BY.majedQ, doc: 'khalid', date: rajab(12), time: '09:30', svc: 'svc-ortho-visit', channel: 'nabdi', price: 200, status: 'cancelled',
+    cancelledAt: at(D, '09:20'), code: '640149', createdAt: '2026-12-11T21:40:00+03:00' })
+  m.timeOffer = offer('TO-0004', sentM, m.startsAt, [at(rajab(12), '12:00'), at(rajab(13), '10:15')], 'declined', at(D, '09:20'), { deadline: '2026-12-13T19:10:00+03:00', link: 'nabdi.sa/r/M9TC' })
+  Object.assign(m, { cancelledBy: 'patient', cancelReason: 'doctor-away', cancelNote: null })
+  m.activity.push({ at: sentM, type: 'offer-sent', by: 'u-sarah', count: 2, channels: ['sms', 'whatsapp', 'app'] },
+    { at: at(D, '09:20'), type: 'offer-declined', by: 'patient' },
+    { at: at(D, '09:20'), type: 'cancelled', by: null, reason: 'doctor-away', note: null, destination: 'wallet', etaKey: 'wallet', refundHalalas: 20000, channels: ['sms', 'whatsapp', 'app'], after: 'declined' })
 }
 
 // Services & prices catalog (D7, D8): file B owns list prices / durations; stored booking prices are untouched.

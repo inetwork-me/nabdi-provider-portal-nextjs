@@ -195,6 +195,42 @@
         "whatsapp": false,
         "email": false
       },
+      "offerAccepted": {
+        "portal": true,
+        "sms": false,
+        "whatsapp": true,
+        "email": false
+      },
+      "offerDeclined": {
+        "portal": true,
+        "sms": false,
+        "whatsapp": true,
+        "email": false
+      },
+      "offerExpired": {
+        "portal": true,
+        "sms": false,
+        "whatsapp": true,
+        "email": false
+      },
+      "visitOfferAccepted": {
+        "portal": true,
+        "sms": false,
+        "whatsapp": true,
+        "email": false
+      },
+      "visitOfferDeclined": {
+        "portal": true,
+        "sms": false,
+        "whatsapp": true,
+        "email": false
+      },
+      "visitOfferExpired": {
+        "portal": true,
+        "sms": false,
+        "whatsapp": true,
+        "email": false
+      },
       "settlementPaid": {
         "portal": true,
         "sms": false,

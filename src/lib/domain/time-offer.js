@@ -40,10 +40,12 @@ export const offerDeadline = (start, createdAt) => riyadhIso(Math.min(ms(created
 
 /**
  * Why Suggest is disabled: 'live' (a visit already on the way / in session) · 'soon' (less than 2 h to the start) ·
- * 'sent' (an offer is already open: Cancel now) · null = Suggest allowed.
+ * 'sent' (an offer is already open: Cancel now) · 'plan' (a care-plan session: its time moves from the plan, brief
+ * §15) · null = Suggest allowed.
  */
 export function suggestBlock(row, now) {
   if (row?.timeOffer?.status === 'open') return 'sent'
+  if (row?.planId) return 'plan'
   if (row?.status === 'on-the-way' || row?.status === 'in-session') return 'live'
   if (startOf(row) - ms(now) < BEFORE_MIN * MIN) return 'soon'
   return null

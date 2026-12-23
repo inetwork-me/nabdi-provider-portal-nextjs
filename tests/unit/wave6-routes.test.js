@@ -312,7 +312,7 @@ describe('notifications (Q17, Q40–Q42) + help', () => {
   it('page: 5 unread for Sarah, grouped; mark one, then all', async () => {
     const s = await sessionAs('admin')
     const p = await NOTE.notificationsPage(s)
-    expect(p).toMatchObject({ unread: 5, total: 13 }) // v1.2: + 3 read vehicle rows
+    expect(p).toMatchObject({ unread: 5, total: 16 }) // v1.2: + 3 read vehicle rows · v1.3: + 3 read offer rows
     expect(p.groups.map((g) => g.key)).toEqual(['today', 'yesterday', 'earlier'])
     const settle = p.groups[0].rows.find((r) => r.kind === 'settlement-sent')
     expect(settle.data).toMatchObject({ amountHalalas: 3412238, last4: '4417' })

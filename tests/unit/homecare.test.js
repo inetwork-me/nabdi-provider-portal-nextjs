@@ -119,7 +119,7 @@ describe('lists, ids and formatting', () => {
   })
   it('ids, initials (first + last letter), masked mobiles', () => {
     // S6: plan sessions became visits (history NB-HV-4761…4789, upcoming NB-HV-4828…4861; 4826–4827 = v1.2 IV drips).
-    expect(nextVisitNo(visits)).toBe('NB-HV-4862')
+    expect(nextVisitNo(visits)).toBe('NB-HV-4864') // v1.3: + 4862 (tour 37) + 4863 (Amal)
     expect(nextPlanNo(plans)).toBe('CP-0118')
     expect(initialsOf('تركي الدوسري')).toBe('تد')
     expect(initialsOf('Turki Al-Dosari')).toBe('TD')
@@ -132,7 +132,7 @@ describe('lists, ids and formatting', () => {
 describe('Wave 4 review (S3, S6, S7)', () => {
   it('S6 seed: every live plan session has its visit; every done visit has one home-care payment row (Wave 2 shape)', () => {
     const payments = seed('payments')
-    expect(visits).toHaveLength(101)
+    expect(visits).toHaveLength(103) // v1.3: + 4862, 4863
     for (const p of plans) {
       for (const s of p.sessions) {
         if (s.status === 'on-hold') expect(s.visitId).toBeNull()
@@ -142,7 +142,8 @@ describe('Wave 4 review (S3, S6, S7)', () => {
     const done = visits.filter((v) => v.status === 'done')
     const hc = payments.filter((x) => x.source === 'home-care')
     // Wave 5 (D1): a row is written when the money is TAKEN → done visits + every prepaid open / refunded visit.
-    const taken = visits.filter((v) => v.status === 'done' || (v.paid && v.payment !== 'clinic'))
+    // v1.3: NB-HV-4863 (Amal, notification story) has no payment row, so Finance totals stay as drawn in Figma.
+    const taken = visits.filter((v) => v.id !== 'NB-HV-4863' && (v.status === 'done' || (v.paid && v.payment !== 'clinic')))
     expect(hc).toHaveLength(taken.length)
     expect(new Set(hc.map((x) => x.visitId)).size).toBe(hc.length)
     expect(payments[0].id).toBe('NB-P-5531')

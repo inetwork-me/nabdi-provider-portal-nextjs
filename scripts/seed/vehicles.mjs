@@ -162,13 +162,18 @@ out('permissions', permissions)
 
 // Seeded as read by every seed user (brief §7.10: the unread count stays 5).
 const EVERYONE = read('users').map((u) => u.id)
-const notifications = read('notifications').filter((n) => !String(n.kind).startsWith('vehicle-'))
+const V13_KINDS = ['offer-accepted', 'offer-declined', 'offer-expired', 'visit-offer-accepted', 'visit-offer-declined', 'visit-offer-expired']
+const notifications = read('notifications').filter((n) => !String(n.kind).startsWith('vehicle-') && !V13_KINDS.includes(n.kind))
 const nextNo = notifications.reduce((m, n) => Math.max(m, Number(String(n.id).slice(3)) || 0), 0)
 const N = (i, kind, ref, time, flow, data) => ({ id: `NT-${String(nextNo + i).padStart(4, '0')}`, kind, ref, flow, branchId: BRANCH, userId: null, at: time, readBy: EVERYONE, data })
 notifications.push(
   N(1, 'vehicle-kit-missing', 'NB-HV-4826', at(TODAY, '07:06'), 'vehicle-change', { vehicleCode: 'HC-04', kitId: 'iv-kit', visitTime: '14:30' }),
   N(2, 'vehicle-out-of-service', 'HC-05', at(TODAY, '06:30'), 'dispatch', { vehicleCode: 'HC-05', until: H(1448, 7, 8), visitDate: H(1448, 7, 5), visitService: 'transfer' }),
   N(3, 'vehicle-doc-due', 'HC-02', at(TODAY, '06:00'), 'vehicle-add', { vehicleCode: 'HC-02', doc: 'inspection', date: H(1448, 7, 20), days: 16 }),
+  // v1.3 Cancel with options (C 2026:5575, read): what patients did with suggested times.
+  N(4, 'offer-accepted', 'NB-B-4768', at(TODAY, '09:55'), 'offer-time-booking', { patientId: 'p-219301', index: 0, amountHalalas: 0, destination: null, etaKey: null, at: at(TODAY, '09:55') }),
+  N(5, 'offer-declined', 'NB-B-4769', at(TODAY, '09:20'), 'offer-time-booking', { patientId: 'p-219302', index: null, amountHalalas: 20000, destination: 'wallet', etaKey: 'wallet', at: at(TODAY, '09:20') }),
+  N(6, 'visit-offer-expired', 'NB-HV-4863', at(TODAY, '08:30'), 'offer-time-visit', { patientId: 'p-215032', index: null, amountHalalas: 30000, destination: 'original', etaKey: 'card', at: at(TODAY, '08:30') }),
 )
 out('notifications', notifications)
 

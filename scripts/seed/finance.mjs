@@ -132,7 +132,10 @@ for (const old of wave.filter((p) => p.source === 'home-care')) {
   const v = visits.find((x) => x.id === old.visitId)
   payments.push(visitRow(v, old.id))
 }
-const prepaidOpen = visits.filter((v) => v.paid && v.payment !== 'clinic' && v.status !== 'done')
+// v1.3: Amal's NB-HV-4863 (the «didn't reply» notification) has no payment row: a new row would change the drawn
+// Finance table, the 30-day refunds and the invoice numbering (Figma wins over the brief's «matching refunds»).
+const V13_LATE = new Set(['NB-HV-4863'])
+const prepaidOpen = visits.filter((v) => v.paid && v.payment !== 'clinic' && v.status !== 'done' && !V13_LATE.has(v.id))
 
 // 1b. Bookings: online-paid bookings (taken at booking) + walk-in cash at the clinic (taken at check-out).
 const docOf = (b) => b.doctorId
@@ -329,7 +332,7 @@ const REFUNDS = [
   { p: ownSrc[1], amount: 41000, kind: 'partial', reason: 'partly-delivered', by: 'u-abdulaziz', auto: false, causedBy: 'provider', createdAt: at('2026-11-24', '12:30'), doneAt: at('2026-11-26', '09:00') },
   { p: ownSrc[2], amount: 23000, kind: 'partial', reason: 'partly-delivered', by: 'u-sarah', auto: false, causedBy: 'provider', createdAt: at('2026-12-08', '12:00'), doneAt: at('2026-12-09', '12:00') },
   { p: visitPay('NB-HV-4806'), amount: 15000, kind: 'full', reason: 'patient-not-home', by: 'auto', auto: true, causedBy: 'patient', createdAt: at(R(2), '17:48'), doneAt: at(R(2), '17:48') },
-  { p: reem, amount: 20000, kind: 'full', reason: 'cancelled-by-us', by: 'auto', auto: true, causedBy: 'provider', createdAt: at(R(3), '09:10'), doneAt: at(R(3), '09:10'), gatewayRef: 'MF-88409770', requestId: 'RQ-0003' },
+  { p: reem, amount: 20000, kind: 'full', reason: 'cancelled-by-us', by: 'auto', auto: true, causedBy: 'provider', createdAt: at(R(3), '09:10'), doneAt: at(R(3), '09:10'), gatewayRef: 'MF-88409770', requestId: 'RQ-0003', destination: 'wallet' }, // v1.3: «رجعت لمحفظة نبضي · وصلتها على طول»
   { p: visitPay('NB-HV-4809'), amount: 30000, kind: 'full', reason: 'patient-cancelled', by: 'auto', auto: true, causedBy: 'patient', createdAt: at(R(3), '09:12'), doneAt: at(R(3), '09:12') },
   { p: fahd, amount: 10000, kind: 'partial', reason: 'partly-delivered', by: 'u-sarah', auto: false, causedBy: 'patient', createdAt: at(R(3), '15:05'), doneAt: null, gatewayRef: 'MF-88409915', requestId: 'RQ-0002' },
 ]
@@ -345,7 +348,8 @@ REFUNDS.sort((a, b) => ms(a.createdAt) - ms(b.createdAt)).forEach((r, i) => {
     reason: r.reason, note: null, by: r.by, requestId: r.requestId ?? null, auto: r.auto, causedBy: r.causedBy, effect,
     status: r.doneAt ? 'done' : 'refunding', createdAt: r.createdAt, sentAt: r.createdAt, doneAt: r.doneAt,
     method: r.p.method, gateway: r.p.gateway, gatewayRef: r.gatewayRef ?? (r.p.gateway === 'tamara' ? `TM-${5590001 + rfRef++ * 7}` : `MF-${88300007 + rfRef++ * 31}`),
-    etaKey: r.p.method === 'tamara' ? 'tamara' : r.p.method === 'cash' ? 'cash' : 'card', filled: r.p.filled || undefined,
+    // v1.3: destination wallet | original (every older refund went back the way it was paid).
+    etaKey: r.destination === 'wallet' ? 'wallet' : r.p.method === 'tamara' ? 'tamara' : r.p.method === 'cash' ? 'cash' : 'card', destination: r.destination ?? 'original', filled: r.p.filled || undefined,
   })
   r.p.refundedHalalas += r.amount
   r.p.heldRefundedHalalas += effect.heldPart // review B1: settles on the remainder if ever confirmed
@@ -397,7 +401,7 @@ for (const r of refunds) {
   r.invoiceId = p.invoiceId
   const cn = creditNotes.find((c) => c.id === r.creditNoteId)
   cn.invoiceId = p.invoiceId
-  invoices.find((i) => i.id === p.invoiceId).creditNoteIds.push(cn.id)
+  if (p.invoiceId) invoices.find((i) => i.id === p.invoiceId).creditNoteIds.push(cn.id) // v1.3 rows have no invoice
 }
 for (const rq of refundRequests) rq.invoiceId = payments.find((p) => p.id === rq.paymentId).invoiceId
 if (visitPay('NB-HV-4821').invoiceId !== 'INV-1448-02417') throw new Error(`newest invoice ${visitPay('NB-HV-4821').invoiceId}`)
