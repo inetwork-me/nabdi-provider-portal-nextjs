@@ -44,6 +44,14 @@ const T = {
   },
 }
 
+// v1.3 'hours' format (Patient to reply chip, brief §4): «باقي 21 ساعة» / "21 hours left"; under 2 h «باقي أقل من ساعتين».
+const HOUR_AR = { one: 'ساعة', two: 'ساعتين', few: 'ساعات', other: 'ساعة' }
+export function formatHoursLeft(sec, locale = 'ar') {
+  const h = Math.floor(Math.max(0, sec) / 3600)
+  if (h < 2) return locale === 'ar' ? 'باقي أقل من ساعتين' : 'Under 2 hours left'
+  return locale === 'ar' ? `باقي ${arUnit(h, HOUR_AR)}` : `${h} hours left`
+}
+
 const toMs = (t) => (t instanceof Date ? t.getTime() : typeof t === 'string' ? new Date(t).getTime() : Number(t))
 
 /** Seconds → "8:15" (mm:ss, minutes unpadded) or "12 د" / "1 س 5 د". */
@@ -110,12 +118,13 @@ export function CountdownChip({
     if (!expired) fired.current = false
   }, [expired, onExpire])
 
-  const value = formatCountdown(sec, locale, format)
-  const text = expired ? (expiredLabel ?? T.expired[locale]) : T[variant][locale](value)
+  const hours = format === 'hours'
+  const value = hours ? '' : formatCountdown(sec, locale, format)
+  const text = expired ? (expiredLabel ?? T.expired[locale]) : hours ? formatHoursLeft(sec, locale) : T[variant][locale](value)
   // The live region holds minute-level text only, so it is announced once a minute (and at expiry), never every second.
   const mins = Math.floor(sec / 60)
-  const srText = expired ? text : T.sr[locale](mins, mins ? 0 : sec)
-  const liveText = expired ? text : mins ? T.sr[locale](mins, 0) : T.lastMinute[locale]
+  const srText = expired || hours ? text : T.sr[locale](mins, mins ? 0 : sec)
+  const liveText = expired || hours ? text : mins ? T.sr[locale](mins, 0) : T.lastMinute[locale]
 
   return (
     <span

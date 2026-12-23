@@ -13,7 +13,7 @@ import { weekStart } from '@/lib/domain/settlement'
 // Chip order as drawn (18:5994): حضوري · أونلاين · نبضي (walk-in at the start).
 export const LIST_CHANNELS = ['walkin', 'online', 'nabdi']
 export const LIST_RANGES = ['today', 'week', 'nextWeek', 'all']
-export const LIST_STATUSES = ['confirmed', 'checked-in', 'waiting', 'no-show', 'cancelled', 'rescheduled']
+export const LIST_STATUSES = ['confirmed', 'checked-in', 'waiting', 'patient-reply', 'no-show', 'cancelled', 'rescheduled']
 
 const one = (v) => (Array.isArray(v) ? v[0] : v)
 

@@ -13,8 +13,8 @@ const HEAD = {
 }
 // Plain-text twins of homeCare.status / homeCare.services (the CSV has no ICU; keep in step with messages/<l>/homeCare.json).
 const EXPORT_STATUS = {
-  ar: { awaiting: 'بانتظار التوزيع', upcoming: 'جاية', 'on-the-way': 'في الطريق', late: (n) => `متأخر ${n} دقايق`, 'in-session': 'في الجلسة', done: 'خلصت', cancelled: 'انلغت', 'not-home': (sex) => (sex === 'f' ? 'المريضة ما كانت موجودة' : 'المريض ما كان موجود') },
-  en: { awaiting: 'Awaiting assignment', upcoming: 'Upcoming', 'on-the-way': 'On the way', late: (n) => `${n} min late`, 'in-session': 'In session', done: 'Done', cancelled: 'Cancelled', 'not-home': () => 'Patient not home' },
+  ar: { awaiting: 'بانتظار التوزيع', upcoming: 'جاية', 'patient-reply': 'بانتظار رد المريض', 'on-the-way': 'في الطريق', late: (n) => `متأخر ${n} دقايق`, 'in-session': 'في الجلسة', done: 'خلصت', cancelled: 'انلغت', 'not-home': (sex) => (sex === 'f' ? 'المريضة ما كانت موجودة' : 'المريض ما كان موجود') },
+  en: { awaiting: 'Awaiting assignment', upcoming: 'Upcoming', 'patient-reply': 'Patient to reply', 'on-the-way': 'On the way', late: (n) => `${n} min late`, 'in-session': 'In session', done: 'Done', cancelled: 'Cancelled', 'not-home': () => 'Patient not home' },
 }
 const SERVICE = {
   ar: { nursing: 'زيارة تمريض منزلية', wound: 'تغيير ضماد جرح', sample: 'سحب عينة دم', physio: 'جلسة علاج طبيعي', iv: 'محلول وريدي' },

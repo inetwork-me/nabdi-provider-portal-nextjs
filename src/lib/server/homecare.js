@@ -598,4 +598,4 @@ function vehicleOptions(s, data, date) {
 }
 
 /** Is `v` one of today's open visits (helper for UIs that gate row menus). */
-export const isOpenVisit = (v) => ACTIVE_VISIT.includes(v.status) || v.status === 'awaiting-assignment'
+export const isOpenVisit = (v) => ACTIVE_VISIT.includes(v.status) || v.status === 'awaiting-assignment' || v.status === 'awaiting-patient'

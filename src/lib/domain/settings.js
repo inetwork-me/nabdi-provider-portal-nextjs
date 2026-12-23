@@ -33,7 +33,7 @@ export const modulesOffFrom = ({ homeCare = true, services = true } = {}) => [..
  * Home care items that keep a switched-off branch in «closing down» mode (Wave 6 review M3): visits not finished yet
  * and care plans not done (active or paused). Also the Branch sheet alert count (branchesPage.openVisits).
  */
-export const HC_OPEN_VISITS = ['awaiting-assignment', 'assigned', 'on-the-way', 'in-session']
+export const HC_OPEN_VISITS = ['awaiting-assignment', 'assigned', 'awaiting-patient', 'on-the-way', 'in-session']
 export const HC_OPEN_PLANS = ['active', 'paused']
 export const openHomeCareItems = (branchId, visits = [], plans = []) =>
   visits.filter((v) => v.branchId === branchId && HC_OPEN_VISITS.includes(v.status)).length + plans.filter((p) => p.branchId === branchId && HC_OPEN_PLANS.includes(p.status)).length

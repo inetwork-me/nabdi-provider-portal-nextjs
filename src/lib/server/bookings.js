@@ -290,7 +290,7 @@ const listRow = (b) => ({
   checkedInAt: b.checkedInAt ?? null, clinicId: b.clinicId, doctorId: b.doctorId, service: b.service ?? null, priceHalalas: b.priceHalalas ?? 0,
   patient: slimPatient(b.patient), doctor: slimDoctor(b.doctor),
 })
-export const LIST_STATUSES = ['confirmed', 'checked-in', 'waiting', 'no-show', 'cancelled', 'rescheduled']
+export const LIST_STATUSES = ['confirmed', 'checked-in', 'waiting', 'patient-reply', 'no-show', 'cancelled', 'rescheduled']
 export const LIST_PER_PAGE = 8
 
 /**
