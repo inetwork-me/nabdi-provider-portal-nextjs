@@ -3,7 +3,8 @@
 // Booking block (C2): absolute in its column, inset 4 px at the sides and 2 px top/bottom (a 30-min booking is 24 high,
 // 45 → 38, 60 → 52, as drawn). rounded-md px-2 py-1; patient name Label xs truncated; second line Caption
 // «تقويم · 10:00 ص» (service · time) when the block is ≥ 52 high (60 min) and not compact (week view = name only).
-// Tone by status (BOOKING_STATUS); awaiting reply = dashed amber border. Break is not clickable.
+// Tone by status (BOOKING_STATUS); awaiting reply = dashed amber border; v1.3 patient to reply = dashed Info, a held
+// suggested time (status 'held', «محجوز لريان») = dashed Info outline on card. Break is not clickable.
 import * as React from 'react'
 import { useLocale } from 'next-intl'
 import { cn } from '@/lib/utils'

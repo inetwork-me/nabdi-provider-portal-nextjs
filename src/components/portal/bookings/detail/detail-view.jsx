@@ -7,6 +7,9 @@
 // Below lg (768 frame 27:9586) one column: Details → Patient + Payment side by side → Send → Activity (the two column
 // wrappers become `contents` and the cards take an `order`).
 // Privacy: only `phoneMasked` is shown, never an e-mail address (brief §7.10).
+// v1.3 (file A 114:28126): cancel = <CancelOptionsDialog> (suggest times or cancel with a refund destination); a
+// booking waiting for the patient shows <OfferCard> on top (withdraw / cancel now), one cancelled after an offer shows
+// <OfferOutcomeCard>; the activity timeline gains the offer events and the payment card the «مسترجع» state.
 import * as React from 'react'
 import { useTranslations } from 'next-intl'
 import { Icon } from '@/components/icons'
@@ -30,7 +33,10 @@ import { VisitTimeline } from '@/components/portal/visit-timeline'
 import { GatedButton, useAllowed } from '../requests/gated-button'
 import { gregorianDay, hijriDay, hijriFromParts, initialsOf, isFemUser, nameOf, sexOf, useBookingFormat } from '../requests/format'
 import { CheckInDialog } from '../check-ins/check-in-dialog'
-import { CancelDialog } from './cancel-dialog'
+import { CancelOptionsDialog } from './cancel-options-dialog'
+import { WithdrawOfferAlert } from './withdraw-offer-alert'
+import { OfferCard, OfferOutcomeCard, cancelEventOf } from './offer-card'
+import { destKind, firstOf, useOfferFormat } from './offer-format'
 import { RescheduleDialog } from './reschedule-dialog'
 import { KeyValueGrid } from './key-value-grid'
 
@@ -63,12 +69,20 @@ export function BookingDetailView({ booking: b, users, serverNow }) {
   const canSend = useAllowed('new-booking')
   const { run } = useBookingAction()
   const tt = useTranslations('bookings.toasts.bookings')
-  const [dialog, setDialog] = React.useState(null) // 'checkIn' | 'reschedule' | 'cancel'
+  const [dialog, setDialog] = React.useState(null) // 'checkIn' | 'reschedule' | 'cancel' | 'cancelNow' | 'withdraw'
+  const to = useTranslations('bookings.offers')
+  const of = useOfferFormat()
   const forbidden = useTranslations('common.errors')('forbidden')
 
   const p = b.patient
   const open = ['confirmed', 'rescheduled'].includes(b.status) && !b.checkedInAt
   const isToday = dayOf(b.startsAt) === dayOf(serverNow)
+  // v1.3: waiting for the patient's answer (116:29268) · cancelled after a declined / expired offer (117:29837).
+  const waiting = b.status === 'awaiting-patient' && b.timeOffer?.status === 'open'
+  const outcome = b.status === 'cancelled' && ['declined', 'expired'].includes(b.timeOffer?.status)
+  const cancelEv = b.status === 'cancelled' ? cancelEventOf(b) : null
+  const refunded = (cancelEv?.refundHalalas ?? 0) > 0
+  const refundKind = cancelEv?.etaKey === 'tamara' ? 'tamara' : destKind(cancelEv?.destination, null)
 
   const actions = open
     ? {
@@ -122,7 +136,18 @@ export function BookingDetailView({ booking: b, users, serverNow }) {
       case 'rescheduled':
         return td('activity.rescheduled', { when: f.when(a.to ?? b.startsAt) })
       case 'cancelled':
-        return td('activity.cancelled')
+        // v1.3 activity lines (118:30595): a cancel that refunded names where the money went.
+        return (a.refundHalalas ?? 0) > 0
+          ? td(`activity.cancelledRefund.${a.etaKey === 'tamara' ? 'tamara' : destKind(a.destination, null)}`, { amount: of.money(a.refundHalalas) })
+          : td('activity.cancelled')
+      case 'offer-accepted':
+        return td('activity.offerAccepted', { first: firstOf(p, locale), sex: sexOf(p), when: of.whenLong(a.to ?? b.startsAt) })
+      case 'offer-declined':
+        return td('activity.offerDeclined', { first: firstOf(p, locale), sex: sexOf(p) })
+      case 'offer-expired':
+        return td('activity.offerExpired', { first: firstOf(p, locale), sex: sexOf(p), deadline: of.whenLong(a.deadline ?? b.timeOffer?.deadline ?? a.at) })
+      case 'offer-withdrawn':
+        return td('activity.offerWithdrawn', { name, fem })
       case 'checked-in':
         return td('activity.checkedIn')
       case 'sent-in':
@@ -143,9 +168,17 @@ export function BookingDetailView({ booking: b, users, serverNow }) {
         return a.type
     }
   }
-  const steps = (b.activity ?? []).map((a, i) => ({
+  // «اقترحت سارة العتيبي 3 أوقات ثانية» reads as two lines: the offer, then «أرسلنا الأوقات …» (118:30595).
+  const offerSent = (a) => {
+    const u = actor(a.by)
+    return td('activity.offerSent', { name: u ? pick(u.name, locale) : td('activity.someone'), fem: isFemUser(u) ? 'yes' : 'no', n: a.count ?? 1, m: String(a.count ?? 1) })
+  }
+  const lines = (b.activity ?? []).flatMap((a) =>
+    a.type === 'offer-sent' ? [{ a, title: offerSent(a) }, { a, title: td('activity.timesSent', { channels: f.channelList(a.channels ?? []) }) }] : [{ a, title: stepTitle(a) }],
+  )
+  const steps = lines.map(({ a, title }, i) => ({
     key: `${a.type}-${i}`,
-    title: stepTitle(a),
+    title,
     sub: `${hijriDay(a.at, locale, { weekday: false })} · ${f.time(a.at)}`,
     state: i === 0 ? 'muted' : 'primary',
   }))
@@ -185,6 +218,8 @@ export function BookingDetailView({ booking: b, users, serverNow }) {
 
       <div className="flex flex-col gap-4 lg:grid lg:grid-cols-[minmax(0,1fr)_380px] lg:items-start">
         <div className="contents lg:flex lg:min-w-0 lg:flex-col lg:gap-4">
+          {waiting && <OfferCard className="order-0 lg:order-none" booking={b} serverNow={serverNow} onWithdraw={() => setDialog('withdraw')} onCancelNow={() => setDialog('cancelNow')} />}
+          {outcome && <OfferOutcomeCard className="order-0 lg:order-none" booking={b} />}
           <Card className="order-1 gap-5 lg:order-none">
             <SectionTitle>{td('details.title')}</SectionTitle>
             <KeyValueGrid items={items} />
@@ -252,9 +287,15 @@ export function BookingDetailView({ booking: b, users, serverNow }) {
             <Card className="gap-4">
               <div className="flex items-center justify-between gap-3">
                 <SectionTitle>{td('payment.title')}</SectionTitle>
-                <Badge variant={b.payment === 'clinic' ? 'warning' : 'success'} tone="soft">
-                  {td(b.payment === 'clinic' ? 'payment.clinic' : 'payment.online')}
-                </Badge>
+                {refunded ? (
+                  <Badge variant="secondary" tone="soft">
+                    {to('cancelled.refundedBadge')}
+                  </Badge>
+                ) : (
+                  <Badge variant={b.payment === 'clinic' ? 'warning' : 'success'} tone="soft">
+                    {td(b.payment === 'clinic' ? 'payment.clinic' : 'payment.online')}
+                  </Badge>
+                )}
               </div>
               <dl className="flex flex-col gap-3">
                 <div className="flex items-center justify-between gap-3 type-body-sm">
@@ -269,8 +310,8 @@ export function BookingDetailView({ booking: b, users, serverNow }) {
                 )}
                 <Separator />
                 <div className="flex items-center justify-between gap-3">
-                  <dt className="type-label text-foreground">{td('payment.patientPays')}</dt>
-                  <dd className="type-title text-foreground tabular-nums">{formatMoney(patientPays, locale)}</dd>
+                  <dt className="type-label text-foreground">{refunded ? to(`cancelled.totalLabel.${refundKind}`) : td('payment.patientPays')}</dt>
+                  <dd className="type-title text-foreground tabular-nums">{formatMoney(refunded ? cancelEv.refundHalalas : patientPays, locale)}</dd>
                 </div>
               </dl>
             </Card>
@@ -294,7 +335,9 @@ export function BookingDetailView({ booking: b, users, serverNow }) {
 
       <CheckInDialog open={dialog === 'checkIn'} onOpenChange={(o) => !o && setDialog(null)} booking={b} />
       <RescheduleDialog booking={dialog === 'reschedule' ? b : null} serverNow={serverNow} onOpenChange={(o) => !o && setDialog(null)} />
-      <CancelDialog booking={dialog === 'cancel' ? b : null} onOpenChange={(o) => !o && setDialog(null)} />
+      <CancelOptionsDialog booking={dialog === 'cancel' ? b : null} serverNow={serverNow} onOpenChange={(o) => !o && setDialog(null)} />
+      <CancelOptionsDialog booking={dialog === 'cancelNow' ? b : null} mode="cancel-now" serverNow={serverNow} onOpenChange={(o) => !o && setDialog(null)} />
+      <WithdrawOfferAlert booking={dialog === 'withdraw' ? b : null} onOpenChange={(o) => !o && setDialog(null)} />
     </>
   )
 }

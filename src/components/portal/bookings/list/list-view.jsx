@@ -6,7 +6,8 @@
 // Status · Amount · ⋯), footer «عرض 8 من 78 حجز» + Pager. The server filters and pages (URL state, list-params.js);
 // below lg (768 frame 18:6784 / 33:14278) the bar is search + filter icon button and the table keeps Patient · Time ·
 // Status. The header search owns ⌘K; this one only shows the hint as drawn. A row opens /bookings/:id; the ⋯ menu
-// (not drawn — map suggestion) opens the booking, Reschedule or Cancel.
+// (not drawn — map suggestion) opens the booking, Reschedule or Cancel (v1.3: the «Cancel with options» dialog; a
+// booking waiting for the patient gets Withdraw / Cancel now).
 // DS gap: there is no range date picker, so the period trigger is a Select of week presets (Sunday-first weeks).
 import * as React from 'react'
 import { useTranslations } from 'next-intl'
@@ -28,7 +29,8 @@ import { StatusBadge } from '@/components/portal/status-badge'
 import { useAllowed } from '../requests/gated-button'
 import { initialsOf, nameOf, useBookingFormat } from '../requests/format'
 import { RescheduleDialog } from '../detail/reschedule-dialog'
-import { CancelDialog } from '../detail/cancel-dialog'
+import { CancelOptionsDialog } from '../detail/cancel-options-dialog'
+import { WithdrawOfferAlert } from '../detail/withdraw-offer-alert'
 import { LIST_CHANNELS, LIST_STATUSES, listQuery, listRanges } from './list-params'
 
 /** «4–10 رجب» / "4–10 Rajab" (or «28 جمادى الآخرة – 4 رجب»). */
@@ -66,7 +68,9 @@ export function ListView({ data, filters, serverNow }) {
   const pathname = usePathname()
   const canChange = useAllowed('reschedule-cancel')
   const [pending, startTransition] = React.useTransition()
-  const [dialog, setDialog] = React.useState(null) // { kind: 'reschedule'|'cancel', booking }
+  const [dialog, setDialog] = React.useState(null) // { kind: 'reschedule'|'cancel'|'cancelNow'|'withdraw', booking }
+  const to = useTranslations('bookings.offers.waiting')
+  const canOffer = useAllowed('offer-time-booking')
   // The search box types locally and writes the URL after a short pause; null = show the URL's value.
   const [draft, setDraft] = React.useState(null)
   const timer = React.useRef(null)
@@ -108,7 +112,16 @@ export function ListView({ data, filters, serverNow }) {
     },
     { key: 'doctor', header: tl('cols.doctor'), mobile: 'meta', hideBelow: 'lg', cell: (r) => <span className="type-body-sm text-foreground">{pick(r.doctor?.name, locale)}</span> },
     { key: 'time', header: tl('cols.time'), mobile: 'meta', cell: (r) => <span className="whitespace-nowrap type-body-sm text-foreground">{f.when(r.startsAt)}</span> },
-    { key: 'status', header: tl('cols.status'), mobile: 'status', cell: (r) => <StatusBadge row={r} /> },
+    {
+      key: 'status',
+      header: tl('cols.status'),
+      mobile: 'status',
+      cell: (r) => (
+        <span data-tour={r.id === rows[0]?.id ? 'offer-row-status' : undefined} className="inline-flex">
+          <StatusBadge row={r} />
+        </span>
+      ),
+    },
     {
       key: 'amount',
       header: tl('cols.amount'),
@@ -122,6 +135,19 @@ export function ListView({ data, filters, serverNow }) {
 
   const rowActions = (r) => {
     const open = ['confirmed', 'rescheduled'].includes(r.status) && !r.checkedInAt
+    // v1.3: a booking waiting for the patient's answer offers Withdraw / Cancel now instead of Reschedule / Cancel.
+    const waiting = r.status === 'awaiting-patient'
+    const items = waiting
+      ? [
+          { key: 'open', label: tl('menu.open'), icon: 'eye', onSelect: () => router.push(`/bookings/${r.id}`) },
+          { key: 'withdraw', label: to('withdraw'), icon: 'refresh', disabled: !canOffer, onSelect: () => setDialog({ kind: 'withdraw', booking: r }) },
+          { key: 'cancelNow', label: to('cancelNow'), icon: 'close-circle', variant: 'destructive', disabled: !canChange, onSelect: () => setDialog({ kind: 'cancelNow', booking: r }) },
+        ]
+      : [
+          { key: 'open', label: tl('menu.open'), icon: 'eye', onSelect: () => router.push(`/bookings/${r.id}`) },
+          { key: 'reschedule', label: tl('menu.reschedule'), icon: 'calendar', disabled: !open || !canChange, onSelect: () => setDialog({ kind: 'reschedule', booking: r }) },
+          { key: 'cancel', label: tl('menu.cancel'), icon: 'close-circle', variant: 'destructive', disabled: !open || !canChange, onSelect: () => setDialog({ kind: 'cancel', booking: r }) },
+        ]
     return (
       <ResponsiveMenu
         title={tl('rowMenu', { id: r.id })}
@@ -130,11 +156,7 @@ export function ListView({ data, filters, serverNow }) {
             <Icon name="more" size={16} />
           </Button>
         }
-        items={[
-          { key: 'open', label: tl('menu.open'), icon: 'eye', onSelect: () => router.push(`/bookings/${r.id}`) },
-          { key: 'reschedule', label: tl('menu.reschedule'), icon: 'calendar', disabled: !open || !canChange, onSelect: () => setDialog({ kind: 'reschedule', booking: r }) },
-          { key: 'cancel', label: tl('menu.cancel'), icon: 'close-circle', variant: 'destructive', disabled: !open || !canChange, onSelect: () => setDialog({ kind: 'cancel', booking: r }) },
-        ]}
+        items={items}
       />
     )
   }
@@ -210,7 +232,9 @@ export function ListView({ data, filters, serverNow }) {
       )}
 
       <RescheduleDialog booking={dialog?.kind === 'reschedule' ? dialog.booking : null} serverNow={serverNow} onOpenChange={(o) => !o && setDialog(null)} />
-      <CancelDialog booking={dialog?.kind === 'cancel' ? dialog.booking : null} onOpenChange={(o) => !o && setDialog(null)} />
+      <CancelOptionsDialog booking={dialog?.kind === 'cancel' ? dialog.booking : null} serverNow={serverNow} onOpenChange={(o) => !o && setDialog(null)} />
+      <CancelOptionsDialog booking={dialog?.kind === 'cancelNow' ? dialog.booking : null} mode="cancel-now" serverNow={serverNow} onOpenChange={(o) => !o && setDialog(null)} />
+      <WithdrawOfferAlert booking={dialog?.kind === 'withdraw' ? dialog.booking : null} onOpenChange={(o) => !o && setDialog(null)} />
     </div>
   )
 }

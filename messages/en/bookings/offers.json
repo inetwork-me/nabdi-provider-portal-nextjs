@@ -1,1 +1,203 @@
-{}
+{
+  "offers": {
+    "dialog": {
+      "title": "What do you want to do with {name}’s booking?",
+      "when": "{sex, select, f {Her} other {His}} booking is {when} with {doctor}.",
+      "whenSoon": "{sex, select, f {Her} other {His}} booking is {when} with {doctor}, in {minutes} minutes.",
+      "today": "today {time}",
+      "todayDeadline": "{time} today",
+      "whatLabel": "What do you want to do?",
+      "suggest": {
+        "title": "Suggest another time",
+        "desc": "{sex, select, f {We send her times to pick from, or she declines.} other {We send him times to pick from, or he declines.}}",
+        "tooLate": "Less than 2 hours to {sex, select, f {her} other {his}} booking, so there’s no time to reply.",
+        "noFree": "There are no free times soon. You can cancel the booking."
+      },
+      "cancel": {
+        "title": "Cancel booking",
+        "desc": "It’s cancelled now and the time opens for others."
+      },
+      "loading": "Getting the free times…",
+      "pickLabel": "Pick up to 3 times",
+      "pickedSummary": "{n} of {max} picked{more, select, yes { · you can pick across days} other {}}",
+      "chipsLabel": "Times we’ll send {sex, select, f {her} other {him}}",
+      "removeChip": "Remove {time}",
+      "noteLabel": "Note to the patient (optional)",
+      "notePlaceholder": "Add a few words if you like…",
+      "replyBy": {
+        "title": "{sex, select, f {She has} other {He has}} 24 hours to reply",
+        "body": "That’s until {deadline}{before, select, yes { (2 hours before {sex, select, f {her} other {his}} booking)} other {}}. Until then {sex, select, f {her} other {his}} booking and the suggested times stay held for {sex, select, f {her} other {him}}.",
+        "titleBefore": "{sex, select, f {She has} other {He has}} until {deadline}",
+        "bodyBefore": "That’s 2 hours before {sex, select, f {her} other {his}} booking. Until then {sex, select, f {her} other {his}} booking and the suggested times stay held for {sex, select, f {her} other {him}}."
+      },
+      "ifDeclineLabel": "If {sex, select, f {she declines} other {he declines}} or doesn’t reply, where does the money go?",
+      "paidHint": "{sex, select, f {She} other {He}} paid {amount} online by {method}. We tell {sex, select, f {her} other {him}} where it went.",
+      "tamaraHint": "{sex, select, f {She} other {He}} paid {amount} with Tamara in {n} instalments.",
+      "channelsSuggest": "We send the times {channels}{noEmail, select, yes { (no email on file)} other {}}.",
+      "send": "Send suggestion",
+      "back": "Back",
+      "taken": {
+        "title": "{dayTime} was just booked",
+        "body": "Pick another time instead.{left, plural, =0 {} one { The other one is still held for {sex, select, f {her} other {him}}.} =2 { The other two are still held for {sex, select, f {her} other {him}}.} other { The others are still held for {sex, select, f {her} other {him}}.}}"
+      },
+      "reasonLabel": "Reason",
+      "reasonHint": "The patient gets the reason with the cancel message.",
+      "destLabel": "Where does the money go?",
+      "dest": {
+        "wallet": {
+          "title": "Nabdi wallet",
+          "desc": "Arrives right away · recommended"
+        },
+        "card": {
+          "title": "Card ({method})",
+          "desc": "Arrives in 5 to 14 working days"
+        },
+        "tamara": {
+          "title": "Tamara",
+          "desc": "Cancelled from the Tamara instalments"
+        }
+      },
+      "summary": {
+        "backToLabel": "Back to {first}",
+        "arrivesLabel": "Arrives",
+        "arrives": {
+          "wallet": "Right away in {sex, select, f {her} other {his}} Nabdi wallet",
+          "card": "In 5 to 14 working days on {sex, select, f {her} other {his}} card",
+          "tamara": "Cancelled from the Tamara instalments"
+        }
+      },
+      "nothingPaid": "{sex, select, f {She hasn’t} other {He hasn’t}} paid anything online, so there’s nothing to refund.",
+      "channelsCancel": "We tell {sex, select, f {her} other {him}} about the cancel and where the money went {channels}.",
+      "channelsCancelNone": "We tell {sex, select, f {her} other {him}} about the cancel {channels}.",
+      "confirmCancel": "Cancel booking"
+    },
+    "reasons": {
+      "doctor-away": "The doctor can’t make it",
+      "clinic-closed": "The clinic is closed",
+      "emergency": "An emergency",
+      "other": "Another reason"
+    },
+    "methods": {
+      "mada": "mada",
+      "card": "card",
+      "applepay": "Apple Pay",
+      "tamara": "Tamara",
+      "cash": "cash"
+    },
+    "cancelNow": {
+      "title": "Cancel {first}’s booking now?",
+      "desc": "We withdraw the times you suggested and cancel {sex, select, f {her} other {his}} {when} booking.",
+      "destHint": "You picked {dest, select, wallet {the Nabdi wallet} other {the card}} when you sent the suggestion. You can change it.",
+      "confirm": "Cancel now"
+    },
+    "withdraw": {
+      "title": "Withdraw the suggestion?",
+      "desc": "{first}’s booking goes back to {when}, and we tell {sex, select, f {her} other {him}} the suggested times are off.",
+      "keep": "No, keep it",
+      "confirm": "Yes, withdraw"
+    },
+    "waiting": {
+      "title": "Times you suggested",
+      "hint": "{first} picks one or declines. {sex, select, f {She has} other {He has}} until {deadline}.",
+      "slotMeta": "{doctor} · held until {sex, select, f {she replies} other {he replies}}",
+      "heldLine": "{sex, select, f {Her} other {His}} current booking, {when}, stays held until {sex, select, f {she replies} other {he replies}}.",
+      "refundLine": {
+        "wallet": "If {sex, select, f {she declines} other {he declines}} or doesn’t reply, {amount} goes back to {sex, select, f {her} other {his}} Nabdi wallet.",
+        "card": "If {sex, select, f {she declines} other {he declines}} or doesn’t reply, {amount} goes back to {sex, select, f {her} other {his}} card in 5 to 14 working days.",
+        "tamara": "If {sex, select, f {she declines} other {he declines}} or doesn’t reply, {amount} is cancelled from the Tamara instalments."
+      },
+      "noteLine": "Your note: {note}",
+      "withdraw": "Withdraw suggestion",
+      "cancelNow": "Cancel now"
+    },
+    "cancelled": {
+      "title": {
+        "declined": "Cancelled after {first} declined",
+        "expired": "Cancelled after {first} didn’t reply"
+      },
+      "badge": {
+        "wallet": "Back to Nabdi wallet",
+        "card": "Going back to the card",
+        "tamara": "Taken off Tamara"
+      },
+      "refundedBadge": "Refunded",
+      "totalLabel": {
+        "wallet": "Back to Nabdi wallet",
+        "card": "Going back to the card",
+        "tamara": "Taken off Tamara"
+      },
+      "line1": {
+        "declined": "{first} declined the suggested times, so {sex, select, f {her} other {his}} {when} booking is cancelled.",
+        "expired": "{first} didn’t reply to the suggested times by {deadline}, so {sex, select, f {her} other {his}} {when} booking is cancelled."
+      },
+      "line2": {
+        "wallet": "We put {amount} back in {sex, select, f {her} other {his}} Nabdi wallet. It arrived right away.",
+        "card": "We sent {amount} back to {sex, select, f {her} other {his}} card. It arrives in 5 to 14 working days.",
+        "tamara": "We cancelled {amount} from {sex, select, f {her} other {his}} Tamara instalments."
+      },
+      "line3": "We logged the refund in Finance with a credit note.",
+      "line4": "We told {sex, select, f {her} other {him}} {channels}.",
+      "line5": "The times held for {sex, select, f {her} other {him}} are open for others again."
+    }
+  },
+  "detail": {
+    "activity": {
+      "offerSent": "{name} suggested {n, plural, one {another time} other {{m} other times}}",
+      "timesSent": "We sent the times {channels}",
+      "offerAccepted": "{first} picked {when}, now {sex, select, f {her} other {his}} new booking",
+      "offerDeclined": "{first} declined the suggested times",
+      "offerExpired": "{first} didn’t reply by {deadline}",
+      "offerWithdrawn": "{name} withdrew the suggestion; the booking is back as it was",
+      "cancelledRefund": {
+        "wallet": "Booking cancelled and {amount} put back in the Nabdi wallet",
+        "card": "Booking cancelled and {amount} sent back to the card (5 to 14 working days)",
+        "tamara": "Booking cancelled and {amount} cancelled from the Tamara instalments"
+      }
+    }
+  },
+  "calendar": {
+    "held": "Held for {first}"
+  },
+  "toasts": {
+    "timeOffer": {
+      "sent": {
+        "title": "Suggestion sent to {first}",
+        "body": "{sex, select, f {She has} other {He has}} until {deadline} to reply."
+      },
+      "accepted": {
+        "title": "{first} picked {when}",
+        "body": "That’s {sex, select, f {her} other {his}} new booking, and we sent {sex, select, f {her} other {him}} the confirmation."
+      },
+      "declined": {
+        "title": "{first} declined the suggested times",
+        "wallet": "{sex, select, f {Her} other {His}} booking is cancelled and {amount} is back in {sex, select, f {her} other {his}} Nabdi wallet.",
+        "card": "{sex, select, f {Her} other {His}} booking is cancelled and {amount} is going back to {sex, select, f {her} other {his}} card, in 5 to 14 working days.",
+        "tamara": "{sex, select, f {Her} other {His}} booking is cancelled and {amount} is cancelled from the Tamara instalments.",
+        "none": "{sex, select, f {Her} other {His}} booking is cancelled and the time is open for others."
+      },
+      "expired": {
+        "title": "{first} didn’t reply to the suggestion",
+        "wallet": "{sex, select, f {Her} other {His}} booking is cancelled and {amount} is back in {sex, select, f {her} other {his}} Nabdi wallet.",
+        "card": "{sex, select, f {Her} other {His}} booking is cancelled and {amount} is going back to {sex, select, f {her} other {his}} card, in 5 to 14 working days.",
+        "tamara": "{sex, select, f {Her} other {His}} booking is cancelled and {amount} is cancelled from the Tamara instalments.",
+        "none": "{sex, select, f {Her} other {His}} booking is cancelled and the time is open for others."
+      },
+      "withdrawn": {
+        "title": "Suggestion withdrawn",
+        "body": "{first}’s booking is back to {when}."
+      },
+      "cancelled": {
+        "title": "Booking cancelled",
+        "wallet": "{amount} is back in {first}’s Nabdi wallet.",
+        "card": "{amount} is going back to {first}’s card, in 5 to 14 working days.",
+        "tamara": "{amount} is cancelled from {first}’s Tamara instalments.",
+        "none": "We told {first}, and the time is open for others."
+      }
+    }
+  },
+  "errors": {
+    "tooLate": "Less than 2 hours to the booking, so you can’t suggest another time.",
+    "destinationRequired": "Pick where the money goes.",
+    "offerClosed": "The suggestion just closed. Refresh the page."
+  }
+}

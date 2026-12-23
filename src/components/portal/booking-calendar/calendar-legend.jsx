@@ -1,13 +1,14 @@
 'use client'
 
 // Calendar legend (C2): under the grid card, gap 12; swatch 12 rounded-sm (tone fill + 1 px tone border, dashed for
-// awaiting reply) + Caption. «مؤكد · حضر · بالانتظار · بانتظار ردك · لم يحضر».
+// awaiting reply and patient to reply) + Caption. «مؤكد · حضر · بالانتظار · بانتظار ردك · بانتظار رد المريض · لم يحضر».
 import * as React from 'react'
 import { useLocale } from 'next-intl'
 import { cn } from '@/lib/utils'
 import { BOOKING_STATUS } from './shared'
 
-const DEFAULT = ['confirmed', 'checked-in', 'waiting', 'awaiting', 'no-show']
+// v1.3: «بانتظار رد المريض» after «بانتظار ردك» (21:7769 / EN 35:14621).
+const DEFAULT = ['confirmed', 'checked-in', 'waiting', 'awaiting', 'patient-reply', 'no-show']
 
 export function CalendarLegend({ statuses = DEFAULT, className }) {
   const locale = useLocale()

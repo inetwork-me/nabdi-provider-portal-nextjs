@@ -54,6 +54,12 @@ const bookingBlock = (b) => ({
 })
 // An awaiting request has no booking yet: its block opens the New requests tab, where it is accepted or declined.
 const requestBlock = (r) => ({ ...bookingBlock(r), status: 'awaiting', href: '/bookings' })
+// v1.3: every open time offer holds its suggested times (offer-holds.js); each shows as «محجوز لريان» / "Held for Rayan"
+// (the view words it from `holdFor`) and opens the waiting booking.
+const heldBlocks = (b) =>
+  b.timeOffer?.status === 'open'
+    ? (b.timeOffer.times ?? []).map((t, i) => ({ id: `${b.id}~h${i}`, start: hhmm(t.startsAt), minutes: b.durationMin ?? 30, holdFor: b.patient?.name ?? null, status: 'held', href: `/bookings/${b.id}`, day: dayOf(t.startsAt) }))
+    : []
 const breakBlock = (x) => ({ id: x.id, start: hhmm(x.startsAt), minutes: x.durationMin ?? 60, status: 'break' })
 
 export async function calendarData(s, sp = {}) {
@@ -84,15 +90,17 @@ export async function calendarData(s, sp = {}) {
   if (view === 'day') {
     const group = sp.group && clinicIds.includes(sp.group) ? sp.group : focus?.clinicId && clinicIds.includes(focus.clinicId) ? focus.clinicId : 'doctor'
     const clinicId = group === 'doctor' ? undefined : group
-    const [bookings, requests, breaks] = await Promise.all([
+    const [bookings, requests, breaks, waiting] = await Promise.all([
       bookingsFor(s, { from: date, to: date, clinicId, includeCancelled: false }),
       requestsFor(s),
       breaksFor(s, { from: date, to: date }),
+      bookingsFor(s, { clinicId, status: 'awaiting-patient' }),
     ])
     const candidates = docs.filter((d) => !clinicId || d.clinicId === clinicId)
     const blocks = Object.fromEntries(candidates.map((d) => [d.id, []]))
     for (const b of bookings) if (blocks[b.doctorId] && calendarStatus(b)) blocks[b.doctorId].push(bookingBlock(b))
     for (const r of requests) if (blocks[r.doctorId] && dayOf(r.startsAt) === date) blocks[r.doctorId].push(requestBlock(r))
+    for (const b of waiting) for (const h of heldBlocks(b)) if (blocks[b.doctorId] && h.day === date) blocks[b.doctorId].push(h)
     // The doctors working that day (a booking or request on their column; Wave 3: schedule breaks alone don't count,
     // or every doctor on shift would get a column); none at all → every doctor of the group (empty grid).
     const busy = candidates.filter((d) => blocks[d.id].length)
@@ -107,10 +115,11 @@ export async function calendarData(s, sp = {}) {
     const days = weekOf(date)
     const from = days[0]
     const to = days[6]
-    const [bookings, requests, breaks] = await Promise.all([
+    const [bookings, requests, breaks, waiting] = await Promise.all([
       bookingsFor(s, { from, to, includeCancelled: false }),
       requestsFor(s),
       breaksFor(s, { from, to }),
+      bookingsFor(s, { status: 'awaiting-patient' }),
     ])
     let group = sp.group && clinicIds.includes(sp.group) ? sp.group : focus?.clinicId && clinicIds.includes(focus.clinicId) ? focus.clinicId : null
     if (!group) {
@@ -122,6 +131,7 @@ export async function calendarData(s, sp = {}) {
     const blocks = Object.fromEntries(days.map((d) => [d, []]))
     for (const b of bookings) if (b.clinicId === group && calendarStatus(b)) blocks[dayOf(b.startsAt)]?.push(bookingBlock(b))
     for (const r of requests) if (r.clinicId === group) blocks[dayOf(r.startsAt)]?.push(requestBlock(r))
+    for (const b of waiting) if (b.clinicId === group) for (const h of heldBlocks(b)) blocks[h.day]?.push(h)
     for (const x of breaks) if (docIds.has(x.doctorId)) blocks[dayOf(x.startsAt)]?.push(breakBlock(x))
     return { ...base, group, weekStart: from, blocks, closedDays: await closedDays(s, from, to), closedWeekdays: await closedWeekdays(s) }
   }

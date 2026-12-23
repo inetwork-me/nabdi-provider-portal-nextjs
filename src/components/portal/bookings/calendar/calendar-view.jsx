@@ -101,7 +101,13 @@ export function CalendarView({ data }) {
         : clinicOptions
 
   const open = (b) => b?.href && startTransition(() => router.push(b.href))
-  const localize = (list = []) => list.map((b) => ({ ...b, name: b.name ? pick(b.name, locale) : undefined, service: b.service ? pick(b.service, locale) : undefined }))
+  // v1.3 held suggested times read «محجوز لريان» / "Held for Rayan" (first name of the waiting patient).
+  const localize = (list = []) =>
+    list.map((b) => ({
+      ...b,
+      name: b.holdFor ? t('held', { first: pick(b.holdFor, locale).split(' ')[0] }) : b.name ? pick(b.name, locale) : undefined,
+      service: b.service ? pick(b.service, locale) : undefined,
+    }))
   const isToday = date === today || (view === 'week' && data.weekStart <= today && today <= addDays(data.weekStart, 6))
   const nowClock = isToday ? riyadhClock(now) : null
 

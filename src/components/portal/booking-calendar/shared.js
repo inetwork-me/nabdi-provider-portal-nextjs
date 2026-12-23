@@ -47,6 +47,18 @@ export const BOOKING_STATUS = {
     swatch: 'bg-warning-soft border-warning border-dashed',
     label: { ar: 'بانتظار ردك', en: 'Awaiting reply' },
   },
+  // v1.3 (Week 21:7769): the booking waiting for the patient = dashed Info block; each suggested time it holds =
+  // a dashed Info outline «محجوز لريان» (pseudo block, not in the legend).
+  'patient-reply': {
+    block: 'border border-dashed border-info bg-info-soft text-info-soft-foreground',
+    swatch: 'bg-info-soft border-info border-dashed',
+    label: { ar: 'بانتظار رد المريض', en: 'Patient to reply' },
+  },
+  held: {
+    block: 'border border-dashed border-info bg-card text-info',
+    swatch: 'bg-card border-info border-dashed',
+    label: { ar: 'محجوز', en: 'Held' },
+  },
   'no-show': {
     block: 'bg-destructive-soft text-destructive-soft-foreground',
     swatch: 'bg-destructive-soft border-destructive',
