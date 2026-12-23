@@ -2526,7 +2526,7 @@
     "planId": null,
     "sessionNo": null,
     "practitionerId": "pr-nawaf",
-    "status": "assigned",
+    "status": "awaiting-patient",
     "field": null,
     "suggest": null,
     "substitution": null,
@@ -2566,16 +2566,75 @@
         "channel": "nabdi"
       },
       {
-        "at": "2026-12-13T12:00:00+03:00",
+        "at": "2026-12-13T08:05:00+03:00",
         "type": "assigned",
         "by": "u-faisal-h",
         "auto": false,
         "practitionerId": "pr-nawaf"
+      },
+      {
+        "at": "2026-12-13T10:40:00+03:00",
+        "type": "offer-sent",
+        "by": "u-sarah",
+        "count": 3,
+        "channels": [
+          "sms",
+          "whatsapp",
+          "email",
+          "app"
+        ]
       }
     ],
     "createdAt": "2026-12-12T19:30:00+03:00",
     "source": "nabdi",
     "filled": true,
+    "timeOffer": {
+      "id": "TO-0002",
+      "createdAt": "2026-12-13T10:40:00+03:00",
+      "createdBy": "u-sarah",
+      "deadline": "2026-12-13T12:30:00+03:00",
+      "times": [
+        {
+          "date": "2026-12-13",
+          "time": "16:30",
+          "practitionerId": "pr-nawaf",
+          "vehicleCode": "HC-02",
+          "eta": "16:25"
+        },
+        {
+          "date": "2026-12-14",
+          "time": "09:00",
+          "practitionerId": "pr-nawaf",
+          "vehicleCode": "HC-02",
+          "eta": "08:55"
+        },
+        {
+          "date": "2026-12-14",
+          "time": "11:00",
+          "practitionerId": "pr-turki",
+          "vehicleCode": "HC-04",
+          "eta": "10:50"
+        }
+      ],
+      "note": {
+        "text": "نواف متأخر في جولته اليوم، فاخترنا لك أوقات قريبة.",
+        "lang": "ar"
+      },
+      "reason": "practitioner-away",
+      "reasonNote": null,
+      "refundDestination": "wallet",
+      "link": "nabdi.sa/r/H3M8",
+      "holds": [
+        "TO-0002:original",
+        "TO-0002:t0",
+        "TO-0002:t1",
+        "TO-0002:t2"
+      ],
+      "prevStatus": "assigned",
+      "status": "open",
+      "answeredAt": null,
+      "answer": null
+    },
     "vehicleCode": "HC-02"
   },
   {

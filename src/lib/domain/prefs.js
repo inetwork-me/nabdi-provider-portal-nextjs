@@ -3,8 +3,8 @@
  */
 export const PREF_CHANNELS = ['portal', 'sms', 'whatsapp', 'email']
 export const PREF_GROUPS = [
-  { key: 'bookings', events: ['newNabdiBooking', 'bookingChanged', 'noShow'] },
-  { key: 'homeCare', events: ['visitLate', 'substituteAnswered', 'vehicleKitMissing', 'vehicleOutOfService', 'vehicleDocDue'] },
+  { key: 'bookings', events: ['newNabdiBooking', 'bookingChanged', 'noShow', 'offerAccepted', 'offerDeclined', 'offerExpired'] },
+  { key: 'homeCare', events: ['visitLate', 'substituteAnswered', 'vehicleKitMissing', 'vehicleOutOfService', 'vehicleDocDue', 'visitOfferAccepted', 'visitOfferDeclined', 'visitOfferExpired'] },
   { key: 'finance', events: ['settlementPaid', 'refundRequest'] },
   { key: 'reviews', events: ['newReview', 'reportOutcome'] },
   { key: 'security', events: ['newDevice'] },
@@ -23,6 +23,13 @@ export const DEFAULT_PREFS = {
   vehicleKitMissing: { portal: true, sms: false, whatsapp: false, email: false },
   vehicleOutOfService: { portal: true, sms: false, whatsapp: false, email: false },
   vehicleDocDue: { portal: true, sms: false, whatsapp: false, email: false },
+  // v1.3 (not drawn in Settings): what the patient did with a suggested time; portal + WhatsApp like bookingChanged.
+  offerAccepted: { portal: true, sms: false, whatsapp: true, email: false },
+  offerDeclined: { portal: true, sms: false, whatsapp: true, email: false },
+  offerExpired: { portal: true, sms: false, whatsapp: true, email: false },
+  visitOfferAccepted: { portal: true, sms: false, whatsapp: true, email: false },
+  visitOfferDeclined: { portal: true, sms: false, whatsapp: true, email: false },
+  visitOfferExpired: { portal: true, sms: false, whatsapp: true, email: false },
   settlementPaid: { portal: true, sms: false, whatsapp: false, email: true },
   refundRequest: { portal: true, sms: true, whatsapp: false, email: true },
   newReview: { portal: true, sms: false, whatsapp: false, email: false },

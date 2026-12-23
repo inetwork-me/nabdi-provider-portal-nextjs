@@ -78,6 +78,9 @@ export async function getSession() {
   )
   // Requests past their 15-min window drop out of the Bookings badge (lazy expiry; never writes with the fixed clock).
   await expireStaleRequests(now)
+  // v1.3: suggestions past their deadline → cancelled, money to the destination picked (lazy; never with the fixed clock).
+  const { expireStaleOffers } = await import('./time-offer-actions')
+  await expireStaleOffers(now)
   // Home care badge (awaiting today): dispatching roles only (N10), branches with Home care on (S5).
   const homeCare = { show: Boolean(role) && (can(role, 'dispatch') || access(role, 'track-visit') === 'full'), branchIds: mine.filter((b) => !(b.modulesOff ?? []).includes('home-care')).map((b) => b.id) }
   const reviewsOwnUserId = role && access(role, 'reply-review') === 'own' ? user?.id ?? null : null

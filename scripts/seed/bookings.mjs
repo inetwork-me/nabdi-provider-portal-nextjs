@@ -267,7 +267,20 @@ B({ p: PT_BY.dana, doc: 'nouf', date: D, time: '17:00', svc: 'svc-dent-check', c
 ].forEach(([doc, time, svc, channel, p, room, wait]) => B(withDone({ p, doc, date: D, time, svc, channel, wait, filled: true }, room)))
 
 // ── List rows for 5–6 Rajab (18:5994) + the Week view · Dental clinic, 5–10 Rajab (21:8018)
-B({ no: 4810, p: PT_BY.rayan, doc: 'reem', date: rajab(5), time: '10:00', svc: 'svc-int-visit', channel: 'nabdi' })
+// v1.3 Cancel with options (A 116:29268): Sarah suggested 3 other times at 10:40 today; Rayan has until Mon 8:00 AM
+// (2 h before) to pick one or decline. The original 10:00 and the 3 times are held (derived from the open offer).
+{
+  const r = B({ no: 4810, p: PT_BY.rayan, doc: 'reem', date: rajab(5), time: '10:00', svc: 'svc-int-visit', channel: 'nabdi' })
+  const sent = at(D, '10:40')
+  r.status = 'awaiting-patient'
+  r.timeOffer = {
+    id: 'TO-0001', createdAt: sent, createdBy: 'u-sarah', deadline: at(rajab(5), '08:00'),
+    times: [{ startsAt: at(rajab(5), '16:30') }, { startsAt: at(rajab(5), '18:00') }, { startsAt: at(rajab(6), '12:30') }],
+    note: null, reason: 'doctor-away', reasonNote: null, refundDestination: 'wallet', link: 'nabdi.sa/r/K7Q2',
+    holds: ['TO-0001:original', 'TO-0001:t0', 'TO-0001:t1', 'TO-0001:t2'], prevStatus: 'confirmed', status: 'open', answeredAt: null, answer: null,
+  }
+  r.activity.push({ at: sent, type: 'offer-sent', by: 'u-sarah', count: 3, channels: ['sms', 'whatsapp', 'app'] })
+}
 B({ no: 4813, p: PT_BY.amal, doc: 'nouf', date: rajab(5), time: '13:00', svc: 'svc-dent-clean', channel: 'online' })
 B({ no: 4801, p: PT_BY.sultanO, doc: 'khalid', date: rajab(6), time: '09:30', svc: 'svc-ortho-visit', channel: 'walkin', status: 'cancelled',
   cancelledAt: '2026-12-12T16:10:00+03:00', extraActivity: [{ at: '2026-12-12T16:10:00+03:00', type: 'cancelled', by: 'u-noura' }] })

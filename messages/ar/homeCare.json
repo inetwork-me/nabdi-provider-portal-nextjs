@@ -48,6 +48,7 @@
   },
   "status": {
     "awaiting": "بانتظار التوزيع",
+    "patient-reply": "بانتظار رد المريض",
     "upcoming": "جاية",
     "on-the-way": "في الطريق",
     "late": "متأخر {n} دقايق",

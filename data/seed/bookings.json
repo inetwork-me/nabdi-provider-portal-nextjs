@@ -16006,7 +16006,7 @@
     "priceHalalas": 15000,
     "channel": "nabdi",
     "payment": "online",
-    "status": "confirmed",
+    "status": "awaiting-patient",
     "unscheduled": false,
     "checkInCode": "541350",
     "checkedInAt": null,
@@ -16044,8 +16044,51 @@
           "whatsapp",
           "app"
         ]
+      },
+      {
+        "at": "2026-12-13T10:40:00+03:00",
+        "type": "offer-sent",
+        "by": "u-sarah",
+        "count": 3,
+        "channels": [
+          "sms",
+          "whatsapp",
+          "app"
+        ]
       }
-    ]
+    ],
+    "timeOffer": {
+      "id": "TO-0001",
+      "createdAt": "2026-12-13T10:40:00+03:00",
+      "createdBy": "u-sarah",
+      "deadline": "2026-12-14T08:00:00+03:00",
+      "times": [
+        {
+          "startsAt": "2026-12-14T16:30:00+03:00"
+        },
+        {
+          "startsAt": "2026-12-14T18:00:00+03:00"
+        },
+        {
+          "startsAt": "2026-12-15T12:30:00+03:00"
+        }
+      ],
+      "note": null,
+      "reason": "doctor-away",
+      "reasonNote": null,
+      "refundDestination": "wallet",
+      "link": "nabdi.sa/r/K7Q2",
+      "holds": [
+        "TO-0001:original",
+        "TO-0001:t0",
+        "TO-0001:t1",
+        "TO-0001:t2"
+      ],
+      "prevStatus": "confirmed",
+      "status": "open",
+      "answeredAt": null,
+      "answer": null
+    }
   },
   {
     "id": "NB-B-4813",

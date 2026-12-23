@@ -23,6 +23,14 @@ export const KINDS = {
   'vehicle-kit-missing': { flow: 'vehicle-change', icon: 'box', tone: 'warning', event: 'vehicleKitMissing', source: 'homeCare', action: 'changeVehicle' },
   'vehicle-out-of-service': { flow: 'dispatch', icon: 'car', tone: 'warning', event: 'vehicleOutOfService', source: 'homeCare', action: 'assign' },
   'vehicle-doc-due': { flow: 'vehicle-add', icon: 'document-text', tone: 'warning', event: 'vehicleDocDue', source: 'homeCare', action: 'openVehicle' },
+  // v1.3 Cancel with options (brief §7.7): what the patient did with a suggestion. Bookings → «Open booking»; Home care →
+  // «Open visit». data = { patientId, amountHalalas, destination, at }.
+  'offer-accepted': { flow: 'offer-time-booking', icon: 'calendar-tick', tone: 'success', event: 'offerAccepted', source: 'branch', action: 'openBooking' },
+  'offer-declined': { flow: 'offer-time-booking', icon: 'calendar-remove', tone: 'warning', event: 'offerDeclined', source: 'branch', action: 'openBooking' },
+  'offer-expired': { flow: 'offer-time-booking', icon: 'timer-1', tone: 'warning', event: 'offerExpired', source: 'branch', action: 'openBooking' },
+  'visit-offer-accepted': { flow: 'offer-time-visit', icon: 'calendar-tick', tone: 'success', event: 'visitOfferAccepted', source: 'homeCare', action: 'openVisit' },
+  'visit-offer-declined': { flow: 'offer-time-visit', icon: 'calendar-remove', tone: 'warning', event: 'visitOfferDeclined', source: 'homeCare', action: 'openVisit' },
+  'visit-offer-expired': { flow: 'offer-time-visit', icon: 'timer-1', tone: 'warning', event: 'visitOfferExpired', source: 'homeCare', action: 'openVisit' },
 }
 export const NOTIFICATION_KINDS = Object.keys(KINDS)
 export const NOTIFICATION_TABS = ['all', 'unread']

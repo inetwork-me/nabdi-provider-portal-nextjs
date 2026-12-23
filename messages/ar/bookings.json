@@ -36,6 +36,7 @@
     "cancelled": "ملغي",
     "rescheduled": "تغيّر موعده",
     "awaiting-reply": "بانتظار ردك",
+    "patient-reply": "بانتظار رد المريض",
     "case": {
       "draft": "مسودة",
       "sent": "بانتظار موافقة المريض",

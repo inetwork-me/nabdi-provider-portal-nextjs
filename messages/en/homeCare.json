@@ -48,6 +48,7 @@
   },
   "status": {
     "awaiting": "Awaiting assignment",
+    "patient-reply": "Patient to reply",
     "upcoming": "Upcoming",
     "on-the-way": "On the way",
     "late": "{n} min late",

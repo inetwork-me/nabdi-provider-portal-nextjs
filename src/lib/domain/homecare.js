@@ -1,6 +1,7 @@
 import { addDays, parseISO } from '@/lib/dates'
 import { DEFAULT_RATES, breakdown } from './commission'
 import { weekStart } from './settlement'
+import { withVisitHolds } from './offer-holds'
 
 /**
  * Home care (Wave 4, docs/WAVE4_MAP.md §5, §7; lead decisions in docs/WAVE4_PLUMBING.md). Pure: the server
@@ -19,16 +20,17 @@ import { weekStart } from './settlement'
  */
 
 // ── Constants ──────────────────────────────────────────────────────────────────────────────────────────────────
-export const VISIT_STATUSES = ['awaiting-assignment', 'assigned', 'on-the-way', 'in-session', 'done', 'cancelled', 'not-home']
+export const VISIT_STATUSES = ['awaiting-assignment', 'assigned', 'on-the-way', 'in-session', 'done', 'cancelled', 'not-home', 'awaiting-patient']
 /** A practitioner is committed to these (load, overlap). */
 export const ACTIVE_VISIT = ['assigned', 'on-the-way', 'in-session']
 export const CLOSED_VISIT = ['done', 'cancelled', 'not-home']
 /** Display keys (messages homeCare.status.<key>). */
-export const VISIT_DISPLAY = ['awaiting', 'upcoming', 'on-the-way', 'late', 'in-session', 'done', 'cancelled', 'not-home']
+export const VISIT_DISPLAY = ['awaiting', 'patient-reply', 'upcoming', 'on-the-way', 'late', 'in-session', 'done', 'cancelled', 'not-home']
 const soft = (variant) => ({ variant, tone: 'soft' })
 export const VISIT_BADGE = {
   awaiting: soft('warning'), upcoming: soft('secondary'), 'on-the-way': soft('primary'), late: soft('destructive'),
   'in-session': soft('info'), done: soft('success'), cancelled: soft('secondary'), 'not-home': soft('destructive'),
+  'patient-reply': { variant: 'info', tone: 'soft', icon: 'timer-1' }, // v1.3 «بانتظار رد المريض»
 }
 /** Visits tab status filter (values = display keys; 'all' first). */
 export const VISIT_FILTER_STATUSES = ['all', ...VISIT_DISPLAY]
@@ -137,6 +139,7 @@ export const isLate = (v) => lateMinOf(v) > 0
 export function visitDisplayStatus(v) {
   if (!v) return null
   if (v.status === 'awaiting-assignment') return 'awaiting'
+  if (v.status === 'awaiting-patient') return 'patient-reply' // v1.3
   if (isLate(v)) return 'late'
   if (v.status === 'assigned') return 'upcoming'
   return v.status
@@ -230,7 +233,7 @@ export function liveBusy(prac, visits, visit, now) {
  * actions) a practitioner on a live visit that runs past the needed time is `busy` (S7, liveBusy).
  */
 export function eligibility(prac, visit, ctx) {
-  const visits = ctx.visits ?? []
+  const visits = withVisitHolds(ctx.visits ?? []).filter((v) => v.holdOf !== visit.id) // v1.3: open offer holds are busy
   const districtOf = (id) => (Array.isArray(ctx.districts) ? ctx.districts.find((d) => d.id === id) : ctx.districts?.[id])
   const others = visits.filter((v) => v.id !== visit.id)
   const load = pracLoad(prac, others, visit.date)

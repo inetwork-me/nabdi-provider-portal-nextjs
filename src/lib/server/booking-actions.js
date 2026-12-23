@@ -60,6 +60,8 @@ export const STATUS = {
   tooLong: 422, personalData: 422,
   // Wave 5 review (server fixes)
   nothingLeft: 409,
+  // v1.3 Cancel with options
+  tooLate: 409, offerClosed: 409, destinationRequired: 422,
   // Wave 6 (settings + notifications + help actions)
   orgOnly: 403, branchNotYours: 403, notYours: 403,
   duplicate: 409, emailTaken: 409, lastAdmin: 409, self: 409, notInvited: 409, inviteExpired: 409, alreadyPaused: 409, notPaused: 409,

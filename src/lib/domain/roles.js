@@ -18,7 +18,7 @@ export const ROLE_LABELS = {
 
 const ALL = ROLES
 /**
- * Flows: id (1–32, the log's numbering; 33–35 v1.2 vehicles), key, module, roles (full access), partial ({ role: scope }) where the log
+ * Flows: id (1–32, the log's numbering; 33–35 v1.2 vehicles; 36–37 v1.3 cancel with options), key, module, roles (full access), partial ({ role: scope }) where the log
  * gives a narrower right: 'open-case-only', 'request-only', 'home-services', 'own', 'read'.
  */
 export const FLOWS = [
@@ -62,6 +62,11 @@ export const FLOWS = [
   { id: 33, key: 'vehicle-add', module: 'home-care', roles: ['admin', 'coordinator'] },
   { id: 34, key: 'vehicle-change', module: 'home-care', roles: ['admin', 'coordinator'] },
   { id: 35, key: 'vehicle-kit-check', module: 'home-care', roles: ['admin', 'coordinator'], partial: { field: 'own' } },
+  // v1.3 Cancel with options (ids = the tour ids 36–37): suggest another time / cancel with a refund destination /
+  // withdraw. bookings.offerTimes + bookings.cancel → offer-time-booking (Settings row «حجز وتعديل وإلغاء المواعيد»);
+  // visits.offerTimes + visits.cancel → offer-time-visit (row «توزيع الزيارات المنزلية»).
+  { id: 36, key: 'offer-time-booking', module: 'bookings', roles: ['admin', 'receptionist'] },
+  { id: 37, key: 'offer-time-visit', module: 'home-care', roles: ['admin', 'coordinator'] },
 ]
 export const FLOW_BY_KEY = Object.fromEntries(FLOWS.map((f) => [f.key, f]))
 
@@ -92,14 +97,14 @@ export function baseAccess(role, flowKey) {
  */
 export const PERMISSION_ROWS = [
   { key: 'reply-requests', group: 'bookings', flows: ['reply-request'] },
-  { key: 'book-change-cancel', group: 'bookings', flows: ['new-booking', 'reschedule-cancel'] },
+  { key: 'book-change-cancel', group: 'bookings', flows: ['new-booking', 'reschedule-cancel', 'offer-time-booking'] },
   { key: 'check-in-no-show', group: 'bookings', flows: ['check-in', 'no-show'] },
   { key: 'case-plan', group: 'bookings', flows: ['case-plan'] },
   { key: 'working-days-rules', group: 'schedule', flows: ['working-days', 'slot-rules', 'staff-schedules'] },
   { key: 'request-leave', group: 'schedule', flows: ['leave-holidays'], leave: 'request' },
   { key: 'approve-leave', group: 'schedule', flows: ['leave-holidays'], leave: 'approve' },
   { key: 'services-prices', group: 'services-home-care', flows: ['edit-service', 'hide-service'] },
-  { key: 'dispatch', group: 'services-home-care', flows: ['dispatch', 'substitute', 'practitioners'] },
+  { key: 'dispatch', group: 'services-home-care', flows: ['dispatch', 'substitute', 'practitioners', 'offer-time-visit'] },
   { key: 'visit-status', group: 'services-home-care', flows: ['visit-status', 'track-visit'] },
   // v1.2: vehicles.view + vehicles.manage + vehicles.reorder + visits.changeVehicle → 'vehicles'; vehicles.kitCheck → 'vehicle-kit-check'.
   { key: 'vehicles', group: 'services-home-care', flows: ['vehicle-add', 'vehicle-change'] },

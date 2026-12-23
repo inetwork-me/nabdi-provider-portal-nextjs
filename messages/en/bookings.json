@@ -36,6 +36,7 @@
     "cancelled": "Cancelled",
     "rescheduled": "Rescheduled",
     "awaiting-reply": "Awaiting reply",
+    "patient-reply": "Patient to reply",
     "case": {
       "draft": "Draft",
       "sent": "Awaiting patient approval",

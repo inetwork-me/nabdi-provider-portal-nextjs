@@ -37,7 +37,8 @@
     },
     "flows": [
       "new-booking",
-      "reschedule-cancel"
+      "reschedule-cancel",
+      "offer-time-booking"
     ],
     "values": {
       "admin": "can",
@@ -247,7 +248,8 @@
     "flows": [
       "dispatch",
       "substitute",
-      "practitioners"
+      "practitioners",
+      "offer-time-visit"
     ],
     "values": {
       "admin": "can",

@@ -3,6 +3,7 @@ import { withinPlanRange } from './pricing'
 import { canMarkNoShow, replySecondsLeft, replyState } from './timers'
 import { riyadhIso } from './pause'
 import { riyadhDate } from './settlement'
+import { withBookingHolds } from './offer-holds'
 
 /**
  * Bookings, requests and cases (Wave 2, docs/WAVE2_MAP.md §2, §5, §9.3). Pure: every clock rule takes `now`
@@ -13,7 +14,7 @@ const MIN = 60 * 1000
 const ms = (t) => (typeof t === 'number' ? t : t instanceof Date ? t.getTime() : new Date(t).getTime())
 
 export const REQUEST_STATUSES = ['awaiting-reply', 'accepted', 'declined', 'expired']
-export const BOOKING_STATUSES = ['confirmed', 'waiting', 'in-session', 'done', 'no-show', 'cancelled', 'rescheduled']
+export const BOOKING_STATUSES = ['confirmed', 'waiting', 'in-session', 'done', 'no-show', 'cancelled', 'rescheduled', 'awaiting-patient']
 export const CASE_STATUSES = ['draft', 'sent', 'paid']
 /** 'void' = a pending code cancelled because the plan changed (case-save / case-edit); the case gets a new one. */
 export const PAYMENT_STATUSES = ['pending', 'paid', 'expired', 'void']
@@ -21,7 +22,8 @@ export const PAYMENT_METHODS = ['mada', 'card', 'applepay', 'tamara', 'cash']
 export const DECLINE_REASONS = ['no-slot', 'doctor-leave', 'not-offered', 'other']
 export const SEND_CHANNEL_KEYS = ['sms', 'whatsapp', 'email', 'app']
 /** Booking states that still hold the slot (count in the calendar, block a new booking). */
-export const ACTIVE_STATUSES = ['confirmed', 'rescheduled', 'waiting', 'in-session', 'done']
+// v1.3: 'awaiting-patient' (a time offer is open) keeps its original slot held.
+export const ACTIVE_STATUSES = ['confirmed', 'rescheduled', 'waiting', 'in-session', 'done', 'awaiting-patient']
 
 /**
  * The badge a row shows (List «الحالة», Detail status row): bookings map in-session / done to «حضر»; an
@@ -33,6 +35,8 @@ export function listBadgeStatus(row) {
     case 'in-session':
     case 'done':
       return 'checked-in'
+    case 'awaiting-patient':
+      return 'patient-reply' // v1.3 «بانتظار رد المريض»
     case 'awaiting-reply':
     case 'confirmed':
     case 'waiting':
@@ -54,6 +58,7 @@ export const STATUS_BADGE = {
   cancelled: { variant: 'secondary', tone: 'soft' }, // muted
   rescheduled: { variant: 'warning', tone: 'soft' },
   'awaiting-reply': { variant: 'warning', tone: 'soft' },
+  'patient-reply': { variant: 'info', tone: 'soft', icon: 'timer-1' }, // v1.3
 }
 
 /** Case status badges (Case draft 37:18044 «مسودة» secondary · sent «بانتظار موافقة المريض» warning · paid success). */
@@ -78,6 +83,8 @@ export function calendarStatus(row) {
   switch (row?.status) {
     case 'awaiting-reply':
       return 'awaiting'
+    case 'awaiting-patient':
+      return 'patient-reply'
     case 'in-session':
     case 'done':
       return 'checked-in'
@@ -194,7 +201,7 @@ export const overlaps = (aStart, aMin, bStart, bMin) => ms(aStart) < ms(bStart) 
 
 /** True when a doctor already has an active booking (or awaiting request) overlapping the slot. */
 export function slotTaken(rows, { doctorId, startsAt, durationMin = 30, ignoreId = null }) {
-  return rows.some(
+  return withBookingHolds(rows).some(
     (r) => r.id !== ignoreId && r.doctorId === doctorId && (ACTIVE_STATUSES.includes(r.status) || r.status === 'awaiting-reply') &&
       overlaps(r.startsAt, r.durationMin ?? 30, startsAt, durationMin),
   )

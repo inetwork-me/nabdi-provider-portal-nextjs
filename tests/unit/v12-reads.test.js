@@ -146,8 +146,10 @@ describe('actions (brief §9)', () => {
     expect((await call('out-of-service', { code: 'HC-04', until: '2026-12-17', reason: 'maintenance', todayVisits: 'move' })).json.error).toBe('wrongStatus')
     expect((await call('back-in-service', { code: 'HC-04' })).json.vehicle.outOfService).toBeNull()
     await call('out-of-service', { code: 'HC-02', until: '2026-12-13', reason: 'accident', todayVisits: 'keep' })
-    expect((await visit('NB-HV-4814')).vehicleCode).toBeNull()
-    expect((await covOf('NB-HV-4814')).state).toBe('none')
+    // 4813 (Sarah, assigned) loses its vehicle; Saud's 4814 waits for his answer (v1.3) and keeps HC-02 + its holds.
+    expect((await visit('NB-HV-4813')).vehicleCode).toBeNull()
+    expect((await covOf('NB-HV-4813')).state).toBe('none')
+    expect((await visit('NB-HV-4814')).vehicleCode).toBe('HC-02')
     expect((await readCollection('notifications')).some((n) => n.kind === 'vehicle-out-of-service' && n.ref === 'HC-02')).toBe(true)
     expect((await call('out-of-service', { code: 'HC-01', until: '2026-12-01', reason: 'maintenance', todayVisits: 'keep' })).json.error).toBe('dateInvalid')
   })

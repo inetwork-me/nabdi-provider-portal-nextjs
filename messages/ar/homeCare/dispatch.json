@@ -82,6 +82,7 @@
     "statusAll": "كل الحالات",
     "statusFilter": {
       "awaiting": "بانتظار التوزيع",
+      "patient-reply": "بانتظار رد المريض",
       "upcoming": "جاية",
       "on-the-way": "في الطريق",
       "late": "متأخرة",

@@ -128,9 +128,9 @@ describe('price-change rule (15%)', () => {
 })
 
 describe('roles and module visibility', () => {
-  it('has the 35 flows (32 of the design log + v1.2 vehicles 33–35)', () => {
-    expect(FLOWS).toHaveLength(35)
-    expect(new Set(FLOWS.map((f) => f.id)).size).toBe(35)
+  it('has the 37 flows (32 of the design log + v1.2 vehicles 33–35 + v1.3 offers 36–37)', () => {
+    expect(FLOWS).toHaveLength(37)
+    expect(new Set(FLOWS.map((f) => f.id)).size).toBe(37)
   })
   it('role-only actions', () => {
     expect(can('admin', 'pause-bookings')).toBe(true)

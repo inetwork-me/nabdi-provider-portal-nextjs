@@ -149,13 +149,18 @@ export async function refundPayment(payment, amount, o) {
     amount: plan.amount, heldPart: plan.heldPart, settledPart: plan.settledPart, commissionReturned: plan.commissionReturned, commissionVatReturned: plan.commissionVatReturned,
     feeKept: plan.feeKept, feeVatKept: plan.feeVatKept, providerCost: plan.providerCost, settles: plan.settles,
   }
-  const done = o.done ?? (gateway === 'clinic' || Boolean(o.auto))
+  // v1.3: destination 'wallet' (Nabdi wallet, right away) | 'original' (back the way it was paid). A wallet refund is
+  // the same refund row + credit note (Q5), done at once. An explicit 'original' from the Cancel dialog / an offer goes
+  // out as 'refunding' (5 to 14 working days on a card; Tamara cancels the instalments). No destination = as before.
+  const destination = o.destination ?? 'original'
+  const done = destination === 'wallet' ? true : o.destination === 'original' && gateway !== 'clinic' ? false : o.done ?? (gateway === 'clinic' || Boolean(o.auto))
   const refund = {
     id, paymentId: payment.id, invoiceId: payment.invoiceId ?? null, creditNoteId: cnId, branchId: payment.branchId, patientId: payment.patientId,
     amountHalalas: amount, kind: o.kind ?? (amount === payment.amountHalalas - (payment.refundedHalalas ?? 0) ? 'full' : 'partial'),
     reason: o.reason, note: o.note ?? null, by: o.auto ? 'auto' : o.by, requestId: o.requestId ?? null, auto: Boolean(o.auto), causedBy: o.causedBy ?? 'provider',
     effect, status: done ? 'done' : 'refunding', createdAt: now, sentAt: now, doneAt: done ? now : null,
-    method: payment.method, gateway, gatewayRef: gateway === 'clinic' ? null : nextGatewayRef([...payments, ...refunds], gateway), etaKey: etaKeyOf(payment.method),
+    method: payment.method, gateway, gatewayRef: gateway === 'clinic' ? null : nextGatewayRef([...payments, ...refunds], gateway), etaKey: destination === 'wallet' ? 'wallet' : etaKeyOf(payment.method),
+    destination,
   }
   // Review N8: the credit note that refunds the rest of an invoice takes the rest of its VAT (no 1-halala drift).
   const inv = payment.invoiceId ? invoices.find((i) => i.id === payment.invoiceId) : null
@@ -186,21 +191,21 @@ export async function refundPayment(payment, amount, o) {
 }
 
 /** Provider-caused cancel of a booking paid online → full automatic refund (map §7.4). null when nothing was taken. */
-export async function refundBookingPayment(bookingId, { now, reason = 'cancelled-by-us', causedBy = 'provider' }) {
+export async function refundBookingPayment(bookingId, { now, reason = 'cancelled-by-us', causedBy = 'provider', destination, auto = true, by = null }) {
   const payments = await readCollection('payments')
   const p = payments.find((x) => x.bookingId === bookingId && x.status === 'paid' && x.payment === 'online' && !x.caseId)
   const rest = p ? p.amountHalalas - (p.refundedHalalas ?? 0) : 0
   if (!rest) return null
-  return refundPayment(p, rest, { now, reason, auto: true, causedBy, kind: 'full' })
+  return refundPayment(p, rest, { now, reason, auto, by, causedBy, kind: 'full', destination })
 }
 
 /** Automatic full refund of a prepaid visit's row (cancel-visit, not-home, plan pause). null when no row / nothing left. */
-export async function refundVisitPayment(visitId, { now, reason, causedBy = 'provider' }) {
+export async function refundVisitPayment(visitId, { now, reason, causedBy = 'provider', destination, auto = true, by = null }) {
   const payments = await readCollection('payments')
   const p = payments.find((x) => x.visitId === visitId && x.status === 'paid' && x.payment === 'online')
   const rest = p ? p.amountHalalas - (p.refundedHalalas ?? 0) : 0
   if (!rest) return null
-  return refundPayment(p, rest, { now, reason, auto: true, causedBy, kind: 'full' })
+  return refundPayment(p, rest, { now, reason, auto, by, causedBy, kind: 'full', destination })
 }
 
 /** Settlement lines of a case plan paid once (D1): one line per session (qty expanded), all held until confirmed. */

@@ -277,7 +277,25 @@ V({ id: 'NB-HV-4827', date: D4, time: '16:00', patient: 'noufO', svc: 'iv', pr: 
 V({ id: 'NB-HV-4817', date: D4, time: '07:45', patient: 'naifH', svc: 'physio', pr: 'pr-majed', ...finished(D4, '07:45', 'pr-majed', 'physio'), filled: true })
 V({ id: 'NB-HV-4816', date: D4, time: '12:30', patient: 'badrH', svc: 'physio', pr: 'pr-majed', status: 'assigned', filled: true })
 V({ id: 'NB-HV-4815', date: D4, time: '08:30', patient: 'mahaA', svc: 'sample', pr: 'pr-nawaf', ...finished(D4, '08:30', 'pr-nawaf', 'sample'), filled: true })
-V({ id: 'NB-HV-4814', date: D4, time: '14:30', patient: 'saudS', svc: 'sample', pr: 'pr-nawaf', status: 'assigned', filled: true })
+// v1.3 Cancel with options (B 2092:20070): assigned 8:05 AM by Faisal; Sarah suggested 3 other times at 10:40, Saud has
+// until 12:30 PM (2 h before) to answer. Times = practitioner + vehicle with the sample kit, best first.
+{
+  const r = V({ id: 'NB-HV-4814', date: D4, time: '14:30', patient: 'saudS', svc: 'sample', pr: 'pr-nawaf', status: 'awaiting-patient', assignedAt: at(D4, '08:05'), filled: true })
+  const sent = at(D4, '10:40')
+  const D5 = addDays(D4, 1)
+  r.timeOffer = {
+    id: 'TO-0002', createdAt: sent, createdBy: 'u-sarah', deadline: at(D4, '12:30'),
+    times: [
+      { date: D4, time: '16:30', practitionerId: 'pr-nawaf', vehicleCode: 'HC-02', eta: '16:25' },
+      { date: D5, time: '09:00', practitionerId: 'pr-nawaf', vehicleCode: 'HC-02', eta: '08:55' },
+      { date: D5, time: '11:00', practitionerId: 'pr-turki', vehicleCode: 'HC-04', eta: '10:50' },
+    ],
+    note: { text: 'نواف متأخر في جولته اليوم، فاخترنا لك أوقات قريبة.', lang: 'ar' }, reason: 'practitioner-away', reasonNote: null,
+    refundDestination: 'wallet', link: 'nabdi.sa/r/H3M8',
+    holds: ['TO-0002:original', 'TO-0002:t0', 'TO-0002:t1', 'TO-0002:t2'], prevStatus: 'assigned', status: 'open', answeredAt: null, answer: null,
+  }
+  r.activity.push({ at: sent, type: 'offer-sent', by: 'u-sarah', count: 3, channels: ['sms', 'whatsapp', 'email', 'app'] })
+}
 V({ id: 'NB-HV-4813', date: D4, time: '15:30', patient: 'sarahZ', svc: 'sample', pr: 'pr-nawaf', status: 'assigned', channel: 'walkin', payment: 'clinic', paid: false, filled: true })
 V({ id: 'NB-HV-4812', date: D4, time: '08:00', patient: 'badrSh', svc: 'nursing', pr: 'pr-turki', ...finished(D4, '08:00', 'pr-turki', 'nursing'), filled: true })
 V({ id: 'NB-HV-4810', date: D4, time: '12:30', patient: 'sultanO', svc: 'wound', pr: 'pr-turki', status: 'assigned', channel: 'online', filled: true })

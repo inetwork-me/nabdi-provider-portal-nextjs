@@ -1,5 +1,6 @@
 import { addDays, parseISO } from '@/lib/dates'
 import { ACTIVE_STATUSES, overlaps } from './bookings'
+import { withBookingHolds } from './offer-holds'
 
 /**
  * Availability = the slot engine of Schedule & availability (Wave 3, docs/WAVE3_MAP.md §5.3, §9.2; WAVE3_PLUMBING.md).
@@ -185,7 +186,7 @@ const hourKey = (iso) => iso.slice(0, 13) // '2026-12-14T09'
  */
 export function hourLoad(rows, { doctorId, startsAt, ignoreId = null }) {
   const key = hourKey(startsAt)
-  return rows.filter((r) => r.id !== ignoreId && r.doctorId === doctorId && holds(r) && hourKey(r.startsAt) === key).length
+  return withBookingHolds(rows).filter((r) => r.id !== ignoreId && r.doctorId === doctorId && holds(r) && hourKey(r.startsAt) === key).length
 }
 
 /** Online channels respect the minimum notice / same-day rule; the front desk (walk-in) does not (map §5.3). */
@@ -201,6 +202,7 @@ export const ONLINE_CHANNELS = ['nabdi', 'online']
  */
 export function gridFor(plan, rows, { now, durationMin = 30, doctorId, ignoreId = null, channel = 'walkin', rules = {}, channelsOff = [] }) {
   const date = plan.date
+  rows = withBookingHolds(rows) // v1.3: open time-offer holds are taken (except for the offer's own booking, ignoreId)
   const today = String(now).slice(0, 10)
   const out = { date, closed: plan.closed, reason: plan.reason, morning: [], evening: [] }
   if (plan.closed) return out

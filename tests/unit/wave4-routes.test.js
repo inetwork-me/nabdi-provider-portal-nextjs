@@ -239,7 +239,8 @@ describe('export', () => {
 })
 
 describe('Wave 4 review fixes', () => {
-  const freeTurki = () => updateCollection('visits', (rows) => rows.map((v) => (v.id === 'NB-HV-4826' ? { ...v, time: '18:00' } : v)))
+  // v1.3: Saud's 4814 waits for his answer to a time offer in the seed; these stories need it plain assigned.
+  const freeTurki = () => updateCollection('visits', (rows) => rows.map((v) => (v.id === 'NB-HV-4826' ? { ...v, time: '18:00' } : v.id === 'NB-HV-4814' ? { ...v, status: 'assigned', timeOffer: null } : v)))
   const outboxOf = async (kind, ref) => (await readCollection('outbox')).filter((r) => r.kind === kind && (!ref || r.ref === ref))
   async function runToDone(id) {
     expect((await call('field-event', { id, event: 'left' })).json.visit.status).toBe('on-the-way')

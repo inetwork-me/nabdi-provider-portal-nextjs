@@ -82,6 +82,7 @@
     "statusAll": "All statuses",
     "statusFilter": {
       "awaiting": "Awaiting assignment",
+      "patient-reply": "Patient to reply",
       "upcoming": "Upcoming",
       "on-the-way": "On the way",
       "late": "Late",
