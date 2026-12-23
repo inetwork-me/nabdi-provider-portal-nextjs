@@ -56,7 +56,7 @@ function IconLine({ icon, children }) {
 }
 
 /** booking: bookingById (patient with phoneMasked); users: { id: { name, title } } for the activity actors. */
-export function BookingDetailView({ booking: b, users, serverNow }) {
+export function BookingDetailView({ booking: b, users, serverNow, paymentMethod = null }) {
   const t = useTranslations('bookings')
   const td = useTranslations('bookings.detail')
   const terr = useTranslations('bookings.errors')
@@ -190,6 +190,8 @@ export function BookingDetailView({ booking: b, users, serverNow }) {
   const ins = b.payment === 'clinic' && p?.insurance ? p.insurance : null
   const covered = ins ? Math.round((price * ins.coverPct) / 100) : 0
   const patientPays = b.payment === 'clinic' ? price - covered : 0
+  // v1.3 (A 116:29268): a booking paid online shows «مدفوع أونلاين», «طريقة الدفع» and «دفع أونلاين 150.00».
+  const paidOnline = b.payment === 'online' && Boolean(paymentMethod)
 
   // Send to patient
   const ch = p?.channels ?? {}
@@ -295,7 +297,7 @@ export function BookingDetailView({ booking: b, users, serverNow }) {
                   </Badge>
                 ) : (
                   <Badge variant={b.payment === 'clinic' ? 'warning' : 'success'} tone="soft">
-                    {td(b.payment === 'clinic' ? 'payment.clinic' : 'payment.online')}
+                    {td(b.payment === 'clinic' ? 'payment.clinic' : paidOnline ? 'payment.paidOnline' : 'payment.online')}
                   </Badge>
                 )}
               </div>
@@ -304,6 +306,12 @@ export function BookingDetailView({ booking: b, users, serverNow }) {
                   <dt className="text-muted-foreground">{td('payment.price')}</dt>
                   <dd className="text-foreground tabular-nums">{formatMoney(price, locale)}</dd>
                 </div>
+                {paidOnline && (
+                  <div className="flex items-center justify-between gap-3 type-body-sm">
+                    <dt className="text-muted-foreground">{td('payment.method')}</dt>
+                    <dd className="text-foreground">{to.has(`methods.${paymentMethod}`) ? to(`methods.${paymentMethod}`) : paymentMethod}</dd>
+                  </div>
+                )}
                 {ins && (
                   <div className="flex items-center justify-between gap-3 type-body-sm">
                     <dt className="text-muted-foreground">{td('payment.insurance', { name: pick(ins.name, locale), pct: `${ins.coverPct}%` })}</dt>
@@ -312,8 +320,8 @@ export function BookingDetailView({ booking: b, users, serverNow }) {
                 )}
                 <Separator />
                 <div className="flex items-center justify-between gap-3">
-                  <dt className="type-label text-foreground">{refunded ? to(`cancelled.totalLabel.${refundKind}`) : td('payment.patientPays')}</dt>
-                  <dd className="type-title text-foreground tabular-nums">{formatMoney(refunded ? cancelEv.refundHalalas : patientPays, locale)}</dd>
+                  <dt className="type-label text-foreground">{refunded ? to(`cancelled.totalLabel.${refundKind}`) : paidOnline ? td('payment.onlineTotal') : td('payment.patientPays')}</dt>
+                  <dd className="type-title text-foreground tabular-nums">{formatMoney(refunded ? cancelEv.refundHalalas : paidOnline ? price - covered : patientPays, locale)}</dd>
                 </div>
               </dl>
             </Card>

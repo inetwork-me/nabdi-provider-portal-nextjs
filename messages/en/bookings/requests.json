@@ -184,7 +184,10 @@
       "online": "Paid via Nabdi",
       "price": "Service price",
       "insurance": "Insurance · {name} (covers {pct})",
-      "patientPays": "Patient pays"
+      "patientPays": "Patient pays",
+      "paidOnline": "Paid online",
+      "method": "Payment method",
+      "onlineTotal": "Paid online"
     },
     "send": {
       "title": "Send to patient",

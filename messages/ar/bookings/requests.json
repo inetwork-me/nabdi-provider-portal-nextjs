@@ -184,7 +184,10 @@
       "online": "مدفوع عبر نبضي",
       "price": "سعر الخدمة",
       "insurance": "التأمين · {name} (يتحمّل {pct})",
-      "patientPays": "على المريض"
+      "patientPays": "على المريض",
+      "paidOnline": "مدفوع أونلاين",
+      "method": "طريقة الدفع",
+      "onlineTotal": "دفع أونلاين"
     },
     "send": {
       "title": "أرسل للمريض",

@@ -34,8 +34,10 @@ async function Detail({ params }) {
   const s = await getSession()
   const booking = await bookingById(s, decodeURIComponent(id))
   if (!booking) notFound()
-  const users = await readCollection('users')
+  const [users, payments] = await Promise.all([readCollection('users'), readCollection('payments')])
+  // v1.3 payment card (A 116:29268): «طريقة الدفع مدى» for a booking paid online.
+  const paymentMethod = payments.find((p) => p.bookingId === booking.id && p.payment === 'online')?.method ?? null
   // Only what the activity log needs (actor name + title for the «قبلت» / «قبل» form).
   const actors = Object.fromEntries(users.map((u) => [u.id, { name: u.name, title: u.title ?? null }]))
-  return <BookingDetailView booking={booking} users={actors} serverNow={nowOf(s)} />
+  return <BookingDetailView booking={booking} users={actors} serverNow={nowOf(s)} paymentMethod={paymentMethod} />
 }

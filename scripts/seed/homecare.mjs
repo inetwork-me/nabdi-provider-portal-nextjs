@@ -283,7 +283,7 @@ V({ id: 'NB-HV-4815', date: D4, time: '08:30', patient: 'mahaA', svc: 'sample', 
 // v1.3 Cancel with options (B 2092:20070): assigned 8:05 AM by Faisal; Sarah suggested 3 other times at 10:40, Saud has
 // until 12:30 PM (2 h before) to answer. Times = practitioner + vehicle with the sample kit, best first.
 {
-  const r = V({ id: 'NB-HV-4814', date: D4, time: '14:30', patient: 'saudS', svc: 'sample', pr: 'pr-nawaf', status: 'awaiting-patient', assignedAt: at(D4, '08:05'), filled: true })
+  const r = V({ id: 'NB-HV-4814', date: D4, time: '14:30', patient: 'saudS', svc: 'sample', pr: 'pr-nawaf', status: 'awaiting-patient', assignedAt: at(D4, '08:05'), note: t('صايم من 8 ساعات للتحليل.', 'Fasting for 8 hours for the test.'), filled: true })
   const sent = at(D4, '10:40')
   const D5 = addDays(D4, 1)
   r.timeOffer = {

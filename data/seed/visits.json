@@ -2762,7 +2762,10 @@
       "via": "settlement",
       "paymentId": "NB-P-6517"
     },
-    "note": null,
+    "note": {
+      "ar": "صايم من 8 ساعات للتحليل.",
+      "en": "Fasting for 8 hours for the test."
+    },
     "trackingSentAt": null,
     "activity": [
       {
