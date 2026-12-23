@@ -248,7 +248,7 @@ describe('M3: Home care off with open visits = «closing down»', () => {
     expect(ids(await NOTE.notificationsPage(await sessionAs('admin')))).toContain('NT-0002')
     expect(ids(await NOTE.notificationsPage(await sessionAs('coordinator')))).toContain('NT-0002')
     // everything finishes → the module hides again (and the row with it)
-    await updateCollection('visits', (vs) => vs.map((v) => (v.branchId === 'aziziyah' && ['awaiting-assignment', 'assigned', 'on-the-way', 'in-session'].includes(v.status) ? { ...v, status: 'done' } : v)))
+    await updateCollection('visits', (vs) => vs.map((v) => (v.branchId === 'aziziyah' && ['awaiting-assignment', 'assigned', 'awaiting-patient', 'on-the-way', 'in-session'].includes(v.status) ? { ...v, status: 'done' } : v)))
     await updateCollection('carePlans', (ps) => ps.map((p) => (p.branchId === 'aziziyah' ? { ...p, status: 'done' } : p)))
     const after = await sessionAs('admin')
     expect(after.hiddenModules).toContain('home-care')
