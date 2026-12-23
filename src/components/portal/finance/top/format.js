@@ -42,11 +42,15 @@ export function whenLine(iso, locale) {
 
 export const pct = (rate, locale) => formatPercent(Math.round(rate * 1000) / 10, { decimals: 1, locale })
 
+// PDF = the print view page itself (it checks the role and the range, and 404s a bad one), not the GET route's 302:
+// on GitHub Pages there is no server, so a new tab on /api/… is a missing page («ما لقينا هالصفحة»). Excel stays the
+// GET route, fetched (the Pages build runs route handlers inside fetch()).
 export function statementHref({ type, from, to, branch = 'all', format, locale }) {
-  const sp = new URLSearchParams({ locale, type, from, to, branch, format: format === 'excel' ? 'csv' : 'pdf' })
+  if (format !== 'excel') return `/${locale}/print/finance/statement?${new URLSearchParams({ type, from, to, branch })}`
+  const sp = new URLSearchParams({ locale, type, from, to, branch, format: 'csv' })
   return `/api/actions/finance/statement?${sp}`
 }
-export const settlementPdfHref = (week, locale) => `/api/actions/finance/settlement-export?${new URLSearchParams({ week, locale, format: 'pdf' })}`
+export const settlementPdfHref = (week, locale) => `/${locale}/print/finance/settlement/${week}`
 
 /** Opens a print view (PDF, D16) in a new tab. */
 export function openPrint(href) {
