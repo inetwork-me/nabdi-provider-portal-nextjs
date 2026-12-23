@@ -61,7 +61,7 @@ for (const { locale, role, shots } of RUNS) {
 
     // v1.3: the dialog opens on «اقترح موعد ثاني»; pick «ألغِ الموعد» first.
     await atStep(page, TOUR, 'choose')
-    await page.locator('[data-tour="offer-choice-cancel"]').click()
+    await page.locator('[data-tour="offer-choice-cancel"] [role="radio"]').click()
 
     await atStep(page, TOUR, 'confirm')
     await snap('3-last')
