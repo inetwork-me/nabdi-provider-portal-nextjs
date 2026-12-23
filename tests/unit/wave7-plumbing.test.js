@@ -208,10 +208,10 @@ describe('dashboardFor (map §1.3, §6.1) — never redirects', () => {
 })
 
 describe('tour registry (map §2.9, Q18–Q21)', () => {
-  it('36 tours, ids 0–35, keys = flow keys (tours v2: 33 re-authored + 3 v1.2 vehicle tours; 233 steps in all)', () => {
-    expect(T.TOURS).toHaveLength(36)
-    expect(T.STEP_COUNT).toBe(233)
-    expect(T.TOURS.map((t) => t.id)).toEqual(Array.from({ length: 36 }, (_, i) => i))
+  it('38 tours, ids 0–37, keys = flow keys (tours v2: 33 re-authored + 3 v1.2 vehicle tours + 2 v1.3 offer tours; 256 steps in all)', () => {
+    expect(T.TOURS).toHaveLength(38)
+    expect(T.STEP_COUNT).toBe(256)
+    expect(T.TOURS.map((t) => t.id)).toEqual(Array.from({ length: 38 }, (_, i) => i))
   })
   it('Q18: full or doing partials, never read', () => {
     const keys = (role) => T.toursFor(role).map((t) => t.key)
@@ -309,7 +309,7 @@ describe('help/tour-* actions (Q22)', () => {
     await call('tour-start', { tour: 'firstDay' })
     await call('tour-end', { tour: 'firstDay', outcome: 'done' })
     const card = (await HELP.helpPage(await sessionAs('admin'))).tourCard
-    expect(card.total).toBe(35) // every tour but visit-status (field only); v1.2 adds the 3 vehicle tours
+    expect(card.total).toBe(37) // every tour but visit-status (field only); v1.2 adds the 3 vehicle tours, v1.3 the 2 offer tours
     expect(card.suggested.map((t) => t.key)).toEqual(['firstDay', 'reply-request', 'case-plan', 'dispatch'])
     expect(card.suggested[0]).toMatchObject({ done: true, minutes: 3, steps: 7 })
     expect(card.groups.map((g) => g.module)).toEqual(T.TOUR_MODULES)

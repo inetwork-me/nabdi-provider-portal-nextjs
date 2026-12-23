@@ -375,5 +375,54 @@
         "text": "When the last check was and who did it, and any missing kit. Press \"Finish\"."
       }
     }
+  },
+  "offer-time-visit": {
+    "title": "Suggest another visit time",
+    "summary": "Instead of cancelling a visit, send the patient other times that come with a practitioner and a vehicle, then withdraw the suggestion. The tour really changes a visit on the demo data.",
+    "done": "You sent the patient 3 times with their practitioner and vehicle, then withdrew the suggestion: the visit is back as it was and we told the patient the times are off.",
+    "steps": {
+      "menu": {
+        "title": "Visit options",
+        "text": "This tour really sends and withdraws a suggestion on the demo data. Click ⋯ next to the visit.",
+        "missing": "We couldn't find this visit right now. Press Next to carry on."
+      },
+      "cancel": {
+        "title": "Cancel visit",
+        "text": "Click \"Cancel visit\". It isn't cancelled straight away: you choose what to do with it.",
+        "missing": "This visit can't be cancelled or changed right now. Press Next to carry on."
+      },
+      "suggest": {
+        "title": "Suggest another time",
+        "text": "\"Suggest another time\" is already picked: we send the patient times to choose from, or to decline. Press Next."
+      },
+      "options": {
+        "title": "The best times",
+        "text": "Each time comes with a practitioner and a vehicle that cover it, best first. The first 3 are ticked and the coverage badge shows if it runs late. Keep them and press Next."
+      },
+      "send": {
+        "title": "Send the suggestion",
+        "text": "Click \"Send suggestion\". We send the times on every channel in their file."
+      },
+      "open": {
+        "title": "Open the visit",
+        "text": "The visit is now \"Patient to reply\". Click it to open it."
+      },
+      "held": {
+        "title": "Times you suggested",
+        "text": "Here are the times with the practitioner and vehicle, all held for the patient until they reply. Press Next."
+      },
+      "withdraw": {
+        "title": "Withdraw the suggestion",
+        "text": "If something changes and you want the visit back as it was, click \"Withdraw suggestion\"."
+      },
+      "confirm": {
+        "title": "Confirm",
+        "text": "Click \"Withdraw suggestion\". We tell the patient the suggested times are off."
+      },
+      "back": {
+        "title": "The visit is back",
+        "text": "The visit is back to its time and practitioner, and the held times are free again. The timeline shows what happened. Press Finish."
+      }
+    }
   }
 }

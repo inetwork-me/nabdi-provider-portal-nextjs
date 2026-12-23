@@ -151,4 +151,27 @@ export const HOME_CARE_TOURS = [
       { key: 'last', target: 'vehicle-kit-last', advanceOn: 'manual' },
     ],
   },
+  {
+    id: 37,
+    key: 'offer-time-visit',
+    module: 'home-care',
+    // v1.3 «اقترح موعد ثاني للزيارة» (brief §12): on NB-HV-4862 (Mon 5 Rajab 12:00, Nawaf · HC-02, more than 2 h away) the
+    // user sends the 3 best times (each with a practitioner and a vehicle that cover it), opens the waiting visit, then
+    // withdraws the suggestion so the visit is back as it was. Real changes on the demo data.
+    // Visits list ?range=all: the default range (today + yesterday) hides tomorrow's visit.
+    steps: [
+      // The row's ⋯ (Radix trigger, aria-haspopup; a Bottom Sheet below 768). The row link's label ends with the id too,
+      // hence aria-haspopup.
+      { key: 'menu', route: '/home-care/visits?q=NB-HV-4862&range=all', target: '[aria-haspopup][aria-label$="NB-HV-4862"]', advanceOn: 'click' },
+      { key: 'cancel', target: 'hv-cancel-item', advanceOn: 'open', selector: '[data-tour="visit-offer-choice-suggest"]' },
+      { key: 'suggest', target: 'visit-offer-choice-suggest', advanceOn: 'manual' },
+      { key: 'options', target: 'visit-offer-options', advanceOn: 'manual' },
+      { key: 'send', target: 'visit-offer-send', advanceOn: 'gone' },
+      { key: 'open', target: 'visit-row', advanceOn: 'open', selector: '[data-tour="visit-offer-held-times"]' },
+      { key: 'held', target: 'visit-offer-held-times', advanceOn: 'manual' },
+      { key: 'withdraw', target: 'visit-offer-withdraw', advanceOn: 'click' },
+      { key: 'confirm', target: 'visit-offer-withdraw-confirm', advanceOn: 'gone' },
+      { key: 'back', target: 'visit-timeline', advanceOn: 'manual' },
+    ],
+  },
 ]

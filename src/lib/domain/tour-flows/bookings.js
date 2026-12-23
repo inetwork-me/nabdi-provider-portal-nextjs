@@ -54,6 +54,9 @@ export const BOOKINGS_TOURS = [
       { key: 'slot', target: '[data-tour="reschedule-slots"] [data-slot="time-slot"]:not([aria-disabled="true"])', advanceOn: 'click' },
       { key: 'save', target: 'reschedule-save', advanceOn: 'gone' },
       { key: 'cancel', target: 'booking-cancel', advanceOn: 'click' },
+      // v1.3: «ألغِ الحجز» opens «Cancel with options» on «اقترح موعد ثاني»; the user picks «ألغِ الموعد» (already picked when
+      // it is too late to suggest, so optional).
+      { key: 'choose', target: 'offer-choice-cancel', advanceOn: 'click', optional: true },
       { key: 'confirm', target: 'cancel-confirm', advanceOn: 'gone' },
     ],
   },
@@ -107,6 +110,30 @@ export const BOOKINGS_TOURS = [
       { key: 'code', route: '/bookings/cases/:payCase/pay', target: 'pay-code', advanceOn: 'manual' },
       { key: 'cash', target: 'pay-cash', advanceOn: 'click' },
       { key: 'record', target: 'cash-confirm', advanceOn: 'gone', avoid: 'cash-amount' },
+    ],
+  },
+  {
+    id: 36,
+    key: 'offer-time-booking',
+    module: 'bookings',
+    // v1.3 «اقترح موعد ثاني» (brief §12): on NB-B-4813 (Amal Al-Zahrani, Mon 1:00 PM, paid online) the user suggests two
+    // other times, sees the booking wait for the patient (countdown + held times), then answers as the patient with the
+    // demo «جرّب رد المريض» (demo build only, so optional) and the booking moves. Real changes on the demo data.
+    // The booking page's «ألغِ الحجز» is used (not the List row ⋯): the List row menu is hidden below 1024.
+    steps: [
+      { key: 'open', route: '/bookings/list?q=NB-B-4813', target: 'booking-row', advanceOn: 'open', selector: '[data-tour="booking-status"]' },
+      { key: 'cancel', target: 'booking-cancel', advanceOn: 'open', selector: '[data-tour="offer-choice-suggest"]' },
+      { key: 'suggest', target: 'offer-choice-suggest', advanceOn: 'manual' },
+      // Free slots only (booked ones are aria-disabled; a picked one is data-state="selected", so the second step rings another).
+      { key: 'time1', target: '[data-tour="offer-times"] [data-slot="time-slot"][data-state="available"]', advanceOn: 'click' },
+      { key: 'time2', target: '[data-tour="offer-times"] [data-slot="time-slot"][data-state="available"]', advanceOn: 'click' },
+      { key: 'note', target: 'offer-note', advanceOn: 'input', optional: true },
+      { key: 'destination', target: 'offer-destination-wallet', advanceOn: 'click', optional: true },
+      { key: 'send', target: 'offer-send', advanceOn: 'gone' },
+      { key: 'waiting', target: 'offer-countdown', advanceOn: 'manual' },
+      { key: 'held', target: 'offer-held-times', advanceOn: 'manual' },
+      { key: 'reply', target: 'offer-demo-pick-0', advanceOn: 'click', optional: true },
+      { key: 'moved', target: 'booking-status', advanceOn: 'manual' },
     ],
   },
 ]

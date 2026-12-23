@@ -7,6 +7,9 @@
 //   Amount (Currency Input, helper «لين 2,590.00») + Reason (Select; options = builder copy, map §12.3); «سبب ثاني»
 //   asks for a note. Money rows: «يرجع للمريض» · «ترجع لك عمولة نبضي» · «ينقص من صافيك» (primary) computed with the
 //   read from the server's refund plan preview (refund-math.js). Info Alert per gateway (Tamara / card · mada · Apple Pay / cash).
+//   v1.3 (2010:4519 / EN 2011:17451): «وين يرجع المبلغ؟» Radio Cards between Reason and the money rows: «محفظة نبضي»
+//   (first: right in AR, left in EN) + «تمارا» or «البطاقة (مدى)» per the payment method (default = the original method,
+//   as drawn) + the channels hint; sent as `destination` ('wallet' | 'original'). No field for a cash refund.
 //   «أكّد الاسترداد» → POST finance/refund → toast «انرسل الاسترداد»; the page refreshes (credit note, status).
 import * as React from 'react'
 import { useTranslations } from 'next-intl'
@@ -16,6 +19,7 @@ import { Alert, AlertTitle } from '@/components/ui/alert'
 import { Button } from '@/components/ui/button'
 import { Field, FieldDescription, FieldLabel, FieldLegend, FieldSet } from '@/components/ui/field'
 import { RadioGroup } from '@/components/ui/radio-group'
+import { RadioCard } from '@/components/nabdi/radio-card'
 import { Skeleton } from '@/components/ui/skeleton'
 import { Textarea } from '@/components/ui/textarea'
 import { ChoiceRow } from '@/components/nabdi/choice-row'
@@ -78,6 +82,7 @@ export function RefundDialog({ invoice, open, onOpenChange, onDone }) {
   const [reason, setReason] = React.useState('')
   const [note, setNote] = React.useState('')
   const [err, setErr] = React.useState(null)
+  const [destination, setDestination] = React.useState('original')
 
   const [last, setLast] = React.useState(null)
   const k = open ? invoice?.id : null
@@ -89,6 +94,7 @@ export function RefundDialog({ invoice, open, onOpenChange, onDone }) {
       setReason('')
       setNote('')
       setErr(null)
+      setDestination('original')
     }
   }
   if (!invoice) return null
@@ -103,11 +109,13 @@ export function RefundDialog({ invoice, open, onOpenChange, onDone }) {
   // v1.1 §6a.4: the «رسوم الدفع … ما ترجع» sentence only when a fee is actually kept (fee + its VAT > 0).
   const kept = refundEffect(data, valid ? amount : rest)
   const feeKept = (kept?.feeKept ?? 0) + (kept?.feeVatKept ?? 0)
+  const canChoose = etaKey !== 'cash'
+  const toWallet = canChoose && destination === 'wallet'
   const feeNote =
     etaKey === 'cash'
       ? t('feeNote.cash')
       : [
-          t(`feeNote.${etaKey === 'tamara' ? 'tamara' : 'card'}`, { dest: tr('dest', { method: data?.method ?? 'card', sex }) }),
+          toWallet ? t('feeNote.wallet') : t(`feeNote.${etaKey === 'tamara' ? 'tamara' : 'card'}`, { dest: tr('dest', { method: data?.method ?? 'card', sex }) }),
           feeKept > 0 ? t('feeNote.feeKept', { fee: f.money(feeKept, { inline: true }) }) : null,
         ]
           .filter(Boolean)
@@ -119,7 +127,7 @@ export function RefundDialog({ invoice, open, onOpenChange, onDone }) {
     if (reason === 'other' && !note.trim()) return setErr('note')
     const res = await run(
       'refund',
-      { invoiceId: invoice.id, kind, amountHalalas: amount, reason, note: note.trim() || undefined },
+      { invoiceId: invoice.id, kind, amountHalalas: amount, reason, note: note.trim() || undefined, destination: canChoose ? destination : undefined },
       { success: (r) => [tt('title'), tt('body', { amount: f.money(r.refund.amountHalalas, { inline: true }), name: f.name(invoice.patient?.name), gateway: data.gateway })] },
     )
     if (res) {
@@ -223,6 +231,8 @@ export function RefundDialog({ invoice, open, onOpenChange, onDone }) {
                 </Field>
               )}
 
+              {canChoose && <DestinationField method={data.method} sex={sex} channels={invoice.patient?.channels} value={destination} onChange={setDestination} />}
+
               <div className="flex flex-col gap-3" aria-live="polite">
                 <MoneyRow label={t('toPatient')} value={money(effect?.amount)} />
                 <MoneyRow label={t('commission')} value={money(effect?.commissionReturned)} />
@@ -247,5 +257,49 @@ export function RefundDialog({ invoice, open, onOpenChange, onDone }) {
         </ResponsiveDialogFooter>
       </ResponsiveDialogContent>
     </ResponsiveDialog>
+  )
+}
+
+/** The patient's channels as a sentence: «برسالة SMS وواتساب والبريد وتطبيق نبضي» / "by SMS, WhatsApp, email and the Nabdi app". */
+function useChannelSentence() {
+  const t = useTranslations('finance.dialogs.refund')
+  const f = useFinanceFormat()
+  return (channels) => {
+    const keys = ['sms', 'whatsapp', 'email', 'app'].filter((k) => k === 'app' || channels?.[k] || (k !== 'email' && !channels))
+    const names = keys.map((k) => t(`channelNames.${k}`))
+    const list =
+      f.locale === 'ar'
+        ? names.map((n, i) => (i === 0 ? n : `${t('and')}${n}`)).join(' ')
+        : names.length > 1
+          ? `${names.slice(0, -1).join(', ')} ${t('and')} ${names[names.length - 1]}`
+          : names[0]
+    return t('channelsBy', { list })
+  }
+}
+
+/**
+ * «وين يرجع المبلغ؟» (2010:4519): DS Radio Cards, wallet first, then the original method (Tamara or the card). Never
+ * shows a contact; the hint names the channels only (SMS / WhatsApp / app always, email when on file).
+ */
+function DestinationField({ method, sex, channels, value, onChange }) {
+  const t = useTranslations('finance.dialogs.refund')
+  const f = useFinanceFormat()
+  const id = React.useId()
+  const sentence = useChannelSentence()
+  const tamara = method === 'tamara'
+  const card = tamara
+    ? { title: t('dest.tamara.title'), desc: t('dest.tamara.desc') }
+    : { title: method && method !== 'card' ? t('dest.card.title', { method: f.method(method) }) : t('dest.card.titlePlain'), desc: t('dest.card.desc', { sex }) }
+  return (
+    <FieldSet className="gap-0" data-tour="refund-destination">
+      <FieldLegend variant="label" className="mb-2" id={`${id}-legend`}>
+        {t('destLabel')}
+      </FieldLegend>
+      <RadioGroup value={value} onValueChange={onChange} aria-labelledby={`${id}-legend`} className="grid grid-cols-1 items-stretch gap-3 sm:grid-cols-2">
+        <RadioCard value="wallet" icon="empty-wallet" title={t('dest.wallet.title')} description={t('dest.wallet.desc', { sex })} className="h-full" data-tour="refund-destination-wallet" />
+        <RadioCard value="original" icon="card" title={card.title} description={card.desc} className="h-full" data-tour="refund-destination-original" />
+      </RadioGroup>
+      <FieldDescription className="mt-2">{t('destHint', { channels: sentence(channels) })}</FieldDescription>
+    </FieldSet>
   )
 }

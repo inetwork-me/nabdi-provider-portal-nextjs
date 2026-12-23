@@ -73,7 +73,8 @@
       "services": "الخدمات",
       "security": "الأمان",
       "users": "المستخدمون",
-      "nabdi": "نبضي"
+      "nabdi": "نبضي",
+      "bookings": "الحجوزات"
     },
     "vehicleKitMissing": {
       "title": "زيارة اليوم ناقصها عدة",
@@ -94,6 +95,46 @@
         "registration": "استمارة {code} تنتهي {date}، باقي {n} يوم"
       },
       "action": "افتح المركبة"
+    },
+    "offerRefund": {
+      "wallet": "رجع {amount} ل{sex, select, f {محفظتها} other {محفظته}} في نبضي",
+      "card": "رجع {amount} ل{sex, select, f {بطاقتها} other {بطاقته}} خلال 5 إلى 14 يوم عمل",
+      "cardMethod": "رجع {amount} ل{sex, select, f {بطاقتها} other {بطاقته}} ({method}) خلال 5 إلى 14 يوم عمل",
+      "tamara": "انلغى {amount} من أقساط تمارا"
+    },
+    "offerAccepted": {
+      "title": "{sex, select, f {مريضة اختارت} other {مريض اختار}} وقت جديد",
+      "meta": "{patient} · {service} · {sex, select, f {اختارت} other {اختار}} {when}",
+      "action": "افتح الحجز"
+    },
+    "offerDeclined": {
+      "title": "{sex, select, f {مريضة رفضت} other {مريض رفض}} الأوقات اللي اقترحتها",
+      "meta": "{patient} · {service} · انلغى الحجز و{refund}",
+      "metaNoRefund": "{patient} · {service} · انلغى الحجز",
+      "action": "افتح الحجز"
+    },
+    "offerExpired": {
+      "title": "{sex, select, f {المريضة ما ردت} other {المريض ما رد}} وانلغى الحجز",
+      "meta": "{patient} · {service} · {refund}",
+      "metaNoRefund": "{patient} · {service}",
+      "action": "افتح الحجز"
+    },
+    "visitOfferAccepted": {
+      "title": "{sex, select, f {مريضة اختارت} other {مريض اختار}} وقت جديد للزيارة",
+      "meta": "{patient} · {service} · {sex, select, f {اختارت} other {اختار}} {when}",
+      "action": "افتح الزيارة"
+    },
+    "visitOfferDeclined": {
+      "title": "{sex, select, f {مريضة رفضت} other {مريض رفض}} الأوقات اللي اقترحتها",
+      "meta": "{patient} · {service} · انلغت الزيارة و{refund}",
+      "metaNoRefund": "{patient} · {service} · انلغت الزيارة",
+      "action": "افتح الزيارة"
+    },
+    "visitOfferExpired": {
+      "title": "{sex, select, f {المريضة ما ردت} other {المريض ما رد}} وانلغت الزيارة",
+      "meta": "{patient} · {service} · {refund}",
+      "metaNoRefund": "{patient} · {service}",
+      "action": "افتح الزيارة"
     }
   },
   "day": {

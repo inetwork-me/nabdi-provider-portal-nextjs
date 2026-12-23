@@ -208,11 +208,11 @@ function hookExists(id) {
 }
 
 describe('every registered tour', () => {
-  it('36 tours, ids 0–35, keys = firstDay + the 35 flow keys (v1.2: vehicle-add, vehicle-change, vehicle-kit-check)', () => {
-    expect(TOURS).toHaveLength(36)
-    expect(TOURS.map((t) => t.id)).toEqual(Array.from({ length: 36 }, (_, i) => i))
-    expect(new Set(TOURS.map((t) => t.key)).size).toBe(36)
-    expect(TOURS.slice(33).map((t) => [t.key, t.module])).toEqual([['vehicle-add', 'home-care'], ['vehicle-change', 'home-care'], ['vehicle-kit-check', 'home-care']])
+  it('38 tours, ids 0–37, keys = firstDay + the 37 flow keys (v1.2 vehicle tours; v1.3 offer-time-booking / offer-time-visit)', () => {
+    expect(TOURS).toHaveLength(38)
+    expect(TOURS.map((t) => t.id)).toEqual(Array.from({ length: 38 }, (_, i) => i))
+    expect(new Set(TOURS.map((t) => t.key)).size).toBe(38)
+    expect(TOURS.slice(33).map((t) => [t.key, t.module])).toEqual([['vehicle-add', 'home-care'], ['vehicle-change', 'home-care'], ['vehicle-kit-check', 'home-care'], ['offer-time-booking', 'bookings'], ['offer-time-visit', 'home-care']])
   })
   it('the UI copy is complete in AR and EN', () => {
     for (const l of ['ar', 'en']) {

@@ -172,8 +172,8 @@ notifications.push(
   N(3, 'vehicle-doc-due', 'HC-02', at(TODAY, '06:00'), 'vehicle-add', { vehicleCode: 'HC-02', doc: 'inspection', date: H(1448, 7, 20), days: 16 }),
   // v1.3 Cancel with options (C 2026:5575, read): what patients did with suggested times.
   N(4, 'offer-accepted', 'NB-B-4768', at(TODAY, '09:55'), 'offer-time-booking', { patientId: 'p-219301', index: 0, amountHalalas: 0, destination: null, etaKey: null, at: at(TODAY, '09:55') }),
-  N(5, 'offer-declined', 'NB-B-4769', at(TODAY, '09:20'), 'offer-time-booking', { patientId: 'p-219302', index: null, amountHalalas: 20000, destination: 'wallet', etaKey: 'wallet', at: at(TODAY, '09:20') }),
-  N(6, 'visit-offer-expired', 'NB-HV-4863', at(TODAY, '08:30'), 'offer-time-visit', { patientId: 'p-215032', index: null, amountHalalas: 30000, destination: 'original', etaKey: 'card', at: at(TODAY, '08:30') }),
+  N(5, 'offer-declined', 'NB-B-4769', at(TODAY, '09:20'), 'offer-time-booking', { patientId: 'p-219302', index: null, amountHalalas: 20000, destination: 'wallet', etaKey: 'wallet', method: 'mada', at: at(TODAY, '09:20') }),
+  N(6, 'visit-offer-expired', 'NB-HV-4863', at(TODAY, '08:30'), 'offer-time-visit', { patientId: 'p-215032', index: null, amountHalalas: 30000, destination: 'original', etaKey: 'card', method: 'mada', at: at(TODAY, '08:30') }),
 )
 out('notifications', notifications)
 

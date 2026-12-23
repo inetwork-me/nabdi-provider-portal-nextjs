@@ -73,7 +73,8 @@
       "services": "Services",
       "security": "Security",
       "users": "Users",
-      "nabdi": "Nabdi"
+      "nabdi": "Nabdi",
+      "bookings": "Bookings"
     },
     "vehicleKitMissing": {
       "title": "Today’s visit is missing a kit",
@@ -94,6 +95,46 @@
         "registration": "{code} registration ends {date}, {n, plural, one {# day} other {# days}} left"
       },
       "action": "Open vehicle"
+    },
+    "offerRefund": {
+      "wallet": "{amount} back to {sex, select, f {her} other {his}} Nabdi wallet",
+      "card": "{amount} back to {sex, select, f {her} other {his}} card in 5 to 14 working days",
+      "cardMethod": "{amount} back to {sex, select, f {her} other {his}} card ({method}) in 5 to 14 working days",
+      "tamara": "{amount} taken off the Tamara instalments"
+    },
+    "offerAccepted": {
+      "title": "A patient picked a new time",
+      "meta": "{patient} · {service} · picked {when}",
+      "action": "Open booking"
+    },
+    "offerDeclined": {
+      "title": "A patient declined the times you suggested",
+      "meta": "{patient} · {service} · booking cancelled, {refund}",
+      "metaNoRefund": "{patient} · {service} · booking cancelled",
+      "action": "Open booking"
+    },
+    "offerExpired": {
+      "title": "The patient didn’t reply, so the booking was cancelled",
+      "meta": "{patient} · {service} · {refund}",
+      "metaNoRefund": "{patient} · {service}",
+      "action": "Open booking"
+    },
+    "visitOfferAccepted": {
+      "title": "A patient picked a new visit time",
+      "meta": "{patient} · {service} · picked {when}",
+      "action": "Open visit"
+    },
+    "visitOfferDeclined": {
+      "title": "A patient declined the times you suggested",
+      "meta": "{patient} · {service} · visit cancelled, {refund}",
+      "metaNoRefund": "{patient} · {service} · visit cancelled",
+      "action": "Open visit"
+    },
+    "visitOfferExpired": {
+      "title": "The patient didn’t reply, so the visit was cancelled",
+      "meta": "{patient} · {service} · {refund}",
+      "metaNoRefund": "{patient} · {service}",
+      "action": "Open visit"
     }
   },
   "day": {

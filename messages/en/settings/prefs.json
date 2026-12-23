@@ -33,7 +33,13 @@
       "newDevice": "Sign-in from a new device",
       "vehicleKitMissing": "Today’s visit is missing a kit",
       "vehicleOutOfService": "A vehicle with a visit is out of service",
-      "vehicleDocDue": "A vehicle document is due soon"
+      "vehicleDocDue": "A vehicle document is due soon",
+      "offerAccepted": "A patient picked a new time",
+      "offerDeclined": "A patient declined the times you suggested",
+      "offerExpired": "The patient didn’t reply to the times",
+      "visitOfferAccepted": "A patient picked a new visit time",
+      "visitOfferDeclined": "A patient declined the visit times you suggested",
+      "visitOfferExpired": "The patient didn’t reply to the visit times"
     },
     "lockedNote": "Locked ones stay on: Nabdi bookings need a reply within 15 minutes, and security alerts protect your account.",
     "quiet": {

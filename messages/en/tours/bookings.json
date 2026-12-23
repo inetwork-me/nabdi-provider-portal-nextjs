@@ -210,7 +210,11 @@
       },
       "confirm": {
         "title": "Confirm the cancellation",
-        "text": "Click \"Yes, cancel it\". We tell the patient and the time opens up for others."
+        "text": "Pick a reason if you like, then click \"Cancel booking\". We tell the patient and the time opens up for others."
+      },
+      "choose": {
+        "title": "Choose to cancel",
+        "text": "You get two choices. Click \"Cancel booking\" to cancel it instead of suggesting another time."
       }
     }
   },
@@ -309,6 +313,64 @@
       "record": {
         "title": "Record the payment",
         "text": "The amount must match the plan total, and we filled it in. Pick who received it and click \"Record payment\"."
+      }
+    }
+  },
+  "offer-time-booking": {
+    "title": "Suggest another time",
+    "summary": "Instead of cancelling a booking, send the patient other times to pick from. The tour really sends a suggestion on a demo booking.",
+    "done": "You sent the patient two other times and they were held for her until she replied. When she picked one, her booking moved to it and we sent her the confirmation.",
+    "steps": {
+      "open": {
+        "title": "Open the booking",
+        "text": "This tour really sends a suggestion on the demo data. Click the booking to open it.",
+        "missing": "We couldn't find this booking right now. Press Next to carry on."
+      },
+      "cancel": {
+        "title": "Cancel booking",
+        "text": "Click \"Cancel booking\". It isn't cancelled straight away: you choose what to do with it.",
+        "missing": "This booking can't be cancelled or changed right now. Press Next to carry on."
+      },
+      "suggest": {
+        "title": "Suggest another time",
+        "text": "\"Suggest another time\" is already picked: we send the patient times to choose from, or to decline. Press Next."
+      },
+      "time1": {
+        "title": "Pick a time",
+        "text": "Click a free time. You can pick up to 3."
+      },
+      "time2": {
+        "title": "Another time",
+        "text": "Pick a second time so they have two options."
+      },
+      "note": {
+        "title": "Note to the patient",
+        "text": "Write a few words to the patient if you like, such as why the time changes. Or press Next."
+      },
+      "destination": {
+        "title": "Where the money goes",
+        "text": "If they decline or don't reply, the booking is cancelled and refunded. Click \"Nabdi wallet\" so it arrives right away."
+      },
+      "send": {
+        "title": "Send the suggestion",
+        "text": "Click \"Send suggestion\". We send the times on every channel in their file."
+      },
+      "waiting": {
+        "title": "Patient to reply",
+        "text": "The booking is now \"Patient to reply\". Here you see how long they have left to reply. Press Next."
+      },
+      "held": {
+        "title": "The times are held",
+        "text": "The original time and the times you suggested are held for them until they reply; nobody else can book them. Press Next."
+      },
+      "reply": {
+        "title": "Try the patient's reply",
+        "text": "On the demo you can answer for them. Click the first time as if the patient picked it.",
+        "missing": "The patient answers from the message or the Nabdi app. Press Next to carry on."
+      },
+      "moved": {
+        "title": "The booking moved",
+        "text": "The patient picked a time, so the booking moved to it and we sent the confirmation. Press Finish."
       }
     }
   }

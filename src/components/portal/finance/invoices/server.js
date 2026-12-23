@@ -18,3 +18,4 @@ export async function paymentInstalments() {
   const map = new Map(payments.filter((p) => p.instalments > 1).map((p) => [p.id, p.instalments]))
   return (id) => map.get(id) ?? null
 }
+

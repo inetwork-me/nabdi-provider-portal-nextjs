@@ -1,0 +1,13 @@
+{
+  "offerDemo": {
+    "title": "Try the patient's reply",
+    "body": "Demo only: as if the patient answered from the message or the Nabdi app.",
+    "pick": "{sex, select, f {She picks} other {He picks}} {time}",
+    "decline": "{sex, select, f {She declines} other {He declines}} the times",
+    "expire": "Let the deadline pass",
+    "errors": {
+      "offerClosed": "This suggestion isn't open any more. Refresh the page.",
+      "slotTaken": "That time was just booked by someone else. Pick another one."
+    }
+  }
+}

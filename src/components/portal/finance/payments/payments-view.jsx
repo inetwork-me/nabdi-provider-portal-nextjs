@@ -16,6 +16,7 @@ import { FOCUS_RING } from '@/lib/focus-param'
 import { useFocusParam } from '@/hooks/use-focus-param'
 import { cn } from '@/lib/utils'
 import { Link, usePathname, useRouter } from '@/i18n/navigation'
+import { Icon } from '@/components/icons'
 import { Button } from '@/components/ui/button'
 import { Card } from '@/components/ui/card'
 import { Empty } from '@/components/ui/empty'
@@ -41,21 +42,48 @@ function useCaption() {
   const f = useFinanceFormat()
   return (rq) => {
     const sex = sexOf(rq.patient)
-    const method = rq.refund?.method ?? 'card'
-    const dest = t('dest', { method, sex })
     switch (rq.display) {
       case 'awaiting':
         return t('when.awaiting', { date: f.day(rq.requestedAt), time: f.time(rq.requestedAt) })
+      // v1.3 (2005:2208): the destination moved to its own line, so these keep the date only.
       case 'refunding':
-        return t('when.refunding', { date: f.day(rq.decidedAt ?? rq.requestedAt), dest, eta: t('eta', { key: rq.refund?.etaKey ?? 'card' }) })
+        return t('when.refunding', { date: f.day(rq.decidedAt ?? rq.requestedAt) })
       case 'refunded':
-        return t('when.refunded', { dest, date: f.day(rq.refund?.doneAt ?? rq.decidedAt) }) + (rq.auto ? t('when.auto') : '')
+        return t('when.refunded', { date: f.day(rq.refund?.doneAt ?? rq.decidedAt) }) + (rq.auto ? t('when.auto') : '')
       case 'declined':
         return t('when.declined', { date: f.day(rq.decidedAt), reason: rq.declineReason ? tdr(rq.declineReason) : '' })
       default:
         return rq.dispute ? t('when.disputed', { sex }) : t('when.overdue')
     }
   }
+}
+
+/**
+ * v1.3 «Destination» line (2005:2208 / EN 2011:9201): where the refund went (refund.destination 'wallet' | 'original'),
+ * or, on a request still waiting, that the destination is picked on approve. Wallet = done right away; card 5 to 14
+ * working days; Tamara = taken off the instalments. Cash refunds and declined / with-Nabdi requests have no line.
+ */
+export function destinationOf(refund) {
+  if (!refund) return null
+  if (refund.destination === 'wallet') return { icon: 'empty-wallet', key: 'wallet' }
+  if (refund.method === 'cash') return null
+  return { icon: 'card', key: refund.method === 'tamara' ? 'tamara' : 'card' }
+}
+function DestinationLine({ rq }) {
+  const t = useTranslations('finance.refunds.destination')
+  let line = null
+  if (rq.display === 'awaiting') line = { icon: 'empty-wallet', text: t('pending') }
+  else if (['refunding', 'refunded'].includes(rq.display)) {
+    const d = destinationOf(rq.refund)
+    if (d) line = { icon: d.icon, text: t(`${d.key}.${rq.refund.status === 'done' ? 'done' : 'refunding'}`, { sex: sexOf(rq.patient) }) }
+  }
+  if (!line) return null
+  return (
+    <p className="flex items-center gap-2 type-body-sm text-foreground" data-refund-destination={rq.refund?.destination ?? 'pending'}>
+      <Icon name={line.icon} size={16} className="shrink-0 text-muted-foreground" aria-hidden="true" />
+      <span className="min-w-0 flex-1">{line.text}</span>
+    </p>
+  )
 }
 
 function Forbidden({ children }) {
@@ -97,6 +125,7 @@ function RequestCard({ rq, canRefund, focused = false, onApprove, onDecline, tou
       <p className="type-h4 text-foreground">
         <bdi>{f.money(rq.amountHalalas)}</bdi>
       </p>
+      <DestinationLine rq={rq} />
       <p className="type-body-sm text-foreground">{t('reason', { text: f.name(rq.reasonText) })}</p>
       <p className="type-caption text-muted-foreground">{caption(rq)}</p>
       <div className="mt-auto flex items-center justify-end gap-2 pt-2">
@@ -157,7 +186,12 @@ function Transactions({ data, range, ranges }) {
     startTransition(() => router.push(qs ? `${pathname}?${qs}` : pathname, { scroll: false }))
   }
   const { rows, total, page, pages } = data
-  const method = (r) => (r.method ? f.method(r.method, r.kind === 'payment' ? r.instalments : null) : '—')
+  // v1.3 (2005:2466 / 2444): a refund row names where the money went: «إلى محفظة نبضي» / «إلى البطاقة» (Tamara: «إلى تمارا»,
+  // cash: the method as before). Payments keep the method.
+  const method = (r) => {
+    if (r.kind === 'refund' && r.method !== 'cash') return t(`methodTo.${r.destination === 'wallet' ? 'wallet' : r.method === 'tamara' ? 'tamara' : 'original'}`)
+    return r.method ? f.method(r.method, r.kind === 'payment' ? r.instalments : null) : '—'
+  }
 
   const columns = [
     { key: 'ref', header: t('cols.id'), width: 120, hideBelow: 'lg', cell: (r) => <span className="whitespace-nowrap type-body-sm text-foreground">{ltr(r.ref ?? r.id)}</span> },

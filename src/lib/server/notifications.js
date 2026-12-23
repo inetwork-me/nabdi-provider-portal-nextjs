@@ -76,7 +76,7 @@ export async function unreadFilter({ role, user, branches }) {
 
 const nameOf = (x) => x?.name ?? null
 async function lookups() {
-  const names = ['requests', 'visits', 'reviews', 'refundRequests', 'serviceLog', 'services', 'patients', 'practitioners', 'users', 'branches', 'securityEvents', 'transfers', 'kits']
+  const names = ['requests', 'bookings', 'payments', 'visits', 'reviews', 'refundRequests', 'serviceLog', 'services', 'patients', 'practitioners', 'users', 'branches', 'securityEvents', 'transfers', 'kits']
   const [rows, vehicles] = await Promise.all([Promise.all(names.map((c) => readCollection(c))), readCollection('vehicles')])
   // v1.2: vehicles are keyed by their code (HC-01).
   return { ...Object.fromEntries(names.map((c, i) => [c, new Map((rows[i] ?? []).map((r) => [r.id ?? r.weekStart, r]))])), vehicles: new Map(vehicles.map((v) => [v.code, v])) }
@@ -107,6 +107,20 @@ async function dataOf(n, L, now) {
       const w = await weekSummary(n.ref, now)
       const t = L.transfers.get(n.ref)
       return { week: n.ref, to: settlementWeek(n.ref).end, amountHalalas: w.net, bank: t?.bank?.name ?? null, last4: t?.bank?.last4 ?? null }
+    }
+    // v1.3 (Figma C 2026:5575): what the patient did with a suggestion. Name + sex only, never a contact.
+    case 'offer-accepted': case 'offer-declined': case 'offer-expired':
+    case 'visit-offer-accepted': case 'visit-offer-declined': case 'visit-offer-expired': {
+      const visit = n.kind.startsWith('visit-')
+      const item = visit ? L.visits.get(n.ref) : L.bookings.get(n.ref)
+      const d = n.data ?? {}
+      const p = L.patients.get(item?.patientId ?? d.patientId)
+      const pay = [...L.payments.values()].find((x) => (visit ? x.visitId : x.bookingId) === n.ref)
+      const startsAt = item ? (item.startsAt ?? (item.date && item.time ? `${item.date}T${item.time}:00+03:00` : null)) : null
+      return {
+        patient: nameOf(p), sex: p?.sex === 'f' ? 'f' : 'm', service: nameOf(L.services.get(item?.serviceId)) ?? item?.service ?? null, startsAt,
+        index: d.index ?? null, amountHalalas: d.amountHalalas ?? 0, destination: d.destination ?? null, etaKey: d.etaKey ?? null, method: d.method ?? pay?.method ?? null,
+      }
     }
     case 'refund-request': {
       const q = L.refundRequests.get(n.ref)

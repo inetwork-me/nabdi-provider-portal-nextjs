@@ -25,11 +25,12 @@ export const KINDS = {
   'vehicle-doc-due': { flow: 'vehicle-add', icon: 'document-text', tone: 'warning', event: 'vehicleDocDue', source: 'homeCare', action: 'openVehicle' },
   // v1.3 Cancel with options (brief §7.7): what the patient did with a suggestion. Bookings → «Open booking»; Home care →
   // «Open visit». data = { patientId, amountHalalas, destination, at }.
-  'offer-accepted': { flow: 'offer-time-booking', icon: 'calendar-tick', tone: 'success', event: 'offerAccepted', source: 'branch', action: 'openBooking' },
-  'offer-declined': { flow: 'offer-time-booking', icon: 'calendar-remove', tone: 'warning', event: 'offerDeclined', source: 'branch', action: 'openBooking' },
-  'offer-expired': { flow: 'offer-time-booking', icon: 'timer-1', tone: 'warning', event: 'offerExpired', source: 'branch', action: 'openBooking' },
-  'visit-offer-accepted': { flow: 'offer-time-visit', icon: 'calendar-tick', tone: 'success', event: 'visitOfferAccepted', source: 'homeCare', action: 'openVisit' },
-  'visit-offer-declined': { flow: 'offer-time-visit', icon: 'calendar-remove', tone: 'warning', event: 'visitOfferDeclined', source: 'homeCare', action: 'openVisit' },
+  // v1.3 Figma C 2062:31264 / 31283 / 31302: picked = calendar-1, declined = close-circle, no reply = timer-1, all Warning.
+  'offer-accepted': { flow: 'offer-time-booking', icon: 'calendar-1', tone: 'warning', event: 'offerAccepted', source: 'bookings', action: 'openBooking' },
+  'offer-declined': { flow: 'offer-time-booking', icon: 'close-circle', tone: 'warning', event: 'offerDeclined', source: 'bookings', action: 'openBooking' },
+  'offer-expired': { flow: 'offer-time-booking', icon: 'timer-1', tone: 'warning', event: 'offerExpired', source: 'bookings', action: 'openBooking' },
+  'visit-offer-accepted': { flow: 'offer-time-visit', icon: 'calendar-1', tone: 'warning', event: 'visitOfferAccepted', source: 'homeCare', action: 'openVisit' },
+  'visit-offer-declined': { flow: 'offer-time-visit', icon: 'close-circle', tone: 'warning', event: 'visitOfferDeclined', source: 'homeCare', action: 'openVisit' },
   'visit-offer-expired': { flow: 'offer-time-visit', icon: 'timer-1', tone: 'warning', event: 'visitOfferExpired', source: 'homeCare', action: 'openVisit' },
 }
 export const NOTIFICATION_KINDS = Object.keys(KINDS)
@@ -56,6 +57,8 @@ export function hrefOf(n) {
     case 'vehicle-kit-missing': return `/home-care/visits/${n.ref}?changeVehicle=${n.ref}`
     case 'vehicle-out-of-service': return '/home-care/visits?vehicle=none'
     case 'vehicle-doc-due': return `/home-care/vehicles/${n.ref}`
+    case 'offer-accepted': case 'offer-declined': case 'offer-expired': return `/bookings/${n.ref}`
+    case 'visit-offer-accepted': case 'visit-offer-declined': case 'visit-offer-expired': return `/home-care/visits/${n.ref}`
     default: return null
   }
 }

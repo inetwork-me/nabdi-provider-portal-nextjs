@@ -387,7 +387,7 @@ export async function paymentsTab(s, { range = '7d', page = 1 } = {}) {
         amountHalalas: rq.amountHalalas, reasonText: rq.reasonText, requestedAt: rq.requestedAt, dueAt: rq.dueAt,
         hoursLeft: rq.status === 'awaiting' && !overdue ? Math.max(0, Math.floor((Date.parse(rq.dueAt) - Date.parse(now)) / 3600000)) : null,
         display, auto: rq.status === 'auto', decidedAt: rq.decidedAt, decidedBy: rq.decidedBy === 'auto' ? 'auto' : personOf(j.users.get(rq.decidedBy)),
-        refund: refund ? { id: refund.id, status: refund.status, etaKey: refund.etaKey, gatewayRef: refund.gatewayRef, doneAt: refund.doneAt, method: refund.method } : null,
+        refund: refund ? { id: refund.id, status: refund.status, etaKey: refund.etaKey, gatewayRef: refund.gatewayRef, doneAt: refund.doneAt, method: refund.method, destination: refund.destination === 'wallet' ? 'wallet' : 'original' } : null,
         declineReason: rq.declineReason, declineMessage: rq.declineMessage, dispute: rq.dispute ?? null,
       }
     })
@@ -406,7 +406,7 @@ export async function paymentsTab(s, { range = '7d', page = 1 } = {}) {
   }
   for (const x of d.refunds) {
     if (!scope.includes(x.branchId) || (from && !inDates(x.createdAt, from, today))) continue
-    txns.push({ kind: 'refund', id: x.id, ref: x.gatewayRef, patient: patientPub(j.patients.get(x.patientId)), invoiceId: x.invoiceId, amountHalalas: -x.amountHalalas, method: x.method, gateway: x.gateway, status: 'refund', at: x.createdAt })
+    txns.push({ kind: 'refund', id: x.id, ref: x.gatewayRef, patient: patientPub(j.patients.get(x.patientId)), invoiceId: x.invoiceId, amountHalalas: -x.amountHalalas, method: x.method, gateway: x.gateway, status: 'refund', at: x.createdAt, destination: x.destination === 'wallet' ? 'wallet' : 'original' })
   }
   txns.sort((a, b) => Date.parse(b.at) - Date.parse(a.at) || b.id.localeCompare(a.id))
   const pages = Math.max(1, Math.ceil(txns.length / PAYMENTS_PER_PAGE))

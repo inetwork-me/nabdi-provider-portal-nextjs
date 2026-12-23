@@ -334,6 +334,7 @@
       "amountHalalas": 20000,
       "destination": "wallet",
       "etaKey": "wallet",
+      "method": "mada",
       "at": "2026-12-13T09:20:00+03:00"
     }
   },
@@ -377,6 +378,7 @@
       "amountHalalas": 30000,
       "destination": "original",
       "etaKey": "card",
+      "method": "mada",
       "at": "2026-12-13T08:30:00+03:00"
     }
   }

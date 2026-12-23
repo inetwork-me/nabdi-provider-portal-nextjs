@@ -24,6 +24,11 @@
     "empty": {
       "title": "No transactions in this period",
       "body": "Try a longer period."
+    },
+    "methodTo": {
+      "wallet": "To Nabdi wallet",
+      "original": "To the card",
+      "tamara": "To Tamara"
     }
   },
   "refunds": {
@@ -35,9 +40,9 @@
     "eta": "{key, select, tamara {in 3 working days} cash {at the clinic} other {in 5 to 10 working days}}",
     "when": {
       "awaiting": "Requested {date} · {time} · reply within 48 h",
-      "refunding": "Approved {date} · back {dest} {eta}",
-      "refunded": "Back {dest} {date}",
-      "auto": " · automatic, cancelled by you",
+      "refunding": "You approved on {date}",
+      "refunded": "Refunded {date}",
+      "auto": " · automatic because you cancelled",
       "declined": "Declined {date} · {reason}",
       "overdue": "48 hours passed without a reply; the request is now with Nabdi",
       "disputed": "{sex, select, f {She disputed the decline} other {He disputed the decline}}; Nabdi replies within 2 working days"
@@ -48,6 +53,22 @@
     "empty": {
       "title": "No refund requests",
       "body": "When a patient asks for a refund in the Nabdi app, it shows up here and you reply within 48 hours."
+    },
+    "destination": {
+      "wallet": {
+        "done": "Went to the Nabdi wallet · arrived right away",
+        "refunding": "Went to the Nabdi wallet · arrived right away"
+      },
+      "card": {
+        "refunding": "Back to the card · arrives in 5 to 14 working days",
+        "done": "Went back to the card"
+      },
+      "tamara": {
+        "refunding": "Back to Tamara · taken off the Tamara instalments",
+        "done": "Went back to Tamara · taken off the Tamara instalments"
+      },
+      "pending": "You pick where the money goes when you approve: Nabdi wallet or card",
+      "label": "Where the money went"
     }
   },
   "dialogs": {
@@ -69,12 +90,38 @@
       "loading": "Working out the amounts…",
       "feeNote": {
         "tamara": "It goes back to Tamara, who adjusts the patient’s instalments within 3 working days.",
-        "card": "It goes back {dest} within 5 to 10 working days.",
+        "card": "It goes back {dest} within 5 to 14 working days.",
         "feeKept": "The {fee} payment fee isn’t returned.",
-        "cash": "Hand the amount back to the patient in cash at the clinic; there’s no payment fee."
+        "cash": "Hand the amount back to the patient in cash at the clinic; there’s no payment fee.",
+        "wallet": "It goes to the patient’s Nabdi wallet right away."
       },
       "cancel": "Cancel",
-      "confirm": "Confirm refund"
+      "confirm": "Confirm refund",
+      "destLabel": "Where does the money go?",
+      "dest": {
+        "wallet": {
+          "title": "Nabdi wallet",
+          "desc": "Arrives right away"
+        },
+        "tamara": {
+          "title": "Tamara",
+          "desc": "Taken off the Tamara instalments"
+        },
+        "card": {
+          "title": "Card ({method})",
+          "titlePlain": "Card",
+          "desc": "Arrives in 5 to 14 working days"
+        }
+      },
+      "destHint": "We tell the patient where the money went {channels}.",
+      "channelsBy": "by {list}",
+      "channelNames": {
+        "sms": "SMS",
+        "whatsapp": "WhatsApp",
+        "email": "email",
+        "app": "the Nabdi app"
+      },
+      "and": "and"
     },
     "approve": {
       "title": "Approve a {amount} refund?",

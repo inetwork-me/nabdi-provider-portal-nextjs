@@ -17,10 +17,34 @@ export function useNotificationText(now) {
   const locale = useLocale()
   const t = useTranslations('notifications.rows')
   const th = useTranslations('homeCare.vehicle')
+  const tm = useTranslations('finance.methods')
   return React.useMemo(() => {
     const hijri = (iso, weekday = false) => (iso ? formatHijri(riyadhDate(iso), locale, { year: false, weekday }) : '')
     const money = (h) => (h == null ? '' : formatMoney(h, locale, { inline: true }))
     const name = (x) => pick(x, locale)
+
+    /** «رجع 300.00 ر.س لبطاقتها (مدى) خلال 5 إلى 14 يوم عمل» / "SAR 300.00 back to her card (mada) in 5 to 14 working days". */
+    const refundPhrase = (d, sex) => {
+      if (!d.amountHalalas) return null
+      const amount = money(d.amountHalalas)
+      if (d.destination === 'wallet' || d.etaKey === 'wallet') return t('offerRefund.wallet', { amount, sex })
+      if (d.method === 'tamara' || d.etaKey === 'tamara') return t('offerRefund.tamara', { amount })
+      const method = d.method && d.method !== 'card' ? tm(d.method === 'applepay' ? 'applePay' : d.method) : ''
+      return t(method ? 'offerRefund.cardMethod' : 'offerRefund.card', { amount, sex, method })
+    }
+    const offerText = (row) => {
+      const d = row.data ?? {}
+      const ns = { 'offer-accepted': 'offerAccepted', 'visit-offer-accepted': 'visitOfferAccepted', 'offer-declined': 'offerDeclined', 'visit-offer-declined': 'visitOfferDeclined', 'offer-expired': 'offerExpired', 'visit-offer-expired': 'visitOfferExpired' }[row.kind]
+      const sex = d.sex === 'f' ? 'f' : 'm'
+      const base = { patient: name(d.patient) || '—', service: name(d.service) || '—', sex }
+      const title = t(`${ns}.title`, { sex })
+      if (!d.patient) return { title, meta: '' }
+      if (row.kind.endsWith('accepted')) {
+        return { title, meta: t(`${ns}.meta`, { ...base, when: d.startsAt ? `${hijri(d.startsAt, true)} ${formatTime(d.startsAt, locale)}` : '' }) }
+      }
+      const refund = refundPhrase(d, sex)
+      return { title, meta: refund ? t(`${ns}.meta`, { ...base, refund }) : t(`${ns}.metaNoRefund`, base) }
+    }
 
     /** → { title, meta } */
     const text = (row) => {
@@ -103,6 +127,15 @@ export function useNotificationText(now) {
             title: t('vehicleDocDue.title'),
             meta: d.vehicleCode && d.doc ? t(`vehicleDocDue.meta.${d.doc}`, { code: d.vehicleCode, date: hijri(d.date), n: Math.max(0, d.days ?? 0) }) : '',
           }
+        // v1.3 Cancel with options (C 2026:5575 · EN 2031:22097): what the patient did with a suggestion. Drawn: Hind
+        // (offer-accepted), Majed (offer-declined), Amal (visit-offer-expired); the other three are the same voice per module.
+        case 'offer-accepted':
+        case 'visit-offer-accepted':
+        case 'offer-declined':
+        case 'visit-offer-declined':
+        case 'offer-expired':
+        case 'visit-offer-expired':
+          return offerText(row)
         default:
           return { title: '', meta: '' }
       }
@@ -120,12 +153,12 @@ export function useNotificationText(now) {
     const actionLabel = (row) => {
       const a = row.action
       if (!a) return null
-      const ns = { 'booking-request': 'bookingRequest', 'visit-late': 'visitLate', 'review-new': 'reviewNew', 'settlement-sent': 'settlementSent', 'refund-request': 'refundRequest', 'schedule-conflict': 'scheduleConflict', 'sign-in-new-device': 'signInNewDevice', 'invite-pending': 'invitePending', 'bank-change': 'bankChange', 'vehicle-kit-missing': 'vehicleKitMissing', 'vehicle-out-of-service': 'vehicleOutOfService', 'vehicle-doc-due': 'vehicleDocDue' }[row.kind]
+      const ns = { 'booking-request': 'bookingRequest', 'visit-late': 'visitLate', 'review-new': 'reviewNew', 'settlement-sent': 'settlementSent', 'refund-request': 'refundRequest', 'schedule-conflict': 'scheduleConflict', 'sign-in-new-device': 'signInNewDevice', 'invite-pending': 'invitePending', 'bank-change': 'bankChange', 'vehicle-kit-missing': 'vehicleKitMissing', 'vehicle-out-of-service': 'vehicleOutOfService', 'vehicle-doc-due': 'vehicleDocDue', 'offer-accepted': 'offerAccepted', 'offer-declined': 'offerDeclined', 'offer-expired': 'offerExpired', 'visit-offer-accepted': 'visitOfferAccepted', 'visit-offer-declined': 'visitOfferDeclined', 'visit-offer-expired': 'visitOfferExpired' }[row.kind]
       if (!ns) return null
       if (a.key === 'notMe' && a.disabled) return t('signInNewDevice.done')
       return t(`${ns}.action`)
     }
 
     return { text, timeLine, actionLabel, name, dayDate: (iso) => hijri(iso) }
-  }, [locale, t, th, now])
+  }, [locale, t, th, tm, now])
 }
