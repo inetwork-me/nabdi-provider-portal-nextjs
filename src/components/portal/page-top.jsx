@@ -25,6 +25,8 @@ import { cn } from '@/lib/utils'
 import { Icon } from '@/components/icons'
 import { Link, useRouter } from '@/i18n/navigation'
 import { primaryRightmost } from '@/lib/reading-order'
+import { inPageUrl } from '@/lib/in-page-url'
+import { STATIC_EXPORT } from '@/lib/demo'
 import { Button } from '@/components/ui/button'
 import { SimpleTooltip } from '@/components/ui/tooltip'
 import { Tabs, TabsList, TabsTrigger } from '@/components/ui/tabs'
@@ -205,7 +207,13 @@ export function TabsRow({ tabs, value, onValueChange, label, actions, className 
   const change = (v) => {
     if (onValueChange) return onValueChange(v)
     const tab = tabs.find((x) => x.value === v)
-    if (tab?.href) router.push(tab.href)
+    if (!tab?.href) return
+    // Pages build: same page, other query → push the URL here (no payload fetch; a tab left open across a deploy). The
+    // server build reads ?tab= on the server, so it keeps router.push.
+    const local = STATIC_EXPORT && typeof window !== 'undefined' ? inPageUrl(tab.href, window.location.pathname) : null
+    if (local) {
+      if (local !== window.location.pathname + window.location.search) window.history.pushState(null, '', local)
+    } else router.push(tab.href)
   }
   return (
     <div data-slot="tabs-row" className={cn('flex min-w-0 items-center gap-4 max-sm:flex-wrap max-sm:gap-3', hasTabs ? 'justify-between' : 'justify-end', className)}>
