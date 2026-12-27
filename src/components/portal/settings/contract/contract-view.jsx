@@ -22,7 +22,7 @@ import { CardHead } from './section-frame'
 import { commissionRows, hijriText, rateText } from './format'
 
 /** Opens the Support dialog (Q36); outside the provider it falls back to /help?support=1. */
-function SupportButton({ variant = 'default', icon, label, preset }) {
+function SupportButton({ variant = 'default', icon, label, preset, tour }) {
   const support = useSupport()
   const content = (
     <>
@@ -32,12 +32,12 @@ function SupportButton({ variant = 'default', icon, label, preset }) {
   )
   if (!support)
     return (
-      <Button variant={variant} size="sm" asChild>
+      <Button variant={variant} size="sm" asChild data-tour={tour}>
         <Link href="/help?support=1">{content}</Link>
       </Button>
     )
   return (
-    <Button variant={variant} size="sm" onClick={() => support.open(preset)}>
+    <Button variant={variant} size="sm" data-tour={tour} onClick={() => support.open(preset)}>
       {content}
     </Button>
   )
@@ -51,15 +51,15 @@ export function ContractView({ data }) {
   const num = (h) => formatMoney(h, locale, { currency: false })
   const actions = primaryRightmost(
     [
-      <SupportButton key="msg" variant="outline" icon="message-text" label={t('manager.message')} preset={{ topic: 'settings', managerName }} />,
-      <SupportButton key="req" icon="edit-2" label={t('manager.request')} preset={{ topic: 'settings' }} />,
+      <SupportButton key="msg" tour="contract-message" variant="outline" icon="message-text" label={t('manager.message')} preset={{ topic: 'settings', managerName }} />,
+      <SupportButton key="req" tour="contract-request" icon="edit-2" label={t('manager.request')} preset={{ topic: 'settings' }} />,
     ],
     locale,
   )
   return (
     <div className="flex min-w-0 flex-col gap-4">
       <div className="grid gap-4 xl:grid-cols-2">
-        <Card className="h-full gap-2">
+        <Card className="h-full gap-2" data-tour="contract-card">
           <CardHead
             title={t('card.title')}
             badge={
@@ -77,7 +77,7 @@ export function ContractView({ data }) {
           <InfoRow label={t('card.settlement')} value={t('card.settlementValue')} />
           <InfoRow label={t('card.notice')} value={t('card.noticeValue', { days: contract.noticeDays ?? 60 })} />
         </Card>
-        <Card className="h-full gap-4">
+        <Card className="h-full gap-4" data-tour="contract-manager">
           <CardHead title={t('manager.title')} />
           {manager && (
             <div className="flex items-center gap-3">

@@ -188,7 +188,7 @@ function QuietCard({ data }) {
       <p className="type-body-sm text-muted-foreground">{t('desc')}</p>
       <div className="grid grid-cols-2 gap-3">
         {['from', 'to'].map((k) => (
-          <div key={k} data-tour={k === 'from' ? 'prefs-quiet-from' : undefined} className="flex min-w-0 flex-col gap-2">
+          <div key={k} data-tour={k === 'from' ? 'prefs-quiet-from' : 'prefs-quiet-to'} className="flex min-w-0 flex-col gap-2">
             <label htmlFor={`${id}-${k}`} className="type-label-sm text-foreground">
               {t(k)}
             </label>
@@ -210,7 +210,7 @@ function QuietCard({ data }) {
 function ContactCard({ contact }) {
   const t = useTranslations('settings.prefs.contact')
   return (
-    <Card className="h-full gap-2">
+    <Card className="h-full gap-2" data-tour="prefs-contact">
       <CardHead title={t('title')} className="mb-2" />
       <InfoRow label={t('mobile')} value={contact.mobileMasked ? <span dir="ltr">{contact.mobileMasked}</span> : '—'} />
       <InfoRow label={t('whatsapp')} value={t('whatsappSame')} />

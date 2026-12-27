@@ -1,1 +1,226 @@
-{}
+{
+  "facility-read": {
+    "title": "Read the facility info",
+    "summary": "See how your facility shows on Nabdi, its basic details and contact info.",
+    "done": "You know where the facility details are and how patients see them on Nabdi. Editing them is the admin's.",
+    "steps": {
+      "preview": { "title": "Your Nabdi profile", "text": "This is how patients see you: name, type, branches and rating. Press \"Next\"." },
+      "profile": { "title": "View your profile", "text": "\"View your Nabdi profile\" opens your page the way a patient sees it. Press \"Next\"." },
+      "basic": { "title": "Basic details", "text": "The Arabic and English name, the type, the licence, CR and VAT numbers. Press \"Next\"." },
+      "contact": { "title": "Contact and address", "text": "The unified number, email, website and address patients see. Press \"Next\"." }
+    }
+  },
+  "facility-contact-edit": {
+    "title": "Edit the facility type and website",
+    "summary": "Change the facility type and the website and save. The tour really saves on the demo data.",
+    "done": "You saved the changes; patients see them on your profile within minutes.",
+    "steps": {
+      "type": { "title": "Facility type", "text": "Pick the facility type. The tour really saves the change on the demo data." },
+      "website": { "title": "Website", "text": "Type your website, for example https://example.sa. Then press \"Next\"." },
+      "save": { "title": "Save", "text": "Press \"Save changes\"." }
+    }
+  },
+  "facility-undo": {
+    "title": "Undo an edit",
+    "summary": "Type in \"About you\" and take it back with \"Undo\". Nothing is saved.",
+    "done": "You took the edit back with \"Undo\"; nothing was saved.",
+    "steps": {
+      "about": { "title": "About you", "text": "Type anything here. Then press \"Next\"." },
+      "undo": { "title": "Undo", "text": "Press \"Undo\" to put the text back as it was." }
+    }
+  },
+  "branch-add": {
+    "title": "Add a branch",
+    "summary": "Add a new branch with its name, city, phone and licence. The tour really adds it on the demo data.",
+    "done": "You added the branch; patients see it once Nabdi checks its licence.",
+    "steps": {
+      "add": { "title": "Add a branch", "text": "Press \"Add a branch\". The tour really adds a branch on the demo data." },
+      "name": { "title": "Branch name", "text": "Type the branch name in Arabic. Then press \"Next\"." },
+      "nameEn": { "title": "In English", "text": "Type the English name. Then press \"Next\"." },
+      "city": { "title": "City", "text": "Pick the city." },
+      "district": { "title": "District", "text": "Type the district. Then press \"Next\"." },
+      "phone": { "title": "Branch phone", "text": "Type a landline starting 01, like 011 234 5678. Then press \"Next\"." },
+      "licence": { "title": "Branch licence", "text": "Type the licence like 1234-ABC-12345. Then press \"Next\"." },
+      "modules": { "title": "Modules in this branch", "text": "Bookings are core; home care and services can be on or off for this branch. Press \"Next\"." },
+      "submit": { "title": "Add it", "text": "Press \"Add branch\"." }
+    }
+  },
+  "branch-edit": {
+    "title": "Edit a branch",
+    "summary": "From the branch row's ⋯ menu, change the district and save. The tour really saves on the demo data.",
+    "done": "You saved the branch's new details.",
+    "steps": {
+      "menu": { "title": "⋯ menu", "text": "Press ⋯ on the first row." },
+      "edit": { "title": "Edit branch", "text": "Press \"Edit branch\". The tour really saves the edit on the demo data.", "missing": "You can't edit this branch, but \"Edit branch\" changes its details. Press \"Next\" to go on." },
+      "district": { "title": "District", "text": "Change the district. Then press \"Next\"." },
+      "save": { "title": "Save", "text": "Press \"Save\"." }
+    }
+  },
+  "branch-pause": {
+    "title": "Pause one branch's bookings",
+    "summary": "Pause Nabdi bookings for one branch from its menu, then resume them. The tour really pauses on the demo data.",
+    "done": "You paused the branch's bookings and resumed them. The branch is accepting bookings again.",
+    "steps": {
+      "menu": { "title": "⋯ menu", "text": "Press ⋯ on the first row. The tour really pauses bookings on the demo data." },
+      "pause": { "title": "Pause bookings", "text": "Press \"Pause bookings\".", "missing": "This branch is already paused or you can't pause it right now, but this is where you do it. Press \"Next\" to go on." },
+      "confirm": { "title": "Pause bookings", "text": "Pick how long, and press \"Pause bookings\"." },
+      "again": { "title": "⋯ again", "text": "Press ⋯ again." },
+      "resume": { "title": "Resume", "text": "Press \"Resume bookings\" so the branch accepts bookings again.", "missing": "The branch is accepting bookings now. Press \"Next\" to go on." }
+    }
+  },
+  "branch-hours": {
+    "title": "A branch's working hours",
+    "summary": "From the branch row's ⋯ menu, go to its working hours in Schedule.",
+    "done": "You reached the branch's working hours; edit its days and times there.",
+    "steps": {
+      "menu": { "title": "⋯ menu", "text": "Press ⋯ on the first row." },
+      "hours": { "title": "Working hours", "text": "Press \"Working hours\"." },
+      "week": { "title": "Working days", "text": "Here are the branch's days and times. Press \"Next\"." }
+    }
+  },
+  "clinic-add": {
+    "title": "Add a clinic",
+    "summary": "Add a clinic to the branch with a Nabdi specialty and a name. The tour really adds it on the demo data.",
+    "done": "You added the clinic; it shows on Nabdi once it meets Nabdi's rules.",
+    "steps": {
+      "add": { "title": "Add a clinic", "text": "Press \"Add a clinic\". The tour really adds a clinic on the demo data." },
+      "specialty": { "title": "Nabdi specialty", "text": "Pick the specialty from Nabdi's list." },
+      "name": { "title": "Clinic name", "text": "Type the clinic name. Then press \"Next\"." },
+      "doctors": { "title": "Doctors", "text": "Pick the clinic's doctors here, or add them later. Press \"Next\"." },
+      "submit": { "title": "Add it", "text": "Press \"Add clinic\"." }
+    }
+  },
+  "clinic-edit": {
+    "title": "Edit a clinic",
+    "summary": "From the clinic row's ⋯ menu, rename it and save. The tour really saves on the demo data.",
+    "done": "You saved the clinic's new name.",
+    "steps": {
+      "menu": { "title": "⋯ menu", "text": "Press ⋯ on the first row." },
+      "edit": { "title": "Edit clinic", "text": "Press \"Edit clinic\". The tour really saves the edit on the demo data." },
+      "name": { "title": "Clinic name", "text": "Change the name. Then press \"Next\"." },
+      "save": { "title": "Save", "text": "Press \"Save\"." }
+    }
+  },
+  "clinics-filter": {
+    "title": "Filter the clinics",
+    "summary": "Pick a branch and a status, and show every clinic when there are more.",
+    "done": "You filtered the clinics by branch and status. Only the list changes; nothing is saved.",
+    "steps": {
+      "branch": { "title": "Branch", "text": "Pick another branch." },
+      "status": { "title": "Status", "text": "Pick a status, like \"On Nabdi\"." },
+      "all": { "title": "Show all", "text": "Press \"Show all\" to see every clinic.", "missing": "Every clinic is showing already. Press \"Next\" to go on." }
+    }
+  },
+  "clinic-services": {
+    "title": "A clinic's services",
+    "summary": "From the clinic row's ⋯ menu, go to its services and prices.",
+    "done": "You reached the clinic's services and prices.",
+    "steps": {
+      "menu": { "title": "⋯ menu", "text": "Press ⋯ on the first row." },
+      "services": { "title": "Clinic services", "text": "Press \"Clinic services\"." }
+    }
+  },
+  "user-invited": {
+    "title": "Edit a pending invite",
+    "summary": "Change the role of a user who hasn't accepted yet, and resend the invite. The tour really saves on the demo data.",
+    "done": "You changed the user's role and sent the invite again.",
+    "steps": {
+      "menu": { "title": "Invite sent", "text": "Press ⋯ on the row of the invited user. The tour really saves the change on the demo data.", "missing": "No invite is waiting right now. Press \"Next\" to go on." },
+      "edit": { "title": "Edit role and branches", "text": "Press \"Edit role and branches\"." },
+      "role": { "title": "Role", "text": "Pick another role." },
+      "save": { "title": "Save", "text": "Press \"Save\"." },
+      "again": { "title": "⋯ again", "text": "Press ⋯ on the same row." },
+      "resend": { "title": "Resend the invite", "text": "Press \"Resend invite\"." }
+    }
+  },
+  "user-pause-restore": {
+    "title": "Pause and restore a user",
+    "summary": "Pause a user's sign-in, and restore access for a paused one. The tour really does it on the demo data.",
+    "done": "You paused one user's access and restored another's. A paused user's bookings stay until you move them.",
+    "steps": {
+      "menu": { "title": "⋯ menu", "text": "Press ⋯ on the user's row. The tour really pauses their access on the demo data.", "missing": "There is no user you can pause right now. Press \"Next\" to go on." },
+      "pause": { "title": "Pause access", "text": "Press \"Pause access\"." },
+      "confirm": { "title": "Confirm", "text": "Press \"Pause access\"." },
+      "paused": { "title": "A paused user", "text": "Press ⋯ on the paused user's row.", "missing": "There is no paused user right now. Press \"Next\" to go on." },
+      "restore": { "title": "Restore access", "text": "Press \"Restore access\"." }
+    }
+  },
+  "permissions-edit": {
+    "title": "Try editing permissions",
+    "summary": "Change a cell of the permissions table and take it back with \"Reset to default\". Nothing is saved.",
+    "done": "You know how to change permissions and reset them. When you mean it, press \"Save\".",
+    "steps": {
+      "cell": { "title": "Change a cell", "text": "Press any cell: it moves between \"Can do\", \"View only\" and \"No access\"." },
+      "reset": { "title": "Reset to default", "text": "Press \"Reset to default\" to put the table back." },
+      "save": { "title": "Save", "text": "When your changes are done you press \"Save\", and what each role sees and does changes. Press \"Next\"." }
+    }
+  },
+  "contract-read": {
+    "title": "Read the contract",
+    "summary": "See the contract and your account manager, and download the contract.",
+    "done": "You know when the contract renews and who your account manager is, and you downloaded the contract.",
+    "steps": {
+      "card": { "title": "Contract", "text": "The number, start and renewal, when settlements pay and the notice period. Press \"Next\"." },
+      "manager": { "title": "Your account manager", "text": "\"Message\" writes to them, \"Request a change\" asks for a contract or commission change. Press \"Next\"." },
+      "download": { "title": "Download the contract", "text": "Press \"Download contract\" to open it to print or save." }
+    }
+  },
+  "contract-request": {
+    "title": "Request a contract change",
+    "summary": "Send your account manager a request to change the contract or commission. The tour really opens a ticket on the demo data.",
+    "done": "You sent the request to your account manager; the ticket is in Help under \"Your tickets\".",
+    "steps": {
+      "request": { "title": "Request a change", "text": "Press \"Request a change\". The tour really opens a ticket on the demo data." },
+      "text": { "title": "What's the problem?", "text": "Say what should change, without mobile or ID numbers. Then press \"Next\"." },
+      "send": { "title": "Send it", "text": "Press \"Send ticket\"." }
+    }
+  },
+  "bank-read": {
+    "title": "Read the bank account",
+    "summary": "See the settlement account, how to change it, and how patients pay.",
+    "done": "You know where settlements are paid, how the account is changed, and how patients pay.",
+    "steps": {
+      "account": { "title": "Settlement account", "text": "The bank and IBAN, the last and next settlement, and the steps to change the account. Press \"Next\"." },
+      "methods": { "title": "How patients pay", "text": "mada, cards, Apple Pay, Tamara and cash, and which are on. Press \"Next\"." }
+    }
+  },
+  "payment-methods": {
+    "title": "Turn a payment method off or on",
+    "summary": "Turn a payment method off for patients and back on. The tour really changes it on the demo data.",
+    "done": "You turned the payment method off and on again. Patients only see the methods that are on.",
+    "steps": {
+      "methods": { "title": "Payment methods", "text": "Each method has a switch. The tour really turns one off and on on the demo data. Press \"Next\"." },
+      "off": { "title": "Turn it off", "text": "Press the switch to turn this method off.", "missing": "You can't change the payment methods right now. Press \"Next\" to go on." },
+      "on": { "title": "Turn it on", "text": "Press the switch again to turn it back on." }
+    }
+  },
+  "channel-master": {
+    "title": "Turn a whole booking channel off",
+    "summary": "Turn a booking channel off in every branch and back on. The tour really changes it on the demo data.",
+    "done": "You turned the channel off in every branch and back on. For one branch, use the table below.",
+    "steps": {
+      "card": { "title": "Booking channel", "text": "Each channel shows its bookings in the last 30 days and its commission. The tour really turns it off and on on the demo data. Press \"Next\"." },
+      "off": { "title": "Turn it off", "text": "Press the \"Channel on\" switch to turn it off in every branch.", "missing": "You can't change the channels right now. Press \"Next\" to go on." },
+      "on": { "title": "Turn it on", "text": "Press the switch again to turn it back on." }
+    }
+  },
+  "prefs-facility": {
+    "title": "Notifications for the whole facility",
+    "summary": "See the notifications that apply to the whole facility, then go back to yours.",
+    "done": "You know the difference: \"Me\" is your own notifications, \"Whole facility\" is everyone's.",
+    "steps": {
+      "facility": { "title": "Whole facility", "text": "Press \"Whole facility\"." },
+      "matrix": { "title": "Everyone's notifications", "text": "A change here applies to every user. Press \"Next\"." },
+      "mine": { "title": "Me", "text": "Press \"Me\" to go back to your own." }
+    }
+  },
+  "prefs-quiet-contact": {
+    "title": "When quiet hours end, and where we reach you",
+    "summary": "Pick when your quiet hours end and see where notifications reach you.",
+    "done": "You picked when quiet hours end and saw where we reach you.",
+    "steps": {
+      "to": { "title": "To", "text": "Pick when your quiet hours end." },
+      "contact": { "title": "Where we reach you", "text": "The mobile, WhatsApp and email your notifications go to. Press \"Next\"." }
+    }
+  }
+}

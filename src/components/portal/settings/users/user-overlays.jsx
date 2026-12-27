@@ -231,7 +231,7 @@ export function InviteSheet({ open, onOpenChange, row, roles, branches, assignab
               {t('cancel')}
             </Button>
           </ResponsiveDialogClose>
-          <Button data-tour={edit ? undefined : 'invite-submit'} onClick={submit} disabled={pending} loading={pending}>
+          <Button data-tour={edit ? 'staff-save' : 'invite-submit'} onClick={submit} disabled={pending} loading={pending}>
             {edit ? t('editSubmit') : t('submit')}
           </Button>
         </ResponsiveDialogFooter>
@@ -265,7 +265,7 @@ export function PauseUserAlert({ user, open, onOpenChange }) {
         </AlertDialogHeader>
         <AlertDialogFooter>
           <AlertDialogCancel disabled={pending}>{t('cancel')}</AlertDialogCancel>
-          <AlertDialogAction variant="destructive" onClick={confirm} disabled={pending}>
+          <AlertDialogAction variant="destructive" data-tour="staff-pause-confirm" onClick={confirm} disabled={pending}>
             {t('confirm')}
           </AlertDialogAction>
         </AlertDialogFooter>

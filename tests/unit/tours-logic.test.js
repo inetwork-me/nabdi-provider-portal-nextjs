@@ -224,7 +224,8 @@ describe('every registered tour', () => {
       const base = { bookings: 100, schedule: 200, services: 300, 'home-care': 400, finance: 500, reviews: 600, settings: 700, general: 800 }[group]
       for (const t of list) {
         expect(t.id >= base && t.id < base + 100, `${t.key} id ${t.id} in ${group}`).toBe(true)
-        expect(FLOW_BY_KEY[t.flow], `${t.key} flow ${t.flow}`).toBeTruthy()
+        // flow null = an everyone tour (like firstDay), as tours.js tourAccess reads it.
+        expect(t.flow === null || Boolean(FLOW_BY_KEY[t.flow]), `${t.key} flow ${t.flow}`).toBe(true)
         expect(TOUR_MODULES, `${t.key} module`).toContain(t.module)
       }
     }

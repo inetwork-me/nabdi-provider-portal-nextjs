@@ -81,9 +81,9 @@ function ProfileTile({ letter, size = 64, className }) {
   )
 }
 
-function TitleCard({ title, children, className }) {
+function TitleCard({ title, children, className, tour }) {
   return (
-    <Card className={cn('gap-5', className)}>
+    <Card data-tour={tour} className={cn('gap-5', className)}>
       <CardTitle as="h2">{title}</CardTitle>
       {children}
     </Card>
@@ -159,13 +159,13 @@ export function FacilityView({ data }) {
     { key: 'remove', label: tf('photos.remove'), icon: 'trash', variant: 'destructive', disabled: upload.pending, onSelect: () => upload.run('photo', { remove: i }, { success: saved }) },
   ]
 
-  const field = (key, label, { help, ltr, input, className } = {}) => {
+  const field = (key, label, { help, ltr, input, className, tour } = {}) => {
     const id = `${uid}-${key}`
     const errId = `${id}-err`
     const helpId = `${id}-help`
     const described = [errors[key] && errId, help && helpId].filter(Boolean).join(' ') || undefined
     return (
-      <Field data-invalid={errors[key] ? true : undefined} className={cn('min-w-0', className)}>
+      <Field data-tour={tour} data-invalid={errors[key] ? true : undefined} className={cn('min-w-0', className)}>
         <FieldLabel htmlFor={id}>{label}</FieldLabel>
         {input ?? (
           <Input
@@ -220,7 +220,7 @@ export function FacilityView({ data }) {
             )}
           </div>
         </div>
-        <Button variant="outline" size="sm" asChild>
+        <Button variant="outline" size="sm" asChild data-tour="facility-profile">
           <a href={org.profileUrl} target="_blank" rel="noopener noreferrer">
             <Icon name="eye" size={16} />
             {tf('profile.view')}
@@ -229,7 +229,7 @@ export function FacilityView({ data }) {
       </Card>
 
       {/* Basic details */}
-      <TitleCard title={tf('basic.title')}>
+      <TitleCard title={tf('basic.title')} tour="facility-basic">
         <div className="grid gap-4 md:grid-cols-2">
           {field('nameAr', tf('basic.nameAr'), {
             input: (
@@ -264,6 +264,7 @@ export function FacilityView({ data }) {
             ),
           })}
           {field('typeKey', tf('basic.type'), {
+            tour: 'facility-type',
             input: (
               <ResponsiveSelect
                 id={`${uid}-typeKey`}
@@ -342,11 +343,11 @@ export function FacilityView({ data }) {
       </TitleCard>
 
       {/* Contact and address */}
-      <TitleCard title={tf('contact.title')}>
+      <TitleCard title={tf('contact.title')} tour="facility-contact">
         <div className="grid gap-4 md:grid-cols-2">
           {field('unifiedNumber', tf('contact.unified'), { ltr: true })}
           {field('email', tf('contact.email'), { ltr: true })}
-          {field('website', tf('contact.website'), { ltr: true })}
+          {field('website', tf('contact.website'), { ltr: true, tour: 'facility-website' })}
           {field('address', tf('contact.address'))}
         </div>
         <Alert variant="default">
@@ -390,7 +391,7 @@ export function FacilityView({ data }) {
         </span>
         <ReadOnlyTip reason={readOnly} label={tf('save.save')}>
           <ActionGroup className="max-md:w-full max-md:*:h-11 max-md:*:flex-1">
-            <Button variant="outline" disabled={!can || !dirty || pending} onClick={() => (setForm(initial), setErrors({}))} {...(readOnly ? { tabIndex: -1 } : {})}>
+            <Button variant="outline" data-tour="facility-undo" disabled={!can || !dirty || pending} onClick={() => (setForm(initial), setErrors({}))} {...(readOnly ? { tabIndex: -1 } : {})}>
               {tf('save.undo')}
             </Button>
             <Button data-tour="facility-save" disabled={!can || !dirty || pending} loading={pending} onClick={save} {...(readOnly ? { tabIndex: -1 } : {})}>

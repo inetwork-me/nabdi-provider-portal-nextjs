@@ -127,7 +127,7 @@ export function SupportDialog({ open, onOpenChange, preset, branches = [], defau
         </ResponsiveDialogHeader>
         <ResponsiveDialogBody className="gap-4">
           <div className="grid gap-4 sm:grid-cols-2">
-            <Field data-invalid={errors.topic ? true : undefined}>
+            <Field data-tour="support-topic" data-invalid={errors.topic ? true : undefined}>
               <FieldLabel htmlFor={`${id}-topic`}>{t('support.topic')}</FieldLabel>
               <ResponsiveSelect
                 id={`${id}-topic`}
@@ -144,7 +144,7 @@ export function SupportDialog({ open, onOpenChange, preset, branches = [], defau
               />
               {errors.topic && <FieldError>{err('topic')}</FieldError>}
             </Field>
-            <Field data-invalid={errors.branch ? true : undefined}>
+            <Field data-tour="support-branch" data-invalid={errors.branch ? true : undefined}>
               <FieldLabel htmlFor={`${id}-branch`}>{t('support.branch')}</FieldLabel>
               <ResponsiveSelect
                 id={`${id}-branch`}
@@ -161,7 +161,7 @@ export function SupportDialog({ open, onOpenChange, preset, branches = [], defau
               {errors.branch && <FieldError>{err('branch')}</FieldError>}
             </Field>
           </div>
-          <Field data-invalid={errors.text ? true : undefined}>
+          <Field data-tour="support-text" data-invalid={errors.text ? true : undefined}>
             <FieldLabel htmlFor={`${id}-text`}>{t('support.problem')}</FieldLabel>
             <Textarea
               id={`${id}-text`}
@@ -209,7 +209,7 @@ export function SupportDialog({ open, onOpenChange, preset, branches = [], defau
               {t('support.cancel')}
             </Button>
           </ResponsiveDialogClose>
-          <Button onClick={submit} disabled={pending} loading={pending}>
+          <Button data-tour="support-submit" onClick={submit} disabled={pending} loading={pending}>
             {t('support.submit')}
           </Button>
         </ResponsiveDialogFooter>
