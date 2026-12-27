@@ -209,12 +209,14 @@ describe('dashboardFor (map §1.3, §6.1) — never redirects', () => {
 
 describe('tour registry (map §2.9, Q18–Q21)', () => {
   it('38 tours, ids 0–37, keys = flow keys (tours v2: 33 re-authored + 3 v1.2 vehicle tours + 2 v1.3 offer tours; 256 steps in all)', () => {
-    expect(T.TOURS).toHaveLength(38)
-    expect(T.STEP_COUNT).toBe(256)
-    expect(T.TOURS.map((t) => t.id)).toEqual(Array.from({ length: 38 }, (_, i) => i))
+    // V1.4 adds every-flow tours (ids ≥ 100) on top: these counts are about the 38 core tours.
+    const core = T.TOURS.filter(T.isCoreTour)
+    expect(core).toHaveLength(38)
+    expect(core.reduce((n, t) => n + t.steps.length, 0)).toBe(256)
+    expect(core.map((t) => t.id)).toEqual(Array.from({ length: 38 }, (_, i) => i))
   })
   it('Q18: full or doing partials, never read', () => {
-    const keys = (role) => T.toursFor(role).map((t) => t.key)
+    const keys = (role) => T.toursFor(role).filter(T.isCoreTour).map((t) => t.key)
     expect(keys('field')).toEqual(['firstDay', 'leave-holidays', 'track-visit', 'visit-status', 'notification-prefs', 'vehicle-kit-check'])
     expect(keys('accountant')).not.toContain('contract-bank')
     expect(keys('accountant')).not.toContain('edit-service')
@@ -309,7 +311,9 @@ describe('help/tour-* actions (Q22)', () => {
     await call('tour-start', { tour: 'firstDay' })
     await call('tour-end', { tour: 'firstDay', outcome: 'done' })
     const card = (await HELP.helpPage(await sessionAs('admin'))).tourCard
-    expect(card.total).toBe(37) // every tour but visit-status (field only); v1.2 adds the 3 vehicle tours, v1.3 the 2 offer tours
+    // Core tours: every tour but visit-status (field only); v1.2 adds the 3 vehicle tours, v1.3 the 2 offer tours.
+    expect(card.groups.flatMap((g) => g.tours).filter((r) => T.TOUR_BY_KEY[r.key].id < 100)).toHaveLength(37)
+    expect(card.total).toBe(T.toursFor('admin').length)
     expect(card.suggested.map((t) => t.key)).toEqual(['firstDay', 'reply-request', 'case-plan', 'dispatch'])
     expect(card.suggested[0]).toMatchObject({ done: true, minutes: 3, steps: 7 })
     expect(card.groups.map((g) => g.module)).toEqual(T.TOUR_MODULES)

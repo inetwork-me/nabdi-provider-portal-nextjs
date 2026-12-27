@@ -7,6 +7,28 @@ import { HOME_CARE_TOURS } from './tour-flows/home-care'
 import { FINANCE_TOURS } from './tour-flows/finance'
 import { REVIEWS_TOURS } from './tour-flows/reviews'
 import { SETTINGS_TOURS } from './tour-flows/settings'
+import { TOURS as ALL_BOOKINGS } from './tour-flows-all/bookings'
+import { TOURS as ALL_SCHEDULE } from './tour-flows-all/schedule'
+import { TOURS as ALL_SERVICES } from './tour-flows-all/services'
+import { TOURS as ALL_HOME_CARE } from './tour-flows-all/home-care'
+import { TOURS as ALL_FINANCE } from './tour-flows-all/finance'
+import { TOURS as ALL_REVIEWS } from './tour-flows-all/reviews'
+import { TOURS as ALL_SETTINGS } from './tour-flows-all/settings'
+import { TOURS as ALL_GENERAL } from './tour-flows-all/general'
+
+/** V1.4 every-flow tours (ids ≥ 100), one file per module in tour-flows-all/ (docs/TOURS.md › Every-flow tours). */
+export const MORE_GROUPS = {
+  bookings: ALL_BOOKINGS,
+  schedule: ALL_SCHEDULE,
+  services: ALL_SERVICES,
+  'home-care': ALL_HOME_CARE,
+  finance: ALL_FINANCE,
+  reviews: ALL_REVIEWS,
+  settings: ALL_SETTINGS,
+  general: ALL_GENERAL,
+}
+/** The 38 tours before V1.4 (ids 0–37): firstDay + one per flow. */
+export const isCoreTour = (t) => t.id < 100
 
 /**
  * Guided tours registry (v2, docs/TOURS.md; Wave 7 map §2.9, §6.3 for ids, roles and progress). Pure: the server
@@ -35,11 +57,15 @@ export const TOURS = [
   ...FINANCE_TOURS,
   ...REVIEWS_TOURS,
   ...SETTINGS_TOURS,
+  ...Object.values(MORE_GROUPS).flat(),
 ]
   .sort((x, y) => x.id - y.id)
   .map((t) => ({
     ...t,
-    flow: t.key === 'firstDay' ? null : t.key,
+    // Core tours: the flow of the same key. V1.4 tours name the flow they belong to (`flow`), which decides who runs them.
+    flow: 'flow' in t ? t.flow : t.key === 'firstDay' ? null : t.key,
+    read: !!t.read,
+    shell: !!t.shell,
     start: t.steps[0]?.route ?? '/',
     // Help shows minutes: ≤ 4 steps → 2, 5–7 → 3, more → 4; firstDay 3 (Wave 6). A tour may set its own.
     minutes: t.minutes ?? (t.key === 'firstDay' ? 3 : t.steps.length <= 4 ? 2 : t.steps.length <= 7 ? 3 : 4),
@@ -93,6 +119,7 @@ export function tourAccess(role, tour) {
   if (!role || !tour) return 'none'
   if (!tour.flow) return 'full'
   const a = access(role, tour.flow)
+  if (a === 'read' && tour.read) return 'read' // V1.4 read walk-through: a «يشوف بس» role runs it (its write steps carry needs)
   return a === 'full' || DOING_PARTIALS.includes(a) ? a : 'none'
 }
 export function toursFor(role, { hiddenModules = [] } = {}) {
@@ -117,7 +144,7 @@ export function tourRoles(key) {
   if (!t.flow) return ROLES.map((role) => ({ role, scope: null }))
   const f = FLOW_BY_KEY[t.flow]
   return ROLES.map((role) => ({ role, a: access(role, t.flow) }))
-    .filter((x) => x.a === 'full' || DOING_PARTIALS.includes(x.a))
+    .filter((x) => x.a === 'full' || DOING_PARTIALS.includes(x.a) || (t.read && x.a === 'read'))
     .sort((a, b) => (a.a === 'full' ? 0 : 1) - (b.a === 'full' ? 0 : 1) || f.roles.indexOf(a.role) - f.roles.indexOf(b.role))
     .map((x) => ({ role: x.role, scope: x.a === 'full' ? null : x.a }))
 }
@@ -188,10 +215,35 @@ export function sectionTours(pathname, available = TOUR_KEYS, first = null, fall
     const r = t.steps[0]?.route?.split('?')[0]
     return !!r && !r.includes(':') && r === path
   }
-  const ok = TOURS.filter((t) => available.includes(t.key))
+  const ok = TOURS.filter((t) => available.includes(t.key) && !t.shell)
   const own = mod ? ok.filter((t) => t.module === mod || startsHere(t)).map((t) => t.key) : []
   const list = own.length
     ? own
     : [...fallback.filter((k) => available.includes(k)), ...ok.filter((t) => startsHere(t) && !fallback.includes(t.key)).map((t) => t.key)]
   return first && list.includes(first) ? [first, ...list.filter((k) => k !== first)] : list
+}
+
+/**
+ * V1.4 «جولة سريعة» groups (like Supply v1.5): { here, section, shell } tour keys.
+ *   here    = tours whose `pages` name this page exactly (else, when none does, a matching pattern), the page's own tour
+ *             (`first`) on top; on pages without a module (Dashboard, notifications, Help): the tours that start there.
+ *   section = the rest of the page's module (sectionTours: registry order; the role's suggested tours off-module).
+ *   shell   = app-wide tours (`shell: true`) the user can run.
+ */
+export function quickTourGroups(pathname, available = TOUR_KEYS, first = null, fallback = []) {
+  const path = String(pathname ?? '/').split('?')[0].replace(/\/+$/, '') || '/'
+  const ok = TOURS.filter((t) => available.includes(t.key))
+  const exactPage = (p) => !p.includes(':') && !p.endsWith('*')
+  const onPattern = (p) => {
+    const re = new RegExp(`^${p.replace(/\/+$/, '').replace(/[.?+^$|()[\]{}]/g, '\\$&').replace(/:[a-zA-Z]+/g, '[^/]+').replace(/\*$/, '.*')}$`)
+    return re.test(path)
+  }
+  const pagesOf = (t) => t.pages ?? (t.steps[0]?.route ? [t.steps[0].route.split('?')[0]] : [])
+  const body = ok.filter((t) => !t.shell)
+  let here = body.filter((t) => pagesOf(t).some((p) => exactPage(p) && (p.replace(/\/+$/, '') || '/') === path)).map((t) => t.key)
+  if (!here.length) here = body.filter((t) => pagesOf(t).some((p) => !exactPage(p) && onPattern(p))).map((t) => t.key)
+  if (first && available.includes(first) && !TOUR_BY_KEY[first]?.shell) here = [first, ...here.filter((k) => k !== first)]
+  const section = sectionTours(pathname, available, null, fallback).filter((k) => !here.includes(k))
+  const shell = ok.filter((t) => t.shell).map((t) => t.key)
+  return { here, section, shell }
 }

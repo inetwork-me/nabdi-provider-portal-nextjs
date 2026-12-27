@@ -13,7 +13,8 @@
       "open-case-only": "فتح الحالة بس",
       "request-only": "طلب بس",
       "own": "الخاص فيه",
-      "home-services": "الخدمات المنزلية"
+      "home-services": "الخدمات المنزلية",
+      "read": "يشوف بس"
     },
     "everyone": "للكل",
     "rolesLabel": "لمين هالجولة",
@@ -26,7 +27,10 @@
     "keysHint": "اضغط ← للخطوة الجاية.",
     "again": "عيد الجولة",
     "allTours": "كل الجولات",
-    "doneTitle": "كفو! خلّصت الجولة"
+    "doneTitle": "كفو! خلّصت الجولة",
+    "quickHere": "في هذي الصفحة",
+    "quickSection": "باقي جولات {section}",
+    "quickShell": "جولات عامة"
   },
   "firstDay": {
     "title": "أول يوم في البوابة",

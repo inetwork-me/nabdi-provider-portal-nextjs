@@ -30,3 +30,19 @@ describe('sectionTours', () => {
     expect(sectionTours('/', ['reply-request'], null, ['firstDay', 'reply-request'])).toEqual(['reply-request'])
   })
 })
+
+// V1.4 «جولة سريعة» groups (Supply v1.5): this page / the rest of the module / app-wide.
+describe('quickTourGroups', async () => {
+  const { quickTourGroups, TOUR_BY_KEY } = await import('@/lib/domain/tours')
+  it('splits a module into this page and the rest, no tour twice', () => {
+    const g = quickTourGroups('/bookings', TOUR_KEYS, 'reply-request')
+    expect(g.here[0]).toBe('reply-request')
+    expect(g.here.some((k) => g.section.includes(k))).toBe(false)
+    expect([...g.here, ...g.section].sort()).toEqual(sectionTours('/bookings').sort())
+  })
+  it('app-wide tours sit only in the shell group', () => {
+    const g = quickTourGroups('/finance', TOUR_KEYS)
+    for (const k of g.shell) expect(TOUR_BY_KEY[k].shell).toBe(true)
+    for (const k of [...g.here, ...g.section]) expect(TOUR_BY_KEY[k].shell).toBe(false)
+  })
+})

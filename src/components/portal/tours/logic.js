@@ -45,6 +45,16 @@ export function targetSelectors(target) {
   return [`[data-tour="${target}"]`, `[data-tour-fallback~="${target}"]`, ...(MORE_STANDINS[target] ?? []).map((m) => `[data-tour="${m}"]`)]
 }
 
+/**
+ * Selectors whose press DOES the step: the target and its stand-ins, not the ⋯ menu that holds it. Pressing ⋯ only
+ * opens the menu; the folded row there carries the slot id (page-top MoreMenu) and is the press that counts (V1.4).
+ */
+export function pressSelectors(target) {
+  if (!target) return []
+  if (isRawTarget(target)) return [target]
+  return [`[data-tour="${target}"]`, `[data-tour-fallback~="${target}"]`]
+}
+
 /* ------------------------------------------------------------------ routes */
 
 const norm = (p) => (p && p.length > 1 ? p.replace(/\/+$/, '') : p || '/')

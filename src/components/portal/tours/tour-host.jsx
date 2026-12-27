@@ -46,6 +46,7 @@ import {
   stepAside,
   targetSelector,
   targetSelectors,
+  pressSelectors,
   tourForPage,
   wakeRoute,
 } from './logic'
@@ -314,7 +315,10 @@ const boxOf = (r) => ({ left: r.left, top: r.top, right: r.right, bottom: r.bott
 function openLayers(target) {
   // A layer playing its close animation (data-state=closed) no longer counts.
   const closing = (n) => n.getAttribute('data-state') === 'closed' || !!n.querySelector(':scope > [data-state=closed]')
-  const all = [...document.querySelectorAll(LAYERS)].filter((n) => visible(n) && !n.closest('[data-tour-host]') && !closing(n))
+  // A tooltip is not a layer to step aside for: after a dialog closes, focus returns to an icon button and its tooltip
+  // opened, folding the card to a pill with no Next until the user moved focus (V1.4, as in the Main Portal).
+  const tip = (n) => !!n.querySelector('[data-slot="tooltip-content"]')
+  const all = [...document.querySelectorAll(LAYERS)].filter((n) => visible(n) && !n.closest('[data-tour-host]') && !closing(n) && !tip(n))
   const outer = all.filter((n) => !all.some((o) => o !== n && o.contains(n)))
   return outer.map((n) => ({ box: boxOf(n.getBoundingClientRect()), holdsTarget: !!target && n.contains(target) }))
 }
@@ -631,7 +635,7 @@ function TourRunner({ run, set, end, start, noteAt }) {
       if (popupOnly && !el.closest(POPUP_TRIGGER)) return
       const { run: r, filled: ok } = live.current
       if (handled && handled.i === r.i && Date.now() - handled.at < 800) return
-      const hits = (target) => targetSelectors(target).some((sel) => {
+      const hits = (target) => pressSelectors(target).some((sel) => {
         try {
           return !!el.closest(sel)
         } catch {
@@ -645,6 +649,9 @@ function TourRunner({ run, set, end, start, noteAt }) {
       const onCur = cur?.advanceOn === 'click' && cur.target && hits(cur.target)
       if (!onCur && nxt?.advanceOn === 'gone' && nxt.target && hits(nxt.target)) prePressed.current = r.i + 1
       handled = { i: r.i, at: Date.now() }
+      // The language switch remounts the [locale] layout (and this runner) within the 80 ms: move on at once, or the
+      // step is lost and the user is asked to switch again (V1.4, as in the Main Portal).
+      if (el.closest('[data-slot="language-switch"]')) return go(n)
       // Let the app handle the click first (open the dialog, send the action), then move on.
       window.setTimeout(() => go(n), 80)
     }

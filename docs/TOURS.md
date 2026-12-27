@@ -256,3 +256,67 @@ dialog steps that the user now really opens, drop `route` from steps the previou
 | 30 | contract-bank | settings | `contract-rates` → `manual`; then a `route` step to `/settings/bank`; `bank-change` → `click` (+ OTP / form steps `input`, `gone`); `bank-methods` → `manual`. Accountant is read-only (not listed). |
 | 31 | booking-channels | settings | `channel-branch` → `input`/`click`; `channel-copy` → `click` (copies the link; then `manual`). |
 | 32 | notification-prefs | settings | `prefs-scope` (`needs: 'full'`) → `input`; `prefs-matrix` → `click` a toggle; `prefs-quiet` → `input`; add the save step if the page has one. Everyone (own) gets steps 2–3. |
+
+## Every-flow tours (V1.4, 2026-12-27)
+
+Like Nabdi Supply v1.5 and the Main Portal V1.6: every task a user can do in a module gets its own tour, not only the
+main flow. The 38 tours above stay as they are (ids 0–37, "core"); the new ones sit on top.
+
+| Piece | File |
+|---|---|
+| One file per module, `export const TOURS = []` | `src/lib/domain/tour-flows-all/<module>.js` (bookings 100–199, schedule 200–299, services 300–399, home-care 400–499, finance 500–599, reviews 600–699, settings 700–799, general 800–899) |
+| Copy | `messages/{ar,en}/tours/all-<module>.json` (same shape as the core copy: `<key>.title`, `.done`, `.summary?`, `.steps.<step>.{title,text,missing?}`) |
+| What exists in the module, and which tour covers it | `docs/tours-inventory/<module>.md` |
+| Walker values + `$step:` hints | `tests/walker/samples/<module>.mjs` (`core.mjs` for the 38 core tours) |
+
+A V1.4 tour is a core tour plus:
+
+- `flow` (**required**): an existing `roles.js` FLOWS key. Who runs the tour comes from that flow, exactly as for a
+  core tour (full or a doing partial; the step `needs` rules apply to that flow).
+- `read: true` (optional): a role with a «يشوف بس» (`read`) partial on that flow gets the tour too, as a read
+  walk-through (its badge says «يشوف بس»). Put `needs: 'full'` on every step that writes, and give the read roles a
+  closing `manual` step so they still get ≥ 1 step.
+- `shell: true` (optional, `general` only, module `shell`): an app-wide tour (sidebar, header, account menu…). It is
+  listed under «جولات عامة» in every page's «جولة سريعة», never under a module.
+- `pages`: set it for every tour, so «جولة سريعة» shows it under «في هذي الصفحة» on its page.
+
+«جولة سريعة» groups (`quickTourGroups` in tours.js): **في هذي الصفحة** (tours whose `pages` name this page exactly,
+else a matching pattern; the page's own tour first) · **باقي جولات <module>** (the rest of the module, registry order;
+the role's suggested tours on pages without a module) · **جولات عامة** (shell tours). Headings show only when there
+is more than one group.
+
+### Engine rules learned in the Main Portal V1.6 (already in this runner)
+
+- Below 1024 a folded page action (`page-secondary`, `page-export`) is a row of the ⋯ menu that carries the slot id.
+  Pressing ⋯ only opens the menu; the step finishes on the row. Use `click` on `page-secondary` freely.
+- A tooltip never folds the card to a pill (after a dialog closes, focus returns to an icon button with a tooltip).
+- The language switch advances its click step at once (the layout remounts).
+- Dialog footers: Arabic puts the primary button FIRST in the DOM. Never target `button:last-child`; use the button's
+  data-tour, or `[data-slot$=footer] [data-slot=button]:not([data-variant=outline])`.
+- Tokens resolve on the server at tour-start (`TOUR_TOKENS`); a new token needs `tokenValues` in help.js + a unit test.
+
+### Inventory format (`docs/tours-inventory/<module>.md`)
+
+```
+# <Module>: every flow and its tour (V1.4)
+| Flow | Page / where | Roles (from roles.js + the page's own checks) | Tour | Notes |
+```
+
+One row per thing a user can do (buttons, row ⋯ items, tabs, filters, search, export, dialogs, forms). The Tour
+column names the tour key (core or new), or "none" with the reason (same as another tour, demo-only state, can't be
+followed by a tour). End with "Before: N tours. After: M."
+
+### Walker
+
+```
+npm run build:pages && npm run serve:pages      # http://localhost:3401/nabdi-provider-portal-nextjs
+WALK_GROUP=bookings WALK_ROLES=all WALK_LOCALE=ar npx playwright test -c tests/walker/playwright.walker.config.mjs
+```
+
+Filters: `WALK_ONLY=key,key`, `WALK_GROUP=<module>|core`, `WALK_LOCALE=ar|en`, `WALK_ROLES=all`,
+`WALK_VIEWPORT=768`, `WALK_WORKERS`, `WALK_OUT` (a separate output folder per parallel run), `WALK_BASE` (dev:
+`http://localhost:3400`). Each tour runs in a fresh browser from Help as its role (`?as=`). A tour passes when it reaches
+the done card in the run's language with no page errors. Trails print as `step:how`; `STUCK@x` = no progress on step
+x, `TIMEOUT@` = the 150 s budget. When the walker's generic press / fill can't do a step (a date picker, a multi-select,
+a value that must be valid), add a value or a `$step:<tour>:<step>` hint in the module's samples file; never change the
+tour to suit the walker unless real users would be stuck too.

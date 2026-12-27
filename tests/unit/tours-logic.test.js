@@ -9,8 +9,8 @@ import {
   advanceRun, backRun, canPressNext, clickCompletes, dockSide, isFilled, matchPage, matchRoute, onMissing, pagesOf, pillSpot, placeCard,
   progressOf, restoreRun, roleBadges, runFromServer, showRing, stepAside, targetSelector, targetSelectors, tourForPage, tourProblems, wakeRoute,
 } from '@/components/portal/tours/logic'
-import { ROLES } from '@/lib/domain/roles'
-import { TOURS, TOUR_BY_KEY, stepsFor, tourRoles, toursFor } from '@/lib/domain/tours'
+import { FLOW_BY_KEY, ROLES } from '@/lib/domain/roles'
+import { MORE_GROUPS, TOURS, TOUR_BY_KEY, TOUR_MODULES, stepsFor, tourRoles, toursFor } from '@/lib/domain/tours'
 
 const root = path.resolve(import.meta.dirname, '../..')
 
@@ -209,17 +209,32 @@ function hookExists(id) {
 
 describe('every registered tour', () => {
   it('38 tours, ids 0–37, keys = firstDay + the 37 flow keys (v1.2 vehicle tours; v1.3 offer-time-booking / offer-time-visit)', () => {
-    expect(TOURS).toHaveLength(38)
-    expect(TOURS.map((t) => t.id)).toEqual(Array.from({ length: 38 }, (_, i) => i))
-    expect(new Set(TOURS.map((t) => t.key)).size).toBe(38)
-    expect(TOURS.slice(33).map((t) => [t.key, t.module])).toEqual([['vehicle-add', 'home-care'], ['vehicle-change', 'home-care'], ['vehicle-kit-check', 'home-care'], ['offer-time-booking', 'bookings'], ['offer-time-visit', 'home-care']])
+    const core = TOURS.filter((t) => t.id < 100) // V1.4 every-flow tours (ids ≥ 100) are checked below
+    expect(core).toHaveLength(38)
+    expect(core.map((t) => t.id)).toEqual(Array.from({ length: 38 }, (_, i) => i))
+    expect(new Set(core.map((t) => t.key)).size).toBe(38)
+    expect(core.slice(33).map((t) => [t.key, t.module])).toEqual([['vehicle-add', 'home-care'], ['vehicle-change', 'home-care'], ['vehicle-kit-check', 'home-care'], ['offer-time-booking', 'bookings'], ['offer-time-visit', 'home-care']])
+  })
+  it('V1.4 every-flow tours: ids ≥ 100 inside their module file range, unique ids and keys, an existing flow', () => {
+    const more = TOURS.filter((t) => t.id >= 100)
+    expect(new Set(TOURS.map((t) => t.id)).size).toBe(TOURS.length)
+    expect(new Set(TOURS.map((t) => t.key)).size).toBe(TOURS.length)
+    for (const [group, list] of Object.entries(MORE_GROUPS)) {
+      const base = { bookings: 100, schedule: 200, services: 300, 'home-care': 400, finance: 500, reviews: 600, settings: 700, general: 800 }[group]
+      for (const t of list) {
+        expect(t.id >= base && t.id < base + 100, `${t.key} id ${t.id} in ${group}`).toBe(true)
+        expect(FLOW_BY_KEY[t.flow], `${t.key} flow ${t.flow}`).toBeTruthy()
+        expect(TOUR_MODULES, `${t.key} module`).toContain(t.module)
+      }
+    }
+    for (const t of more) expect(t.steps.length, t.key).toBeGreaterThanOrEqual(2)
   })
   it('the UI copy is complete in AR and EN', () => {
     for (const l of ['ar', 'en']) {
-      for (const k of ['next', 'back', 'end', 'close', 'finish', 'stepOf', 'waiting', 'looking', 'explainNote', 'explainedDone', 'keysHint', 'again', 'allTours', 'doneTitle', 'nothingHere', 'everyone', 'rolesLabel']) {
+      for (const k of ['next', 'back', 'end', 'close', 'finish', 'stepOf', 'waiting', 'looking', 'explainNote', 'explainedDone', 'keysHint', 'again', 'allTours', 'doneTitle', 'nothingHere', 'everyone', 'rolesLabel', 'quickHere', 'quickSection', 'quickShell']) {
         expect(MSG[l].ui[k], `${l} ui.${k}`).toBeTruthy()
       }
-      for (const s of ['open-case-only', 'request-only', 'own', 'home-services']) expect(MSG[l].ui.scope[s], `${l} scope ${s}`).toBeTruthy()
+      for (const s of ['open-case-only', 'request-only', 'own', 'home-services', 'read']) expect(MSG[l].ui.scope[s], `${l} scope ${s}`).toBeTruthy()
     }
   })
   it('every role can run at least the first-day tour, and every tour has a role that can run it', () => {

@@ -14,12 +14,16 @@ import { usePathname } from '@/i18n/navigation'
 import { Icon } from '@/components/icons'
 import { Button } from '@/components/ui/button'
 import { Drawer, DrawerContent, DrawerDescription, DrawerHeader, DrawerTitle } from '@/components/ui/drawer'
-import { sectionTours } from '@/lib/domain/tours'
+import { pageTourModule, quickTourGroups } from '@/lib/domain/tours'
 import { useTours } from './tour-host'
 import { useTourStart } from './use-tour-start'
 import { ToursSheet } from './tours-sheet'
 
-/** { rows: [{ key, title, done }], start(key), pending, all: { open, setOpen, card, label } } — rows empty outside the shell. */
+/**
+ * { rows: [{ key, title, done }] (every group, flattened), groups: [{ key: 'here'|'section'|'shell', heading, rows }]
+ * (V1.4, like Supply v1.5: headings only when there is more than one group), start(key), pending,
+ * all: { open, setOpen, card, label } } — rows empty outside the shell.
+ */
 export function useQuickTours() {
   const tours = useTours()
   const { start, pending } = useTourStart()
@@ -27,12 +31,20 @@ export function useQuickTours() {
   const tt = useTranslations('tours')
   const th = useTranslations('help.tours')
   const [allOpen, setAllOpen] = React.useState(false)
-  const keys = React.useMemo(
-    () => (tours?.ready ? sectionTours(pathname, tours.available, tours.forPage(pathname)?.key ?? null, tours.suggested ?? []) : []),
+  const parts = React.useMemo(
+    () => (tours?.ready ? quickTourGroups(pathname, tours.available, tours.forPage(pathname)?.key ?? null, tours.suggested ?? []) : { here: [], section: [], shell: [] }),
     [tours, pathname],
   )
   const doneSet = React.useMemo(() => new Set(tours?.done ?? []), [tours])
-  const rows = keys.map((key) => ({ key, title: tt(`${key}.title`), done: doneSet.has(key) }))
+  const row = (key) => ({ key, title: tt(`${key}.title`), done: doneSet.has(key) })
+  const mod = pageTourModule(pathname)
+  const filled = [
+    { key: 'here', heading: tt('ui.quickHere'), rows: parts.here.map(row) },
+    { key: 'section', heading: mod ? tt('ui.quickSection', { section: th(`modules.${mod}`) }) : th('title'), rows: parts.section.map(row) },
+    { key: 'shell', heading: tt('ui.quickShell'), rows: parts.shell.map(row) },
+  ].filter((g) => g.rows.length)
+  const groups = filled.length > 1 ? filled : filled.map((g) => ({ ...g, heading: null }))
+  const rows = groups.flatMap((g) => g.rows)
   // The Sheet's rows tick the tours finished in this tab too.
   const card = React.useMemo(() => {
     const c = tours?.card
@@ -41,6 +53,7 @@ export function useQuickTours() {
   }, [tours, doneSet])
   return {
     rows,
+    groups,
     pending,
     start: (key) => start(key),
     all: { open: allOpen, setOpen: setAllOpen, card, label: card ? th('allTours', { n: String(card.total) }) : null },
@@ -80,22 +93,29 @@ export function QuickTourSheet({ open, onOpenChange, quick }) {
           <DrawerTitle className="type-title text-foreground">{t('quickTour')}</DrawerTitle>
           <DrawerDescription className="type-body-sm text-muted-foreground">{t('quickTourDesc')}</DrawerDescription>
         </DrawerHeader>
-        <ul className="flex flex-col divide-y divide-border overflow-y-auto px-4">
-          {quick.rows.map((r) => (
-            <li key={r.key}>
-              <button
-                type="button"
-                data-quick-tour={r.key}
-                disabled={quick.pending}
-                onClick={pick(() => quick.start(r.key))}
-                className="flex min-h-12 w-full items-center gap-3 py-3 text-start type-body text-foreground outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50 disabled:opacity-50"
-              >
-                <Icon name={r.done ? 'tick-circle' : 'video'} size={20} className={r.done ? 'text-success' : 'text-primary'} />
-                <span className="min-w-0 flex-1">{r.title}</span>
-              </button>
-            </li>
+        <div className="flex flex-col overflow-y-auto px-4">
+          {quick.groups.map((g) => (
+            <section key={g.key} data-quick-group={g.key} className="flex flex-col">
+              {g.heading && <h3 className="pt-3 type-label-sm text-muted-foreground">{g.heading}</h3>}
+              <ul className="flex flex-col divide-y divide-border">
+                {g.rows.map((r) => (
+                  <li key={r.key}>
+                    <button
+                      type="button"
+                      data-quick-tour={r.key}
+                      disabled={quick.pending}
+                      onClick={pick(() => quick.start(r.key))}
+                      className="flex min-h-12 w-full items-center gap-3 py-3 text-start type-body text-foreground outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50 disabled:opacity-50"
+                    >
+                      <Icon name={r.done ? 'tick-circle' : 'video'} size={20} className={r.done ? 'text-success' : 'text-primary'} />
+                      <span className="min-w-0 flex-1">{r.title}</span>
+                    </button>
+                  </li>
+                ))}
+              </ul>
+            </section>
           ))}
-        </ul>
+        </div>
         {quick.all.card && (
           <div className="px-4 pt-3">
             <Button variant="outline" className="h-11 w-full" onClick={pick(() => quick.all.setOpen(true))} data-quick-tour="all">

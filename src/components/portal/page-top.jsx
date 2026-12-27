@@ -133,7 +133,10 @@ function MenuReason({ label, reason }) {
  * The ⋯ «المزيد» menu below 1024 (v1.1 #9). items: [{ key, label, icon, onSelect, disabled, disabledReason, variant }];
  * an action with an href navigates on select.
  */
-function MoreMenu({ items, tour }) {
+// A folded page action keeps its slot id (page-secondary / page-export) as data-tour in the ⋯ menu, its own id as the
+// fallback: below 1024 the tour points at ⋯, then at the row to pick (V1.4).
+const SLOT_KEYS = new Set(['export', 'secondary'])
+function MoreMenu({ items, tour, slot }) {
   const t = useTranslations('common')
   const router = useRouter()
   const label = t('more')
@@ -142,6 +145,8 @@ function MoreMenu({ items, tour }) {
     return {
       key: it.key,
       icon: it.icon,
+      tour: slot && SLOT_KEYS.has(it.key) ? `${slot}-${it.key}` : it.tour,
+      tourFallback: slot && SLOT_KEYS.has(it.key) ? it.tour : undefined,
       label: blocked ? <MenuReason label={it.label} reason={it.disabledReason} /> : it.label,
       variant: blocked ? undefined : it.variant,
       disabled: blocked || Boolean(it.disabled),
@@ -184,7 +189,7 @@ export function PageActions({ actions, collapse = true, tour = 'page', className
         <div className="flex items-center gap-2 lg:hidden">
           {primaryRightmost(
             [
-              hidden.length > 0 && <MoreMenu key="more" items={hidden} tour={tour ? `${tour}-more` : undefined} />,
+              hidden.length > 0 && <MoreMenu key="more" items={hidden} slot={tour} tour={tour ? `${tour}-more` : undefined} />,
               <CompactPrimary key="primary" action={primary} tour={tour ? `${tour}-primary` : undefined} />,
             ].filter(Boolean),
             locale,

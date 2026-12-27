@@ -92,12 +92,22 @@ export function UserMenu({ trigger, user = DEMO_USER, onLogout, onSelect, align 
                     <Icon name={it.icon} size={16} />
                     {it.label}
                   </DropdownMenuSubTrigger>
-                  <DropdownMenuSubContent className="w-72" data-slot="quick-tour-menu">
-                    {quick.rows.map((r) => (
-                      <DropdownMenuItem key={r.key} data-quick-tour={r.key} disabled={quick.pending} onSelect={later(() => quick.start(r.key))}>
-                        <Icon name={r.done ? 'tick-circle' : 'video'} size={16} className={r.done ? 'text-success' : undefined} />
-                        <span className="min-w-0 flex-1">{r.title}</span>
-                      </DropdownMenuItem>
+                  <DropdownMenuSubContent className="max-h-[min(70vh,560px)] w-80 overflow-y-auto" data-slot="quick-tour-menu">
+                    {quick.groups.map((g, gi) => (
+                      <React.Fragment key={g.key}>
+                        {gi > 0 && <DropdownMenuSeparator />}
+                        {g.heading && (
+                          <DropdownMenuLabel data-quick-group={g.key} className="type-caption text-muted-foreground">
+                            {g.heading}
+                          </DropdownMenuLabel>
+                        )}
+                        {g.rows.map((r) => (
+                          <DropdownMenuItem key={r.key} data-quick-tour={r.key} disabled={quick.pending} onSelect={later(() => quick.start(r.key))}>
+                            <Icon name={r.done ? 'tick-circle' : 'video'} size={16} className={r.done ? 'text-success' : undefined} />
+                            <span className="min-w-0 flex-1">{r.title}</span>
+                          </DropdownMenuItem>
+                        ))}
+                      </React.Fragment>
                     ))}
                     {quick.all.card && (
                       <>

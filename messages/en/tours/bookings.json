@@ -13,7 +13,8 @@
       "open-case-only": "open case only",
       "request-only": "request only",
       "own": "own",
-      "home-services": "home services"
+      "home-services": "home services",
+      "read": "view only"
     },
     "everyone": "Everyone",
     "rolesLabel": "Who this tour is for",
@@ -26,7 +27,10 @@
     "keysHint": "Press → for the next step.",
     "again": "Take it again",
     "allTours": "All tours",
-    "doneTitle": "Nice! Tour finished"
+    "doneTitle": "Nice! Tour finished",
+    "quickHere": "On this page",
+    "quickSection": "More in {section}",
+    "quickShell": "Anywhere in the portal"
   },
   "firstDay": {
     "title": "Your first day in the portal",
