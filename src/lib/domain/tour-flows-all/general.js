@@ -22,7 +22,9 @@ const HELP_SEARCH = '[data-tour="help-search"] input'
 const FAQ_ROW = '[data-tour="help-faq"] [data-slot="link-rows"] button'
 // Shell: the sidebar's collapse / the rail's expand buttons, the breadcrumb, the language switch, the header search.
 const COLLAPSE = '[data-shell-nav] [data-slot="portal-sidebar"] [data-shell-toggle]'
-const EXPAND = '[data-shell-nav] [data-slot="portal-rail"] [data-shell-toggle]'
+// Only the rail a collapse left behind on a wide screen (below 1024 the rail is always there, `lg:hidden`, and its
+// button opens the menu as an overlay instead).
+const EXPAND = '[data-shell-nav] [data-slot="portal-rail"]:not(.lg\\:hidden) [data-shell-toggle]'
 const CRUMBS = '[data-slot="breadcrumb"]'
 const LANGUAGE = '[data-slot="language-switch"]'
 const HEADER_SEARCH = '[data-tour="header-search"] input'
