@@ -441,7 +441,7 @@
       },
       "channel": {
         "title": "Booked through",
-        "text": "In \"Booked through\" pick how the booking came in: walk-in, online or Nabdi."
+        "text": "\"Booked through\" shows how the booking came in. Keep \"Walk-in\" here, since the times you picked are walk-in times. Press \"Next\"."
       },
       "note": {
         "title": "Note for the doctor",

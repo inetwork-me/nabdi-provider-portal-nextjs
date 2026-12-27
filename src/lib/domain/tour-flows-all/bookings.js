@@ -223,7 +223,9 @@ export const TOURS = [
       { key: 'choose', target: 'offer-choice-cancel', advanceOn: 'click' },
       { key: 'reason', target: 'cancel-reason', advanceOn: 'input' },
       { key: 'note', target: 'cancel-note', advanceOn: 'input', optional: true },
-      { key: 'card', target: 'offer-destination-original', advanceOn: 'click' },
+      // Optional: a booking with nothing paid online has no destination to pick (and an explained step under an open
+      // dialog folds the card to a pill with no Next).
+      { key: 'card', target: 'offer-destination-original', advanceOn: 'click', optional: true },
       { key: 'confirm', target: 'cancel-confirm', advanceOn: 'gone' },
       { key: 'refund', target: 'booking-payment', advanceOn: 'manual' },
     ],
@@ -245,7 +247,9 @@ export const TOURS = [
       { key: 'doctor', target: 'booking-doctor-list', advanceOn: 'click' },
       { key: 'toTime', target: 'booking-confirm', advanceOn: 'click' },
       { key: 'slot', target: '[data-tour="booking-time"] [data-slot="time-slot"]:not([aria-disabled="true"])', advanceOn: 'click' },
-      { key: 'channel', target: 'booking-channel', advanceOn: 'input' },
+      // Explained, not pressed: the time slots are worked out for walk-in, and the server refuses a slot once the
+      // channel is switched to online / Nabdi (slotUnavailable) -- so the tour keeps «حضوري».
+      { key: 'channel', target: 'booking-channel', advanceOn: 'manual' },
       { key: 'note', target: 'booking-note', advanceOn: 'input', optional: true },
       { key: 'toConfirm', target: 'booking-confirm', advanceOn: 'click' },
       { key: 'notify', target: SEND_ROWS, advanceOn: 'manual' },
