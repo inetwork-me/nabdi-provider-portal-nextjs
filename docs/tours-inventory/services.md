@@ -17,7 +17,7 @@ rights `rights.edit`), doctor and accountant «يشوف بس» (read); hide-serv
 | Row ⋯ «اخفِ الخدمة» / «رجّعها للمرضى» | /services | admin, coordinator | none | same Hide alert as hide-service (core) |
 | Row ⋯ «شوف السجل» | /services | everyone | service-row-menu | |
 | «أضف خدمة» (clinic service) | page top | admin, coordinator (home only) | edit-service (core) | |
-| «أضف خدمة» home visit + «العدة المطلوبة» | page top | admin, coordinator | add-home-service | |
+| «أضف خدمة» home visit + «العدة المطلوبة» + «الفروع» | page top | admin, coordinator | add-home-service | admin has several branches: «الفروع» starts empty, so the tour picks one |
 | «صدّر القائمة» | /services page top | everyone | export-lists | |
 | Service page: stats, price breakdown, when bookable, recent changes | /services/:id | everyone | service-detail | |
 | Service page «السجل كامل» | /services/:id | everyone | service-detail | |
