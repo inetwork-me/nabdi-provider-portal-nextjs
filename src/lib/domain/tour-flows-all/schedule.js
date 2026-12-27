@@ -67,7 +67,7 @@ export const TOURS = [
     steps: [
       { key: 'add', route: '/schedule/staff', target: 'page-primary', advanceOn: 'click' },
       { key: 'staff', target: 'shift-staff', advanceOn: 'input' },
-      { key: 'type', target: 'shift-type', advanceOn: 'input' },
+      { key: 'type', target: 'shift-type', advanceOn: 'click' },
       { key: 'save', target: 'shift-save', advanceOn: 'gone' },
       { key: 'grid', target: 'staff-grid', advanceOn: 'manual' },
     ],
@@ -81,7 +81,7 @@ export const TOURS = [
     // Opens the first morning / evening shift in the grid, switches its type and saves it.
     steps: [
       { key: 'chip', route: '/schedule/staff', target: SHIFT_CHIP, advanceOn: 'click' },
-      { key: 'type', target: 'shift-type', advanceOn: 'input' },
+      { key: 'type', target: 'shift-type', advanceOn: 'click' },
       { key: 'save', target: 'shift-save', advanceOn: 'gone' },
       { key: 'grid', target: 'staff-grid', advanceOn: 'manual' },
     ],
@@ -210,7 +210,7 @@ export const TOURS = [
     pages: ['/schedule/rules'],
     steps: [
       { key: 'card', route: '/schedule/rules', target: 'rule-confirm', advanceOn: 'manual' },
-      { key: 'mode', target: 'rule-confirm-mode', advanceOn: 'input', needs: 'full' },
+      { key: 'mode', target: 'rule-confirm-mode', advanceOn: 'click', needs: 'full' },
       { key: 'reminders', target: 'rule-reminders', advanceOn: 'manual', optional: true, waitFor: 1500 },
       { key: 'save', target: 'page-primary', advanceOn: 'click', needs: 'full' },
     ],
@@ -262,7 +262,7 @@ export const TOURS = [
       { key: 'dates', target: 'date-range', advanceOn: 'input', needs: 'full' },
       { key: 'save', target: 'holiday-save', advanceOn: 'gone', needs: 'full' },
       { key: 'edit', target: 'holiday-edit', advanceOn: 'click', needs: 'full' },
-      { key: 'mode', target: 'holiday-mode', advanceOn: 'input', needs: 'full' },
+      { key: 'mode', target: 'holiday-mode', advanceOn: 'click', needs: 'full' },
       { key: 'editSave', target: 'holiday-save', advanceOn: 'gone', needs: 'full' },
       { key: 'list', target: 'holidays', advanceOn: 'manual', needs: 'full' },
     ],
