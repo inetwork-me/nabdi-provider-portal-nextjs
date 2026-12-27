@@ -83,5 +83,5 @@ export function KpiRow({ kpis = {}, layout }) {
     }
   }
   if (!cards.length) return null
-  return <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4 lg:gap-6">{cards}</div>
+  return <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4 lg:gap-6" data-tour="dashboard-kpis">{cards}</div>
 }

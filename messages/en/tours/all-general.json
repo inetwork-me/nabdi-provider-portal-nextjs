@@ -1,1 +1,222 @@
-{}
+{
+  "dashboard-read": {
+    "title": "Read the Home page",
+    "summary": "See today's numbers and appointments on Home, then open the calendar.",
+    "done": "You can read your day on Home and jump to the calendar from it.",
+    "steps": {
+      "greeting": { "title": "Your day", "text": "The Hijri and Gregorian date and the branch you're working in. Press \"Next\"." },
+      "kpis": { "title": "Today's numbers", "text": "Today's bookings by channel, requests waiting for your reply and the acceptance rate. Press \"Next\"." },
+      "today": { "title": "Today's appointments", "text": "The appointments left today, in time order: patient, doctor, service and status. Press \"Next\"." },
+      "calendar": { "title": "Open the calendar", "text": "Press \"Open the calendar\" to see the whole day." }
+    }
+  },
+  "dashboard-new-booking": {
+    "title": "New booking from Home",
+    "summary": "Open the booking form from the \"New booking\" button on Home.",
+    "done": "You can start a booking from Home. The booking steps are in the \"New booking\" tour.",
+    "steps": {
+      "new": { "title": "New booking", "text": "Press \"New booking\" to open the booking form.", "missing": "\"New booking\" isn't available to you here right now. Press \"Next\"." },
+      "form": { "title": "Pick the patient", "text": "From here you pick the patient and go through the steps. Nothing is booked in this tour. Press \"Next\"." }
+    }
+  },
+  "dashboard-check-in": {
+    "title": "Check in from Home",
+    "summary": "Open check-in by code from Home and see what goes in it.",
+    "done": "You can check a patient in with their code straight from Home.",
+    "steps": {
+      "open": { "title": "Check in a patient", "text": "Press \"Check in a patient\" to open the code box.", "missing": "\"Check in a patient\" isn't available to you here right now. Press \"Next\"." },
+      "code": { "title": "The patient's code", "text": "You type the patient's 6-digit code and press \"Check in\"; they join the waiting list. Press \"Next\"." },
+      "back": { "title": "Go back", "text": "No patient in front of us now: press \"Go back\"." }
+    }
+  },
+  "dashboard-awaiting": {
+    "title": "Requests waiting for you",
+    "summary": "See the booking requests waiting for a reply on Home, then open them all.",
+    "done": "You can keep up with requests waiting for your reply before their time runs out.",
+    "steps": {
+      "card": { "title": "Awaiting your reply", "text": "The nearest deadlines first, each with the time left to reply. Press \"Next\"." },
+      "all": { "title": "All requests", "text": "Press \"All new requests\" to open them in Bookings." }
+    }
+  },
+  "dashboard-home-care": {
+    "title": "Home care from Home",
+    "summary": "See today's home visits on Home, then open dispatch.",
+    "done": "You can follow today's visits on Home and open dispatch from it.",
+    "steps": {
+      "card": { "title": "Home care today", "text": "Today's visits: done, waiting to be assigned, late, and the practitioners. Press \"Next\"." },
+      "dispatch": { "title": "Open dispatch", "text": "Press \"Open dispatch\" to assign the visits." }
+    }
+  },
+  "dashboard-money": {
+    "title": "Money from Home",
+    "summary": "See this week's money on Home, then open the settlements.",
+    "done": "You can see what's coming to you this week and open the settlements from it.",
+    "steps": {
+      "card": { "title": "Money", "text": "What will be paid to you this week, or what was paid today, and the payday. Press \"Next\"." },
+      "open": { "title": "Open settlements", "text": "Press \"Open settlements\" for the details." }
+    }
+  },
+  "dashboard-reviews": {
+    "title": "Reviews from Home",
+    "summary": "See the rating and the reviews waiting for your reply on Home, then open them.",
+    "done": "You can follow reviews on Home and reply to them.",
+    "steps": {
+      "card": { "title": "Reviews", "text": "The average rating, how many reviews wait for a reply and the nearest reply time. Press \"Next\"." },
+      "open": { "title": "Reply to reviews", "text": "Press \"Reply to reviews\" to open the ones waiting for you.", "missing": "There's no reply button for you here right now. Press \"Next\"." }
+    }
+  },
+  "dashboard-chart": {
+    "title": "Bookings, last 7 days",
+    "summary": "Read the bookings-by-channel chart on Home, then open the channels report.",
+    "done": "You can read bookings by channel; the full report is in Statements.",
+    "steps": {
+      "chart": { "title": "Bookings, last 7 days", "text": "Each day split into Nabdi, online and walk-ins, with each channel's share. Press \"Next\"." },
+      "report": { "title": "Channels report", "text": "Press \"Channels report\" to open statements and reports." }
+    }
+  },
+  "dashboard-alerts": {
+    "title": "What needs your attention",
+    "summary": "See the important alerts on Home, then open the first one.",
+    "done": "You know where to find what needs action: schedule conflicts, refunds, reviews and more.",
+    "steps": {
+      "card": { "title": "Needs your attention", "text": "The most urgent first: schedule conflicts, paused bookings, refunds waiting, reviews and prices. Press \"Next\"." },
+      "open": { "title": "Open the alert", "text": "Press the alert to open its page and act on it." }
+    }
+  },
+  "notifications-read": {
+    "title": "Read your notifications",
+    "summary": "Switch between Unread and All, then open a notification.",
+    "done": "You can read and open your notifications. One you open is marked read.",
+    "steps": {
+      "unread": { "title": "Unread", "text": "Press \"Unread\" to see only the new ones." },
+      "all": { "title": "All", "text": "Press \"All\" to see every notification again." },
+      "row": { "title": "Open a notification", "text": "Press a notification's title to open its page; it's marked read." }
+    }
+  },
+  "notifications-mark-read": {
+    "title": "Mark all notifications read",
+    "summary": "Mark every notification read in one press. The tour really marks them on the demo data.",
+    "done": "All your notifications are read and the red dot is gone from the bell.",
+    "steps": {
+      "list": { "title": "Your notifications", "text": "Unread ones are tinted with a dot. The tour will really mark them all read. Press \"Next\"." },
+      "mark": { "title": "Mark all as read", "text": "Press \"Mark all as read\"." }
+    }
+  },
+  "notifications-settings": {
+    "title": "Notification settings",
+    "summary": "Open the notification settings from the Notifications page.",
+    "done": "You know where to choose which notifications you get and how.",
+    "steps": {
+      "settings": { "title": "Notification settings", "text": "Press \"Notification settings\"." },
+      "prefs": { "title": "How they reach you", "text": "Here you choose where alerts reach you: email and mobile. Press \"Next\"." }
+    }
+  },
+  "help-search": {
+    "title": "Search Help",
+    "summary": "Search the articles with a word and open a result.",
+    "done": "You can find answers by searching Help.",
+    "steps": {
+      "search": { "title": "What do you want to do?", "text": "Type a word like \"booking\" and press Enter." },
+      "result": { "title": "Results", "text": "Press an article to open it." },
+      "close": { "title": "Close", "text": "Press \"Close\" to go back to Help." }
+    }
+  },
+  "help-topic": {
+    "title": "Browse the topics",
+    "summary": "Open a topic, read one of its articles and go back to the list.",
+    "done": "You can browse the articles by topic.",
+    "steps": {
+      "topic": { "title": "Topics", "text": "Press the first topic to see its articles." },
+      "article": { "title": "The topic's articles", "text": "Press an article to open it." },
+      "back": { "title": "Back to the list", "text": "Press \"Back to the list\" to return to the topic's articles." },
+      "close": { "title": "Close", "text": "Press \"Close\"." }
+    }
+  },
+  "help-faq": {
+    "title": "A question, then contact support",
+    "summary": "Open a top question, rate it and send support a ticket about it. The tour really sends a ticket on the demo data.",
+    "done": "Your ticket is sent; it's at the top of \"Your tickets\". Support replies within a working day.",
+    "steps": {
+      "question": { "title": "Top questions", "text": "This tour really sends a ticket on the demo data. Press the first question." },
+      "vote": { "title": "Was this helpful?", "text": "Press \"Yes\" if it helped. One vote per article." },
+      "contact": { "title": "Contact support", "text": "Didn't find your answer? Press \"Contact support\"; the topic is filled in." },
+      "text": { "title": "What's the problem?", "text": "Describe the problem in your own words, with no mobile, ID or email." },
+      "send": { "title": "Send ticket", "text": "Press \"Send ticket\"." }
+    }
+  },
+  "help-ticket": {
+    "title": "Open a support ticket",
+    "summary": "Send support a ticket: topic, branch and the problem. The tour really sends a ticket on the demo data.",
+    "done": "Your ticket is sent; it's at the top of \"Your tickets\". Support replies within a working day.",
+    "steps": {
+      "contact": { "title": "Contact us", "text": "Call, WhatsApp or a ticket. This tour really sends a ticket on the demo data. Press \"Next\"." },
+      "open": { "title": "Open a ticket", "text": "Press \"Open a ticket\"." },
+      "topic": { "title": "Topic", "text": "Pick the topic of the problem." },
+      "branch": { "title": "Branch", "text": "The branch with the problem; your current branch is filled in. Press \"Next\"." },
+      "text": { "title": "What's the problem?", "text": "Describe the problem in your own words, with no mobile, ID or email." },
+      "send": { "title": "Send ticket", "text": "Press \"Send ticket\"." }
+    }
+  },
+  "shell-nav": {
+    "title": "The menu and moving around",
+    "summary": "Collapse and expand the menu, go to a page, and read the page path at the top.",
+    "done": "You can move around the portal from the menu and see where you are from the path at the top.",
+    "steps": {
+      "nav": { "title": "The menu", "text": "Every section you have is here; a number next to one means something is waiting. Press \"Next\"." },
+      "collapse": { "title": "Collapse sidebar", "text": "Press \"Collapse sidebar\" to give the page more room." },
+      "expand": { "title": "Expand sidebar", "text": "Press \"Expand sidebar\" to bring the names back." },
+      "go": { "title": "Go to a page", "text": "Press \"Notifications\" in the menu." },
+      "crumbs": { "title": "Where you are", "text": "The path at the top shows where you are; press any part of it to go back there. Press \"Next\"." }
+    }
+  },
+  "shell-branch": {
+    "title": "Change the branch you work in",
+    "summary": "Pick all branches or one branch; the whole portal follows it.",
+    "done": "You can switch between your branches. Bookings, schedules and money all follow the branch you pick.",
+    "steps": {
+      "open": { "title": "Your branches", "text": "Press the branch name at the top." },
+      "all": { "title": "All branches", "text": "Press \"All branches\" to see all your branches together." },
+      "reopen": { "title": "Your branches", "text": "Press the branch again." },
+      "pick": { "title": "Pick a branch", "text": "Press the first branch to work in it again." }
+    }
+  },
+  "shell-branch-manage": {
+    "title": "Manage branches from the top",
+    "summary": "Open the branch settings from the branch menu at the top.",
+    "done": "You can reach branch management from any page.",
+    "steps": {
+      "open": { "title": "Your branches", "text": "Press the branch name at the top." },
+      "manage": { "title": "Manage branches", "text": "Press \"Manage branches\"." }
+    }
+  },
+  "shell-language": {
+    "title": "Change the language",
+    "summary": "Switch the portal to Arabic and back, staying on the same page.",
+    "done": "You can switch the language at the top; the page stays as it was.",
+    "steps": {
+      "switch": { "title": "Language", "text": "Press \"العربية\" to switch the portal to Arabic." },
+      "back": { "title": "Back to Arabic", "text": "You started in Arabic: press \"العربية\" to go back to it." }
+    }
+  },
+  "shell-search": {
+    "title": "The search at the top",
+    "summary": "Type a page name in the search at the top and go straight there.",
+    "done": "You can reach any page from the search at the top.",
+    "steps": {
+      "type": { "title": "Search", "text": "Type a page name, like \"Help\".", "missing": "The search at the top shows on wide screens only. Press \"Next\"." },
+      "go": { "title": "Go there", "text": "Press the result.", "missing": "On wide screens you press the result to go there. Press \"Next\"." }
+    }
+  },
+  "shell-account": {
+    "title": "Your account menu",
+    "summary": "Open notification preferences and Help from your account menu, and see where the quick tour and log out are.",
+    "done": "You know your account menu; start a \"Quick tour\" of any page from it.",
+    "steps": {
+      "menu": { "title": "Your account", "text": "Press your picture at the top." },
+      "prefs": { "title": "Notification preferences", "text": "Press \"Notification preferences\"." },
+      "menuAgain": { "title": "Your account", "text": "Press your picture again." },
+      "help": { "title": "Help", "text": "Press \"Help\"." },
+      "more": { "title": "Quick tour and log out", "text": "In the same menu: \"Quick tour\" explains the page you're on, and \"Log out\" signs you out of the portal. Press \"Next\"." }
+    }
+  }
+}
