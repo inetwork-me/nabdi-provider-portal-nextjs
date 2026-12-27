@@ -8,11 +8,11 @@ import { Card, CardTitle } from '@/components/ui/card'
 import { Rating } from '@/components/portal/rating'
 import { pick } from '@/lib/format'
 
-export function ByPractitionerCard({ rows = [], className }) {
+export function ByPractitionerCard({ rows = [], className, tour }) {
   const t = useTranslations('reviews.byDoctor')
   const locale = useLocale()
   return (
-    <Card className={className ? `gap-4 ${className}` : 'gap-4'}>
+    <Card data-tour={tour} className={className ? `gap-4 ${className}` : 'gap-4'}>
       <CardTitle as="h2">{t('title')}</CardTitle>
       {rows.length > 0 && (
         <ul className="flex flex-col gap-4">

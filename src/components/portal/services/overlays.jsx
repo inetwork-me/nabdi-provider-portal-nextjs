@@ -277,7 +277,7 @@ function AddServiceSheet({ open, mode = 'add', service, options, homeOnly, onClo
               />
             </Field>
           </div>
-          <Field>
+          <Field data-tour="service-visit-type">
             <FieldLabel id={`${id}-visit-label`}>{td('visitType')}</FieldLabel>
             <RadioGroup aria-labelledby={`${id}-visit-label`} value={form.visitType} onValueChange={(v) => set({ visitType: v })} className="gap-0">
               <ChoiceRow control="radio" value="clinic" label={t('visitType.clinic')} disabled={homeOnly} className="min-h-0 py-1.5 max-lg:min-h-11" />
@@ -547,7 +547,7 @@ function ConfirmAlert({ kind, service, request, onClose }) {
         </AlertDialogHeader>
         <AlertDialogFooter>
           <AlertDialogCancel disabled={pending}>{t(`${ns}.cancel`)}</AlertDialogCancel>
-          <AlertDialogAction data-tour={k === 'hide' ? 'hide-confirm' : undefined} onClick={confirm} disabled={pending}>
+          <AlertDialogAction data-tour={{ hide: 'hide-confirm', withdraw: 'withdraw-confirm', delete: 'delete-confirm' }[k]} onClick={confirm} disabled={pending}>
             {t(`${ns}.confirm`)}
           </AlertDialogAction>
         </AlertDialogFooter>

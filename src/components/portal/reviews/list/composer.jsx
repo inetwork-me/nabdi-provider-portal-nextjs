@@ -55,6 +55,7 @@ export function ReplyComposer({ review, sex, onCancel, autoFocus = false }) {
         {(f.locale === 'ar' ? [...QUICK].reverse() : QUICK).map((k) => (
           <Button
             key={k}
+            data-tour={k === QUICK[0] ? 'composer-quick' : undefined}
             variant="outline"
             size="sm"
             aria-describedby={`${id}-quick`}

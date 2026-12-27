@@ -32,10 +32,10 @@ import { ReviewActions, ReviewCard, Gated, useBlockers } from './review-card'
 import { ReviewsSummary } from './summary'
 import { useReviewFormat } from './format'
 
-function FilterSelect({ value, onValueChange, label, options, className }) {
+function FilterSelect({ value, onValueChange, label, options, className, tour }) {
   return (
     <Select value={value} onValueChange={onValueChange}>
-      <SelectTrigger aria-label={label} className={cn('w-full', className)}>
+      <SelectTrigger aria-label={label} className={cn('w-full', className)} data-tour={tour}>
         <SelectValue />
       </SelectTrigger>
       <SelectContent>
@@ -95,6 +95,9 @@ function AllTab({ data, filters, org }) {
   }
   const filtered = isFiltered(filters)
   const focusId = useFocusParam('review', data.rows.map((r) => r.id))
+  // V1.4 tours: the first review the session can reply to, and the first reply it can change.
+  const replyId = data.rows.find((r) => !r.reply && r.can.reply && !r.hidden)?.id
+  const editId = data.rows.find((r) => r.reply && r.can.editReply && !r.hidden)?.id
 
   if (data.counts.total === 0 && !filtered) return <ModuleEmpty moduleKey="reviews" />
 
@@ -109,6 +112,7 @@ function AllTab({ data, filters, org }) {
   const controls = [
     <FilterSelect
       key="rating"
+      tour="review-rating"
       label={t('filters.ratingLabel')}
       value={filters.rating}
       onValueChange={(v) => go({ rating: v })}
@@ -116,6 +120,7 @@ function AllTab({ data, filters, org }) {
     />,
     <FilterSelect
       key="practitioner"
+      tour="review-doctor"
       label={t('filters.doctorLabel')}
       value={filters.practitioner}
       onValueChange={(v) => go({ practitioner: v })}
@@ -123,6 +128,7 @@ function AllTab({ data, filters, org }) {
     />,
     <FilterSelect
       key="sort"
+      tour="review-sort"
       label={t('filters.sortLabel')}
       value={filters.sort}
       onValueChange={(v) => go({ sort: v })}
@@ -136,7 +142,7 @@ function AllTab({ data, filters, org }) {
         <ul aria-label={t('card.listLabel')} className="flex flex-col gap-4">
           {data.rows.map((r, i) => (
             <li key={r.id}>
-              <ReviewCard review={r} org={org} focused={focusId === r.id} tour={i === 0} actions={<ReviewActions review={r} tour={i === 0} />} />
+              <ReviewCard review={r} org={org} focused={focusId === r.id} tour={i === 0} actions={<ReviewActions review={r} tour={i === 0} replyTour={r.id === replyId} editTour={r.id === editId} />} />
             </li>
           ))}
         </ul>
@@ -176,7 +182,7 @@ function AllTab({ data, filters, org }) {
       />
       <div className="grid min-w-0 grid-cols-1 items-start gap-4 lg:grid-cols-[minmax(0,1fr)_340px]">
         {list}
-        <ByPractitionerCard rows={data.byPractitioner} />
+        <ByPractitionerCard rows={data.byPractitioner} tour="reviews-by-doctor" />
       </div>
     </div>
   )
@@ -254,7 +260,7 @@ function AwaitingTab({ data, org, extras }) {
 function PolicyCard() {
   const t = useTranslations('reviews.policy')
   return (
-    <Card className="gap-4">
+    <Card data-tour="reviews-policy" className="gap-4">
       <h2 className="flex items-center gap-2 type-title text-foreground">
         <Icon name="shield-tick" size={20} className="shrink-0 text-primary" aria-hidden="true" />
         {t('title')}
@@ -281,7 +287,7 @@ function ReportedActions({ review }) {
   if (status === 'under-review')
     return (
       <div className="flex flex-wrap items-center gap-2">
-        <Button variant="outline" size="sm" disabled={pending || !review.can.withdraw} loading={pending} onClick={() => withdraw(review)}>
+        <Button data-tour="report-withdraw" variant="outline" size="sm" disabled={pending || !review.can.withdraw} loading={pending} onClick={() => withdraw(review)}>
           <Icon name="refresh" size={16} />
           {t('reported.withdraw')}
         </Button>
@@ -292,12 +298,12 @@ function ReportedActions({ review }) {
       <div className="flex flex-wrap items-center gap-2">
         <Gated reason={replyBlocked} label={review.reply ? t('card.editReply') : t('reported.reply')}>
           {review.reply ? (
-            <Button variant="outline" size="sm" disabled={Boolean(replyBlocked)} onClick={() => overlays.open('edit', review)}>
+            <Button data-tour="reported-edit" variant="outline" size="sm" disabled={Boolean(replyBlocked)} onClick={() => overlays.open('edit', review)}>
               <Icon name="edit-2" size={16} />
               {t('card.editReply')}
             </Button>
           ) : (
-            <Button size="sm" disabled={Boolean(replyBlocked)} onClick={() => overlays.open('reply', review)}>
+            <Button data-tour="reported-reply" size="sm" disabled={Boolean(replyBlocked)} onClick={() => overlays.open('reply', review)}>
               <Icon name="message-text" size={16} />
               {t('reported.reply')}
             </Button>

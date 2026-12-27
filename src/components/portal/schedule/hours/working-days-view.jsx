@@ -107,7 +107,7 @@ export function WorkingDaysView({ data, today }) {
   return (
     <>
       <ScheduleTop overrides={{ primary: { onClick: save, loading: pending, disabled: pending } }} />
-      <div className="flex flex-wrap items-center gap-3">
+      <div data-tour="hours-branch" className="flex flex-wrap items-center gap-3">
         <BranchSelect branches={data.branches} value={data.branchId} />
         <p className="type-body-sm text-muted-foreground">{t('branchHint')}</p>
       </div>
@@ -180,6 +180,7 @@ export function WorkingDaysView({ data, today }) {
                         value={r.capacity}
                         disabled={ro}
                         onChange={(e) => set(r.weekday, { capacity: e.target.value.replace(/[^\d]/g, '').slice(0, 2) })}
+                        data-tour={i === 0 ? 'hours-capacity' : undefined}
                         aria-invalid={(tried && !capOk(r.capacity)) || undefined}
                         aria-label={t('aria.capacity', { day })}
                         className="tabular-nums"
@@ -197,7 +198,7 @@ export function WorkingDaysView({ data, today }) {
 
         {/* Side column */}
         <div className="flex w-full shrink-0 flex-col gap-4 lg:w-[340px]">
-          <Card className="gap-3">
+          <Card data-tour="hours-summary" className="gap-3">
             <h2 className="type-title text-foreground">{t('summary.title')}</h2>
             <dl className="flex flex-col gap-3">
               {[
@@ -228,7 +229,7 @@ export function WorkingDaysView({ data, today }) {
             </div>
             {data.specials.length ? (
               <ul className="flex flex-col gap-2">
-                {data.specials.map((p) => {
+                {data.specials.map((p, i) => {
                   const name = pick(p.name, locale)
                   return (
                     <li key={p.id} className="flex items-center justify-between gap-3 rounded-lg bg-muted px-3.5 py-3">
@@ -242,7 +243,7 @@ export function WorkingDaysView({ data, today }) {
                           })}
                         </span>
                       </div>
-                      <GatedButton flow="working-days" variant="outline" size="sm" onClick={() => setPeriod(p)} aria-label={t('special.editAria', { name })}>
+                      <GatedButton data-tour={i === 0 ? 'hours-special-edit' : undefined} flow="working-days" variant="outline" size="sm" onClick={() => setPeriod(p)} aria-label={t('special.editAria', { name })}>
                         {t('special.edit')}
                       </GatedButton>
                     </li>

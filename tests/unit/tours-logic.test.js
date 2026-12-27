@@ -247,11 +247,8 @@ describe('every registered tour', () => {
   for (const t of TOURS) {
     describe(t.key, () => {
       it('is well formed (first step routed, unique keys, advanceOn has what it needs)', () => {
-        // V1.4 tours (id ≥ 100) have their own keys and name their flow in `flow` (tourProblems still asks every key
-        // to be a flow key: reported to the engine owner, left as is).
-        const v14 = t.id >= 100
-        expect(tourProblems(t).filter((p) => !(v14 && p.startsWith('key must be a flow key')))).toEqual([])
-        if (v14) expect(t.flow === null || Boolean(FLOW_BY_KEY[t.flow]), `${t.key}.flow`).toBe(true)
+        // V1.4 tours (id ≥ 100) name their flow in `flow`; tourProblems checks it.
+        expect(tourProblems(t)).toEqual([])
         expect(t.minutes).toBeGreaterThan(0)
         expect(TOUR_BY_KEY[t.key]).toBe(t)
       })

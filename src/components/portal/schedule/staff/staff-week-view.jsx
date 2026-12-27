@@ -111,10 +111,10 @@ export function StaffWeekView({ data, staffOptions, branches }) {
     </Alert>
   )
 
-  const navBtn = (week, label, icon) => (
+  const navBtn = (week, label, icon, tour) => (
     <SimpleTooltip label={label}>
       <Button variant="outline" size="icon-sm" asChild>
-        <Link href={href(week)} aria-label={label}>
+        <Link href={href(week)} aria-label={label} data-tour={tour}>
           <Icon name={icon} size={16} />
         </Link>
       </Button>
@@ -130,14 +130,14 @@ export function StaffWeekView({ data, staffOptions, branches }) {
         }}
       />
       <div className="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
-        <div className="flex flex-wrap items-center gap-2">
-          {navBtn(data.prevWeek, t('prevWeek'), 'arrow-left-2')}
+        <div data-tour="staff-toolbar" className="flex flex-wrap items-center gap-2">
+          {navBtn(data.prevWeek, t('prevWeek'), 'arrow-left-2', 'week-prev')}
           <h2 className="px-1 type-label text-foreground" aria-live="polite">
             {weekLabel}
           </h2>
-          {navBtn(data.nextWeek, t('nextWeek'), 'arrow-right-2')}
+          {navBtn(data.nextWeek, t('nextWeek'), 'arrow-right-2', 'week-next')}
           <Button variant="outline" size="sm" asChild>
-            <Link href={href(data.today)} aria-current={data.weekStart <= data.today && data.today <= addDays(data.weekStart, 6) ? 'date' : undefined}>
+            <Link href={href(data.today)} data-tour="week-today" aria-current={data.weekStart <= data.today && data.today <= addDays(data.weekStart, 6) ? 'date' : undefined}>
               {t('thisWeek')}
             </Link>
           </Button>

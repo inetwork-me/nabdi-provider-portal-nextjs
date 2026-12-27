@@ -30,10 +30,10 @@ import { useServicesFormat } from './shared/format'
 import { useServices } from './overlays'
 import { catalogQuery } from './params'
 
-function FilterSelect({ value, onValueChange, label, options, className }) {
+function FilterSelect({ value, onValueChange, label, options, className, tour }) {
   return (
     <Select value={value} onValueChange={onValueChange}>
-      <SelectTrigger aria-label={label} className={className}>
+      <SelectTrigger aria-label={label} className={className} data-tour={tour}>
         <SelectValue />
       </SelectTrigger>
       <SelectContent>
@@ -48,10 +48,10 @@ function FilterSelect({ value, onValueChange, label, options, className }) {
 }
 
 /** A Stat Card that opens a tab (focus ring on the whole card). */
-function StatLink({ href, label, children }) {
+function StatLink({ href, label, tour, children }) {
   if (!href) return children
   return (
-    <Link href={href} aria-label={label} className="block h-full rounded-xl outline-none transition-shadow hover:shadow-md focus-visible:ring-[3px] focus-visible:ring-ring/50">
+    <Link href={href} aria-label={label} data-tour={tour} className="block h-full rounded-xl outline-none transition-shadow hover:shadow-md focus-visible:ring-[3px] focus-visible:ring-ring/50">
       {children}
     </Link>
   )
@@ -68,7 +68,7 @@ export function ServiceStats({ stats }) {
   return (
     <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
       {items.map((x) => (
-        <StatLink key={x.key} href={x.href} label={`${t(x.key)}: ${x.value}`}>
+        <StatLink key={x.key} href={x.href} label={`${t(x.key)}: ${x.value}`} tour={x.key === 'waiting' ? 'stat-waiting' : undefined}>
           <StatCard label={t(x.key)} icon={x.icon} value={String(x.value)} caption={x.caption} />
         </StatLink>
       ))}
@@ -132,12 +132,12 @@ export function ServiceRowMenu({ row, tour }) {
         </Button>
       }
       items={[
-        { key: 'open', label: t('menu.open'), icon: 'eye', onSelect: () => router.push(`/services/${row.id}`) },
+        { key: 'open', label: t('menu.open'), icon: 'eye', tour: tour ? 'service-menu-open' : undefined, onSelect: () => router.push(`/services/${row.id}`) },
         { key: 'price', label: t('menu.editPrice'), icon: 'edit-2', disabled: !row.rights?.edit || !live, onSelect: () => svc.openPrice(row) },
         hidden
           ? { key: 'show', label: t('menu.show'), icon: 'eye', disabled: !row.rights?.toggle, onSelect: () => svc.show(row) }
           : { key: 'hide', label: t('menu.hide'), icon: 'eye-slash', disabled: !row.rights?.toggle, onSelect: () => svc.openHide(row) },
-        { key: 'log', label: t('menu.log'), icon: 'clipboard-text', onSelect: () => router.push(`/services/log?service=${encodeURIComponent(row.id)}&days=all`) },
+        { key: 'log', label: t('menu.log'), icon: 'clipboard-text', tour: tour ? 'service-menu-log' : undefined, onSelect: () => router.push(`/services/log?service=${encodeURIComponent(row.id)}&days=all`) },
       ]}
     />
   )
@@ -219,6 +219,7 @@ export function CatalogView({ data, filters }) {
             label={tl('filters.categoryLabel')}
             value={filters.category}
             onValueChange={(v) => go({ category: v })}
+            tour="service-category"
             options={categoryOptions}
             className="w-full md:w-[160px] lg:w-[200px]"
           />,
@@ -227,6 +228,7 @@ export function CatalogView({ data, filters }) {
             label={tl('filters.visitLabel')}
             value={filters.visit}
             onValueChange={(v) => go({ visit: v })}
+            tour="service-visit-filter"
             options={visitOptions}
             className="w-full md:w-[160px] lg:w-[200px]"
           />,

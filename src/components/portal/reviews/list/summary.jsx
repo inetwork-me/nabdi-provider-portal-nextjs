@@ -24,7 +24,7 @@ export function ReviewsSummary({ summary, counts }) {
   const t = useTranslations('reviews.summary')
   const dist = Object.fromEntries(summary.shares.map((s) => [s.stars, s.count]))
   return (
-    <section aria-label={t('overall')} className="grid grid-cols-1 gap-4 md:grid-cols-3">
+    <section data-tour="reviews-summary" aria-label={t('overall')} className="grid grid-cols-1 gap-4 md:grid-cols-3">
       <Card className="gap-4 max-lg:p-4">
         <CardTitle as="h2">{t('overall')}</CardTitle>
         <RatingBreakdown average={summary.avg} total={summary.count} counts={dist} />

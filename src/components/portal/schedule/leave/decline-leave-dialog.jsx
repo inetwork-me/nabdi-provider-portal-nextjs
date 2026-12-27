@@ -53,7 +53,7 @@ export function DeclineLeaveDialog({ leave, onOpenChange }) {
           <ResponsiveDialogDescription>{t('description', { name: short, sex: staffSex(lv?.staff) })}</ResponsiveDialogDescription>
         </ResponsiveDialogHeader>
         <ResponsiveDialogBody>
-          <Field>
+          <Field data-tour="decline-reason">
             <FieldLabel htmlFor={`${id}-reason`}>{t('reason')}</FieldLabel>
             <Textarea id={`${id}-reason`} value={reason} onChange={(e) => setReason(e.target.value)} placeholder={t('placeholder')} maxLength={500} rows={4} className="min-h-24" aria-required="true" />
           </Field>
@@ -62,7 +62,7 @@ export function DeclineLeaveDialog({ leave, onOpenChange }) {
           <ResponsiveDialogClose asChild>
             <Button variant="outline">{t('back')}</Button>
           </ResponsiveDialogClose>
-          <Button variant="destructive" onClick={confirm} loading={pending} disabled={!valid}>
+          <Button data-tour="decline-confirm" variant="destructive" onClick={confirm} loading={pending} disabled={!valid}>
             {t('confirm')}
           </Button>
         </ResponsiveDialogFooter>

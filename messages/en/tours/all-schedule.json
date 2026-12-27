@@ -1,1 +1,440 @@
-{}
+{
+  "day-hours": {
+    "title": "Change a day's hours and capacity",
+    "summary": "Change when a day opens and how many bookings an hour it takes, then save the week.",
+    "done": "You changed the first day's opening time and capacity and saved the week. New bookings follow these hours; booked ones stay as they are.",
+    "steps": {
+      "week": {
+        "title": "The week",
+        "text": "Each row is a day: open or closed, from when to when, and the capacity per hour. If you have the right, this tour changes a day on the demo data. Press \"Next\"."
+      },
+      "from": {
+        "title": "Opening time",
+        "text": "Pick when the branch opens on this day.",
+        "missing": "The first day is closed, so it has no hours to change. Turn its switch on to open it. Press \"Next\" to go on."
+      },
+      "capacity": {
+        "title": "Capacity per hour",
+        "text": "Type how many bookings an hour this day takes, then press \"Next\".",
+        "missing": "The first day is closed, so it has no capacity. Press \"Next\" to go on."
+      },
+      "save": {
+        "title": "Save the week",
+        "text": "Press \"Save changes\" to keep the new hours."
+      },
+      "summary": {
+        "title": "Week summary",
+        "text": "Open days, hours and bookings for the week. It updates as you change the week. Press \"Next\"."
+      }
+    }
+  },
+  "hours-branch": {
+    "title": "See another branch's hours",
+    "summary": "Switch the branch and see its week and summary.",
+    "done": "You switched branch and saw its days and hours. Each branch keeps its own week.",
+    "steps": {
+      "branch": {
+        "title": "Pick a branch",
+        "text": "Each branch has its own hours. Pick a branch from the list to see its week.",
+        "missing": "You have one branch only, so you see its hours right away. Press \"Next\" to go on."
+      },
+      "week": {
+        "title": "The branch's week",
+        "text": "These are the days and hours of the branch you picked. Press \"Next\"."
+      },
+      "summary": {
+        "title": "Branch summary",
+        "text": "Open days and bookings a week for this branch. Press \"Next\"."
+      }
+    }
+  },
+  "edit-special-hours": {
+    "title": "Edit a special-hours period",
+    "summary": "Open a special period such as Ramadan and change its opening time.",
+    "done": "You saw the special periods. With the right, you changed a period's opening time and saved it; its bookings follow the new time.",
+    "steps": {
+      "special": {
+        "title": "Special hours",
+        "text": "Periods like Ramadan and Eid have their own hours. If you have the right, this tour edits one on the demo data. Press \"Next\".",
+        "missing": "This branch has no special periods. Press \"Next\" to go on."
+      },
+      "edit": {
+        "title": "Open the period",
+        "text": "Press \"Edit\" next to the first period.",
+        "missing": "There is no special period to edit here. You can add one with \"Add period\". Press \"Next\" to go on."
+      },
+      "times": {
+        "title": "Opens and closes",
+        "text": "Change \"Opens\" from the list. A close before the open means after midnight."
+      },
+      "save": {
+        "title": "Save the period",
+        "text": "Press \"Save\"."
+      },
+      "periods": {
+        "title": "The period now",
+        "text": "The period shows with its new hours. Press \"Next\"."
+      }
+    }
+  },
+  "add-shift-form": {
+    "title": "Add a shift with \"Add shift\"",
+    "summary": "Pick the staff member and the shift type, then save.",
+    "done": "You added a shift for the staff member you picked. It shows in the week grid and their slots open for booking.",
+    "steps": {
+      "add": {
+        "title": "Add shift",
+        "text": "This tour adds a shift on the demo data. Press \"Add shift\"."
+      },
+      "staff": {
+        "title": "Pick the staff member",
+        "text": "Pick who works this shift."
+      },
+      "type": {
+        "title": "Shift type",
+        "text": "The day is filled in. Pick morning, evening or custom."
+      },
+      "save": {
+        "title": "Save the shift",
+        "text": "Press \"Save shift\". If they work at another branch at the same time, you see a warning first."
+      },
+      "grid": {
+        "title": "The week grid",
+        "text": "The new shift shows in that day's cell. Press \"Next\"."
+      }
+    }
+  },
+  "edit-shift": {
+    "title": "Edit a shift",
+    "summary": "Open a shift in the grid and change its type.",
+    "done": "You changed the shift's type and saved it; the grid shows the new time.",
+    "steps": {
+      "chip": {
+        "title": "Open a shift",
+        "text": "This tour edits a shift on the demo data. Press any morning or evening shift in the grid.",
+        "missing": "There are no shifts this week. Press \"Next\" to go on."
+      },
+      "type": {
+        "title": "Change the type",
+        "text": "Staff and day stay the same. Pick another shift type."
+      },
+      "save": {
+        "title": "Save",
+        "text": "Press \"Save shift\"."
+      },
+      "grid": {
+        "title": "The grid",
+        "text": "The shift shows with its new type. Press \"Next\"."
+      }
+    }
+  },
+  "delete-shift": {
+    "title": "Delete a shift",
+    "summary": "Open a shift in the grid and delete it.",
+    "done": "You deleted the shift and its cell is now \"Day off\". No slots open with this staff member on that day.",
+    "steps": {
+      "chip": {
+        "title": "Open a shift",
+        "text": "This tour deletes a shift on the demo data. Press any morning or evening shift in the grid.",
+        "missing": "There are no shifts this week. Press \"Next\" to go on."
+      },
+      "delete": {
+        "title": "Delete the shift",
+        "text": "Press \"Delete shift\"."
+      },
+      "grid": {
+        "title": "The grid",
+        "text": "The cell is \"Day off\" now, and you can add a shift there again. Press \"Next\"."
+      }
+    }
+  },
+  "copy-week": {
+    "title": "Copy last week",
+    "summary": "Copy last week's shifts onto this week.",
+    "done": "You copied last week's shifts onto this week's empty days. Days that already had shifts did not change.",
+    "steps": {
+      "grid": {
+        "title": "The week grid",
+        "text": "Instead of filling each day, copy last week. This tour copies it on the demo data. Press \"Next\"."
+      },
+      "copy": {
+        "title": "Copy",
+        "text": "Press \"Copy last week\"."
+      },
+      "confirm": {
+        "title": "Confirm",
+        "text": "Only empty days are filled. Press \"Copy\"."
+      },
+      "done": {
+        "title": "The week after copying",
+        "text": "These are the shifts after the copy. Press \"Next\"."
+      }
+    }
+  },
+  "week-navigate": {
+    "title": "Move between weeks and branches",
+    "summary": "Go to next week and back, then switch branch.",
+    "done": "You went to next week, came back to this week and switched branch. The grid follows the week and branch you pick.",
+    "steps": {
+      "next": {
+        "title": "Next week",
+        "text": "Press the \"Next week\" arrow."
+      },
+      "today": {
+        "title": "Back to this week",
+        "text": "Press \"This week\" to come back."
+      },
+      "branch": {
+        "title": "Switch branch",
+        "text": "Pick another branch from the list.",
+        "missing": "You have one branch only. Press \"Next\" to go on."
+      },
+      "grid": {
+        "title": "The branch's grid",
+        "text": "These are the shifts of the branch you picked. Press \"Next\"."
+      }
+    }
+  },
+  "staff-page": {
+    "title": "A staff member's page",
+    "summary": "Open a staff member's schedule: hours, week and leave.",
+    "done": "You saw the staff member's page: hours, bookings, week and leave, and went back to the grid with \"Edit shifts\".",
+    "steps": {
+      "name": {
+        "title": "Open a staff member",
+        "text": "Press the name of the first staff member in the grid."
+      },
+      "stats": {
+        "title": "Their numbers",
+        "text": "Hours this week, bookings, how full they are, and their next leave. Press \"Next\"."
+      },
+      "weekly": {
+        "title": "Their week",
+        "text": "Each day and its hours. For a doctor, press a day to see its bookings. Press \"Next\"."
+      },
+      "leaves": {
+        "title": "Their leave",
+        "text": "Their leave and the status of each. Press \"Next\"."
+      },
+      "shifts": {
+        "title": "Edit their shifts",
+        "text": "Press \"Edit shifts\" to go back to the week grid and change their shifts."
+      }
+    }
+  },
+  "booking-window": {
+    "title": "Booking window",
+    "summary": "Set how far ahead patients can book, and same-day bookings.",
+    "done": "You saw the booking window. With the right, you changed it and same-day bookings and saved the rules; new bookings follow them.",
+    "steps": {
+      "card": {
+        "title": "Booking window",
+        "text": "When patients can book and when booking closes. If you have the right, this tour changes it on the demo data. Press \"Next\"."
+      },
+      "days": {
+        "title": "How far ahead",
+        "text": "Pick in \"Book up to\" how many days ahead patients can book."
+      },
+      "sameDay": {
+        "title": "Same-day bookings",
+        "text": "Turn \"Allow same-day bookings\" on or off."
+      },
+      "save": {
+        "title": "Save the rules",
+        "text": "Press \"Save rules\"."
+      }
+    }
+  },
+  "no-show-rules": {
+    "title": "No-show rules",
+    "summary": "Set when a patient counts as a no-show and release the slot.",
+    "done": "You saw the no-show rules. With the right, you changed the wait and the slot release and saved the rules.",
+    "steps": {
+      "card": {
+        "title": "No-shows",
+        "text": "What happens when a patient does not come. If you have the right, this tour changes it on the demo data. Press \"Next\"."
+      },
+      "after": {
+        "title": "After how long",
+        "text": "Pick in \"Mark as no-show after\" how many minutes to wait."
+      },
+      "release": {
+        "title": "Release the slot",
+        "text": "Turn \"Release the slot automatically\" on or off."
+      },
+      "save": {
+        "title": "Save the rules",
+        "text": "Press \"Save rules\"."
+      }
+    }
+  },
+  "cancel-policy": {
+    "title": "Cancellation policy",
+    "summary": "Set free cancellation, the late fee and the policy text.",
+    "done": "You saw the cancellation policy. With the right, you changed free cancellation, the fee and the text and saved them; patients see it before they confirm.",
+    "steps": {
+      "card": {
+        "title": "Cancellation policy",
+        "text": "Patients see this before they confirm. If you have the right, this tour changes it on the demo data. Press \"Next\"."
+      },
+      "free": {
+        "title": "Free cancellation",
+        "text": "Pick in \"Free cancellation until\" until when patients can cancel for free."
+      },
+      "fee": {
+        "title": "The fee",
+        "text": "Type the fee in riyals, 0 to 1000, then press \"Next\"."
+      },
+      "policy": {
+        "title": "Policy text",
+        "text": "Edit the text patients see, then press \"Next\"."
+      },
+      "save": {
+        "title": "Save the rules",
+        "text": "Press \"Save rules\"."
+      }
+    }
+  },
+  "rules-channels": {
+    "title": "The branch's booking channels",
+    "summary": "Turn walk-ins on or off for the branch.",
+    "done": "You saw the booking channels. With the right, you changed \"Walk-ins\" and saved the rules; the front desk sees it right away.",
+    "steps": {
+      "card": {
+        "title": "Booking channels",
+        "text": "Where the branch takes bookings from: Nabdi, online and walk-ins. If you have the right, this tour changes one on the demo data. Press \"Next\"."
+      },
+      "walkin": {
+        "title": "Walk-ins",
+        "text": "Turn \"Walk-ins\" on or off."
+      },
+      "save": {
+        "title": "Save the rules",
+        "text": "Press \"Save rules\"."
+      }
+    }
+  },
+  "confirm-mode": {
+    "title": "Confirming bookings",
+    "summary": "Pick automatic confirmation or a review first.",
+    "done": "You saw how bookings are confirmed and the reminders. With the right, you picked the way and saved it; new bookings follow it.",
+    "steps": {
+      "card": {
+        "title": "Confirming bookings",
+        "text": "Bookings confirm automatically, or you review them first. If you have the right, this tour changes it on the demo data. Press \"Next\"."
+      },
+      "mode": {
+        "title": "Pick the way",
+        "text": "Pick \"Confirm automatically\" or \"Review first\"."
+      },
+      "reminders": {
+        "title": "Reminders",
+        "text": "Patients get these reminders before their booking. Press \"Next\"."
+      },
+      "save": {
+        "title": "Save the rules",
+        "text": "Press \"Save rules\"."
+      }
+    }
+  },
+  "edit-clinic-slot": {
+    "title": "Edit a clinic's slot length",
+    "summary": "Change the slot length of a clinic that has its own.",
+    "done": "You saw the slot lengths. With the right, you changed a clinic's length and saved it; its new bookings use it.",
+    "steps": {
+      "overrides": {
+        "title": "Slot length",
+        "text": "The branch has one length, and some clinics have their own. If you have the right, this tour changes a clinic's length on the demo data. Press \"Next\"."
+      },
+      "edit": {
+        "title": "Open the clinic",
+        "text": "Press \"Edit\" next to the first clinic.",
+        "missing": "No clinic has its own length. You can add one with \"Add clinic\". Press \"Next\" to go on."
+      },
+      "length": {
+        "title": "The length",
+        "text": "Pick the new \"Slot length\"."
+      },
+      "save": {
+        "title": "Save",
+        "text": "Press \"Save\"."
+      }
+    }
+  },
+  "leave-requests": {
+    "title": "Follow leave requests",
+    "summary": "See the leave numbers, filter the requests and decline one with a reason.",
+    "done": "You filtered leave requests by status. With the right, you declined a request and we told the person why.",
+    "steps": {
+      "stats": {
+        "title": "Leave numbers",
+        "text": "Requests waiting, who is on leave this month, and affected bookings. If you have the right, this tour declines a request on the demo data. Press \"Next\"."
+      },
+      "status": {
+        "title": "Filter by status",
+        "text": "Pick a status from the list, such as \"Pending\"."
+      },
+      "decline": {
+        "title": "Decline a request",
+        "text": "Press \"Decline\" on the first waiting request.",
+        "missing": "No request is waiting in the status you picked. Press \"Next\" to go on."
+      },
+      "reason": {
+        "title": "The reason",
+        "text": "Write the reason; we send it to the person. Then press \"Next\"."
+      },
+      "confirm": {
+        "title": "Confirm",
+        "text": "Press \"Decline request\"."
+      },
+      "list": {
+        "title": "The requests",
+        "text": "Every request and its status. Press \"Next\"."
+      }
+    }
+  },
+  "public-holidays": {
+    "title": "Public holidays",
+    "summary": "See the holidays, add one and edit one.",
+    "done": "You saw the public holidays. With the right, you added a holiday and edited one; booking closes on those days and we tell the patients booked.",
+    "steps": {
+      "holidays": {
+        "title": "Public holidays",
+        "text": "This year's holidays, their days and branches. If you have the right, this tour adds and edits a holiday on the demo data. Press \"Next\"."
+      },
+      "add": {
+        "title": "Add a holiday",
+        "text": "Press \"Add holiday\"."
+      },
+      "name": {
+        "title": "Holiday name",
+        "text": "Type the holiday's name, then press \"Next\"."
+      },
+      "dates": {
+        "title": "The days",
+        "text": "Pick the day in \"From\", and \"To\" if it is more than one day."
+      },
+      "save": {
+        "title": "Save the holiday",
+        "text": "Press \"Save holiday\"."
+      },
+      "edit": {
+        "title": "Edit a holiday",
+        "text": "Press \"Edit\" on the first holiday.",
+        "missing": "There are no holidays this year. Press \"Next\" to go on."
+      },
+      "mode": {
+        "title": "What happens",
+        "text": "Pick \"Closed\" or \"Short hours\"."
+      },
+      "editSave": {
+        "title": "Save the change",
+        "text": "Press \"Save holiday\"."
+      },
+      "list": {
+        "title": "Holidays now",
+        "text": "The holidays with your latest change. Press \"Next\"."
+      }
+    }
+  }
+}

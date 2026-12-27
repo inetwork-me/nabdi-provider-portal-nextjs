@@ -67,7 +67,7 @@ function RowActions({ row, f, tour = false, onApprove, onDecline }) {
   if (row.status === 'pending')
     return (
       <ActionGroup className="flex-nowrap">
-        <GatedButton flow="leave-holidays" variant="outline" size="sm" aria-label={t('declineAria', { name })} onClick={() => onDecline(row)}>
+        <GatedButton data-tour={tour ? 'leave-decline' : undefined} flow="leave-holidays" variant="outline" size="sm" aria-label={t('declineAria', { name })} onClick={() => onDecline(row)}>
           {t('decline')}
         </GatedButton>
         <GatedButton data-tour={tour ? 'leave-approve' : undefined} flow="leave-holidays" size="sm" aria-label={t('approveAria', { name })} onClick={() => onApprove(row)}>
@@ -93,7 +93,7 @@ export function LeaveTable({ rows, status, onStatus, onApprove, onDecline, filte
   const firstPending = rows.find((r) => r.status === 'pending')?.id
   return (
     <Card data-tour="leave-table" className="gap-0 overflow-hidden p-0 md:p-0">
-      <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2 px-5 py-4">
+      <div data-tour="leave-status" className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2 px-5 py-4">
         <h2 className="type-title text-foreground">{t('table.title')}</h2>
         <ResponsiveSelect value={status} onValueChange={onStatus} options={options} title={t('table.statusLabel')} aria-label={t('table.statusLabel')} className="w-[170px]" />
       </div>
