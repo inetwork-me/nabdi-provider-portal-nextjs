@@ -129,7 +129,8 @@ export const TOURS = [
     id: 408,
     key: 'visit-contact',
     module: 'home-care',
-    flow: 'track-visit',
+    // Call / message are for the roles with full visit access (visitDetail rights: can(track-visit)) = the dispatch roles.
+    flow: 'dispatch',
     pages: ['/home-care/visits/:id'],
     // «اتصل فيه» (masked bridge call: a toast) and «راسله» (a message in the practitioner app: real send).
     steps: [
