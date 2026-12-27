@@ -49,7 +49,7 @@ export function ArticleSheet({ view, open, onOpenChange, articles, votes, onVote
     body = (
       <>
         {view.back && (
-          <Button variant="outline" size="sm" className="self-start" onClick={onBack}>
+          <Button variant="outline" size="sm" className="self-start" data-tour="article-back" onClick={onBack}>
             {/* arrow-left is directional (auto-mirrors in RTL): → in Arabic, ← in English, as drawn. */}
             <Icon name="arrow-left" size={16} />
             {t('article.list.back')}
@@ -70,7 +70,7 @@ export function ArticleSheet({ view, open, onOpenChange, articles, votes, onVote
             </span>
           ) : (
             <div className="flex items-center gap-2">
-              <Button variant="outline" size="sm" disabled={pending} onClick={() => vote(true)}>
+              <Button variant="outline" size="sm" data-tour="article-yes" disabled={pending} onClick={() => vote(true)}>
                 {t('article.feedback.yes')}
               </Button>
               <Button variant="outline" size="sm" disabled={pending} onClick={() => vote(false)}>
@@ -103,9 +103,9 @@ export function ArticleSheet({ view, open, onOpenChange, articles, votes, onVote
         <ResponsiveDialogBody className="gap-4">{body}</ResponsiveDialogBody>
         <ResponsiveDialogFooter>
           <ResponsiveDialogClose asChild>
-            <Button variant="outline">{t('article.close')}</Button>
+            <Button variant="outline" data-tour="article-close">{t('article.close')}</Button>
           </ResponsiveDialogClose>
-          <Button onClick={() => onContact(article?.topic ?? view?.topic ?? null)}>{t('article.contact')}</Button>
+          <Button data-tour="article-contact" onClick={() => onContact(article?.topic ?? view?.topic ?? null)}>{t('article.contact')}</Button>
         </ResponsiveDialogFooter>
       </ResponsiveDialogContent>
     </ResponsiveDialog>

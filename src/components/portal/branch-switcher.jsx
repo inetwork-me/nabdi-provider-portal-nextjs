@@ -55,19 +55,20 @@ export function BranchSwitcher({
             key: b.id,
             label: pick(b.name, locale),
             icon: b.id === value ? 'nabdi-check' : 'hospital',
+            tour: 'branch-option',
             onSelect: () => onValueChange?.(b.id),
           })),
           ...(showAll
-            ? [{ key: ALL_BRANCHES, label: t('all'), icon: value === ALL_BRANCHES ? 'nabdi-check' : 'element-3', onSelect: () => onValueChange?.(ALL_BRANCHES) }]
+            ? [{ key: ALL_BRANCHES, label: t('all'), icon: value === ALL_BRANCHES ? 'nabdi-check' : 'element-3', tour: 'branch-all', onSelect: () => onValueChange?.(ALL_BRANCHES) }]
             : []),
-          { key: 'manage', label: t('manage'), icon: 'setting-2', separatorBefore: true, onSelect: manage },
+          { key: 'manage', label: t('manage'), icon: 'setting-2', separatorBefore: true, tour: 'branch-manage', onSelect: manage },
         ]}
       />
     )
   }
 
   const item = (id, icon, label) => (
-    <DropdownMenuItem key={id} onSelect={() => onValueChange?.(id)} aria-current={id === value ? 'true' : undefined}>
+    <DropdownMenuItem key={id} onSelect={() => onValueChange?.(id)} aria-current={id === value ? 'true' : undefined} data-tour={id === ALL_BRANCHES ? 'branch-all' : 'branch-option'}>
       {id === value && <Icon name="nabdi-check" size={16} />}
       <Icon name={icon} size={16} />
       {label}
@@ -82,7 +83,7 @@ export function BranchSwitcher({
         {branches.map((b) => item(b.id, 'hospital', pick(b.name, locale)))}
         {showAll && item(ALL_BRANCHES, 'element-3', t('all'))}
         <DropdownMenuSeparator />
-        <DropdownMenuItem onSelect={manage}>
+        <DropdownMenuItem onSelect={manage} data-tour="branch-manage">
           <Icon name="setting-2" size={16} />
           {t('manage')}
         </DropdownMenuItem>
