@@ -50,7 +50,7 @@ export const TOURS = [
       { key: 'week', target: 'cal-view-week', advanceOn: 'click' },
       { key: 'month', target: 'cal-view-month', advanceOn: 'click' },
       { key: 'day', target: '[role="gridcell"][aria-current="date"] button', advanceOn: 'click' },
-      { key: 'block', target: 'button[data-slot="booking-block"][data-status="confirmed"]', advanceOn: 'open', selector: '[data-tour="booking-status"]' },
+      { key: 'block', target: '[data-slot="booking-block"][data-status="confirmed"]', advanceOn: 'open', selector: '[data-tour="booking-status"]' },
       { key: 'detail', target: 'booking-status', advanceOn: 'manual' },
     ],
   },
@@ -154,11 +154,11 @@ export const TOURS = [
     module: 'bookings',
     flow: 'pay-at-clinic',
     pages: ['/bookings/cases/:id/pay'],
-    // The QR payment code: a new code, then (demo only, so optional) «المريض دفع (مدى)» → the case turns paid.
+    // The QR payment code: a new code, then (demo only: explained elsewhere) «المريض دفع (مدى)» → the case turns paid.
     steps: [
       { key: 'code', route: '/bookings/cases/:payCase/pay', target: 'pay-code', advanceOn: 'manual' },
       { key: 'newCode', target: 'pay-code-new', advanceOn: 'click' },
-      { key: 'simulate', target: 'pay-simulate', advanceOn: 'click', optional: true },
+      { key: 'simulate', target: 'pay-simulate', advanceOn: 'click' },
       { key: 'paid', target: '[data-slot="case-status"]', advanceOn: 'manual', waitFor: 10000 },
     ],
   },

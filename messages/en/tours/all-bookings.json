@@ -264,7 +264,8 @@
       },
       "simulate": {
         "title": "Try a patient payment",
-        "text": "On the demo you can act as if the patient paid. Click \"Patient paid (mada)\"."
+        "text": "On the demo you can act as if the patient paid. Click \"Patient paid (mada)\".",
+        "missing": "This button is on the demo only. At the clinic the patient pays on their phone and the page refreshes by itself. Press Next to carry on."
       },
       "paid": {
         "title": "Payment in",

@@ -28,4 +28,10 @@ export default {
   // Demo codes the copy names: Dana Al-Faifi's booking code (today 5:00 PM) and Rahaf Al-Sulami's Nabdi code (in session).
   '$step:checkin-by-code:code': typeCode('670542'),
   '$step:open-case-code:code': typeCode('850529'),
+  // The «ألغِ الموعد» choice row is wider than its label: a press at its centre lands on empty space, so press its radio
+  // (what a user clicks).
+  '$step:cancel-refund:choose': async ({ target }) => {
+    const radio = target?.locator('[role="radio"]').first()
+    if (radio && (await radio.count())) await radio.click({ timeout: 4000 }).catch(() => {})
+  },
 }
