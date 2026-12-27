@@ -311,6 +311,11 @@ function isOff(el) {
 const sameRect = (a, b) => !!a && !!b && a.top === b.top && a.left === b.left && a.width === b.width && a.height === b.height
 /** Overlays the tour must never paint over: sheets, dialogs (Radix + vaul), and anything in a Radix popper. */
 const LAYERS = '[role=dialog], [role=alertdialog], [data-vaul-drawer], [data-radix-popper-content-wrapper]'
+/** A save that didn't go through shows why: a field error or an invalid field in the dialog (or form) of `el`. */
+function saveFailed(el) {
+  const box = el.closest('[role=dialog], [role=alertdialog], form') ?? el.parentElement
+  return !!box?.querySelector('[data-slot="field-error"], [aria-invalid="true"]')
+}
 const boxOf = (r) => ({ left: r.left, top: r.top, right: r.right, bottom: r.bottom })
 function openLayers(target) {
   // A layer playing its close animation (data-state=closed) no longer counts.
@@ -549,7 +554,9 @@ function TourRunner({ run, set, end, start, noteAt }) {
       seen = true
       // A save that didn't close its dialog (an error, a field to fix): the button is usable again, so the press didn't
       // count; closing with Cancel after it is not a save.
-      if (pressed && step.advanceOn === 'gone' && Date.now() - pressedAt > 1500 && !isOff(el)) pressed = false
+      // V1.4: only when the form shows an error. A slow save (the button stays usable while it's on its way) is still
+      // the press: dropping it made the tour step back when the dialog closed, so the user saved twice.
+      if (pressed && step.advanceOn === 'gone' && Date.now() - pressedAt > 1500 && !isOff(el) && saveFailed(el)) pressed = false
       goneTicks = 0
       // A click step whose button is disabled (role-gated, nothing to act on): optional steps move on, others say so.
       // Only when it has been disabled since the step began: a button that turns disabled after its own click is the

@@ -103,11 +103,12 @@ for (const tour of picked) {
           if (await next.count()) await press(next.last())
           continue
         }
-        if (step.advanceOn === 'manual' || isExplained) continue
+        if (step.advanceOn === 'manual' || isExplained) { if (same === 0) trail.push(`${key}:wait`); continue }
         if (!step.target) { if (await next.count()) await press(next.last()); continue }
         const t = await find(page, step.target)
-        if (!(await t.count())) continue
-        if (pill && step.advanceOn !== 'click' && step.advanceOn !== 'gone') continue
+        // Not on screen yet / waiting behind a layer: still logged once, so no step goes missing from the trail.
+        if (!(await t.count())) { if (same === 0) trail.push(`${key}:wait`); continue }
+        if (pill && step.advanceOn !== 'click' && step.advanceOn !== 'gone') { if (same === 0) trail.push(`${key}:wait`); continue }
         if (same === 0) trail.push(`${key}:${step.advanceOn}`)
         if (step.advanceOn === 'open' && step.selector && (await page.locator(step.selector).locator('visible=true').count())) continue
         // open on a whole dialog / form: the user fills it and presses its continue button.
@@ -162,6 +163,8 @@ for (const tour of picked) {
       }
       console.log(`${tour.key} as ${role} :: ${trail.join(' → ')}${explained.length ? `  [explained: ${explained.join(', ')}]` : ''}`)
       expect(trail.at(-1), trail.join(' → ')).toBe('DONE')
+      // A DONE with nothing walked means the run never really started (e.g. a stale run in the tab).
+      expect(trail.length, 'no step walked').toBeGreaterThan(1)
       await expect(card.first()).toContainText(DONE[LOCALE])
       expect(errors, errors.join('\n')).toEqual([])
     })
