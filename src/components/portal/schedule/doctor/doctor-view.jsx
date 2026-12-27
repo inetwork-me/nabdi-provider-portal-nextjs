@@ -58,7 +58,7 @@ function Stats({ d, sex }) {
   const busiest = s.busiestDay ? weekdayName(s.busiestDay, f.locale, 'long') : null
   const nl = s.nextLeave
   return (
-    <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+    <div data-tour="staff-stats" className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
       <StatCard label={t('hours')} icon="clock" value={String(s.hours)} caption={t('hoursSub', { n, m: String(n) })} />
       <StatCard label={t('booked')} icon="calendar-tick" value={String(s.booked)} caption={t('bookedSub', { m: String(s.capacity) })} />
       <StatCard label={t('fill')} icon="chart" value={`${s.fillPct}%`} caption={busiest ? t('fillSub', { day: busiest }) : t('fillNone')} />
@@ -82,7 +82,7 @@ function Profile({ d }) {
     .join(' · ')
   const channels = ['nabdi', 'online', 'walkin'].filter((k) => d.channels[k]).map((k) => t(`channel.${k}`))
   return (
-    <Card className="gap-4 md:p-6">
+    <Card data-tour="staff-profile" className="gap-4 md:p-6">
       <div className="flex items-center gap-3">
         <Avatar initials={f.initials(p)} />
         <div className="flex min-w-0 flex-col">
@@ -104,7 +104,7 @@ function LeaveCard({ d }) {
   const t = useTranslations('schedule.detail.leave')
   const f = useLeaveFormat()
   return (
-    <Card className="gap-3 md:p-6">
+    <Card data-tour="staff-leaves" className="gap-3 md:p-6">
       <Title>{t('title')}</Title>
       {d.leaves.length === 0 ? <p className="type-body-sm text-muted-foreground">{t('empty')}</p> : null}
       {d.leaves.map((l) => (
@@ -139,7 +139,7 @@ function Weekly({ d, sex }) {
   const rows = d.week.rows
   const last = rows[rows.length - 1]?.date
   return (
-    <Card className="gap-0 overflow-hidden p-0 md:p-0">
+    <Card data-tour="staff-weekly" className="gap-0 overflow-hidden p-0 md:p-0">
       <div className="flex items-center justify-between gap-4 px-6 py-5">
         <Title>{t('title', { sex })}</Title>
         <span className="type-caption text-muted-foreground">{f.period(d.week.weekStart, last)}</span>
@@ -206,7 +206,7 @@ function Today({ d, sex }) {
   const dayHref = `/bookings/calendar?view=day&date=${td.date}&doctor=${d.staff.id}`
   const until = f.clock(td.until)
   return (
-    <Card className="gap-4 md:p-6">
+    <Card data-tour="staff-today" className="gap-4 md:p-6">
       <div className="flex items-center justify-between gap-4">
         <Title>{t('title', { day: hijriDay(td.date, f.locale) })}</Title>
         <Button variant="outline" size="sm" asChild>

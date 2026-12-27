@@ -19,10 +19,10 @@ import { LogResultBadge } from './shared/service-badges'
 import { useServicesFormat } from './shared/format'
 import { LOG_PERIODS, logQuery } from './params'
 
-function FilterSelect({ value, onValueChange, label, options, className }) {
+function FilterSelect({ value, onValueChange, label, options, className, tour }) {
   return (
     <Select value={value} onValueChange={onValueChange}>
-      <SelectTrigger aria-label={label} className={className}>
+      <SelectTrigger aria-label={label} className={className} data-tour={tour}>
         <SelectValue />
       </SelectTrigger>
       <SelectContent>
@@ -99,6 +99,7 @@ export function LogView({ rows, filters, linkable, serviceName }) {
             label={tl('resultLabel')}
             value={filters.result}
             onValueChange={(v) => go({ result: v })}
+            tour="log-result"
             options={resultOptions}
             className="w-full md:w-[160px] lg:w-[200px]"
           />,
@@ -107,6 +108,7 @@ export function LogView({ rows, filters, linkable, serviceName }) {
             label={tl('periodLabel')}
             value={filters.days}
             onValueChange={(v) => go({ days: v })}
+            tour="log-period"
             options={periodOptions}
             className="w-full md:w-[160px] lg:w-[200px]"
           />,

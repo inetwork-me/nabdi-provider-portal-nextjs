@@ -92,7 +92,7 @@ export function ServiceDetailView({ data, branches }) {
   return (
     <>
       <ServicesTop service={s} crumbLabel={name} />
-      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+      <div data-tour="service-stats" className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
         {statItems.map((x) => (
           <StatCard key={x.key} label={td(`stats.${x.key}`)} icon={x.icon} iconTone={x.iconTone} value={x.value} caption={x.caption} />
         ))}
@@ -116,7 +116,7 @@ export function ServiceDetailView({ data, branches }) {
             </Card>
 
             {/* When it can be booked */}
-            <Card className="gap-4 p-6 md:p-6 max-lg:order-3" aria-labelledby="svc-when">
+            <Card data-tour="service-when" className="gap-4 p-6 md:p-6 max-lg:order-3" aria-labelledby="svc-when">
               <CardTitle id="svc-when">{home ? td('availability.homeTitle') : td('availability.title')}</CardTitle>
               {people.length ? (
                 <ul className="flex flex-col gap-3">
@@ -153,11 +153,11 @@ export function ServiceDetailView({ data, branches }) {
           </div>
 
           {/* Recent changes */}
-          <Card className="gap-4 p-6 md:p-6 max-lg:order-4" aria-labelledby="svc-recent">
+          <Card data-tour="service-recent" className="gap-4 p-6 md:p-6 max-lg:order-4" aria-labelledby="svc-recent">
             <div className="flex items-center justify-between gap-3">
               <CardTitle id="svc-recent">{td('recent.title')}</CardTitle>
               <Button variant="outline" size="sm" asChild>
-                <Link href={`/services/log?service=${encodeURIComponent(s.id)}&days=all`}>{td('recent.full')}</Link>
+                <Link href={`/services/log?service=${encodeURIComponent(s.id)}&days=all`} data-tour="service-log-link">{td('recent.full')}</Link>
               </Button>
             </div>
             {recent.length ? (
@@ -183,7 +183,7 @@ export function ServiceDetailView({ data, branches }) {
         </div>
 
         {/* Price and what you earn (v1.1 §6a.1: commission and fee rows include their 15 % VAT, so the rows add up to earn) */}
-        <Card className="gap-4 p-6 md:p-6 max-lg:order-2" aria-labelledby="svc-price">
+        <Card data-tour="service-pricing" className="gap-4 p-6 md:p-6 max-lg:order-2" aria-labelledby="svc-price">
           <CardTitle id="svc-price">{td('pricing.title')}</CardTitle>
           <dl className="flex flex-col gap-3">
             <KV label={td('pricing.beforeVat')}>{f.money(b.net)}</KV>

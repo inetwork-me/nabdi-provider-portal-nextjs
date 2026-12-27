@@ -114,7 +114,7 @@ export function AddHolidayDialog({ open, onOpenChange, branches = [], today, hol
           <ResponsiveDialogDescription>{t('description')}</ResponsiveDialogDescription>
         </ResponsiveDialogHeader>
         <ResponsiveDialogBody className="gap-4">
-          <Field>
+          <Field data-tour="holiday-name">
             <FieldLabel htmlFor={`${id}-name`}>{t('name')}</FieldLabel>
             <Input id={`${id}-name`} value={form.name} onChange={(e) => set({ name: e.target.value })} maxLength={60} />
           </Field>
@@ -125,7 +125,7 @@ export function AddHolidayDialog({ open, onOpenChange, branches = [], today, hol
           </Field>
           <fieldset className="flex flex-col gap-3">
             <legend className="mb-3 type-label-sm text-foreground">{t('mode')}</legend>
-            <RadioGroup value={form.mode} onValueChange={(v) => set({ mode: v })} className="gap-3">
+            <RadioGroup data-tour="holiday-mode" value={form.mode} onValueChange={(v) => set({ mode: v })} className="gap-3">
               <ChoiceRow control="radio" value="closed" label={t('closed')} className="lg:min-h-0" />
               <ChoiceRow control="radio" value="short" label={t('short')} className="lg:min-h-0" />
             </RadioGroup>
@@ -153,7 +153,7 @@ export function AddHolidayDialog({ open, onOpenChange, branches = [], today, hol
           <ResponsiveDialogClose asChild>
             <Button variant="outline">{t('cancel')}</Button>
           </ResponsiveDialogClose>
-          <Button onClick={save} loading={pending} disabled={!ready}>
+          <Button data-tour="holiday-save" onClick={save} loading={pending} disabled={!ready}>
             {t('save')}
           </Button>
         </ResponsiveDialogFooter>

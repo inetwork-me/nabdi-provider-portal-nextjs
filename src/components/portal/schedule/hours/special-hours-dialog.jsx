@@ -84,7 +84,7 @@ export function SpecialHoursDialog({ period, onOpenChange, branch, today }) {
             onChange={(r) => set(r)}
             labels={{ from: t('from'), to: t('to') }}
           />
-          <div className="grid grid-cols-2 gap-3">
+          <div data-tour="special-times" className="grid grid-cols-2 gap-3">
             <Field>
               <FieldLabel htmlFor={`${id}-opens`}>{t('opens')}</FieldLabel>
               <ResponsiveSelect id={`${id}-opens`} value={f.opens} onValueChange={(v) => set({ opens: v })} options={options} title={t('opens')} aria-label={t('opens')} />

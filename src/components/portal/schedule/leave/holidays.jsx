@@ -47,7 +47,7 @@ export function Holidays({ holidays, branches, today, onAdd, onEdit }) {
         </Card>
       ) : (
         <div className="grid gap-4 lg:grid-cols-3">
-          {list.map((h) => {
+          {list.map((h, i) => {
             const name = pick(h.name, f.locale)
             const multi = (h.to ?? h.from) !== h.from
             return (
@@ -67,7 +67,7 @@ export function Holidays({ holidays, branches, today, onAdd, onEdit }) {
                 </div>
                 <div className="mt-auto flex items-center justify-between gap-3 pt-2">
                   <span className="type-caption text-muted-foreground">{where(h)}</span>
-                  <GatedButton flow="leave-holidays" variant="outline" size="sm" aria-label={t('editAria', { name })} onClick={() => onEdit(h)}>
+                  <GatedButton data-tour={i === 0 ? 'holiday-edit' : undefined} flow="leave-holidays" variant="outline" size="sm" aria-label={t('editAria', { name })} onClick={() => onEdit(h)}>
                     {t('edit')}
                   </GatedButton>
                 </div>

@@ -30,7 +30,7 @@ function Row({ label, children }) {
   )
 }
 
-function RequestCard({ card }) {
+function RequestCard({ card, tour = false }) {
   const t = useTranslations('services')
   const tp = useTranslations('services.pending')
   const tc = useTranslations('common.errors')
@@ -61,24 +61,24 @@ function RequestCard({ card }) {
   const actions =
     type === 'declined'
       ? [
-          <RightButton key="delete" variant="outline" size="sm" reason={forbidden} onClick={() => svc.openDelete(service)}>
+          <RightButton key="delete" data-tour={tour ? 'request-delete' : undefined} variant="outline" size="sm" reason={forbidden} onClick={() => svc.openDelete(service)}>
             {tp('actions.delete')}
           </RightButton>,
-          <RightButton key="resend" size="sm" reason={forbidden} onClick={() => svc.openAdd({ mode: 'resend', service })}>
+          <RightButton key="resend" data-tour={tour ? 'request-resend' : undefined} size="sm" reason={forbidden} onClick={() => svc.openAdd({ mode: 'resend', service })}>
             {tp('actions.resend')}
           </RightButton>,
         ]
       : [
-          <RightButton key="withdraw" variant="outline" size="sm" reason={forbidden} onClick={() => svc.openWithdraw(service, r)}>
+          <RightButton key="withdraw" data-tour={tour ? 'request-withdraw' : undefined} variant="outline" size="sm" reason={forbidden} onClick={() => svc.openWithdraw(service, r)}>
             {tp('actions.withdraw')}
           </RightButton>,
-          <RightButton key="edit" variant="outline" size="sm" reason={forbidden} onClick={() => (isPrice ? svc.openPrice(service) : svc.openAdd({ mode: 'edit', service }))}>
+          <RightButton key="edit" data-tour={tour ? 'request-edit' : undefined} variant="outline" size="sm" reason={forbidden} onClick={() => (isPrice ? svc.openPrice(service) : svc.openAdd({ mode: 'edit', service }))}>
             {tp('actions.editRequest')}
           </RightButton>,
         ]
 
   return (
-    <Card className="h-full gap-3.5 p-6 md:p-6" aria-labelledby={`req-${r.id}`}>
+    <Card data-tour={tour ? { new: 'request-card-new', price: 'request-card-price', declined: 'request-card-declined' }[type] : undefined} className="h-full gap-3.5 p-6 md:p-6" aria-labelledby={`req-${r.id}`}>
       <div className="flex items-start justify-between gap-3">
         <h2 id={`req-${r.id}`} className="type-title text-foreground">
           {name}
@@ -153,8 +153,8 @@ export function PendingView({ data }) {
       </Alert>
       {cards.length ? (
         <div className="grid gap-4 lg:grid-cols-3">
-          {cards.map((c) => (
-            <RequestCard key={c.request.id} card={c} />
+          {cards.map((c, i) => (
+            <RequestCard key={c.request.id} card={c} tour={cards.findIndex((x) => x.type === c.type) === i} />
           ))}
         </div>
       ) : (

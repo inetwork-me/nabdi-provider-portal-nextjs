@@ -136,7 +136,7 @@ export function ShiftSheet({ draft, onOpenChange, staffOptions = [], branch, bra
           <ResponsiveDialogDescription>{t('description', { branch: branchShort(branch, locale) })}</ResponsiveDialogDescription>
         </ResponsiveDialogHeader>
         <ResponsiveDialogBody data-tour="shift-form">
-          <Field>
+          <Field data-tour="shift-staff">
             <FieldLabel htmlFor={`${id}-staff`}>{t('staff')}</FieldLabel>
             <ResponsiveSelect
               id={`${id}-staff`}
@@ -207,7 +207,7 @@ export function ShiftSheet({ draft, onOpenChange, staffOptions = [], branch, bra
           )}
           {edit && (
             <div>
-              <Button variant="outline" onClick={remove} disabled={pending} className="text-destructive hover:text-destructive">
+              <Button data-tour="shift-delete" variant="outline" onClick={remove} disabled={pending} className="text-destructive hover:text-destructive">
                 <Icon name="trash" size={16} />
                 {t('delete')}
               </Button>

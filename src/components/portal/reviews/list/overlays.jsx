@@ -157,7 +157,7 @@ export function ReplyDialog({ review, sex, edit = false, open, onOpenChange }) {
             <RatingStars value={review.rating} size={12} />
             <blockquote className="type-body-sm text-foreground">{f.text(review)}</blockquote>
           </figure>
-          <Field data-invalid={err ? true : undefined}>
+          <Field data-tour="reply-text" data-invalid={err ? true : undefined}>
             <FieldLabel htmlFor={`${id}-text`}>{td('label')}</FieldLabel>
             <Textarea
               id={`${id}-text`}
@@ -201,7 +201,7 @@ export function ReplyDialog({ review, sex, edit = false, open, onOpenChange }) {
               {td('cancel')}
             </Button>
           </ResponsiveDialogClose>
-          <Button onClick={send} disabled={pending} loading={pending}>
+          <Button data-tour="reply-post" onClick={send} disabled={pending} loading={pending}>
             {edit ? td('save') : td('post')}
           </Button>
         </ResponsiveDialogFooter>
@@ -326,7 +326,7 @@ export function DeleteReplyAlert({ review, open, onOpenChange }) {
         </AlertDialogHeader>
         <AlertDialogFooter>
           <AlertDialogCancel disabled={pending}>{td('back')}</AlertDialogCancel>
-          <AlertDialogAction onClick={confirm} disabled={pending}>
+          <AlertDialogAction data-tour="delete-reply-confirm" onClick={confirm} disabled={pending}>
             {td('confirm')}
           </AlertDialogAction>
         </AlertDialogFooter>

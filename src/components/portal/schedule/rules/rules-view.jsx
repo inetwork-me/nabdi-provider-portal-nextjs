@@ -151,7 +151,7 @@ export function RulesView({ data, branches }) {
   return (
     <>
       <ScheduleTop overrides={{ primary: { onClick: save, loading: pending, disabled: pending } }} />
-      <div className="flex flex-wrap items-center gap-3">
+      <div data-tour="rules-branch" className="flex flex-wrap items-center gap-3">
         <BranchSelect branches={branches} value={data.branchId} />
         <p className="min-w-0 flex-1 type-body-sm text-muted-foreground">{t('branchHint')}</p>
       </div>
@@ -164,14 +164,14 @@ export function RulesView({ data, branches }) {
           </div>
           <div className="flex flex-col gap-2">
             <h3 className="type-label-sm text-foreground">{t('slot.overrides')}</h3>
-            {data.overrides.map((o) => {
+            {data.overrides.map((o, i) => {
               const clinic = pick(o.clinic?.name, locale)
               return (
                 <div key={o.clinicId} className="flex items-center justify-between gap-3 rounded-lg bg-muted px-3 py-2.5">
                   <span className="min-w-0 type-body-sm text-foreground">{clinic}</span>
                   <div className="flex items-center gap-2">
                     <Badge variant="secondary">{minutes(o.slotMin)}</Badge>
-                    <GatedButton flow="slot-rules" variant="outline" size="sm" onClick={() => setSlotTarget({ clinicId: o.clinicId, slotMin: o.slotMin })} aria-label={t('slot.editAria', { clinic })}>
+                    <GatedButton data-tour={i === 0 ? 'rule-slot-edit' : undefined} flow="slot-rules" variant="outline" size="sm" onClick={() => setSlotTarget({ clinicId: o.clinicId, slotMin: o.slotMin })} aria-label={t('slot.editAria', { clinic })}>
                       {t('slot.edit')}
                     </GatedButton>
                   </div>
@@ -188,9 +188,9 @@ export function RulesView({ data, branches }) {
         </RuleCard>
 
         {/* 2 · Booking window */}
-        <RuleCard title={t('window.title')} description={t('window.description')}>
+        <RuleCard tour="rule-window" title={t('window.title')} description={t('window.description')}>
           <div className="grid grid-cols-2 gap-3">
-            {select('windowDays', (n) => t('options.days', count(n)), t('window.windowDays'))}
+            {select('windowDays', (n) => t('options.days', count(n)), t('window.windowDays'), { tour: 'rule-window-days' })}
             {select('minNoticeMin', notice, t('window.minNotice'))}
           </div>
           {toggle('sameDay', t('window.sameDay'), f.minNoticeMin ? t('window.sameDayDesc', { notice: notice(f.minNoticeMin) }) : t('window.sameDayDescNone'))}
@@ -198,17 +198,17 @@ export function RulesView({ data, branches }) {
         </RuleCard>
 
         {/* 3 · No-shows */}
-        <RuleCard title={t('noShow.title')} description={t('noShow.description')}>
-          {select('noShowAfterMin', (n) => t('options.noShowAfter', count(n)), t('noShow.after'), { help: t('noShow.afterHelp') })}
+        <RuleCard tour="rule-noshow" title={t('noShow.title')} description={t('noShow.description')}>
+          {select('noShowAfterMin', (n) => t('options.noShowAfter', count(n)), t('noShow.after'), { help: t('noShow.afterHelp'), tour: 'rule-noshow-after' })}
           {toggle('autoRelease', t('noShow.autoRelease'))}
           {toggle('blockOn', t('noShow.block', { count: String(f.blockCount) }), t('noShow.blockDesc'))}
         </RuleCard>
 
         {/* 4 · Cancellation policy */}
-        <RuleCard title={t('cancel.title')} description={t('cancel.description')}>
+        <RuleCard tour="rule-cancel" title={t('cancel.title')} description={t('cancel.description')}>
           <div className="grid grid-cols-2 gap-3">
-            {select('freeCancelHours', (n) => t(`options.freeCancel.${n}`), t('cancel.freeUntil'))}
-            <Field data-invalid={!feeOk || undefined}>
+            {select('freeCancelHours', (n) => t(`options.freeCancel.${n}`), t('cancel.freeUntil'), { tour: 'rule-free-cancel' })}
+            <Field data-tour="rule-late-fee" data-invalid={!feeOk || undefined}>
               <FieldLabel htmlFor={`${id}-fee`}>{t('cancel.lateFee')}</FieldLabel>
               <Input
                 id={`${id}-fee`}
@@ -222,28 +222,28 @@ export function RulesView({ data, branches }) {
               />
             </Field>
           </div>
-          <Field>
+          <Field data-tour="rule-policy">
             <FieldLabel htmlFor={`${id}-policy`}>{t('cancel.policy')}</FieldLabel>
             <Textarea id={`${id}-policy`} value={f.policyText} disabled={ro} maxLength={500} onChange={(e) => set({ policyText: e.target.value })} className="min-h-24" />
           </Field>
         </RuleCard>
 
         {/* 5 · Booking channels */}
-        <RuleCard title={t('channels.title')} description={t('channels.description')}>
+        <RuleCard tour="rule-channels" title={t('channels.title')} description={t('channels.description')}>
           {channel('nabdi')}
           {channel('online')}
           {channel('walkin')}
         </RuleCard>
 
         {/* 6 · Confirming bookings */}
-        <RuleCard title={t('confirm.title')} description={t('confirm.description')}>
-          <RadioGroup value={f.confirm} onValueChange={(v) => set({ confirm: v })} disabled={ro} aria-label={t('confirm.title')} className="gap-3">
+        <RuleCard tour="rule-confirm" title={t('confirm.title')} description={t('confirm.description')}>
+          <RadioGroup data-tour="rule-confirm-mode" value={f.confirm} onValueChange={(v) => set({ confirm: v })} disabled={ro} aria-label={t('confirm.title')} className="gap-3">
             <ChoiceRow control="radio" value="auto" label={t('confirm.auto')} description={t('confirm.autoDesc')} disabled={ro} />
             <ChoiceRow control="radio" value="review" label={t('confirm.review')} description={t('confirm.reviewDesc', { min: String(data.rules?.reviewReplyMin ?? 30) })} disabled={ro} />
           </RadioGroup>
           {(data.rules?.reminders ?? []).length > 0 && (
             <div className="flex flex-col gap-2">
-              <h3 className="type-label-sm text-foreground">{t('confirm.reminders')}</h3>
+              <h3 data-tour="rule-reminders" className="type-label-sm text-foreground">{t('confirm.reminders')}</h3>
               <ul className="flex flex-wrap gap-2">
                 {data.rules.reminders.map((r) => (
                   <li key={`${r.before}-${r.channel}`}>

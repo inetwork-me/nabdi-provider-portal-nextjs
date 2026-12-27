@@ -45,7 +45,7 @@ export function useBlockers(review) {
   return { replyBlocked, reportBlocked }
 }
 
-export function ReviewMenu({ review }) {
+export function ReviewMenu({ review, tour = false }) {
   const t = useTranslations('reviews')
   const f = useReviewFormat()
   const overlays = useReviewOverlays()
@@ -54,12 +54,12 @@ export function ReviewMenu({ review }) {
   const items = hasReply
     ? [
         { key: 'edit', label: t('menu.editReply'), icon: 'edit-2', disabled: !review.can.editReply, onSelect: () => overlays.open('edit', review) },
-        { key: 'delete', label: t('menu.deleteReply'), icon: 'trash', variant: 'destructive', disabled: !review.can.editReply, onSelect: () => overlays.open('delete', review) },
+        { key: 'delete', label: t('menu.deleteReply'), icon: 'trash', tour: tour ? 'review-delete' : undefined, variant: 'destructive', disabled: !review.can.editReply, onSelect: () => overlays.open('delete', review) },
       ]
     : [{ key: 'reply', label: t('menu.reply'), icon: 'message-text', disabled: !review.can.reply, onSelect: () => overlays.open('reply', review) }]
   items.push(
     { key: 'report', label: t('menu.report'), icon: 'warning-2', disabled: !review.can.report, separatorBefore: true, onSelect: () => overlays.open('report', review) },
-    { key: 'link', label: t('menu.copyLink'), icon: 'link', onSelect: () => copy(review) },
+    { key: 'link', label: t('menu.copyLink'), icon: 'link', tour: tour ? 'review-copy-link' : undefined, onSelect: () => copy(review) },
   )
   const label = t('card.more', { name: f.name(review) })
   return (
@@ -67,7 +67,7 @@ export function ReviewMenu({ review }) {
       title={label}
       align="start"
       trigger={
-        <Button variant="outline" size="icon-sm" aria-label={label}>
+        <Button variant="outline" size="icon-sm" aria-label={label} data-tour={tour ? 'review-more' : undefined}>
           <Icon name="more" size={16} />
         </Button>
       }
@@ -77,7 +77,7 @@ export function ReviewMenu({ review }) {
 }
 
 /** Reply / Edit reply · Report · ⋯ (All tab and Awaiting cards without the composer). onReply: inline composer. */
-export function ReviewActions({ review, onReply, tour = false }) {
+export function ReviewActions({ review, onReply, tour = false, replyTour = false, editTour = false }) {
   const t = useTranslations('reviews')
   const overlays = useReviewOverlays()
   const { replyBlocked, reportBlocked } = useBlockers(review)
@@ -86,12 +86,12 @@ export function ReviewActions({ review, onReply, tour = false }) {
     <div className="flex flex-wrap items-center gap-2">
       <Gated reason={replyBlocked} label={hasReply ? t('card.editReply') : t('card.reply')}>
         {hasReply ? (
-          <Button variant="outline" size="sm" disabled={Boolean(replyBlocked)} onClick={() => overlays.open('edit', review)}>
+          <Button data-tour={editTour ? 'review-edit' : undefined} variant="outline" size="sm" disabled={Boolean(replyBlocked)} onClick={() => overlays.open('edit', review)}>
             <Icon name="edit-2" size={16} />
             {t('card.editReply')}
           </Button>
         ) : (
-          <Button size="sm" disabled={Boolean(replyBlocked)} onClick={() => (onReply ? onReply() : overlays.open('reply', review))}>
+          <Button data-tour={replyTour ? 'review-reply' : undefined} size="sm" disabled={Boolean(replyBlocked)} onClick={() => (onReply ? onReply() : overlays.open('reply', review))}>
             <Icon name="message-text" size={16} />
             {t('card.reply')}
           </Button>
@@ -103,7 +103,7 @@ export function ReviewActions({ review, onReply, tour = false }) {
           {t('card.report')}
         </Button>
       </Gated>
-      <ReviewMenu review={review} />
+      <ReviewMenu review={review} tour={editTour} />
     </div>
   )
 }

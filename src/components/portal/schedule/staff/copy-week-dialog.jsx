@@ -43,7 +43,7 @@ export function CopyWeekDialog({ open, onOpenChange, weekStart, branchId }) {
         </AlertDialogHeader>
         <AlertDialogFooter>
           <AlertDialogCancel disabled={pending}>{t('back')}</AlertDialogCancel>
-          <AlertDialogAction onClick={confirm} disabled={pending}>
+          <AlertDialogAction data-tour="copy-confirm" onClick={confirm} disabled={pending}>
             {t('confirm')}
           </AlertDialogAction>
         </AlertDialogFooter>
