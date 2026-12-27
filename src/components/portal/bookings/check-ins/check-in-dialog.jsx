@@ -91,7 +91,7 @@ export function CheckInDialog({ open, onOpenChange, booking, lookup }) {
         </ResponsiveDialogBody>
         <ResponsiveDialogFooter>
           <ResponsiveDialogClose asChild>
-            <Button variant="outline" disabled={pending}>
+            <Button variant="outline" data-tour="checkin-back" disabled={pending}>
               {t('cancel')}
             </Button>
           </ResponsiveDialogClose>

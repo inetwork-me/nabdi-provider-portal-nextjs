@@ -88,7 +88,7 @@ function Stats({ kpis }) {
       <StatCard key="ref" label={ts('refunds.label')} icon="refresh" value={amount(refunds30.amount, locale)} caption={ts('refunds.sub', { count: refunds30.awaitingRequests })} />
     ),
   ].filter(Boolean)
-  return <div className={cn('grid grid-cols-2 gap-4 max-sm:grid-cols-1', cards.length === 4 ? 'lg:grid-cols-4' : cards.length === 3 ? 'lg:grid-cols-3' : 'lg:grid-cols-2')}>{cards}</div>
+  return <div data-tour="settle-stats" className={cn('grid grid-cols-2 gap-4 max-sm:grid-cols-1', cards.length === 4 ? 'lg:grid-cols-4' : cards.length === 3 ? 'lg:grid-cols-3' : 'lg:grid-cols-2')}>{cards}</div>
 }
 
 function InfoRow({ label, children }) {
@@ -161,7 +161,7 @@ function CollectCard({ methods }) {
     { key: 'cash', on: m.payAtClinic, tone: 'allowed' },
   ]
   return (
-    <Card className="h-full gap-4">
+    <Card data-tour="settle-collect" className="h-full gap-4">
       <CardTitle as="h2">{t('title')}</CardTitle>
       <ul className="flex flex-col gap-4">
         {rows.map((r) => (
@@ -353,7 +353,7 @@ function WeeksCard({ data, all }) {
         <span className="type-caption text-muted-foreground">{all ? t('foot.showingAll', { count: rows.length, total: data.allWeeks.total }) : t('foot.showing')}</span>
         <div className="flex flex-wrap items-center gap-3">
           {all && <Pager variant="default" page={data.allWeeks.page} pageCount={data.allWeeks.pages} getHref={(p) => `/finance?all=1&page=${p}`} linkAs={Link} className="mx-0 w-auto" />}
-          <Button variant="outline" size="sm" asChild>
+          <Button variant="outline" size="sm" asChild data-tour="settle-all">
             <Link href={all ? '/finance' : '/finance?all=1'}>{t(all ? 'foot.recent' : 'foot.all')}</Link>
           </Button>
         </div>

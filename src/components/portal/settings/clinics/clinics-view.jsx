@@ -67,7 +67,7 @@ function VisibilitySwitch({ row, onToggle, pending, tour }) {
   )
 }
 
-function RowMenu({ row, onEdit, onToggle }) {
+function RowMenu({ row, onEdit, onToggle, tour }) {
   const t = useTranslations('settings')
   const tm = useTranslations('settings.menus.clinic')
   const te = useTranslations('settings.errors')
@@ -88,13 +88,13 @@ function RowMenu({ row, onEdit, onToggle }) {
     <ResponsiveMenu
       title={t('clinics.rowMenu', { clinic: name })}
       trigger={
-        <Button variant="outline" size="icon-sm" aria-label={t('clinics.rowMenu', { clinic: name })} className="relative z-10">
+        <Button variant="outline" size="icon-sm" aria-label={t('clinics.rowMenu', { clinic: name })} data-tour={tour} className="relative z-10">
           <Icon name="more" size={16} />
         </Button>
       }
       items={[
-        { key: 'edit', label: tm('edit'), icon: 'edit-2', onSelect: onEdit },
-        { key: 'services', label: tm('services'), icon: 'tag', onSelect: () => router.push(`/services?clinic=${row.id}`) },
+        { key: 'edit', label: tm('edit'), icon: 'edit-2', tour: tour && 'clinic-menu-edit', onSelect: onEdit },
+        { key: 'services', label: tm('services'), icon: 'tag', tour: tour && 'clinic-menu-services', onSelect: () => router.push(`/services?clinic=${row.id}`) },
         row.onNabdi
           ? { key: 'hide', label: withReason(tm('hide'), row.canEdit ? null : t('readOnlyTip')), icon: 'eye-slash', disabled: !row.canEdit, onSelect: () => onToggle(row, false) }
           : { key: 'show', label: withReason(tm('show'), showReason), icon: 'eye', disabled: Boolean(showReason), onSelect: () => onToggle(row, true) },
@@ -162,7 +162,7 @@ export function ClinicsView({ data }) {
         actions={{ primary: { icon: 'add', onClick: () => setOverlay({ kind: 'add' }), readOnly: !canAdd } }}
       />
       <div className={cn('flex min-w-0 flex-col gap-4 transition-opacity', navPending && 'opacity-60')} aria-busy={navPending || undefined}>
-        <div className="grid grid-cols-2 gap-3">
+        <div className="grid grid-cols-2 gap-3" data-tour="clinics-filters">
           <ResponsiveSelect
             title={t('filter.branchLabel')}
             aria-label={t('filter.branchLabel')}
@@ -185,7 +185,7 @@ export function ClinicsView({ data }) {
         <DataTable
           columns={columns}
           rows={rows}
-          rowActions={(r) => <RowMenu row={r} onEdit={() => setOverlay({ kind: 'edit', id: r.id })} onToggle={toggle} />}
+          rowActions={(r) => <RowMenu row={r} tour={r.id === rows[0]?.id ? 'clinic-menu' : undefined} onEdit={() => setOverlay({ kind: 'edit', id: r.id })} onToggle={toggle} />}
           cellClassName="h-[67px]"
           caption={t('caption')}
           empty={<p className="px-6 py-10 text-center type-body-sm text-muted-foreground">{t('empty')}</p>}
@@ -193,7 +193,7 @@ export function ClinicsView({ data }) {
         {data.total > data.first && (
           <div className="flex items-center justify-between gap-3">
             <span className="type-caption text-muted-foreground">{t('foot.count', { count: data.shown, total: data.total })}</span>
-            <Button variant="outline" size="sm" onClick={() => go({ all: !data.all })}>
+            <Button variant="outline" size="sm" data-tour="clinics-all" onClick={() => go({ all: !data.all })}>
               {data.all ? t('foot.showLess') : t('foot.showAll')}
             </Button>
           </div>

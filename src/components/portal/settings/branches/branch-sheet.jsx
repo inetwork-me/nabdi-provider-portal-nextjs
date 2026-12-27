@@ -115,19 +115,19 @@ export function BranchSheet({ open, onOpenChange, row, cities, mainName, readOnl
         </ResponsiveDialogHeader>
         <ResponsiveDialogBody className="gap-4">
           <div className="grid grid-cols-2 gap-3">
-            <Field className="min-w-0" data-invalid={errors.nameAr ? true : undefined}>
+            <Field className="min-w-0" data-tour="branch-name" data-invalid={errors.nameAr ? true : undefined}>
               <FieldLabel htmlFor={`${uid}-nameAr`}>{t('name')}</FieldLabel>
               <Input id={`${uid}-nameAr`} dir="rtl" lang="ar" className="text-start" value={form.nameAr} maxLength={80} disabled={off} onChange={(e) => set({ nameAr: e.target.value })} {...inv('nameAr')} />
               {err('nameAr')}
             </Field>
-            <Field className="min-w-0" data-invalid={errors.nameEn ? true : undefined}>
+            <Field className="min-w-0" data-tour="branch-name-en" data-invalid={errors.nameEn ? true : undefined}>
               <FieldLabel htmlFor={`${uid}-nameEn`}>{t('nameEn')}</FieldLabel>
               <Input id={`${uid}-nameEn`} dir="ltr" lang="en" className="text-start" value={form.nameEn} maxLength={80} disabled={off} onChange={(e) => set({ nameEn: e.target.value })} {...inv('nameEn')} />
               {err('nameEn')}
             </Field>
           </div>
           <div className="grid grid-cols-2 gap-3">
-            <Field className="min-w-0" data-invalid={errors.cityKey ? true : undefined}>
+            <Field className="min-w-0" data-tour="branch-city" data-invalid={errors.cityKey ? true : undefined}>
               <FieldLabel htmlFor={`${uid}-city`}>{t('city')}</FieldLabel>
               <ResponsiveSelect
                 id={`${uid}-city`}
@@ -142,12 +142,12 @@ export function BranchSheet({ open, onOpenChange, row, cities, mainName, readOnl
               />
               {err('cityKey')}
             </Field>
-            <Field className="min-w-0">
+            <Field className="min-w-0" data-tour="branch-district">
               <FieldLabel htmlFor={`${uid}-district`}>{t('district')}</FieldLabel>
               <Input id={`${uid}-district`} value={form.district} maxLength={80} disabled={off} onChange={(e) => set({ district: e.target.value })} />
             </Field>
           </div>
-          <Field data-invalid={errors.phone ? true : undefined}>
+          <Field data-tour="branch-phone" data-invalid={errors.phone ? true : undefined}>
             <FieldLabel htmlFor={`${uid}-phone`}>{t('phone')}</FieldLabel>
             <Input
               id={`${uid}-phone`}
@@ -168,7 +168,7 @@ export function BranchSheet({ open, onOpenChange, row, cities, mainName, readOnl
             </FieldDescription>
             {err('phone')}
           </Field>
-          <Field data-invalid={errors.licence ? true : undefined}>
+          <Field data-tour="branch-licence" data-invalid={errors.licence ? true : undefined}>
             <FieldLabel htmlFor={`${uid}-licence`}>{t('licence')}</FieldLabel>
             <Input
               id={`${uid}-licence`}
@@ -183,7 +183,7 @@ export function BranchSheet({ open, onOpenChange, row, cities, mainName, readOnl
             />
             {err('licence')}
           </Field>
-          <FieldSet className="gap-3">
+          <FieldSet className="gap-3" data-tour="branch-modules">
             <FieldLegend>{t('modules.title')}</FieldLegend>
             <ChoiceRow label={t('modules.bookings')} description={t('modules.bookingsDesc')} checked disabled />
             <ChoiceRow
@@ -216,7 +216,7 @@ export function BranchSheet({ open, onOpenChange, row, cities, mainName, readOnl
             </Button>
           </ResponsiveDialogClose>
           <ReadOnlyTip reason={readOnly ? ts('readOnlyTip') : null} label={edit ? t('editSubmit') : t('submit')} className="*:w-full">
-            <Button onClick={submit} disabled={off} loading={pending}>
+            <Button data-tour="branch-submit" onClick={submit} disabled={off} loading={pending}>
               {edit ? t('editSubmit') : t('submit')}
             </Button>
           </ReadOnlyTip>

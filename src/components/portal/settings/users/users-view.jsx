@@ -31,7 +31,7 @@ const STATUS = {
   paused: { key: 'paused', tone: 'destructive' },
 }
 
-function RowMenu({ row, onEdit, onPause, actions }) {
+function RowMenu({ row, onEdit, onPause, actions, tour }) {
   const t = useTranslations('settings')
   const tm = useTranslations('settings.menus.user')
   const te = useTranslations('settings.errors')
@@ -48,24 +48,24 @@ function RowMenu({ row, onEdit, onPause, actions }) {
       label
     )
   const editR = reason(row.can.edit)
-  const items = [{ key: 'edit', label: withReason(tm('editRoleBranches'), editR), icon: 'edit-2', disabled: Boolean(editR), onSelect: onEdit }]
+  const items = [{ key: 'edit', label: withReason(tm('editRoleBranches'), editR), icon: 'edit-2', disabled: Boolean(editR), tour: tour === 'staff-invited-menu' ? 'staff-edit' : undefined, onSelect: onEdit }]
   if (row.status === 'invited' || row.status === 'expired') {
     const r = reason(row.can.resend)
-    items.push({ key: 'resend', label: withReason(tm('resendInvite'), r), icon: 'send-2', disabled: Boolean(r), onSelect: () => actions.resend(row) })
+    items.push({ key: 'resend', label: withReason(tm('resendInvite'), r), icon: 'send-2', disabled: Boolean(r), tour: tour === 'staff-invited-menu' ? 'staff-resend' : undefined, onSelect: () => actions.resend(row) })
   }
   if (row.status === 'paused') {
     const r = reason(row.can.resume)
-    items.push({ key: 'restore', label: withReason(tm('restoreAccess'), r), icon: 'unlock', disabled: Boolean(r), onSelect: () => actions.restore(row) })
+    items.push({ key: 'restore', label: withReason(tm('restoreAccess'), r), icon: 'unlock', disabled: Boolean(r), tour: tour === 'staff-paused-menu' ? 'staff-restore' : undefined, onSelect: () => actions.restore(row) })
   } else if (row.status === 'active') {
     // Not self, not the last all-branch admin (409 lastAdmin), else the reason.
     const r = row.can.pause ? null : row.self ? te('self') : row.can.edit ? te('lastAdmin') : t('readOnlyTip')
-    items.push({ key: 'pause', label: withReason(tm('pauseAccess'), r), icon: 'lock', variant: 'destructive', disabled: Boolean(r), onSelect: onPause })
+    items.push({ key: 'pause', label: withReason(tm('pauseAccess'), r), icon: 'lock', variant: 'destructive', disabled: Boolean(r), tour: tour === 'staff-active-menu' ? 'staff-pause' : undefined, onSelect: onPause })
   }
   return (
     <ResponsiveMenu
       title={t('users.rowMenu', { name })}
       trigger={
-        <Button variant="outline" size="icon-sm" aria-label={t('users.rowMenu', { name })} className="relative z-10">
+        <Button variant="outline" size="icon-sm" aria-label={t('users.rowMenu', { name })} data-tour={tour} className="relative z-10">
           <Icon name="more" size={16} />
         </Button>
       }
@@ -83,6 +83,13 @@ export function UsersView({ data }) {
   const [overlay, setOverlay] = React.useState(null)
   const { stats, rows, rights } = data
   const row = overlay?.id ? rows.find((r) => r.id === overlay.id) : null
+  // V1.4 tour anchors: the first invited user (edit / resend), the last user who can be paused, the first paused one.
+  const tourRow = {
+    invited: rows.find((r) => (r.status === 'invited' || r.status === 'expired') && r.can.edit)?.id,
+    active: rows.findLast((r) => r.status === 'active' && r.can.pause)?.id,
+    paused: rows.find((r) => r.status === 'paused' && r.can.resume)?.id,
+  }
+  const tourOf = (r) => (r.id === tourRow.invited ? 'staff-invited-menu' : r.id === tourRow.active ? 'staff-active-menu' : r.id === tourRow.paused ? 'staff-paused-menu' : undefined)
   const branchesOf = (ids) =>
     ids === 'all'
       ? t('branchesAll')
@@ -161,7 +168,7 @@ export function UsersView({ data }) {
         <DataTable
           columns={columns}
           rows={rows}
-          rowActions={(r) => <RowMenu row={r} actions={actions} onEdit={() => setOverlay({ kind: 'edit', id: r.id })} onPause={() => setOverlay({ kind: 'pause', id: r.id })} />}
+          rowActions={(r) => <RowMenu row={r} tour={tourOf(r)} actions={actions} onEdit={() => setOverlay({ kind: 'edit', id: r.id })} onPause={() => setOverlay({ kind: 'pause', id: r.id })} />}
           cellClassName="h-[69px]"
           caption={t('caption')}
         />

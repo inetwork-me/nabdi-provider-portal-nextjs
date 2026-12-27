@@ -112,11 +112,11 @@ function RowMenu({ row, canPause, onEdit, onPause, onResume, tour }) {
           </Button>
         }
         items={[
-          { key: 'edit', label: tm('edit'), icon: 'edit-2', onSelect: onEdit },
-          { key: 'hours', label: tm('hours'), icon: 'clock', onSelect: () => router.push(`/schedule?branch=${row.id}`) },
+          { key: 'edit', label: tm('edit'), icon: 'edit-2', tour: tour && 'branch-menu-edit', onSelect: onEdit },
+          { key: 'hours', label: tm('hours'), icon: 'clock', tour: tour && 'branch-menu-hours', onSelect: () => router.push(`/schedule?branch=${row.id}`) },
           paused
-            ? { key: 'resume', label: withReason(tsh('resume'), pauseReason), icon: 'refresh', disabled: Boolean(pauseReason), onSelect: onResume }
-            : { key: 'pause', label: withReason(tm('pauseBookings'), pauseReason), icon: 'timer-1', disabled: Boolean(pauseReason), onSelect: onPause },
+            ? { key: 'resume', label: withReason(tsh('resume'), pauseReason), icon: 'refresh', disabled: Boolean(pauseReason), tour: tour && 'branch-menu-resume', onSelect: onResume }
+            : { key: 'pause', label: withReason(tm('pauseBookings'), pauseReason), icon: 'timer-1', disabled: Boolean(pauseReason), tour: tour && 'branch-menu-pause', onSelect: onPause },
         ]}
       />
     </span>

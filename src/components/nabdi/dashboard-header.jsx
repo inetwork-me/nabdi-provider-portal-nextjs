@@ -123,7 +123,7 @@ export function DashboardHeader({
 
       {statusSlot}
 
-      <div className="w-[280px] shrink-0 max-lg:hidden">
+      <div className="w-[280px] shrink-0 max-lg:hidden" data-tour="header-search">
         <SearchInput
           placeholder={searchPlaceholder ?? t('search')}
           value={query}

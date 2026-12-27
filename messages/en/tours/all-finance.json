@@ -1,1 +1,338 @@
-{}
+{
+  "settlement-overview": {
+    "title": "Read the Settlements page",
+    "summary": "See the settlement numbers and how patients pay, open every week and go back to the last 6.",
+    "done": "You know what is paid today, what is being collected, how patients pay and where to find every older settlement.",
+    "steps": {
+      "stats": {
+        "title": "Settlement numbers",
+        "text": "What is paid today, what is collecting this week, what is held for finished visits and the refunds of the last 30 days. Press \"Next\"."
+      },
+      "collect": {
+        "title": "How patients pay",
+        "text": "MyFatoorah, Tamara and cash at the clinic, with the state of each. Press \"Next\"."
+      },
+      "all": {
+        "title": "All settlements",
+        "text": "Press \"All settlements\" to see every week, not only the last 6."
+      },
+      "weeks": {
+        "title": "Every week",
+        "text": "The list now holds every week; move between pages below it. Press \"Next\"."
+      },
+      "recent": {
+        "title": "Back to the last 6",
+        "text": "Press \"Last 6 weeks\" to go back to the short list."
+      }
+    }
+  },
+  "settlement-detail": {
+    "title": "Open a week's settlement",
+    "summary": "Open a closed week, read its numbers and transfer steps, and download its PDF.",
+    "done": "You opened a week's settlement, saw how the net is worked out and where the transfer is, and downloaded its PDF.",
+    "steps": {
+      "open": {
+        "title": "Open a week",
+        "text": "Press this week to open its settlement.",
+        "missing": "There is no closed week right now, but this is where you open any week. Press \"Next\" to go on."
+      },
+      "stats": {
+        "title": "The week's numbers",
+        "text": "Sessions value, commission and fees, refunds and your net. Press \"Next\"."
+      },
+      "lines": {
+        "title": "Sessions in this settlement",
+        "text": "Every session in this settlement: patient, service, value and net. Press \"Next\"."
+      },
+      "breakdown": {
+        "title": "How your net is worked out",
+        "text": "The net line by line, with the VAT on the commission and fees. Press \"Next\"."
+      },
+      "transfer": {
+        "title": "Transfer",
+        "text": "Where this week's transfer is, step by step. Press \"Next\"."
+      },
+      "pdf": {
+        "title": "Download the statement",
+        "text": "Press \"Download PDF\" to open this week's statement to print or save.",
+        "missing": "You can't download this statement right now, but \"Download PDF\" does it. Press \"Next\" to go on."
+      },
+      "invoice": {
+        "title": "A session's invoice",
+        "text": "Press any session to open its invoice.",
+        "missing": "No session here has an invoice right now. Press \"Next\" to go on."
+      }
+    }
+  },
+  "invoices-search": {
+    "title": "Search and filter invoices",
+    "summary": "Search for an invoice, change the period, status and payment method, then clear the filters.",
+    "done": "You searched and filtered the invoices and cleared the filters. The list is back as it was.",
+    "steps": {
+      "search": {
+        "title": "Search",
+        "text": "Type an invoice number or a patient name, for example \"INV\". Then press \"Next\"."
+      },
+      "range": {
+        "title": "Period",
+        "text": "Pick another period, like \"Last 30 days\"."
+      },
+      "status": {
+        "title": "Status",
+        "text": "Pick a status, like \"Paid\"."
+      },
+      "method": {
+        "title": "Payment method",
+        "text": "Pick a payment method, like \"mada\"."
+      },
+      "reset": {
+        "title": "Clear the filters",
+        "text": "Press \"Clear filters\" to bring back the whole list."
+      }
+    }
+  },
+  "invoice-send-row": {
+    "title": "Send an invoice from the list",
+    "summary": "Send the newest invoice to the patient from the send button on its row. The tour really sends it on the demo data.",
+    "done": "You sent the invoice to the patient on the channels you picked; it shows under \"Sent to patient\".",
+    "steps": {
+      "send": {
+        "title": "Send button",
+        "text": "Press the send button on the first row. The tour really sends the invoice on the demo data.",
+        "missing": "There are no invoices here right now, but the row's send button sends one. Press \"Next\" to go on."
+      },
+      "channels": {
+        "title": "Channels",
+        "text": "Tick at least one channel: SMS, WhatsApp, email or printed, never the app alone. Ones already used start unticked. Then press \"Next\"."
+      },
+      "confirm": {
+        "title": "Send it",
+        "text": "Press \"Send\" to send the invoice to the patient."
+      }
+    }
+  },
+  "invoice-pdf-row": {
+    "title": "Download an invoice PDF from the list",
+    "summary": "From the row's ⋯ menu, download the invoice as PDF and open it.",
+    "done": "You downloaded the invoice as PDF from the ⋯ menu and opened it from the same menu.",
+    "steps": {
+      "more": {
+        "title": "⋯ menu",
+        "text": "Press ⋯ on the first row.",
+        "missing": "There are no invoices here right now, but the row's ⋯ downloads one. Press \"Next\" to go on."
+      },
+      "pdf": {
+        "title": "Download PDF",
+        "text": "Press \"Download PDF\". The A4 invoice opens, ready to print or save."
+      },
+      "again": {
+        "title": "⋯ again",
+        "text": "Press ⋯ again."
+      },
+      "open": {
+        "title": "Open the invoice",
+        "text": "Press \"Open invoice\" to see it in full."
+      }
+    }
+  },
+  "invoice-detail": {
+    "title": "Read and print an invoice",
+    "summary": "Open an invoice, see what you receive from it, and print it or download it as PDF.",
+    "done": "You opened the invoice, saw what you receive after the commission and fees, and printed and downloaded it.",
+    "steps": {
+      "open": {
+        "title": "Open the invoice",
+        "text": "Press the first invoice to open it.",
+        "missing": "There are no invoices here right now, but this is where you open one. Press \"Next\" to go on."
+      },
+      "payment": {
+        "title": "Payment",
+        "text": "The method and transaction, the commission and fees with their VAT, and what \"You receive\". Press \"Next\"."
+      },
+      "print": {
+        "title": "Print",
+        "text": "Press \"Print\" to open the A4 invoice for printing."
+      },
+      "pdf": {
+        "title": "Download PDF",
+        "text": "Press \"Download PDF\" to save it as a file."
+      }
+    }
+  },
+  "invoice-send-dialog": {
+    "title": "Send an invoice from its page",
+    "summary": "From \"Send to patient\" above the invoice, pick the channels and send it. The tour really sends it on the demo data.",
+    "done": "You sent the invoice to the patient from its page; the send is added to the invoice.",
+    "steps": {
+      "open": {
+        "title": "Open the invoice",
+        "text": "Press the first invoice. The tour really sends it on the demo data.",
+        "missing": "There are no invoices here right now, but this is where you open and send one. Press \"Next\" to go on."
+      },
+      "send": {
+        "title": "Send to patient",
+        "text": "Press \"Send to patient\".",
+        "missing": "You can't send this invoice right now, but \"Send to patient\" does it. Press \"Next\" to go on."
+      },
+      "channels": {
+        "title": "Channels",
+        "text": "Tick at least one channel: SMS, WhatsApp, email or printed, never the app alone. Ones already used start unticked. Then press \"Next\"."
+      },
+      "confirm": {
+        "title": "Send it",
+        "text": "Press \"Send\"."
+      }
+    }
+  },
+  "refund-full-row": {
+    "title": "Refund a whole invoice",
+    "summary": "From the row's ⋯ menu, refund the full amount. The tour really refunds it on the demo data.",
+    "done": "You refunded the whole invoice: the money goes back to the patient, your net drops by it, and the patient was told.",
+    "steps": {
+      "more": {
+        "title": "⋯ menu",
+        "text": "Press ⋯ on the first row. The tour really refunds on the demo data.",
+        "missing": "There are no invoices here right now, but the row's ⋯ refunds one. Press \"Next\" to go on."
+      },
+      "refund": {
+        "title": "Refund",
+        "text": "Press \"Refund\".",
+        "missing": "Nothing is left to refund on this invoice, but \"Refund\" does it. Press \"Next\" to go on."
+      },
+      "kind": {
+        "title": "What are you refunding?",
+        "text": "Make sure \"The full amount\" is picked, then press \"Next\"."
+      },
+      "reason": {
+        "title": "Reason",
+        "text": "Pick the reason for the refund."
+      },
+      "confirm": {
+        "title": "Confirm",
+        "text": "Check how much comes off your net, and press \"Confirm refund\"."
+      }
+    }
+  },
+  "refund-decline": {
+    "title": "Decline a refund request",
+    "summary": "Decline a patient's refund request with a reason and a message. The tour really declines it on the demo data.",
+    "done": "You declined the request and we sent your message to the patient. If they dispute it, Nabdi reviews it within 2 working days.",
+    "steps": {
+      "request": {
+        "title": "A refund request",
+        "text": "Each request has the patient, the amount and the reason. The tour really declines one on the demo data. Press \"Next\".",
+        "missing": "There are no refund requests right now. When a patient asks, it shows here. Press \"Next\" to go on."
+      },
+      "decline": {
+        "title": "Decline",
+        "text": "Press \"Decline\".",
+        "missing": "No request is waiting for you right now, but this is where you press \"Decline\". Press \"Next\" to go on."
+      },
+      "reason": {
+        "title": "Reason",
+        "text": "Pick the reason, like \"The service was fully delivered\"."
+      },
+      "message": {
+        "title": "Message to the patient",
+        "text": "Tell the patient clearly why you declined. Then press \"Next\"."
+      },
+      "confirm": {
+        "title": "Confirm",
+        "text": "Press \"Decline request\"."
+      }
+    }
+  },
+  "payments-list": {
+    "title": "Check payment transactions",
+    "summary": "Read the payments and refunds, change the period, and open a transaction's invoice.",
+    "done": "You saw the payment transactions for another period and opened the invoice behind one.",
+    "steps": {
+      "table": {
+        "title": "Payment transactions",
+        "text": "Every payment and refund: patient, invoice, amount, method and status. Press \"Next\"."
+      },
+      "range": {
+        "title": "Period",
+        "text": "Pick another period for the transactions."
+      },
+      "open": {
+        "title": "Open the invoice",
+        "text": "Press the invoice number on any row to open it.",
+        "missing": "No transaction in this period has an invoice. Press \"Next\" to go on."
+      }
+    }
+  },
+  "statement-card": {
+    "title": "Download a statement from its card",
+    "summary": "Download a one-format statement in one press, and another as Excel from its dialog.",
+    "done": "You downloaded a statement in one press, and another as Excel from the \"Download statement\" dialog.",
+    "steps": {
+      "direct": {
+        "title": "One format",
+        "text": "This statement has one format: press \"Download\" and it downloads at once."
+      },
+      "dialog": {
+        "title": "Two formats",
+        "text": "This one has PDF and Excel: press \"Download\" to choose."
+      },
+      "format": {
+        "title": "Format",
+        "text": "Pick \"Excel\" or \"PDF\", then press \"Next\"."
+      },
+      "download": {
+        "title": "Download it",
+        "text": "Press \"Download\"."
+      }
+    }
+  },
+  "statement-custom": {
+    "title": "Download a statement for a period and branch",
+    "summary": "From \"Download statement\" on any Finance tab, pick the type, period, branch and format.",
+    "done": "You downloaded a statement for the type and branch you picked. It works from every Finance tab.",
+    "steps": {
+      "open": {
+        "title": "Download statement",
+        "text": "Press \"Download statement\"."
+      },
+      "type": {
+        "title": "Statement type",
+        "text": "Pick the statement type."
+      },
+      "period": {
+        "title": "Period",
+        "text": "\"From date\" and \"To date\" are Hijri, at most a year and never after today. Keep them as they are. Press \"Next\"."
+      },
+      "branch": {
+        "title": "Branch",
+        "text": "Pick one branch, or keep \"All branches\"."
+      },
+      "format": {
+        "title": "Format",
+        "text": "PDF to print, Excel for the numbers. Press \"Next\"."
+      },
+      "download": {
+        "title": "Download it",
+        "text": "Press \"Download\"."
+      }
+    }
+  },
+  "revenue-charts": {
+    "title": "Read your revenue",
+    "summary": "See revenue by service and by booking channel, for another month.",
+    "done": "You know where your revenue comes from: which services and which booking channels, for any month.",
+    "steps": {
+      "services": {
+        "title": "By service",
+        "text": "What each service group brought in this month. Press \"Next\"."
+      },
+      "month": {
+        "title": "Another month",
+        "text": "Pick another month from the list next to the title."
+      },
+      "channels": {
+        "title": "By booking channel",
+        "text": "Nabdi, online booking and walk-ins, for the same month. Press \"Next\"."
+      }
+    }
+  }
+}

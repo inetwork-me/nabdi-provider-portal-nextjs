@@ -104,7 +104,7 @@ function RequestCard({ rq, canRefund, focused = false, onApprove, onDecline, tou
   const caption = useCaption()
   const awaiting = rq.display === 'awaiting'
   const decline = (
-    <Button variant="outline" size="sm" onClick={() => onDecline(rq)} disabled={!canRefund} tabIndex={canRefund ? undefined : -1}>
+    <Button variant="outline" size="sm" data-tour={tour ? 'refund-decline' : undefined} onClick={() => onDecline(rq)} disabled={!canRefund} tabIndex={canRefund ? undefined : -1}>
       {t('decline')}
     </Button>
   )
@@ -227,11 +227,11 @@ function Transactions({ data, range, ranges }) {
   ]
 
   return (
-    <Card className={cn('gap-0 overflow-hidden p-0 md:p-0 transition-opacity', pending && 'opacity-60')} aria-busy={pending || undefined}>
+    <Card data-tour="payments-table" className={cn('gap-0 overflow-hidden p-0 md:p-0 transition-opacity', pending && 'opacity-60')} aria-busy={pending || undefined}>
       <div className="flex items-center justify-between gap-4 px-5 py-4">
         <h2 className="type-title text-foreground">{t('title')}</h2>
         <Select value={range} onValueChange={(v) => go({ range: v })}>
-          <SelectTrigger aria-label={t('periodLabel')} className="w-[160px]">
+          <SelectTrigger aria-label={t('periodLabel')} className="w-[160px]" data-tour="payments-range">
             <SelectValue />
           </SelectTrigger>
           <SelectContent>

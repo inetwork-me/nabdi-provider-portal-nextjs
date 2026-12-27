@@ -107,7 +107,7 @@ export function ClinicSheet({ open, onOpenChange, row, branch, doctors, specialt
           <ResponsiveDialogDescription>{pick(branch?.name, locale)}</ResponsiveDialogDescription>
         </ResponsiveDialogHeader>
         <ResponsiveDialogBody className="gap-4">
-          <Field data-invalid={errors.specialtyCode ? true : undefined}>
+          <Field data-tour="clinic-specialty" data-invalid={errors.specialtyCode ? true : undefined}>
             <FieldLabel htmlFor={`${uid}-spec`}>{t('specialty')}</FieldLabel>
             <ResponsiveSelect
               id={`${uid}-spec`}
@@ -123,7 +123,7 @@ export function ClinicSheet({ open, onOpenChange, row, branch, doctors, specialt
             <FieldDescription className="type-caption">{t('specialtyHelp', { count: specialtyCount })}</FieldDescription>
             {err('specialtyCode')}
           </Field>
-          <Field data-invalid={errors.name ? true : undefined}>
+          <Field data-tour="clinic-name" data-invalid={errors.name ? true : undefined}>
             <FieldLabel htmlFor={`${uid}-name`}>{t('name')}</FieldLabel>
             <Input
               id={`${uid}-name`}
@@ -139,7 +139,7 @@ export function ClinicSheet({ open, onOpenChange, row, branch, doctors, specialt
             />
             {err('name')}
           </Field>
-          <Field>
+          <Field data-tour="clinic-doctors">
             <FieldLabel id={`${uid}-docs-label`}>{t('doctors')}</FieldLabel>
             <MultiSelect
               id={`${uid}-docs`}
@@ -175,7 +175,7 @@ export function ClinicSheet({ open, onOpenChange, row, branch, doctors, specialt
             </Button>
           </ResponsiveDialogClose>
           <ReadOnlyTip reason={readOnly ? ts('readOnlyTip') : null} label={edit ? t('editSubmit') : t('submit')} className="*:w-full">
-            <Button onClick={submit} disabled={off} loading={pending}>
+            <Button data-tour="clinic-submit" onClick={submit} disabled={off} loading={pending}>
               {edit ? t('editSubmit') : t('submit')}
             </Button>
           </ReadOnlyTip>

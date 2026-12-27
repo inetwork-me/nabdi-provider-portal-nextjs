@@ -25,7 +25,7 @@ import { dayMonth, hijriRange } from '../top/format'
 
 const monthLabel = ({ y, m }, locale) => `${hijriMonthName(m, locale)} ${y}`
 
-function DocCard({ type, label, period, badge }) {
+function DocCard({ type, label, period, badge, tour }) {
   const t = useTranslations('finance.statements')
   const stmt = useStatementDialog()
   const two = type.formats.length > 1
@@ -52,7 +52,7 @@ function DocCard({ type, label, period, badge }) {
           {badge.text}
         </Badge>
       )}
-      <Button variant="outline" size="sm" className="mt-auto self-end" onClick={onClick} disabled={!stmt?.canDownload} aria-label={t('downloadAria', { title: label })}>
+      <Button variant="outline" size="sm" data-tour={tour} className="mt-auto self-end" onClick={onClick} disabled={!stmt?.canDownload} aria-label={t('downloadAria', { title: label })}>
         <Icon name="document-download" size={16} />
         {t('download')}
       </Button>
@@ -133,11 +133,11 @@ export function StatementsView({ data, months, month }) {
           with its period) carry it. */}
       <div data-tour="report-range" className="grid grid-cols-2 gap-4 lg:grid-cols-3">
         {docs.map((d) => (
-          <DocCard key={d.type.key} {...d} />
+          <DocCard key={d.type.key} {...d} tour={d === docs.find((x) => x.type.formats.length > 1) ? 'statement-card-dialog' : d === docs.find((x) => x.type.formats.length === 1) ? 'statement-card-direct' : undefined} />
         ))}
       </div>
       <div className="grid gap-4 lg:grid-cols-2">
-        <ChartCard title={t('charts.byService')} rows={byService} months={months} month={month} emptyText={t('charts.empty')} />
+        <ChartCard tour="report-services" title={t('charts.byService')} rows={byService} months={months} month={month} emptyText={t('charts.empty')} />
         <ChartCard tour="report-channels" title={t('charts.byChannel')} rows={byChannel} months={months} month={month} emptyText={t('charts.empty')} />
       </div>
     </div>

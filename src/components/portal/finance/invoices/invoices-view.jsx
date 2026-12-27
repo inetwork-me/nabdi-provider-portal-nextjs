@@ -27,10 +27,10 @@ import { DEFAULT_RANGE, INVOICE_METHODS, INVOICE_STATUSES, invoicesQuery } from 
 import { ltr, useFinanceFormat } from './format'
 import { InvoiceRowActions } from './row-actions'
 
-function FilterSelect({ value, onValueChange, label, options, className }) {
+function FilterSelect({ value, onValueChange, label, options, className, tour }) {
   return (
     <Select value={value} onValueChange={onValueChange}>
-      <SelectTrigger aria-label={label} className={className}>
+      <SelectTrigger aria-label={label} className={className} data-tour={tour}>
         <SelectValue />
       </SelectTrigger>
       <SelectContent>
@@ -144,6 +144,7 @@ export function InvoicesView({ data, filters, rights }) {
   const controls = [
     <FilterSelect
       key="range"
+      tour="invoices-range"
       label={t('rangeLabel')}
       value={filters.range}
       onValueChange={(v) => go({ range: v })}
@@ -152,6 +153,7 @@ export function InvoicesView({ data, filters, rights }) {
     />,
     <FilterSelect
       key="status"
+      tour="invoices-status"
       label={t('statusLabel')}
       value={filters.status}
       onValueChange={(v) => go({ status: v })}
@@ -160,6 +162,7 @@ export function InvoicesView({ data, filters, rights }) {
     />,
     <FilterSelect
       key="method"
+      tour="invoices-method"
       label={t('methodLabel')}
       value={filters.method}
       onValueChange={(v) => go({ method: v })}

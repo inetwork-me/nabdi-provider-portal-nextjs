@@ -95,6 +95,7 @@ function SearchCard({ chips, onSearch, onArticle }) {
     <Card className="gap-4">
       <h2 className="type-h4 text-foreground">{t('title')}</h2>
       <form
+        data-tour="help-search"
         role="search"
         onSubmit={(e) => {
           e.preventDefault()
@@ -123,13 +124,14 @@ function TopicCards({ topics, onTopic }) {
         {t('topics.title')}
       </h2>
       <ul className="grid grid-cols-2 gap-4 md:grid-cols-3 xl:grid-cols-6">
-        {topics.map((tp) => (
+        {topics.map((tp, i) => (
           <li key={tp.key} className="flex">
             <Card className="relative flex-1 gap-4 transition-colors hover:border-primary/40">
               <IconTile icon={tp.icon} />
               <div className="flex flex-col gap-1">
                 <button
                   type="button"
+                  data-tour={i === 0 ? 'help-topic' : undefined}
                   onClick={() => onTopic(tp)}
                   className="text-start type-label text-foreground outline-none after:absolute after:inset-0 after:rounded-xl after:content-[''] focus-visible:after:ring-2 focus-visible:after:ring-ring"
                 >
@@ -187,7 +189,7 @@ function ToursCard({ card }) {
 function FaqCard({ faq, onArticle }) {
   const t = useTranslations('help.faq')
   return (
-    <Card className="h-full min-w-0 gap-0 p-0 md:p-0">
+    <Card className="h-full min-w-0 gap-0 p-0 md:p-0" data-tour="help-faq">
       <h2 className="p-4 pb-3 type-title text-foreground md:p-6 md:pb-3">{t('title')}</h2>
       <Separator />
       <LinkRows className="px-4 md:px-6" items={faq.map((f) => ({ key: f.key, label: t(`items.${f.key}`), onClick: () => onArticle(f.articleId) }))} />
@@ -216,7 +218,7 @@ function ContactCard({ phone, tickets }) {
   const locale = useLocale()
   const support = useSupport()
   return (
-    <Card className="gap-6">
+    <Card className="gap-6" data-tour="help-contact">
       <h2 className="type-title text-foreground">{t('contact.title')}</h2>
       <ul className="grid gap-4 md:grid-cols-3">
         <ChannelBox
@@ -244,7 +246,7 @@ function ContactCard({ phone, tickets }) {
           title={t('contact.ticket.title')}
           desc={t('contact.ticket.desc')}
           action={
-            <Button variant="outline" size="sm" onClick={() => support?.open()}>
+            <Button variant="outline" size="sm" data-tour="help-ticket" onClick={() => support?.open()}>
               {t('contact.ticket.action')}
             </Button>
           }
