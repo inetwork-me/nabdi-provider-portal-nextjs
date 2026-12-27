@@ -68,7 +68,8 @@ export const TOURS = [
     // Sends the newest invoice to the patient straight from the list (a send is recorded).
     steps: [
       { key: 'send', route: '/finance/invoices', target: 'invoice-send', advanceOn: 'click' },
-      { key: 'channels', target: 'send-dialog-channels', advanceOn: 'manual' },
+      // Ticks are the user's: channels already used start unticked (Send stays off until one is ticked).
+      { key: 'channels', target: 'send-dialog-channels', advanceOn: 'input', optional: true },
       { key: 'confirm', target: 'send-dialog-submit', advanceOn: 'gone' },
     ],
   },
@@ -110,7 +111,8 @@ export const TOURS = [
     steps: [
       { key: 'open', route: '/finance/invoices', target: 'invoice-row', advanceOn: 'route', path: '/finance/invoices/:invoice' },
       { key: 'send', target: 'page-primary', advanceOn: 'click' },
-      { key: 'channels', target: 'send-dialog-channels', advanceOn: 'manual' },
+      // Ticks are the user's: channels already used start unticked (Send stays off until one is ticked).
+      { key: 'channels', target: 'send-dialog-channels', advanceOn: 'input', optional: true },
       { key: 'confirm', target: 'send-dialog-submit', advanceOn: 'gone' },
     ],
   },
@@ -124,7 +126,8 @@ export const TOURS = [
     steps: [
       { key: 'more', route: '/finance/invoices', target: 'invoice-more', advanceOn: 'click' },
       { key: 'refund', target: 'invoice-menu-refund', advanceOn: 'click' },
-      { key: 'kind', target: 'refund-kind', advanceOn: 'input' },
+      // «المبلغ كامل» (picked by default unless the invoice was partly refunded before).
+      { key: 'kind', target: 'refund-kind', advanceOn: 'manual' },
       { key: 'reason', target: 'refund-reason', advanceOn: 'input' },
       { key: 'confirm', target: 'refund-confirm', advanceOn: 'gone' },
     ],
@@ -167,7 +170,7 @@ export const TOURS = [
     steps: [
       { key: 'direct', route: '/finance/statements', target: 'statement-card-direct', advanceOn: 'click' },
       { key: 'dialog', target: 'statement-card-dialog', advanceOn: 'click' },
-      { key: 'format', target: 'statement-format', advanceOn: 'input' },
+      { key: 'format', target: 'statement-format', advanceOn: 'manual' },
       { key: 'download', target: 'statement-submit', advanceOn: 'gone' },
     ],
   },
