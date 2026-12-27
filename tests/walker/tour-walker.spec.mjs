@@ -126,7 +126,7 @@ for (const tour of picked) {
           if ((await field.count()) && !(await field.isDisabled())) {
             const cur = await field.inputValue()
             const want = SAMPLE[step.target]
-            const val = typeof want === 'function' ? want({ locale: LOCALE, rnd }) : (want ?? (cur || '10'))
+            const val = typeof want === 'function' ? want({ locale: LOCALE, rnd, url: page.url() }) : (want ?? (cur || '10'))
             await field.fill('')
             await field.pressSequentially(String(val), { delay: 10 })
             await page.waitForTimeout(250)

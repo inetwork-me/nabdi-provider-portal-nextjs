@@ -25,9 +25,12 @@ export function PermissionsView({ data }) {
   const saved = React.useMemo(() => valuesOf(data.groups, (r) => r.values), [data.groups])
   const defaults = React.useMemo(() => valuesOf(data.groups, (r) => ({ ...r.defaults, admin: 'can' })), [data.groups])
   const [draft, setDraft] = React.useState(saved)
-  const [base, setBase] = React.useState(saved)
-  if (base !== saved) {
-    setBase(saved)
+  // Back to the saved values only when they really change (a save): a refresh of the same data (the tour saving its
+  // progress, another tab) must not drop the unsaved cells.
+  const savedKey = JSON.stringify(saved)
+  const [base, setBase] = React.useState(savedKey)
+  if (base !== savedKey) {
+    setBase(savedKey)
     setDraft(saved)
   }
   const changes = {}

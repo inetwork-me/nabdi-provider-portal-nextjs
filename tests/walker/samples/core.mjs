@@ -79,7 +79,7 @@ const pickDate = async ({ page, target, rnd }) => {
 
 /** A route step on the settings side nav: its link at ≥ 1024, the «القسم» Select below. */
 const settingsSection = (key, labels) => async ({ page, locale }) => {
-  const link = vis(page.locator(`[data-tour="settings-nav"] a[href$="/settings/${key}"]`))
+  const link = vis(page.locator(`[data-tour="settings-nav"] a[href$="/settings/${key}"], [data-tour="settings-nav"] a[href$="/settings/${key}/"]`))
   if (await link.count()) return void (await press(link.first()))
   const option = vis(page.locator('[role=listbox] [role=option]')).filter({ hasText: labels[locale] ?? labels.ar })
   if (await option.count()) return void (await press(option.first()))

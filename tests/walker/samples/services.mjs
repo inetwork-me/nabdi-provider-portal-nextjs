@@ -49,8 +49,20 @@ async function pickMulti({ page, target, rnd }) {
 }
 
 export default {
-  // Search boxes (services catalogue / log, reviews): a short piece that matches many rows in both languages.
-  '[data-slot="filter-bar"] input': ({ locale }) => (locale === 'ar' ? 'ال' : 'e'),
+  // change-log search: the first word of the first service on screen (a fixed piece can empty a filtered log).
+  '$step:change-log:search': async ({ page, target, locale }) => {
+    const input = target?.locator('input').first()
+    const box = input && (await input.count()) ? input : target
+    if (!box) return
+    const name = ((await page.locator('main tbody tr td:nth-child(2)').first().textContent().catch(() => '')) ?? '').trim().split(/\s+/)[0]
+    await box.fill('')
+    await box.pressSequentially(name || (locale === 'ar' ? 'ال' : 'e'), { delay: 10 })
+    await page.waitForTimeout(800)
+    const next = page.locator('[data-tour-card]:visible').first().getByRole('button', { name: NEXT })
+    if ((await next.count()) && (await next.last().isEnabled())) await next.last().click().catch(() => {})
+  },
+  // Search boxes: finance (invoice numbers) 'NB'; services catalogue / log, reviews: a short piece that matches many rows.
+  '[data-slot="filter-bar"] input': ({ locale, url = '' }) => (/\/(ar|en)\/finance(\/|$)/.test(url.split('?')[0]) ? 'NB' : locale === 'ar' ? 'ال' : 'e'),
   'service-name': ({ locale, rnd }) => (locale === 'ar' ? `زيارة منزلية تجريبية ${rnd()}` : `Demo home visit ${rnd()}`),
   'service-name-other': ({ locale, rnd }) => (locale === 'ar' ? `Demo home visit ${rnd()}` : `زيارة منزلية تجريبية ${rnd()}`),
   '$step:detail-edit-price:price': newPrice,

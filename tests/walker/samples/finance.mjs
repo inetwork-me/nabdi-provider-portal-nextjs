@@ -21,7 +21,6 @@ export default {
     const next = page.locator('[data-tour-card]:visible').first().getByRole('button', { name: NEXT })
     if (await next.count()) await next.last().click()
   },
-  // Invoices search (FilterBar field) and the refund decline message to the patient.
-  '[data-slot="filter-bar"] input': 'NB',
+  // The refund decline message to the patient (the invoices search value lives in services.mjs, one per selector).
   'decline-message': ({ locale }) => (locale === 'ar' ? 'الجلسة انقدمت كاملة، فما نقدر نرجع المبلغ.' : 'The session was given in full, so we can\'t refund it.'),
 }

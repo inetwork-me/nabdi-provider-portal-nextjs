@@ -4,6 +4,17 @@
 //   '$step:<tour key>:<step key>': async ({ page, target, locale, rnd }) => {}  → do the step yourself (the walker's
 //                                                                              generic press / fill can't), then return
 export default {
+  // permissions-edit: a matrix cell cycles (can → can't → view only → can) on every press, so press it once and wait
+  // for the card to move on; pressing again while the step changes can land back on the default (reset stays off).
+  '$step:permissions-edit:cell': async ({ page, target }) => {
+    const card = page.locator('[data-tour-card]:visible').first()
+    const at = await card.getAttribute('data-tour-step')
+    if (target && !(await target.evaluate((n) => n.dataset.walkerPressed === '1').catch(() => true))) {
+      await target.evaluate((n) => { n.dataset.walkerPressed = '1' })
+      await target.click()
+    }
+    await page.waitForFunction((s) => document.querySelector('[data-tour-card]')?.getAttribute('data-tour-step') !== s, at, { timeout: 5000 }).catch(() => {})
+  },
   // New branch / clinic: unique names (re-runs add more on the same store), a landline and a licence number.
   'branch-name': ({ rnd }) => `فرع التجربة ${rnd()}`,
   'branch-name-en': ({ rnd }) => `Test branch ${rnd()}`,
