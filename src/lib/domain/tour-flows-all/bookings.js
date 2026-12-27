@@ -240,11 +240,13 @@ export const TOURS = [
     // where the details go. Writes a booking.
     steps: [
       { key: 'search', route: '/bookings/new', target: 'booking-patient-search', advanceOn: 'input' },
-      { key: 'patient', target: 'booking-patient-list', advanceOn: 'click' },
+      // The cards, not the list: the list is a two-column grid, and a press between the cards picks nobody (with one
+      // search result the list's middle is that gap). The ring sits on the first card; any card ends the step.
+      { key: 'patient', target: '[data-tour="booking-patient-list"] [role="radio"]', advanceOn: 'click' },
       { key: 'toService', target: 'booking-confirm', advanceOn: 'click' },
-      { key: 'service', target: 'booking-service-list', advanceOn: 'click' },
+      { key: 'service', target: '[data-tour="booking-service-list"] [role="radio"]', advanceOn: 'click' },
       { key: 'toDoctor', target: 'booking-confirm', advanceOn: 'click' },
-      { key: 'doctor', target: 'booking-doctor-list', advanceOn: 'click' },
+      { key: 'doctor', target: '[data-tour="booking-doctor-list"] [role="radio"]', advanceOn: 'click' },
       { key: 'toTime', target: 'booking-confirm', advanceOn: 'click' },
       { key: 'slot', target: '[data-tour="booking-time"] [data-slot="time-slot"]:not([aria-disabled="true"])', advanceOn: 'click' },
       // Explained, not pressed: the time slots are worked out for walk-in, and the server refuses a slot once the
