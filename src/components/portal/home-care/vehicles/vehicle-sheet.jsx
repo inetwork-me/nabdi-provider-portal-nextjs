@@ -248,7 +248,7 @@ function SheetForm({ mode, code, data, defaultBranch, onClose }) {
               options={(branch && !branches.some((b) => b.id === branch.id) ? [branch, ...branches] : branches).map((b) => ({ value: b.id, label: pick(b.name, locale).replace(/^فرع\s+/, '').replace(/\s+branch$/i, '') }))}
             />
           </Field>
-          <Field className="min-w-0">
+          <Field data-tour="vehicle-per-day" className="min-w-0">
             <FieldLabel htmlFor={`${uid}-perday`}>{t('perDay')}</FieldLabel>
             <ResponsiveSelect
               id={`${uid}-perday`}

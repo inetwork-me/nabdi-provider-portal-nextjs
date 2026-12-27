@@ -25,7 +25,7 @@ import { useVisitOverlays } from './visit-overlays'
 
 const LIVE = ['assigned', 'on-the-way']
 
-export function VisitRowMenu({ row, vehicles = false }) {
+export function VisitRowMenu({ row, vehicles = false, tour = false }) {
   const tv = useTranslations('homeCare.visits')
   const to = useTranslations('homeCare.offers')
   const router = useRouter()
@@ -47,16 +47,16 @@ export function VisitRowMenu({ row, vehicles = false }) {
     <ResponsiveMenu
       title={tv('rowMenu', { id: row.id })}
       trigger={
-        <Button variant="outline" size="icon-sm" aria-label={tv('rowMenu', { id: row.id })} className="relative z-10">
+        <Button variant="outline" size="icon-sm" aria-label={tv('rowMenu', { id: row.id })} className="relative z-10" data-tour={tour ? 'visit-row-menu' : undefined}>
           <Icon name="more" size={16} />
         </Button>
       }
       items={[
         { key: 'open', label: tv('menu.open'), icon: 'eye', onSelect: () => router.push(`/home-care/visits/${row.id}`) },
-        canAssign && { key: 'assign', label: tv('menu.assign'), icon: 'user-add', onSelect: () => overlays.assign(row) },
+        canAssign && { key: 'assign', tour: 'hv-assign-item', label: tv('menu.assign'), icon: 'user-add', onSelect: () => overlays.assign(row) },
         !canAssign && { key: 'substitute', label: tv('menu.changePractitioner'), icon: 'arrow-swap-horizontal', disabled: !canSubstitute, onSelect: () => overlays.substitute(row) },
         vehicles && { key: 'vehicle', label: tv('menu.changeVehicle'), icon: 'car', disabled: !canChangeVehicle, onSelect: () => overlays.changeVehicle(row) },
-        { key: 'link', label: tv('menu.sendTracking'), icon: 'send-2', disabled: !canLink || link.pending, onSelect: sendLink },
+        { key: 'link', tour: 'hv-link-item', label: tv('menu.sendTracking'), icon: 'send-2', disabled: !canLink || link.pending, onSelect: sendLink },
         waiting && { key: 'withdraw', tour: 'hv-withdraw-item', label: to('waiting.withdraw'), icon: 'refresh-2', disabled: !canCancel, onSelect: () => overlays.withdraw(row) },
         { key: 'cancel', tour: 'hv-cancel-item', label: waiting ? to('waiting.cancelNow') : tv('menu.cancel'), icon: 'close-circle', variant: 'destructive', disabled: !canCancel, onSelect: () => overlays.cancel(row) },
       ].filter(Boolean)}

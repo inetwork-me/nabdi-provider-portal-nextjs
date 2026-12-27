@@ -131,7 +131,7 @@ function ReorderForm({ code, route, onClose }) {
         <ResponsiveDialogDescription>{t('desc')}</ResponsiveDialogDescription>
       </ResponsiveDialogHeader>
       <ResponsiveDialogBody className="gap-4">
-        <ol data-vaul-no-drag className="flex flex-col overflow-hidden rounded-xl border border-border" onPointerMove={onPointerMove} onPointerUp={onPointerUp} onPointerCancel={onPointerUp}>
+        <ol data-tour="reorder-list" data-vaul-no-drag className="flex flex-col overflow-hidden rounded-xl border border-border" onPointerMove={onPointerMove} onPointerUp={onPointerUp} onPointerCancel={onPointerUp}>
           {order.map((id, i) => {
             const r = byId.get(id)
             if (!r) return null
@@ -187,7 +187,7 @@ function ReorderForm({ code, route, onClose }) {
             {t('cancel')}
           </Button>
         </ResponsiveDialogClose>
-        <Button onClick={submit} disabled={pending || !changed} loading={pending}>
+        <Button data-tour="reorder-save" onClick={submit} disabled={pending || !changed} loading={pending}>
           {t('submit')}
         </Button>
       </ResponsiveDialogFooter>

@@ -94,10 +94,10 @@ export function PlanCard({ row, today }) {
   )
 }
 
-function FilterSelect({ value, onValueChange, label, options, className }) {
+function FilterSelect({ value, onValueChange, label, options, className, tour }) {
   return (
     <Select value={value} onValueChange={onValueChange}>
-      <SelectTrigger aria-label={label} className={className}>
+      <SelectTrigger aria-label={label} className={className} data-tour={tour}>
         <SelectValue />
       </SelectTrigger>
       <SelectContent>
@@ -144,8 +144,9 @@ export function PlansView({ data, filters, today }) {
   return (
     <div className={cn('flex min-w-0 flex-col gap-6 transition-opacity', pending && 'opacity-60')} aria-busy={pending || undefined}>
       <div className="flex items-center gap-3">
-        <SearchInput className="min-w-0 flex-1" shortcut={false} value={draft ?? filters.q} onChange={onSearch} placeholder={tl('search')} aria-label={tl('search')} />
+        <SearchInput data-tour="plans-search" className="min-w-0 flex-1" shortcut={false} value={draft ?? filters.q} onChange={onSearch} placeholder={tl('search')} aria-label={tl('search')} />
         <FilterSelect
+          tour="plans-status"
           label={tl('statusLabel')}
           value={filters.status}
           onValueChange={(v) => go({ status: v })}

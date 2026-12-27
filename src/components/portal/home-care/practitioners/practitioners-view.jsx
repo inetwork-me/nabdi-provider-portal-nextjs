@@ -66,7 +66,7 @@ export function PractitionersTop({ onAdd }) {
   )
 }
 
-function RowMenu({ row, onOpen, onEdit, onPause, onResume }) {
+function RowMenu({ row, onOpen, onEdit, onPause, onResume, tour = false }) {
   const t = useTranslations('homeCare.practitioners')
   const tc = useTranslations('common.errors')
   const locale = useLocale()
@@ -90,20 +90,22 @@ function RowMenu({ row, onOpen, onEdit, onPause, onResume }) {
       <ResponsiveMenu
         title={t('rowMenu', { name })}
         trigger={
-          <Button variant="outline" size="icon-sm" aria-label={t('rowMenu', { name })} className="relative z-10">
+          <Button variant="outline" size="icon-sm" aria-label={t('rowMenu', { name })} className="relative z-10" data-tour={tour ? 'prac-row-menu' : undefined}>
             <Icon name="more" size={16} />
           </Button>
         }
         items={[
-          { key: 'open', label: t('menu.open'), icon: 'eye', onSelect: onOpen },
+          { key: 'open', tour: 'prac-open-item', label: t('menu.open'), icon: 'eye', onSelect: onOpen },
           {
             key: 'edit',
+            tour: 'prac-edit-item',
             label: t('menu.edit'),
             icon: 'edit-2',
             onSelect: onEdit,
           },
           {
             key: 'schedule',
+            tour: 'prac-schedule-item',
             label: withReason(t('menu.schedule'), scheduleReason),
             icon: 'calendar-1',
             disabled: Boolean(scheduleReason),
@@ -112,12 +114,14 @@ function RowMenu({ row, onOpen, onEdit, onPause, onResume }) {
           row.paused
             ? {
                 key: 'resume',
+                tour: 'prac-resume-item',
                 label: t('menu.resume'),
                 icon: 'refresh',
                 onSelect: onResume,
               }
             : {
                 key: 'pause',
+                tour: 'prac-pause-item',
                 label: t('menu.pause'),
                 icon: 'minus-cirlce',
                 onSelect: onPause,
@@ -128,10 +132,10 @@ function RowMenu({ row, onOpen, onEdit, onPause, onResume }) {
   )
 }
 
-function RoleSelect({ value, onValueChange, options, label, className }) {
+function RoleSelect({ value, onValueChange, options, label, className, tour }) {
   return (
     <Select value={value} onValueChange={onValueChange}>
-      <SelectTrigger aria-label={label} className={className}>
+      <SelectTrigger aria-label={label} className={className} data-tour={tour}>
         <SelectValue />
       </SelectTrigger>
       <SelectContent>
@@ -311,6 +315,7 @@ export function PractitionersView({ data, options, branchNames, defaultBranch })
           controls={[
             <RoleSelect
               key="role"
+              tour="prac-role-filter"
               label={tp('roleLabel')}
               value={data.profession}
               onValueChange={(v) => go({ profession: v })}
@@ -330,6 +335,7 @@ export function PractitionersView({ data, options, branchNames, defaultBranch })
           rowActions={(r) => (
             <RowMenu
               row={r}
+              tour={r.id === firstId}
               onOpen={() => setOverlay({ kind: 'sheet', id: r.id })}
               onEdit={() => setOverlay({ kind: 'edit', id: r.id })}
               onPause={() => setOverlay({ kind: 'pause', id: r.id })}

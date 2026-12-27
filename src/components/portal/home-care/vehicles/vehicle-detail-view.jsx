@@ -123,7 +123,7 @@ function HeaderCard({ detail }) {
   const v = detail.vehicle
   const branch = pick(v.branch?.name, locale)
   return (
-    <Card className="gap-6 p-6 max-md:p-5">
+    <Card data-tour="vehicle-header" className="gap-6 p-6 max-md:p-5">
       <div className="flex flex-wrap items-start justify-between gap-4">
         <div className="flex min-w-0 flex-wrap items-center gap-4">
           {v.plate && <Plate number={v.plate.number} letters={v.plate.letters} lettersLatin={v.plate.latin} />}
@@ -294,11 +294,11 @@ function RouteCard({ detail, on }) {
   const driver = detail.crew.find((c) => c.drives && !c.onLeave) ?? detail.crew.find((c) => !c.onLeave)
   const firstOpen = detail.route.find((r) => !r.doneAt && r.eta)?.visitId
   return (
-    <Card className="gap-0 overflow-hidden p-0 md:p-0">
+    <Card data-tour="vehicle-route" className="gap-0 overflow-hidden p-0 md:p-0">
       <div className="flex min-h-16 items-center justify-between gap-4 border-b px-6 py-4 max-md:px-4">
         <h2 className="type-h4 text-foreground">{t('route.title')}</h2>
         {manage && (
-          <Button variant="outline" size="sm" onClick={on.reorder} disabled={!detail.rights.reorder} className="max-md:h-11">
+          <Button data-tour="vehicle-reorder" variant="outline" size="sm" onClick={on.reorder} disabled={!detail.rights.reorder} className="max-md:h-11">
             <Icon name="sort" size={16} />
             {t('menu.reorder')}
           </Button>
@@ -326,7 +326,7 @@ function MapCard({ detail }) {
     name: p.name ? pick(p.name, locale) : undefined,
   }))
   return (
-    <Card className="gap-4 p-6 max-md:p-4">
+    <Card data-tour="vehicle-map" className="gap-4 p-6 max-md:p-4">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <h2 className="type-h4 text-foreground">{t('title')}</h2>
         {detail.map.source && (
@@ -420,7 +420,7 @@ function InfoCard({ detail }) {
   ].filter(Boolean)
   const w = detail.dueWarning
   return (
-    <Card className="gap-4 p-6 max-md:p-5">
+    <Card data-tour="vehicle-info" className="gap-4 p-6 max-md:p-5">
       <h2 className="type-h4 text-foreground">{t('title')}</h2>
       <dl className="flex flex-col gap-3">
         {rows.map((r) => (

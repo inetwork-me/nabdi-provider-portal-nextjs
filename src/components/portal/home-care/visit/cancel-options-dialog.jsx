@@ -410,7 +410,7 @@ export function VisitCancelOptionsDialog({ visit, open, onOpenChange, mode = 'ch
 
           {!isSuggest && (data || cancelNow) && !data?.error && (
             <>
-              <Field className="gap-1.5" data-invalid={err === 'reason' ? true : undefined}>
+              <Field data-tour="visit-cancel-reason" className="gap-1.5" data-invalid={err === 'reason' ? true : undefined}>
                 <FieldLabel htmlFor={`${id}-reason`}>{td('reasonLabel')}</FieldLabel>
                 <ResponsiveSelect
                   id={`${id}-reason`}

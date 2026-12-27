@@ -347,7 +347,7 @@ export function MessageDialog({ visit, open, onOpenChange, onDone }) {
           <ResponsiveDialogDescription>{td('desc', { sex: sexOf(prac) })}</ResponsiveDialogDescription>
         </ResponsiveDialogHeader>
         <ResponsiveDialogBody className="gap-4">
-          <Field data-invalid={err ? true : undefined}>
+          <Field data-tour="message-text" data-invalid={err ? true : undefined}>
             <FieldLabel htmlFor={`${id}-text`}>{td('field')}</FieldLabel>
             <Textarea
               id={`${id}-text`}
@@ -374,7 +374,7 @@ export function MessageDialog({ visit, open, onOpenChange, onDone }) {
               {td('cancel')}
             </Button>
           </ResponsiveDialogClose>
-          <Button onClick={submit} disabled={pending} loading={pending}>
+          <Button data-tour="message-send" onClick={submit} disabled={pending} loading={pending}>
             {td('send')}
           </Button>
         </ResponsiveDialogFooter>

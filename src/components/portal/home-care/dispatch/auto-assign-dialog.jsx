@@ -75,7 +75,7 @@ export function AutoAssignDialog({ open, onClose }) {
             {state.status === 'ready' ? td('desc', { n: total, m: String(total) }) : td('listLabel')}
           </ResponsiveDialogDescription>
         </ResponsiveDialogHeader>
-        <ResponsiveDialogBody className="gap-3" aria-busy={state.status === 'loading' || undefined}>
+        <ResponsiveDialogBody data-tour="auto-assign-preview" className="gap-3" aria-busy={state.status === 'loading' || undefined}>
           {state.status === 'loading' && (
             <div className="flex flex-col gap-3 rounded-lg border border-border px-4 py-3" role="status">
               {Array.from({ length: 3 }, (_, i) => (
@@ -141,7 +141,7 @@ export function AutoAssignDialog({ open, onClose }) {
               {t('actions.cancel')}
             </Button>
           </ResponsiveDialogClose>
-          <Button onClick={submit} loading={pending} disabled={!ready}>
+          <Button data-tour="auto-assign-confirm" onClick={submit} loading={pending} disabled={!ready}>
             {td('submit')}
           </Button>
         </ResponsiveDialogFooter>

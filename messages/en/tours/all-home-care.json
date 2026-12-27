@@ -1,1 +1,310 @@
-{}
+{
+  "auto-assign": {
+    "title": "Auto-assign today's visits",
+    "summary": "Assign every waiting visit at once by distance and each practitioner's load, and check the plan before you confirm it.",
+    "done": "The waiting visits went to practitioners and their vehicles, moved to \"Assigned visits today\", and each patient was told.",
+    "steps": {
+      "awaiting": { "title": "Waiting visits", "text": "These are today's visits with no practitioner yet. This tour really assigns them on the demo data. Press \"Next\"." },
+      "open": { "title": "Auto-assign", "text": "Press \"Auto-assign\" to get a suggested assignment for every waiting visit.", "missing": "No visits are waiting right now, so the button is off. It works as soon as a new visit comes in. Press \"Next\" to go on." },
+      "preview": { "title": "Check the plan", "text": "Each visit with the practitioner and vehicle we suggest. A visit nobody can take shows here with the reason. Press \"Next\"." },
+      "confirm": { "title": "Confirm", "text": "If the plan works for you, press \"Assign all\". You can still change any visit later." },
+      "assigned": { "title": "Assigned", "text": "The visits you assigned are here with the rest of today's visits. Press \"Next\"." }
+    }
+  },
+  "coverage-gaps": {
+    "title": "See visits with coverage gaps",
+    "summary": "The \"Coverage gaps\" card takes you straight to visits whose vehicle is missing a kit or running late.",
+    "done": "You know where to find visits with coverage gaps; their badge lets you change the vehicle or practitioner.",
+    "steps": {
+      "card": { "title": "Coverage gaps", "text": "Press the \"Coverage gaps\" card to open the visits with a gap." },
+      "filter": { "title": "Filtered for you", "text": "The visits list opened with the \"Coverage\" filter set to visits with a gap. Press \"Next\"." },
+      "badge": { "title": "Coverage badge", "text": "The badge says what is missing; press it later to change the vehicle or practitioner. Press \"Next\".", "missing": "No visit has a coverage gap right now; they show here when one does. Press \"Next\" to go on." }
+    }
+  },
+  "dispatch-vehicles": {
+    "title": "Follow today's vehicles",
+    "summary": "\"Vehicles today\" shows each vehicle with its crew and load, and opens its page.",
+    "done": "You opened the vehicle's page and saw today's route in order.",
+    "steps": {
+      "card": { "title": "Vehicles today", "text": "Each vehicle out today with its crew and how many visits it has; a missing kit shows here too. Press \"Next\"." },
+      "open": { "title": "Open a vehicle", "text": "Press the first vehicle to open its page." },
+      "route": { "title": "Today's route", "text": "The vehicle's visits today in order, with the arrival time of each. Press \"Next\"." }
+    }
+  },
+  "visits-search": {
+    "title": "Find a visit",
+    "summary": "Find any visit by its ID or the patient's name.",
+    "done": "You found the visit with search; open it from the list.",
+    "steps": {
+      "search": { "title": "Type to search", "text": "Type a visit ID or a patient's name in the search box; the list updates as you type." },
+      "results": { "title": "Results", "text": "The visits that match. Press any one to open it. Press \"Next\".", "missing": "No visit matches. Try another ID or clear the search. Press \"Next\" to go on." }
+    }
+  },
+  "visits-filter": {
+    "title": "Filter visits",
+    "summary": "Pick the period, status, coverage, vehicle and practitioner to see only the visits you need.",
+    "done": "You filtered the visits; your filters show under the search and you can clear them any time.",
+    "steps": {
+      "range": { "title": "Period", "text": "Pick a period from \"Period\", like \"Today\" or \"Last 7 days\"." },
+      "status": { "title": "Status", "text": "Pick a status from \"Status\", like \"Upcoming\" or \"On the way\"." },
+      "coverage": { "title": "Coverage", "text": "\"Coverage\" shows visits whose vehicle is missing a kit or running late." },
+      "vehicle": { "title": "Vehicle", "text": "\"Vehicle\" shows the visits of one vehicle, or those with no vehicle." },
+      "practitioner": { "title": "Practitioner", "text": "\"Practitioner\" shows one practitioner's visits." },
+      "chips": { "title": "Your filters", "text": "Each filter you picked shows here; remove one with a press, or press \"Clear all\". Press \"Next\"." }
+    }
+  },
+  "visits-export": {
+    "title": "Export the visits list",
+    "summary": "Download the visits you see as a CSV file, with your filters.",
+    "done": "The visits file downloaded with the filters you picked.",
+    "steps": {
+      "range": { "title": "Pick the period", "text": "Pick the visits to export from \"Period\"." },
+      "export": { "title": "Export", "text": "Press \"Export\" and the file downloads right away." }
+    }
+  },
+  "visit-link-row": {
+    "title": "Send the tracking link from the list",
+    "summary": "Send the patient a link to follow the practitioner on the way, straight from the visits list.",
+    "done": "The patient got the tracking link on the channels in their profile.",
+    "steps": {
+      "menu": { "title": "Visit options", "text": "This tour really sends the link on the demo data. Press ⋯ next to the first visit." },
+      "link": { "title": "Send the link", "text": "Press \"Send tracking link\"; we send it on every channel in the patient's profile.", "missing": "The link goes only for upcoming visits or visits on the way. Press \"Next\" to go on." }
+    }
+  },
+  "visit-assign-row": {
+    "title": "Assign a visit from the list",
+    "summary": "Assign a waiting visit from the visits list, without going back to Daily dispatch.",
+    "done": "The visit went to a practitioner, and the patient was told their name and arrival time.",
+    "steps": {
+      "menu": { "title": "A waiting visit", "text": "The list is filtered on visits awaiting assignment. This tour really assigns one on the demo data. Press ⋯ next to the first one.", "missing": "Every visit is assigned, nothing is waiting right now. Press \"Next\" to go on." },
+      "assign": { "title": "Assign", "text": "Press \"Assign\" to choose the practitioner." },
+      "confirm": { "title": "Choose and confirm", "text": "The nearest is already chosen; pick someone else if you like. Then press \"Assign\"." },
+      "list": { "title": "The list updates", "text": "The visit left \"Awaiting assignment\". Clear the filter to see it with the rest. Press \"Next\"." }
+    }
+  },
+  "visit-contact": {
+    "title": "Contact the practitioner about a visit",
+    "summary": "Call the practitioner or send a message to their app, from the visit page.",
+    "done": "We connected you to the practitioner without showing the number, and your message reached the practitioner app.",
+    "steps": {
+      "open": { "title": "Open the visit", "text": "This tour really sends a message on the demo data. Press the first visit in the list." },
+      "call": { "title": "Call", "text": "Press \"Call\"; we connect you without showing anyone's number.", "missing": "This visit has no practitioner yet, so there's no one to contact. Press \"Next\" to go on." },
+      "message": { "title": "Message", "text": "Press \"Message\" to write to them.", "missing": "This visit has no practitioner yet. Press \"Next\" to go on." },
+      "text": { "title": "The message", "text": "We wrote a ready message; edit it if you like, then press \"Next\"." },
+      "send": { "title": "Send", "text": "Press \"Send\"; it shows in the practitioner app." }
+    }
+  },
+  "visit-cancel": {
+    "title": "Cancel a visit",
+    "summary": "Cancel a visit with a reason; if the patient paid online, choose where the money goes back.",
+    "done": "The visit is cancelled and the patient told; a paid amount went back where you chose.",
+    "steps": {
+      "open": { "title": "Cancel visit", "text": "This is today's 12:30 visit. This tour really cancels it on the demo data. Press \"Cancel visit\".", "missing": "This visit is already cancelled or done, so it can't be cancelled. Press \"Next\" to go on." },
+      "choice": { "title": "Choose cancel", "text": "Instead of suggesting another time, choose \"Cancel it\"." },
+      "reason": { "title": "Reason", "text": "Pick a reason from \"Reason\"; the patient gets it too." },
+      "dest": { "title": "Where the money goes", "text": "The patient paid online: send it back to their Nabdi wallet or their card." },
+      "confirm": { "title": "Confirm", "text": "Press \"Cancel visit\" to cancel it and tell the patient." },
+      "timeline": { "title": "Visit timeline", "text": "The cancellation shows in the timeline with its reason and time. Press \"Next\"." }
+    }
+  },
+  "visit-vehicle-card": {
+    "title": "Change a visit's vehicle from its page",
+    "summary": "The \"Vehicle\" card on the visit page moves the visit to another vehicle that covers it.",
+    "done": "The visit moved to the vehicle you chose; the crew and the patient were told.",
+    "steps": {
+      "open": { "title": "Open the visit", "text": "This tour really moves the visit on the demo data. Press the first visit in the list." },
+      "vehicle": { "title": "Vehicle card", "text": "The vehicle going to this visit, and whether it carries the kit it needs. Press \"Next\".", "missing": "This visit has no vehicle. Press \"Next\" to go on." },
+      "change": { "title": "Change vehicle", "text": "Press \"Change vehicle\" to see the vehicles that can cover it.", "missing": "Only upcoming visits or visits on the way can change vehicle. Press \"Next\" to go on." },
+      "pick": { "title": "Pick a vehicle", "text": "Pick a vehicle from the list; each shows when it arrives." },
+      "move": { "title": "Move it", "text": "Press \"Move it\" to move the visit to the vehicle you picked." },
+      "moved": { "title": "New vehicle", "text": "The card now shows the new vehicle. Press \"Next\"." }
+    }
+  },
+  "new-plan": {
+    "title": "Create a care plan",
+    "summary": "Set up a plan of home sessions for a patient: type, number of sessions, practitioner and price per session.",
+    "done": "The new plan is saved and listed with the others, and the patient got the plan and its dates.",
+    "steps": {
+      "new": { "title": "New plan", "text": "This tour really creates a plan on the demo data. Press \"New plan\".", "missing": "You can't create a plan here right now. Press \"Next\" to go on." },
+      "patient": { "title": "Patient", "text": "Pick the patient from \"Patient\"." },
+      "type": { "title": "Plan type", "text": "Pick the \"Plan type\"; we choose a practitioner who can deliver it." },
+      "sessions": { "title": "Sessions", "text": "Type the number of \"Sessions\", 1 to 60, then press \"Next\"." },
+      "practitioner": { "title": "Practitioner", "text": "Check the \"Practitioner\" or pick another one." },
+      "start": { "title": "Starts", "text": "The plan starts tomorrow; change it in \"Starts\" if needed. Press \"Next\"." },
+      "price": { "title": "Price per session", "text": "Type the price per session incl. VAT; we work out the plan total. Then press \"Next\"." },
+      "goals": { "title": "Goals", "text": "Type the plan goals separated by \"·\", then press \"Next\"." },
+      "save": { "title": "Save", "text": "Press \"Save plan\"." },
+      "list": { "title": "Plans", "text": "Your new plan is with the other plans; open it from its card. Press \"Next\"." }
+    }
+  },
+  "edit-plan": {
+    "title": "Edit a care plan",
+    "summary": "Change the sessions, goals or practitioner of a running plan. Done sessions stay as they are.",
+    "done": "The plan changes are saved and apply to upcoming sessions only.",
+    "steps": {
+      "open": { "title": "Open the plan", "text": "This tour really edits the plan on the demo data. Press the first plan." },
+      "edit": { "title": "Edit plan", "text": "Press \"Edit plan\".", "missing": "A paused or finished plan can't be edited. Press \"Next\" to go on." },
+      "sessions": { "title": "Sessions", "text": "Change \"Sessions\" if you like; it can't go below the sessions started or done. Then press \"Next\"." },
+      "goals": { "title": "Goals", "text": "Edit the goals if you like, then press \"Next\"." },
+      "save": { "title": "Save", "text": "Press \"Save changes\"." },
+      "sessionsList": { "title": "Sessions", "text": "Upcoming sessions follow the new plan. Press \"Next\"." }
+    }
+  },
+  "pause-plan": {
+    "title": "Pause and resume a plan",
+    "summary": "Pause a plan so its upcoming sessions are on hold until you resume it; the patient is told.",
+    "done": "You paused the plan and resumed it, so its upcoming sessions are back as they were and the patient was told each time.",
+    "steps": {
+      "open": { "title": "Open the plan", "text": "This tour really pauses and resumes the plan on the demo data. Press the first plan." },
+      "pause": { "title": "Pause plan", "text": "Press \"Pause plan\". If it's already paused, press \"Resume plan\".", "missing": "A finished plan can't be paused. Press \"Next\" to go on." },
+      "confirm": { "title": "Confirm", "text": "Upcoming sessions wait until you resume. Press \"Pause plan\"." },
+      "resume": { "title": "Resume plan", "text": "Press \"Resume plan\" to bring its sessions back. If you just resumed it, press \"Pause plan\".", "missing": "The plan's status can't change right now. Press \"Next\" to go on." },
+      "confirm2": { "title": "Confirm", "text": "Press \"Pause plan\"." },
+      "sessions": { "title": "Sessions", "text": "Each session's status after the change. Press \"Next\"." }
+    }
+  },
+  "plans-filter": {
+    "title": "Find a plan",
+    "summary": "Find a plan by patient name, or filter plans by status.",
+    "done": "You found the plans you need with search and status.",
+    "steps": {
+      "search": { "title": "Search by patient", "text": "Type the patient's name in the search box, then press \"Next\"." },
+      "status": { "title": "Plan status", "text": "Pick from \"Plan status\", like \"Active\" or \"Paused\"." },
+      "results": { "title": "Results", "text": "The plans that match. Press \"Next\".", "missing": "No plan matches. Clear the search or change the status. Press \"Next\" to go on." }
+    }
+  },
+  "plan-overview": {
+    "title": "Read a plan page",
+    "summary": "See how far a patient's plan has come: sessions, goals and patient details.",
+    "done": "You know how to read a plan page: progress, goals, sessions and patient.",
+    "steps": {
+      "open": { "title": "Open the plan", "text": "Press the first plan to open it." },
+      "stats": { "title": "The numbers", "text": "Sessions done and left, and the next session. Press \"Next\"." },
+      "goals": { "title": "Plan goals", "text": "Each goal and how far the patient has come. Press \"Next\"." },
+      "sessions": { "title": "Sessions", "text": "All the plan's sessions in order with status and practitioner. Press \"Next\"." },
+      "patient": { "title": "Patient", "text": "The patient, the referring doctor and the payment status. Press \"Next\"." }
+    }
+  },
+  "practitioner-profile": {
+    "title": "Open a practitioner's profile",
+    "summary": "See a practitioner's details, licence, rating and load today.",
+    "done": "You opened the practitioner's profile; from it you can assign them a visit or edit their details.",
+    "steps": {
+      "open": { "title": "Open the profile", "text": "Press the first practitioner in the list to open the profile." },
+      "sheet": { "title": "Practitioner profile", "text": "Role, services and status today, the licence number and the areas they cover. Press \"Next\"." },
+      "assign": { "title": "Assign a visit", "text": "From here go to Daily dispatch to give them a visit, or press \"Edit details\". Press \"Next\"." }
+    }
+  },
+  "edit-practitioner": {
+    "title": "Edit a practitioner's details",
+    "summary": "Edit a practitioner's name, mobile, areas and services.",
+    "done": "The practitioner's new details are saved.",
+    "steps": {
+      "menu": { "title": "Practitioner options", "text": "This tour really saves the change on the demo data. Press ⋯ next to the first practitioner." },
+      "edit": { "title": "Edit details", "text": "Press \"Edit details\"." },
+      "name": { "title": "Name", "text": "Edit the \"Name\" if you like, then press \"Next\"." },
+      "mobile": { "title": "Mobile", "text": "Leave \"Mobile\" empty to keep the saved number, or type a new one. Press \"Next\"." },
+      "save": { "title": "Save", "text": "Press \"Save changes\"." },
+      "row": { "title": "The list", "text": "The new details show in the list and the profile. Press \"Next\"." }
+    }
+  },
+  "pause-practitioner": {
+    "title": "Pause and resume a practitioner",
+    "summary": "Stop new visits going to a practitioner (their current visits stay with them), then resume.",
+    "done": "You paused the practitioner and resumed them, so they get new visits as before.",
+    "steps": {
+      "menu": { "title": "Practitioner options", "text": "This tour really pauses and resumes on the demo data. Press ⋯ next to the first practitioner." },
+      "pause": { "title": "Pause visits", "text": "Press \"Pause visits\". If they're already paused, press \"Resume visits\"." },
+      "confirm": { "title": "Confirm", "text": "No new visits go to them; their current ones stay. Press \"Pause visits\"." },
+      "menu2": { "title": "Bring them back", "text": "Press ⋯ again." },
+      "resume": { "title": "Resume visits", "text": "Press \"Resume visits\" so visits reach them again. If you just resumed them, press \"Pause visits\"." },
+      "confirm2": { "title": "Confirm", "text": "Press \"Pause visits\"." },
+      "row": { "title": "Their status", "text": "The status in the list says whether they take visits. Press \"Next\"." }
+    }
+  },
+  "practitioners-filter": {
+    "title": "Find a practitioner",
+    "summary": "Find a practitioner by name, or filter by role.",
+    "done": "You found the practitioners you need with search and role.",
+    "steps": {
+      "search": { "title": "Search by name", "text": "Type the practitioner's name in the search box, then press \"Next\"." },
+      "role": { "title": "Role", "text": "Pick from \"Role\", like Nurse or Physiotherapist." },
+      "results": { "title": "Results", "text": "The practitioners that match. Press \"Next\".", "missing": "No practitioner matches. Clear the search or change the role. Press \"Next\" to go on." }
+    }
+  },
+  "practitioner-schedule": {
+    "title": "See a practitioner's schedule",
+    "summary": "Open a practitioner's work schedule from the practitioners list.",
+    "done": "You opened the practitioner's schedule; edit their hours or leave from there.",
+    "steps": {
+      "menu": { "title": "Practitioner options", "text": "Press ⋯ next to the first practitioner." },
+      "schedule": { "title": "View schedule", "text": "Press \"View schedule\".", "missing": "This practitioner works from the app only, so there's no schedule here. Press \"Next\" to go on." },
+      "page": { "title": "Work schedule", "text": "Their schedule in Schedule: days, hours and leave. Press \"Next\"." }
+    }
+  },
+  "vehicles-filter": {
+    "title": "Find a vehicle",
+    "summary": "Find a vehicle by code or plate, and filter by status, type and service.",
+    "done": "You found the vehicles you need; your filters show under the search and you can clear them.",
+    "steps": {
+      "search": { "title": "Search", "text": "Type a vehicle code or plate in the search box, then press \"Next\"." },
+      "status": { "title": "Status", "text": "Pick from \"All statuses\", like on a route or in maintenance." },
+      "type": { "title": "Type", "text": "Pick from \"All types\": car, equipped car or ambulance." },
+      "service": { "title": "Service", "text": "Pick from \"All services\" to see the vehicles that offer one service." },
+      "chips": { "title": "Your filters", "text": "Each filter you picked shows here; remove one with a press, or press \"Clear all\". Press \"Next\"." }
+    }
+  },
+  "vehicle-edit": {
+    "title": "Edit a vehicle's details",
+    "summary": "Edit a vehicle's type, plate, visits per day, services and crew.",
+    "done": "The vehicle's new details are saved, and assignments follow them from now on.",
+    "steps": {
+      "edit": { "title": "Edit details", "text": "This tour really saves the change on the demo data. Press \"Edit details\"." },
+      "perDay": { "title": "Visits per day", "text": "Pick in \"Visits per day\" how many visits the vehicle takes." },
+      "save": { "title": "Save", "text": "Press \"Save changes\"." },
+      "header": { "title": "The vehicle", "text": "The vehicle's new details show here. Press \"Next\"." }
+    }
+  },
+  "vehicle-service": {
+    "title": "Put a vehicle back in service or take it out",
+    "summary": "Take a vehicle out of service for maintenance or an accident and choose what happens to its visits; bring it back when it's done.",
+    "done": "You put the vehicle back in service and took it out again until the date you chose; patients of any moved visits were told.",
+    "steps": {
+      "menu": { "title": "Vehicle options", "text": "HC-05 is in maintenance. This tour really brings it back and takes it out again on the demo data. Press ⋯ next to it." },
+      "back": { "title": "Back in service", "text": "Press \"Back in service\". If it's running, press \"Take out of service\"." },
+      "until": { "title": "Until", "text": "Pick the date it's back in \"Until\"." },
+      "reason": { "title": "Reason", "text": "Pick the \"Reason\": maintenance, accident or another reason." },
+      "submit": { "title": "Take it out", "text": "Press \"Take out of service\"." },
+      "menu2": { "title": "Once more", "text": "Press ⋯ next to HC-05 again." },
+      "oos": { "title": "Take out of service", "text": "Press \"Take out of service\" to send it back to maintenance. If you just took it out, press \"Back in service\"." },
+      "until2": { "title": "Until", "text": "Pick the date it's back in \"Until\"." },
+      "reason2": { "title": "Reason", "text": "Pick the \"Reason\": maintenance, accident or another reason." },
+      "submit2": { "title": "Take it out", "text": "Press \"Take out of service\"." },
+      "status": { "title": "Vehicle status", "text": "The status in the list says whether it's running or in maintenance, and until when. Press \"Next\"." }
+    }
+  },
+  "vehicle-reorder": {
+    "title": "Reorder a vehicle's route",
+    "summary": "Change the order of a vehicle's visits today; patients whose arrival time changes are told.",
+    "done": "The new route order is saved, and patients whose time changed got a message with the new time.",
+    "steps": {
+      "route": { "title": "Today's route", "text": "The vehicle's visits today in order. This tour really saves a new order on the demo data. Press \"Next\"." },
+      "open": { "title": "Reorder route", "text": "Press \"Reorder route\".", "missing": "No visits can change order right now. Press \"Next\" to go on." },
+      "move": { "title": "Move a visit", "text": "Drag a visit by its handle, or press the handle and move it with the arrow keys. Done or started visits are locked. Then press \"Next\"." },
+      "save": { "title": "Save", "text": "Press \"Save order\"." },
+      "done": { "title": "New route", "text": "The route is in the new order with the new arrival times. Press \"Next\"." }
+    }
+  },
+  "vehicle-page": {
+    "title": "Read a vehicle page",
+    "summary": "What a vehicle page shows: crew, route, location, kits and details.",
+    "done": "You know how to read a vehicle page from top to bottom.",
+    "steps": {
+      "header": { "title": "Vehicle and crew", "text": "The plate, type and status today, the crew and who drives. Press \"Next\".", "missing": "You have no vehicle today. Press \"Next\" to go on." },
+      "route": { "title": "Today's route", "text": "The vehicle's visits today in order, with a coverage badge for each. Press \"Next\"." },
+      "map": { "title": "Where the vehicle is now", "text": "Where the vehicle is on the map right now. Press \"Next\"." },
+      "kits": { "title": "Services and kits", "text": "The services it offers, the kits on board and the last kit check. Press \"Next\"." },
+      "info": { "title": "Vehicle details", "text": "The vehicle's details and when its documents expire. Press \"Next\"." }
+    }
+  }
+}
