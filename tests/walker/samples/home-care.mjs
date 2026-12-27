@@ -45,6 +45,15 @@ const afterRefresh = async ({ page, target }) => {
   if (target && (await target.count())) await target.click({ timeout: 4000 }).catch(() => {})
 }
 
+/** Below 1024 the page's second action sits in the ⋯ menu: when its item is off (already cancelled), the menu stays open
+ *  over the next step. A user closes it; the walker presses Esc, then Next. */
+const closeMenu = async ({ page }) => {
+  const at = await stepOf(page)
+  if (await page.locator('[role="menu"]:visible').count()) await page.keyboard.press('Escape')
+  await page.waitForTimeout(300)
+  await next(page, at)
+}
+
 export default {
   'plan-sessions-count': '12',
   'plan-price': '180',
@@ -63,6 +72,7 @@ export default {
   },
   // HC-05 back until its seeded date (Thu 17 Dec); any day from today on works.
   // A user presses the swapped button once the page shows it; a press on the old label gets «wrongStatus».
+  '$step:visit-cancel:timeline': closeMenu,
   '$step:pause-plan:resume': afterRefresh,
   '$step:pause-practitioner:menu2': afterRefresh,
   '$step:vehicle-service:menu2': afterRefresh,
