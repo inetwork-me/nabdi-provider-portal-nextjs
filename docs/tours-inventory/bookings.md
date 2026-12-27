@@ -53,7 +53,7 @@ the `no-show` flow so admin, front desk and doctors get them.
 | Booking activity, payment card, patient card | /bookings/:id | everyone | send-booking-details, cancel-refund, calendar-views | Read-only, pointed at by those tours. |
 | New booking: patient search | /bookings/new | admin, receptionist (new-booking) | new-booking-search | |
 | New booking: patient → service → doctor → time → confirm | /bookings/new | admin, receptionist | new-booking | |
-| New booking: «طريقة الحجز», «ملاحظة للطبيب», send channels | /bookings/new | admin, receptionist | new-booking-search | |
+| New booking: «طريقة الحجز», «ملاحظة للطبيب», send channels | /bookings/new | admin, receptionist | new-booking-search | «طريقة الحجز» is explained, not switched: the time slots are computed for walk-in and the create action refuses the slot once the channel is online / Nabdi (slotUnavailable, app bug). |
 | New booking: service search, «تواريخ ثانية» date picker, Back / stepper links | /bookings/new | admin, receptionist | none | Same search pattern as the patient step; the date picker is the shared DS picker (Schedule tours); Back is plain navigation. |
 | New booking «مريض جديد» | /bookings/new | — | none | Disabled with a tooltip (no patient module). |
 | Doctor / accountant on New booking (notice + disabled primary) | /bookings/new | doctor, accountant | none | Not their flow: nothing to do. |
