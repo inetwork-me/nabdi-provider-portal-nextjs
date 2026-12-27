@@ -272,7 +272,8 @@ main flow. The 38 tours above stay as they are (ids 0–37, "core"); the new one
 A V1.4 tour is a core tour plus:
 
 - `flow` (**required**): an existing `roles.js` FLOWS key. Who runs the tour comes from that flow, exactly as for a
-  core tour (full or a doing partial; the step `needs` rules apply to that flow).
+  core tour (full or a doing partial; the step `needs` rules apply to that flow). `flow: null` = every role (like
+  firstDay): app-wide tours and pages every role can open (facility info, the clinic list).
 - `read: true` (optional): a role with a «يشوف بس» (`read`) partial on that flow gets the tour too, as a read
   walk-through (its badge says «يشوف بس»). Put `needs: 'full'` on every step that writes, and give the read roles a
   closing `manual` step so they still get ≥ 1 step.
@@ -284,6 +285,16 @@ A V1.4 tour is a core tour plus:
 else a matching pattern; the page's own tour first) · **باقي جولات <module>** (the rest of the module, registry order;
 the role's suggested tours on pages without a module) · **جولات عامة** (shell tours). Headings show only when there
 is more than one group.
+
+### Counts (V1.4 done, 2026-12-27)
+
+171 tours: 38 core + 133 every-flow (bookings 14, schedule 17, services 12, home-care 26, finance 13, reviews 8,
+settings 21, general 22 of which 6 app-wide). 423 runs per language with `WALK_ROLES=all`; all pass on the Pages build
+in AR and EN at 1440 and 768.
+
+Walker values live per selector across all samples files (one object): one selector gets one value. When two modules
+need different text in the same field, make the value a function of `{ locale, rnd, url }` (see the FilterBar search
+in `services.mjs`). Links on the Pages build end with `/` (`trailingSlash`): match `href$="/x"` and `href$="/x/"`.
 
 ### Engine rules learned in the Main Portal V1.6 (already in this runner)
 
