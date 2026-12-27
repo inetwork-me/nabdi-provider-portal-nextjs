@@ -164,11 +164,12 @@ export const TOURS = [
     // A home-visit service with the kit it needs («العدة المطلوبة»), sent to Nabdi for review.
     steps: [
       { key: 'add', route: '/services', target: 'page-primary', advanceOn: 'click' },
-      { key: 'visit', target: 'service-visit-type', advanceOn: 'click' },
-      { key: 'kits', target: 'service-kits', advanceOn: 'input', optional: true },
+      { key: 'visit', target: '[data-tour="service-visit-type"] [role=radio][value="home"]', advanceOn: 'click' },
+      { key: 'kits', target: 'service-kits', advanceOn: 'input' },
       { key: 'name', target: 'service-name', advanceOn: 'input' },
       { key: 'nameOther', target: 'service-name-other', advanceOn: 'input' },
       { key: 'price', target: 'service-price', advanceOn: 'input', match: '\\d' },
+      { key: 'branches', target: 'service-branches', advanceOn: 'input' },
       { key: 'send', target: 'service-submit', advanceOn: 'gone' },
     ],
   },

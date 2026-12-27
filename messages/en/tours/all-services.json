@@ -262,8 +262,8 @@
         "text": "This tour sends a service on the demo data. Press \"Add service\"."
       },
       "visit": {
-        "title": "At home",
-        "text": "Pick home in \"Visit type\". If it is already picked, press \"Next\"."
+        "title": "Home visit",
+        "text": "Press \"Home visit\" under \"Visit type\"."
       },
       "kits": {
         "title": "Kit needed",
@@ -280,6 +280,10 @@
       "price": {
         "title": "Price",
         "text": "Type the price in riyals with VAT, then press \"Next\"."
+      },
+      "branches": {
+        "title": "Branches",
+        "text": "Pick the branches that offer the visit in \"Branches\". If the branch is already picked, press \"Next\"."
       },
       "send": {
         "title": "Send",
