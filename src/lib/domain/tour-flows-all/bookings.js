@@ -9,7 +9,8 @@
 // Compact Filter bar (below 1024): the filters sit in a Bottom Sheet behind the filter icon button and the sheet's own
 // «اعرض النتائج» closes it. Both steps are optional: at 1440 neither shows, so they are skipped.
 const FILTERS_BUTTON = '[data-slot="filter-bar"] button[aria-haspopup="dialog"]'
-const SHEET_SHOW = '[role="dialog"] [data-slot$="footer"] [data-slot="button"]:not([data-variant="outline"])'
+// (The show button sits in the sheet's Close, which renames its data-slot to sheet-close / drawer-close.)
+const SHEET_SHOW = '[role="dialog"] [data-slot$="footer"] button:not([data-variant="outline"])'
 const SEARCH = '[data-slot="filter-bar"] input[type="search"]'
 const CHIP = '[data-slot="filter-bar"] [data-slot="filter-chip"]'
 // The shared Send-to-patient card (booking page, new booking confirm step): its channel rows and its send button.
