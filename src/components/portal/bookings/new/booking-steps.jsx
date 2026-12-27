@@ -78,7 +78,7 @@ export function PatientStep({ patients, value, onChange }) {
           </Button>
         </Blocked>
       </div>
-      <SearchInput shortcut={false} value={q} onChange={(e) => setQ(e.target.value)} placeholder={t('search')} aria-label={t('search')} />
+      <SearchInput data-tour="booking-patient-search" shortcut={false} value={q} onChange={(e) => setQ(e.target.value)} placeholder={t('search')} aria-label={t('search')} />
       {shown.length ? (
         <RadioGroup data-tour="booking-patient-list" value={value ?? ''} onValueChange={onChange} aria-label={t('results')} className="grid gap-3 lg:grid-cols-2">
           {shown.map((p) => (

@@ -232,9 +232,9 @@ export function CancelOptionsDialog({ booking, serverNow, mode = 'options', onOp
       <RadioGroup value={dest} onValueChange={setDest} className="grid gap-3 md:grid-cols-2" aria-label={suggest ? t('ifDeclineLabel', { sex }) : t('destLabel')}>
         <RadioCard data-tour="offer-destination-wallet" className="h-full" value="wallet" icon="empty-wallet" title={t('dest.wallet.title')} description={t('dest.wallet.desc', { sex })} />
         {tamara ? (
-          <RadioCard className="h-full" value="original" icon="card" title={t('dest.tamara.title')} description={t('dest.tamara.desc')} />
+          <RadioCard data-tour="offer-destination-original" className="h-full" value="original" icon="card" title={t('dest.tamara.title')} description={t('dest.tamara.desc')} />
         ) : (
-          <RadioCard className="h-full" value="original" icon="card" title={t('dest.card.title', { method: f.method(money.method) })} description={t('dest.card.desc', { sex })} />
+          <RadioCard data-tour="offer-destination-original" className="h-full" value="original" icon="card" title={t('dest.card.title', { method: f.method(money.method) })} description={t('dest.card.desc', { sex })} />
         )}
       </RadioGroup>
       {hint && <p className="type-caption text-muted-foreground">{hint}</p>}
@@ -251,7 +251,7 @@ export function CancelOptionsDialog({ booking, serverNow, mode = 'options', onOp
       <Field className="gap-1.5">
         <FieldLabel htmlFor={`${id}-reason`}>{t('reasonLabel')}</FieldLabel>
         <Select value={reason} onValueChange={setReason}>
-          <SelectTrigger id={`${id}-reason`} size={xl} className="w-full" aria-describedby={`${id}-reason-hint`}>
+          <SelectTrigger data-tour="cancel-reason" id={`${id}-reason`} size={xl} className="w-full" aria-describedby={`${id}-reason-hint`}>
             <SelectValue />
           </SelectTrigger>
           <SelectContent>
@@ -266,7 +266,7 @@ export function CancelOptionsDialog({ booking, serverNow, mode = 'options', onOp
       </Field>
       <Field className="gap-1.5">
         <FieldLabel htmlFor={`${id}-cnote`}>{t('noteLabel', { sex })}</FieldLabel>
-        <Textarea id={`${id}-cnote`} size={xl} value={cancelNote} onChange={(e) => setCancelNote(e.target.value)} placeholder={t('notePlaceholder', { sex })} maxLength={300} rows={3} />
+        <Textarea data-tour="cancel-note" id={`${id}-cnote`} size={xl} value={cancelNote} onChange={(e) => setCancelNote(e.target.value)} placeholder={t('notePlaceholder', { sex })} maxLength={300} rows={3} />
       </Field>
       {paid ? (
         <>

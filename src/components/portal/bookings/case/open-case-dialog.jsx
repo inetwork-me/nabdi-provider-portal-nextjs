@@ -69,6 +69,7 @@ export function OpenCaseDialog({ open, onOpenChange, bookingId }) {
         <ResponsiveDialogBody>
           <form
             id="open-case-form"
+            data-tour="opencase-code"
             onSubmit={(e) => {
               e.preventDefault()
               if (canSubmit) submit()
@@ -93,7 +94,7 @@ export function OpenCaseDialog({ open, onOpenChange, bookingId }) {
               {t('cancel')}
             </Button>
           </ResponsiveDialogClose>
-          <Button type="submit" form="open-case-form" disabled={!canSubmit} aria-busy={pending || undefined}>
+          <Button data-tour="opencase-confirm" type="submit" form="open-case-form" disabled={!canSubmit} aria-busy={pending || undefined}>
             {pending ? <Spinner aria-hidden="true" /> : null}
             {t('confirm')}
           </Button>

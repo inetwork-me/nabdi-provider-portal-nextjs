@@ -68,11 +68,11 @@ export function CheckInsView({ today, serverNow }) {
         <div className="flex shrink-0 items-center gap-2 max-sm:min-w-0 max-sm:shrink max-sm:flex-wrap">
           {primaryRightmost(
             [
-              <GatedButton key="oc" flow="case-plan" need="any" variant="outline" onClick={() => setOpenCase(true)}>
+              <GatedButton key="oc" data-tour="checkins-opencase" flow="case-plan" need="any" variant="outline" onClick={() => setOpenCase(true)}>
                 <Icon name="add" size={16} />
                 {t('openCase')}
               </GatedButton>,
-              <GatedButton key="ci" flow="check-in" onClick={() => setCheckIn({})}>
+              <GatedButton key="ci" data-tour="checkins-code" flow="check-in" onClick={() => setCheckIn({})}>
                 <Icon name="scan-barcode" size={16} />
                 {t('checkInCode')}
               </GatedButton>,

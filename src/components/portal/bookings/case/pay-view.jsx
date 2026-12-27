@@ -190,7 +190,7 @@ export function PayView({ data, serverNow, receivers = [], userId }) {
                 <h2 className="type-label-sm text-muted-foreground">{t('pay.dev.title')}</h2>
                 <p className="type-caption text-muted-foreground">{t('pay.dev.body')}</p>
               </div>
-              <Button variant="outline" size="sm" onClick={simulate} disabled={!live || pending} data-dev-simulate="true">
+              <Button variant="outline" size="sm" onClick={simulate} disabled={!live || pending} data-dev-simulate="true" data-tour="pay-simulate">
                 <Icon name="tick-circle" />
                 {t('pay.dev.simulate')}
               </Button>

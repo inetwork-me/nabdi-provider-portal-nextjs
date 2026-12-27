@@ -248,7 +248,7 @@ export function BookingDetailView({ booking: b, users, serverNow, paymentMethod 
             </div>
           </Card>
 
-          <Card className="order-4 gap-5 lg:order-none">
+          <Card data-tour="booking-activity" className="order-4 gap-5 lg:order-none">
             <SectionTitle>{td('activity.title')}</SectionTitle>
             <VisitTimeline steps={steps} connector label={td('activity.title')} />
           </Card>
@@ -288,7 +288,7 @@ export function BookingDetailView({ booking: b, users, serverNow, paymentMethod 
               </SimpleTooltip>
             </Card>
 
-            <Card className="gap-4">
+            <Card data-tour="booking-payment" className="gap-4">
               <div className="flex items-center justify-between gap-3">
                 <SectionTitle>{td('payment.title')}</SectionTitle>
                 {refunded ? (

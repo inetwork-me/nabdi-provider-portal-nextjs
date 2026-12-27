@@ -50,7 +50,7 @@ function Column({ id, tour, title, sub, count, children, empty }) {
   )
 }
 
-function PatientCard({ b, meta, chip, actions }) {
+function PatientCard({ b, meta, chip, actions, tour }) {
   const f = useBookingFormat()
   const name = nameOf(b.patient, f.locale)
   return (
@@ -59,7 +59,7 @@ function PatientCard({ b, meta, chip, actions }) {
         <div className="flex items-center gap-3">
           <Avatar initials={initialsOf(b.patient, f.locale)} />
           <div className="flex min-w-0 flex-1 flex-col">
-            <Link href={`/bookings/${b.id}`} className="truncate rounded-sm type-label text-foreground outline-none hover:underline focus-visible:ring-2 focus-visible:ring-ring">
+            <Link data-tour={tour} href={`/bookings/${b.id}`} className="truncate rounded-sm type-label text-foreground outline-none hover:underline focus-visible:ring-2 focus-visible:ring-ring">
               {name}
             </Link>
             <span className="truncate type-caption text-muted-foreground">{meta}</span>
@@ -91,6 +91,9 @@ export function Board({ board, now, pendingId, onCheckIn, onNoShow, onSendIn, on
   const firstNoShow = board.expected.find((b) => noShowAllowed(b, now))?.id
   const sessions = [...board.inSession].sort((a, b) => String(b.sessionStartedAt ?? '').localeCompare(String(a.sessionStartedAt ?? '')))
   const firstCase = sessions.find((b) => b.caseId)?.id
+  // V1.4 tour anchors (data-tour only): the first expected patient's name, the first Send in / Finish buttons.
+  const firstWaiting = board.waiting[0]?.id
+  const firstSession = sessions[0]?.id
 
   return (
     // Columns stretch to the tallest one (equal-height rule, 23:8535); stacked below lg.
@@ -105,6 +108,7 @@ export function Board({ board, now, pendingId, onCheckIn, onNoShow, onSendIn, on
             <PatientCard
               key={b.id}
               b={b}
+              tour={b.id === firstCheckIn ? 'board-patient' : undefined}
               meta={`${f.time(b.startsAt)} · ${doc(b)}`}
               chip={late > 0 ? <TimeChip tone="destructive">{t('late', { time: f.minutes(late) })}</TimeChip> : soon ? <TimeChip tone="info">{t('soon', { time: f.minutes(soon) })}</TimeChip> : null}
               actions={order([
@@ -134,7 +138,7 @@ export function Board({ board, now, pendingId, onCheckIn, onNoShow, onSendIn, on
               meta={`${walkIn ? t('walkIn') : t('booked', { sex, time: f.time(b.startsAt) })} · ${doc(b)}`}
               chip={<TimeChip tone={waitTone(w)}>{t('waitingFor', { sex, time: f.minutes(w) })}</TimeChip>}
               actions={
-                <GatedButton flow="check-in" className={full} wrapperClassName="flex" loading={pendingId === b.id} onClick={() => onSendIn(b)}>
+                <GatedButton data-tour={b.id === firstWaiting ? 'board-sendin' : undefined} flow="check-in" className={full} wrapperClassName="flex" loading={pendingId === b.id} onClick={() => onSendIn(b)}>
                   {t('sendIn', { sex })}
                 </GatedButton>
               }
@@ -154,7 +158,7 @@ export function Board({ board, now, pendingId, onCheckIn, onNoShow, onSendIn, on
               meta={[doc(b), b.room ? t('room', { room: b.room }) : null].filter(Boolean).join(' · ')}
               chip={<TimeChip tone="success">{t('inFor', { time: f.minutes(m) })}</TimeChip>}
               actions={order([
-                <GatedButton key="fin" flow="check-in" variant="outline" className={full} wrapperClassName="flex" loading={pendingId === b.id} onClick={() => onFinish(b)}>
+                <GatedButton key="fin" data-tour={b.id === firstSession ? 'board-finish' : undefined} flow="check-in" variant="outline" className={full} wrapperClassName="flex" loading={pendingId === b.id} onClick={() => onFinish(b)}>
                   {t('finish')}
                 </GatedButton>,
                 b.caseId && (
