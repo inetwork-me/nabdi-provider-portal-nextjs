@@ -161,7 +161,7 @@ function StatementDialog({ open, onOpenChange, preset, today, branches, run }) {
             />
           </Field>
           <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
-            <Field data-invalid={err ? true : undefined}>
+            <Field data-tour="statement-from" data-invalid={err ? true : undefined}>
               <FieldLabel htmlFor={`${id}-from`}>{td('from')}</FieldLabel>
               <DateField
                 id={`${id}-from`}
@@ -195,7 +195,7 @@ function StatementDialog({ open, onOpenChange, preset, today, branches, run }) {
             </Field>
           </div>
           {err && <FieldError className="-mt-2">{t(`errors.${err}`)}</FieldError>}
-          <Field>
+          <Field data-tour="statement-branch">
             <FieldLabel htmlFor={`${id}-branch`}>{td('branch')}</FieldLabel>
             <ResponsiveSelect id={`${id}-branch`} title={td('branch')} aria-label={td('branch')} value={branch} onValueChange={setBranch} options={branchOptions} />
           </Field>

@@ -40,7 +40,7 @@ export function InvoiceRowActions({ row, rights, tour }) {
   const canRefund = rights.refund && row.status !== 'refunded'
 
   const sendBtn = (
-    <Button variant="outline" size="icon-sm" aria-label={t('rowSend', { id: row.id })} onClick={() => overlays.send(row)} disabled={!rights.send}>
+    <Button variant="outline" size="icon-sm" aria-label={t('rowSend', { id: row.id })} onClick={() => overlays.send(row)} disabled={!rights.send} data-tour={tour ? 'invoice-send' : undefined}>
       <Icon name="send-2" size={16} />
     </Button>
   )
@@ -58,15 +58,15 @@ export function InvoiceRowActions({ row, rights, tour }) {
       <ResponsiveMenu
         title={t('rowMore', { id: row.id })}
         trigger={
-          <Button variant="outline" size="icon-sm" aria-label={t('rowMore', { id: row.id })}>
+          <Button variant="outline" size="icon-sm" aria-label={t('rowMore', { id: row.id })} data-tour={tour ? 'invoice-more' : undefined}>
             <Icon name="more" size={16} />
           </Button>
         }
         items={[
-          { key: 'open', label: tm('open'), icon: 'eye', onSelect: () => router.push(`/finance/invoices/${row.id}`) },
+          { key: 'open', label: tm('open'), icon: 'eye', tour: tour ? 'invoice-menu-open' : undefined, onSelect: () => router.push(`/finance/invoices/${row.id}`) },
           { key: 'send', label: tm('send'), icon: 'send-2', disabled: !rights.send, onSelect: () => overlays.send(row) },
-          { key: 'pdf', label: tm('pdf'), icon: 'document-download', onSelect: () => pdf(row.id) },
-          { key: 'refund', label: tm('refund'), icon: 'refresh', disabled: !canRefund, onSelect: () => overlays.refund(row) },
+          { key: 'pdf', label: tm('pdf'), icon: 'document-download', tour: tour ? 'invoice-menu-pdf' : undefined, onSelect: () => pdf(row.id) },
+          { key: 'refund', label: tm('refund'), icon: 'refresh', disabled: !canRefund, tour: tour ? 'invoice-menu-refund' : undefined, onSelect: () => overlays.refund(row) },
         ]}
       />
     </div>

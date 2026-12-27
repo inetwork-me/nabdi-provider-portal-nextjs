@@ -83,7 +83,7 @@ function PaymentCard({ detail }) {
   const note =
     payment.payment === 'clinic' ? (b.billedMonthly ? 'clinicNabdi' : 'clinic') : payment.method === 'tamara' ? 'tamara' : 'online'
   return (
-    <Card className="gap-4 p-6 md:p-6">
+    <Card data-tour="invoice-payment" className="gap-4 p-6 md:p-6">
       <div className="flex items-center justify-between gap-3">
         <h2 className="type-title text-foreground">{t('title')}</h2>
         <InvoiceStatusBadge status={invoice.status} />
@@ -143,11 +143,11 @@ function DocActions({ id }) {
   const pdf = useDownloadPdf()
   return (
     <div className="flex items-center gap-2">
-      <Button variant="outline" size="sm" onClick={() => openPrint(f.locale, id)}>
+      <Button variant="outline" size="sm" data-tour="invoice-print" onClick={() => openPrint(f.locale, id)}>
         <Icon name="printer" size={16} />
         {t('print')}
       </Button>
-      <Button variant="outline" size="sm" onClick={() => pdf(id)}>
+      <Button variant="outline" size="sm" data-tour="invoice-pdf" onClick={() => pdf(id)}>
         <Icon name="document-download" size={16} />
         {t('downloadPdf')}
       </Button>

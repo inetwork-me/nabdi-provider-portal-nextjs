@@ -138,7 +138,7 @@ export function DeclineRefundDialog({ request, open, onOpenChange }) {
           <ResponsiveDialogDescription>{t('sub', { name, amount: f.money(request.amountHalalas, { inline: true }) })}</ResponsiveDialogDescription>
         </ResponsiveDialogHeader>
         <ResponsiveDialogBody className="gap-4">
-          <Field data-invalid={err === 'reason' ? true : undefined}>
+          <Field data-tour="decline-reason" data-invalid={err === 'reason' ? true : undefined}>
             <FieldLabel htmlFor={`${id}-reason`}>{t('reason')}</FieldLabel>
             <ResponsiveSelect
               id={`${id}-reason`}
@@ -155,7 +155,7 @@ export function DeclineRefundDialog({ request, open, onOpenChange }) {
             />
             {err === 'reason' && <FieldDescription className="text-destructive">{te('reasonRequired')}</FieldDescription>}
           </Field>
-          <Field data-invalid={err === 'message' ? true : undefined}>
+          <Field data-tour="decline-message" data-invalid={err === 'message' ? true : undefined}>
             <FieldLabel htmlFor={`${id}-msg`}>{t('message', { sex })}</FieldLabel>
             <Textarea
               id={`${id}-msg`}
@@ -181,7 +181,7 @@ export function DeclineRefundDialog({ request, open, onOpenChange }) {
               {t('cancel')}
             </Button>
           </ResponsiveDialogClose>
-          <Button variant="destructive" onClick={submit} disabled={pending} loading={pending}>
+          <Button variant="destructive" data-tour="decline-submit" onClick={submit} disabled={pending} loading={pending}>
             {t('confirm')}
           </Button>
         </ResponsiveDialogFooter>

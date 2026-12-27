@@ -39,7 +39,7 @@ function Stats({ week, commission }) {
   const netSub =
     week.status === 'paying-today' ? t('net.today') : week.status === 'paid' ? t('net.paid', { date: dayMonth(week.transfer?.sentAt ?? week.payday, locale) }) : t('net.later', { date: dayMonth(week.payday, locale) })
   return (
-    <div className="grid grid-cols-2 gap-4 max-sm:grid-cols-1 lg:grid-cols-4">
+    <div data-tour="settle-detail-stats" className="grid grid-cols-2 gap-4 max-sm:grid-cols-1 lg:grid-cols-4">
       <StatCard label={t('value.label')} icon="receipt-2" value={amount(week.gross, locale)} caption={t('value.sub', { count: week.sessions })} />
       <StatCard label={t('commFees.label')} icon="percentage-square" value={amount((week.commissionWithVat ?? week.commission) + (week.paymentFeeWithVat ?? week.paymentFee), locale)} caption={t('commFees.sub', { rate, fee })} />
       <StatCard label={t('refunds.label')} icon="refresh" value={amount(week.refunds, locale)} caption={t('refunds.sub', { count: week.refundCount })} />
@@ -65,7 +65,7 @@ function Breakdown({ data, commission }) {
   const w = data.week
   const neg = (h) => formatMoney(-h, locale)
   return (
-    <Card className="gap-4">
+    <Card data-tour="settle-breakdown" className="gap-4">
       <CardTitle as="h2">{t('title')}</CardTitle>
       <dl className="flex flex-col gap-3">
         <Line label={t('value')} value={formatMoney(w.gross, locale)} />
@@ -123,7 +123,7 @@ function Transfer({ data }) {
   const sent = data.steps.find((s) => s.key === 'sent')?.at
   const bank = data.week.transfer?.bank ?? data.bank
   return (
-    <Card className="flex-1 gap-4">
+    <Card data-tour="settle-transfer" className="flex-1 gap-4">
       <div className="flex items-center justify-between gap-3">
         <CardTitle as="h2">{t('title')}</CardTitle>
         {reached ? <TransferBadge status="reached" /> : sent ? <TransferBadge status="transferring" /> : <WeekStatusBadge status={data.week.status} />}
@@ -157,7 +157,7 @@ function Lines({ data, canInvoice }) {
   const href = (p) => `/finance/settlements/${data.week.week}${p > 1 ? `?page=${p}` : ''}`
   const linkOf = (l) => (canInvoice && l.invoiceId ? `/finance/invoices/${encodeURIComponent(l.invoiceId)}` : null)
   return (
-    <Card className="min-w-0 flex-1 gap-0 overflow-hidden p-0 md:p-0 max-lg:order-last">
+    <Card data-tour="settle-lines" className="min-w-0 flex-1 gap-0 overflow-hidden p-0 md:p-0 max-lg:order-last">
       <div className="flex items-center justify-between gap-4 px-6 py-5">
         <CardTitle as="h2">{t('title')}</CardTitle>
         <span className="type-caption text-muted-foreground">{t('note')}</span>

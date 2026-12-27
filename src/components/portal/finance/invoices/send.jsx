@@ -120,7 +120,7 @@ export function SendInvoiceDialog({ invoice, open, onOpenChange, onDone }) {
           </ResponsiveDialogDescription>
         </ResponsiveDialogHeader>
         <ResponsiveDialogBody className="gap-4">
-          <FieldSet className="gap-0">
+          <FieldSet data-tour="send-dialog-channels" className="gap-0">
             <FieldLegend variant="label" className="mb-2">
               {t('group')}
             </FieldLegend>
@@ -151,7 +151,7 @@ export function SendInvoiceDialog({ invoice, open, onOpenChange, onDone }) {
               {t('cancel')}
             </Button>
           </ResponsiveDialogClose>
-          <Button onClick={submit} disabled={pending || !keys.length || onlyApp} loading={pending}>
+          <Button data-tour="send-dialog-submit" onClick={submit} disabled={pending || !keys.length || onlyApp} loading={pending}>
             {t('send')}
           </Button>
         </ResponsiveDialogFooter>

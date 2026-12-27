@@ -158,7 +158,7 @@ export function RefundDialog({ invoice, open, onOpenChange, onDone }) {
             </div>
           ) : (
             <>
-              <FieldSet className="gap-0">
+              <FieldSet data-tour="refund-kind" className="gap-0">
                 <FieldLegend variant="label" className="mb-2">
                   {t('kind')}
                 </FieldLegend>
