@@ -54,6 +54,8 @@ export default {
   'service-name': ({ locale, rnd }) => (locale === 'ar' ? `زيارة منزلية تجريبية ${rnd()}` : `Demo home visit ${rnd()}`),
   'service-name-other': ({ locale, rnd }) => (locale === 'ar' ? `Demo home visit ${rnd()}` : `زيارة منزلية تجريبية ${rnd()}`),
   '$step:detail-edit-price:price': newPrice,
+  '$step:edit-request:price': newPrice,
+  '$step:resend-declined:price': newPrice,
   '$step:add-home-service:kits': pickMulti,
   '$step:add-home-service:branches': pickMulti,
 }
