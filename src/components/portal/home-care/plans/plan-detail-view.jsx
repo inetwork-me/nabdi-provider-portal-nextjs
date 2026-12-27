@@ -43,7 +43,7 @@ function Stats({ detail, today }) {
     { key: 'value', icon: 'wallet-money', label: t('value'), value: f.amount(stats.total), caption: <bdi>{t('valueSub', { count: stats.count, price: f.amount(stats.perSessionHalalas) })}</bdi> },
   ]
   return (
-    <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+    <div data-tour="plan-stats" className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
       {items.map((x) => (
         <StatCard key={x.key} data-stat={x.key} label={x.label} icon={x.icon} value={x.value} caption={x.caption} />
       ))}
@@ -119,7 +119,7 @@ function GoalsCard({ detail, today }) {
   const f = usePlanFormat(today)
   const goals = detail.plan.goals ?? []
   return (
-    <Card className="gap-3.5 md:p-6">
+    <Card data-tour="plan-goals-card" className="gap-3.5 md:p-6">
       <h2 className="type-title text-foreground">{td('title')}</h2>
       {goals.length ? (
         <ul className="flex flex-col gap-3.5">
@@ -159,7 +159,7 @@ function PatientCard({ detail, today }) {
     plan.payment && { key: 'payment', label: tp('payment'), value: plan.payment.paid ? tp('paid') : tp('due') },
   ].filter(Boolean)
   return (
-    <Card className="gap-4 md:p-6">
+    <Card data-tour="plan-patient-card" className="gap-4 md:p-6">
       <h2 className="type-title text-foreground">{tp('title')}</h2>
       <div className="flex items-center gap-3">
         <Avatar className="size-10 text-sm" aria-hidden="true">

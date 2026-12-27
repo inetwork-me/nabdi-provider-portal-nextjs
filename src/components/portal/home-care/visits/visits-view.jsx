@@ -53,10 +53,10 @@ function RowCoverage({ row, canChange, className }) {
   )
 }
 
-function FilterSelect({ value, onValueChange, label, options, className }) {
+function FilterSelect({ value, onValueChange, label, options, className, tour }) {
   return (
     <Select value={value} onValueChange={onValueChange}>
-      <SelectTrigger aria-label={label} className={className}>
+      <SelectTrigger aria-label={label} className={className} data-tour={tour}>
         <SelectValue />
       </SelectTrigger>
       <SelectContent>
@@ -201,6 +201,7 @@ export function VisitsView({ data, filters, today }) {
   const controls = [
     <FilterSelect
       key="range"
+      tour="visits-range"
       label={t('rangeLabel')}
       value={filters.range}
       onValueChange={(v) => go({ range: v })}
@@ -209,6 +210,7 @@ export function VisitsView({ data, filters, today }) {
     />,
     <FilterSelect
       key="status"
+      tour="visits-status"
       label={t('statusLabel')}
       value={filters.status}
       onValueChange={(v) => go({ status: v })}
@@ -220,6 +222,7 @@ export function VisitsView({ data, filters, today }) {
     !own && facets.practitioners.length ? (
       <FilterSelect
         key="practitioner"
+        tour="visits-practitioner"
         label={t('practitionerLabel')}
         value={filters.practitioner}
         onValueChange={(v) => go({ practitioner: v })}
@@ -233,6 +236,7 @@ export function VisitsView({ data, filters, today }) {
     controls.push(
       <FilterSelect
         key="coverage"
+        tour="visits-coverage"
         label={t('coverageLabel')}
         value={filters.coverage}
         onValueChange={(v) => go({ coverage: v })}
@@ -241,6 +245,7 @@ export function VisitsView({ data, filters, today }) {
       />,
       <div key="vehicle" className="flex flex-col gap-3 md:flex-row md:gap-2">
         <FilterSelect
+          tour="visits-vehicle"
           label={t('vehicleLabel')}
           value={filters.vehicle}
           onValueChange={(v) => go({ vehicle: v })}
@@ -270,7 +275,7 @@ export function VisitsView({ data, filters, today }) {
         rows={rows}
         rowHref={(r) => `/home-care/visits/${r.id}`}
         rowLabel={(r) => `${r.id} · ${f.name(r.patient?.name)}`}
-        rowActions={(r) => <VisitRowMenu row={r} vehicles={vehicles} />}
+        rowActions={(r) => <VisitRowMenu row={r} vehicles={vehicles} tour={r.id === rows[0]?.id} />}
         actionsHeader={t('cols.actions')}
         headerHideBelow="lg"
         cellClassName="h-[71px] max-lg:h-20 max-lg:py-2"

@@ -104,7 +104,7 @@ function OosForm({ vehicle, today, onClose }) {
       </ResponsiveDialogHeader>
       <ResponsiveDialogBody className="gap-4">
         <div className="grid grid-cols-2 gap-3 max-sm:grid-cols-1">
-          <Field data-invalid={err ? true : undefined}>
+          <Field data-tour="oos-until" data-invalid={err ? true : undefined}>
             <FieldLabel htmlFor={`${uid}-until`}>{t('until')}</FieldLabel>
             <DateField
               id={`${uid}-until`}
@@ -125,7 +125,7 @@ function OosForm({ vehicle, today, onClose }) {
               </span>
             )}
           </Field>
-          <Field>
+          <Field data-tour="oos-reason">
             <FieldLabel htmlFor={`${uid}-reason`}>{t('reason')}</FieldLabel>
             <ResponsiveSelect
               id={`${uid}-reason`}
@@ -175,7 +175,7 @@ function OosForm({ vehicle, today, onClose }) {
             {t('back')}
           </Button>
         </ResponsiveDialogClose>
-        <Button variant="destructive" onClick={submit} disabled={pending || !preview} loading={pending}>
+        <Button data-tour="oos-submit" variant="destructive" onClick={submit} disabled={pending || !preview} loading={pending}>
           {t('submit')}
         </Button>
       </ResponsiveDialogFooter>

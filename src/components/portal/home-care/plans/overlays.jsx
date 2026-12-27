@@ -259,7 +259,7 @@ function PlanSheet({ open, mode, detail, options, onClose }) {
           <ResponsiveDialogDescription>{edit ? ts('editDesc') : ts('newDesc')}</ResponsiveDialogDescription>
         </ResponsiveDialogHeader>
         <ResponsiveDialogBody className="gap-4">
-          <Field data-invalid={errors.patientId ? true : undefined}>
+          <Field data-tour="plan-patient" data-invalid={errors.patientId ? true : undefined}>
             <FieldLabel htmlFor={`${id}-patient`}>{ts('patient')}</FieldLabel>
             <ResponsiveSelect
               id={`${id}-patient`}
@@ -274,7 +274,7 @@ function PlanSheet({ open, mode, detail, options, onClose }) {
             />
             {errors.patientId && <FieldErr id={`${id}-patientId-err`}>{errors.patientId}</FieldErr>}
           </Field>
-          <Field data-invalid={errors.type ? true : undefined}>
+          <Field data-tour="plan-type" data-invalid={errors.type ? true : undefined}>
             <FieldLabel htmlFor={`${id}-type`}>{ts('type')}</FieldLabel>
             <ResponsiveSelect
               id={`${id}-type`}
@@ -289,7 +289,7 @@ function PlanSheet({ open, mode, detail, options, onClose }) {
             {errors.type && <FieldErr id={`${id}-type-err`}>{errors.type}</FieldErr>}
           </Field>
           <div className="grid grid-cols-2 gap-3">
-            <Field className="min-w-0" data-invalid={errors.sessions ? true : undefined}>
+            <Field data-tour="plan-sessions-count" className="min-w-0" data-invalid={errors.sessions ? true : undefined}>
               <FieldLabel htmlFor={`${id}-sessions`}>{ts('sessions')}</FieldLabel>
               <Input
                 id={`${id}-sessions`}
@@ -320,7 +320,7 @@ function PlanSheet({ open, mode, detail, options, onClose }) {
             </Field>
           </div>
           <div className="grid grid-cols-2 gap-3">
-            <Field className="min-w-0" data-invalid={errors.practitionerId ? true : undefined}>
+            <Field data-tour="plan-practitioner" className="min-w-0" data-invalid={errors.practitionerId ? true : undefined}>
               <FieldLabel htmlFor={`${id}-prac`}>{ts('practitioner')}</FieldLabel>
               <ResponsiveSelect
                 id={`${id}-prac`}
@@ -334,7 +334,7 @@ function PlanSheet({ open, mode, detail, options, onClose }) {
               />
               {errors.practitionerId && <FieldErr id={`${id}-practitionerId-err`}>{errors.practitionerId}</FieldErr>}
             </Field>
-            <Field className="min-w-0" data-invalid={errors.startDate ? true : undefined}>
+            <Field data-tour="plan-start" className="min-w-0" data-invalid={errors.startDate ? true : undefined}>
               <FieldLabel htmlFor={`${id}-start`}>{ts('starts')}</FieldLabel>
               <DateField
                 id={`${id}-start`}
@@ -348,7 +348,7 @@ function PlanSheet({ open, mode, detail, options, onClose }) {
               {errors.startDate && <FieldErr id={`${id}-startDate-err`}>{errors.startDate}</FieldErr>}
             </Field>
           </div>
-          <Field data-invalid={errors.price ? true : undefined}>
+          <Field data-tour="plan-price" data-invalid={errors.price ? true : undefined}>
             <FieldLabel htmlFor={`${id}-price`}>{ts('price')}</FieldLabel>
             <Input
               id={`${id}-price`}
@@ -368,7 +368,7 @@ function PlanSheet({ open, mode, detail, options, onClose }) {
               </span>
             )}
           </Field>
-          <Field data-invalid={errors.goals ? true : undefined}>
+          <Field data-tour="plan-goals" data-invalid={errors.goals ? true : undefined}>
             <FieldLabel htmlFor={`${id}-goals`}>{ts('goals')}</FieldLabel>
             <Input
               id={`${id}-goals`}
@@ -394,7 +394,7 @@ function PlanSheet({ open, mode, detail, options, onClose }) {
               {ts('cancel')}
             </Button>
           </ResponsiveDialogClose>
-          <Button onClick={submit} disabled={pending} loading={pending}>
+          <Button data-tour="plan-save" onClick={submit} disabled={pending} loading={pending}>
             {edit ? ts('editSubmit') : ts('newSubmit')}
           </Button>
         </ResponsiveDialogFooter>
@@ -560,7 +560,7 @@ function PauseAlert({ open, detail, onClose }) {
         </AlertDialogHeader>
         <AlertDialogFooter>
           <AlertDialogCancel disabled={pending}>{tp('back')}</AlertDialogCancel>
-          <AlertDialogAction onClick={confirm} disabled={pending}>
+          <AlertDialogAction data-tour="plan-pause-confirm" onClick={confirm} disabled={pending}>
             {tp('confirm')}
           </AlertDialogAction>
         </AlertDialogFooter>

@@ -375,6 +375,7 @@ function PractitionerCard({ detail, onMessage }) {
     const b = (
       <Button
         key={key}
+        data-tour={key === 'call' ? 'visit-call' : 'visit-message'}
         variant="outline"
         size="sm"
         onClick={ok ? onClick : undefined}

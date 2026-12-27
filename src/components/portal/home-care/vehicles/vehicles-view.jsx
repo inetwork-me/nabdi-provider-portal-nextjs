@@ -64,10 +64,10 @@ export function VehiclesTop({ onAdd }) {
   )
 }
 
-function FilterSelect({ value, onValueChange, options, label, className }) {
+function FilterSelect({ value, onValueChange, options, label, className, tour }) {
   return (
     <Select value={value} onValueChange={onValueChange}>
-      <SelectTrigger aria-label={label} className={className}>
+      <SelectTrigger aria-label={label} className={className} data-tour={tour}>
         <SelectValue />
       </SelectTrigger>
       <SelectContent>
@@ -236,9 +236,9 @@ export function VehiclesView({ data, gaps = {}, today, defaultBranch }) {
           <FilterBar
             search={{ value: draft ?? data.q, onChange: onSearch, placeholder: t('filters.search') }}
             controls={[
-              <FilterSelect key="status" label={t('filters.statusLabel')} value={data.status} onValueChange={(v) => go({ status: v })} options={statusOptions} className="w-full md:w-[127px] lg:w-[170px]" />,
-              <FilterSelect key="type" label={t('filters.typeLabel')} value={data.type} onValueChange={(v) => go({ type: v })} options={typeOptions} className="w-full md:w-[127px] lg:w-[170px]" />,
-              <FilterSelect key="service" label={t('filters.serviceLabel')} value={data.serviceId} onValueChange={(v) => go({ service: v })} options={serviceOptions} className="w-full lg:w-[170px]" />,
+              <FilterSelect key="status" tour="vehicles-status" label={t('filters.statusLabel')} value={data.status} onValueChange={(v) => go({ status: v })} options={statusOptions} className="w-full md:w-[127px] lg:w-[170px]" />,
+              <FilterSelect key="type" tour="vehicles-type" label={t('filters.typeLabel')} value={data.type} onValueChange={(v) => go({ type: v })} options={typeOptions} className="w-full md:w-[127px] lg:w-[170px]" />,
+              <FilterSelect key="service" tour="vehicles-service" label={t('filters.serviceLabel')} value={data.serviceId} onValueChange={(v) => go({ service: v })} options={serviceOptions} className="w-full lg:w-[170px]" />,
             ]}
             slotClassNames={['', '', 'max-lg:hidden']}
             chips={filterChips([

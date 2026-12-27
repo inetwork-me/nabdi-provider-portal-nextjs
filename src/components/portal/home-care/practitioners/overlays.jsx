@@ -185,7 +185,7 @@ export function PractitionerSheet({ id, open, onOpenChange, onChanged, branchNam
       </Button>
     </Blocked>
   ) : (
-    <Button asChild className="flex-1">
+    <Button asChild className="flex-1" data-tour="prac-sheet-assign">
       <Link href="/home-care" onClick={() => onOpenChange?.(false)}>
         {assignLabel}
       </Link>
@@ -215,7 +215,7 @@ export function PractitionerSheet({ id, open, onOpenChange, onChanged, branchNam
   return (
     <>
       <ResponsiveDialog kind="sheet" open={open} onOpenChange={onOpenChange}>
-        <ResponsiveDialogContent>
+        <ResponsiveDialogContent data-tour="prac-sheet">
           <ResponsiveDialogHeader>
             <ResponsiveDialogTitle>{td('title')}</ResponsiveDialogTitle>
             <ResponsiveDialogDescription>
@@ -710,7 +710,7 @@ export function PractitionerFormSheet({ mode = 'add', open, onOpenChange, id, da
               {td('cancel')}
             </Button>
           </ResponsiveDialogClose>
-          <Button data-tour={mode === 'add' ? 'prac-save' : undefined} onClick={submit} disabled={pending || !ready} loading={pending}>
+          <Button data-tour={mode === 'add' ? 'prac-save' : 'prac-edit-save'} onClick={submit} disabled={pending || !ready} loading={pending}>
             {mode === 'edit' ? td('editSubmit') : td('addSubmit')}
           </Button>
         </ResponsiveDialogFooter>
@@ -752,7 +752,7 @@ export function PausePractitionerAlert({ practitioner: p, open, onOpenChange, on
         </AlertDialogHeader>
         <AlertDialogFooter>
           <AlertDialogCancel disabled={pending}>{td('back')}</AlertDialogCancel>
-          <AlertDialogAction onClick={confirm} disabled={pending}>
+          <AlertDialogAction data-tour="prac-pause-confirm" onClick={confirm} disabled={pending}>
             {td('confirm')}
           </AlertDialogAction>
         </AlertDialogFooter>
