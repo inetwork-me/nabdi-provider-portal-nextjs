@@ -184,6 +184,7 @@ function CaseBody({ c, services, receivers = [], role }) {
             <FieldLabel htmlFor={`case-${k}`}>{t(`case.notes.${k}`)}</FieldLabel>
             <Textarea
               id={`case-${k}`}
+              data-tour={k === 'complaint' ? 'case-complaint' : 'case-diagnosis'}
               value={notes[k]}
               disabled={!editable}
               maxLength={2000}
@@ -303,7 +304,7 @@ function CaseBody({ c, services, receivers = [], role }) {
   if (c.status === 'sent') steps.push({ key: 'waiting', state: 'warning', title: t('case.track.waiting'), sub: t('case.track.autoRemind') })
 
   const trackCard = (
-    <Card className="h-full gap-5">
+    <Card data-tour="case-track" className="h-full gap-5">
       <h2 className="type-title text-foreground">{t('case.track.title')}</h2>
       <VisitTimeline steps={steps} connector label={t('case.track.title')} />
     </Card>

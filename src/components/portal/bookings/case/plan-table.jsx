@@ -57,7 +57,7 @@ export function PlanTable({ lines, editable, onChangeLine, onRemove, total, coun
           </TableRow>
         </TableHeader>
         <TableBody>
-          {lines.map((l) => {
+          {lines.map((l, i) => {
             const s = lineState(l)
             const name = pick(l.name, locale)
             const hintId = `${id}-${l.id}-hint`
@@ -84,6 +84,7 @@ export function PlanTable({ lines, editable, onChangeLine, onRemove, total, coun
                       aria-describedby={!s.qtyOk ? qtyErrId : undefined}
                       className="text-end tabular-nums"
                       data-field="qty"
+                      data-tour={i === 0 ? 'plan-qty' : undefined}
                     />
                     {!s.qtyOk && (
                       <span id={qtyErrId} className="type-caption text-destructive">
@@ -106,6 +107,7 @@ export function PlanTable({ lines, editable, onChangeLine, onRemove, total, coun
                       aria-describedby={editable ? hintId : undefined}
                       className="text-end tabular-nums"
                       data-field="price"
+                      data-tour={i === 0 ? 'plan-price' : undefined}
                     />
                     {editable && (
                       <span id={hintId} className={cn('type-caption', s.priceOk ? 'text-muted-foreground' : 'text-destructive')} data-invalid={!s.priceOk || undefined}>
@@ -119,7 +121,7 @@ export function PlanTable({ lines, editable, onChangeLine, onRemove, total, coun
                 </TableCell>
                 {editable && (
                   <TableCell className="py-3">
-                    <Button variant="outline" size="icon-sm" onClick={() => onRemove?.(l)} aria-label={t('removeLabel', { name: inSentence(name, locale) })}>
+                    <Button data-tour={i === 0 ? 'plan-remove' : undefined} variant="outline" size="icon-sm" onClick={() => onRemove?.(l)} aria-label={t('removeLabel', { name: inSentence(name, locale) })}>
                       <Icon name="trash" />
                     </Button>
                   </TableCell>

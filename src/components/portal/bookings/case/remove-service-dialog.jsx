@@ -30,7 +30,7 @@ export function RemoveServiceDialog({ line, subtotal = 0, onOpenChange, onConfir
         </AlertDialogHeader>
         <AlertDialogFooter>
           <AlertDialogCancel>{t('cancel')}</AlertDialogCancel>
-          <AlertDialogAction onClick={() => onConfirm?.(line)}>{t('confirm')}</AlertDialogAction>
+          <AlertDialogAction data-tour="removeservice-confirm" onClick={() => onConfirm?.(line)}>{t('confirm')}</AlertDialogAction>
         </AlertDialogFooter>
       </AlertDialogContent>
     </AlertDialog>

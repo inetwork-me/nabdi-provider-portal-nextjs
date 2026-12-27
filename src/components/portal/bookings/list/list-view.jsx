@@ -42,10 +42,10 @@ function hijriSpan(from, to, locale) {
   return `${a.day} ${hijriMonthName(a.month, locale)} – ${b.day} ${hijriMonthName(b.month, locale)}`
 }
 
-function FilterSelect({ value, onValueChange, label, options, className }) {
+function FilterSelect({ value, onValueChange, label, options, className, tour }) {
   return (
     <Select value={value} onValueChange={onValueChange}>
-      <SelectTrigger aria-label={label} className={className}>
+      <SelectTrigger data-tour={tour} aria-label={label} className={className}>
         <SelectValue />
       </SelectTrigger>
       <SelectContent>
@@ -189,10 +189,10 @@ export function ListView({ data, filters, serverNow }) {
         compactChipsOnly
         search={{ value: draft ?? filters.q, onChange: onSearch, placeholder: tl('search'), shortcut: 'hint' }}
         controls={[
-          <FilterSelect key="clinic" label={tl('clinicLabel')} value={filters.clinic} onValueChange={(v) => set({ clinic: v })} options={clinicOptions} className="w-full lg:w-[170px]" />,
-          <FilterSelect key="range" label={tl('range.label')} value={filters.range} onValueChange={(v) => set({ range: v })} options={rangeOptions} className="w-full lg:w-[190px]" />,
-          <FilterSelect key="status" label={tl('statusLabel')} value={filters.status} onValueChange={(v) => set({ status: v })} options={statusOptions} className="w-full lg:w-[150px]" />,
-          <FilterSelect key="channel" label={tl('channelLabel')} value={channel} onValueChange={(v) => set({ channels: v === 'all' ? LIST_CHANNELS : [v] })} options={channelOptions} className="w-full lg:w-[150px]" />,
+          <FilterSelect key="clinic" tour="bk-filter-clinic" label={tl('clinicLabel')} value={filters.clinic} onValueChange={(v) => set({ clinic: v })} options={clinicOptions} className="w-full lg:w-[170px]" />,
+          <FilterSelect key="range" tour="bk-filter-range" label={tl('range.label')} value={filters.range} onValueChange={(v) => set({ range: v })} options={rangeOptions} className="w-full lg:w-[190px]" />,
+          <FilterSelect key="status" tour="bk-filter-status" label={tl('statusLabel')} value={filters.status} onValueChange={(v) => set({ status: v })} options={statusOptions} className="w-full lg:w-[150px]" />,
+          <FilterSelect key="channel" tour="bk-filter-channel" label={tl('channelLabel')} value={channel} onValueChange={(v) => set({ channels: v === 'all' ? LIST_CHANNELS : [v] })} options={channelOptions} className="w-full lg:w-[150px]" />,
         ]}
         onReset={reset}
         results={f.bookings(total)}

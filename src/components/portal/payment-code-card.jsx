@@ -54,7 +54,7 @@ export function PaymentCodeCard({ code, url, amount, expiresAt, now, expired: fo
   }, [onExpire])
 
   const newCode = (
-    <Button key="new" variant={expired ? 'default' : 'outline'} size="sm" onClick={onNewCode}>
+    <Button key="new" data-tour="pay-code-new" variant={expired ? 'default' : 'outline'} size="sm" onClick={onNewCode}>
       <Icon name="refresh-2" />
       {T.newCode[locale]}
     </Button>

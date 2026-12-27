@@ -26,15 +26,15 @@ export function CalendarToolbar({ title, compactTitle, onPrev, onNext, onToday, 
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div className="flex min-w-0 items-center gap-2">
           <SimpleTooltip label={CAL_T.prev[locale]}>
-            <Button variant="outline" size="icon-sm" onClick={onPrev} aria-label={CAL_T.prev[locale]}>
+            <Button data-tour="cal-prev" variant="outline" size="icon-sm" onClick={onPrev} aria-label={CAL_T.prev[locale]}>
               <Icon name="arrow-left-2" />
             </Button>
           </SimpleTooltip>
-          <Button variant="outline" size="sm" onClick={onToday}>
+          <Button data-tour="cal-today" variant="outline" size="sm" onClick={onToday}>
             {CAL_T.today[locale]}
           </Button>
           <SimpleTooltip label={CAL_T.next[locale]}>
-            <Button variant="outline" size="icon-sm" onClick={onNext} aria-label={CAL_T.next[locale]}>
+            <Button data-tour="cal-next" variant="outline" size="icon-sm" onClick={onNext} aria-label={CAL_T.next[locale]}>
               <Icon name="arrow-right-2" />
             </Button>
           </SimpleTooltip>
@@ -46,7 +46,7 @@ export function CalendarToolbar({ title, compactTitle, onPrev, onNext, onToday, 
 
         {groupBy && (
           <Select value={groupBy.value} onValueChange={groupBy.onChange}>
-            <SelectTrigger className="w-auto min-w-36 gap-3 @max-3xl/toolbar:hidden" aria-label={CAL_T.groupBy[locale]}>
+            <SelectTrigger data-tour="cal-group" className="w-auto min-w-36 gap-3 @max-3xl/toolbar:hidden" aria-label={CAL_T.groupBy[locale]}>
               <SelectValue />
             </SelectTrigger>
             <SelectContent>
@@ -62,7 +62,7 @@ export function CalendarToolbar({ title, compactTitle, onPrev, onNext, onToday, 
         <Tabs value={view} onValueChange={onViewChange}>
           <TabsList>
             {['day', 'week', 'month'].map((v) => (
-              <TabsTrigger key={v} value={v}>
+              <TabsTrigger key={v} value={v} data-tour={`cal-view-${v}`}>
                 {CAL_T.views[v][locale]}
               </TabsTrigger>
             ))}

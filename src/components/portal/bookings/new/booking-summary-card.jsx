@@ -59,7 +59,7 @@ export function BookingSummaryCard({ patient, service, doctor, date, time, chann
       <div className="flex flex-col gap-2">
         <Label htmlFor={`${id}-ch`}>{t('summary.channel')}</Label>
         <Select value={channel} onValueChange={onChannel}>
-          <SelectTrigger id={`${id}-ch`} className="w-full">
+          <SelectTrigger data-tour="booking-channel" id={`${id}-ch`} className="w-full">
             <SelectValue />
           </SelectTrigger>
           <SelectContent>
@@ -73,7 +73,7 @@ export function BookingSummaryCard({ patient, service, doctor, date, time, chann
       </div>
       <div className="flex flex-col gap-2">
         <Label htmlFor={`${id}-note`}>{t('summary.note')}</Label>
-        <Textarea id={`${id}-note`} value={note} maxLength={1000} onChange={(e) => onNote(e.target.value)} placeholder={t('summary.notePlaceholder')} className="min-h-24" />
+        <Textarea data-tour="booking-note" id={`${id}-note`} value={note} maxLength={1000} onChange={(e) => onNote(e.target.value)} placeholder={t('summary.notePlaceholder')} className="min-h-24" />
       </div>
     </Card>
   )
