@@ -224,9 +224,8 @@ describe('every registered tour', () => {
       const base = { bookings: 100, schedule: 200, services: 300, 'home-care': 400, finance: 500, reviews: 600, settings: 700, general: 800 }[group]
       for (const t of list) {
         expect(t.id >= base && t.id < base + 100, `${t.key} id ${t.id} in ${group}`).toBe(true)
-        // flow null = everyone (like firstDay): only for the general group's app-wide tours.
-        if (t.flow === null) expect(group, `${t.key} flow null`).toBe('general')
-        else expect(FLOW_BY_KEY[t.flow], `${t.key} flow ${t.flow}`).toBeTruthy()
+        // flow null = everyone (like firstDay): app-wide tours and pages every role can open (facility info, clinic list).
+        if (t.flow !== null) expect(FLOW_BY_KEY[t.flow], `${t.key} flow ${t.flow}`).toBeTruthy()
         expect(TOUR_MODULES, `${t.key} module`).toContain(t.module)
       }
     }
