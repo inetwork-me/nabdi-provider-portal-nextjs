@@ -323,7 +323,9 @@ export function pillSpot(avoid, w, h, vw, vh, rtl, narrow, m = 12) {
 export function tourProblems(t) {
   const out = []
   if (!t.key) out.push('key missing')
-  if (t.key !== 'firstDay' && !FLOW_BY_KEY[t.key]) out.push(`key must be a flow key: ${t.key}`)
+  // Core tours (ids < 100) are their flow; V1.4 every-flow tours name the flow they belong to (`flow`, or null = everyone).
+  if (t.id < 100 && t.key !== 'firstDay' && !FLOW_BY_KEY[t.key]) out.push(`key must be a flow key: ${t.key}`)
+  if (t.id >= 100 && t.flow != null && !FLOW_BY_KEY[t.flow]) out.push(`flow must be a flow key: ${t.flow}`)
   if (!t.module) out.push('module missing')
   if (!t.steps?.length) out.push('no steps')
   else if (!t.steps[0].route) out.push('first step needs a route')
