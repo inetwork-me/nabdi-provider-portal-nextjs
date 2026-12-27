@@ -13,8 +13,6 @@ const MONEY_OPEN = '[data-slot="dashboard-money"] a[href$="/finance"]'
 const REVIEWS_OPEN = '[data-slot="dashboard-reviews"] a[href*="/reviews"]'
 const CHART_REPORT = '[data-slot="chart-card"] a[href$="/finance/statements"]'
 const ALERT_ROW = '[data-slot="dashboard-alerts"] a[data-kind]'
-// The check-in dialog's «تراجع» (its outline footer button).
-const DIALOG_BACK = '[role="dialog"] [data-slot$="footer"] [data-slot="button"][data-variant="outline"]'
 // Notifications: a row's title link.
 const NOTE_ROW = '[data-slot="notification-row"] a'
 // Help: the article sheet (list rows), the Help search field and the top questions' rows.
@@ -68,7 +66,7 @@ export const TOURS = [
     steps: [
       { key: 'open', route: '/', target: 'greeting-primary', advanceOn: 'click' },
       { key: 'code', target: 'checkin-code', advanceOn: 'manual' },
-      { key: 'back', target: DIALOG_BACK, advanceOn: 'click' },
+      { key: 'back', target: 'checkin-back', advanceOn: 'gone' },
     ],
   },
   {
@@ -298,6 +296,8 @@ export const TOURS = [
     // Arabic ↔ English and back (the page stays where it is).
     steps: [
       { key: 'switch', route: '/help', target: LANGUAGE, advanceOn: 'click' },
+      // A read step between the two switches: the first switch's page must finish loading before the second press.
+      { key: 'look', target: 'nav', advanceOn: 'manual', placement: 'end' },
       { key: 'back', target: LANGUAGE, advanceOn: 'click' },
     ],
   },
