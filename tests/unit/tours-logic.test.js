@@ -179,7 +179,9 @@ describe('placement and stepping aside', () => {
 
 const msgs = (loc) => {
   const m = {}
-  for (const p of ['bookings', 'schedule', 'home-care', 'money']) Object.assign(m, JSON.parse(fs.readFileSync(path.join(root, `messages/${loc}/tours/${p}.json`), 'utf8')))
+  // + the V1.4 every-flow copy parts (tours/all-<module>.json).
+  const all = fs.readdirSync(path.join(root, `messages/${loc}/tours`)).filter((f) => /^all-.+\.json$/.test(f)).map((f) => f.slice(0, -5))
+  for (const p of ['bookings', 'schedule', 'home-care', 'money', ...all]) Object.assign(m, JSON.parse(fs.readFileSync(path.join(root, `messages/${loc}/tours/${p}.json`), 'utf8')))
   return m
 }
 const MSG = { ar: msgs('ar'), en: msgs('en') }
@@ -244,7 +246,8 @@ describe('every registered tour', () => {
   for (const t of TOURS) {
     describe(t.key, () => {
       it('is well formed (first step routed, unique keys, advanceOn has what it needs)', () => {
-        expect(tourProblems(t)).toEqual([])
+        // V1.4 tours (id ≥ 100) name their flow in `flow` (checked above), not in the key.
+        expect(tourProblems(t).filter((p) => t.id < 100 || !p.startsWith('key must be a flow key'))).toEqual([])
         expect(t.minutes).toBeGreaterThan(0)
         expect(TOUR_BY_KEY[t.key]).toBe(t)
       })

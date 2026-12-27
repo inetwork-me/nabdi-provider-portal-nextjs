@@ -1,1 +1,309 @@
-{}
+{
+  "find-service": {
+    "title": "Find a service and filter the list",
+    "summary": "Filter services by category and visit type, and search by name.",
+    "done": "You filtered services by category and visit type, searched by name, and opened \"Pending review\" from its card.",
+    "steps": {
+      "category": {
+        "title": "Category",
+        "text": "Pick a category to see only its services."
+      },
+      "visit": {
+        "title": "Visit type",
+        "text": "Pick clinic or home."
+      },
+      "search": {
+        "title": "Search by name",
+        "text": "Type a word from the service name, then press \"Next\"."
+      },
+      "chips": {
+        "title": "Filters on",
+        "text": "Each filter shows here; remove it with ✕ or \"Clear all\". Press \"Next\"."
+      },
+      "waiting": {
+        "title": "Waiting for Nabdi",
+        "text": "Press the \"Waiting for Nabdi\" card to see the requests."
+      }
+    }
+  },
+  "service-detail": {
+    "title": "A service's page",
+    "summary": "Open a service and see its numbers, price and what you earn.",
+    "done": "You saw the service page: bookings and revenue, price and what you earn, who it is booked with, recent changes, and opened its full log.",
+    "steps": {
+      "row": {
+        "title": "Open a service",
+        "text": "Press the name of the first service in the list."
+      },
+      "stats": {
+        "title": "Its numbers",
+        "text": "Bookings this month, revenue, rating, and where patients see it. Press \"Next\"."
+      },
+      "pricing": {
+        "title": "Price and what you earn",
+        "text": "Price before and with VAT, Nabdi's commission and the payment fee, and what reaches you. Press \"Next\"."
+      },
+      "when": {
+        "title": "When it can be booked",
+        "text": "Who provides it, on which days and hours, and the channels it is booked from. Press \"Next\"."
+      },
+      "recent": {
+        "title": "Recent changes",
+        "text": "Every price or duration change, who made it and the result. Press \"Next\"."
+      },
+      "log": {
+        "title": "Full log",
+        "text": "Press \"Full log\" to see every change to this service."
+      }
+    }
+  },
+  "detail-edit-price": {
+    "title": "Change the price from a service's page",
+    "summary": "Open a home-visit service and change its price.",
+    "done": "You changed the service's price. Within 15% it applies at once; above that Nabdi reviews it. Booked appointments keep their price.",
+    "steps": {
+      "row": {
+        "title": "Open a service",
+        "text": "This tour changes a price on the demo data. Press the first service in the list."
+      },
+      "edit": {
+        "title": "Edit service",
+        "text": "Press \"Edit service\".",
+        "missing": "This service is waiting for Nabdi, so you can't change it now. Press \"Next\" to go on."
+      },
+      "price": {
+        "title": "New price",
+        "text": "Type the new price. Below it you see the change and what you earn. Then press \"Next\"."
+      },
+      "save": {
+        "title": "Save",
+        "text": "Press \"Save price\". Above 15%, write the reason and press \"Send for review\"."
+      },
+      "recent": {
+        "title": "Recent changes",
+        "text": "The change shows here with its result. Press \"Next\"."
+      }
+    }
+  },
+  "detail-hide": {
+    "title": "Hide a service from its page",
+    "summary": "Hide a service from patients and show it again.",
+    "done": "You hid the service from patients and showed it again. Booked appointments were not touched.",
+    "steps": {
+      "row": {
+        "title": "Open a service",
+        "text": "This tour hides a service and shows it again on the demo data. Press the first service in the list."
+      },
+      "hide": {
+        "title": "Hide service",
+        "text": "Press \"Hide service\".",
+        "missing": "This service is waiting for Nabdi, so it can't be hidden now. Press \"Next\" to go on."
+      },
+      "confirm": {
+        "title": "Confirm",
+        "text": "Patients stop seeing it; bookings stay. Press \"Hide\"."
+      },
+      "show": {
+        "title": "Show it again",
+        "text": "Press \"Show to patients\" to bring it back."
+      }
+    }
+  },
+  "withdraw-request": {
+    "title": "Withdraw a request from Nabdi",
+    "summary": "Stop the review of a new service you sent.",
+    "done": "You withdrew the request and its review stopped; the service was not added. You can send it again later, and the log keeps the record.",
+    "steps": {
+      "card": {
+        "title": "A waiting request",
+        "text": "A new service you sent, waiting for Nabdi. This tour withdraws it on the demo data. Press \"Next\".",
+        "missing": "No new service is waiting right now. Press \"Next\" to go on."
+      },
+      "withdraw": {
+        "title": "Withdraw",
+        "text": "Press \"Withdraw\".",
+        "missing": "There is no request you can withdraw here. Press \"Next\" to go on."
+      },
+      "confirm": {
+        "title": "Confirm",
+        "text": "Press \"Withdraw\"."
+      },
+      "log": {
+        "title": "The log",
+        "text": "Press \"Change log\" to see the withdrawn request."
+      }
+    }
+  },
+  "edit-request": {
+    "title": "Edit a waiting request",
+    "summary": "Change the price of a new service while Nabdi reviews it.",
+    "done": "You edited the request and sent it. Nabdi reviews it by the same date; no new request needed.",
+    "steps": {
+      "card": {
+        "title": "A waiting request",
+        "text": "A new service waiting for Nabdi. This tour edits it on the demo data. Press \"Next\".",
+        "missing": "No new service is waiting right now. Press \"Next\" to go on."
+      },
+      "edit": {
+        "title": "Edit request",
+        "text": "Press \"Edit request\".",
+        "missing": "There is no request you can edit here. Press \"Next\" to go on."
+      },
+      "price": {
+        "title": "Price",
+        "text": "Type the price in riyals with VAT, then press \"Next\"."
+      },
+      "send": {
+        "title": "Send",
+        "text": "Press \"Send for review\"."
+      }
+    }
+  },
+  "resend-declined": {
+    "title": "Fix a declined service and resend it",
+    "summary": "Read why it was declined, fix the service and send it again.",
+    "done": "You fixed the declined service and sent it to Nabdi again; it is waiting for review.",
+    "steps": {
+      "card": {
+        "title": "A declined service",
+        "text": "Nabdi declined it and wrote why in red. This tour fixes and resends it on the demo data. Press \"Next\".",
+        "missing": "No service is declined right now. Press \"Next\" to go on."
+      },
+      "resend": {
+        "title": "Edit and resend",
+        "text": "Press \"Edit and resend\".",
+        "missing": "There is no declined service you can edit here. Press \"Next\" to go on."
+      },
+      "price": {
+        "title": "Fix the price",
+        "text": "Change what Nabdi asked for, such as the price, then press \"Next\"."
+      },
+      "send": {
+        "title": "Send",
+        "text": "Press \"Send for review\"."
+      }
+    }
+  },
+  "delete-declined": {
+    "title": "Delete a declined service",
+    "summary": "Remove a service Nabdi declined from your list.",
+    "done": "You deleted the declined service from your list; it stays in the change log.",
+    "steps": {
+      "card": {
+        "title": "A declined service",
+        "text": "If you don't need it, delete it. This tour deletes it on the demo data. Press \"Next\".",
+        "missing": "No service is declined right now. Press \"Next\" to go on."
+      },
+      "delete": {
+        "title": "Delete",
+        "text": "Press \"Delete\".",
+        "missing": "There is no declined service you can delete here. Press \"Next\" to go on."
+      },
+      "confirm": {
+        "title": "Confirm",
+        "text": "Press \"Delete\"."
+      },
+      "log": {
+        "title": "The log",
+        "text": "Press \"Change log\" to see it."
+      }
+    }
+  },
+  "change-log": {
+    "title": "Change log",
+    "summary": "Filter the log by result and period, and search it.",
+    "done": "You filtered the log by result and period, searched it, and opened the service of the first row.",
+    "steps": {
+      "result": {
+        "title": "Result",
+        "text": "Pick a result, such as applied at once or waiting for Nabdi."
+      },
+      "period": {
+        "title": "Period",
+        "text": "Pick the period, such as \"Whole log\"."
+      },
+      "search": {
+        "title": "Search",
+        "text": "Type a word from the service name, then press \"Next\"."
+      },
+      "row": {
+        "title": "Open the service",
+        "text": "Press the first row to open its service.",
+        "missing": "No changes match these filters. Press \"Next\" to go on."
+      }
+    }
+  },
+  "export-lists": {
+    "title": "Export the list and the log",
+    "summary": "Download the services and the log as a CSV file.",
+    "done": "You downloaded the service list and the change log with the filters on screen.",
+    "steps": {
+      "list": {
+        "title": "Export the list",
+        "text": "Press \"Export list\"."
+      },
+      "log": {
+        "title": "Change log",
+        "text": "Press \"Change log\"."
+      },
+      "logExport": {
+        "title": "Export the log",
+        "text": "Press \"Export log\"."
+      }
+    }
+  },
+  "add-home-service": {
+    "title": "Add a home-visit service",
+    "summary": "Add a home service with the kit it needs and send it to Nabdi.",
+    "done": "You sent the home-visit service with its kit to Nabdi. It shows in \"Pending review\" until they reply.",
+    "steps": {
+      "add": {
+        "title": "Add service",
+        "text": "This tour sends a service on the demo data. Press \"Add service\"."
+      },
+      "visit": {
+        "title": "At home",
+        "text": "Pick home in \"Visit type\". If it is already picked, press \"Next\"."
+      },
+      "kits": {
+        "title": "Kit needed",
+        "text": "Pick the kit the visit needs in \"Kit needed\", or press \"Next\"."
+      },
+      "name": {
+        "title": "Service name",
+        "text": "Type the service name, then press \"Next\"."
+      },
+      "nameOther": {
+        "title": "Arabic name",
+        "text": "Type the name in Arabic, then press \"Next\"."
+      },
+      "price": {
+        "title": "Price",
+        "text": "Type the price in riyals with VAT, then press \"Next\"."
+      },
+      "send": {
+        "title": "Send",
+        "text": "Press \"Send for review\"."
+      }
+    }
+  },
+  "service-row-menu": {
+    "title": "A service's log from its row",
+    "summary": "Open one service's change log from ⋯.",
+    "done": "You opened the service's log from ⋯; the log is filtered to that service.",
+    "steps": {
+      "menu": {
+        "title": "Row menu",
+        "text": "Press ⋯ at the end of the first service's row."
+      },
+      "log": {
+        "title": "View log",
+        "text": "Press \"View log\"."
+      },
+      "chip": {
+        "title": "Filtered log",
+        "text": "The service name shows as a filter; remove it with ✕ to see the whole log. Press \"Next\"."
+      }
+    }
+  }
+}

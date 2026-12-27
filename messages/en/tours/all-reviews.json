@@ -1,1 +1,177 @@
-{}
+{
+  "review-filters": {
+    "title": "Filter and search reviews",
+    "summary": "Read the summary, filter by stars and doctor, and search for a word.",
+    "done": "You read the reviews summary, filtered by stars, searched for a word, and saw each doctor's and practitioner's rating.",
+    "steps": {
+      "summary": {
+        "title": "Reviews summary",
+        "text": "Overall rating, each aspect, and how you reply. Press \"Next\"."
+      },
+      "rating": {
+        "title": "By stars",
+        "text": "Pick a number of stars to see only those reviews."
+      },
+      "doctor": {
+        "title": "By doctor",
+        "text": "Pick a doctor or practitioner from the list."
+      },
+      "sort": {
+        "title": "Sort",
+        "text": "Pick the order, such as \"Lowest rating\"."
+      },
+      "search": {
+        "title": "Search a word",
+        "text": "Type a word from the review text, then press \"Next\"."
+      },
+      "byDoctor": {
+        "title": "By doctor and practitioner",
+        "text": "Each one's average and number of reviews. Press \"Next\"."
+      }
+    }
+  },
+  "reply-from-list": {
+    "title": "Reply to a review from \"All\"",
+    "summary": "Write a reply to a review and post it.",
+    "done": "You posted your reply; it shows publicly on Nabdi under the hospital name.",
+    "steps": {
+      "reply": {
+        "title": "Reply",
+        "text": "This tour posts a reply on the demo data. Press \"Reply\" on the first review with no reply.",
+        "missing": "Every review you can reply to already has a reply. Press \"Next\" to go on."
+      },
+      "text": {
+        "title": "Your reply",
+        "text": "Write your reply. Don't mention a diagnosis or personal details. Then press \"Next\"."
+      },
+      "post": {
+        "title": "Post",
+        "text": "Press \"Post reply\"."
+      }
+    }
+  },
+  "edit-reply": {
+    "title": "Edit your reply",
+    "summary": "Change the text of a reply you posted.",
+    "done": "You edited your reply; the new text replaces the old one.",
+    "steps": {
+      "edit": {
+        "title": "Edit reply",
+        "text": "This tour edits a reply on the demo data. Press \"Edit reply\" on the first review with a reply.",
+        "missing": "There is no reply you can edit right now. Press \"Next\" to go on."
+      },
+      "text": {
+        "title": "The text",
+        "text": "Change the text, then press \"Next\"."
+      },
+      "save": {
+        "title": "Save",
+        "text": "Press \"Save changes\"."
+      }
+    }
+  },
+  "delete-reply": {
+    "title": "Delete your reply",
+    "summary": "Take your reply off Nabdi; the review stays.",
+    "done": "You deleted your reply from Nabdi, and the review went back to \"Awaiting reply\".",
+    "steps": {
+      "more": {
+        "title": "More actions",
+        "text": "This tour deletes a reply on the demo data. Press ⋯ on the first review with a reply.",
+        "missing": "There is no reply you can delete right now. Press \"Next\" to go on."
+      },
+      "delete": {
+        "title": "Delete reply",
+        "text": "Press \"Delete reply\"."
+      },
+      "confirm": {
+        "title": "Confirm",
+        "text": "Press \"Delete reply\"."
+      }
+    }
+  },
+  "copy-review-link": {
+    "title": "Copy a review's link",
+    "summary": "Copy a review's link to send to someone.",
+    "done": "You copied the review's link; it opens the review on your Nabdi page.",
+    "steps": {
+      "more": {
+        "title": "More actions",
+        "text": "Press ⋯ on the review.",
+        "missing": "There is no review here right now. Press \"Next\" to go on."
+      },
+      "copy": {
+        "title": "Copy link",
+        "text": "Press \"Copy link\"."
+      },
+      "done": {
+        "title": "Link ready",
+        "text": "Paste it wherever you need. Press \"Next\"."
+      }
+    }
+  },
+  "quick-reply": {
+    "title": "Quick reply with ready text",
+    "summary": "Fill the reply with ready text and choose whether to tell the patient.",
+    "done": "You posted a reply from ready text and chose whether to tell the patient.",
+    "steps": {
+      "awaiting": {
+        "title": "Awaiting your reply",
+        "text": "The reply box is open on the first review. This tour posts a reply on the demo data. Press \"Next\".",
+        "missing": "No reviews are waiting for your reply right now. Press \"Next\" to go on."
+      },
+      "quick": {
+        "title": "Ready text",
+        "text": "Press \"Thanks\" to fill the reply; you can still change it."
+      },
+      "notify": {
+        "title": "Tell the patient",
+        "text": "Turn \"Let the patient know there’s a reply\" on or off."
+      },
+      "post": {
+        "title": "Post",
+        "text": "Press \"Post reply\"."
+      }
+    }
+  },
+  "withdraw-report": {
+    "title": "Withdraw a report",
+    "summary": "Stop a report you sent to Nabdi while it is under review.",
+    "done": "You withdrew the report; the review is back in \"All\" as it was.",
+    "steps": {
+      "policy": {
+        "title": "When do we remove a review?",
+        "text": "Nabdi removes a review only in these cases. This tour withdraws a report on the demo data. Press \"Next\"."
+      },
+      "withdraw": {
+        "title": "Withdraw report",
+        "text": "Press \"Withdraw report\" on a report under review.",
+        "missing": "No report is under review right now. Press \"Next\" to go on."
+      },
+      "all": {
+        "title": "All reviews",
+        "text": "Press \"All\" to see the review with the rest."
+      }
+    }
+  },
+  "reply-reported": {
+    "title": "Reply to a review whose report was declined",
+    "summary": "The review stays, so reply to it publicly.",
+    "done": "You posted your reply on the review whose report Nabdi declined; everyone sees your reply under it.",
+    "steps": {
+      "reply": {
+        "title": "Reply",
+        "text": "This tour posts a reply on the demo data. Press \"Reply\" on the declined report.",
+        "missing": "No declined report without a reply right now. Press \"Next\" to go on."
+      },
+      "text": {
+        "title": "Your reply",
+        "text": "Write a calm, clear reply, then press \"Next\"."
+      },
+      "post": {
+        "title": "Post",
+        "text": "Press \"Post reply\"."
+      }
+    }
+  }
+}
