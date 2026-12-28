@@ -146,7 +146,8 @@ export function AppShell({ shell, children }) {
 
   /* ---------- identity ---------- */
   const provider = { name: shell.org?.name ?? '', branch: t('branch.all') }
-  const user = shell.user ?? undefined
+  // branchNames: the user menu's «ملفي الشخصي» lists them (shell.branches = the user's own branches).
+  const user = React.useMemo(() => (shell.user ? { ...shell.user, branchNames: (shell.branches ?? []).map((b) => b.name) } : undefined), [shell.user, shell.branches])
   const onLogout = () => notify.info(tc('comingSoon'))
   const nav = {
     counts: countsHidden ? {} : shell.counts,

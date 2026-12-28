@@ -199,9 +199,13 @@
         "title": "Areas",
         "text": "Press \"Choose districts\" and pick the districts they cover."
       },
+      "services": {
+        "title": "Services",
+        "text": "Tick the services they offer, at least one."
+      },
       "save": {
         "title": "Add practitioner",
-        "text": "Tick the services they offer, then press \"Add practitioner\"."
+        "text": "Press \"Add practitioner\"."
       }
     }
   },

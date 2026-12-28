@@ -29,14 +29,14 @@ import {
 import { ResponsiveMenu } from '@/components/nabdi/responsive-dialog'
 import { DEMO_USER } from '@/components/portal/nav-config'
 import { QuickAllToursSheet, QuickTourSheet, useQuickTours } from '@/components/portal/tours/quick-tour-menu'
+import { PasswordDialog, ProfileDialog } from '@/components/portal/account/account-dialogs'
 
 /**
- * Default targets (Wave 1 may override with onSelect): profile / password → Settings › Users (no own screen is drawn),
- * notification preferences → Settings › Notifications, help → /help. onSelect(key) replaces the routing when given.
+ * Default targets: profile / password → their own dialogs (account-dialogs.jsx; 2026-12-28 — they opened Settings ›
+ * Users, which bounced every role but admin), notification preferences → Settings › Notifications, help → /help.
+ * onSelect(key) replaces this when given (DS showcase).
  */
 const TARGETS = {
-  profile: '/settings/users',
-  password: '/settings/users',
   notificationPrefs: '/settings/notifications',
   help: '/help',
 }
@@ -46,7 +46,9 @@ export function UserMenu({ trigger, user = DEMO_USER, onLogout, onSelect, align 
   const locale = useLocale()
   const router = useRouter()
   const desktop = useMediaQuery('(min-width: 768px)')
-  const go = (key) => () => (onSelect ? onSelect(key) : router.push(TARGETS[key]))
+  const [dialog, setDialog] = React.useState(null) // 'profile' | 'password'
+  // Dialogs open after the menu has closed (its focus return must not fight the dialog's).
+  const go = (key) => () => (onSelect ? onSelect(key) : TARGETS[key] ? router.push(TARGETS[key]) : window.setTimeout(() => setDialog(key), 0))
   const quick = useQuickTours()
   const [tourSheet, setTourSheet] = React.useState(false)
   // Started after the menu has closed (its focus return must not land on top of the tour's first step).
@@ -73,6 +75,8 @@ export function UserMenu({ trigger, user = DEMO_USER, onLogout, onSelect, align 
         <ResponsiveMenu mode="mobile" title={name} trigger={trigger} items={items} />
         {quick.rows.length > 1 && <QuickTourSheet open={tourSheet} onOpenChange={setTourSheet} quick={quick} />}
         <QuickAllToursSheet quick={quick} />
+        <ProfileDialog user={user} open={dialog === 'profile'} onOpenChange={(o) => !o && setDialog(null)} onChangePassword={() => window.setTimeout(() => setDialog('password'), 0)} />
+        <PasswordDialog open={dialog === 'password'} onOpenChange={(o) => !o && setDialog(null)} />
       </>
     )
   }
@@ -131,6 +135,8 @@ export function UserMenu({ trigger, user = DEMO_USER, onLogout, onSelect, align 
         </DropdownMenuContent>
       </DropdownMenu>
       <QuickAllToursSheet quick={quick} />
+      <ProfileDialog user={user} open={dialog === 'profile'} onOpenChange={(o) => !o && setDialog(null)} onChangePassword={() => window.setTimeout(() => setDialog('password'), 0)} />
+      <PasswordDialog open={dialog === 'password'} onOpenChange={(o) => !o && setDialog(null)} />
     </>
   )
 }

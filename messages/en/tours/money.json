@@ -215,7 +215,7 @@
       },
       "branches": {
         "title": "Branches",
-        "text": "Tick the branches they work in, at least one. Then press Next."
+        "text": "Tick the branches they work in, at least one."
       },
       "send": {
         "title": "Send the invite",

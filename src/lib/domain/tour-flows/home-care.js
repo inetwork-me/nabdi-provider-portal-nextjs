@@ -92,6 +92,7 @@ export const HOME_CARE_TOURS = [
       { key: 'scfhs', target: 'prac-scfhs', advanceOn: 'input', match: '^\\d{2}-[A-Z]{2}-\\d{5}$', optional: true },
       { key: 'mobile', target: 'prac-mobile', advanceOn: 'input', optional: true },
       { key: 'areas', target: 'prac-areas', advanceOn: 'input', optional: true },
+      { key: 'services', target: 'prac-services', advanceOn: 'input', optional: true },
       { key: 'save', target: 'prac-save', advanceOn: 'gone', optional: true },
     ],
   },

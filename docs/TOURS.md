@@ -89,7 +89,7 @@ own actions: the step is explained). The card shows the roles as badges («مد�
 | Value | Finishes when… | Use for |
 |---|---|---|
 | `click` | The target, or anything inside it, is clicked. | Buttons, tabs, rows, chips, radio cards, menu triggers |
-| `input` | The target is filled. Text: Enter, Next, or a click on the next step's target. Select or checkbox: as soon as the value changes. | Fields, Selects, quantity steppers |
+| `input` | The target is filled. Text: Enter, Next, or a click on the next step's target. Select or checkbox: as soon as the value changes. A list of boxes (branches, services): as soon as any box is ticked. | Fields, Selects, quantity steppers, checkbox lists |
 | `route` | The URL is at `path`. | A tab or nav item that is a link; a row that opens a page |
 | `open` | `selector` appears on screen. | A dialog the user opens some other way |
 | `gone` | The target was **pressed** (or its form sent) and is now gone. Closed without pressing it (Cancel, Esc): the tour goes back to the step that opened the dialog. | A dialog's confirm button: it disappears when the dialog closes after a successful save; a failed save keeps it, so the step waits |

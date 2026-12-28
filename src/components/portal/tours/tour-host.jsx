@@ -289,7 +289,13 @@ function lastShown(steps, i) {
 }
 const FIELD = 'input:not([type=hidden]), textarea, button[role=combobox], button[aria-haspopup=dialog], [role=checkbox], [role=switch]'
 /** What an input step's target holds: the field itself or the first field inside it. */
+const isChecked = (b) => (b instanceof HTMLInputElement ? b.checked : b.getAttribute('aria-checked') === 'true' || b.dataset.state === 'checked')
 function fieldOf(el) {
+  // A list of boxes (branches, services…): filled once any box is ticked, not only the first (2026-12-28).
+  if (!el.matches(FIELD)) {
+    const boxes = el.querySelectorAll('input[type=checkbox], [role=checkbox]')
+    if (boxes.length > 1) return { kind: 'check', checked: [...boxes].some(isChecked) }
+  }
   const f = el.matches(FIELD) ? el : el.querySelector(FIELD)
   if (!f) return { kind: 'none' }
   if (f instanceof HTMLInputElement && (f.type === 'checkbox' || f.type === 'radio')) return { kind: 'check', checked: f.checked }

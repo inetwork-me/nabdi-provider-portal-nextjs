@@ -179,14 +179,6 @@ export default {
   '$step:vehicle-add:services': pickMulti,
   '$step:vehicle-add:insurance': pickDate,
 
-  // users-permissions: «الفروع» is read-only in the tour (manual) but the invite needs one ticked.
-  '$step:users-permissions:branches': tickOne('invite-branches'),
-  // practitioners: the dialog also needs a service ticked (prac-services), a field the tour never points at.
-  '$step:practitioners:save': tickOne('prac-services', async (page) => {
-    const save = vis(page.locator('[data-tour="prac-save"]'))
-    if ((await save.count()) && (await save.first().isEnabled())) await press(save.first())
-  }),
-
   // edit-service: the new price must differ from the current one (the field opens on it): +5 %, still under review's 15 %.
   '$step:edit-service:newPrice': async ({ page }) => {
     const input = page.locator('[data-tour="price-field"] input').first()

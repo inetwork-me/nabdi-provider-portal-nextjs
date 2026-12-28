@@ -60,7 +60,22 @@ function toShellProps(s) {
     branchId: s.branch?.id ?? null,
     allBranches: s.allBranches,
     user: s.user
-      ? { name: s.user.name, initials: s.user.initials, role: s.user.title ?? ROLE_LABELS[s.role] ?? '' }
+      ? {
+          name: s.user.name,
+          initials: s.user.initials,
+          role: s.user.title ?? ROLE_LABELS[s.role] ?? '',
+          // The user menu's own profile dialog (2026-12-28): this user's details only.
+          account: {
+            roleKey: s.role,
+            sex: s.user.sex ?? null,
+            title: s.user.title ?? null,
+            email: s.user.email ?? null,
+            mobile: s.user.mobile ?? null,
+            branchIds: s.user.branchIds ?? [],
+            twoStep: Boolean(s.user.twoStep),
+            passwordChangedAt: s.user.passwordChangedAt ?? null,
+          },
+        }
       : null,
     canPause: can(s.role, 'pause-bookings'),
     hiddenModules: s.hiddenModules,

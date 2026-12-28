@@ -34,7 +34,7 @@ export const SETTINGS_TOURS = [
       { key: 'mobile', target: 'invite-mobile', advanceOn: 'input' },
       { key: 'email', target: 'invite-email', advanceOn: 'input', match: '@' },
       { key: 'role', target: 'invite-role', advanceOn: 'input' },
-      { key: 'branches', target: 'invite-branches', advanceOn: 'manual' },
+      { key: 'branches', target: 'invite-branches', advanceOn: 'input' },
       { key: 'send', target: 'invite-submit', advanceOn: 'gone' },
       { key: 'permissions', target: 'page-secondary', advanceOn: 'route', path: '/settings/users/permissions' },
       { key: 'matrix', target: 'permissions-matrix', advanceOn: 'manual' },

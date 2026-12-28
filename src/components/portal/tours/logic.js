@@ -12,7 +12,8 @@
  *
  * advanceOn:
  *   'click'  the target (or anything inside it) is clicked
- *   'input'  the target is filled (text: a value matching `match` if given; a select: a value; a checkbox: checked)
+ *   'input'  the target is filled (text: a value matching `match` if given; a select: a value; a checkbox: checked;
+ *            a list of boxes: any ticked)
  *   'route'  the page is at `path` (`?k=v` pairs must also be in the URL)
  *   'open'   `selector` shows up on screen (a sheet or dialog opened)
  *   'gone'   the target was pressed and is now gone (a dialog's confirm button after the dialog closed)

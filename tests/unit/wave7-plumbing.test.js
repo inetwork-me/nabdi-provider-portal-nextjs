@@ -208,11 +208,11 @@ describe('dashboardFor (map §1.3, §6.1) — never redirects', () => {
 })
 
 describe('tour registry (map §2.9, Q18–Q21)', () => {
-  it('38 tours, ids 0–37, keys = flow keys (tours v2: 33 re-authored + 3 v1.2 vehicle tours + 2 v1.3 offer tours; 256 steps in all)', () => {
+  it('38 tours, ids 0–37, keys = flow keys (tours v2: 33 re-authored + 3 v1.2 vehicle tours + 2 v1.3 offer tours; 257 steps in all — practitioners gained «الخدمات» 2026-12-28)', () => {
     // V1.4 adds every-flow tours (ids ≥ 100) on top: these counts are about the 38 core tours.
     const core = T.TOURS.filter(T.isCoreTour)
     expect(core).toHaveLength(38)
-    expect(core.reduce((n, t) => n + t.steps.length, 0)).toBe(256)
+    expect(core.reduce((n, t) => n + t.steps.length, 0)).toBe(257)
     expect(core.map((t) => t.id)).toEqual(Array.from({ length: 38 }, (_, i) => i))
   })
   it('Q18: full or doing partials, never read', () => {

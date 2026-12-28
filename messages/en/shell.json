@@ -59,5 +59,44 @@
     "pausedDesc": "Resume it from the same switch anytime",
     "resumed": "Bookings resumed",
     "resumedDesc": "Your slots are visible to patients on Nabdi now"
+  },
+  "account": {
+    "profileTitle": "My profile",
+    "profileBody": "Your details in the portal. To change any of them, ask your admin.",
+    "profileBodyAdmin": "Your details in the portal. You can edit users from “Manage users”.",
+    "fields": {
+      "name": "Name",
+      "role": "Role",
+      "email": "Email",
+      "mobile": "Mobile",
+      "branches": "Branches",
+      "twoStep": "Two-step verification",
+      "passwordChanged": "Password last changed"
+    },
+    "allBranches": "All branches",
+    "twoStepOn": "On",
+    "twoStepOff": "Off",
+    "never": "Not changed in the portal",
+    "manageUsers": "Manage users",
+    "close": "Close",
+    "changePassword": "Change password",
+    "passwordTitle": "Change password",
+    "passwordBody": "Enter your current password, then the new one twice.",
+    "password": {
+      "current": "Current password",
+      "next": "New password",
+      "confirm": "Confirm new password",
+      "hint": "At least 8 characters, with a letter and a number."
+    },
+    "cancel": "Cancel",
+    "save": "Change password",
+    "toastTitle": "Password changed",
+    "toastBody": "Use it the next time you sign in."
+  },
+  "errors": {
+    "passwordCurrent": "Enter your current password.",
+    "passwordWeak": "The password needs at least 8 characters, with a letter and a number.",
+    "passwordMismatch": "The confirmation doesn’t match the new password.",
+    "passwordSame": "Choose a password different from the current one."
   }
 }
