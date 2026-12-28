@@ -326,6 +326,21 @@ export function matchRoute(pathname) {
   return null
 }
 
+/**
+ * A detail page's list (2026-12-28 404 fix): the branch switcher, used on a record page, opens this instead — the record
+ * may not be in the new branch. '/bookings/NB-1' → '/bookings', '/bookings/cases/C-1/pay' → '/bookings/cases',
+ * '/home-care/vehicles/HC-01' → '/home-care/vehicles'. Not a detail page → null.
+ */
+export function listPathOf(pathname) {
+  const hit = matchRoute(pathname)
+  if (!hit) return null
+  const pat = hit.route.path.split('/').filter(Boolean)
+  const at = pat.findIndex((p) => p === ':id' || p === ':code') // record ids (not /settings/:section)
+  if (at < 0) return null
+  const prefix = `/${pat.slice(0, at).join('/')}`
+  return matchRoute(prefix) ? prefix : `/${pat[0]}`
+}
+
 /** '/bookings/cases/:id' + { id } → '/bookings/cases/NB-C-2207'. */
 export function fillPath(path, params = {}) {
   return path.replace(/:(\w+)/g, (_, k) => encodeURIComponent(params[k] ?? ''))

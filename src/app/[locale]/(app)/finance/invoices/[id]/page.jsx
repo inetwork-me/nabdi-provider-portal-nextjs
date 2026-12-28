@@ -1,6 +1,8 @@
 import { Suspense } from 'react'
 import { connection } from 'next/server'
 import { notFound } from 'next/navigation'
+import { hiddenRecord } from '@/lib/server/record-scope'
+import { RecordElsewhere } from '@/components/portal/pages/record-elsewhere'
 import { getSession } from '@/lib/server/session'
 import { invoiceDetail } from '@/lib/server/finance'
 import { PageStack } from '@/components/portal/pages/module-page'
@@ -34,7 +36,12 @@ async function Detail({ params }) {
   const { id } = await params
   const s = await getSession()
   const [detail, withSex] = await Promise.all([invoiceDetail(s, decodeURIComponent(id)), patientSexer()])
-  if (!detail) notFound()
+  if (!detail) {
+    // Out of the working branch / the role's view → open its branch or «ما عندك صلاحية»; unknown id → 404.
+    const hidden = await hiddenRecord(s, 'invoice', decodeURIComponent(id))
+    if (!hidden) notFound()
+    return <RecordElsewhere {...hidden} />
+  }
   const branch = (s.branches ?? []).find((b) => b.id === detail.invoice.branchId)
   return <InvoiceDetailView detail={{ ...detail, patient: withSex(detail.patient) }} branchName={branch?.name ?? null} />
 }

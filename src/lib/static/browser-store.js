@@ -4,6 +4,9 @@
  *   scripts/build-pages.mjs) and lives in memory; every write is saved to IndexedDB, so the visitor's changes survive
  *   a reload. A new deploy with a different seed (SEED_VERSION) starts clean.
  * - Writes are serialised (one browser tab = one process); withStoreLock units run one after another.
+ * - Several tabs (2026-12-28 fix): a write starts from the saved copy, not this tab's memory, inside a Web Lock shared
+ *   by the tabs, then tells the other tabs (BroadcastChannel) to drop that collection and re-render. Before, a tab
+ *   opened earlier wrote its old copy back over a record another tab had made (its page then said «ما لقينا هالصفحة»).
  * - Every write fires `pp-store-change` on window: the static page runtime re-renders the current page with it
  *   (the server build does that with router.refresh()).
  */
@@ -91,6 +94,29 @@ async function load(collection) {
   return loading.get(collection)
 }
 
+/** The saved copy (another tab may have written since this tab read it), else memory / the seed. */
+async function fresh(collection) {
+  await ensureReady()
+  const saved = await idbGet(`c:${collection}`)
+  if (saved == null) return load(collection)
+  mem.set(collection, saved)
+  return saved
+}
+
+const channel = typeof BroadcastChannel !== 'undefined' ? new BroadcastChannel(DB_NAME) : null
+channel?.addEventListener('message', (e) => {
+  const names = e.data?.all ? [...mem.keys()] : [e.data?.collection].filter(Boolean)
+  for (const n of names) {
+    mem.delete(n)
+    loading.delete(n)
+  }
+  if (names.length) notifyChange()
+})
+
+/** One read-modify-write at a time across this browser's tabs (Web Locks); a plain call where there are none. */
+const crossTab = (fn) =>
+  typeof navigator !== 'undefined' && navigator.locks?.request ? navigator.locks.request(`${DB_NAME}:write`, fn) : fn()
+
 let notifyTimer = null
 function notifyChange() {
   if (typeof window === 'undefined') return
@@ -105,14 +131,17 @@ export async function readCollection(collection) {
 }
 
 export function updateCollection(collection, fn) {
-  const run = chain.then(async () => {
-    const rows = clone(await load(collection))
-    const out = await fn(rows)
-    mem.set(collection, out)
-    idbSet(`c:${collection}`, out)
-    notifyChange()
-    return out
-  })
+  const run = chain.then(() =>
+    crossTab(async () => {
+      const rows = clone(await fresh(collection))
+      const out = await fn(rows)
+      mem.set(collection, out)
+      await idbSet(`c:${collection}`, out)
+      channel?.postMessage({ collection })
+      notifyChange()
+      return out
+    }),
+  )
   chain = run.catch(() => {})
   return run
 }
@@ -132,5 +161,6 @@ export async function resetStore() {
   loading.clear()
   await idbClear()
   await idbSet(VERSION_KEY, SEED_VERSION)
+  channel?.postMessage({ all: true })
   notifyChange()
 }

@@ -21,6 +21,14 @@
     "body": "The link may be old, the page may have been removed, or you don’t have access to it.",
     "action": "Back to home"
   },
+  "elsewhere": {
+    "crumb": "No access",
+    "title": "You don’t have access to this record",
+    "body": "The record exists, but it’s in a branch or area your account can’t open. Ask your admin if you need it.",
+    "opening": "Opening {branch}…",
+    "openingBody": "This record is in another of your branches. Switching you there now.",
+    "switched": "Switched to {branch} to show this record"
+  },
   "remove": "Remove file",
   "more": "More actions",
   "copy": "Copy",

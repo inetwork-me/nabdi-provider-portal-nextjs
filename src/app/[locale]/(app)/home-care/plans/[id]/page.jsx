@@ -3,6 +3,8 @@ import { connection } from 'next/server'
 import { notFound } from 'next/navigation'
 import { getLocale } from 'next-intl/server'
 import { pick } from '@/lib/format'
+import { hiddenRecord } from '@/lib/server/record-scope'
+import { RecordElsewhere } from '@/components/portal/pages/record-elsewhere'
 import { getSession } from '@/lib/server/session'
 import { formOptions, planDetail } from '@/lib/server/homecare'
 import { PageStack } from '@/components/portal/pages/module-page'
@@ -34,7 +36,12 @@ async function Detail({ params }) {
   await connection()
   const [{ id }, s, locale] = await Promise.all([params, getSession(), getLocale()])
   const detail = await planDetail(s, decodeURIComponent(id))
-  if (!detail) notFound()
+  if (!detail) {
+    // Out of the working branch / the role's view → open its branch or «ما عندك صلاحية»; unknown id → 404.
+    const hidden = await hiddenRecord(s, 'plan', decodeURIComponent(id))
+    if (!hidden) notFound()
+    return <RecordElsewhere {...hidden} />
+  }
   const options = await formOptions(s)
   return (
     <PlansProvider options={options} canCreate={detail.rights.edit}>

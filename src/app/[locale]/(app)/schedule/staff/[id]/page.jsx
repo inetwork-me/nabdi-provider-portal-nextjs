@@ -3,6 +3,8 @@ import { connection } from 'next/server'
 import { notFound } from 'next/navigation'
 import { getLocale } from 'next-intl/server'
 import { redirect } from '@/i18n/navigation'
+import { hiddenRecord } from '@/lib/server/record-scope'
+import { RecordElsewhere } from '@/components/portal/pages/record-elsewhere'
 import { getSession } from '@/lib/server/session'
 import { nowOf } from '@/lib/server/bookings'
 import { canOpenStaffPage, staffDetail, staffOptionsFor, readPeople, person } from '@/lib/server/schedule'
@@ -43,7 +45,12 @@ async function StaffSchedule({ params, searchParams }) {
   // page only. Someone else's page → Leave & holidays (the tab every role keeps), not a 404.
   if (!canOpenStaffPage(s, staffId)) redirect({ href: '/schedule/leave', locale: await getLocale() })
   const d = await staffDetail(s, staffId, { weekStart: sp.week })
-  if (!d) notFound()
+  if (!d) {
+    // Someone of another branch only (the working branch moved) → open that branch; unknown id → 404.
+    const hidden = await hiddenRecord(s, 'staff', staffId)
+    if (!hidden) notFound()
+    return <RecordElsewhere {...hidden} />
+  }
   if (dev === 'loading')
     return (
       <>

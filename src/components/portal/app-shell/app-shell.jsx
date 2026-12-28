@@ -9,11 +9,14 @@
 //   Header: crumbs from the page (<PageCrumbs>) or the route fallback · Bookings status (admins only, else disabled +
 //   tooltip) → Pause dialog → bookings-status action · language · bell → /notifications · avatar → User menu.
 //   Paused banner = first child of the content while the current branch is paused.
-//   Branch switcher → branch action, then router.refresh() (sub-line, counts and data scope come back from the server).
+//   Branch switcher → branch action, then router.refresh() (sub-line, counts and data scope come back from the server);
+//   on a record page it opens the record's list first (listPathOf), as the record may not be in the new branch.
 import * as React from 'react'
 import { useTranslations } from 'next-intl'
 import { usePathname, useRouter } from '@/i18n/navigation'
 import { postAction } from '@/lib/client/api'
+import { markManualSwitch } from '@/lib/client/branch-intent'
+import { listPathOf } from '@/components/portal/pages/routes'
 import { addDays } from '@/lib/dates'
 import { notify } from '@/components/nabdi/notify'
 import { Sheet, SheetContent, SheetTitle } from '@/components/ui/sheet'
@@ -106,6 +109,10 @@ export function AppShell({ shell, children }) {
   const onBranchChange = async (id) => {
     if (id === branch) return
     setBranch(id)
+    // On a record page, open its list: the record may not be in the new branch (2026-12-28 404 fix).
+    markManualSwitch()
+    const list = listPathOf(pathname)
+    if (list) router.replace(list)
     try {
       await postAction('/api/actions/shell/branch', { branchId: id })
       router.refresh()

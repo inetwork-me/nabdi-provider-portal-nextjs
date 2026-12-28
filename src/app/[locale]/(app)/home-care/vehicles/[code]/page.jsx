@@ -1,6 +1,8 @@
 import { Suspense } from 'react'
 import { connection } from 'next/server'
 import { notFound } from 'next/navigation'
+import { hiddenRecord } from '@/lib/server/record-scope'
+import { RecordElsewhere } from '@/components/portal/pages/record-elsewhere'
 import { getSession } from '@/lib/server/session'
 import { nowFor } from '@/lib/server/clock'
 import { visitsPage } from '@/lib/server/homecare'
@@ -35,7 +37,12 @@ async function Detail({ params }) {
   const { code } = await params
   const s = await getSession()
   const detail = await vehicleDetail(s, decodeURIComponent(code))
-  if (!detail) notFound()
+  if (!detail) {
+    // Out of the working branch / the role's view → open its branch or «ما عندك صلاحية»; unknown id → 404.
+    const hidden = await hiddenRecord(s, 'vehicle', decodeURIComponent(code))
+    if (!hidden) notFound()
+    return <RecordElsewhere {...hidden} />
+  }
   let noteVisit = null
   if (detail.note?.visitId && detail.rights.changeVehicle) {
     const visits = await visitsPage(s, { range: 'today', perPage: 50 })

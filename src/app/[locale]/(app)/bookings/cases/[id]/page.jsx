@@ -1,6 +1,8 @@
 import { Suspense } from 'react'
 import { connection } from 'next/server'
 import { notFound } from 'next/navigation'
+import { hiddenRecord } from '@/lib/server/record-scope'
+import { RecordElsewhere } from '@/components/portal/pages/record-elsewhere'
 import { getSession } from '@/lib/server/session'
 import { caseById, cashReceiversFor, servicesFor } from '@/lib/server/bookings'
 import { ModuleLoadingView } from '@/components/portal/pages/module-page'
@@ -21,7 +23,12 @@ async function CasePage({ params }) {
   const { id } = await params
   const s = await getSession()
   const c = await caseById(s, decodeURIComponent(id))
-  if (!c) notFound()
+  if (!c) {
+    // Out of the working branch / the role's view → open its branch or «ما عندك صلاحية»; unknown id → 404.
+    const hidden = await hiddenRecord(s, 'case', decodeURIComponent(id))
+    if (!hidden) notFound()
+    return <RecordElsewhere {...hidden} />
+  }
   const [services, receivers] = await Promise.all([servicesFor(s), cashReceiversFor(s)])
   return <CaseView c={c} services={services} receivers={receivers} role={s.role} />
 }

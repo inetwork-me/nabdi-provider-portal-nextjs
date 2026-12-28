@@ -2,6 +2,8 @@ import { Suspense } from 'react'
 import { connection } from 'next/server'
 import { notFound } from 'next/navigation'
 import { redirect } from '@/i18n/navigation'
+import { hiddenRecord } from '@/lib/server/record-scope'
+import { RecordElsewhere } from '@/components/portal/pages/record-elsewhere'
 import { getSession } from '@/lib/server/session'
 import { cashReceiversFor, nowOf, payFor } from '@/lib/server/bookings'
 import { access } from '@/lib/domain/roles'
@@ -24,7 +26,12 @@ async function PayPage({ params }) {
   const { locale, id } = await params
   const s = await getSession()
   const data = await payFor(s, decodeURIComponent(id))
-  if (!data) notFound()
+  if (!data) {
+    // Out of the working branch / the role's view → open its branch or «ما عندك صلاحية»; unknown id → 404.
+    const hidden = await hiddenRecord(s, 'case', decodeURIComponent(id))
+    if (!hidden) notFound()
+    return <RecordElsewhere {...hidden} />
+  }
   const c = data.case
   if (access(s.role, 'pay-at-clinic') !== 'full' || (c.status !== 'paid' && c.lines.length === 0)) {
     redirect({ href: `/bookings/cases/${c.id}`, locale })
