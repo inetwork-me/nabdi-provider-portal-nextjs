@@ -5,6 +5,8 @@
 // in the 768 frame), then the main card (the step) + the «ملخص الحجز» side card, and the footer under the main card:
 // Outline «رجوع» + primary («كمّل» / «كمّل للتأكيد» / «أكّد الحجز»), primary rightmost in Arabic, last in English.
 // «أكّد الحجز» → POST create → (send-details to the ticked channels) → toast «انحجز الموعد» → /bookings/:id.
+// The slots are the chosen channel's (?channel=): online / Nabdi keep the branch's notice rules. A time the server
+// refuses (taken meanwhile, past, closed, not offered) sends the user back to the time step with fresh slots.
 // Role-only (flow new-booking): other roles (doctor, accountant) get a notice on top and every step's primary stays
 // visible but disabled with the forbidden tooltip, so nobody walks four steps into a 403.
 import * as React from 'react'
@@ -27,6 +29,8 @@ import { Blocked, ConfirmStep, DoctorStep, PatientStep, ServiceStep, TimeStep } 
 
 const STEPS = ['patient', 'service', 'doctor', 'time', 'confirm']
 const SEND_KEYS = ['sms', 'whatsapp', 'email', 'app']
+/** create errors about the picked time: back to step 4 to pick another one. */
+const SLOT_ERRORS = ['slotTaken', 'slotUnavailable', 'slotPast', 'closedDay', 'channelOff']
 
 // 768 compact stepper (86:24899 / 86:25381): DS Stepper compact, Progress = k / total (lead decision §D.6).
 
@@ -37,7 +41,8 @@ export function NewBookingView({ data }) {
   const tErr = useTranslations('common.errors')
   const router = useRouter()
   const { role } = usePageContext()
-  const { run, pending } = useBookingAction()
+  const tb = useTranslations('bookings.errors')
+  const { run, pending, errorText } = useBookingAction()
   const [routing, startTransition] = React.useTransition()
   const { prefill } = data
 
@@ -62,22 +67,24 @@ export function NewBookingView({ data }) {
   const prefDoctor = data.doctors.find((d) => d.id === prefill.doctor)
   const services = prefDoctor ? data.services.filter((x) => x.clinicId === prefDoctor.clinicId) : data.services
   const clinicDoctors = service ? data.doctors.filter((d) => d.clinicId === service.clinicId) : []
-  const nextFreeReady = Boolean(service) && data.serviceId === service.id && data.nextFree
-  const slotsReady = Boolean(service && doctor) && data.slotsKey === `${doctor.id}|${service.id}`
+  const sameChannel = (data.channel ?? 'walkin') === channel
+  const nextFreeReady = Boolean(service) && data.serviceId === service.id && data.nextFree && sameChannel
+  const slotsReady = Boolean(service && doctor) && data.slotsKey === `${doctor.id}|${service.id}` && sameChannel
 
   // The server computes next-free slots (?service=) and the picker's slots (?doctor=) for what is chosen.
   React.useEffect(() => {
     const params = new URLSearchParams()
     if (serviceId) params.set('service', serviceId)
     if (serviceId && doctorId) params.set('doctor', doctorId)
+    if (channel !== 'walkin') params.set('channel', channel)
     if (prefill.date) params.set('date', prefill.date)
     if (prefill.patient) params.set('patient', prefill.patient)
-    const want = `${serviceId ?? ''}|${serviceId && doctorId ? doctorId : ''}`
-    const have = `${data.serviceId ?? ''}|${data.slotsKey?.split('|')[0] ?? ''}`
+    const want = `${serviceId ?? ''}|${serviceId && doctorId ? doctorId : ''}|${channel}`
+    const have = `${data.serviceId ?? ''}|${data.slotsKey?.split('|')[0] ?? ''}|${data.channel ?? 'walkin'}`
     if (want === have) return
     const qs = params.toString()
     startTransition(() => router.replace(qs ? `/bookings/new?${qs}` : '/bookings/new', { scroll: false }))
-  }, [serviceId, doctorId, data.serviceId, data.slotsKey, prefill.date, prefill.patient, router])
+  }, [serviceId, doctorId, channel, data.serviceId, data.slotsKey, data.channel, prefill.date, prefill.patient, router])
 
   // Entering step 4: default day = the prefilled date when it has room, else the doctor's next free day.
   const freeOn = React.useCallback(
@@ -93,6 +100,17 @@ export function NewBookingView({ data }) {
     const first = nf?.date ?? Object.keys(data.slots ?? {}).find((d) => d >= data.today && freeOn(d)) ?? null
     setDate(first) // eslint-disable-line react-hooks/set-state-in-effect -- syncs a default once the server slots arrive
   }, [step, slotsReady, date, freeOn, data.nextFree, data.slots, data.today, doctorId])
+
+  // Another channel (or fresh slots after a refresh): a picked time the new slots don't offer is cleared, and the
+  // Confirm step goes back to the time step so the user picks one that can be booked.
+  React.useEffect(() => {
+    if (!slotsReady || !date || !time) return
+    const day = data.slots?.[date]
+    const ok = day && !day.closed && [...day.morning, ...day.evening].some((x) => x.time === time && !x.booked)
+    if (ok) return
+    setTime(null) // eslint-disable-line react-hooks/set-state-in-effect -- the slots changed under the picked time
+    if (step === 4) setStep(3)
+  }, [slotsReady, date, time, data.slots, step])
 
   const pickService = (id) => {
     setServiceId(id)
@@ -119,16 +137,25 @@ export function NewBookingView({ data }) {
   }
 
   const confirm = async () => {
-    const res = await run(
-      'create',
-      { patientId, serviceId, doctorId, startsAt: `${date}T${time}:00+03:00`, channel, note: note.trim() || undefined },
-      { refresh: false },
-    )
-    if (!res?.booking) {
-      // slot taken / past since the page loaded: back to the time step with fresh slots
+    let res = null
+    try {
+      res = await run(
+        'create',
+        { patientId, serviceId, doctorId, startsAt: `${date}T${time}:00+03:00`, channel, note: note.trim() || undefined },
+        { refresh: false, silent: true },
+      )
+    } catch (e) {
+      notify.error(e.code === 'channelOff' ? tb('channelOff', { channel }) : errorText(e.code))
+      // The time can't be booked (taken since the page loaded, past, closed, not offered): back to the time step
+      // with fresh slots. Other errors keep the user on Confirm.
+      if (SLOT_ERRORS.includes(e.code)) {
+        setTime(null)
+        goTo(3)
+      }
       router.refresh()
       return
     }
+    if (!res?.booking) return
     const keys = sendKeys.filter((k) => patient?.channels?.[k])
     let sent = false
     if (keys.length) sent = Boolean(await run('send-details', { id: res.booking.id, channels: keys }, { refresh: false }))

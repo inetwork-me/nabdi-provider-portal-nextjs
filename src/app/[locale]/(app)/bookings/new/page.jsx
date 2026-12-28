@@ -23,6 +23,6 @@ export default function Page({ searchParams }) {
 async function NewBooking({ searchParams }) {
   await connection()
   const [s, sp] = await Promise.all([getSession(), searchParams])
-  const data = await newBookingData(s, { service: sp.service, doctor: sp.doctor, date: sp.date, patient: sp.patient })
+  const data = await newBookingData(s, { service: sp.service, doctor: sp.doctor, date: sp.date, patient: sp.patient, channel: sp.channel })
   return <NewBookingView data={data} />
 }
