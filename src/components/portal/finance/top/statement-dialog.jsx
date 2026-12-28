@@ -160,8 +160,10 @@ function StatementDialog({ open, onOpenChange, preset, today, branches, run }) {
               options={STATEMENT_TYPES.map((s) => ({ value: s.key, label: t(`statementTypes.${s.key}`) }))}
             />
           </Field>
-          <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
-            <Field data-tour="statement-from" data-invalid={err ? true : undefined}>
+          {/* Long dates («الأربعاء 11 نوفمبر 2026 م») never truncate: the two fields sit side by side when they fit and
+              wrap one under the other when they don't (as the schedule date range), never past the dialog's edge. */}
+          <div className="flex flex-wrap gap-3">
+            <Field data-tour="statement-from" data-invalid={err ? true : undefined} className="min-w-0 flex-1 basis-[280px]">
               <FieldLabel htmlFor={`${id}-from`}>{td('from')}</FieldLabel>
               <DateField
                 id={`${id}-from`}
@@ -172,12 +174,13 @@ function StatementDialog({ open, onOpenChange, preset, today, branches, run }) {
                   setErr(null)
                 }}
                 display="long"
+                className="w-full"
                 today={today}
                 maxDate={today}
                 invalid={Boolean(err)}
               />
             </Field>
-            <Field data-invalid={err ? true : undefined}>
+            <Field data-invalid={err ? true : undefined} className="min-w-0 flex-1 basis-[280px]">
               <FieldLabel htmlFor={`${id}-to`}>{td('to')}</FieldLabel>
               <DateField
                 id={`${id}-to`}
@@ -188,6 +191,7 @@ function StatementDialog({ open, onOpenChange, preset, today, branches, run }) {
                   setErr(null)
                 }}
                 display="long"
+                className="w-full"
                 today={today}
                 maxDate={today}
                 invalid={Boolean(err)}
